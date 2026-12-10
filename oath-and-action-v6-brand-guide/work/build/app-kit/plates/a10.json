@@ -3,7 +3,7 @@
  "type": "favicon-set",
  "title": null,
  "css": "favicon-set.css",
- "written": "2026-12-10T17:09:50.317Z",
+ "written": "2026-12-10T17:23:29.404Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": {
@@ -67,7 +67,7 @@
   "work/build/app-kit/renderers/favicon-set.mjs": "8f3ff25bde39bc4e18c82b0841ce51877295dfbbc5bc7aa57eae35c8d9d6104c",
   "work/build/app-kit/renderers/site-parts.mjs": "be972e30b43d376f405b8eb1ce4a19759876acb372123bcb7943e37a56ad3748",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
-  "work/build/app-kit/renderers/web-site.mjs": "112abb17bd306ab715b80114f232dfa3d43d490fe9a13d4ca603b7d1b586a464",
+  "work/build/app-kit/renderers/web-site.mjs": "15be70aac470555338f75974db236d7a924133abf4a83efb1a5b87307ebd5dc8",
   "work/build/app-kit/specs/a10-web-favicons.json": "115bc1b2a01237fd61cae1be5397e5c5dabf6a7ad537dc7e874d6fccca467679",
   "work/build/assets/fonts/20261111_Font-Manifest.json": "a52c1f63e0beeace22c8e674b624de0184073b45434bbecb942aaedc191788df",
   "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin-Ext.woff2": "27877a44778f7b27708859516c9d9868325a2b185ae3e5bd0f3401861eb5e270",

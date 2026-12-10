@@ -294,8 +294,9 @@ export async function render(spec) {
     if (spec.keys) {
       // DR-381 (chat 14d): DQ-4's layers, as A38 draws them (render_dd4): the safe box a dashed edge, the platform's own
       // parts and the caption zone hatched boxes, each with its legend words; the build keys them once the words are measured
-      const layers = (v.keys || []).map(([key, bx, kind]) => ({ x: q(bx[0]), y: q(bx[1]), w: q(bx[2]), h: q(bx[3]), kind, sw: q(2),
-        label: said21(W, key), key, ...(key === 'watermark' ? { num_key: 'watermark' } : {}) }));
+      // Apply 2 (ES-C3): a key's entry may carry a fourth part, {key_at: [x, y]}, the place of its chip in exported px
+      const layers = (v.keys || []).map(([key, bx, kind, opt]) => ({ x: q(bx[0]), y: q(bx[1]), w: q(bx[2]), h: q(bx[3]), kind, sw: q(2),
+        label: said21(W, key), key, ...(key === 'watermark' ? { num_key: 'watermark' } : {}), ...(opt && opt.key_at ? { key_at: opt.key_at.map(q) } : {}) }));
       const clear = (v.keys || []).filter(([key, , kind]) => kind !== 'edge' && !/^caption_zone/.test(key)).map(([, bx]) => bx);
       views.push({ key: v.key, w, h, px: [PW, PH], scale: k, theme: 'light', platform: row.id, moment: fw.time || v.moment || null,
         html: sym.html, raw, alt: fw.alt, layers, live: safe, exclude: clear, caption_zone: v.caption_zone || null, sign, floor_px: v.floor_px || null,
@@ -1127,11 +1128,16 @@ async function render_dd4(spec) {
       ? { words: z.words, caption: z.caption_zone, clear: [['the control band', z.controls], ...(v.kind === 'end' ? [['YouTube’s end screen box', z.end_screen]] : [['YouTube’s watermark box', z.watermark]])] }
       : { words: z.words, caption: z.caption_zone, clear: [['TikTok’s buttons', z.tiktok_buttons]], below: z.below, below_right: z.below_right };
     // the overlay's layers (DQ-4), each with its legend words; the build keys them once the frame's words are measured
-    const L = (key, b, kind) => ({ x: q(b[0]), y: q(b[1]), w: q(b[2]), h: q(b[3]), kind, sw: q(2), label: leg(key), key });
+    // Apply 2 (Engineer S's contract ES-C3): a view may name the place of a layer's key (key_at {<layer>: [x, y]}, the
+    // chip's top left in exported px), taken wherever it is clear of every word, mark and other key
+    const L = (key, b, kind) => ({ x: q(b[0]), y: q(b[1]), w: q(b[2]), h: q(b[3]), kind, sw: q(2), label: leg(key), key,
+      ...(v.key_at && v.key_at[key] ? { key_at: v.key_at[key].map(q) } : {}) });
     const layers = ori === 'landscape'
       // R-7 with CR-12 (chat 14b): the safe areas a dashed edge; the caption zone, the controls, the watermark and the end
       // screen, a platform's own parts that cover what lies under them, each a hatched box
-      ? [L('title_safe', z.title_safe, 'edge'), L('caption_zone_landscape', z.caption_zone, 'hatch-in'), L('controls', z.controls, 'hatch-in'),
+      // Apply 2, FE13-17 (Engineer S's contract ES-C0): the graphics-safe line draws inside its box, from y 54 down, so it
+      // clears L8, which ends at y 52
+      ? [{ ...L('title_safe', z.title_safe, 'edge'), inside: true }, L('caption_zone_landscape', z.caption_zone, 'hatch-in'), L('controls', z.controls, 'hatch-in'),
         // AX-11 (chat 14b): the end frame keeps the watermark's box, named as hidden while the end screen shows, so its legend
         // runs 1 to 5 in order with the other frames' numbers
         ...(v.kind === 'end' ? [{ ...L('watermark', z.watermark, 'hatch-in'), num_key: 'watermark', label: said(W, 'A38 legend.watermark_end', (W.legend || {}).watermark_end, `${leg('watermark').replace(/\.$/, '')}; hidden while the end screen shows.`) }, L('end_screen', z.end_screen, 'hatch-in')]
@@ -1276,9 +1282,9 @@ async function dd4_files({ r, spec, o, manifest, stem, facts, tokens, browser, f
   // Apply 2, B32 (FE7-07): each cut's list, the one list for both where the words give the wide cut none of its own
   const lists = r.cue_lists || { vertical: cues, landscape: cues };
   const own = lists.landscape !== lists.vertical;
-  // EM-TODO-PACE: until A38's trimmed script is in chapter 23's words, the pace is read only where a content file names
-  // it (pace: {} takes Rule 16.11's figures); then it is read for every video unless a content file says pace: false
-  const pace = spec.pace ? { ...PACE, ...spec.pace } : null;
+  // Rule 16.11's pace is read for every video; a content file may set its own figures (pace: {words_a_minute,
+  // seconds_a_word}) or, for a script the rule does not bind, say pace: false
+  const pace = spec.pace === false ? null : { ...PACE, ...(spec.pace || {}) };
   // AL-57's checks on each list itself
   for (const [cut, list] of own ? Object.entries(lists) : [[null, cues]]) {
     const who = cut ? `the ${cut} cut’s ` : '';

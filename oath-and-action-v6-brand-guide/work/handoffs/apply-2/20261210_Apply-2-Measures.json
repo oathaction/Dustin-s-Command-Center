@@ -41,7 +41,7 @@
   "appendix": 130581
  },
  "last_seen": {
-  "work/build/guide/chapters/18-components.json": 115959,
+  "work/build/guide/chapters/18-components.json": 116903,
   "work/build/guide/chapters/17-motion-and-states.json": 49192,
   "work/build/guide/specimens/s-17-lever-correct.html": 30232,
   "work/build/guide/specimens/manifest-identity.json": 59649,
@@ -164,8 +164,8 @@
   "work/build/guide/specimens/manifest-tokens.json": 10996,
   "work/build/guide/specimens/s-18-06-anatomy.html": 11526,
   "work/build/guide/specimens/s-18-14-anatomy.html": 4514,
-  "work/build/guide/chapters/23-social-and-video.json": 80393,
-  "work/build/guide/specimens/manifest-social.json": 36505,
+  "work/build/guide/chapters/23-social-and-video.json": 82887,
+  "work/build/guide/specimens/manifest-social.json": 36628,
   "work/build/app-kit/plates/a30.json": 21947,
   "work/build/app-kit/plates/a31.json": 25657,
   "work/build/app-kit/plates/a32.json": 78160,
@@ -229,7 +229,11 @@
   "work/build/guide/specimens/manifest-reports.json": 13118,
   "work/build/guide/specimens/s-18-21-anatomy.html": 7697,
   "work/build/app-kit/plates/a44.json": 406611,
-  "work/build/app-kit/plates/a03.json": 0
+  "work/build/app-kit/plates/a03.json": 0,
+  "work/build/guide/specimens/s-23-11-failure.html": 2422,
+  "work/build/guide/specimens/s-23-13-failure.html": 9478,
+  "work/build/guide/specimens/s-23-14-failure.html": 2503,
+  "work/build/guide/shell/guide-shell.css": 96232
  },
  "rows": [
   {
@@ -1105,6 +1109,57 @@
      "path": "work/build/app-kit/plates/web-site.css",
      "before": 67193,
      "after": 65509
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T17:26:08Z",
+   "owner": "EM",
+   "label": "B06, B07, B32, FE3-13: chapter 23's video words (Rules 23.11 to 23.14 and 23.16, the caption extra, three failure plates; the editor's M10 to M13, M25 to M36, M40, M46, M47) with S35's tracker, S59 and S60",
+   "bytes": 2948,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/23-social-and-video.json",
+     "before": 80393,
+     "after": 82887
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-social.json",
+     "before": 36505,
+     "after": 36628
+    },
+    {
+     "path": "work/build/guide/specimens/s-23-11-failure.html",
+     "before": 2403,
+     "after": 2422
+    },
+    {
+     "path": "work/build/guide/specimens/s-23-13-failure.html",
+     "before": 9174,
+     "after": 9478
+    },
+    {
+     "path": "work/build/guide/specimens/s-23-14-failure.html",
+     "before": 2495,
+     "after": 2503
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T17:26:36Z",
+   "owner": "EA",
+   "label": "B38: Spec 10.1 in the shell's style, and Rule 18.21's rows (the editor's A51, A52, A54 to A56, A58)",
+   "bytes": 2064,
+   "files": [
+    {
+     "path": "work/build/guide/shell/guide-shell.css",
+     "before": 95112,
+     "after": 96232
+    },
+    {
+     "path": "work/build/guide/chapters/18-components.json",
+     "before": 115959,
+     "after": 116903
     }
    ]
   }

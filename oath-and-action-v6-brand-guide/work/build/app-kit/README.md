@@ -162,29 +162,45 @@ ask the engineer to draw them.
 
 For Rules 23.11 to 23.14: the title frame, the host frames, the chart frames and the end frame, each in the landscape
 (1,920 by 1,080) and vertical (1,080 by 1,920) shape, each with a twin that draws its safe areas; two caption files for each
-shape (WebVTT and SubRip, from one cue list); and the transcript as an HTML page. The renderer is
-`renderers/video-frame.mjs`.
+shape (WebVTT and SubRip, from that shape's cue list); the transcript as an HTML page; and the files for the edit. The
+renderer is `renderers/video-frame.mjs`, and its header lists every key a content file may hold.
+
+**The files for the edit.** Every frame above draws a caption line, to show where a player's captions land. The kit also
+writes each graphic frame with no caption drawn, named with "Clean"; a clean frame for each state of a chart's build,
+named with "Build" and the number of rows built; and three overlays on a clear ground at the frame's size, the name
+plate, the Charcoal caption band and L8. Cut with the clean frames and the overlays. The captioned frames show where the
+player’s captions land, and they stay out of the edit.
 
 1. **Copy the starter**, `specs/a38-video-frames.json`, into your own folder as `a91-<words>.json` (any free id). Set
    `id`, `guide` to `false`, `export_date`, `chart` and `charts` (`{"s04": [720, 408, 286]}`: the chart's id and the widths
-   the views draw it at).
-2. **Rename every file:** each view's `export_name` and `overlay_name`, and `captions.landscape.name`,
-   `captions.vertical.name` and `transcript.name`.
+   the views draw it at). Delete `new_export_date`: it dates the files the guide's own video gained after its first
+   export, and your files take `export_date`. Set `build_order`, the chart's row keys in the order the voice reads them.
+2. **Rename every file:** each view's `export_name`, `overlay_name` and `clean_name`, each name under a chart view's
+   `builds` and under `overlays`, and `captions.landscape.name`, `captions.vertical.name` and `transcript.name`.
 3. **Write the words** under one key, `words`, with the keys chapter 23's A38 entry holds (print them with
    `python3 -I work/build/scripts/phase-4/phase4_ch23_build.py --page-words A38` to see each one filled):
-   - `question`, the title frame's one question (Rule 16.10);
-   - `cues`, the one cue list both shapes share: each cue `{"start", "end", "text", "frame"}` (`frame` is `title`,
-     `host`, `chart` or `end`), `speaker` on the first cue and at each change of voice. Each line 34 characters or fewer
-     for the vertical shape, and 20 characters a second or fewer;
-   - `step` and `step_record`, the end frame's step with its date and the record that holds it (Rule 23.12);
-   - `source_short`, the chart frame's short source line, each phrase a run of the chart's whole one;
-   - `frames`, each view's `time`, `caption` and `alt`; `legend`, the overlay keys' words; `name_plate`; `placeholder`;
-     `tagline` (the locked line exactly: "A country that answers to its people."); `transcript` (its title, date and
-     finding, marked Illustrative where the script is); `switch`.
+   - `question`, the title frame's one question (Rule 16.10), which also stands above the chart on a wide chart frame;
+   - `cues`, the upright cut's cue list, and `cues_landscape`, the wide cut's (without it both shapes share `cues`): each
+     cue `{"start", "end", "lines", "frame"}` (`lines` holds one or two lines as you break them; `frame` is `title`,
+     `host`, `chart` or `end`), `speaker` on the first cue and at each change of voice. Both lists say the same words
+     in the same order. Rule 16.11 sets the rest, and the kit checks each: a wide line 42 characters or fewer; an upright
+     line 26 or fewer and no wider than 660 px at 47 px; each cue 1 to 7 seconds at 20 characters a second or fewer; 160
+     spoken words a minute or fewer across the video, and 0.3 seconds on screen for each spoken word. A numeral counts as
+     the words a voice says, so "47.7 percent" counts as four;
+   - `step` and `step_record`, the end frame's step with its date and the record that holds it, and `place`, the line
+     under the step that names where to act, as a list of runs that each stay whole on a line (Rule 23.12);
+   - `source_short`, the upright chart frame's short source line, three lines or fewer, each phrase a run of the chart's
+     whole one;
+   - `frames`, each view's `time`, `caption` and `alt`; `legend`, the overlay keys' words; `name_plate` (`name`, `role`
+     and `org`); `placeholder`; `tagline` (the locked line exactly: "A country that answers to its people.");
+     `transcript` (its title, date and finding, marked Illustrative where the script is); `switch`.
    Without `words`, the kit draws nothing under your id: A38's words belong to A38.
 4. **Run it** as the card's step 4 runs, with your id. The chart frames fault where the chart's labels leave the safe
-   area at the views' widths: change the widths in `charts` and in each chart view, or pick a chart that fits.
-5. **Check it**: `check-dimensions.py` reads the caption files' timing and lines and that both files of a pair agree;
+   area at the views' widths: change the widths in `charts` and in each chart view, or pick a chart that fits. A chart
+   builds row by row only where it is a chart of two years' dots (the chart kit's `dumbbell` form); for any other form,
+   take `builds` out of the chart views.
+5. **Check it**: `check-dimensions.py` reads the caption files' timing, lines and pace and that both files of a pair
+   agree, that each overlay stands on a clear ground and that each clean frame is the size of its captioned frame;
    `export_checks.py` reads every frame and every safe-area twin on its pixels.
 
 ## A tagged document
@@ -339,7 +355,8 @@ python3 -I work/build/app-kit/tools/pdf_tags.py FILE.pdf ["Document title"] [--m
 ```
 
 - **`check-dimensions.py`** reads the newest manifest in the exports folder and checks each file against its row: exact,
-  minimum or maximum size, the ratio a `min` row names, bytes, formats, a PDF's page boxes and tags, a caption file's cues.
+  minimum or maximum size, the ratio a `min` row names, bytes, formats, a PDF's page boxes and tags, a caption file's cues
+  and pace, a video overlay's clear ground, a calendar file's form.
   Each line ends with the row's status and basis; the last lines count the passes and say how many stand on a size the
   platform states. A fault a decision has set aside prints "PASS with waiver" and the decision (today one: A23's wordmark,
   D4-717).
@@ -368,6 +385,13 @@ python3 -I work/build/app-kit/tools/pdf_tags.py FILE.pdf ["Document title"] [--m
 - **`... leaves the words' safe area`** (video) or **`outside the live box`** (card): the words or the chart run past the
   box a platform covers. Shorten the words, or draw the chart narrower.
 - **`cue N runs 21.3 characters a second, over 20`**: lengthen the cue's time or split its words.
+- **`cue N holds 5 spoken words for 1.10 s, under the 1.5 s that 0.3 s a word asks`**: give the cue more time, or move
+  words to the cue beside it. A numeral counts as the words a voice says.
+- **`script runs 198 spoken words in 65 s, 182.8 words a minute, over 160`**: trim the script, or let the video run longer.
+- **`the vertical cut's cue N line "..." draws 665.83 px wide at 47 px, over the 660 px a caption line holds`**: break the
+  line sooner. A line of 26 characters can still run wide where its letters are wide.
+- **`the wide cut's cue list and the upright cut's do not hold the same words in the same order`**: one video takes one
+  script; mend the list that strays.
 - **`it wrote X into its exports, and no manifest entry names it`**: a renderer wrote a file the manifest does not list.
   Tell the engineer; a file no entry names never reaches the exports folder.
 - **`the ratio is ...; the row wants 21:4`**: the export's shape is not the row's. Change the size, or, where a decision

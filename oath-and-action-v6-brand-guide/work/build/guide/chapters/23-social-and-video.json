@@ -724,7 +724,7 @@
       "title": "Keep a video frame’s words inside the area every app leaves clear, and leave the caption zone to the captions.",
       "rule": [
         "Set every word and mark of a video frame inside its safe area, the part of the frame no app’s buttons or crops cover. On a 1,920 by 1,080 px frame, that is the graphics-safe area of EBU R 95, the broadcast standard: 96 px in from each side and 54 px from the top and foot. On a 1,080 by 1,920 px frame, it takes on each side the largest margin YouTube, TikTok or Instagram publishes for its vertical video ads, which we use for organic posts too; YouTube calls its vertical videos Shorts and Instagram calls them Reels. The margins are 288 px at the top, 672 px at the foot, 120 px at the left and 192 px at the right, with TikTok’s buttons at the right from 840 px down. LinkedIn publishes no figure.",
-        "Leave the caption zone, where a player’s or an app’s captions land, to the captions alone, and lay the frame’s one Charcoal band under it, so captions in any style a viewer sets land on a dark ground. L8 signs a landscape frame’s top right corner, the one mark outside the safe area, and an upright frame carries none, since each app shows our avatar and handle beside it (Rule 12.3)."
+        "Leave the caption zone, where a player’s or an app’s captions land, to the captions alone, and lay the frame’s one Charcoal band under it, so captions in any style a viewer sets land on a dark ground. L8 signs a landscape frame’s top right corner, the one mark outside the safe area. An upright frame carries no corner mark, since each app shows our avatar and handle beside it, and its end frame signs off with the wordmark inside the safe area (Rule 12.3)."
       ],
       "tokens": [
         "oa.color.surface.newsprint",
@@ -775,11 +775,11 @@
         },
         {
           "label": "Captions",
-          "value": "Inter 600 in Newsprint, two lines at most: 40 px on 46 px landscape, 37.5 px on 43.125 px vertical (Rule 16.11)"
+          "value": "Inter 600 in Newsprint, two lines at most: 40 px on 46 px landscape, 47 px on 54 px vertical (Rule 16.11)"
         },
         {
           "label": "Signature",
-          "value": "Landscape: L8, 96 px wide, 24 px in from the right edge, from y 18; upright: none (Rule 12.3)"
+          "value": "Landscape: L8, 96 px wide, 24 px in from the right edge, from y 18; upright: no corner mark, and the wordmark on the end frame (Rules 12.3 and 23.12)"
         },
         {
           "label": "WCAG 2.2",
@@ -801,8 +801,8 @@
       "id": "23.12",
       "title": "End on the step to take, in large words the voice reads aloud, clear of YouTube’s end screen.",
       "rule": [
-        "Close every video on an end frame that holds the step in one sentence, with its date, and under it the tagline, “A country that answers to its people.”, word for word. Say every word on the frame aloud while it shows, and hold it for three seconds, or a second for every three words if that is longer. Give the step’s place and the way to take it in the voice and the description.",
-        "On a 1,920 by 1,080 px frame, leave the right part empty, x 1,152 to 1,824, for YouTube’s end screen, the up to four elements a creator places over a video’s last 5 to 20 seconds; YouTube lets a creator place them anywhere, so that part is our choice. Print no web address or handle on the frame; the description gives the step’s link in words."
+        "Close every video on an end frame that holds the step in one sentence, with its date, then the place to take it, and under them the tagline, “A country that answers to its people.”, word for word. Say every word on the frame aloud while it shows, but for a docket number, which the description and the transcript give, and hold the frame for three seconds, or a second for every three words if that is longer. Give the other ways to take the step in the description.",
+        "On a 1,920 by 1,080 px frame, leave the right part empty, x 1,152 to 1,824, for YouTube’s end screen, the up to four elements a creator places over a video’s last 5 to 20 seconds; YouTube lets a creator place them anywhere, so that part is our choice. Print no web address or handle of ours on the frame. The frame names the public body’s own place for the step in words a viewer can type, and the description gives the step’s link."
       ],
       "tokens": [
         "oa.type.title",
@@ -825,7 +825,11 @@
       "specs": [
         {
           "label": "Step",
-          "value": "One sentence with its date (Rule 02.24): the title style’s face at 112 px landscape, the section style’s face at 82.5 px vertical"
+          "value": "One sentence with its date (Rule 02.24): the title style’s face at 112 px landscape, the section style’s face at 72 px vertical"
+        },
+        {
+          "label": "Place line",
+          "value": "Under the step, “Go to Regulations.gov, docket USBC-2026-0760.”: 40 px landscape, on one line; 36 px vertical, on two lines broken after the comma"
         },
         {
           "label": "Tagline",
@@ -841,11 +845,15 @@
         },
         {
           "label": "Spoken",
-          "value": "Every word on the frame, and the step’s place and way before it"
+          "value": "Every word on the frame but a docket number"
         },
         {
           "label": "Address and handle",
-          "value": "In the description, in words; none on the frame"
+          "value": "Our own address and handle stay in the description. The frame names the public body’s own place for the step in words a viewer can type"
+        },
+        {
+          "label": "Sign-off",
+          "value": "Upright: the wordmark on the Charcoal band above the caption zone, 56 px tall at x 120, its foot at y 1,072, where the hinge plays once after the step is spoken (Rule 17.6). Landscape: L8 in the corner and no wordmark (Rule 12.3)"
         },
         {
           "label": "Flashes",
@@ -873,7 +881,8 @@
       "id": "23.13",
       "title": "Show a chart with its source line on screen, across the width the frame allows.",
       "rule": [
-        "Draw a chart in a video with the chart kit, as wide as the safe area allows, with no title, measure line or notes on screen, since the voice reads the finding. Set a source line under the chart for as long as the chart shows, and keep both clear of the caption zone and YouTube’s watermark. On a 1,920 by 1,080 px frame the chart spans the safe area’s whole 1,728 px over its whole source line. On a 1,080 by 1,920 px frame it runs 660 px wide, over a short source line that keeps the publisher, the table, the period and the qualification, set in a column 660 px wide on the band; the voice names the source, and the whole line runs word for word in the video’s description, in its transcript and on the chart’s page."
+        "Draw a chart in a video with the chart kit, as wide as the safe area allows, with the video’s question above it on a wide frame and no measure line or notes on screen, since the voice reads the finding. Build the chart as the voice reads it. Open on the scale, the row names and the earlier year’s dots, and bring each row’s later dot on when the voice says its figure. Where the chart’s label reports a change, the later dot slides from the earlier dot’s place and draws its line behind it. Where the label says the change is too close to call or shows no clear change, the later dot lands in its own place and nothing slides. The last frame is the chart kit’s drawing, pixel for pixel.",
+        "Set a source line under the chart for as long as the chart shows, and keep both clear of the caption zone and YouTube’s watermark. On a 1,920 by 1,080 px frame the chart spans the safe area’s whole 1,728 px over its whole source line. On a 1,080 by 1,920 px frame it runs 660 px wide, over a short source line that keeps the publisher, the table and the period, on three lines in a column 660 px wide on the band; the voice names the source and gives its qualification, and the whole line runs word for word in the video’s description, in its transcript and on the chart’s page."
       ],
       "tokens": [
         "oa.color.surface.charcoal"
@@ -895,7 +904,7 @@
       "specs": [
         {
           "label": "Chart",
-          "value": "The chart kit’s own drawing, nothing redrawn; no title, measure line or notes on screen"
+          "value": "The chart kit’s own drawing, nothing redrawn; the video’s question above it on a wide frame, at 48 px on one line; no measure line or notes on screen"
         },
         {
           "label": "Landscape",
@@ -907,11 +916,31 @@
         },
         {
           "label": "Source line",
-          "value": "Landscape: the whole line, all six parts of Rule 13.6, under the chart. Upright: a short line on the band with four of them, the publisher, the table, the period and the qualification; the voice names the source, and the whole line runs in the video’s description, its transcript and the chart’s page"
+          "value": "Landscape: the whole line, all six parts of Rule 13.6, under the chart. Upright: a short line on the band with three of them, the publisher, the table and the period, on three lines; the voice names the source and gives its qualification, and the whole line runs in the video’s description, its transcript and the chart’s page"
         },
         {
           "label": "Voice",
           "value": "Reads each figure, what it measures and whose source it is (Rule 16.12)"
+        },
+        {
+          "label": "A reported change",
+          "value": "The later dot slides over 10 frames with the standard easing, and its line draws behind it"
+        },
+        {
+          "label": "No reported change",
+          "value": "The later dot lands over 6 frames with the enter easing"
+        },
+        {
+          "label": "Labels",
+          "value": "A row’s figure and its label land one frame after its dot"
+        },
+        {
+          "label": "Order",
+          "value": "The voice’s order"
+        },
+        {
+          "label": "Description",
+          "value": "Opens with the question, then the finding in one sentence"
         },
         {
           "label": "WCAG 2.2",
@@ -935,7 +964,7 @@
       "id": "23.14",
       "title": "Name the host once, on a plate of its own, clear of the captions.",
       "rule": [
-        "The first time Dustin appears on camera, set “Dustin Cathcart, Founder and Editor” on an opaque Newsprint plate with a 1 px Charcoal edge, his name in Inter 600 and his title in Inter 400, above the caption zone and clear of YouTube’s watermark. Over footage, fit the captions’ Charcoal band to their lines, so the picture around them stays in view."
+        "The first time Dustin appears on camera, set “Dustin Cathcart, Founder and Editor, Oath & Action” on an opaque Newsprint plate with a 1 px Charcoal edge, his name in Inter 600 and his title and our name in Inter 400, above the caption zone and clear of YouTube’s watermark. Over footage, fit the captions’ Charcoal band to their lines, so the picture around them stays in view."
       ],
       "tokens": [
         "oa.color.surface.newsprint"
@@ -957,7 +986,7 @@
       "specs": [
         {
           "label": "Words",
-          "value": "“Dustin Cathcart, Founder and Editor”, exactly"
+          "value": "“Dustin Cathcart, Founder and Editor, Oath & Action”, exactly"
         },
         {
           "label": "Plate",
@@ -969,7 +998,7 @@
         },
         {
           "label": "Place",
-          "value": "Landscape: x 96, its foot at y 800; vertical: x 120, its foot at y 1,080, broken after the comma"
+          "value": "Landscape: x 96, its foot at y 800; vertical: its words at x 120, on the captions’ own edge, its foot at y 1,080, broken after each comma"
         },
         {
           "label": "Captions over footage",
@@ -1064,7 +1093,7 @@
       "id": "23.16",
       "title": "Make the thumbnail the video’s question in large words, and put nothing on it the title does not say.",
       "rule": [
-        "Set the video’s question on the thumbnail, the picture YouTube shows for a video in its lists, and nothing else, in the section style’s face at 216.6 px on a 1,920 by 1,080 px layout, exported at 3,840 by 2,160 px, inside the safe area and out of the lower right corner, where YouTube prints the video’s length. Lay a Charcoal band across its foot. Use the same question as the video’s title, so the words beside the thumbnail say what it says, and leave charts and figures off it."
+        "Set the video’s question on the thumbnail, the picture YouTube shows for a video in its lists, and nothing else, in the section style’s face at 216.6 px on a 1,920 by 1,080 px layout, exported at 3,840 by 2,160 px, inside the safe area and out of the lower right corner, where YouTube prints the video’s length. Lay a Charcoal band across its foot, with our wordmark at its left. Use the same question as the video’s title, so the words beside the thumbnail say what it says, and leave charts and figures off it."
       ],
       "tokens": [
         "oa.type.section",
@@ -1095,7 +1124,7 @@
         },
         {
           "label": "Band",
-          "value": "Charcoal, y 864 to 1,080, carrying nothing"
+          "value": "Charcoal, y 832 to 1,080, with the wordmark at its left from x 96, its capitals 80 px tall and the mark 783 px wide, so a 390 px phone draws it at L1’s minimum or more"
         },
         {
           "label": "Kept clear",
@@ -1107,7 +1136,7 @@
         },
         {
           "label": "Left off",
-          "value": "Any chart, figure, L8 or wordmark; YouTube prints our avatar and name beside every thumbnail"
+          "value": "Any chart or figure"
         },
         {
           "label": "WCAG 2.2",
@@ -1303,7 +1332,7 @@
       ],
       "builders": [
         "Read each photo alone at 390 px wide, then read the description without the photos.",
-        "For another chart, the application kit’s README, <code>work/build/app-kit/README.md</code>, section “A photo carousel”, says how the photos are drawn today."
+        "For another chart, follow the application kit’s README, <code>work/build/app-kit/README.md</code>, section “A photo carousel”, which names the content file’s keys, the command and both checks."
       ]
     },
     {
@@ -1627,7 +1656,7 @@
       "after_rule": "23.14",
       "specimen": "s-23-captions",
       "label": "The caption files and the transcript",
-      "caption": "A caption file holds the video’s words as timed lines, called cues, in WebVTT or SubRip (Rule 16.11), and the transcript holds every word on one page (Rule 16.12). Here are the cues as the WebVTT file sets them, one list for both shapes, each line 34 characters or fewer, with lines that open the four caption files and the transcript. The video is not yet made, so its script is Illustrative."
+      "caption": "A caption file holds the video’s words as timed lines, called cues, in WebVTT or SubRip (Rule 16.11), and the transcript holds every word on one page (Rule 16.12). Here are the wide cut’s cues as its WebVTT file sets them, each line 42 characters or fewer, with lines that open the four caption files and the transcript. The upright cut has a list of its own, with lines of 26 characters or fewer. The video is not yet made, so its script is Illustrative."
     },
     {
       "after_rule": "23.24",

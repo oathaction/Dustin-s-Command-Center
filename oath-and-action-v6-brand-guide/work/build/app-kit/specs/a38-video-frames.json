@@ -5,13 +5,23 @@
  "type": "video-frame",
  "guide": true,
  "dd4": true,
- "spec_source": "work/handoffs/phase-4/20261125_Chapter-22-23-Specs.md, DD-4a (ready December 1, 2026, 20:23 UTC); AL-55 to AL-63; DL14-3 to DL14-5; chat 14d (DR-382, DR-393): L8 off the upright frames and from y 18 on the landscape ones; version B the upright chart frame, version A's view gone; Apply 2 (December 10, 2026): FE7-15, the upright chart frame’s band 40 px under the last row’s figures; FE7-16, the upright name plate’s words on the captions’ edge; FE7-12, a clean frame of each graphic frame and five overlays on a clear ground",
+ "spec_source": "work/handoffs/phase-4/20261125_Chapter-22-23-Specs.md, DD-4a (ready December 1, 2026, 20:23 UTC); AL-55 to AL-63; DL14-3 to DL14-5; chat 14d (DR-382, DR-393): L8 off the upright frames and from y 18 on the landscape ones; version B the upright chart frame, version A's view gone; Apply 2 (December 10, 2026): FE7-15, the upright chart frame’s band 40 px under the last row’s figures; FE7-16, the upright name plate’s words on the captions’ edge; FE7-12, a clean frame of each graphic frame and five overlays on a clear ground; second turn: B06 and B07 (the design director’s Spec 7: the step at 72 px, the place line, the wordmark on the upright end frame’s band, the plate on three lines) and B32 (Spec 9 and the main session’s rulings of December 10: the question over the wide chart, the upright caption at 47 px on 54 px with lines of 26 characters and 660 px, the short source line on three lines, a cue list for each cut, the pace, the chart’s build states)",
  "chart": "s04",
  "charts": {
   "s04": [
    720,
    286
   ]
+ },
+ "build_order": [
+  "18_to_24",
+  "65_and_over",
+  "25_to_44",
+  "45_to_64"
+ ],
+ "pace": {
+  "words_a_minute": 160,
+  "seconds_a_word": 0.3
  },
  "words_generator": "work/build/scripts/phase-4/phase4_ch23_build.py",
  "zones": {
@@ -83,7 +93,7 @@
     960
    ],
    "band_foot": 1248,
-   "lines_foot": 1232
+   "lines_foot": 1236
   }
  },
  "views": [
@@ -158,10 +168,24 @@
    "key": "1920-s04",
    "kind": "chart",
    "moment": "0:08",
+   "question": {
+    "x": 96,
+    "top": 54,
+    "px": 48,
+    "style": "title",
+    "lh": 1.0
+   },
+   "key_at": {
+    "watermark": [
+     1462,
+     802
+    ]
+   },
+   "key_at_why": "Engineer S’s contract ES-C3: with the chart 80 px lower, the watermark’s key keeps its place beside its box, 22 px lower than it stood, under the source line’s last line",
    "chart": {
     "px": 720,
     "x": 96,
-    "y": 54
+    "y": 134
    },
    "source": {
     "gap": 24,
@@ -178,6 +202,24 @@
    "export_name": "Video-Frame-S04-Title-Safe-Width-1920x1080",
    "overlay_name": "Video-Frame-S04-Title-Safe-Width-Safe-Areas-1920x1080",
    "clean_name": "Video-Frame-S04-Title-Safe-Width-Clean-1920x1080",
+   "builds": [
+    {
+     "n": 0,
+     "name": "Video-Frame-S04-Title-Safe-Width-Build-0-Clean-1920x1080"
+    },
+    {
+     "n": 1,
+     "name": "Video-Frame-S04-Title-Safe-Width-Build-1-Clean-1920x1080"
+    },
+    {
+     "n": 2,
+     "name": "Video-Frame-S04-Title-Safe-Width-Build-2-Clean-1920x1080"
+    },
+    {
+     "n": 3,
+     "name": "Video-Frame-S04-Title-Safe-Width-Build-3-Clean-1920x1080"
+    }
+   ],
    "sign": {
     "right": 24,
     "top": 18
@@ -218,16 +260,34 @@
     "foot": 1248,
     "src_top": 24,
     "gap": 24,
-    "pad_foot": 16,
+    "pad_foot": 12,
     "x": 120,
     "w": 660,
-    "size": 37.5,
-    "lh": 43.125,
+    "size": 47,
+    "lh": 54,
     "align": "left"
    },
    "export_name": "Video-Frame-S04-Vertical-Short-Source-Line-1080x1920",
    "overlay_name": "Video-Frame-S04-Vertical-Short-Source-Line-Safe-Areas-1080x1920",
    "clean_name": "Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920",
+   "builds": [
+    {
+     "n": 0,
+     "name": "Video-Frame-S04-Vertical-Short-Source-Line-Build-0-Clean-1080x1920"
+    },
+    {
+     "n": 1,
+     "name": "Video-Frame-S04-Vertical-Short-Source-Line-Build-1-Clean-1080x1920"
+    },
+    {
+     "n": 2,
+     "name": "Video-Frame-S04-Vertical-Short-Source-Line-Build-2-Clean-1080x1920"
+    },
+    {
+     "n": 3,
+     "name": "Video-Frame-S04-Vertical-Short-Source-Line-Build-3-Clean-1080x1920"
+    }
+   ],
    "sign": false,
    "note": "The upright cut’s chart frame (DR-373): a short source line on screen; the voice names the source, and S04’s whole source line runs in the video’s description, its transcript and the chart’s page.",
    "overlay_note": "The upright cut’s chart frame with its safe areas drawn (DR-373)."
@@ -288,15 +348,15 @@
     "x_why": "FE7-16: the box starts 32 px left of the safe area, its edge and padding, so its words stand at x 120 with the captions’",
     "foot": 1080,
     "size": 20,
-    "lines": 2
+    "lines": 3
    },
    "band": {
     "fitted": true,
-    "lines_foot": 1232,
-    "pad_y": 16,
+    "lines_foot": 1236,
+    "pad_y": 12,
     "pad_x": 24,
-    "size": 37.5,
-    "lh": 43.125,
+    "size": 47,
+    "lh": 54,
     "x": 120
    },
    "export_name": "Video-Host-Frame-Name-Plate-1080x1920",
@@ -322,6 +382,11 @@
     "top": 54,
     "size": 56,
     "style": "title"
+   },
+   "place": {
+    "gap": 24,
+    "px": 40,
+    "lh": 52
    },
    "tagline": {
     "size": 32,
@@ -355,8 +420,13 @@
     "x": 120,
     "w": 660,
     "top": 288,
-    "size": 44,
+    "size": 38.4,
     "style": "section"
+   },
+   "place": {
+    "gap": 24,
+    "px": 36,
+    "lh": 47
    },
    "tagline": {
     "size": 26,
@@ -364,6 +434,11 @@
     "foot_max": 912
    },
    "band_top": 960,
+   "wordmark": {
+    "x": 120,
+    "foot": 1072,
+    "h": 56
+   },
    "export_name": "Video-End-Frame-1080x1920",
    "overlay_name": "Video-End-Frame-Safe-Areas-1080x1920",
    "clean_name": "Video-End-Frame-Clean-1080x1920",
@@ -376,7 +451,10 @@
    "name": "Video-S04-Captions-Landscape"
   },
   "vertical": {
-   "chars": 34,
+   "chars": 26,
+   "size": 47,
+   "lh": 54,
+   "width": 660,
    "name": "Video-S04-Captions-Vertical"
   }
  },

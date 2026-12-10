@@ -436,7 +436,7 @@ _A35_STEP = f'See how your representative voted on {STEPS["house"]}, under Actio
 DO_LABEL = 'What you can do'      # the label over the step on a series' last slide, page or photo
 # DQ-6 (chat 14): the tracker's states in chapter 11's words (the editor's, 20:36 UTC)
 _TRACKER = ('the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee '
-            'vote, never happened')
+            'vote, never happened on this bill')      # Apply 2, the editor's S35 as corrected (the research lead's T4)
 _TRACKER_DONE = 'the bill’s path as six numbered steps, with steps 1, 4, 5 and 6 done'
 _cap = lambda t: t[0].upper() + t[1:]
 
@@ -501,6 +501,22 @@ _STORY_HEAD = ['State prison rates', f'ran from {RATE_MA} to {RATE_MS}.']
 # stop, so no figure is typed twice (DL14-10)
 # the video's question is Rule 16.10's own (chapter 16's generator prints it), so the two chapters never differ
 _QUESTION = 'Which age groups reported voting in 2024?'
+# Apply 2, B06 (FE12-10; the editor's M9 and M13): the host's name plate, one constant for every place that quotes it
+_NAME_PLATE = {'name': 'Dustin Cathcart', 'role': 'Founder and Editor', 'org': 'Oath & Action'}
+_PLATE = f'{_NAME_PLATE["name"]}, {_NAME_PLATE["role"]}, {_NAME_PLATE["org"]}'
+
+
+def _cue_list(rows):
+    """Apply 2, B32 (FE7-07): a cut's cue list from rows of (start, end, line 1, line 2 or None, frame). Each cue keeps
+    the editor's own lines, and the speaker's name stands on the first."""
+    out = []
+    for i, (a, b, l1, l2, frame) in enumerate(rows):
+        lines = [l1] + ([l2] if l2 else [])
+        c = {'start': a, 'end': b, 'text': ' '.join(lines), 'lines': lines, 'frame': frame}
+        if i == 0:
+            c['speaker'] = 'Dustin Cathcart'
+        out.append(c)
+    return out
 if f"'question': '{_QUESTION}'" not in _read('work/build/scripts/phase-4/phase4_ch16_build.py'):
     stop('phase4_ch16_build.py', 'Rule 16.10’s question is no longer the video’s')
 # S04's rates (census-cps-reported-voting.csv through S04's filter) and its row words, for the cues and the transcript
@@ -689,7 +705,8 @@ PAGES = {
                           f'{_S76_PCT} percent of all they took in and more than any other source.'),
             # AL-70: the finding, its qualification, the publisher and the period, the link last on its own line (DD-4f)
             'post': (S76['title'] + f' That counts the committees of all {_S76_N} House candidates together, primary losers '
-                     'included, and traces no dollar received to a dollar spent. Source: Federal Election Commission, current '
+                     'included, and traces no dollar received to a dollar spent. Spending by outside groups is a separate '
+                     'record. Source: Federal Election Commission, current '
                      f'campaigns for House and Senate file, 2023 to 2024 cycle.\n{ADDRESS}/charts/house-campaign-money '
                      '(Illustrative)'),
         },
@@ -784,99 +801,117 @@ PAGES = {
     'A38': {
         'question': _QUESTION,
         'step': f'Comment on the {STEP["survey"]} by {STEP["closes"]}.',
-        'name_plate': {'name': 'Dustin Cathcart', 'role': 'Founder and Editor'},
+        'name_plate': _NAME_PLATE,
         'placeholder': {'landscape': ['Placeholder', 'Dustin Cathcart on camera, from the chest up', '16:9, the whole frame'],
                         'vertical': ['Placeholder', 'Dustin Cathcart on camera, from the chest up', '9:16, the whole frame']},
-        # DL14-4's short line, version B (board 2 only); the build checks each phrase against S04's whole line
-        'source_short': phrases_in('Source: U.S. Census Bureau, Current Population Survey, Table A-1, November 2020 and 2024. '
-                                   'Self-reported voting; margins of error computed by Oath & Action.', S04['source'],
-                                   'A38 source_short'),
-        # AL-57: one list for both shapes, each cue one line of 34 characters or fewer, so neither file breaks a name
-        'cues': [
-            {'start': 0.0, 'end': 1.7, 'text': 'Dustin Cathcart: Which age groups', 'speaker': 'Dustin Cathcart', 'frame': 'title'},
-            {'start': 1.7, 'end': 3.0, 'text': 'reported voting in 2024?', 'frame': 'title'},
-            {'start': 3.0, 'end': 4.6, 'text': 'The Census Bureau asks a sample', 'frame': 'host'},
-            {'start': 4.6, 'end': 6.2, 'text': 'of citizens whether they voted', 'frame': 'host'},
-            {'start': 6.2, 'end': 8.0, 'text': 'after each federal election.', 'frame': 'host'},
-            # RP2 (chat 14b, the editor): each cue ends at a phrase's end, the speech's times kept; CE8 and CE5's words
-            {'start': 8.0, 'end': 9.7, 'text': 'Citizens 18 to 24 reported voting', 'frame': 'chart'},
-            {'start': 9.7, 'end': 10.8, 'text': f'at {_Y24} percent,', 'frame': 'chart'},
-            {'start': 10.8, 'end': 12.4, 'text': f'down {_D24} points from 2020.', 'frame': 'chart'},
-            {'start': 12.4, 'end': 13.4, 'text': 'Those 65 and over', 'frame': 'chart'},
-            {'start': 13.4, 'end': 15.0, 'text': 'stayed near 75 percent.', 'frame': 'chart'},
-            {'start': 15.0, 'end': 16.7, 'text': 'Among citizens 25 to 44, the rate', 'frame': 'chart'},
-            {'start': 16.7, 'end': 18.5, 'text': f'fell {_D44} points, to {_Y44} percent.', 'frame': 'chart'},
-            {'start': 18.5, 'end': 19.6, 'text': 'For those 45 to 64,', 'frame': 'chart'},
-            {'start': 19.6, 'end': 21.0, 'text': f'a fall of {_D64} point', 'frame': 'chart'},
-            {'start': 21.0, 'end': 23.0, 'text': 'is too close to call.', 'frame': 'chart'},
-            {'start': 23.0, 'end': 25.0, 'text': 'We worked out each margin of error', 'frame': 'chart'},
-            # DR-390 (S04's two labels): what each label means, against each group's own margin (s04.json notes[2]);
-            # the cue before ends 0.2 s sooner, at 18.9 characters a second, so the run fits before 0:30
-            {'start': 25.0, 'end': 26.8, 'text': 'from figures the Bureau publishes.', 'frame': 'chart'},
-            {'start': 26.8, 'end': 28.5, 'text': 'Too close to call: at its margin.', 'frame': 'chart'},
-            {'start': 28.5, 'end': 30.0, 'text': 'No clear change: inside it.', 'frame': 'chart'},
-            {'start': 30.0, 'end': 31.7, 'text': 'So the gap between the youngest', 'frame': 'chart'},
-            {'start': 31.7, 'end': 32.7, 'text': 'and the oldest', 'frame': 'chart'},
-            {'start': 32.7, 'end': 35.0, 'text': f'grew from {_GAP_2020} points to {GAP_2024}.', 'frame': 'chart'},
-            {'start': 35.0, 'end': 37.4, 'text': 'People report voting in the survey', 'frame': 'chart'},
-            {'start': 37.4, 'end': 40.0, 'text': 'more often than ballots show.', 'frame': 'chart'},
-            {'start': 40.0, 'end': 41.7, 'text': 'The figures come from Table A-1', 'frame': 'chart'},
-            {'start': 41.7, 'end': 43.5, 'text': 'of the survey’s voting supplement,', 'frame': 'chart'},
-            {'start': 43.5, 'end': 45.5, 'text': 'November 2020 and 2024.', 'frame': 'chart'},
-            # DR-380 (board 2, B1): W1's voice line, the step tied to the video through the Bureau and the act of asking
-            {'start': 50.0, 'end': 51.6, 'text': 'The Bureau that ran this survey', 'frame': 'host'},
-            {'start': 51.6, 'end': 52.7, 'text': 'asks what you think', 'frame': 'host'},
-            {'start': 52.7, 'end': 54.2, 'text': 'of the questions on another,', 'frame': 'host'},
-            {'start': 54.2, 'end': 55.8, 'text': f'the {STEP["survey"]}.', 'frame': 'host'},
-            {'start': 55.8, 'end': 57.0, 'text': 'Send yours by email', 'frame': 'host'},
-            {'start': 57.0, 'end': 58.2, 'text': 'or at Regulations.gov.', 'frame': 'host'},
-            {'start': 59.0, 'end': 60.0, 'text': 'Comment on the', 'frame': 'end'},
-            {'start': 60.0, 'end': 61.5, 'text': STEP['survey'], 'frame': 'end'},
-            {'start': 61.5, 'end': 62.8, 'text': f'by {STEP["closes"]}.', 'frame': 'end'},
+        # Apply 2, B32 (the main session's ruling of December 10, 2026; the design director's Spec 9.2; the editor's M39 as
+        # corrected by the research lead's T3): the upright frame's short line, the publisher, the supplement and its
+        # table, and the period, on three lines; the build checks each phrase against S04's whole line
+        'source_short': phrases_in('Source: U.S. Census Bureau, Voting and Registration Supplement, Table A-1, November 2020 '
+                                   'and 2024.', S04['source'], 'A38 source_short'),
+        # Apply 2, B07 (FE7-05, the editor's repair P-1; the research lead's F2, row 2.2): the end frame's line that names
+        # where to act, two runs that each stay whole on a line
+        'place': ['Go to Regulations.gov,', f'docket {STEP["docket"]}.'],
+        # Apply 2, B32 (FE4-04, FE3-13, FE7-02, FE7-07, FE10-08, FE10-09; DR-466): the script trimmed to 172 spoken words
+        # in 65 seconds, and a cue list for each cut, the editor's set 3 as final at 17:11 UTC. The upright cut: two lines
+        # of 26 characters or fewer. Each cue runs 1 to 7 seconds at 20 characters a second or fewer and stays up 0.3
+        # seconds or longer for each spoken word; the kit checks every figure, and that both lists say the same words
+        'cues': _cue_list([
+            (0.0, 1.7, 'Dustin Cathcart:', 'Which age groups', 'title'),
+            (1.7, 3.2, 'reported voting in 2024?', None, 'title'),
+            (3.2, 4.4, 'The Census Bureau asks', None, 'host'),
+            (4.4, 6.5, 'a sample of citizens', 'whether they voted', 'host'),
+            (6.5, 8.0, 'after each', 'federal election.', 'host'),
+            (8.0, 9.9, 'Citizens 18 to 24', 'reported voting', 'chart'),
+            (9.9, 11.4, f'at {_Y24} percent,', None, 'chart'),
+            (11.4, 13.8, f'down {_D24} points', 'from 2020.', 'chart'),
+            (13.8, 16.3, 'Those 65 and over', 'stayed near 75 percent.', 'chart'),
+            (16.3, 18.4, 'So the gap', 'between the youngest', 'chart'),
+            (18.4, 21.3, 'and the oldest', f'grew from {_GAP_2020} points to {GAP_2024}.', 'chart'),
+            (21.3, 24.4, 'Citizens 25 to 44', f'fell {_D44} points,', 'chart'),
+            (24.4, 27.0, f'to {_Y44} percent.', None, 'chart'),
+            (27.0, 30.2, 'Those 45 to 64', f'fell {_D64} point,', 'chart'),
+            (30.2, 32.3, 'too close to call.', None, 'chart'),
+            (32.3, 36.0, 'Too close to call means', 'at our margin of error,', 'chart'),
+            (36.0, 39.3, 'and no clear change', 'means inside it.', 'chart'),
+            (39.3, 42.6, 'The figures are', 'the Bureau’s Table A-1,', 'chart'),
+            (42.6, 45.1, 'November 2020 and 2024.', None, 'chart'),
+            (45.1, 46.6, 'Surveys often show', None, 'chart'),
+            (46.6, 48.5, 'more voting', 'than ballots do.', 'chart'),
+            (50.0, 51.6, 'The Bureau', 'is taking comments', 'host'),
+            (51.6, 52.8, 'on another survey,', None, 'host'),
+            (52.8, 54.4, 'one that reports', 'every year', 'host'),
+            (54.4, 56.0, 'on jobs, housing', 'and schooling.', 'host'),
+            (56.0, 58.1, 'Comment on the American', 'Community Survey', 'end'),
+            (58.1, 59.6, f'by {STEP["closes"]}.', None, 'end'),
+            (59.6, 61.5, 'Go to Regulations.gov.', None, 'end'),
             # the locked line whole in one cue (H01), its two lines broken after "answers" as the end frame breaks it
-            {'start': 62.8, 'end': 65.0, 'text': TAGLINE, 'lines': ['A country that answers', 'to its people.'],
-             'frame': 'end'},
-        ],
-        # each frame shows the cue spoken at its moment; the chart frames' alts are the kit's, built from the words it draws
+            (61.5, 65.0, 'A country that answers', 'to its people.', 'end'),
+        ]),
+        # the wide cut's own list: two lines of 42 characters or fewer, the limit in Netflix's Timed Text Style Guide
+        'cues_landscape': _cue_list([
+            (0.0, 3.0, 'Dustin Cathcart: Which age groups', 'reported voting in 2024?', 'title'),
+            (3.0, 5.5, 'The Census Bureau asks', 'a sample of citizens', 'host'),
+            (5.5, 8.0, 'whether they voted', 'after each federal election.', 'host'),
+            (8.0, 11.4, 'Citizens 18 to 24', f'reported voting at {_Y24} percent,', 'chart'),
+            (11.4, 13.8, f'down {_D24} points from 2020.', None, 'chart'),
+            (13.8, 16.3, 'Those 65 and over', 'stayed near 75 percent.', 'chart'),
+            (16.3, 21.3, 'So the gap between the youngest', f'and the oldest grew from {_GAP_2020} points to {GAP_2024}.', 'chart'),
+            (21.3, 27.0, f'Citizens 25 to 44 fell {_D44} points,', f'to {_Y44} percent.', 'chart'),
+            (27.0, 32.3, f'Those 45 to 64 fell {_D64} point,', 'too close to call.', 'chart'),
+            (32.3, 36.0, 'Too close to call means', 'at our margin of error,', 'chart'),
+            (36.0, 39.3, 'and no clear change', 'means inside it.', 'chart'),
+            (39.3, 45.1, 'The figures are the Bureau’s Table A-1,', 'November 2020 and 2024.', 'chart'),
+            (45.1, 48.5, 'Surveys often show more voting', 'than ballots do.', 'chart'),
+            (50.0, 53.0, 'The Bureau is taking comments', 'on another survey,', 'host'),
+            (53.0, 56.0, 'one that reports every year', 'on jobs, housing and schooling.', 'host'),
+            (56.0, 59.5, f'Comment on the {STEP["survey"]}', f'by {STEP["closes"]}.', 'end'),
+            (59.5, 61.5, 'Go to Regulations.gov.', None, 'end'),
+            (61.5, 65.0, 'A country that answers', 'to its people.', 'end'),
+        ]),
+        # each frame shows the cue its own cut holds at its moment; the chart frames' alts are the kit's, built from the
+        # words it draws. Apply 2: the captions follow the two lists, and the end frames' alts are the editor's M31
         'frames': {
-            '1920-title': {'time': '0:00', 'caption': ['Dustin Cathcart: Which age groups'],
+            '1920-title': {'time': '0:00', 'caption': ['Dustin Cathcart: Which age groups', 'reported voting in 2024?'],
                            'alt': ('The video’s title frame at 0:00, 1,920 by 1,080 px, on Newsprint: the L8 monogram at its top '
                                    f'right; the question “{_QUESTION}” in large type; and on a Charcoal band at its foot, the '
                                    'player’s closed captions, drawn to show where they land: “Dustin Cathcart: Which age '
-                                   'groups”.')},
-            '1080-title': {'time': '0:00', 'caption': ['Dustin Cathcart: Which age groups'],
+                                   'groups reported voting in 2024?”.')},
+            '1080-title': {'time': '0:00', 'caption': ['Dustin Cathcart:', 'Which age groups'],
                            # DR-392: an upright frame carries no L8 (DR-382)
                            'alt': ('The video’s title frame at 0:00, an upright frame 1,080 by 1,920 px, on Newsprint: '
                                    f'the question “{_QUESTION}” in large type; and under it a '
                                    'Charcoal band with the app’s closed captions, drawn to show where they land: “Dustin '
                                    'Cathcart: Which age groups”.')},
-            '1920-s04': {'time': '0:08', 'caption': ['Citizens 18 to 24 reported voting']},
-            '1080-s04-whole': {'time': '0:08', 'caption': ['Citizens 18 to 24 reported voting']},
-            '1080-s04-short': {'time': '0:08', 'caption': ['Citizens 18 to 24 reported voting']},
-            '1920-host': {'time': '0:03', 'caption': ['The Census Bureau asks a sample'],
+            '1920-s04': {'time': '0:08', 'caption': ['Citizens 18 to 24', f'reported voting at {_Y24} percent,']},
+            '1080-s04-whole': {'time': '0:08', 'caption': ['Citizens 18 to 24', 'reported voting']},
+            '1080-s04-short': {'time': '0:08', 'caption': ['Citizens 18 to 24', 'reported voting']},
+            '1920-host': {'time': '0:03', 'caption': ['The Census Bureau asks', 'a sample of citizens'],
                           'alt': ('A still from the video at 0:03, 1,920 by 1,080 px. A placeholder with corner crop marks '
                                   'fills the picture and reads “Placeholder”, “Dustin Cathcart on camera, from the chest up” '
                                   'and “16:9, the whole frame”. The L8 monogram sits at the top right. A Newsprint name plate '
-                                  'reads “Dustin Cathcart, Founder and Editor”, and a Charcoal band fitted to its line holds '
-                                  'the player’s closed captions: “The Census Bureau asks a sample”.')},
-            '1080-host': {'time': '0:03', 'caption': ['The Census Bureau asks a sample'],
+                                  f'reads “{_PLATE}”, and a Charcoal band fitted to its lines holds '
+                                  'the player’s closed captions: “The Census Bureau asks a sample of citizens”.')},
+            '1080-host': {'time': '0:03', 'caption': ['The Census Bureau asks'],
                           'alt': ('A still from the video at 0:03, an upright frame 1,080 by 1,920 px. A placeholder with '
                                   'corner crop marks fills the picture and reads “Placeholder”, “Dustin Cathcart on camera, '
                                   'from the chest up” and “9:16, the whole frame”. A '
-                                  'Newsprint name plate reads “Dustin Cathcart, Founder and Editor” in two lines, and a '
+                                  f'Newsprint name plate reads “{_PLATE}” in three lines, and a '
                                   'Charcoal band fitted to its line holds the app’s closed captions: “The Census Bureau '
-                                  'asks a sample”.')},
-            '1920-end': {'time': '1:00', 'caption': [STEP['survey']],
+                                  'asks”.')},
+            '1920-end': {'time': '1:00', 'caption': ['Go to Regulations.gov.'],
                          'alt': ('The video’s end frame at 1:00, 1,920 by 1,080 px, on Newsprint: the L8 monogram at its top '
                                  f'right; at the left the step “Comment on the {STEP["survey"]} by {STEP["closes"]}.” in large '
-                                 f'type, and under it the tagline “{TAGLINE}”; on a Charcoal band at its foot, the player’s '
-                                 f'closed captions: “{STEP["survey"]}”. The right part stays empty for YouTube’s end '
+                                 f'type, under it the place line “Go to Regulations.gov, docket {STEP["docket"]}.”, and under '
+                                 f'that the tagline “{TAGLINE}”; on a Charcoal band at its foot, the player’s '
+                                 'closed captions: “Go to Regulations.gov.”. The right part stays empty for YouTube’s end '
                                  'screen.')},
-            '1080-end': {'time': '1:00', 'caption': [STEP['survey']],
+            '1080-end': {'time': '1:00', 'caption': ['Go to Regulations.gov.'],
                          'alt': ('The video’s end frame at 1:00, an upright frame 1,080 by 1,920 px, on Newsprint: '
                                  f'the step “Comment on the {STEP["survey"]} by {STEP["closes"]}.” '
-                                 f'in large type, and under it the tagline “{TAGLINE}”; under them a Charcoal band with the '
-                                 f'app’s closed captions: “{STEP["survey"]}”.')},
+                                 f'in large type, under it the place line “Go to Regulations.gov, docket {STEP["docket"]}.” on '
+                                 f'two lines, and the tagline “{TAGLINE}”; under them a Charcoal band with the Oath & Action '
+                                 'wordmark and the app’s closed captions: “Go to Regulations.gov.”.')},
         },
         'transcript': {
             'title': _QUESTION,
@@ -890,19 +925,23 @@ PAGES = {
                              'sourced.'),
             # RP2: what plays where no one speaks
             # DR-390: the run on S04's labels fills the pause at 0:27
-            'pauses': [{'at': '0:45', 'words': 'No speech for four seconds; the chart stays on screen.'},
-                       {'at': '0:58', 'words': 'No speech for a second, before the end frame.'}],
+            # Apply 2 (the editor's set 3): one pause in the trimmed script; the end frame follows the host's last word
+            'pauses': [{'at': '0:48', 'words': 'No speech for a second and a half; the chart stays on screen.'}],
             # AL14-7: the transcript's last paragraph, whole, in place of "The step: " and the end frame's short step
             'step': _STEP_WAY,
             # AL-59 and AL-73: an "On screen" line for every word a frame shows that nobody says, at its time, with S04's
             # whole source line word for word from s04.json at 0:08 and the table's link beside it (the data lead, SO-8)
             'on_screen': [
                 {'at': '0:00', 'words': 'The Oath & Action monogram at the top right of every landscape frame.'},  # DR-392
-                {'at': '0:03', 'words': 'The name plate: Dustin Cathcart, Founder and Editor.'},
+                {'at': '0:03', 'words': f'The name plate: {_PLATE}.'},
+                # Apply 2 (the editor's M42): the question over the wide chart, and the end frame's place line and wordmark
+                {'at': '0:08', 'words': f'Above the chart on the wide frame, the video’s question: {_QUESTION}'},
                 {'at': '0:08', 'words': ('The chart of reported voting by age, 2020 and 2024, as our chart kit draws it '
                                          + _S04_SCALE.replace('the scale runs from', 'on a scale from') + ': '
                                          + _S04_LABELS + '. Under it, its source line: “' + S04['source'] + '”'),
                  'link': 'table'},
+                {'at': '0:56', 'words': (f'The end frame, under the step: Go to Regulations.gov, docket {STEP["docket"]}. On '
+                                         'the upright frame, the Oath & Action wordmark.')},
             ],
         },
         # DQ-4: each overlay layer's words in the live legend, with its figures and basis
@@ -933,7 +972,7 @@ PAGES = {
                                 'transcript.'),
         'video_title': _QUESTION,
         'video_description': (
-            f'{S04["title"]} Citizens 18 to 24 reported voting at {_Y24} percent in 2024, down {_D24} points from 2020. '
+            f'{_QUESTION} {S04["title"]} Citizens 18 to 24 reported voting at {_Y24} percent in 2024, down {_D24} points from 2020. '
             'Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, November 2020 and '
             f'2024.\nRead the transcript: {ADDRESS}/video/which-age-groups-reported-voting-in-2024 (Illustrative)\n\n'
             'These rates are what people told a Census survey, which runs higher than counted ballots.\n\n'
@@ -1424,8 +1463,10 @@ R['23.11'] = {
              'Leave the caption zone, where a player’s or an app’s captions land, to the captions alone, and lay '
              'the frame’s one Charcoal band under it, so captions in any style a viewer sets land on a dark ground. '
              # DR-392 (Q14d-1): the L8 sentence in its approved words (DR-392 says "Rule 23.12's"; the words are this rule's)
-             'L8 signs a landscape frame’s top right corner, the one mark outside the safe area, and an upright frame '
-             'carries none, since each app shows our avatar and handle beside it (Rule 12.3).'],
+             # Apply 2, B06 (FE7-04; the editor's M26): DR-392's sentence, changed by Dustin's answer (DR-466)
+             'L8 signs a landscape frame’s top right corner, the one mark outside the safe area. An upright frame carries '
+             'no corner mark, since each app shows our avatar and handle beside it, and its end frame signs off with the '
+             'wordmark inside the safe area (Rule 12.3).'],
     'why': 'A feed plays a video muted and lays its buttons and words over the frame’s edges. Captions cover whatever sits '
            'under them, and a viewer who reads captions needs every other word on the frame too.',
     'basis': 'Rules 12.3 and 16.11; EBU R 95, version 1.1, June 2017; Google’s, TikTok’s and Meta’s ad safe areas, read '
@@ -1438,10 +1479,10 @@ R['23.11'] = {
               ('Vertical caption zone', 'x 120 to 780, y 1,128 to 1,248, captions alone'),
               ('Band', 'Charcoal, full bleed: from y 848 to the foot on a landscape frame; to y 1,248 on a vertical one, '
                        'with Newsprint under it'),
-              ('Captions', 'Inter 600 in Newsprint, two lines at most: 40 px on 46 px landscape, 37.5 px on 43.125 px '
+              ('Captions', 'Inter 600 in Newsprint, two lines at most: 40 px on 46 px landscape, 47 px on 54 px '
                            'vertical (Rule 16.11)'),
               # DR-392 (Q14d-1): the Signature row in its approved words
-              ('Signature', 'Landscape: L8, 96 px wide, 24 px in from the right edge, from y 18; upright: none (Rule 12.3)')],
+              ('Signature', 'Landscape: L8, 96 px wide, 24 px in from the right edge, from y 18; upright: no corner mark, and the wordmark on the end frame (Rules 12.3 and 23.12)')],
     'builders': ['Switch the safe areas on over each frame before you export it, then play the cut on a phone with '
                  'captions on.'],
     'correct_caption': ('The title frame in both shapes, and the upright end frame, with their safe areas showing: every '
@@ -1462,27 +1503,37 @@ R['23.11'] = {
 }
 R['23.12'] = {
     'title': 'End on the step to take, in large words the voice reads aloud, clear of YouTube’s end screen.',
-    'rule': ['Close every video on an end frame that holds the step in one sentence, with its date, and under it the '
-             'tagline, “A country that answers to its people.”, word for word. Say every word on the frame aloud while it '
-             'shows, and hold it for three seconds, or a second for every three words if that is longer. Give the step’s place and '
-             'the way to take it in the voice and the description.',
+    # Apply 2, B07 (FE7-05; the editor's M27 and M28)
+    'rule': ['Close every video on an end frame that holds the step in one sentence, with its date, then the place to take '
+             'it, and under them the tagline, “A country that answers to its people.”, word for word. Say every word on the '
+             'frame aloud while it shows, but for a docket number, which the description and the transcript give, and hold '
+             'the frame for three seconds, or a second for every three words if that is longer. Give the other ways to '
+             'take the step in the description.',
              'On a 1,920 by 1,080 px frame, leave the right part empty, x 1,152 to 1,824, for YouTube’s end screen, the '
-             'up to four elements a creator places over a video’s last 5 to 20 seconds; YouTube lets a creator place them anywhere, so that part is our choice. Print no web address or handle on '
-             'the frame; the description gives the step’s link in words.'],
+             'up to four elements a creator places over a video’s last 5 to 20 seconds; YouTube lets a creator place them anywhere, so that part is our choice. Print no web address or handle of ours on '
+             'the frame. The frame names the public body’s own place for the step in words a viewer can type, and the '
+             'description gives the step’s link.'],
     'why': 'YouTube’s end screen covers what sits under its elements, does not show in a phone’s web browser, and lets a '
            'viewer hide it, so the step has to stand whole in the frame’s words and the voice. A viewer who cannot see the '
            'frame hears every word on it.',
     'basis': 'Rules 02.23, 02.24, 12.3 and 16.10; YouTube Help on end screens, read December 1, 2026; the Census Bureau’s '
              'notice in the Federal Register of November 2, 2026; WCAG 2.2 success criteria 1.2.5 and 2.3.1',
+    # Apply 2, B07 and B06 (DR-466's measures; the design director's Spec 7.1 and 7.2; the editor's M29 and M30)
     'specs': [('Step', 'One sentence with its date (Rule 02.24): the title style’s face at 112 px landscape, the section style’s face at '
-                       '82.5 px vertical'),
+                       '72 px vertical'),
+              ('Place line', f'Under the step, “Go to Regulations.gov, docket {STEP["docket"]}.”: 40 px landscape, on one line; 36 px '
+                             'vertical, on two lines broken after the comma'),
               ('Tagline', '“A country that answers to its people.”, broken after “answers”: 64 px landscape, 48.75 px '
                           'vertical'),
               ('End screen', 'x 1,152 to 1,824, y 54 to 824, kept empty on a landscape frame; our choice, since YouTube '
                              'states no zone'),
               ('On screen', 'Three seconds, or a second for every three words if that is longer'),
-              ('Spoken', 'Every word on the frame, and the step’s place and way before it'),
-              ('Address and handle', 'In the description, in words; none on the frame'),
+              ('Spoken', 'Every word on the frame but a docket number'),
+              ('Address and handle', 'Our own address and handle stay in the description. The frame names the public body’s '
+                                     'own place for the step in words a viewer can type'),
+              ('Sign-off', 'Upright: the wordmark on the Charcoal band above the caption zone, 56 px tall at x 120, its foot at '
+                           'y 1,072, where the hinge plays once after the step is spoken (Rule 17.6). Landscape: L8 in the '
+                           'corner and no wordmark (Rule 12.3)'),
               ('Flashes', 'None: no two cuts between a light full frame, Newsprint or White, and a dark one, Charcoal, '
                           'inside one second, counting the cut where a Short or a TikTok loops from the end frame back to '
                           'the title frame')],
@@ -1506,17 +1557,26 @@ R['23.13'] = {
     'title': 'Show a chart with its source line on screen, across the width the frame allows.',
     # DR-373 (board 2, A3): version B on the upright frame, the short line on screen, the source spoken, S04's whole line
     # in the description, the transcript and the chart's page (W8's facts)
-    'rule': ['Draw a chart in a video with the chart kit, as wide as the safe area allows, with no title, measure line or '
-             'notes on screen, since the voice reads the finding. Set a source line under the chart for as long as the '
+    # Apply 2, B32 (FE7-06, FE7-01; the editor's M32, M33 and M40): the question over a wide chart, the chart built as the
+    # voice reads it (signed by the data visualization lead), and the upright frame's short line on three lines
+    'rule': ['Draw a chart in a video with the chart kit, as wide as the safe area allows, with the video’s question above '
+             'it on a wide frame and no measure line or notes on screen, since the voice reads the finding. Build the chart '
+             'as the voice reads it. Open on the scale, the row names and the earlier year’s dots, and bring each row’s '
+             'later dot on when the voice says its figure. Where the chart’s label reports a change, the later dot slides '
+             'from the earlier dot’s place and draws its line behind it. Where the label says the change is too close to '
+             'call or shows no clear change, the later dot lands in its own place and nothing slides. The last frame is '
+             'the chart kit’s drawing, pixel for pixel.',
+             'Set a source line under the chart for as long as the '
              'chart shows, and keep both clear of the caption zone and YouTube’s watermark. On a 1,920 by 1,080 px frame '
              'the chart spans the safe area’s whole 1,728 px over its whole source line. On a 1,080 by 1,920 px frame it '
-             'runs 660 px wide, over a short source line that keeps the publisher, the table, the period and the '
-             'qualification, set in a column 660 px wide on the band; the voice names the source, and the whole line runs '
-             'word for word in the video’s description, in its transcript and on the chart’s page.'],
+             'runs 660 px wide, over a short source line that keeps the publisher, the table and the period, on three '
+             'lines in a column 660 px wide on the band; the voice names the source and gives its qualification, and the '
+             'whole line runs word for word in the video’s description, in its transcript and on the chart’s page.'],
     'why': 'A figure without its source is a claim a viewer cannot check, and a video offers no page to scroll to. A '
            'viewer who pauses on the chart finds where its figures come from on the same frame.',
     'basis': 'Rules 13.6, 14.141 and 16.10; EBU R 95; WCAG 2.2 success criterion 1.2.5',
-    'specs': [('Chart', 'The chart kit’s own drawing, nothing redrawn; no title, measure line or notes on screen'),
+    'specs': [('Chart', 'The chart kit’s own drawing, nothing redrawn; the video’s question above it on a wide frame, at 48 px on '
+                        'one line; no measure line or notes on screen'),
               ('Landscape', 'Laid out at 800 by 450 px and drawn 2.4 times: the chart 720 px wide on the layout, 1,728 px '
                             'exported, from x 96; its smallest word 31.2 px, 6.3 px on an upright 390 px phone, so post '
                             'the upright cut wherever a phone is the likely screen'),   # Apply 1, FE7-17: 31.2 x 390 / 1,920
@@ -1525,10 +1585,15 @@ R['23.13'] = {
               ('Vertical', 'Laid out at 468 by 832 px and drawn 2.31 times: the chart 286 px wide on the layout, 660 px '
                            'exported, from x 120; its smallest word 30 px, 10.8 px on a 390 px phone'),
               ('Source line', 'Landscape: the whole line, all six parts of Rule 13.6, under the chart. Upright: a short line '
-                              'on the band with four of them, the publisher, the table, the period and the qualification; '
-                              'the voice names the source, and the whole line runs in the video’s description, its '
+                              'on the band with three of them, the publisher, the table and the period, on three lines; '
+                              'the voice names the source and gives its qualification, and the whole line runs in the video’s description, its '
                               'transcript and the chart’s page'),
-              ('Voice', 'Reads each figure, what it measures and whose source it is (Rule 16.12)')],
+              ('Voice', 'Reads each figure, what it measures and whose source it is (Rule 16.12)'),
+              ('A reported change', 'The later dot slides over 10 frames with the standard easing, and its line draws behind it'),
+              ('No reported change', 'The later dot lands over 6 frames with the enter easing'),
+              ('Labels', 'A row’s figure and its label land one frame after its dot'),
+              ('Order', 'The voice’s order'),
+              ('Description', 'Opens with the question, then the finding in one sentence')],
     'builders': ['Pause the cut on each chart frame at a phone’s width and read the source line.',
                  'To make the frames for another video, follow the application kit’s README, <code>work/build/app-kit/README.md</code>, section “Video '
                  'frames, captions and a transcript”, which gives the video its own words and chart.'],
@@ -1547,22 +1612,24 @@ R['23.13'] = {
                         'it cannot tell where its figures come from.'),
     'failure_alt': ('A wide frame with chart S04 drawn across it, L8 at the top right and the captions on a Charcoal band '
                     'at the foot, and no source line anywhere.'),
-    'fail_caption': 'Citizens 18 to 24 reported voting',
+    # Apply 2 (the editor's M47): the wide list's cue at 0:08, both lines; the plate draws the frame as the kit now does
+    'fail_caption': 'Citizens 18 to 24',
+    'fail_caption_2': f'reported voting at {_Y24} percent,',
     'fail_chart': 'Chart S04, drawn by the chart kit',
 }
 R['23.14'] = {
     'title': 'Name the host once, on a plate of its own, clear of the captions.',
-    'rule': ['The first time Dustin appears on camera, set “Dustin Cathcart, Founder and Editor” on an opaque Newsprint '
-             'plate with a 1 px Charcoal edge, his name in Inter 600 and his title in Inter 400, above the caption zone and '
+    'rule': [f'The first time Dustin appears on camera, set “{_PLATE}” on an opaque Newsprint '
+             'plate with a 1 px Charcoal edge, his name in Inter 600 and his title and our name in Inter 400, above the caption zone and '
              'clear of YouTube’s watermark. Over footage, fit the captions’ Charcoal band to their lines, so the picture '
              'around them stays in view.'],
     'why': 'Words set on the footage itself would change contrast with every shot, and a plate in the caption zone sits '
            'under the player’s captions. A viewer meets the host’s name and role once, where nothing covers them.',
     'basis': 'Rule 16.10; WCAG 2.2 success criteria 1.2.2 and 1.4.3',
-    'specs': [('Words', '“Dustin Cathcart, Founder and Editor”, exactly'),
+    'specs': [('Words', f'“{_PLATE}”, exactly'),
               ('Plate', 'Newsprint, opaque, with a 1 px Charcoal edge, padded 24 by 32 px exported'),
               ('Type', 'The name in Inter 600 and the title in Inter 400, Charcoal: 48 px landscape, 37.5 px vertical'),
-              ('Place', 'Landscape: x 96, its foot at y 800; vertical: x 120, its foot at y 1,080, broken after the comma'),
+              ('Place', 'Landscape: x 96, its foot at y 800; vertical: its words at x 120, on the captions’ own edge, its foot at y 1,080, broken after each comma'),
               ('Captions over footage', 'On a Charcoal band as wide as the longer line plus 48 px'),
               ('Until we film', 'A frame that says Placeholder holds the camera’s place (Rule 16.8)')],
     'builders': ['Pause on the host’s first shot and check that the captions and the watermark leave the plate whole.'],
@@ -1570,13 +1637,12 @@ R['23.14'] = {
                         'Newsprint above the captions.' + ' The video is not yet made, so its script is Illustrative.'),
     'correct_alt': ('Two video frames, each filled by a placeholder with crop marks that reads Placeholder and Dustin '
                     'Cathcart on camera, from the chest up; L8 at the top right of the wide one; a Newsprint name plate '
-                    'reading Dustin '
-                    'Cathcart, Founder and Editor; and captions on a fitted Charcoal band.'),
+                    f'reading {_PLATE}; and captions on a fitted Charcoal band.'),
     'failure_caption': ('<strong>Fails Rule 23.14.</strong> The name plate sits in the caption zone, and the player’s '
                         'captions cover the host’s title.'),
     'failure_alt': 'A host frame whose name plate sits at the foot, half covered by a line of captions.',
-    'fail_name': 'Dustin Cathcart, Founder and Editor',
-    'fail_caption': 'The Census Bureau asks a sample',
+    'fail_name': _PLATE,
+    'fail_caption': 'The Census Bureau asks',
     'fail_placeholder': 'Placeholder: Dustin Cathcart on camera',
 }
 
@@ -1617,7 +1683,7 @@ R['23.16'] = {
     'rule': ['Set the video’s question on the thumbnail, the picture YouTube shows for a video in its lists, and nothing '
              'else, in the section style’s face at 216.6 px on a 1,920 by '
              '1,080 px layout, exported at 3,840 by 2,160 px, inside the safe area and out of the lower right corner, where '
-             'YouTube prints the video’s length. Lay a Charcoal band across its foot. Use the same question as the video’s '
+             'YouTube prints the video’s length. Lay a Charcoal band across its foot, with our wordmark at its left. Use the same question as the video’s '
              'title, so the words beside the thumbnail say what it says, and leave charts and figures off it.'],
     'why': 'YouTube gives a thumbnail no alt text and prints the title beside it, so a word on the picture that the title '
            'lacks never reaches a screen reader. In a list YouTube draws the thumbnail at a fraction of its width, where no '
@@ -1627,16 +1693,17 @@ R['23.16'] = {
     'specs': [('File', '3,840 by 2,160 px from a 1,920 by 1,080 px layout; 50 MB or less'),
               ('Question', 'The section style’s face at 216.6 px on the layout, balanced, three lines at most, its last line '
                            'ending at y 776'),
-              ('Band', 'Charcoal, y 864 to 1,080, carrying nothing'),
+              ('Band', 'Charcoal, y 832 to 1,080, with the wordmark at its left from x 96, its capitals 80 px tall and the '
+                       'mark 783 px wide, so a 390 px phone draws it at L1’s minimum or more'),
               ('Kept clear', 'The lower right 384 by 216 px on the 1,920 by 1,080 layout, where YouTube prints the length, '
                              'our estimate'),
               ('Title', 'The same question, 100 characters or fewer'),
-              ('Left off', 'Any chart, figure, L8 or wordmark; YouTube prints our avatar and name beside every thumbnail')],
+              ('Left off', 'Any chart or figure')],
     'builders': ['Look at the thumbnail at 360 px wide, the width a phone’s feed gives it, beside its title.'],
     'correct_caption': 'The thumbnail at true size, and at 360 px in a phone’s feed with YouTube’s title and channel line '
                        'under it.',
-    'correct_alt': ('A Newsprint thumbnail with the question ' + _Q + ' in large type over a Charcoal band, and the same '
-                    'thumbnail small in a phone’s feed above the video’s title and our channel’s name.'),
+    'correct_alt': ('A Newsprint thumbnail with the question ' + _Q + ' in large type over a Charcoal band that holds our '
+                    'wordmark, and the same thumbnail small in a phone’s feed above the video’s title and our channel’s name.'),
     'failure_caption': ('<strong>Fails Rule 23.16.</strong> The thumbnail carries a figure and its source line, which a '
                         'phone’s feed draws at about 2 px, and the title beside it says neither.'),
     'failure_alt': 'A thumbnail with a large figure and a line of tiny type under it, shown at a phone feed’s width.',
@@ -1720,8 +1787,8 @@ R['23.19'] = {
               ('Sign-off', 'The 96 px lockmark at x 684, y 1,164, clear of TikTok’s buttons, with our wordmark on its row at '
                            'x 120')],
     'builders': ['Read each photo alone at 390 px wide, then read the description without the photos.',
-                 'For another chart, the application kit’s README, <code>work/build/app-kit/README.md</code>, section “A photo carousel”, says how the '
-                 'photos are drawn today.'],
+                 'For another chart, follow the application kit’s README, <code>work/build/app-kit/README.md</code>, section “A photo carousel”, which names the '
+                 'content file’s keys, the command and both checks.'],
     'correct_caption': ('Five photos on homeownership for householders under 35, each at a quarter of its size, and the '
                         'chart’s photo full screen on a phone with TikTok’s buttons and caption over it.'),
     'correct_alt': ('Five tall Newsprint photos, each with its place in words: the finding as a headline, a slope chart of '
@@ -2944,8 +3011,9 @@ def _st(**k):
 def s23_11_failure():
     r = R['23.11']
     body = (f'<div class="fv"><p class="ab q" style="{_st(left=11.11, top=92, width=61.11, font_size=7.64)}">{r["fail_question"]}</p>'
-            f'<div class="bd2" style="{_st(top=104.44, height=11.11)}"><p class="ab cp" style="{_st(left=11.11, top=3.6, font_size=3.47)}">'
-            f'{r["fail_caption"]}</p></div>'
+            # Apply 2 (FE10-08): the upright caption at 47 px on a 54 px line, its two lines as the upright list breaks them
+            f'<div class="bd2" style="{_st(top=104.44, height=11.11)}"><p class="ab cp" style="{_st(left=11.11, top=0, font_size=4.352, line_height=5)}">'
+            f'{r["fail_caption"].replace(": ", ":<br>", 1)}</p></div>'
             f'<p class="pb" style="{_st(left=72.22, top=77.78, width=10, height=37.78, font_size=2)}">{r["fail_buttons"]}</p></div>')
     return _fail('s-23-11-failure', '23.11', body, [r['fail_question'], r['fail_caption'], r['fail_buttons']],
                  'the question set low on an upright frame, its last lines under the caption band and TikTok’s buttons.')
@@ -2966,14 +3034,19 @@ def s23_13_failure():
     # 720 layout px from x 40, y 22.5, L8 at the top right, the Charcoal band from y 353.3 with the cue's caption, and no
     # source line under the chart: the one fault (Rule 23.13)
     d = kit_drawing('s04', 720)
-    cap = r['fail_caption']
+    cap, cap2 = r['fail_caption'], r['fail_caption_2']
     l8 = master(L8, 40, 14.416, 'width:100%;height:auto;color:var(--oa-color-text-primary-on-newsprint);'
                 '--amp:var(--oa-color-identity-signature-on-newsprint)')
-    body = (f'<div class="fh"><div class="ks" style="position:absolute;left:5cqi;top:2.813cqi;width:90cqi;background:none">'
+    # Apply 2, B32 (FE7-06; Spec 9.1): the frame as the kit now draws it, so the missing source line stays its one fault:
+    # the video's question at 48 px from y 54, the chart 80 px lower, from y 134, and the cue's two lines
+    body = (f'<div class="fh"><p class="ab" style="{_st(left=5, top=2.813, font_size=2.5)};white-space:nowrap;line-height:1;'
+            'font-family:var(--oa-type-title-font-family);font-weight:var(--oa-type-title-font-weight);'
+            f'letter-spacing:var(--oa-type-title-letter-spacing)">{_QUESTION}</p>'
+            f'<div class="ks" style="position:absolute;left:5cqi;top:6.979cqi;width:90cqi;background:none">'
             f'{bare_svg(d["svg"])}</div><span class="ab" style="{_st(right=1.25, top=0.9375, width=5)};line-height:0">{l8}</span>'
             f'<div class="bd2" style="{_st(top=44.167, height=12.083)}"><p class="ab cp" style="{_st(left=5, width=90, bottom=6.458, font_size=2.083)};'
-            f'text-align:center;line-height:2.396cqi">{cap}</p></div></div>')
-    words = svg_words(d['svg']) + [cap]
+            f'text-align:center;line-height:2.396cqi">{cap}<br>{cap2}</p></div></div>')
+    words = [_QUESTION] + svg_words(d['svg']) + [cap, cap2]
     return spec('s-23-13-failure', css(FV + KS) + f'<style>{d["css"]}</style><div class="w">{body}</div>', '23.13',
                 kit_fail_alt(r['failure_alt'], words), exempt=['scale', 'size'], readable=False, kit_inputs=kit_inputs_of('s04'),
                 notes=_CQI + 'the kit’s wide chart frame with S04 drawn by the chart kit (CD-M8), L8 and the caption band, '
@@ -2984,7 +3057,8 @@ def s23_14_failure():
     r = R['23.14']
     body = (f'<div class="fh"><div class="dsh" style="{_st(left=1.25, top=1.25, width=97.5, height=53.75)}"></div>'
             f'<p class="ab dim" style="{_st(left=5, top=2.81, font_size=2.08)}">{r["fail_placeholder"]}</p>'
-            f'<p class="pb" style="{_st(left=5, top=44.5, width=48, height=5.2, font_size=2.5)}">{r["fail_name"]}</p>'
+            # Apply 2, B06 (FE12-10; Spec 7.3): the plate with our name is 1,225 px wide on the 1,920 px frame
+            f'<p class="pb" style="{_st(left=5, top=44.5, width=63.8, height=5.2, font_size=2.5)}">{r["fail_name"]}</p>'
             f'<div class="bd2" style="{_st(top=46.6, height=5)}"><p class="ab cp" style="{_st(left=20, top=0.9, font_size=2.08)}">'
             f'{r["fail_caption"]}</p></div></div>')
     return _fail('s-23-14-failure', '23.14', body, [r['fail_placeholder'], r['fail_name'], r['fail_caption']],
@@ -3111,10 +3185,11 @@ def s23_24_failure():
 EXTRA_CAPTIONS = {
     'label': 'The caption files and the transcript',
     'caption': ('A caption file holds the video’s words as timed lines, called cues, in WebVTT or SubRip (Rule 16.11), and '
-                'the transcript holds every word on one page (Rule 16.12). Here are the cues as the WebVTT file sets them, '
-                'one list for both shapes, each line 34 characters or fewer, with lines that open the four caption files '
-                'and the transcript. The video is not yet made, so its script is Illustrative.'),
-    'alt': ('A table of the video’s caption cues, each with its start, its end and its words, and five lines that open the '
+                'the transcript holds every word on one page (Rule 16.12). Here are the wide cut’s cues as its WebVTT file '
+                'sets them, each line 42 characters or fewer, with lines that open the four caption files and the '
+                'transcript. The upright cut has a list of its own, with lines of 26 characters or fewer. The video is not '
+                'yet made, so its script is Illustrative.'),
+    'alt': ('A table of the wide video’s caption cues, each with its start, its end and its words, and five lines that open the '
             'four caption files and the transcript.'),
     'head': ['From', 'To', 'Words'],
     'file_line': 'Open the caption file for the {cut} video, {fmt}',

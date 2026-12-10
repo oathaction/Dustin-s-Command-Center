@@ -13,6 +13,8 @@
 // ("page", "masthead" or "footer"), guide, widths [{w, vh, platform}], views [C4 keys: "1440-light", "390-light-screen",
 // "390-light-open"], export_name, export_date (YYYYMMDD, PR-S2), words_file (PR-M2: a file holding the generator's entry
 // shape for this page, with "site" or without it), charts {id: [desk, phone]}, plate_head, plate_line.
+// Apply 2 (B09): calendar_name and new_export_date, for a page whose words carry a calendar file ("calendar"): the file is
+// written beside the page as <new_export_date>_<calendar_name>.ics, a new export that keeps the day it was first made.
 import fs from 'fs';
 import path from 'path';
 import { spawnSync } from 'child_process';
