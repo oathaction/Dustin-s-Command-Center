@@ -318,93 +318,87 @@ O_SCRIPT = r"""
 (function () {
 var S = document.currentScript && document.currentScript.closest('[data-specimen]');
 if (!S) return;
-var THEME = __THEME__, ROLES = __ROLES__;
-var el = function (tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; return x; };
-var M = S.querySelector('.c26o-m'), MT = M.lastChild, A = S.querySelector('.c26o-a'), rows = [A.firstChild], timer;
-// Copy's own line, under the answer: its look for a result or a refusal, then its words (Rule 18.13)
-var say = function (on, err) {
-  MT.textContent = ''; M.className = 'c26o-m' + (on ? ' is-on' : '') + (err ? ' is-error' : '');
-  M.querySelector('.c26o-ok').toggleAttribute('hidden', !on || err); M.querySelector('.c26o-er').toggleAttribute('hidden', !err);
-  if (err) { M.setAttribute('data-red', 'working'); M.setAttribute('data-red-job', 'error'); } else { M.removeAttribute('data-red'); M.removeAttribute('data-red-job'); }
-  return MT;
+var THEME = __THEME__, ROLES = __ROLES__, M = S.querySelector('.c26o-m'), A = S.querySelector('.c26o-a'), rows = [A.firstChild], timer;
+var el = (tag, text, cls) => { var x = document.createElement(tag); x.textContent = text || ''; if (cls) x.className = cls; return x; };
+// Copy's own line, under the answer: its look (none, is-ok or is-error), then the span that takes its words
+var say = (cls, err) => {
+  M.className = 'c26o-m' + cls; M.lastChild.textContent = '';
+  ['data-red', 'data-red-job'].forEach((a, i) => err ? M.setAttribute(a, i ? 'error' : 'working') : M.removeAttribute(a));
+  return M.lastChild;
 };
-// Copy reads its own line: the short name, and the surface class that sets its ground
-A.addEventListener('click', function (ev) {
-  var b = ev.target.closest && ev.target.closest('.c26o-copy');
+// Copy reads its own line: the short name, and the surface class that sets its ground (Rule 18.13)
+A.addEventListener('click', ev => {
+  var b = ev.target.closest('.c26o-copy');
   if (!b) return;
   var cs = b.parentNode.querySelectorAll('code'), name = cs[0].textContent, on = cs[1].textContent.slice(12);
-  var done = function () { say(1).textContent = 'Copied ' + name + '. Set .oa-surface-' + on + ' on the block' + (THEME[on] ? ', or let the ' + THEME[on] + ' theme set the ground.' : '.'); };
-  var fail = function () {
-    var c = el('code', '', name), r = document.createRange(), g = window.getSelection();
-    say(1, 1).append(el('b', '', 'Error:'), ' The browser blocked copying. ', c, ' is selected: press Control and C, or Command and C.');
+  var fail = () => {
+    var c = el('code', name), r = document.createRange(), g = getSelection();
+    say(' is-error', 1).append(el('b', 'Error:'), ' The browser blocked copying. ', c, ' is selected: press Control and C, or Command and C.');
     c.tabIndex = -1; c.focus(); r.selectNodeContents(c); g.removeAllRanges(); g.addRange(r);
   };
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(name).then(done, fail); else fail();
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(name).then(() => {
+    say(' is-ok').textContent = 'Copied ' + name + '. Set .oa-surface-' + on + ' on the block' + (THEME[on] ? ', or let the ' + THEME[on] + ' theme set the ground.' : '.');
+  }, fail); else fail();
 });
-var start = function () {
-  var T = S.closest('.chapter'), sel = [].slice.call(S.querySelectorAll('select')), by = {}, role = [], comp = [];
+var start = () => {
+  var T = S.closest('.chapter'), sel = [...S.querySelectorAll('select')], by = {}, role = [], comp = [];
   T = T && T.querySelector('[data-specimen=' + __TABLE__ + ']');
   if (!T) return;
-  var uniq = function (a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); };
-  var cap = function (k) { return k ? k.charAt(0).toUpperCase() + k.slice(1).replace(/([A-Z])/g, ' $1').toLowerCase() : __NONE__; };
-  T.querySelectorAll('tbody tr').forEach(function (tr) {
-    var q = function (c) { c = tr.querySelector(c); return c ? c.textContent : ''; };
-    var t = { p: q('.tt-n').split('.'), css: q('.tt-c'), to: q('.tt-via code'), hex: q('.tt-v'), r: q('.tt-r').replace(/ on .*/, '') }, p = t.p, n = p.length - 1;
-    by[p.join('.')] = t;
-    if (!/^on[A-Z]/.test(p[n])) return;
-    t.on = p[n].slice(2);
-    // the key: role, emphasis, state. A state token's next part is its state; any other role's is its emphasis
-    if (p[1] === 'color' && ROLES.indexOf(p[2]) >= 0) { t.k = p[2] === 'state' ? [p[2], '', p[3]] : [p[2], p[3], '']; role.push(t); }
+  var uniq = a => a.filter((x, i) => a.indexOf(x) === i);
+  // a part of a name as words: dimNewsprint is Dim Newsprint, and an option's later words go in lower case
+  var words = (k, low) => { var z = k.slice(1).replace(/([A-Z])/g, ' $1'); return k.charAt(0).toUpperCase() + (low ? z.toLowerCase() : z); };
+  T.querySelectorAll('tbody tr').forEach(tr => {
+    var q = c => (c = tr.querySelector(c)) ? c.textContent : '';
+    var name = q('.tt-n'), p = name.split('.'), n = p[p.length - 1];
+    var t = by[name] = { p, n, css: q('.tt-c'), to: q('.tt-via code'), hex: q('.tt-v'), r: q('.tt-r').replace(/ on .*/, '') };
+    if (!/^on[A-Z]/.test(n)) return;
+    t.on = n.slice(2);
+    // the key is role, emphasis, state: a state token's next part is its state, and any other role's is its emphasis
+    if (p[1] === 'color' && ROLES.includes(p[2])) { t.k = p[2] === 'state' ? [p[2], '', p[3]] : [p[2], p[3], '']; role.push(t); }
     if (p[1] === 'component') { t.c = p[2]; comp.push(t); }
   });
   // a role whose names hold one such part has no emphasis to choose
-  ROLES.forEach(function (r) {
-    var mine = role.filter(function (t) { return t.k[0] === r; });
-    if (uniq(mine.map(function (t) { return t.k[1]; })).length < 2) mine.forEach(function (t) { t.k[1] = ''; });
-  });
+  ROLES.forEach(r => { var mine = role.filter(t => t.k[0] === r); if (uniq(mine.map(t => t.k[1])).length < 2) mine.forEach(t => { t.k[1] = ''; }); });
   // a component token takes the key of the token it points to
-  comp.forEach(function (t) { t.k = (by[t.to] || {}).k; });
-  var eq = function (t, n) { for (var i = 0; i < n; i++) if (t.k[i] !== sel[i + 1].value) return false; return true; };
+  comp.forEach(t => { t.k = (by[t.to] || {}).k; });
+  var eq = (t, n) => t.k && sel.slice(1, n + 1).every((s, i) => s.value === t.k[i]);
   // a select keeps its choice where the new list still offers it, and takes the first option where it does not
-  var opt = function (s, vals) {
+  var opt = (s, vals) => {
     var v = s.value; s.textContent = '';
-    vals.forEach(function (x) { s.appendChild(el('option', '', cap(x))).value = x; });
-    s.value = vals.indexOf(v) < 0 ? vals[0] : v;
+    vals.forEach(x => { s.appendChild(el('option', x ? words(x, 1) : __NONE__)).value = x; });
+    s.value = vals.includes(v) ? v : vals[0];
   };
   // the selects after the one that changed take new lists; the answer is the tokens the five hold on the chosen surface
-  var pick = function (from) {
-    var j, cs;
-    if (from < 0) { opt(sel[0], uniq(role.map(function (t) { return t.on; }))); opt(sel[1], ROLES); }
-    for (j = 2; j < 4; j++) if (j > from) opt(sel[j], uniq(role.filter(function (t) { return eq(t, j - 1); }).map(function (t) { return t.k[j - 1]; })));
-    cs = comp.filter(function (t) { return t.k && eq(t, 3); });
-    if (from < 4) opt(sel[4], [''].concat(uniq(cs.map(function (t) { return t.c; }))));
-    return (sel[4].value ? cs.filter(function (t) { return t.c === sel[4].value; }) : role.filter(function (t) { return eq(t, 3); })).filter(function (t) { return t.on === sel[0].value; });
+  var pick = from => {
+    if (from < 0) { opt(sel[0], uniq(role.map(t => t.on))); opt(sel[1], ROLES); }
+    for (var j = 2; j < 4; j++) if (j > from) opt(sel[j], uniq(role.filter(t => eq(t, j - 1)).map(t => t.k[j - 1])));
+    var cs = comp.filter(t => eq(t, 3)), c;
+    if (from < 4) opt(sel[4], [''].concat(uniq(cs.map(t => t.c))));
+    c = sel[4].value;
+    return (c ? cs.filter(t => t.c === c) : role.filter(t => eq(t, 3))).filter(t => t.on === sel[0].value);
   };
   // one line for each token, in the opening line's form: the short name, its surface class, the color and the contrast
-  var show = function (ts) {
-    rows.forEach(function (row, i) {
-      var t = ts[i], w = row.firstChild, b = row.lastChild, c, sw, hue;
-      w.textContent = t || i ? '' : __NO__; b.hidden = !t;
-      if (!t) return;
-      for (hue = t; by[hue.to]; hue = by[hue.to]);
-      c = el('span', 'c26o-c'); sw = el('span', 'c26o-sw'); sw.style.background = 'var(' + t.css + ')'; sw.setAttribute('aria-hidden', 'true');
-      hue = hue.p; n = hue[hue.length - 1];
-      c.append(sw, /^(palette|derived)$/.test(hue[2]) ? n.charAt(0).toUpperCase() + n.slice(1).replace(/([A-Z])/g, ' $1') : t.hex);
-      n = t.css.replace(/-on-\w+$/, '');
-      w.append(__LEAD__, el('code', '', n), __INSIDE__, el('code', '', '.oa-surface-' + t.on.toLowerCase()), ', ', c, t.r ? ', ' + t.r : '');
-      b.lastChild.textContent = ' ' + n;
-    });
-  };
-  var n;
+  var show = ts => rows.forEach((row, i) => {
+    var t = ts[i], w = row.firstChild, b = row.lastChild, h = t, n, c;
+    w.textContent = t || i ? '' : __NO__; b.hidden = !t;
+    if (!t) return;
+    while (by[h.to]) h = by[h.to];
+    n = t.css.replace(/-on-\w+$/, '');
+    c = el('span', '', 'c26o-c'); c.append(el('span', '', 'c26o-sw'), /^(palette|derived)$/.test(h.p[2]) ? words(h.n) : t.hex);
+    c.firstChild.style.background = 'var(' + t.css + ')'; c.firstChild.setAttribute('aria-hidden', 'true');
+    w.append(__LEAD__, el('code', n), __INSIDE__, el('code', '.oa-surface-' + t.on.toLowerCase()), ', ', c, t.r ? ', ' + t.r : '');
+    b.lastChild.textContent = ' ' + n;
+  });
   pick(-1);
   S.querySelector('.c26o-t').textContent = __HEAD__;
-  S.addEventListener('change', function (ev) {
+  S.addEventListener('change', ev => {
     var ts = pick(sel.indexOf(ev.target)), d = S.previousElementSibling, row;
     // a new line stands empty for the pause, so a screen reader knows it before its words arrive (R11, item 5)
     while (rows.length < ts.length) { row = rows[0].cloneNode(true); row.firstChild.textContent = ''; row.lastChild.hidden = true; rows.push(A.appendChild(row)); }
-    say();
+    say('');
+    // the plate's hidden description gave the opening example, which no longer stands
     if (d && d.id === S.getAttribute('aria-describedby')) d.textContent = __HEAD__;
-    clearTimeout(timer); timer = setTimeout(function () { show(ts); }, 500);
+    clearTimeout(timer); timer = setTimeout(() => show(ts), 500);
   });
 };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
@@ -456,17 +450,18 @@ def specimens():
              ".c26o-copy{flex:none;box-sizing:border-box;min-height:var(--oa-size-target-touch);padding:0 calc(var(--oa-space-200) - 1px);"
              "border:var(--oa-border-width-hairline) solid var(--oa-color-border-strong);background:transparent;color:var(--oa-color-text-primary);font:var(--oa-type-ui);cursor:pointer}"
              ".c26o-copy:hover{border-width:var(--oa-border-width-rule);padding:0 calc(var(--oa-space-200) - 2px);text-decoration:underline}"
-             ".c26o .c26o-m{font:var(--oa-type-caption);color:var(--oa-color-text-secondary)}.c26o .c26o-m.is-on{margin-top:var(--oa-space-100)}"
-             ".c26o-mk{width:var(--oa-size-icon-small);height:var(--oa-size-icon-small);margin-right:.4em;vertical-align:-.2em}.c26o-ok{color:var(--oa-color-state-success-mark)}"
-             ".c26o .c26o-m.is-error{color:var(--oa-color-state-error-text);background:var(--oa-color-state-error-band);"
+             ".c26o .c26o-m{font:var(--oa-type-caption);color:var(--oa-color-text-secondary)}.c26o .is-ok,.c26o .is-error{margin-top:var(--oa-space-100)}"
+             ".c26o-mk{display:none;width:var(--oa-size-icon-small);height:var(--oa-size-icon-small);margin-right:.4em;vertical-align:-.2em}"
+             ".is-ok .c26o-ok,.is-error .c26o-er{display:inline}.c26o-ok{color:var(--oa-color-state-success-mark)}"
+             ".c26o .is-error{color:var(--oa-color-state-error-text);background:var(--oa-color-state-error-band);"
              "border-left:var(--oa-border-width-bar) solid var(--oa-color-state-error-bar);padding:var(--oa-space-100) var(--oa-space-150)}"
              "@media (forced-colors:active){.c26o-sel,.c26o-copy{border-color:ButtonText}}")
     known = set(re.findall(r"(--oa-[a-z0-9-]+)\s*:", _tt.TOKENS_CSS.read_text()))
     assert not set(re.findall(r"var\((--oa-[a-z0-9-]+)\)", o_css)) - known, sorted(set(re.findall(r"var\((--oa-[a-z0-9-]+)\)", o_css)) - known)
     chev = ('<svg class="c26o-ch" viewBox="0 0 16 16" aria-hidden="true" focusable="false" data-icon="U-chevron" data-icon-family="utility">'
             '<use href="#oa-sym-u-chevron-16px"/></svg>')
-    mark = lambda cls, name: (f'<svg class="c26o-mk {cls}" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" data-icon="U-{name}" '
-                              f'data-icon-family="utility" hidden><use href="#oa-sym-u-{name}-16px"/></svg>')
+    mark = lambda cls, name: (f'<svg class="c26o-mk {cls}" viewBox="0 0 16 16" aria-hidden="true" focusable="false" data-icon="U-{name}" '
+                              f'data-icon-family="utility"><use href="#oa-sym-u-{name}-16px"/></svg>')
     o_fields = "".join(
         f'<li><label class="c26o-k" for="c26o-{i}"><span class="c26o-n">{i}</span> {k}</label><span class="c26o-f">'
         f'<select class="c26o-sel" id="c26o-{i}"><option value="{e(v)}">{e(o_words(v))}</option></select>{chev}</span></li>'
