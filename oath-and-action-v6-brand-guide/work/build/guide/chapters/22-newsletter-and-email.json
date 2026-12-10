@@ -469,7 +469,7 @@
       "id": "22.7",
       "title": "Keep the share image’s words inside the centered square that each crop in Substack’s lists keeps.",
       "rule": [
-        "Set the kicker and the post’s title inside the centered 630 by 630 px square of the 1,200 by 630 px share image, with the wordmark and the 96 px sign-off on a Charcoal foot band. Leave the focal point at the center. Substack cuts the picture to a square, a 16:9 and a 3:2 for its own lists, and each keeps that square whole.",
+        "Set the kicker and the post’s title, or a shorter form of it that names the same subject, inside the centered 630 by 630 px square of the 1,200 by 630 px share image, with the wordmark and the 96 px sign-off on a Charcoal foot band. Leave the focal point at the center. Substack cuts the picture to a square, a 16:9 and a 3:2 for its own lists, and each keeps that square whole.",
         "Set this card as every post’s share image. A chart never takes its place, since no crop would keep the chart with its source line."
       ],
       "tokens": [
@@ -507,7 +507,7 @@
         },
         {
           "label": "Headline",
-          "value": "The post’s title in the section style at 80 px, three lines at most; a hinge headline breaks at B, each phrase whole, B with its keyline on Newsprint"
+          "value": "The post’s title, or a shorter form that names the same subject, in the section style at 80 px, three lines at most; a hinge headline breaks at B, each phrase whole, B with its keyline on Newsprint"
         },
         {
           "label": "Foot band",

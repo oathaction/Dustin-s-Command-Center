@@ -80,14 +80,19 @@ function page_words(W, id, page) {
 const kick = (k) => (Array.isArray(k) ? k : [k, null]);
 
 // ---------------------------------------------------------------------------------------------------------------- style
-// Rule 18.8's disclosure as the home page's cards draw it (details and summary), from chapter 18's own file
-const DISCLOSURE_CSS = () => set_rules('disclosure', ['oa-disclosure', 'oa-disclosure-summary', 'oa-disclosure-label', 'oa-disclosure-chevron', 'oa-disclosure-body']);
+// Rule 18.8's disclosure as the home page's cards draw it (details and summary), from chapter 18's own file. Its classes
+// take the website's own prefix (ws-disclosure for oa-disclosure): the atlas pages' style carries chapter 18's rules under
+// their own names, and the guide's build warns when one type's style reaches another type's plate (PR-1)
+const DISCLOSURE = ['oa-disclosure', 'oa-disclosure-summary', 'oa-disclosure-label', 'oa-disclosure-chevron', 'oa-disclosure-body'];
+const DISCLOSURE_CSS = (part) => set_rules('disclosure', DISCLOSURE, 'ws-disclosure', part);
 // Apply 2 (B09): Rule 18.14's download and Rule 18.13's copy button on the Act page, from chapter 18's own files. What a
 // frame draws rides with the plates' style; what only a press shows (the status line, its marks, the field a blocked copy
 // leaves) rides with the working page alone
-const AIDS_CSS = () => set_rules('download', ['oa-download-row', 'oa-download', 'oa-download-label', 'oa-download-icon'])
-  + '\n' + set_rules('copy', ['oa-copy', 'oa-copy-button', 'oa-copy-icon', 'oa-copy-vh']);
-const AIDS_PAGE_CSS = () => set_rules('copy', ['oa-copy-status', 'oa-copy-words', 'oa-copy-mark', 'oa-copy-mark--ok', 'oa-copy-fallback']);
+const DOWNLOAD = ['oa-download-row', 'oa-download', 'oa-download-label', 'oa-download-icon'];
+const COPY = ['oa-copy', 'oa-copy-button', 'oa-copy-icon', 'oa-copy-vh'];
+const AIDS_CSS = () => set_rules('download', DOWNLOAD, null, 'still') + '\n' + set_rules('copy', COPY, null, 'still');
+const AIDS_PAGE_CSS = () => set_rules('download', DOWNLOAD, null, 'live') + '\n' + set_rules('copy', COPY, null, 'live') + '\n'
+  + set_rules('copy', ['oa-copy-status', 'oa-copy-words', 'oa-copy-mark', 'oa-copy-mark--ok', 'oa-copy-fallback']);
 const g = (k) => `--c:var(--oa-layout-grid-${k}-columns);--g:var(--oa-layout-grid-${k}-gutter);--m:var(--oa-layout-grid-${k}-margin)`;
 const at = (em, body) => `@container ws (min-width: ${em}em){${body}}`;
 // W2 (the accessibility lead's walk): a rule for the dark page, chosen or by the device, keyed as tokens.css keys the dark
@@ -245,9 +250,6 @@ ${at(BP.wide, '.ws-promise{margin-bottom:24px !important}.ws-now-w{display:none}
 .ws-cell-a{display:flex;align-items:center;gap:12px;min-height:48px;text-decoration:none}
 .ws-cell-a::after{content:"";position:absolute;inset:0}
 .ws-cell-a svg{flex:none;color:var(--oa-color-text-primary)}
-.ws-cell-a:hover span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
-.ws .ws-cell-a:focus-visible{outline:none}
-.ws-cell-a:focus-visible::after{outline:var(--oa-border-width-focus-ring) solid var(--oa-color-focus-ring-on-charcoal);outline-offset:-4px}
 .ws-cell .ws-cell-l{grid-column:1/-1;grid-row:2;color:var(--oa-color-text-primary);text-wrap:balance;margin:-10px 0 0 60px}
 /* the arrow to the next pillar: straight after the word, 12 px from it, centered on the word's line box and pointing
    down, wherever the next cell stands under this one; on the seam between two cells that stand side by side, where it
@@ -300,7 +302,7 @@ ${at(BP.wide, `.ws-home>.ws-sec{grid-column:span 3}
    label's line box */
 .ws-card>.ws-trk-w{margin-top:0 !important}
 .ws-card>.ws-trk-w:not([open]){margin-bottom:-10px}
-.ws .ws-trk-w>.oa-disclosure-summary{display:inline-flex;width:auto;border-top:0;justify-content:flex-start}
+.ws .ws-trk-w>.ws-disclosure-summary{display:inline-flex;width:auto;border-top:0;justify-content:flex-start}
 .ws .ws-trk-w ol{margin:0;padding-left:1.4em}
 .ws .ws-trk-w ol+p{margin-top:8px !important}
 /* Apply 2 (FE10-05; R9): a drawing that sets its own color keeps it under forced colors, where its Charcoal panel is the
@@ -491,14 +493,24 @@ const AIDS_OWN_CSS = `
 /* Apply 2 (B09; the design director's Spec 6.3): the calendar download under an ask's address, drawn quiet on its panel,
    so the red ask stays the panel's one filled control: no fill and no edge, its words in the panel's ink, underlined */
 .ws .oa-download-row{margin:8px 0 0}
-.ws .oa-download,.ws .oa-download[href]:hover{background:transparent;border-color:transparent;padding-inline:0;color:var(--oa-color-text-primary);text-decoration:none}
+.ws .oa-download{background:transparent;border-color:transparent;padding-inline:0;color:var(--oa-color-text-primary);text-decoration:none}
 .ws .oa-download-label{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
-.ws .oa-download:hover .oa-download-label{text-decoration-thickness:2px}
 /* Spec 6.4: the mailing address on its own lines, set apart from the running text by the rule "In short" takes, with
    Rule 18.13's button 12 px under it */
 .ws .ws-mailbox{margin-top:16px;max-width:var(--oa-layout-measure-body-ideal)}
 .ws .ws-post{margin:0 0 12px !important}
 .ws .ws-mailbox+.ws-p{margin-top:16px !important}
+`;
+// Apply 2: what only a pointer or a key shows on the parts this pass adds, for the working page alone (export_css): a
+// guide frame is a picture and never draws a hover or a focus, so its style in the guide's head goes without these.
+// The pillar cell: hover underlines the word (Rule 17.9); focus draws Rule 17.9's ring on the cell's edge, 4 px inside it
+// (R3.5, Spec 2.3). The calendar download: hover thickens its underline and takes no fill (Spec 6.3)
+const LIVE_CSS = `
+.ws-cell-a:hover span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+.ws .ws-cell-a:focus-visible{outline:none}
+.ws-cell-a:focus-visible::after{outline:var(--oa-border-width-focus-ring) solid var(--oa-color-focus-ring-on-charcoal);outline-offset:-4px}
+.ws .oa-download[href]:hover{background:transparent;border-color:transparent;text-decoration:none}
+.ws .oa-download:hover .oa-download-label{text-decoration-thickness:2px}
 `;
 // Apply 2 (FE6-12; the accessibility lead's R8): the working page on paper. Hidden: the skip link, the parts' navigation,
 // Menu and its dialog, the footer's lists with the theme switch, the copy button and its status line, the calendar
@@ -646,15 +658,23 @@ function paragraph(b) {
 // a figure for one frame: the chart kit's figure with its ids suffixed for the frame, and only the drawing its column shows
 // (R4: the kit's lean switch shows the phone drawing in a figure under 480 px); col_w null keeps both (the export)
 function figure(fig, pid, col_w) {
+  const sid = pid.replace(/-(light|dark)(?=-|$)/, '');   // the frame's name without its theme (see the pattern's name, below)
   let h = fig.html.replace(/id="oac-[a-z0-9-]+/g, (m) => m + '-' + pid)
     .replace(/(aria-(?:labelledby|describedby|controls)=")([^"]+)"/g, (m, a, v) => a + v.split(' ').map((x) => (x.startsWith('oac-') ? x + '-' + pid : x)).join(' ') + '"')
     .replace(/href="#(oac-[a-z0-9-]+)"/g, `href="#$1-${pid}"`)
     // Apply 2 (FE10-06): a paint that points at a pattern by url(#id) follows its id, so S10's hatch for "Contested" draws
     .replace(/url\(#(oac-[a-z0-9-]+)\)/g, `url(#$1-${pid})`)
     // and each drawing keeps its pattern under its own name: a page captured at one width draws the desk and the phone
-    // drawing at that width, with one id in both, and a paint would then find the first, which a phone hides
+    // drawing at that width, with one id in both, and a paint would then find the first, which a phone hides. The name
+    // leaves the frame's theme out: a width's light and dark frames hold one drawing, word for word, and the guide's
+    // build places such a drawing once and draws its copies by <use> (C1, step 3c) only while the copies read the same,
+    // so the pattern then stands once on the page under one id. With the theme in the name the home page's two dark
+    // frames carried their charts whole, 18,000 bytes each
     .replace(/<svg\b[^>]*class="oac-svg oac-(desk|phone)"[\s\S]*?<\/svg>/g, (svg, kind) => {
-      for (const id of new Set([...svg.matchAll(/url\(#([^)]+)\)/g)].map((m) => m[1]))) svg = svg.split(`id="${id}"`).join(`id="${id}-${kind}"`).split(`url(#${id})`).join(`url(#${id}-${kind})`);
+      for (const id of new Set([...svg.matchAll(/url\(#([^)]+)\)/g)].map((m) => m[1]))) {
+        const own = `${id.endsWith('-' + pid) ? id.slice(0, -pid.length) + sid : id}-${kind}`;
+        svg = svg.split(`id="${id}"`).join(`id="${own}"`).split(`url(#${id})`).join(`url(#${own})`);
+      }
       return svg;
     });
   if (col_w != null) {
@@ -677,8 +697,8 @@ function card_tracker(t, marks, w) {
 function steps_words(t, marks, label, notes) {
   if ((t.pending || []).length) return '';
   const say = t.steps.map((x) => `<li>Step ${x.n}, ${esc(x.name)}: ${esc(STEP_SAY(marks.words, ch11_state(x)))}.</li>`).join('');
-  return `<details class="oa-disclosure ws-trk-w"><summary class="oa-disclosure-summary"><span class="oa-disclosure-label">${esc(label)}</span>${set_icon('disclosure', 'oa-disclosure-chevron')}</summary>`
-    + `<div class="oa-disclosure-body"><ol>${say}</ol>${notes ? `<p>${esc(notes)}</p>` : ''}</div></details>`;
+  return `<details class="ws-disclosure ws-trk-w"><summary class="ws-disclosure-summary"><span class="ws-disclosure-label">${esc(label)}</span>${set_icon('disclosure', 'oa-disclosure-chevron', 'ws-disclosure')}</summary>`
+    + `<div class="ws-disclosure-body"><ol>${say}</ol>${notes ? `<p>${esc(notes)}</p>` : ''}</div></details>`;
 }
 
 function home_main(A, figs, pid, cols, marks, w) {
@@ -1005,10 +1025,10 @@ export async function render(spec) {
     // Apply 2 (FE1-04, FE6-06): how many end marks the page's words ask for; the kit counts the ones a reader sees
     end_marks: (spec.part || 'page') === 'page' ? (pw.sections || []).flatMap((s) => s.blocks || []).filter((b) => b.end_mark).length : null,
     // chapter 11's mark style (MARK_CSS), each selector held inside a website page, with the marks' colors on their holders
-    css: site_css() + '\n' + masthead_css() + '\n' + switch_css() + '\n' + DISCLOSURE_CSS() + '\n' + AIDS_CSS() + '\n' + AIDS_OWN_CSS + '\n'
+    css: site_css() + '\n' + masthead_css() + '\n' + switch_css() + '\n' + DISCLOSURE_CSS('still') + '\n' + AIDS_CSS() + '\n' + AIDS_OWN_CSS + '\n'
       + (marks.css ? marks.css.replace(/\.mk\b/g, '.ws .mk') + `.ws-trk,.ws-steps{${MARK_VARS}}` : ''),
     // the guide shell's 1x and 2x icon switch (DR-179), which the guide's page already carries and an export page needs
-    export_css: res_switch_css() + '\n' + AIDS_PAGE_CSS() + PRINT_CSS,
+    export_css: res_switch_css() + '\n' + DISCLOSURE_CSS('live') + '\n' + AIDS_PAGE_CSS() + '\n' + LIVE_CSS + PRINT_CSS,
     kit_css, figs, sprite: sprite([...new Set(syms)]),
     body, widths: spec.widths, views: spec.views, files,
     scripts: { head: switch_head_js(), tail: [masthead_js(), switch_js(), close_on_widen_js(NAV_BP), ...((pw.comment || {}).mail_lines ? [copy_js()] : []), PRINT_JS].join('\n') },

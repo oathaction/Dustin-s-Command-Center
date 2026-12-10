@@ -59,12 +59,16 @@ export function masthead({ pid, parts, home, sw }) {
 // Apply 2 (B02, B09): the rules of a chapter 18 code set that a page uses, read from the set's own file and never copied.
 // A selector stays when every class of the set it names is one the page draws (keep: the classes, without their dot); a
 // rule stays with the selectors that stay, and an @media block with the rules that stay. The set's specimen frame, its
-// labels and the forms the page does not draw are left in chapter 18.
-export function set_rules(name, keep) {
+// labels and the forms the page does not draw are left in chapter 18. rename gives the kept classes the page's own prefix.
+// part: 'still' keeps the selectors a picture can show; 'live' keeps the ones only a pointer, a key or a script brings
+// (hover, focus, a marker a browser draws, a disabled or hidden state), which a guide frame, a picture, never needs
+const LIVE = /:hover|:focus|:active|::-webkit-details-marker|\[aria-disabled|\[hidden\]/;
+export function set_rules(name, keep, rename = null, part = 'all') {
   const css = read(`c-18-${name}.css`).replace(/\/\*[\s\S]*?\*\//g, '');
   const kept = new Set(keep);
   const own = new RegExp(`\\.(oa-${name}[a-z0-9-]*)`, 'g');
-  const stays = (sel) => { const cs = [...sel.matchAll(own)].map((m) => m[1]); return cs.length > 0 && cs.every((c) => kept.has(c)); };
+  const stays = (sel) => { const cs = [...sel.matchAll(own)].map((m) => m[1]);
+    return cs.length > 0 && cs.every((c) => kept.has(c)) && (part === 'all' || (part === 'live') === LIVE.test(sel)); };
   const walk = (text) => {
     const out = [];
     let i = 0;
@@ -83,14 +87,16 @@ export function set_rules(name, keep) {
     return out.join('\n');
   };
   const got = walk(css);
-  for (const c of kept) if (!got.includes('.' + c)) throw new Error(`chapter 18's set ${name} has no rule for .${c}`);
-  return got;
+  if (part !== 'live') for (const c of kept) if (!got.includes('.' + c)) throw new Error(`chapter 18's set ${name} has no rule for .${c}`);
+  // rename: the page's own prefix in place of the set's (oa-<name>), where a page must not carry the set's class names
+  return rename ? got.replace(new RegExp(`\\.oa-${name}(?![a-z0-9])`, 'g'), `.${rename}`).replace(new RegExp(`\\.oa-${name}-`, 'g'), `.${rename}-`) : got;
 }
 // a utility icon of a chapter 18 set, as the set draws it, by <use> of the guide's sprite (the chevron of a disclosure)
-export function set_icon(name, cls) {
+export function set_icon(name, cls, rename = null) {
   const m = read(`c-18-${name}.html`).match(new RegExp(`<svg\\s+class="${cls}"[\\s\\S]*?<\\/svg>`));
   if (!m) throw new Error(`chapter 18's set ${name} draws no svg.${cls}`);
-  return sprite_icons(m[0]).replace(/\s*\n\s*/g, ' ');
+  const svg = sprite_icons(m[0]).replace(/\s*\n\s*/g, ' ');
+  return rename ? svg.replace(`class="${cls}"`, `class="${cls.replace(`oa-${name}`, rename)}"`) : svg;
 }
 
 // Apply 2 (B09; the accessibility lead's R7): Rule 18.14's download and Rule 18.13's copy button, each as chapter 18's set

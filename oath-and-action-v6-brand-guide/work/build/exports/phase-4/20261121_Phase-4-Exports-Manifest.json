@@ -1,5 +1,5 @@
 {
- "written": "2026-12-10T16:57:42.724Z",
+ "written": "2026-12-10T17:06:48.303Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "specs": "work/research/20261121_Platform-Specifications.json",
  "files": [
@@ -787,8 +787,8 @@
    "theme": "light",
    "size": "1,440 by 900 px",
    "view": "1440-screen",
-   "alt": "A Substack post’s first window at 1440 px: the Charcoal header bar with the wordmark, Substack’s buttons as a box labeled “Substack’s buttons”, then its words: “Civic groups with paid staff, 1998 to 2023”; “The Census Bureau counted almost a quarter fewer locations of civic and social organizations with paid staff in 2023 than in 1998, and its count leaves out groups run by volunteers alone.” Then Substack’s byline as a box labeled “Substack’s byline: author, date and buttons”, and the words: “Explainer · Taking part”; “The industry codes the Census Bureau uses define civic and social organizations as groups that promote “the civic and social interests of their members”, such as alumni associations, parent-teacher associations, fraternal lodges and veterans’ membership organizations.”; “The Bureau’s County Business Patterns, its yearly count of employers, counts their locations. A location, which the Bureau calls an establishment, is one place where an organization does business with paid employees, and one organization can run several.” Under it: The bar, the wordmark and the title’s size: measured on a live Classic publication, November 28, 2026.",
-   "alt_short": "The first screen of our Substack post, “Civic groups with paid staff, 1998 to 2023”, at 1440 px.",
+   "alt": "A Substack post’s first window at 1440 px: the Charcoal header bar with the wordmark, Substack’s buttons as a box labeled “Substack’s buttons”, then its words: “Civic groups with paid staff had almost a quarter fewer locations in 2023 than in 1998”; “The Census Bureau counted 32,054 locations in 1998 and 24,698 in 2023, and its count leaves out groups run by volunteers alone.” Then Substack’s byline as a box labeled “Substack’s byline: author, date and buttons”, and the words: “Explainer · Taking part”; “The industry codes the Census Bureau uses define civic and social organizations as groups that promote “the civic and social interests of their members”, such as alumni associations, parent-teacher associations, fraternal lodges and veterans’ membership organizations.”; “The Bureau’s County Business Patterns, its yearly count of employers, counts their locations. A location, which the Bureau calls an establishment, is one place where an organization does business with paid employees, and one organization can run several.” Under it: The bar, the wordmark and the title’s size: measured on a live Classic publication, November 28, 2026.",
+   "alt_short": "The first screen of our Substack post, “Civic groups with paid staff had almost a quarter fewer locations in 2023 than in 1998”, at 1440 px.",
    "expect": {
     "width": 1440,
     "height": 900
@@ -952,7 +952,7 @@
    "platform": "email.body_width",
    "format": "html",
    "width": 600,
-   "size": "the working email, 600 px wide and fluid to 375; 19,133 bytes",
+   "size": "the working email, 600 px wide and fluid to 375; 19,120 bytes",
    "view": "file"
   },
   {
@@ -960,7 +960,7 @@
    "spec": "A29",
    "platform": "email.gmail_clip",
    "format": "html",
-   "size": "19,133 bytes, under Gmail's reported clip",
+   "size": "19,120 bytes, under Gmail's reported clip",
    "view": "file"
   },
   {
@@ -968,7 +968,7 @@
    "spec": "A29",
    "platform": "email.body_width",
    "format": "txt",
-   "size": "3,698 bytes, the plain-text part",
+   "size": "3,685 bytes, the plain-text part",
    "view": "plain-text"
   },
   {
@@ -1007,7 +1007,7 @@
    "platform": "email.phone_check",
    "format": "png",
    "theme": "light",
-   "size": "375 by 3,479 px",
+   "size": "375 by 3,448 px",
    "view": "file-375-light",
    "note": "a capture of the working file in Chromium"
   },
@@ -1017,7 +1017,7 @@
    "platform": "email.phone_check",
    "format": "png",
    "theme": "dark",
-   "size": "375 by 3,482 px",
+   "size": "375 by 3,451 px",
    "view": "file-375-dark",
    "note": "a capture of the working file in Chromium"
   },
@@ -1027,7 +1027,7 @@
    "platform": "email.phone_check",
    "format": "png",
    "theme": "light",
-   "size": "375 by 3,479 px",
+   "size": "375 by 3,448 px",
    "view": "file-375-images-off",
    "note": "a capture of the working file in Chromium"
   },

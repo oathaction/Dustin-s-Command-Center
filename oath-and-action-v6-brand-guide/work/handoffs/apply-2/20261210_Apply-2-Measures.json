@@ -177,7 +177,59 @@
   "work/build/app-kit/plates/a39.json": 44077,
   "work/build/app-kit/plates/a40.json": 74931,
   "work/build/app-kit/plates/a41.json": 30385,
-  "work/build/app-kit/plates/a43.json": 52143
+  "work/build/app-kit/plates/a43.json": 52143,
+  "work/build/guide/chapters/22-newsletter-and-email.json": 42369,
+  "work/build/guide/specimens/manifest-newsletter.json": 18275,
+  "work/build/app-kit/plates/a22.json": 31644,
+  "work/build/app-kit/plates/a23.json": 15330,
+  "work/build/app-kit/plates/a25.json": 16056,
+  "work/build/app-kit/plates/a26.json": 61523,
+  "work/build/app-kit/plates/a27.json": 17158,
+  "work/build/app-kit/plates/a28.json": 43212,
+  "work/build/app-kit/plates/a29.json": 183271,
+  "work/build/app-kit/plates/social.css": 17270,
+  "work/build/app-kit/plates/social-post.css": 0,
+  "work/build/app-kit/plates/document.css": 4591,
+  "work/build/app-kit/plates/substack.css": 7092,
+  "work/build/guide/code/c-24-report-reader.css": 15429,
+  "work/build/guide/code/c-24-report-reader.html": 4280,
+  "work/build/guide/code/c-24-report-reader.js": 14591,
+  "work/build/guide/code/c-18-report-reader.css": 9662,
+  "work/build/guide/code/c-18-report-reader.html": 5747,
+  "work/build/guide/code/c-18-report-reader.js": 2862,
+  "work/build/guide/code/c-18-report-reader.keys.json": 2949,
+  "work/build/guide/chapters/24-reports.json": 40338,
+  "work/build/guide/specimens/s-24-1-correct.html": 2335,
+  "work/build/guide/specimens/s-24-1-failure.html": 3114,
+  "work/build/guide/specimens/s-24-10-correct.html": 544,
+  "work/build/guide/specimens/s-24-10-failure.html": 2439,
+  "work/build/guide/specimens/s-24-11-correct.html": 541,
+  "work/build/guide/specimens/s-24-11-failure.html": 2118,
+  "work/build/guide/specimens/s-24-12-correct.html": 8288,
+  "work/build/guide/specimens/s-24-12-failure.html": 2082,
+  "work/build/guide/specimens/s-24-13-correct.html": 542,
+  "work/build/guide/specimens/s-24-13-failure.html": 2039,
+  "work/build/guide/specimens/s-24-2-correct.html": 565,
+  "work/build/guide/specimens/s-24-2-failure.html": 4334,
+  "work/build/guide/specimens/s-24-3-correct.html": 3595,
+  "work/build/guide/specimens/s-24-3-failure.html": 2345,
+  "work/build/guide/specimens/s-24-4-correct.html": 540,
+  "work/build/guide/specimens/s-24-4-failure.html": 2085,
+  "work/build/guide/specimens/s-24-5-correct.html": 549,
+  "work/build/guide/specimens/s-24-5-failure.html": 1974,
+  "work/build/guide/specimens/s-24-6-correct.html": 544,
+  "work/build/guide/specimens/s-24-6-failure.html": 2227,
+  "work/build/guide/specimens/s-24-7-correct.html": 544,
+  "work/build/guide/specimens/s-24-7-failure.html": 1878,
+  "work/build/guide/specimens/s-24-8-correct.html": 542,
+  "work/build/guide/specimens/s-24-8-failure.html": 2037,
+  "work/build/guide/specimens/s-24-9-correct.html": 541,
+  "work/build/guide/specimens/s-24-9-failure.html": 2017,
+  "work/build/guide/specimens/s-24-opener.html": 1119,
+  "work/build/guide/specimens/manifest-reports.json": 13118,
+  "work/build/guide/specimens/s-18-21-anatomy.html": 7697,
+  "work/build/app-kit/plates/a44.json": 406611,
+  "work/build/app-kit/plates/a03.json": 0
  },
  "rows": [
   {
@@ -924,6 +976,110 @@
      "path": "work/build/app-kit/plates/a43.json",
      "before": 47240,
      "after": 52143
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T17:08:11Z",
+   "owner": "ES",
+   "label": "FE3-16, FE3-19, FE9-07 (chapter 22: the generator's files and the kit's plates A22 to A29)",
+   "bytes": 233,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/22-newsletter-and-email.json",
+     "before": 42267,
+     "after": 42369
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-newsletter.json",
+     "before": 18244,
+     "after": 18275
+    },
+    {
+     "path": "work/build/app-kit/plates/a26.json",
+     "before": 61667,
+     "after": 61523
+    },
+    {
+     "path": "work/build/app-kit/plates/a28.json",
+     "before": 42684,
+     "after": 43212
+    },
+    {
+     "path": "work/build/app-kit/plates/a29.json",
+     "before": 183555,
+     "after": 183271
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T17:08:11Z",
+   "owner": "ES",
+   "label": "FE13-17, B06's legend, the editor's S57 (chapter 23 after its second runs; the kit's shared style files)",
+   "bytes": 2275,
+   "files": [
+    {
+     "path": "work/build/app-kit/plates/social.css",
+     "before": 15332,
+     "after": 17270
+    },
+    {
+     "path": "work/build/app-kit/plates/document.css",
+     "before": 4254,
+     "after": 4591
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T17:09:59Z",
+   "owner": "EA",
+   "label": "B38",
+   "bytes": 16161,
+   "files": [
+    {
+     "path": "work/build/guide/code/c-24-report-reader.css",
+     "before": 10961,
+     "after": 15429
+    },
+    {
+     "path": "work/build/guide/code/c-24-report-reader.html",
+     "before": 4144,
+     "after": 4280
+    },
+    {
+     "path": "work/build/guide/code/c-24-report-reader.js",
+     "before": 6053,
+     "after": 14591
+    },
+    {
+     "path": "work/build/guide/code/c-18-report-reader.css",
+     "before": 8149,
+     "after": 9662
+    },
+    {
+     "path": "work/build/guide/code/c-18-report-reader.html",
+     "before": 5301,
+     "after": 5747
+    },
+    {
+     "path": "work/build/guide/code/c-18-report-reader.js",
+     "before": 2530,
+     "after": 2862
+    },
+    {
+     "path": "work/build/guide/code/c-18-report-reader.keys.json",
+     "before": 2729,
+     "after": 2949
+    },
+    {
+     "path": "work/build/guide/chapters/24-reports.json",
+     "before": 40303,
+     "after": 40338
+    },
+    {
+     "path": "work/build/guide/specimens/s-24-opener.html",
+     "before": 646,
+     "after": 1119
     }
    ]
   }
