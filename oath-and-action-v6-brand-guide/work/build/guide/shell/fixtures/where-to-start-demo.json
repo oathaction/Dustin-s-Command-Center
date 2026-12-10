@@ -19,6 +19,12 @@
        {"text": "Find the layout chapter’s place.", "href": "#layout", "later": false},
        {"text": "Find the lockmark chapter’s place.", "href": "#lockmark", "later": false},
        {"text": "Open the Foundations part.", "href": "#part-foundations", "later": false},
-       {"text": "Read the colophon.", "href": "#colophon", "later": false}]}
+       {"text": "Read the colophon.", "href": "#colophon", "later": false}]},
+    {"id": "writer", "label": "Writing a piece", "lede": "A route for a writer, the fourth, through the demonstration’s first chapters.",
+     "steps": [
+       {"text": "Find the voice chapter’s place again.", "href": "#voice", "later": false},
+       {"text": "See the first sample rule again.", "href": "#rule-01-1", "later": false},
+       {"text": "Find the type chapter’s place again.", "href": "#type", "later": false},
+       {"text": "Read the colophon again.", "href": "#colophon", "later": false}]}
   ]
 }

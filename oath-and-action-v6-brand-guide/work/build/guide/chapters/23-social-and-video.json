@@ -853,7 +853,8 @@
         "16.10"
       ],
       "builders": [
-        "Read the end frame aloud at the cut’s pace, and time it."
+        "Read the end frame aloud at the cut’s pace, and time it.",
+        "Find a dated step in the Federal Register’s list of documents open for comment, and check its closing date on the day the piece goes out."
       ]
     },
     {
@@ -886,7 +887,7 @@
         },
         {
           "label": "Landscape",
-          "value": "Laid out at 800 by 450 px and drawn 2.4 times: the chart 720 px wide on the layout, 1,728 px exported, from x 96; its smallest word 31.2 px"
+          "value": "Laid out at 800 by 450 px and drawn 2.4 times: the chart 720 px wide on the layout, 1,728 px exported, from x 96; its smallest word 31.2 px, 6.3 px on an upright 390 px phone, so post the upright cut wherever a phone is the likely screen"
         },
         {
           "label": "Vertical",

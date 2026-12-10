@@ -491,8 +491,11 @@ def opener(book):
                    "needs. The line is the atlas build's own wire_marks; the numerals tie each part to the list (brand S1).")
     book.log("opener", "Connection L02", "D03")
     return {"specimen": "s-13-opener",
-            "caption": "Connection L02 as our systems atlas records it. Each numeral marks a part that carries its evidence, "
-                       "and the list names the rule that sets it."}
+            # Apply 1, FE3-20: the caption reads the record as one sentence before it explains the numerals. "The
+            # record" stands where the finding wrote "it", so the pronoun has its noun; the delay comes from the table.
+            "caption": "Read the record as one sentence: we have some evidence that money spent on politics can tilt policy "
+                       f"toward donors, over {DELAY['M'][1]}. Each numeral marks a part that carries that evidence, and the "
+                       "list names the rule that sets it."}
 
 
 # ===============================================================================================================
@@ -1357,7 +1360,8 @@ def rule_13_8(book):
     who = "Ruth Okafor, 71, Alder County"
     quote = "“I check each fall that my insulin is still on my plan’s list.”"
     card = lambda label: (f'<div class="card"><p class="hl">Medicare caps what Part\u00a0D enrollees pay for each covered insulin at $35 a month</p>'
-                          '<p>The cap has applied since January 2023, under the Inflation Reduction Act.</p>'
+                          # Apply 1, FE11-07: the law by its number and what it was, as H12 names every other law
+                          '<p>The cap has applied since January 2023, under Public Law 117-169, the August 2022 budget law.</p>'
                           f'<div class="blk"><p class="qs">{e(quote)}</p><p class="by">{e(who)} {label}</p></div>'
                           f'<p class="src">{e(src)}</p>')
     body = card(ill()) + "</div>"
@@ -1398,6 +1402,7 @@ def rule_13_8(book):
                                "reader, and her words sit beside a real rule with nothing to set them apart."},
         "specs": [
             {"label": "Beside the item", "value": "Illustrative, in the label style, right after the invented name, quote, place or figure", "token": "oa.type.label"},
+            {"label": "First label in a piece", "value": "In a published piece or a kit specimen, the label with its meaning, in the caption style, as in “Illustrative: we invented this example.” Later labels in the piece stay one word, and so does every label on this guide’s own plates", "token": "oa.type.caption"},
             {"label": "A chart", "value": "“Illustrative data” beside its top edge"},
             {"label": "Everything invented", "value": "One label at the head of the piece"},
             {"label": "Invented bills", "value": "Numbers from Rule 11.1’s ranges"},
@@ -1596,7 +1601,8 @@ def rule_13_11(book):
             f'{e(FAMILY_WORD[INSTR[r["instrument"]]].lower())}. {e(SHORT[r["id"]])} {chip("Rule change", r["id"])}'
             + (' <span class="flag">Source not checked</span>' if not r["verified"] else "") + "</span></li>"
             for r in items)
-        groups.append(f'<div class="blk"><p class="k">The atlas codes these rows {e(direction)}</p><ul class="evl">{lis}</ul></div>')
+        # Apply 1, B17: one form for the heading here and the keys of charts S03, S08 and S09
+        groups.append(f'<div class="blk"><p class="k">Coded {e(direction)} by the atlas</p><ul class="evl">{lis}</ul></div>')
     conns = "".join(f'<div class="st">{line_svg(LINK[c]["evidence"], STEP_W, delay=LINK[c]["delay"], sign=LINK[c]["polarity"])}'
                     f'<p>{chip("Connection", c)} “{e(LINK[c]["name"])}”. {grade_word(LINK[c]["evidence"])}.</p></div>'
                     for c in LOOP["R1"]["links"])
@@ -1617,9 +1623,9 @@ def rule_13_11(book):
                   "plate: a row’s direction describes the rule’s effect on who officials answer to and carries no judgment of the "
                   "people or parties involved. Events: the atlas’s seven repair log rows on the loop, labeled Finding, "
                   "Documented, each a filled shape for its instrument with its date, place and what it did, under headings that "
-                  "say how the atlas codes them. The atlas codes these rows toward voters: New York City’s Local Law 8 in 1988, "
+                  "say how the atlas codes them. Coded toward voters by the atlas: New York City’s Local Law 8 in 1988, "
                   "marked source not checked; New York City’s Charter Question 1 in 2018; Seattle’s Proposition 1 in 2025; "
-                  "Alaska’s Ballot Measure 1 in 2026. The atlas codes these rows away from voters: the court rulings in "
+                  "Alaska’s Ballot Measure 1 in 2026. Coded away from voters by the atlas: the court rulings in "
                   "Citizens United in 2010, McCutcheon in 2014 and NRSC in 2026. None has an arrow. Causal claims, labeled "
                   "Plausible: the loop’s three connections, drawn as arrows in the line of their grades with sign tags and "
                   "delay ticks: L01 well supported, L02 plausible, L03 well supported."),
@@ -1666,7 +1672,7 @@ def rule_13_11(book):
         "specs": [
             {"label": "Event shapes", "value": "Ballot measure, a filled square; statute or local law, a wide bar; court ruling, a tall bar; executive or agency action, a framed square"},
             {"label": "Pending", "value": "The shape in outline"},
-            {"label": "Direction", "value": "The atlas’s words, under a heading that names the atlas, such as “The atlas codes these rows toward voters”, with its coding note above the rows"},
+            {"label": "Direction", "value": "The atlas’s words, under a heading that names the atlas, such as “Coded toward voters by the atlas”, with its coding note above the rows"},
             {"label": "Left off", "value": "Arrowheads, line patterns, signs and grade words on each event"},
             {"label": "Label", "value": "The date in words, the place and what the rule did, with the row’s ID in its chip"},
             {"label": "Placement", "value": "An event’s shape sits only at the head of its row, with the figure’s key, 6 px from its word; the record square sits only before the word Documented (Rule 13.4)"},

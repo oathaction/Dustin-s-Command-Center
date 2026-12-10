@@ -676,7 +676,10 @@ def bar_chart(ctx, keyline=True):
            f'.br{{position:absolute;top:0;height:24px}}'
            f'.vl{{position:absolute;top:3px;white-space:nowrap;{ctx.ty("dataLabel")}}}'
            f'.so{{margin:12px 0 0;{ctx.ty("caption")};color:{v("oa.color.text.secondary.onNewsprint")}}}')
-    html = (f'<style>{css}</style><div class="ch"><p class="ek">Finding</p><p class="tt">{title}</p>'
+    # Apply 1, FE2-14: the month keeps its year on the drawn title's line (a no-break space), so no line starts on
+    # "2026,". The title's words stay as approved, and the alt keeps the plain space.
+    shown = title.replace('September 2026', 'September\u00a02026')
+    html = (f'<style>{css}</style><div class="ch"><p class="ek">Finding</p><p class="tt">{shown}</p>'
             f'<p class="mu">Change in payroll jobs, thousands, seasonally adjusted</p><ol>{"".join(out)}</ol>'
             f'<p class="so">{src}</p></div>')
     return html, title, rows, src, nsec

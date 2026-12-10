@@ -18,11 +18,6 @@
           "later": false
         },
         {
-          "text": "When we take a side on a measure, the piece opens with the label “Our position” and gives the strongest case against it.",
-          "href": "#rule-01-23",
-          "later": false
-        },
-        {
           "text": "The evidence grade beside a claim, from documented to hypothesis, tells you how sure that claim is.",
           "href": "#s-02-22-correct--h08",
           "later": false
@@ -38,7 +33,12 @@
           "later": false
         },
         {
-          "text": "Every piece ends on one step you can take, with its date and the way to take it.",
+          "text": "When we take a side on a measure, the piece opens with the label “Our position” and gives the strongest case against it.",
+          "href": "#rule-01-23",
+          "later": false
+        },
+        {
+          "text": "Every article, newsletter, report, video and social series ends on one step you can take and says how to take it. A single card ends on its source line and a link.",
           "href": "#rule-02-24",
           "later": false
         }
@@ -124,6 +124,48 @@
         {
           "text": "Before you call a page finished, run the checks in chapter 19 against WCAG 2.2 at level AA, the accessibility standard we build to.",
           "href": "#rule-19-7",
+          "later": false
+        }
+      ]
+    },
+    {
+      "id": "writer",
+      "label": "Writing a piece",
+      "lede": "Use this route when you write anything we publish, from a headline to a caption.",
+      "steps": [
+        {
+          "text": "Run the eleven questions in “Before you publish” on your draft.",
+          "href": "#fig-s-02-checklist",
+          "later": false
+        },
+        {
+          "text": "Write it the way you would say it to a neighbor.",
+          "href": "#rule-02-1",
+          "later": false
+        },
+        {
+          "text": "Put the label for the kind of piece above its headline.",
+          "href": "#rule-01-21",
+          "later": false
+        },
+        {
+          "text": "Match each claim’s verb to its evidence grade.",
+          "href": "#s-02-22-correct--h08",
+          "later": false
+        },
+        {
+          "text": "Write the source line in its six parts, in order.",
+          "href": "#rule-13-6",
+          "later": false
+        },
+        {
+          "text": "Set each brand line in its own place, word for word.",
+          "href": "#rule-02-23",
+          "later": false
+        },
+        {
+          "text": "Close on one next step, with its date.",
+          "href": "#rule-02-24",
           "later": false
         }
       ]

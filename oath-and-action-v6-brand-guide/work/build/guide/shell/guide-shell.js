@@ -32,7 +32,6 @@
   var current = null, currentRule = null;
   var pinnedUntil = 0;
   var pendingReturn = null;
-  var navigatingFromMenu = false;
 
   function keepInView(el, box, foot) {
     if (!el || !box) return;
@@ -74,7 +73,9 @@
     loc.forEach(function (id) { $$('[data-loc="' + id + '"]').forEach(function (a) { a.setAttribute('aria-current', 'location'); }); });
     var part = sec.getAttribute('data-part') || (sec.id === 'contents' ? 'contents' : null);
     if (part) $$('[data-part-link="' + part + '"]').forEach(function (a) { a.setAttribute('aria-current', 'location'); });
-    keepInView($('.rail [data-loc="' + sec.id + '"]'), rail, 88);   // clear of the rail's "More below" cue (CA-S8)
+    // CA-S8: clear of the rail's "More below" cue. Apply 1 (FE6-19): 160 px, up from 88, so the reader's own chapter,
+    // a two-line title included, stands whole above the cue's fade and never at the rail's bottom edge
+    keepInView($('.rail [data-loc="' + sec.id + '"]'), rail, 160);
     railMore();
   }
 
@@ -227,32 +228,27 @@
   window.addEventListener('hashchange', onHash);
 
   // Phone menu: a modal dialog with one navigation block, every part and chapter in it.
+  // Apply 1 (FE6-07): the dialog stands straight after the masthead, and a short script written right after it opens it,
+  // closes it (its button, the backdrop, a link inside) and returns focus to Menu, so Menu answers while the page is
+  // still parsing. Its listeners run before these. Here the current place takes focus as the menu opens, and a link
+  // lands as every hash does, with focus on its heading.
   if (menu && menuBtn) {
     menuBtn.addEventListener('click', function () {
-      menu.showModal();
-      menuBtn.setAttribute('aria-expanded', 'true');
+      if (!menu.open) menu.showModal();
       var cur = $('a[aria-current]', menu);
       if (cur) { keepInView(cur, menuScroll); cur.focus(); } else { $('#menuclose').focus(); }
     });
-    $('#menuclose').addEventListener('click', function () { menu.close(); });
-    menu.addEventListener('close', function () {
-      menuBtn.setAttribute('aria-expanded', 'false');
-      if (!navigatingFromMenu) menuBtn.focus();
-      navigatingFromMenu = false;
-    });
     menu.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href^="#"]');
-      if (a) {
-        e.preventDefault();
-        navigatingFromMenu = true;
-        menu.close();
-        var href = a.getAttribute('href');
-        if (location.hash === href) onHash(); else location.hash = href;
-        var t = document.getElementById(href.slice(1));
-        if (t && location.hash === href) t.scrollIntoView();
-      } else if (e.target === menu) {
-        menu.close();
-      }
+      if (!a) return;
+      e.preventDefault();
+      menu.oaNav = 1;
+      menu.oaLate = '';
+      if (menu.open) menu.close();
+      var href = a.getAttribute('href');
+      if (location.hash === href) onHash(); else location.hash = href;
+      var t = document.getElementById(href.slice(1));
+      if (t && location.hash === href) t.scrollIntoView();
     });
     window.addEventListener('resize', function () { if (menu.open && window.matchMedia('(min-width: 64em)').matches) menu.close(); });
   }
@@ -640,6 +636,12 @@
     offerFit();
     frames();
     railCover();
+    // FE6-07: a menu link pressed before its target had parsed lands now that the page is whole
+    if (menu && menu.oaLate) {
+      var late = menu.oaLate === location.hash && document.getElementById(menu.oaLate.slice(1));
+      menu.oaLate = '';
+      if (late) late.scrollIntoView();
+    }
     if (location.hash) onHash(); else setCurrent(compute());
   }
   start();

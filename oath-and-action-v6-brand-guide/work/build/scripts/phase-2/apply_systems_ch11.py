@@ -802,8 +802,10 @@ def s_marks_table(ctx):
            f'{ctx.v("oa.color.border.hairline.onNewsprint")}}}'
            f'thead th{{{T("label")};color:{ctx.v("oa.color.text.secondary.onNewsprint")};border-bottom:2px solid '
            f'{ctx.v("oa.color.border.strong.onNewsprint")}}}'
+           # Apply 1 (FE13-19): a token name stays whole on one line. Where a name is wider than the plate, the plate's
+           # own frame scrolls, as the shell's token tables do
            f'tbody th{{{T("ui")};font-weight:700;width:8.5rem}}.nw{{white-space:nowrap}}td code{{{T("dataLabel")};letter-spacing:0;'
-           f'text-transform:none;font-variant-numeric:normal}}'
+           f'text-transform:none;font-variant-numeric:normal;white-space:nowrap}}'
            f'td:nth-child(3),td:nth-child(4){{width:10rem}}'
            f'@container (max-width:40rem){{thead{{display:none}}tr{{display:block;padding:12px 0;border-bottom:1px solid '
            f'{ctx.v("oa.color.border.hairline.onNewsprint")}}}th,td,td:nth-child(3),td:nth-child(4){{display:block;width:auto;'

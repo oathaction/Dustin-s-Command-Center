@@ -43,7 +43,20 @@
  "last_seen": {
   "work/build/guide/chapters/26-tokens.json": 29314,
   "work/build/guide/specimens/manifest-tokens.json": 11166,
-  "work/build/guide/specimens/s-26-8-correct.html": 2104
+  "work/build/guide/specimens/s-26-8-correct.html": 2104,
+  "work/build/guide/specimens/s-11-marks-drawn.html": 5964,
+  "work/build/guide/specimens/s-19-criteria.html": 48004,
+  "work/build/guide/specimens/s-14-selection-guide.html": 141825,
+  "work/build/guide/specimens/s-14-selection-guide.meta.json": 960,
+  "work/build/guide/front/where-to-start.json": 6137,
+  "work/build/guide/front/edition.json": 2799,
+  "work/build/guide/chapters/13-evidence.json": 46075,
+  "work/build/guide/specimens/manifest-evidence.json": 21110,
+  "work/build/guide/specimens/s-13-11-correct.html": 10247,
+  "work/build/guide/specimens/s-13-8-correct.html": 1833,
+  "work/build/guide/specimens/s-13-8-failure.html": 2402,
+  "work/build/guide/chapters/23-social-and-video.json": 79160,
+  "work/build/guide/specimens/manifest-social.json": 36359
  },
  "rows": [
   {
@@ -61,6 +74,109 @@
      "path": "work/build/guide/specimens/s-26-8-correct.html",
      "before": 2540,
      "after": 2104
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:02:49Z",
+   "owner": "EC",
+   "label": "FE13-19",
+   "bytes": 19,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-11-marks-drawn.html",
+     "before": 5945,
+     "after": 5964
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:03:10Z",
+   "owner": "EC",
+   "label": "FE10-17",
+   "bytes": 16,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-19-criteria.html",
+     "before": 47988,
+     "after": 48004
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:04:29Z",
+   "owner": "EC",
+   "label": "FE13-02",
+   "bytes": 1431,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-14-selection-guide.html",
+     "before": 140394,
+     "after": 141825
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:07:41Z",
+   "owner": "ED",
+   "label": "FE1-18, DR-472, FE13-11, FE1-11 with FE12-11, FE13-01: the two front files",
+   "bytes": 1988,
+   "files": [
+    {
+     "path": "work/build/guide/front/where-to-start.json",
+     "before": 4783,
+     "after": 6137
+    },
+    {
+     "path": "work/build/guide/front/edition.json",
+     "before": 2165,
+     "after": 2799
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:11:03Z",
+   "owner": "ED",
+   "label": "FE3-20, FE11-07, B11 (Rule 13.8's row), B17 (Rule 13.11's plate): chapter 13",
+   "bytes": 424,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/13-evidence.json",
+     "before": 45657,
+     "after": 46075
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-evidence.json",
+     "before": 21126,
+     "after": 21110
+    },
+    {
+     "path": "work/build/guide/specimens/s-13-11-correct.html",
+     "before": 10263,
+     "after": 10247
+    },
+    {
+     "path": "work/build/guide/specimens/s-13-8-correct.html",
+     "before": 1814,
+     "after": 1833
+    },
+    {
+     "path": "work/build/guide/specimens/s-13-8-failure.html",
+     "before": 2383,
+     "after": 2402
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:13:54Z",
+   "owner": "ED",
+   "label": "FE7-17, FE13-04 (Rule 23.12's builders line), FE13-17 (the legend line, in the generator; the plates carry it after the kit's run): chapter 23",
+   "bytes": 249,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/23-social-and-video.json",
+     "before": 78911,
+     "after": 79160
     }
    ]
   }

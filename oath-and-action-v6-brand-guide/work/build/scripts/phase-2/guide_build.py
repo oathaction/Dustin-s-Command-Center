@@ -178,6 +178,7 @@ FRONT_CONTENTS = "Jump to any chapter by its part or number."
 LOCKED = {
     "tagline": "A country that answers to its people.",
     "pillars": ["Explain", "Track", "Connect", "Act"],
+    "commitment": "Clarity is our duty. Action is our promise.",   # Apply 1 (FE13-01): the colophon's row quotes it
 }
 
 RULE_ID = re.compile(r"^(\d{2})\.(\d{1,3})$")
@@ -277,6 +278,100 @@ def check_cross_refs(chapters, pconf, specs):
                 if fp in t:
                     R.warn(where, f"still reads \"{fp}\", a chapter 08 number from before The lockmark (D2-325); "
                                   "check which rule it means now and edit the sentence")
+
+
+# Apply 1 (FE6-25, December 10, 2026): the build stops when a chapter prints a token version other than the one in
+# tokens.json. The record shows the drift twice: Rule 26.8 said the files carried 6.0.0-gate2.9 after gate3.1 shipped
+# (D3-337), and chapter 26 printed 6.0.0-gate3.2 in three places beside a table that said gate3.3 (FE6-25).
+# What counts as a printed token version: a version with a pre-release tag ("6.0.0-gate3.3"), in any reader string of a
+# chapter file, a placed specimen, its manifest words or a shown code set, when it shares its first three numbers with
+# tokens.json's version or is a version tokens.json's own change notes name; and the value of any data-token-version
+# attribute, whatever its form. Each must be the version tokens.json carries. One kind of older version is honest and
+# passes: the release a deprecated token names as the one it was renamed in or leaves with ("Since 6.0.0-gate2.8"),
+# read from tokens.json's deprecation records. A plain release number in running words ("before 6.0.0", a made-up
+# "6.1.0" in a failure plate) is not read, since nothing tells a stale one from an honest one; a generator that wants a
+# plain number held marks its element data-token-version.
+TOKEN_VERSION = re.compile(r"(?<![\w.])(\d+\.\d+\.\d+)[-\u2011]([A-Za-z][0-9A-Za-z]*(?:\.[0-9A-Za-z]+)*)")
+TOKEN_VERSION_ATTR = re.compile(r"\bdata-token-version=\"([^\"]*)\"")
+
+
+def token_versions(path=None):
+    """(the version tokens.json carries, the older versions its deprecation records name, every version its change notes
+    name), or (None, set(), set()) when the file is not there or gives no version."""
+    try:
+        tree = json.loads(Path(path or TOKENS_JSON).read_text())
+    except Exception:
+        return None, set(), set()
+    ext = (tree.get("$extensions") or {}).get("org.oathandaction") or {}
+    cur = ext.get("version")
+    if not isinstance(cur, str) or not cur.strip():
+        return None, set(), set()
+    honest, history = set(), {str(n.get("version")) for n in ext.get("changeNotes") or [] if isinstance(n, dict) and n.get("version")}
+
+    def walk(node):
+        if isinstance(node, dict):
+            d = node.get("deprecated")
+            if isinstance(d, dict):
+                honest.update(str(d[k]) for k in ("since", "removedIn") if d.get(k))
+            for v in node.values():
+                walk(v)
+        elif isinstance(node, list):
+            for v in node:
+                walk(v)
+    walk(tree)
+    return cur.strip(), honest, history
+
+
+def stale_token_versions(texts, cur, honest, history):
+    """[(where, the version printed)] for each printed token version that is not cur, in the order met, once a place."""
+    core = cur.split("-", 1)[0]
+    out, seen = [], set()
+    for where, raw in texts:
+        raw = str(raw)
+        if "." not in raw and "data-token-version" not in raw:
+            continue
+        found = [m.group(1) for m in TOKEN_VERSION_ATTR.finditer(raw)]
+        for m in TOKEN_VERSION.finditer(raw.replace("\u2011", "-")):
+            v = f"{m.group(1)}-{m.group(2)}"
+            if v in honest:
+                continue
+            if m.group(1) == core or v in history:
+                found.append(v)
+        for v in found:
+            v = v.replace("\u2011", "-").strip()
+            if v != cur and (where, v) not in seen:
+                seen.add((where, v))
+                out.append((where, v))
+    return out
+
+
+def check_token_versions(chapters, pconf, specs, codes, path=None):
+    """Raises TokenVersionStop when a chapter prints a token version other than tokens.json's (FE6-25)."""
+    cur, honest, history = token_versions(path)
+    if not cur:
+        return None
+    texts = []
+    for n, d in sorted(chapters.items()):
+        json_strings(d, d.get("_legacy_file") or f"{n}-{CHAPTER[n][1]}.json", texts)
+    if pconf:
+        json_strings(pconf, "proofs.json", texts)
+    for sid in sorted(specs.used):
+        p = specs.files.get(sid)
+        if p:
+            texts.append((f"specimen {sid}", p.read_text()))
+        meta = specs.meta(sid)
+        for k in ("alt", "caption", "label"):
+            if meta.get(k):
+                texts.append((f"{specs.origin.get(sid, 'manifest')} {sid}.{k}", str(meta[k])))
+    for sid in sorted(codes.used):
+        for kind, f in sorted((codes.files.get(sid) or {}).items()):
+            texts.append((f"code set {sid}.{kind}", f.read_text()))
+    stale = stale_token_versions(texts, cur, honest, history)
+    if stale:
+        raise TokenVersionStop(f"tokens.json carries version {cur}, and {len(stale)} place(s) print another: "
+                               + "; ".join(f"{w} prints {v}" for w, v in stale[:8]) + ("; and more" if len(stale) > 8 else "")
+                               + ". Run the generator that wrote each place again, so it reads the version from tokens.json (FE6-25)")
+    return cur
 
 
 class Report:
@@ -863,7 +958,10 @@ def scope_styles(s, sid):
                   lambda m: f'{m.group(1)}@scope ([data-specimen="{sid}"]) {{\n{m.group(2)}\n}}{m.group(3)}', s, flags=re.S)
 
 
-PLATE_LABEL = {"correct": ("Correct application", "✓"), "failure": ("Failure case", "×"),
+# Apply 1 (FE13-03): the correct label's check is a shape the guide owns. The builder writes its span empty, and the shell
+# draws the utility icon Selected check in it as a mask (guide-shell.css, --check-16). The embedded Inter files hold no
+# U+2713, so each reader's device drew its own. The cross and the arrow stay characters: both are in our Inter files.
+PLATE_LABEL = {"correct": ("Correct application", ""), "failure": ("Failure case", "×"),
                "corrective": ("Corrective example", "→"), "extra": (None, None), "proof": (None, None), "opener": (None, None),
                # Phase 3, round 1 (R-B12): chapter 14's sketches. An avoid entry's sketch draws the misleading form, so its
                # plate names the form as one to avoid and carries the do-not-publish bar; a reference sketch reads as a sketch
@@ -874,6 +972,92 @@ PLATE_LABEL = {"correct": ("Correct application", "✓"), "failure": ("Failure c
 # an opener's fragment, as the page places it, stays under 16 KB (OPENER_MAX_BYTES); a drawing the sprite holds is
 # drawn by <use href="#oa-sym-...">, so the page carries it once.
 WIDE_SWITCH_PX = 680   # D3-480: guide-shell.css's @container oa-frame (min-width: 680px)
+FIT_LEGEND = "Size of this specimen"
+# Apply 1 (FE6-13, contract C1): a long correct plate's manifest entry names its failure plate ("skip_to": "<specimen id>"),
+# and the plate's head carries a link to it. The words are the shell's, the same on every plate.
+SKIP_FAILURE_WORDS = "Skip to the failure case"
+# Apply 1 (FE10-21, the accessibility lead's ruling R2, contract C3): a stage that holds more than 20 Tab stops as built
+# takes a link, last in its plate's head and shown on focus, that lands on the plate's caption. "skip_link": true in a
+# manifest entry asks for it where a specimen's own script makes its controls; false keeps it off.
+SKIP_SPEC_WORDS = "Skip this specimen"
+SKIP_SPEC_OVER = 20
+PLATE_KINDS = {}    # specimen id -> the kind of plate that placed it, for the skip_to check
+SKIP_TO = []        # (where, specimen id, the id its skip_to names)
+SKIP_SPEC = []      # {"specimen", "stops", "folded", "asked"} for each plate that takes "Skip this specimen"
+
+
+class _TabStops(html.parser.HTMLParser):
+    """The Tab stops a fragment holds as built (FE10-21, ruling R2): links with an href, buttons, selects, text areas,
+    fields other than hidden ones, summaries, audio and video with controls, and anything with a tabindex of 0 or more or
+    contenteditable. The radios of one name count once. Nothing disabled, hidden or inert counts, nor anything inside
+    such a part, nor anything with a negative tabindex. A control inside a closed disclosure is no Tab stop as built; it
+    is counted apart (folded), since a reader who opens the disclosure meets it."""
+    VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr", "path", "rect",
+            "circle", "line", "polyline", "polygon", "ellipse", "use", "stop"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack, self.stops, self.folded, self.radios = [], 0, 0, set()
+
+    def _open(self, tag, a, void):
+        off = any(x[1] for x in self.stack) or "hidden" in a or "inert" in a
+        shut = any(x[2] for x in self.stack)
+        if not off and tag not in ("style", "script", "template"):
+            ti = a.get("tabindex")
+            try:
+                ti = None if ti is None else int(ti)
+            except ValueError:
+                ti = None
+            stop = False
+            if ti is not None and ti < 0:
+                stop = False
+            elif "disabled" in a:
+                stop = False
+            elif tag == "a" and "href" in a:
+                stop = True
+            elif tag in ("button", "select", "textarea", "summary"):
+                stop = True
+            elif tag == "input" and (a.get("type") or "text").lower() != "hidden":
+                stop = True
+                if (a.get("type") or "").lower() == "radio" and a.get("name"):
+                    key = (a["name"], shut)
+                    stop = key not in self.radios
+                    self.radios.add(key)
+            elif tag in ("audio", "video") and "controls" in a:
+                stop = True
+            elif (ti is not None and ti >= 0) or ("contenteditable" in a and a.get("contenteditable") != "false"):
+                stop = True
+            if stop:
+                if shut and tag != "summary":
+                    self.folded += 1
+                elif shut and sum(1 for x in self.stack if x[2]) > 1:
+                    self.folded += 1    # the summary of a disclosure inside a closed one
+                else:
+                    self.stops += 1
+        if not void and tag not in self.VOID:
+            self.stack.append((tag, "hidden" in a or "inert" in a or tag in ("style", "script", "template"), tag == "details" and "open" not in a))
+
+    def handle_starttag(self, tag, attrs):
+        self._open(tag, dict(attrs), False)
+
+    def handle_startendtag(self, tag, attrs):
+        self._open(tag, dict(attrs), True)
+
+    def handle_endtag(self, tag):
+        for i in range(len(self.stack) - 1, -1, -1):
+            if self.stack[i][0] == tag:
+                del self.stack[i:]
+                break
+
+
+def tab_stops(fragment):
+    """(the Tab stops as built, the controls inside closed disclosures) of a fragment."""
+    if not fragment:
+        return 0, 0
+    c = _TabStops()
+    c.feed(fragment)
+    c.close()
+    return c.stops, c.folded
 OPENER_FROM = "01"
 OPENER_MAX_PX = 328
 OPENER_MAX_BYTES = 16 * 1024
@@ -1071,13 +1255,20 @@ def plate(kind, spec_id, caption, specs, ctx, where, label=None, rule_id=None, f
     frame_name = (lab or first_words(alt, 6) or "Specimen") + rule_bit
     head = []
     if lab:
-        g = f'<span class="plate-glyph" aria-hidden="true">{glyph}</span>' if glyph else ""
+        g = f'<span class="plate-glyph" aria-hidden="true">{glyph}</span>' if glyph is not None else ""
         # Stage C (D2-1103): the words sit in one span, so the label stays one flex item beside its glyph. Bare words
         # broke into one flex item per ID once D2-975 held IDs whole, which set a .6em gap for a space and kept the
         # label from wrapping at 200 percent text.
         # board 3, reply 8 (A3): the heading plate's label is a heading over its fragment's headings, in the same look
         ht = f'h{HEADING_PLATES[spec_id]["label"]}' if (HEADING_PLATES.get(spec_id) or {}).get("label") else "p"
         head.append(f'<{ht} class="plate-label">{g}<span class="plate-label-t">{e(lab)}</span></{ht}>')
+    if spec_id:
+        PLATE_KINDS[spec_id] = kind
+    skip_to = str(meta.get("skip_to") or "").strip()
+    if skip_to:
+        # FE6-13 (contract C1): checked once every plate is placed (check_skip_to)
+        SKIP_TO.append((where, spec_id, skip_to))
+        head.append(f'<a class="plate-skip" href="#fig-{e(skip_to)}">{SKIP_FAILURE_WORDS}</a>')
     size_bits = []
     if width:
         size_bits.append(f"{num(width)} px wide" if isinstance(width, (int, float)) else f"{e(str(width))} wide")
@@ -1094,9 +1285,14 @@ def plate(kind, spec_id, caption, specs, ctx, where, label=None, rule_id=None, f
     elif size_bits:
         head.append(f'<p class="plate-size" data-true="True size, {", ".join(size_bits)}">True size, {", ".join(size_bits)}</p>')
     if fit:
-        head.append('<div class="fit-switch" role="group" aria-label="Size of this specimen" hidden>'
-                    '<button type="button" class="fit-btn" data-fit="true" aria-pressed="true">True size</button>'
-                    '<button type="button" class="fit-btn" data-fit="fit" aria-pressed="false">Fit to window</button></div>')
+        # Apply 1 (FE10-15, FE13-09 part 1; the accessibility lead's ruling R1, the design director's spec 1): the switch is
+        # Rule 18.3's choice, two native radios in a fieldset whose legend names the group, the whole face the label. Each
+        # plate's pair shares a name no other plate has, so the arrow keys never leave the plate. The shell's style reaches
+        # the parts through .fit-switch, so each plate carries no class it can do without.
+        fn = f"fit-{e(spec_id)}"
+        head.append(f'<fieldset class="fit-switch" hidden><legend>{FIT_LEGEND}</legend>'
+                    f'<label><input type="radio" name="{fn}" value="true" checked><span>True size</span></label>'
+                    f'<label><input type="radio" name="{fn}" value="fit"><span>Fit to window</span></label></fieldset>')
     head.append('<p class="plate-hint" hidden>Wider than this column. Scroll the frame sideways to see all of it.</p>')
     surf = str(surface or "newsprint").lower()
     if surf not in ("newsprint", "white", "charcoal", "prussian"):
@@ -1144,7 +1340,7 @@ def plate(kind, spec_id, caption, specs, ctx, where, label=None, rule_id=None, f
                 use = ('<span class="plate-bar-l"><span>Use instead' + ('<span class="vh">:</span>' if m and m.group(1).strip() else "") + '</span>'
                        + (f'<span>{m.group(1)}</span>' if m and m.group(1).strip() else "") + '</span>')
                 body = ('<div class="sk-pair"><div class="sk-half sk-avoid">' + dnp + pair[0] + '</div>'
-                        f'<div class="sk-half sk-use"><p class="plate-use"><span aria-hidden="true">✓</span>{use}</p>' + pair[1] + '</div></div>')
+                        f'<div class="sk-half sk-use"><p class="plate-use"><span aria-hidden="true"></span>{use}</p>' + pair[1] + '</div></div>')
             else:
                 body = dnp + body
         if interactive or readable:
@@ -1213,8 +1409,22 @@ def plate(kind, spec_id, caption, specs, ctx, where, label=None, rule_id=None, f
     piece_has_label = frag is not None and re.search(r'class="[^"]*\billus\b', frag) is not None
     if illustrative and not piece_has_label and not re.search(r"\bIllustrative\b", str(caption or "")):
         cap_text = '<span class="illus">Illustrative</span> ' + cap_text
+    # FE10-21 (ruling R2, contract C3): a stage with more than 20 Tab stops as built takes "Skip this specimen", last in the
+    # plate's head, and its caption takes the id and the tabindex the link lands on
+    stops, folded = tab_stops(frag) if frag is not None else (0, 0)
+    asked = meta.get("skip_link")
+    if asked is not None and not isinstance(asked, bool):
+        R.warn(where, f"{spec_id}: skip_link {asked!r} is neither true nor false; ignored")
+        asked = None
+    skip_spec = bool(spec_id) and frag is not None and (stops > SKIP_SPEC_OVER if asked is None else asked)
+    if skip_spec and not cap_text:
+        R.warn(where, f"{spec_id}: takes \"{SKIP_SPEC_WORDS}\" ({stops} Tab stops), which lands on the plate's caption, and it has none")
+        skip_spec = False
+    if skip_spec:
+        SKIP_SPEC.append({"specimen": spec_id, "stops": stops, "folded": folded, "asked": asked is True})
+        head.append(f'<a class="skip-spec" href="#cap-{e(spec_id)}">{SKIP_SPEC_WORDS}</a>')
     if cap_text:
-        cap = f'<figcaption class="plate-cap">{cap_text}</figcaption>'
+        cap = f'<figcaption class="plate-cap"' + (f' id="cap-{e(spec_id)}" tabindex="-1"' if skip_spec else "") + f'>{cap_text}</figcaption>'
     elif kind in ("correct", "failure", "corrective", "avoid", "sketch"):
         R.warn(where, f"{spec_id}: the {kind} specimen has no caption")
     fid = f' id="fig-{e(spec_id)}"' if spec_id else ""
@@ -1602,8 +1812,11 @@ def token_chip(tok, tokens, where):
                         for w, v, full in tokens.theme_values(tok))
         return f'<li class="tok"><code class="tok-name">{break_code(name)}</code>{parts}</li>'
     sw = swatch(val, name)
-    shown = f'<span class="tok-val">{e(val)}</span>' if val else ""
-    return f'<li class="tok"><code class="tok-name">{break_code(name)}</code>{sw}{shown}</li>'
+    # Apply 1 (FE13-09 part 3, register CR-S22): a one-value token's swatch and value are one unit, span.tok-v, so a long
+    # name that fills its line takes both to the next line together. The unit is the value's own span with the swatch
+    # inside it, so the chip gains no element; a value with no swatch keeps span.tok-val.
+    shown = (f'<span class="tok-v">{sw}{e(val)}</span>' if sw else f'<span class="tok-val">{e(val)}</span>') if val else sw
+    return f'<li class="tok"><code class="tok-name">{break_code(name)}</code>{shown}</li>'
 
 
 def basis_tag(basis):
@@ -2533,12 +2746,22 @@ def proofs_section(chap_dir, specs, ctx):
 # Gate 2 (November 11, 2026): the "Where to start" front page (D2-1698), the typefaces inside the page with their
 # licenses (D2-1697), and the edition line in the editor's words (D2-1702)
 # ---------------------------------------------------------------------------------------------------------------
-class FrontStop(Exception):
+class BuildStop(Exception):
+    """A fault that stops the build: the page is not written, and the run exits 2."""
+
+
+class FrontStop(BuildStop):
     """A fault the Gate 2 brief says stops the build: the front page's file breaks its schema, or a step's href matches
     no id on the page. The page is not written."""
 
 
-START_ROUTES = ("newcomer", "designer", "builder")   # the schema's route ids, in the page's order
+class TokenVersionStop(BuildStop):
+    """Apply 1 (FE6-25): a chapter prints a token version other than the one tokens.json carries. The page is not written."""
+
+
+# the schema's route ids, in the page's order. Apply 1 (FE13-11, B15): a fourth route, for a writer, printed last, so the
+# three approved routes keep their places
+START_ROUTES = ("newcomer", "designer", "builder", "writer")
 START_KEYS, ROUTE_KEYS, STEP_KEYS = {"title", "instr", "routes"}, {"id", "label", "lede", "steps"}, {"text", "href", "later"}
 HREF = re.compile(r"#[A-Za-z][\w:.-]*")
 
@@ -2560,7 +2783,7 @@ def load_start(path):
         routes = d["routes"] if isinstance(d["routes"], list) else []
         ids = [r.get("id") if isinstance(r, dict) else None for r in routes]
         if sorted(map(str, ids)) != sorted(START_ROUTES):
-            bad.append(f"its route ids are {ids}; the schema has newcomer, designer and builder, once each")
+            bad.append(f"its route ids are {ids}; the schema has newcomer, designer, builder and writer, once each")
         for r in routes:
             if not isinstance(r, dict) or set(r) != ROUTE_KEYS:
                 bad.append(f"a route's keys are {sorted(r) if isinstance(r, dict) else type(r).__name__}; the schema has id, label, lede and steps")
@@ -2631,7 +2854,7 @@ def sign_off():
 
 def start_section(d, ctx):
     """The "Where to start" front page, between the contents and the first part (D2-1698): the title and instruction
-    line in the contents' head; a line of the three routes as links, for the widths where they stack; then each route
+    line in the contents' head; a line of the routes as links; then each route
     with its head (name and lede) and its numbered steps. A step is one link, its words and then the place it opens,
     which the build reads from the page once it is assembled (DEST). A step marked later is quiet text, never a link:
     its words say it comes later. Each step's id lets the reader return to it from the page it opens (xref)."""
@@ -3567,9 +3790,36 @@ def weigh(page, sprite_bytes):
             "application_kit": app_kit}
 
 
+# Apply 1 (FE6-07, December 10, 2026): on a phone, Menu is the only way around the guide, and the shell's script runs only
+# once 15 MB of page has parsed. So the menu's dialog stands straight after the masthead (a closed dialog draws nothing,
+# and the reading order holds), and this short script, written right after it, opens it with showModal(), closes it from
+# its button, from a press on the backdrop and from a link inside, and returns focus to Menu unless a link took the
+# reader away. A link pressed before its target has parsed is kept in oaLate, and guide-shell.js lands on it once the
+# page is whole. guide-shell.js keeps the rest: focus on the current place as the menu opens, and each landing's focus.
+MENU_JS = ('(function(){var d=document,m=d.getElementById("menu"),b=d.getElementById("menubtn");'
+           'b.addEventListener("click",function(){if(!m.open)m.showModal();b.setAttribute("aria-expanded","true")});'
+           'd.getElementById("menuclose").addEventListener("click",function(){m.close()});'
+           'm.addEventListener("click",function(e){var a=e.target.closest("a[href]"),h=a&&a.getAttribute("href");'
+           'if(a){m.oaNav=1;m.oaLate=d.getElementById(h.slice(1))?"":h}if(a||e.target===m)m.close()});'
+           'm.addEventListener("close",function(){b.setAttribute("aria-expanded","false");if(!m.oaNav)b.focus();m.oaNav=0})})();')
+
+
+def check_skip_to():
+    """FE6-13 (contract C1): each skip_to names a failure plate the page places, other than the plate itself."""
+    for where, sid, target in SKIP_TO:
+        if target == sid:
+            R.warn(where, f"{sid}: skip_to names the plate itself; name its failure plate")
+        elif target not in PLATE_KINDS:
+            R.warn(where, f"{sid}: skip_to names {target}, a specimen the page does not place, so \"{SKIP_FAILURE_WORDS}\" would land on nothing")
+        elif PLATE_KINDS[target] not in ("failure", "avoid"):
+            R.warn(where, f"{sid}: skip_to names {target}, a {PLATE_KINDS[target]} plate; \"{SKIP_FAILURE_WORDS}\" lands on a failure case")
+
+
 def build(args):
     PICTURES["hidden"].clear()
     PICTURES["open"].clear()
+    PLATE_KINDS.clear()
+    del SKIP_TO[:], SKIP_SPEC[:]
     app_plates.reset(getattr(args, "app_plates", None))   # chat 11 (contract C4)
     chap_dir = Path(args.chapters).resolve() if args.chapters else GUIDE / "chapters"
     spec_dir = Path(args.specimens).resolve() if args.specimens else GUIDE / "specimens"
@@ -3678,6 +3928,10 @@ def build(args):
         if sid not in specs.used and not sid.startswith("s-proofs-") and not sid.startswith("s-demo-"):
             R.warn(specs.origin.get(sid, "manifest"), f"specimen {sid} is listed but no chapter places it")
     check_cross_refs(chapters, pconf if isinstance(pconf, dict) else None, specs)
+    check_skip_to()   # Apply 1 (FE6-13)
+    # Apply 1 (FE6-25): a chapter that prints a token version other than tokens.json's stops the build
+    if tokens.final:
+        check_token_versions(chapters, pconf if isinstance(pconf, dict) else None, specs, codes)
     for sid in sorted(set(codes.files) - set(codes.used)):
         R.note(f"code set {sid} is in the code folder, and no rule shows it yet")
     # Stage B page weight: a drawing a sprite holds is drawn by <use>. From chapter 09 on, a specimen that inlines one is a
@@ -3747,6 +4001,21 @@ def build(args):
         desc_words = fill(ed["description"])
         # MS15d-1 (chat 16): the host's search tag, two to four plain sentences on what the page is, in the editor's words
         search_words = fill(ed["search"]) if ed.get("search") else ""
+    # Apply 1 (FE1-11 with FE12-11; FE13-01, B15): the cover's paragraph and the colophon's Editorial commitment row, in the
+    # editor's words (edition.json's cover_purpose and commitment_row). A build without them keeps the cover's old sentence
+    # and prints no row.
+    cover_purpose = ("This guide holds the rules for everything Oath & Action publishes, for the staff, partners, designers and developers "
+                     "who make it.")
+    commitment = None
+    if ed:
+        cover_purpose = html.unescape(str(ed.get("cover_purpose") or cover_purpose))
+        cr = ed.get("commitment_row")
+        if isinstance(cr, dict) and str(cr.get("label") or "").strip() and str(cr.get("text") or "").strip():
+            commitment = (html.unescape(str(cr["label"])).strip(), html.unescape(str(cr["text"])).strip())
+            if LOCKED["commitment"] not in commitment[1]:
+                R.warn("edition.json", f"commitment_row does not hold the editorial commitment word for word (“{LOCKED['commitment']}”)")
+        elif cr is not None:
+            R.warn("edition.json", "commitment_row needs a label and a text; the colophon prints no Editorial commitment row")
     type_row = ("Inter Tight for display, Inter for reading and interface, Lora Italic for quoted lines. All three are published under the SIL Open "
                 "Font License 1.1 and load from Google Fonts in this draft.")
     if ed and fonts.ok:
@@ -3802,6 +4071,16 @@ def build(args):
   </div>
   <p class="where" id="where" aria-hidden="true">Cover</p>
 </header>
+<dialog class="menu" id="menu" aria-labelledby="menu-h">
+  <div class="menu-inner">
+    <div class="menu-head"><h2 id="menu-h" class="menu-title">Contents</h2><button type="button" class="menu-close" id="menuclose">Close the menu</button></div>
+    <p class="menu-where">You are in <strong id="menu-where-text">Cover</strong>.</p>
+    <div class="menu-scroll">
+      <nav aria-label="Guide contents">{nav_list("menu", present, has_proofs, menu=True, appendix_title=appendix_title, start_title=start_title, proof_groups=proof_group_ids(chap_dir))}</nav>
+    </div>
+  </div>
+</dialog>
+<script>{MENU_JS}</script>
 <div class="frame">
   <nav class="rail" aria-label="Chapters">{nav_list("rail", present, has_proofs, appendix_title=appendix_title, start_title=start_title, proof_groups=proof_group_ids(chap_dir))}<p class="rail-more" aria-hidden="true">More below</p></nav>
   <main id="main" tabindex="-1" data-view-root="overview">
@@ -3811,7 +4090,7 @@ def build(args):
       <h1 class="cover-h1"><span class="vh">Oath &amp; Action </span>Brand Guide, Edition 06</h1>
       <p class="tagline">{e(LOCKED["tagline"])}</p>
       <p class="pillars">{pillars}</p>
-      <p class="cover-purpose">This guide holds the rules for everything Oath &amp; Action publishes, for the staff, partners, designers and developers who make it.</p>
+      <p class="cover-purpose">{e(cover_purpose)}</p>
       <p class="cover-start"><a href="#contents">Open the contents</a>{f' <a href="#start">{start_title}</a>' if start else ''}</p>
     </section>
     {contents_section(present, has_proofs, ctx)}
@@ -3826,6 +4105,7 @@ def build(args):
     <dl class="colophon-list">
       <div><dt>Edition</dt><dd>Oath &amp; Action Brand Guide, Edition 06. {e(edition_line)}</dd></div>
       <div><dt>Contact</dt><dd>The editor. Ask the editor for any file this guide lists. Every co-branded piece goes to Dustin Cathcart, or an editor he names, before it prints or posts. An address follows once our web address is settled.</dd></div>
+      {f'<div><dt>{e(commitment[0])}</dt><dd>{e(commitment[1])}</dd></div>' if commitment else ''}
       <div><dt>Approval</dt><dd>Dustin Cathcart, Founder and Editor, approves every change to these rules.</dd></div>
       <div><dt>Type</dt><dd><p class="colophon-p">{inline(type_row)}</p>{license_block(fonts, ed)}</dd></div>
       <div><dt>Tokens</dt><dd>{("Every color, size and space on this page comes from tokens.css, inlined when the page was built." + dl_tokens) if tokens.final else "This build carries a provisional token block, because tokens.css was not there yet."}</dd></div>
@@ -3835,15 +4115,6 @@ def build(args):
     {sign_off()}
   </div>
 </footer>
-<dialog class="menu" id="menu" aria-labelledby="menu-h">
-  <div class="menu-inner">
-    <div class="menu-head"><h2 id="menu-h" class="menu-title">Contents</h2><button type="button" class="menu-close" id="menuclose">Close the menu</button></div>
-    <p class="menu-where">You are in <strong id="menu-where-text">Cover</strong>.</p>
-    <div class="menu-scroll">
-      <nav aria-label="Guide contents">{nav_list("menu", present, has_proofs, menu=True, appendix_title=appendix_title, start_title=start_title, proof_groups=proof_group_ids(chap_dir))}</nav>
-    </div>
-  </div>
-</dialog>
 <script>
 {js}
 </script>
@@ -3943,6 +4214,9 @@ def build(args):
         "warnings": R.warnings, "notes": R.notes,
         # call 11: the image stages heard by their alt alone, and those whose alt lacks a word, whose words stay open
         "pictures": {"hidden": len(PICTURES["hidden"]), "open": len(PICTURES["open"]), "open_stages": sorted(PICTURES["open"])},
+        # Apply 1 (FE10-21, FE6-13): the plates that take "Skip this specimen", each with its Tab stops as built and the
+        # controls its closed disclosures hold, and the plates that link to their failure case
+        "skip_links": {"over": SKIP_SPEC_OVER, "skip_this_specimen": list(SKIP_SPEC), "skip_to_failure": [{"specimen": a, "to": b} for _, a, b in SKIP_TO]},
         # chat 10 (P4-5): each photograph the page carries once, its uses and the plates that show it
         "photographs": photo_rec,
     }
@@ -4175,7 +4449,7 @@ def _self_test():
         return m.group(0) if m else ""
 
     def caption_of(pg, sid):
-        m = re.search(r'<figcaption class="plate-cap">(.*?)</figcaption>', figure_of(pg, sid), re.S)
+        m = re.search(r'<figcaption class="plate-cap"[^>]*>(.*?)</figcaption>', figure_of(pg, sid), re.S)
         return m.group(1) if m else ""
 
     scenarios = [
@@ -4213,7 +4487,18 @@ def _self_test():
          {"absent": ["fit_switch needs width_px"],
           "tests": [("the piece with its own label gets none in its caption", lambda pg: '<span class="illus">' not in caption_of(pg, "s-lab-own")),
                     ("the piece with no label gets the caption's", lambda pg: '<span class="illus">Illustrative</span>' in caption_of(pg, "s-lab-none")),
-                    ("a fixed-width plate carries the switch, hidden until the shell offers it", lambda pg: 'aria-label="Size of this specimen" hidden>' in figure_of(pg, "s-lab-own")),
+                    # Apply 1 (FE10-15, ruling R1): the switch is a fieldset of two radios under its legend
+                    ("a fixed-width plate carries the switch, hidden until the shell offers it", lambda pg:
+                     '<fieldset class="fit-switch" hidden><legend>Size of this specimen</legend>' in figure_of(pg, "s-lab-own")),
+                    ("its two radios share a name no other plate has, True size checked", lambda pg:
+                     '<input type="radio" name="fit-s-lab-own" value="true" checked>' in figure_of(pg, "s-lab-own")
+                     and '<input type="radio" name="fit-s-lab-own" value="fit">' in figure_of(pg, "s-lab-own") and pg.count('name="fit-s-lab-own"') == 2),
+                    ("no pressed button is left", lambda pg: "aria-pressed" not in figure_of(pg, "s-lab-own") and "fit-btn" not in pg),
+                    # Apply 1 (FE13-03): the correct label's check is an empty span the shell draws; the failure's cross stays
+                    ("the correct label's check is an empty span, and no U+2713 prints", lambda pg:
+                     '<span class="plate-glyph" aria-hidden="true"></span><span class="plate-label-t">Correct application</span>' in figure_of(pg, "s-lab-own")
+                     and "\u2713" not in pg),
+                    ("the failure label keeps its cross", lambda pg: '<span class="plate-glyph" aria-hidden="true">×</span>' in figure_of(pg, "s-lab-none")),
                     ("a plate with no width carries none", lambda pg: "fit-switch" not in figure_of(pg, "s-lab-flow")),
                     ("\"fit_switch\": false leaves it out", lambda pg: "fit-switch" not in figure_of(pg, "s-lab-none")),
                     ("the hint names the column", lambda pg: "Wider than this column." in figure_of(pg, "s-lab-own"))]}),
@@ -4593,7 +4878,7 @@ def _self_test():
          {"26-tokens.json": sk}, {"specimens": sk_specs, "manifest": sk_man},
          {"absent": ["why.basis is empty"],
           "html": ['<div class="sk-pair"><div class="sk-half sk-avoid"><p class="plate-dnp">',
-                   '<p class="plate-use"><span aria-hidden="true">✓</span><span class="plate-bar-l"><span>Use instead<span class="vh">:</span></span><span>Grouped bars</span></span></p>',
+                   '<p class="plate-use"><span aria-hidden="true"></span><span class="plate-bar-l"><span>Use instead<span class="vh">:</span></span><span>Grouped bars</span></span></p>',
                    '<span class="plate-bar-l"><span>Form to avoid<span class="vh">:</span></span><span>Do not publish</span></span>',
                    'role="group" aria-label="Radar chart, a form that misleads, Rule 26.1"',
                    'class="basis basis--chapter basis--judgment"><span class="basis-k">Basis</span> Design judgment, from a fixture',
@@ -4937,8 +5222,9 @@ def _self_test():
             ("the cover links to it", lambda pg: '<a href="#start">Where to start</a>' in re.search(r'<section class="cover".*?</section>', pg, re.S).group(0)),
             ("the contents link to it", lambda pg: 'class="toc-start"><a href="#start">' in pg),
             ("the rail and the menu each link to it once", lambda pg: pg.count('<a href="#start" data-loc="start">') == 2),
-            ("three routes in the schema's order", lambda pg: order(sec(pg), 'id="start-newcomer"', 'id="start-designer"', 'id="start-builder"')),
-            ("every step a link but the later one", lambda pg: sec(pg).count('class="xref step-go"') == 11 and sec(pg).count("data-later") == 1),
+            # Apply 1 (FE13-11): four routes, the writer's last
+            ("four routes in the schema's order", lambda pg: order(sec(pg), 'id="start-newcomer"', 'id="start-designer"', 'id="start-builder"', 'id="start-writer"')),
+            ("every step a link but the later one", lambda pg: sec(pg).count('class="xref step-go"') == 15 and sec(pg).count("data-later") == 1),
             ("the later step holds no link", lambda pg: "<a" not in re.search(r'<li class="route-step route-step--later".*?</li>', sec(pg), re.S).group(0)),
             # R1: a step's head holds its words with a no-break space ("Rule 01.1", "Chapter 05"), so neither part breaks
             ("each step says where it leads", lambda pg: '<span class="u">Rule\u00a001.1</span> <span aria-hidden="true">·</span>' in sec(pg)
@@ -4948,7 +5234,7 @@ def _self_test():
             ("each step carries its way back", lambda pg: 'id="start-newcomer-2" data-return-label="step 2 of New to the demonstration"' in sec(pg)),
         ])
         ok_all &= g2("Gate 2: a later step with an href prints as text, and its href is not checked", later_bad, tests=[
-            ("still eleven links", lambda pg: sec(pg).count('class="xref step-go"') == 11)])
+            ("still fifteen links", lambda pg: sec(pg).count('class="xref step-go"') == 15)])
         bad = json.loads(json.dumps(demo))
         bad["routes"][2]["steps"][1]["href"] = "#no-such-anchor"
         ok_all &= g2("Gate 2: a step whose href matches no id stops the build", bad, expect_stop="route builder, step 2: #no-such-anchor")
@@ -5078,7 +5364,7 @@ def main():
         sys.exit(self_test())
     try:
         sys.exit(build(args))
-    except FrontStop as ex:   # Gate 2 brief: the build stops, and writes no page
+    except BuildStop as ex:   # Gate 2 brief, and Apply 1's token version check (FE6-25): the build stops, and writes no page
         print(f"STOPPED: {ex}", file=sys.stderr)
         sys.exit(2)
 

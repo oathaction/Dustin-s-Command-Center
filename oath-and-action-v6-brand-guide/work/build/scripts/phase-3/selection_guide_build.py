@@ -14,6 +14,7 @@ Usage:
 Reads:
     work/handoffs/phase-3/20261112_Chapter-14-Plan.json   the 127 forms: rule, family, name, tier (the only source)
     work/build/guide/entries/14-chapter.json              the 16 questions as the chapter prints them, the label
+    work/handoffs/phase-3/20261120_Board-3-Decisions.json the 16 example lines, one a question (item CE-S22-examples, rows)
     work/build/data/census-cb-2024-states.geojson         land and state outlines for the map pictures
     work/build/data/census-cb-2024-counties.geojson       one state's counties (14.120's picture)
     work/build/data/census-cb-2024-cd119.geojson          one state's districts (14.119's picture)
@@ -43,6 +44,10 @@ SPECIMENS = ROOT / "work/build/guide/specimens"
 SID = "s-14-selection-guide"
 FRAG = SPECIMENS / f"{SID}.html"
 META = SPECIMENS / f"{SID}.meta.json"
+# Apply 1 (FE13-02, DR-291, DR-465): one reader's example under each question, the editor's sixteen lines as our founder
+# approved them on Phase 3 board 3 (reply 5). The board's decision file is their one source, so no line is typed twice.
+EXAMPLES = ROOT / "work/handoffs/phase-3/20261120_Board-3-Decisions.json"
+EXAMPLES_ITEM = "CE-S22-examples"
 GEO_STATES = ROOT / "work/build/data/census-cb-2024-states.geojson"
 GEO_COUNTIES = ROOT / "work/build/data/census-cb-2024-counties.geojson"
 GEO_CD = ROOT / "work/build/data/census-cb-2024-cd119.geojson"
@@ -1837,6 +1842,9 @@ CSS = (
     ".sg-go{white-space:nowrap;color:var(--oa-color-text-primary)}"
     ".sg-gl{margin:0 0 var(--oa-space-200);font:var(--oa-type-caption);color:var(--oa-color-text-secondary);"
     "max-width:34em;overflow-wrap:break-word}"
+    # Apply 1 (FE13-02): a reader's example under each question, in the tier words' type, 8 px under the question line
+    ".sg-eg{margin:calc(var(--oa-space-100) - var(--oa-space-200)) 0 var(--oa-space-200);font:var(--oa-type-caption);"
+    "color:var(--oa-color-text-secondary);max-width:34em;overflow-wrap:break-word}"
     ".sg-full{padding:var(--oa-space-300) 0 0;border-top:var(--oa-border-width-hairline) solid var(--oa-color-border-hairline)}"
     ".sg-fu{list-style:none;margin:0 0 var(--oa-space-200);padding:0;font:var(--oa-type-ui);max-width:34em;overflow-wrap:break-word}"
     ".sg-fu>li+li{margin-top:var(--oa-space-100)}"
@@ -1873,6 +1881,26 @@ def load():
         # ruling (a): Core, Extended, Reference, Avoid; inside a tier, rule order
         by_group[n].sort(key=lambda x: (TIER_ORDER.index(x["tier_word"]), x["num"]))
     return plan, chapter, extra, by_group, printed
+
+
+def examples(printed):
+    """The example line for each question's group, from the board's decision file: sixteen rows, each naming its question in
+    the words the chapter prints, each one question in a reader's words."""
+    board = json.loads(EXAMPLES.read_text(encoding="utf-8"))
+    item = next((it for pn in board.get("panels", []) for it in pn.get("items", []) if it.get("id") == EXAMPLES_ITEM), None)
+    need(item and isinstance(item.get("rows"), list), f"{EXAMPLES.name} holds no rows for {EXAMPLES_ITEM}")
+    by_title = {t: n for n, t in printed.items() if 2 <= n <= 17}
+    out = {}
+    for row in item["rows"]:
+        n = by_title.get(row.get("question"))
+        need(n is not None, f"{EXAMPLES_ITEM}: the chapter prints no question {row.get('question')!r}")
+        need(n not in out, f"{EXAMPLES_ITEM}: two example lines for group {n}")
+        ex = row.get("example") or ""
+        need(ex.endswith("?") and ex.count("?") == 1 and not re.search(r"\u2014|\u2011|'|\"|<|>", ex),
+             f"{EXAMPLES_ITEM}: group {n}'s example needs a look: {ex!r}")
+        out[n] = ex
+    need(sorted(out) == list(range(2, 18)), f"{EXAMPLES_ITEM} holds {len(out)} example lines, not one for each of groups 2 to 17")
+    return out
 
 
 def symbol(sid, inner, box=False):
@@ -1918,6 +1946,7 @@ def build():
     defs = (f'<svg class="oac-svg sg-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>'
             + "".join(syms) + "</defs></svg>")
     label = extra["label"]
+    eg = examples(printed)
     qs = []
     order = sorted(by_group)
     for i, n in enumerate(order):
@@ -1941,7 +1970,8 @@ def build():
             go = (f'<p class="sg-gl" id="s-14-sg-go-{n}" data-return-label="{e(family + " in " + label)}">'
                   f'{fill(words, rid)}</p>')
         qs.append(
-            f'<li class="sg-q" data-group="{n}"><h4 class="sg-qt" id="s-14-sg-q-{n}">{e(printed[n])}</h4>{go}'
+            f'<li class="sg-q" data-group="{n}"><h4 class="sg-qt" id="s-14-sg-q-{n}">{e(printed[n])}</h4>'
+            f'<p class="sg-eg">{e(eg[n])}</p>{go}'
             f'<a class="oa-link-skip sg-skip" href="{nxt}">Skip these {len(fs)} forms</a>'
             f'<ul class="sg-fs" role="list" aria-labelledby="s-14-sg-q-{n}">{"".join(items)}</ul></li>')
     key = "".join(f"<div><dt>{e(t)}</dt><dd>{e(w)}</dd></div>" for t, w in TIER_KEY)
@@ -1978,14 +2008,14 @@ def build():
                   "Core, Extended, Reference, then Avoid within each, every picture drawn from one symbol set; written by "
                   "selection_guide_build.py."),
     }
-    check(frag, by_group, printed)
+    check(frag, by_group, printed, eg)
     return frag, json.dumps(meta, indent=1, ensure_ascii=False) + "\n", by_group
 
 
 # ---------------------------------------------------------------------------------------------------------------------
 # Checks, each a stop: the plan's forms once each under their own question, the links, the symbols, the inks, no words.
 
-def check(frag, by_group, printed):
+def check(frag, by_group, printed, eg):
     faults = []
     hrefs = re.findall(r'<a href="#rule-14-(\d+)" data-tier="(\w+)" data-rule="14\.(\d+)"', frag)
     want = {fm["num"]: fm for v in by_group.values() for fm in v}
@@ -2012,6 +2042,9 @@ def check(frag, by_group, printed):
             continue
         if f'<h4 class="sg-qt" id="s-14-sg-q-{n}">{e(printed[n])}</h4>' not in block.group(1):
             faults.append(f"group {n}'s question line is not the chapter's title")
+        # Apply 1 (FE13-02): one example line, straight under the question line, and no link inside it
+        if f'</h4><p class="sg-eg">{e(eg[n])}</p>' not in block.group(1) or block.group(1).count('class="sg-eg"') != 1:
+            faults.append(f"group {n}'s example line is missing, repeated or out of place")
         for fm in fs:
             m = re.search(rf'<a href="#rule-14-{fm["num"]}"[^>]*>(.*?)</a>', block.group(1))
             if not m:
@@ -2094,10 +2127,12 @@ def check(frag, by_group, printed):
             faults.append(f"the closing block links {[f'{a}.{b}' for a, b, _, _ in got]}, not Rules 14.142 to 14.144 and 15.22")
     for n, (rid, _) in FULL_AT.items():
         num = rid.split(".")[1]
-        if not re.search(rf'id="s-14-sg-q-{n}">[^<]+</h4><p class="sg-gl" id="s-14-sg-go-{n}"[^>]*>[^<]*'
+        if not re.search(rf'id="s-14-sg-q-{n}">[^<]+</h4><p class="sg-eg">[^<]+</p><p class="sg-gl" id="s-14-sg-go-{n}"[^>]*>[^<]*'
                          rf'<a class="oa-link sg-go" href="#rule-14-{num}" data-oa-xref>Rule {re.escape(rid)}</a>[^<]*</p>'
                          rf'<a class="oa-link-skip sg-skip"', frag):
             faults.append(f"group {n}'s line to Rule {rid} is missing or out of place")
+    if frag.count('class="sg-eg"') != len(by_group):
+        faults.append(f"{frag.count('class=\"sg-eg\"')} example lines, not {len(by_group)}")
     if frag.count('class="oa-link sg-go"') != len(FULL) + 1 + len(FULL_AT):
         faults.append(f"{frag.count('class=\"oa-link sg-go\"')} road links, not {len(FULL) + 1 + len(FULL_AT)}")
     for w in [FULL_LEAD, ROUTES[1]] + [x for _, x in FULL] + [x for _, x in FULL_AT.values()]:

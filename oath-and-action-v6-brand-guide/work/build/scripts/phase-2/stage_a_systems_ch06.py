@@ -19,6 +19,7 @@ TAGLINE = 'A country that answers to its people.'
 DRAFT_H3 = -0.03      # the H3 tracking in the first build of this guide, before DR-95
 V5_TRACK = -0.045     # our fifth edition's tracking at every heading size
 HEAD = 'Who decides what happens next?'            # our fifth edition's type chapter, its H2 sample line
+OPENER_HEAD = 'Who sets your rate?'                # Apply 1, FE2-12: the opener's display sample, a question W02's line answers
 PLATE_HEAD = 'Tighten tracking only as headings grow.'   # Rule 06.4's own title, set at the H3 ceiling
 BAL = 'What a primary decides, and who may vote in it'   # our fifth edition's balanced-heading sample
 COMMIT = 'Clarity is our duty. Action is our promise.'   # locked editorial commitment (Master Brief section 3)
@@ -148,14 +149,15 @@ def s_06_opener(ctx):
            f'.d{{{ctx.ty("h3")};text-wrap:balance}}.b{{{ctx.ty("body")}}}'
            f'.q{{{ctx.ty("quote")};text-indent:-{hang(ctx):.3f}em;text-wrap:balance}}'
            f'.t{{{ctx.ty("caption")};color:{sec};padding-top:12px}}')
-    cols = [('Inter Tight 800 · display', f'<p class="d">{HEAD}</p>', 'Titles, headings and big figures'),
-            ('Inter 400, 600 and 700 · reading', f'<p class="b">{W02}</p>',
-             'Body text, the interface, labels, captions, tables and chart text'),
-            ('Lora Italic 400 and 500 · quotation', f'<p class="q">“{COMMIT}”</p>', 'Only the words we quote')]
+    # Apply 1, FE2-12: each label holds one line, so the weights of Inter and Lora move into the gray lines.
+    cols = [('Inter Tight 800 · display', f'<p class="d">{OPENER_HEAD}</p>', 'Titles, headings and big figures'),
+            ('Inter · reading', f'<p class="b">{W02}</p>',
+             'Body text, the interface, labels, captions, tables and chart text, at 400, 600 and 700'),
+            ('Lora Italic · quotation', f'<p class="q">“{COMMIT}”</p>', 'Only the words we quote, at 400 and 500')]
     lis = ''.join(f'<li><p class="k">{k}</p>{x}<p class="t">{t}</p></li>' for k, x, t in cols)
     html = f'<style>{css}</style><div class="op"><ul class="fc">{lis}</ul></div>'
     ctx.spec('s-06-opener', html, '06', None,
-             f'The three faces, each in its job and named with its weights. Inter Tight 800 sets the heading {HEAD} for '
+             f'The three faces, each in its job and named with its weights. Inter Tight 800 sets the heading {OPENER_HEAD} for '
              f'titles, headings and big figures. Inter, at 400, 600 and 700, sets the sentence {W02} for body text, the '
              f'interface, labels, captions, tables and chart text. Lora Italic, at 400 and 500, sets our editorial '
              f'commitment, “{COMMIT}”, and only the words we quote.',
@@ -569,10 +571,10 @@ def build(ctx):
                     {'label': 'Display', 'value': 'Inter Tight 800; fallback Arial, sans-serif', 'token': 'oa.font.family.display'},
                     {'label': 'Reading and interface', 'value': 'Inter 400, 600 and 700; fallback Arial, sans-serif', 'token': 'oa.font.family.reading'},
                     {'label': 'Quotation', 'value': 'Lora Italic 400, and 500 on quote cards; fallback Georgia, serif', 'token': 'oa.font.family.quote'},
-                    {'label': 'Source', 'value': 'Google Fonts, SIL Open Font License', 'token': None},
+                    {'label': 'Source', 'value': 'The asset package’s WOFF2 files, SIL Open Font License 1.1', 'token': None},
                 ],
                 'related': ['03', '14', '22'],
-                'builders': ['Load these weights and no others, with the one link in Rule 06.10. Then set faces only '
+                'builders': ['Load these weights and no others, from the files Rule 06.10 names. Then set faces only '
                              'through <code>--oa-font-family-display</code>, <code>--oa-font-family-reading</code> and '
                              '<code>--oa-font-family-quote</code>.'],
             },
@@ -829,7 +831,8 @@ def build(ctx):
             },
             {
                 'id': '06.10', 'title': 'Load the three faces, and let no other face stand in.',
-                'rule': ['Pages load Inter Tight, Inter and Lora from their published files, in the weights the scale uses. '
+                'rule': ['Pages load Inter Tight, Inter and Lora from the asset package’s files, served from our own site, in '
+                         'the weights the scale uses. '
                          'Arial and Georgia appear only as fallbacks inside the font stacks. No other face stands in for '
                          'ours, including Spectral, Source Sans, Public Sans, IBM Plex, Libre Baskerville, Playfair Display, '
                          'Cormorant, Helvetica Neue for display, Times New Roman, Calibri, Roboto, Open Sans and Montserrat.'],
@@ -855,11 +858,11 @@ def build(ctx):
                     {'label': 'Quotation stack', 'value': 'Lora, Georgia, serif', 'token': 'oa.font.family.quote'},
                 ],
                 'related': ['03', '27'],
-                'builders': ['A product loads the three faces with this link: <code>https://fonts.googleapis.com/css2?'
-                             'family=Inter:wght@400;600;700&amp;family=Inter+Tight:wght@800&amp;family=Lora:ital,wght@1,400;'
-                             '1,500&amp;display=swap</code>. Its <code>display=swap</code> shows text at once in the fallback '
-                             'and changes face when the file arrives. Ship the font license with any package that carries '
-                             'the files.'],
+                'builders': ['A product serves the three faces from its own site, as the asset package’s WOFF2 files, with '
+                             'the <code>@font-face</code> rules in Rule 26.5, so its head asks no other site for type. The '
+                             'package’s files carry the arrows our pillar line needs. Each rule’s <code>font-display: '
+                             'swap</code> shows text at once in the fallback and changes face when the file arrives. Ship '
+                             'the font license with any package that carries the files.'],
             },
         ],
         'extras': [

@@ -1082,7 +1082,8 @@ PAGES['A41']['legend_lines'] = {
 _NAME_IG = FRAME['instagram_name'][0].lower() + FRAME['instagram_name'][1:]
 PAGES['A32']['legend_lines'] = {
     'profile-1440': [f'The profile’s name, {PROFILE["name"]}: {_NAME_IG}.', PAGES['A32']['tags']['profile'] + '.']}
-_LI_POSTS = [f'The page’s name at {w} px, {PROFILE["name"]}: typed by LinkedIn.' for w in (552, 390)]
+# Apply 1, FE13-17: one line names both widths. The kit carries it into the A33 and A37 plates at its next run.
+_LI_POSTS = [f'The page’s name at 552 px and 390 px, {PROFILE["name"]}: typed by LinkedIn.']
 PAGES['A33']['legend_lines'] = {'linkedin-feed': list(_LI_POSTS)}
 PAGES['A37']['legend_lines'] = {'linkedin-card': _LI_POSTS + [PAGES['A37']['tags']['linkedin-card'] + '.']}
 
@@ -1421,7 +1422,10 @@ R['23.12'] = {
               ('Flashes', 'None: no two cuts between a light full frame, Newsprint or White, and a dark one, Charcoal, '
                           'inside one second, counting the cut where a Short or a TikTok loops from the end frame back to '
                           'the title frame')],
-    'builders': ['Read the end frame aloud at the cut’s pace, and time it.'],
+    'builders': ['Read the end frame aloud at the cut’s pace, and time it.',
+                 # Apply 1, FE13-04 (DR-379): the same line stands in Rule 22.5
+                 'Find a dated step in the Federal Register’s list of documents open for comment, and check its closing '
+                 'date on the day the piece goes out.'],
     'correct_caption': ('The wide end frame: the step with its date and the tagline, each word spoken, and the right part '
                         'left to YouTube’s end screen.' + ' The video is not yet made, so its script is Illustrative.'),
     'correct_alt': ('A wide end frame on Newsprint: L8 at the top right, the step Comment on the ' + STEP['survey']
@@ -1450,7 +1454,8 @@ R['23.13'] = {
     'basis': 'Rules 13.6, 14.141 and 16.10; EBU R 95; WCAG 2.2 success criterion 1.2.5',
     'specs': [('Chart', 'The chart kit’s own drawing, nothing redrawn; no title, measure line or notes on screen'),
               ('Landscape', 'Laid out at 800 by 450 px and drawn 2.4 times: the chart 720 px wide on the layout, 1,728 px '
-                            'exported, from x 96; its smallest word 31.2 px'),
+                            'exported, from x 96; its smallest word 31.2 px, 6.3 px on an upright 390 px phone, so post '
+                            'the upright cut wherever a phone is the likely screen'),   # Apply 1, FE7-17: 31.2 x 390 / 1,920
               # DR-373: version B's figures (specs/a38-video-frames.json, 1080-s04-short: layout 468 by 832, scale
               # 2.3077, the chart 286 layout px from x 120); the chart kit's smallest word, 13 px, drawn 2.3077 times
               ('Vertical', 'Laid out at 468 by 832 px and drawn 2.31 times: the chart 286 px wide on the layout, 660 px '

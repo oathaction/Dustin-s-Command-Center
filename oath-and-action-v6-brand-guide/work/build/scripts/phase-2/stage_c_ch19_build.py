@@ -379,7 +379,8 @@ def s_criteria(crit, held, own):
                     for v, w in (('all', 'All'), ('met', 'Met'), ('part', 'Met in part'), ('gap', 'Gaps'), ('none', 'Not used today')))
     css = ('.c19-s{display:grid;gap:8px;margin-bottom:12px}.c19-sl{font:var(--oa-type-ui)}'
            '.c19-sb{display:flex;align-items:stretch;border:1px solid var(--edge);background:var(--oa-color-field-ground);min-height:44px;box-sizing:border-box}'
-           '.c19-si{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:var(--oa-type-body);padding:0 12px}'
+           # Apply 1 (FE10-17): the field itself stands 44 px tall, as each choice beside it does
+           '.c19-si{flex:1;min-width:0;min-height:44px;border:0;background:transparent;color:var(--ink);font:var(--oa-type-body);padding:0 12px}'
            '.c19-si:focus-visible{outline:2px solid var(--oa-color-focus-ring);outline-offset:2px}'
            '.c19-x{display:flex;align-items:center;justify-content:center;width:44px;min-height:44px;border:0;background:transparent;color:var(--ink);cursor:pointer}'
            '.c19-x[hidden]{display:none}.c19-x:focus-visible{outline:2px solid var(--oa-color-focus-ring);outline-offset:-4px}'

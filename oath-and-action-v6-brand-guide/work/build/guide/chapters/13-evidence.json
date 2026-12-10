@@ -6,7 +6,7 @@
  "instruction": "Name the kind of evidence behind each claim, with its source and any label beside it.",
  "opener": {
   "specimen": "s-13-opener",
-  "caption": "Connection L02 as our systems atlas records it. Each numeral marks a part that carries its evidence, and the list names the rule that sets it."
+  "caption": "Read the record as one sentence: we have some evidence that money spent on politics can tilt policy toward donors, over 2 to 10 years. Each numeral marks a part that carries that evidence, and the list names the rule that sets it."
  },
  "intro": [
   "Every chart, diagram and claim we publish carries its evidence: what kind it is, how strong, who published it and when. Our systems atlas, Who Do They Answer To?, grades each claim it holds from documented to hypothesis, and that evidence grade sets the words and lines a page may use.",
@@ -520,6 +520,11 @@
      "token": "oa.type.label"
     },
     {
+     "label": "First label in a piece",
+     "value": "In a published piece or a kit specimen, the label with its meaning, in the caption style, as in “Illustrative: we invented this example.” Later labels in the piece stay one word, and so does every label on this guide’s own plates",
+     "token": "oa.type.caption"
+    },
+    {
      "label": "A chart",
      "value": "“Illustrative data” beside its top edge"
     },
@@ -694,7 +699,7 @@
     },
     {
      "label": "Direction",
-     "value": "The atlas’s words, under a heading that names the atlas, such as “The atlas codes these rows toward voters”, with its coding note above the rows"
+     "value": "The atlas’s words, under a heading that names the atlas, such as “Coded toward voters by the atlas”, with its coding note above the rows"
     },
     {
      "label": "Left off",
