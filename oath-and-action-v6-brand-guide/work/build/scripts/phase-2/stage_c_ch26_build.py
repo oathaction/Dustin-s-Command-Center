@@ -377,16 +377,17 @@ var start = () => {
     c = sel[4].value;
     return (c ? cs.filter(t => t.c === c) : role.filter(t => eq(t, 3))).filter(t => t.on === sel[0].value);
   };
-  // one line for each token, in the opening line's form: the short name, its surface class, the color and the contrast
+  // one line for each token, in the opening line's form: the short name, its surface class, then the color with its
+  // contrast, which hold together on a line
   var show = ts => rows.forEach((row, i) => {
     var t = ts[i], w = row.firstChild, b = row.lastChild, h = t, n, c;
     w.textContent = t || i ? '' : __NO__; b.hidden = !t;
     if (!t) return;
     while (by[h.to]) h = by[h.to];
     n = t.css.replace(/-on-\w+$/, '');
-    c = el('span', '', 'c26o-c'); c.append(el('span', '', 'c26o-sw'), /^(palette|derived)$/.test(h.p[2]) ? words(h.n) : t.hex);
+    c = el('span', '', 'c26o-c'); c.append(el('span', '', 'c26o-sw'), (/^(palette|derived)$/.test(h.p[2]) ? words(h.n) : t.hex) + (t.r ? ', ' + t.r : ''));
     c.firstChild.style.background = 'var(' + t.css + ')'; c.firstChild.setAttribute('aria-hidden', 'true');
-    w.append(__LEAD__, el('code', n), __INSIDE__, el('code', '.oa-surface-' + t.on.toLowerCase()), ', ', c, t.r ? ', ' + t.r : '');
+    w.append(__LEAD__, el('code', n), __INSIDE__, el('code', '.oa-surface-' + t.on.toLowerCase()), ', ', c);
     b.lastChild.textContent = ' ' + n;
   });
   pick(-1);
@@ -476,7 +477,7 @@ def specimens():
         f"<style>{o_css}</style>\n"
         f'<div class="c26o"><p class="c26o-t">{O_HEAD_STILL}</p><ol class="c26o-s">{o_fields}</ol>'
         f'<div class="c26o-a"><div class="c26o-r"><p class="c26o-w" role="status">{O_LEAD}<code>{O_SHORT}</code>{O_INSIDE}<code>.oa-surface-{O_SURFACE}</code>, '
-        f'<span class="c26o-c"><span class="c26o-sw" style="background:var({css(O_TOKEN)})" aria-hidden="true"></span>{o_color(O_TOKEN)}</span>, {F["dim_c"]} to 1</p>'
+        f'<span class="c26o-c"><span class="c26o-sw" style="background:var({css(O_TOKEN)})" aria-hidden="true"></span>{o_color(O_TOKEN)}, {F["dim_c"]} to 1</span></p>'
         f'<button type="button" class="c26o-copy">Copy<span class="vh"> {O_SHORT}</span></button></div></div>'
         f'<p class="c26o-m" role="status">{mark("c26o-ok", "success")}{mark("c26o-er", "error")}<span class="c26o-mt"></span></p></div>\n'
         f"<script>\n{o_script}\n</script>\n")
