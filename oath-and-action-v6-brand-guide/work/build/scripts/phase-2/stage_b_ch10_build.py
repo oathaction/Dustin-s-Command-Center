@@ -756,8 +756,9 @@ def specimens(ctx, icons, rows, reads24, v7, sheets, like, figs):
            f'.w{{{t("bodySmall")}}}.id{{{cap_css};color:var(--t2);font-variant-numeric:tabular-nums}}'
            f'.nt{{margin:16px 0 0;{t("bodySmall")};color:var(--t1)}}')
     ctx.spec('s-10-list-41', f'<style>{css}</style>{html}', CH, None,
-             # Apply 1, FE10-04 with FE13-06: one sentence in the accessibility lead's form (ruling R7); the plate's words are live text
-             f'The {len(topics41)} topic and atlas drawings that may be set at 24 px, as a list that gives each drawing’s word and ID.',
+             # Apply 1, FE10-04 with FE13-06: one sentence in the accessibility lead's form (ruling R7); the plate's words are live text.
+             # The lead's check, item 8.2: the sentence no longer opens with the caption's own words.
+             f'A list of {len(topics41)} drawings, each with its word and ID.',
              readable=True, notes='The list of 41 from the construction file, section 10 (DR-136, D2-587). Each of the 37 '
                                   'takes the switch: oa-sym-<id>-24px on 1x screens, oa-sym-<id> from 2x (DR-209, D2-1265).')
 

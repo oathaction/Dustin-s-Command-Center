@@ -1209,7 +1209,7 @@ VIEW_WORDS = {
     'wide_line': 'Open the {w} px page in the {theme} theme at true size',
     # Apply 1 (B33, FE6-13; the editor's words, as chapter 20's): the fold on a plate of whole pages. Its control, the line a
     # reader meets once it is open, and the words each row's line carries while it is closed
-    'fold': 'Show each page at full length',
+    'fold': 'Each page at full length',
     'fold_open': 'Each page below now runs to its foot. Close this row to see the first screens again.',
     'fold_row': 'first screen, ', 'fold_rows': 'first screens, ',
 }

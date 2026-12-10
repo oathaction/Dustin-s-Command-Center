@@ -149,7 +149,7 @@
   "chapter": "19",
   "rule": "19.7",
   "width_px": null,
-  "alt": "The verification matrix as a numbered list of 20 checks, each with what it shows, its method and the criteria it serves.",
+  "alt": "The verification matrix as a numbered list of 20 checks.",
   "illustrative": false,
   "notes": "Readable: the checks and methods of the verification matrix, with what each shows.",
   "readable": true

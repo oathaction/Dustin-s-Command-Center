@@ -13,6 +13,7 @@ This file holds the specs for ten drawings, in the order the engineers need them
 - **Turn 2, part A. The board's script stands, 03:45 UTC.** `work/build/scripts/apply/apply1_board_build.py` wrote its first page, `work/boards/apply-1/20261210_Apply-1-Board.html` (115,450 bytes): six panels, 14 cards, the six charts' 24 pictures placed, and every other picture a labeled gap. Its own text check passes. No browser check has run, as the main session asked. The pictures of today's page wait on the browser gate, which said WAIT (2 browsers open) at the 03:45 reading. The files and how the main session feeds the board are under "The board" below.
 - **Turn 2, part B. "The look" is in, 04:06 UTC.** I looked at every drawing of the ten specs on the build of record (`S/a1/build1/guide.html`, the strict build of 03:59 UTC) at 1440 and 390 px, at Engineer C's Q-EC3 and Q-EC7, and at Engineer S's four routes and masthead. All ten stand as specified. The list holds five fixes, none a Must for the board, and three design points for the creative director.
 - **Turn 2, part B. The board's pictures are placed, 04:13 UTC.** `work/boards/apply-1/20261210_Apply-1-Board.html` stands at 211,530 bytes with 144 pictures and no labeled gap: 55 of today's page from version 21's build, 65 of the build of record, and 24 of the data visualization lead's 28 chart pictures (chart S09 did not change, so its four stay in the folder and off the page). Its own text check passes. Its browser check (`--check`) has not run, as the main session asked. I looked at the page by eye at 1440, 390 and 360 px: no sideways scroll at any of the three, and every picture loaded.
+- **Turn 3, part one. The cover's amendment is in for ES, 04:40 UTC.** "Spec 4, amended in turn 3" holds the creative director's M2, S1 and S2, each tried by injection over the build of record. M2 and S1 stand as the creative director gives them, set on the spacing scale: 79 px of B show on a 1440 by 900 px first screen. One point differs from the review's arithmetic: the space under the links comes from the gap between the cover and Contents, since the cover's bottom padding would leave the links 6 px above the foot of a tall window. **S2 stands on its first trial, and its spec is in the same block**, so ES can build the three in one turn. At 1728 by 1117 px 247 px of B show, where the review expected 294.
 
 ## Specs
 
@@ -167,6 +168,8 @@ For ES. AL's R4 governs the element, the ids, the keyboard, the status region an
 
 For ES (the cover template and `guide-shell.css`). Rule 04.8 as it stands today governs. I drew this over version 21's build at 1440 and 1728 px, with the cover's new sentence in place.
 
+**Amended in turn 3.** The creative director's review changes the cover (M2, S1, S2). The style block, "Clear of the text" and "What shows where" below are replaced by "Spec 4, amended in turn 3" at the end of this spec. Everything else here stands.
+
 **The drawing.** Ampersand B's display master, `work/build/assets/identity/ampersand/20261028_Amp-B-Display-Master.svg`, unchanged, in the cover's ink. Rule 04.1 gives the display master from 48 px up. Inline it as the hinge divider's master is inlined (`svg_inline`, 935 bytes), or draw the sprite's `oa-app-id-20261028-amp-b-display-master` with one `<use>` if the sprite holds it in every build; ES chooses by bytes and by the self-test's lab pages.
 
 **Markup.** Last child of `section.cover`: `<div class="cover-amp" aria-hidden="true">(the master)</div>`. No `data-red`: it is not red.
@@ -205,6 +208,75 @@ The wrapper is the frame: its foot lies on the top edge of the Contents rule, an
 **Print.** Add `.cover-amp` to the print block's hidden list: on paper Contents starts a new page and the rule is no longer under the cover.
 
 **Red.** B is Charcoal. The cover's one red stays the ampersand in the wordmark.
+
+#### Spec 4, amended in turn 3: the creative director's M2, S1 and S2. Ready, written after the 04:39 UTC reading
+
+For ES, to read before it types. I tried all three by injection over the build of record (`S/a1/build1/guide.html`, the loading aid on, headless Chromium) at the sizes the main session named, and at three more. The block under "Style" replaces the style block above. The drawing, the markup, the cut's line, forced colors, print and red stand as written.
+
+**Verdict. M2 and S1 stand as the creative director gives them, set on the spacing scale. S2 stands on its first trial.**
+
+**M2, at 1440 by 900 px.** The ink to ink figures are my box measures plus the 18 px and 12 px that separate the boxes from the ink in the review's two built figures.
+
+| Measure | Built | The review gives | Specified, on the scale |
+|---|---|---|---|
+| The paragraph's last line to the links' words | 86 px | 40 px | 38 px |
+| The links' words to the Contents rule | 164 px | 123 px | 124 px |
+| The Contents rule's top edge | y 1221 | y 1134 | y 1133 |
+| B's top | y 909 | y 822 or higher | y 821 |
+| B on the first screen | 0 px | 78 px | 79 px |
+
+**Where the space comes from.** This is the one point the review's arithmetic could not show. The space above the links comes out of `.cover-start`'s top padding: `--oa-space-200` (16 px) where `--oa-space-800` (64 px) stands. The space under the links can come from the cover's own bottom padding or from the gap between the cover and Contents. I tried the padding first, with the review's exact figures (bottom padding 7 px, top padding 18 px). It shows 78 px of B at 1440 by 900 px, as the review says. On a window taller than the cover's content the cover is one screen tall (`min-height`) and holds the links at its foot, so a bottom padding of 7 px leaves the links' boxes 6 px above the window's foot. I measured that at 1728 by 1117 px (links at y 1067 to 1111) and at 1920 by 1080 px (y 1030 to 1074). The space therefore comes from the gap: from 90em, Contents stands `--oa-space-800` (64 px) under the cover where `--oa-space-1300` (104 px) stands, the cover keeps its 48 px of bottom padding, and the links stay 47 px above the foot of a tall window. Both values are tokens. 18 px and 7 px are not on the scale.
+
+**What shows where, measured with the block below.**
+
+| Window | B's top | B on the first screen | The links' boxes |
+|---|---|---|---|
+| 1440 by 900 px | y 821 | 79 px | y 977 to 1021, under the fold, as today |
+| 1440 by 800 px | y 821 | 0 px | y 977 to 1021 |
+| 1536 by 864 px | y 821 | 43 px | y 977 to 1021 |
+| 1440 by 1000 px | y 821 | 179 px | y 977 to 1021 |
+| 1728 by 1117 px | y 870 | 247 px | y 1026 to 1070, 47 px above the window's foot |
+| 1920 by 1080 px | y 833 | 247 px | y 989 to 1033, 47 px above the window's foot |
+
+- The review expects 294 px of B at 1728 by 1117 px. That figure takes the rule to rise 87 px at every height. On a window taller than the cover's content, `min-height` sets the rule at the window's height plus the gap, so the gain there is the 40 px taken from the gap: 247 px show where 207 show today. At that size the bowl, the crossing and the top of the beak show, and the drawing reads as an ampersand.
+- At 1440 by 800 px none of B shows, since its top is at y 821. A window that short would need the rule 22 px higher still, and the links would then touch the paragraph. I leave it.
+- The first screen at 1440 by 900 px shows the top of the bowl as an arc at the screen's foot, right of the paragraph's first two lines. Seen in the trial's picture.
+
+**S1.** `right: -2.317rem` (37 px). The master's box runs 37 px past the right end of the ink that stays above the cut: that ink ends at x 84.14 of the master's 93.29 units, and the tail that reaches the box's edge lies under the cut. The review gives 38 px, read from the picture; 2.317rem sets the ink's end on the rule's right end, x 1376 at 1440 px. B's box then starts 84 px right of the paragraph's last character where 47 stood, which is two and a half lines of the paragraph (Rule 04.8 asks for one). The box ends at x 1413, inside the 64 px page margin. The page gained no sideways scroll at any size I tried.
+
+**S2. The smaller B, from 64em to 89.99em.** B stands 15.5rem tall (248 px) in a frame 11.625rem tall (186 px, three quarters), on the same rule, with `right: -1.381rem` (22 px, S1's shift at this size, inside the 40 px page margin). The cut is the same line of the master, so 32 percent of the ink lies outside and what stays is one piece. The gap and the cover's spacing stay as built at these widths, since M2 rules from 90em.
+
+| Window | B's frame | B's top under the paragraph's last line | B's left edge to the links' last word | B on the first screen |
+|---|---|---|---|---|
+| 1024 by 768 px | x 781 to 1006, y 964 to 1150 | 77 px | 230 px | 0 px |
+| 1280 by 800 px | x 1037 to 1262, y 1008 to 1194 | 77 px | 422 px | 0 px |
+| 1366 by 768 px | x 1123 to 1348, y 1022 to 1208 | 78 px | 487 px | 0 px |
+
+The review asks for 33 px or more under the paragraph, and 77 px stand. At 1024 px B stands under the paragraph's right end (the paragraph reaches x 930 and B starts at x 781), more than two lines below it. The frame's foot lies on the rule's top edge at all three sizes. None of B shows on a first screen at these sizes. It arrives with the first scroll, on the rule, with the beak's edge on the rule's right end. Seen in the trial's pictures at all three.
+
+**Style.** This is the form I ran, in the shell's own range form.
+
+```css
+.cover { position: relative }
+.cover-amp { display: none }
+@media (min-width: 64em) and (max-width: 89.99em) {
+  .cover-amp { display: block; position: absolute; right: -1.381rem; bottom: calc(-1 * var(--oa-space-1300)); height: 11.625rem; overflow: hidden; color: var(--ink); pointer-events: none }
+  .cover-amp svg { display: block; width: auto; height: 15.5rem }
+}
+@media (min-width: 90em) {
+  .cover-start { padding-top: var(--oa-space-200) }
+  .contents { margin-top: var(--oa-space-800) }
+  .cover-amp { display: block; position: absolute; right: -2.317rem; bottom: calc(-1 * var(--oa-space-800)); height: 19.5rem; overflow: hidden; color: var(--ink); pointer-events: none }
+  .cover-amp svg { display: block; width: auto; height: 26rem }
+}
+```
+
+- The `.contents` line has to stand after the shared rule for section openers (`.contents, .start, .part, .chapter, .appendix { margin-top: var(--oa-space-1300) }`), or that rule wins. In my trial it stood last on the page.
+- `.cover-amp`'s `bottom` is always the gap that stands at that width, so the frame's foot stays on the rule: 104 px under 90em and 64 px from it.
+- Print keeps `.cover-amp` hidden, as built.
+- The comment above the cover's rules in `guide-shell.css` names 90em and `right: 0`. Please bring it to this form.
+
+**Second run, this exact block.** I ran the block above as one style at eight sizes (the six named, 1439 by 900 px and 1100 by 800 px). Every figure in the tables came back the same. At 1439 px and at 1100 px B's top stands 78 px under the paragraph. A count of pixels on each picture puts the ink's right end on the rule's right end to the pixel at all eight: x 1376 at 1440 px, x 1600 at 1728 px, x 984 at 1024 px, x 1240 at 1280 px, x 1326 at 1366 px.
 
 ### Spec 5. Chapter 26's opener as five labeled choices, with its answer line (B37, FE6-26). Ready by the 02:29 UTC reading
 

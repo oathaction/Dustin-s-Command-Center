@@ -45,7 +45,7 @@
   "work/build/guide/specimens/manifest-tokens.json": 11409,
   "work/build/guide/specimens/s-26-8-correct.html": 2104,
   "work/build/guide/specimens/s-11-marks-drawn.html": 6098,
-  "work/build/guide/specimens/s-19-criteria.html": 47887,
+  "work/build/guide/specimens/s-19-criteria.html": 47950,
   "work/build/guide/specimens/s-14-selection-guide.html": 141825,
   "work/build/guide/specimens/s-14-selection-guide.meta.json": 960,
   "work/build/guide/front/where-to-start.json": 6137,
@@ -62,7 +62,7 @@
   "work/build/chart-kit/specs/s30.json": 6515,
   "work/build/chart-kit/specs/s02.json": 8107,
   "work/build/chart-kit/specs/s27.json": 6749,
-  "work/build/guide/specimens/manifest-systems.json": 91342,
+  "work/build/guide/specimens/manifest-systems.json": 91282,
   "work/build/guide/specimens/s-26-token-table.html": 381796,
   "work/build/guide/chapters/01-purpose.json": 56035,
   "work/build/guide/chapters/02-voice.json": 41033,
@@ -214,18 +214,18 @@
   "work/build/guide/specimens/manifest-newsletter.json": 18244,
   "work/build/guide/chapters/24-reports.json": 40303,
   "work/build/guide/specimens/manifest-reports.json": 13118,
-  "work/build/guide/specimens/s-20-6-correct.html": 3571,
-  "work/build/guide/specimens/s-20-7-correct.html": 3634,
-  "work/build/guide/specimens/s-20-8-correct.html": 3649,
+  "work/build/guide/specimens/s-20-6-correct.html": 3566,
+  "work/build/guide/specimens/s-20-7-correct.html": 3629,
+  "work/build/guide/specimens/s-20-8-correct.html": 3644,
   "work/build/guide/specimens/manifest-web.json": 16486,
   "work/build/guide/chapters/20-web.json": 45786,
   "work/build/guide/specimens/s-02-holds.html": 9155,
   "work/build/guide/chapters/21-atlas.json": 55948,
-  "work/build/guide/specimens/s-21-home.html": 3030,
-  "work/build/guide/specimens/s-21-reform.html": 3044,
-  "work/build/guide/specimens/s-21-register.html": 3046,
-  "work/build/guide/specimens/s-21-loop.html": 3038,
-  "work/build/guide/specimens/s-21-14-correct.html": 2648,
+  "work/build/guide/specimens/s-21-home.html": 3025,
+  "work/build/guide/specimens/s-21-reform.html": 3039,
+  "work/build/guide/specimens/s-21-register.html": 3041,
+  "work/build/guide/specimens/s-21-loop.html": 3033,
+  "work/build/guide/specimens/s-21-14-correct.html": 2643,
   "work/build/guide/specimens/manifest-atlas.json": 18667,
   "work/build/guide/specimens/s-24-1-correct.html": 2335,
   "work/build/guide/specimens/s-13-opener.html": 5572,
@@ -237,7 +237,7 @@
   "work/build/guide/specimens/s-11-11-correct.html": 11182,
   "work/build/guide/specimens/s-11-12-correct.html": 9474,
   "work/build/guide/specimens/s-11-2-correct.html": 6317,
-  "work/build/guide/specimens/s-19-opener.html": 1311,
+  "work/build/guide/specimens/s-19-opener.html": 1353,
   "work/build/guide/specimens/s-19-matrix.html": 10806,
   "work/build/guide/specimens/s-19-devices.html": 6531,
   "work/build/guide/chapters/05-color.json": 34993,
@@ -305,7 +305,7 @@
   "work/build/guide/shell/guide-shell.css": 91571,
   "work/build/guide/shell/guide-shell.js": 50397,
   "work/build/guide/shell/fixtures/where-to-start-demo.json": 2144,
-  "work/build/guide/specimens/s-26-opener.html": 11018,
+  "work/build/guide/specimens/s-26-opener.html": 11397,
   "work/build/guide/specimens/s-26-5-correct.html": 4453,
   "work/build/guide/specimens/s-26-5-failure.html": 2337
  },
@@ -1768,6 +1768,106 @@
      "path": "work/build/guide/specimens/manifest-reports.json",
      "before": 13108,
      "after": 13118
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T04:40:20Z",
+   "owner": "EC",
+   "label": "S5 (the creative director's review, the editor's entry 42): the fold's summary reads Each page at full length, chapter 20",
+   "bytes": -15,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-20-6-correct.html",
+     "before": 3571,
+     "after": 3566
+    },
+    {
+     "path": "work/build/guide/specimens/s-20-7-correct.html",
+     "before": 3634,
+     "after": 3629
+    },
+    {
+     "path": "work/build/guide/specimens/s-20-8-correct.html",
+     "before": 3649,
+     "after": 3644
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T04:40:20Z",
+   "owner": "EC",
+   "label": "S5, chapter 21's five folds",
+   "bytes": -25,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-21-home.html",
+     "before": 3030,
+     "after": 3025
+    },
+    {
+     "path": "work/build/guide/specimens/s-21-reform.html",
+     "before": 3044,
+     "after": 3039
+    },
+    {
+     "path": "work/build/guide/specimens/s-21-register.html",
+     "before": 3046,
+     "after": 3041
+    },
+    {
+     "path": "work/build/guide/specimens/s-21-loop.html",
+     "before": 3038,
+     "after": 3033
+    },
+    {
+     "path": "work/build/guide/specimens/s-21-14-correct.html",
+     "before": 2648,
+     "after": 2643
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T04:40:20Z",
+   "owner": "EC",
+   "label": "The accessibility lead's 6.8: the marks before a choice or a status stay out of its name (chapter 19)",
+   "bytes": 105,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-19-criteria.html",
+     "before": 47887,
+     "after": 47950
+    },
+    {
+     "path": "work/build/guide/specimens/s-19-opener.html",
+     "before": 1311,
+     "after": 1353
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T04:40:20Z",
+   "owner": "EC",
+   "label": "S6 (the editor's entry 43) and the accessibility lead's 7.8: the opener's invitation, one lead for two or more tokens, the contrast held alone",
+   "bytes": 379,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-26-opener.html",
+     "before": 11018,
+     "after": 11397
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T04:40:33Z",
+   "owner": "ED",
+   "label": "The accessibility lead's check, item 8.2: s-10-list-41's description no longer repeats its caption",
+   "bytes": -60,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/manifest-systems.json",
+     "before": 91342,
+     "after": 91282
     }
    ]
   }

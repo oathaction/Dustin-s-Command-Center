@@ -710,7 +710,7 @@
   "chapter": "10",
   "rule": null,
   "width_px": null,
-  "alt": "The 37 topic and atlas drawings that may be set at 24 px, as a list that gives each drawing’s word and ID.",
+  "alt": "A list of 37 drawings, each with its word and ID.",
   "illustrative": false,
   "notes": "The list of 41 from the construction file, section 10 (DR-136, D2-587). Each of the 37 takes the switch: oa-sym-<id>-24px on 1x screens, oa-sym-<id> from 2x (DR-209, D2-1265).",
   "readable": true
@@ -1078,7 +1078,7 @@
   "chapter": "11",
   "rule": null,
   "width_px": null,
-  "alt": "The six steps of a state ballot measure, with what happens at each and where the law sets it in four states: Massachusetts, Ohio and Michigan, where the Legislature votes first on a proposed law, and California, where an initiative goes straight to the ballot.",
+  "alt": "A table of six rows, one for each step.",
   "illustrative": false,
   "notes": "A readable table (D2-255, R4-3) of a ballot measure’s six steps, from the research lead’s round 5 facts.",
   "readable": true
@@ -1087,7 +1087,7 @@
   "chapter": "11",
   "rule": null,
   "width_px": null,
-  "alt": "The six steps of a federal civil case, with what happens at each and where the law sets it.",
+  "alt": "A table of six rows, one for each step.",
   "illustrative": false,
   "notes": "A readable table (D2-255, R4-3) of a federal civil case’s six steps, from the research lead’s round 5 facts.",
   "readable": true
@@ -1124,7 +1124,7 @@
   "chapter": "11",
   "rule": null,
   "width_px": null,
-  "alt": "Drawing the marks: a table of each mark, how to draw it at the four circle sizes, its line or size token and its color token.",
+  "alt": "A table of 10 rows, one for each mark, in four columns.",
   "illustrative": false,
   "notes": "A readable table (D2-255) for PP-M1. Every figure is computed from node() and line_segments().",
   "readable": true,
@@ -1152,7 +1152,7 @@
   "chapter": "11",
   "rule": null,
   "width_px": null,
-  "alt": "The six steps, with what happens at each.",
+  "alt": "A table of six rows, one for each step.",
   "illustrative": false,
   "notes": "A readable table (D2-255). Step 6 is named for whoever signs (DR-128).",
   "readable": true

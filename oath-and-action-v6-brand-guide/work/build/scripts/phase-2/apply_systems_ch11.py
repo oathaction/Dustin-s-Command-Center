@@ -748,6 +748,18 @@ READ_NOTE = ('Read as live text (the accessibility lead’s R6): each tracker’
              'written after its drawing, and each mark in the key carries its shape in words. The drawings are unchanged.')
 
 
+def table_alt(html, words, n_rows, n_cols):
+    """The fix turn (the accessibility lead's check, 8.3; the editor's entry 48): a plate that is one table with a hidden
+    caption had the caption's sentence as its stage's description too, so a listener heard it twice running. The stage
+    now takes the editor's short sentence, which says the form and the count, and the caption keeps the rest. The count
+    in the words is held to the table as built."""
+    body = html.split('<tbody>', 1)[1]
+    cols = len(re.findall(r'<th scope="col"', html))
+    if body.count('<tr') != n_rows or cols != n_cols:
+        raise ValueError(f'{words!r} no longer counts the table: {body.count("<tr")} rows, {cols} columns')
+    return words
+
+
 def vh_caption(head):
     """Board 3, reply 20 (AX-S3): a step table's or the marks table's caption, the plate's head sentence, hidden from sight
     by the visually hidden rule in VH_CSS, so a screen reader's list of tables names the table and the screen is unchanged."""
@@ -777,7 +789,7 @@ def s_steps(ctx):
     head = 'The six steps, with what happens at each.'
     html = (f'<style>{css}</style><div class="wr"><table>{vh_caption(head)}<thead><tr><th scope="col">Step</th>'
             f'<th scope="col">What happens</th></tr></thead><tbody>{rows}</tbody></table></div>')
-    alt = head
+    alt = table_alt(html, 'A table of six rows, one for each step.', 6, 2)
     return spec(ctx, 's-11-steps', html, None, alt, readable=True,
                 notes='A readable table (D2-255). Step 6 is named for whoever signs (DR-128).')
 
@@ -861,7 +873,7 @@ def s_marks_table(ctx):
             f'<th scope="col">How to draw '
             f'it at 24, 26, 28 and 30 px</th><th scope="col">Line or size token</th><th scope="col">Color token</th>'
             f'</tr></thead><tbody>{rows}</tbody></table></div>')
-    alt = head
+    alt = table_alt(html, 'A table of 10 rows, one for each mark, in four columns.', 10, 4)
     sid = spec(ctx, 's-11-marks-drawn', html, None, alt, readable=True,
                notes='A readable table (D2-255) for PP-M1. Every figure is computed from node() and line_segments().')
     ctx.specs[sid]['meta']['breakout'] = True      # Apply 1 (FE13-19): room for the token names, as Rule 26.7's table takes
@@ -1363,7 +1375,7 @@ def s_route_steps(ctx, sid, steps, what, alt_head):
     # board 3, reply 20 (AX-S3): the alt is the head sentence alone, and the table takes it as a caption hidden from sight
     html = (f'<style>{css}</style><div class="wr"><table>{vh_caption(alt_head)}<thead><tr><th scope="col">Step</th>'
             f'<th scope="col">What happens, and the law that sets it</th></tr></thead><tbody>{rows}</tbody></table></div>')
-    alt = alt_head
+    alt = table_alt(html, 'A table of six rows, one for each step.', 6, 2)
     return spec(ctx, sid, html, None, alt, readable=True,
                 notes=f'A readable table (D2-255, R4-3) of {what}, from the research lead’s round 5 facts.')
 

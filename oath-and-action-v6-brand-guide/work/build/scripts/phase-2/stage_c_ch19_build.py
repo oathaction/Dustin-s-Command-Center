@@ -415,7 +415,10 @@ def s_criteria(crit, held, own):
            '.c19-f{position:relative;display:inline-flex}.c19-f input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}'
            '.c19-fw{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--edge);font:var(--oa-type-ui);box-sizing:border-box}'
            '.c19-f input:checked+.c19-fw{border-width:2px;font-weight:var(--oa-font-weight-bold);padding:0 13px}'
-           '.c19-f input:checked+.c19-fw::before{content:"\\2713";margin-right:6px}'
+           # The fix turn (the accessibility lead's check, 6.8): each mark drawn before a choice or a status takes a second
+           # declaration with an empty name, as the chart kit's chip has, so a screen reader hears "All" and "Met" and
+           # never the mark's own name
+           '.c19-f input:checked+.c19-fw::before{content:"\\2713";content:"\\2713" / "";margin-right:6px}'
            '.c19-f input:focus-visible+.c19-fw{outline:2px solid var(--oa-color-focus-ring);outline-offset:2px}'
            '.c19-st-line{font:var(--oa-type-ui);margin:4px 0 8px}'
            '.c19-l{list-style:none;padding:0;margin:0;display:grid;gap:0}'
@@ -427,7 +430,7 @@ def s_criteria(crit, held, own):
            '.c19-q>*+*{margin-top:6px}.c19-q ul{padding-left:18px}.c19-q li+li,.c19-q dd+dt{margin-top:4px}'
            '.c19-q dt{font-weight:var(--oa-font-weight-bold)}.c19-q dd{margin:0}'
            '.c19-m{margin-top:8px;font:var(--oa-type-body-small)}.c19-st{font-weight:var(--oa-font-weight-bold);margin-right:4px}'
-           '.c19-st--gap::before{content:"\\25B3";margin-right:4px}.c19-st--met::before{content:"\\2713";margin-right:4px}'
+           '.c19-st--gap::before{content:"\\25B3";content:"\\25B3" / "";margin-right:4px}.c19-st--met::before{content:"\\2713";content:"\\2713" / "";margin-right:4px}'
            '.c19-m a{color:inherit;text-decoration:underline;text-underline-offset:.2em}'
            '.c19-rm{margin-top:12px;padding:12px 0;border-top:1px solid var(--hair);font:var(--oa-type-body-small)}'
            '@media (forced-colors:active){.c19-sb,.c19-fw{border-color:CanvasText}}')
@@ -477,7 +480,7 @@ def s_opener(counts, n):
            '.c19-og{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:8px}'
            '.c19-oc{border:1px solid var(--edge);padding:12px;display:grid;gap:2px;align-content:start}'
            '.c19-on{font:var(--oa-type-h3);font-variant-numeric:tabular-nums}.c19-ow{font:var(--oa-type-ui)}'
-           '.c19-ow--met::before{content:"\\2713";margin-right:4px}.c19-ow--gap::before{content:"\\25B3";margin-right:4px}'
+           '.c19-ow--met::before{content:"\\2713";content:"\\2713" / "";margin-right:4px}.c19-ow--gap::before{content:"\\25B3";content:"\\25B3" / "";margin-right:4px}'
            '.c19-ox{font:var(--oa-type-caption);color:var(--sec)}')
     body = (f'<style>{BASE}{css}</style><div class="c19"><p class="c19-ot">WCAG 2.2’s {n} criteria at levels A and AA, as this '
             'guide meets them today</p><ul class="c19-og">'
@@ -582,8 +585,8 @@ def s_matrix():
            '@media (max-width:30em){.c19-dl div{grid-template-columns:1fr;gap:0}}')
     # Apply 1 (FE10-04 with FE13-06, R7): the list is live text, so its description is one sentence, the editor's
     return spec('s-19-matrix', f'<style>{BASE}{css}</style><div class="c19"><ol class="c19-ml">{rows}</ol></div>', '19.7',
-                f'The verification matrix as a numbered list of {len(MATRIX)} checks, each with what it shows, its method and '
-                'the criteria it serves.', readable=True,
+                # the fix turn (the check, 8.2; the editor's entry 47): the caption says what each check holds
+                f'The verification matrix as a numbered list of {len(MATRIX)} checks.', readable=True,
                 notes='Readable: the checks and methods of the verification matrix, with what each shows.')
 
 
@@ -640,8 +643,10 @@ DEVICES = [
         'Go through the ten things to listen for below, and write Pass or Fail beside each with what you heard.',
         'Press that button three times to turn VoiceOver off.',
         # Apply 1 (B14): voice control, which checks that each control answers to the words it shows (WCAG 2.5.3)
-        'Open Settings, then Accessibility, and turn on Voice Control. Say “Show names”, then say “Tap” and the words on a '
-        'control. Each control answers to the words it shows. Turn Voice Control off when you finish.']),
+        # the fix turn (the accessibility lead's check, 6.5; the editor's entry 45): the first-use sentence, from Apple's page
+        'Open Settings, then Accessibility, and turn on Voice Control. The first time, the phone sets it up and downloads a '
+        'file, so be on Wi-Fi. Say “Show names”, then say “Tap” and the words on a control. Each control answers to the words '
+        'it shows. Turn Voice Control off when you finish.']),
     ('Android phone with TalkBack', [
         'Open Settings, then Accessibility, then TalkBack, and turn on the TalkBack shortcut. Makers name these menus '
         'differently; the shortcut is usually holding both volume keys for three seconds.',
@@ -651,7 +656,7 @@ DEVICES = [
         'Go through the ten things to listen for below, and write Pass or Fail beside each with what you heard. Gestures '
         'differ between TalkBack versions; Google’s TalkBack help lists the ones on your phone.',
         'Hold both volume keys for three seconds to turn TalkBack off.']),
-    ('Windows PC with NVDA and a contrast theme', [
+    ('Windows PC with NVDA and its contrast themes', [      # plural, as Rule 19.9's row has it (the check, 6.4)
         'Download NVDA, a free screen reader, from nvaccess.org and install it. Start it from the Start menu; it says '
         '“NVDA started”.',
         'Open the page in Chrome, Edge or Firefox. Press Tab to move from control to control, and Shift and Tab to go back. '

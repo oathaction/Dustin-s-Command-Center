@@ -32,15 +32,18 @@ Hand-over lines, each with its time from the clock.
 - **The creative director's words, first set, at 04:33 UTC.** "Words for the main session", item 1: Rule 18.15's sentence as it stands and with its clause, for the board (S4). "Words for ES", item 9: the no-match line with one word added, and the match lines signed (S3). "Words for EC", entries 42 and 43: the fold's summary and the opener's lines (S5, S6). Register row A1-ED-20 is struck. In my list of short titles the clause that pointed at "Words for RL" is cut.
 - **My two changes from the creative director's review, built at 04:35 UTC by the ledger's clock.** `guide_editor_ch02.py` (S8): the line above the table in "What a piece of ours holds" reads "Six things a reader can use." and the caption keeps the rest; the chain rewrote `s-02-holds.html` alone, 73 bytes lighter. `phase4_ch24_words.py` (S10): Rule 24.1's six labels give the part first, "Bleed, 9 pt", "Outside margin, 60 pt", "Live area, 36 pt in", "Rail, three columns", "Text, eight columns, and one left empty beside the rail" and "Spine margin, 48 pt"; Engineer C's build rewrote `s-24-1-correct.html` and `manifest-reports.json`, 20 bytes in all.
 - **The board's words, at 04:37 UTC.** The section "The board's words" holds my reading of panel 1, 31 rows for the board's three files with each piece counted once in its file, eleven picture descriptions for my own plates, and the shell's new words, signed. Nothing of mine is mid-edit.
+- **The accessibility lead's words, at 04:39 UTC.** "Words for EC", entries 44 to 48: the opener's hidden description as one sentence, the iPhone script's step 7 with its first-use sentence, the Windows list's heading in the plural, `s-19-matrix`'s description, and the four chapter 11 tables. Rule 18.15's clause is weighed against the lead's and the creative director's under "Words for the main session", and the register gains row A1-ED-21 for it. `s-10-list-41`'s description is mine and builds next.
+- **Finished at 04:40 UTC.** `stage_b_ch10_build.py`: `s-10-list-41`'s description is the accessibility lead's sentence, built under the lock and measured (60 bytes lighter, one line of `manifest-systems.json`). Every file I hold is in the state these notes describe: `guide_editor_ch02.py` (L4, S8), `phase4_ch24_words.py` (S10) and `stage_b_ch10_build.py` are built; `stage_c_ch18_build.py` waits on Dustin's yes for Rule 18.15's clause.
 
 ## Words for the main session
 
 1. **Rule 18.15's clause, for Dustin's name on the board (the creative director's ruling (b) and S4).** Read at 04:33 UTC in `work/build/guide/chapters/18-components.json`, the chapter as it prints. The rule sets the label above its field in two sentences, one in the rule's text and one under "Why it works". The clause goes in the first, and the second needs three words to agree with it.
    - The rule's text, its second sentence, today, word for word: "It has a visible label above its field and a field of type search; a placeholder never stands in for the label."
-   - The same with the clause: "It has a visible label above its field, or to the field’s left where the search stands in a row of the masthead, and a field of type search; a placeholder never stands in for the label."
+   - The same with the clause: "It has a visible label above its field, or to the field’s left where the search stands in one row of a masthead, and a field of type search; a placeholder never stands in for the label."
    - Why it works, its first sentence, today, word for word: "A placeholder vanishes at the first letter typed, so the label sits above the field, where it stays in view."
    - The same, to agree: "A placeholder vanishes at the first letter typed, so the label sits above the field or beside it, where it stays in view."
    - An asking line, if the board sets this beside Rule 14.20: "May Rule 18.15 let a label stand to the left of its field in the masthead? The guide’s own search sets “Find a rule” there, where it stays in view, and the rule’s words say above. In the phone menu, which has the room, the label stands above."
+   - Weighed at 04:39 UTC against the two other clauses on offer. The accessibility lead's check (item 2.4) gives "above its field, or beside it in a bar one row tall", and the creative director's ruling (b) gives "above the field, or at its left on one line where the field stands in a bar". I keep "to the field's left" over "beside it", since a label after its field is a form the guide never draws and "beside" would allow it. I keep "one row of a masthead" over "a bar one row tall", for two reasons: the guide's own masthead stands two rows tall with the search in its first, so the lead's words would not cover the case they are written for, and "a bar" would let any toolbar in a product set its label at the side, which is more than the one built case shows. If the main session wants the wider license, the lead's clause with one repair does it: "above its field, or beside it where the field stands in a bar's one row".
    - Nothing else in the rule changes: its plates, its rows and its code set all show a label above a field, which stays the first form. The generator is `stage_c_ch18_build.py`, which I hold, and I change it only on Dustin's yes.
 
 ## Words for ES
@@ -216,15 +219,28 @@ Rewritten at 02:34 UTC with AL's rulings R8 to R10 and the research lead's F8 in
 42. **S5, the fold's summary on the eight plates of chapters 20 and 21.** It reads "Each page at full length", so the summary names what opens, as Rule 18.8 asks. It is one constant in each generator: `'fold'` at line 920 of `phase4_ch20_build.py` and at line 1212 of `phase4_ch21_build.py`, which read "Show each page at full length" today. The line inside the fold and the two words in each row's label stand: "Each page below now runs to its foot. Close this row to see the first screens again." and "first screen, ". This replaces the first point of entry 26 and item 5 of "Words for DD", and it closes my register row A1-ED-20, which I have struck. The creative director gives the time as "when chapters 20 and 21 next open". The board quotes today's words in five places (four in the manifest, one in the data script), which change on the day the plates do.
 43. **S6, the opener's invitation and its lead.** This replaces the head line in entry 10 and what entry 41 signed at (e); the answer line for one token and the line for no token stand.
     - The line over the fields as the plate opens (`O_HEAD_STILL`): "Five steps to a token, for a caption on a Charcoal panel. Change a step to see another."
-    - The same line after the first change, and the hidden description from then on (`O_HEAD_LIVE`): "Five steps to a token. Change a step to see another."
+    - The same line after the first change (`O_HEAD_LIVE`): "Five steps to a token. Change a step to see another."
     - A choice that holds one token, unchanged: "The token: --oa-color-text-secondary inside .oa-surface-charcoal, Dim Newsprint, 7.26 to 1"
     - A choice that holds two, three or four tokens: one lead line, then a line for each token that opens with its name. For Prussian, State, Warning:
       "Two tokens hold this choice:"
       "--oa-color-state-warning-mark inside .oa-surface-prussian, Newsprint, 9.42 to 1"
       "--oa-color-state-warning-text inside .oa-surface-prussian, White, 13.28 to 1"
       The lead's number is a word, by H06: "Two", "Three" or "Four". Its other words are the no-token line's own ("No token holds this choice."), so the three cases read as one family.
-    - The hidden description as the plate opens stands as entry 10 gives it. The line over the fields sits inside the group, so a screen reader hears the invitation there, and the description need not say it twice.
+    - The hidden description is entry 44's one sentence, from the start and after every change. The line over the fields sits inside the group, so a screen reader hears the invitation there, and the description need not say it twice.
     - Not asked of me, and yours or the main session's to weigh: the creative director's review (section 2) also asks that the ratio keep its ground in words, as today's page has it. If that is taken, each line ends as the table's own cell does, as in "7.26 to 1 on Charcoal".
+
+### The accessibility lead's check, at 04:39 UTC
+
+44. **The opener's hidden description, one sentence from the start (the check, item 7.5).** "Five labeled selects, one for each step to a token, over an answer line for each token the choice holds, each with its own Copy button." It is 26 words in R7's form: the markup, its count and what each part does. It names no value, so it is true as the plate opens and after every change, and the script no longer has to write the description when a step first changes; only the line over the fields changes then (entry 43). This replaces the 44-word description in entry 10 and the two points of entry 43 that spoke of the hidden description. I did not use the line over the fields for it, as the check offers, since that line sits inside the group and a listener would hear it twice.
+45. **The iPhone script, step 7 (item 6.5).** One sentence joins it, the second, which R10 gives from Apple's own page by the research lead's row. The step whole: "Open Settings, then Accessibility, and turn on Voice Control. The first time, the phone sets it up and downloads a file, so be on Wi-Fi. Say “Show names”, then say “Tap” and the words on a control. Each control answers to the words it shows. Turn Voice Control off when you finish."
+46. **The Windows list's heading (item 6.4).** Today: "Windows PC with NVDA and a contrast theme". New, to match Rule 19.9's row and the results plate: "Windows PC with NVDA and its contrast themes". It is line 654 of `stage_c_ch19_build.py`.
+47. **`s-19-matrix`'s description (item 8.2): signed as the check gives it.** "The verification matrix as a numbered list of 20 checks." The caption under the plate already says what each check holds. The other description the item names, `s-10-list-41`, is in my own generator and I am building it now: "A list of 37 drawings, each with its word and ID."
+48. **DR-294's four tables in chapter 11 (item 8.3).** Each says one sentence twice, as the stage's description and as the table's hidden caption. The check's first choice is to leave the stage's description out where a plate is one table with a caption, and I agree: the group has its name, and the table has its caption. If the build has to have a description, give each plate one that says the form and the count and leaves the rest to the caption, which stays as it is:
+    - `s-11-steps`: "A table of six rows, one for each step."
+    - `s-11-marks-drawn`: "A table of 10 rows, one for each mark, in four columns."
+    - `s-11-ballot-steps`: "A table of six rows, one for each step."
+    - `s-11-court-steps`: "A table of six rows, one for each step."
+    I counted the rows and columns in the four built plates. In `apply_systems_ch11.py` one string feeds both places today, so the two need a name each.
 
 ### `selection_guide_build.py`
 
@@ -252,7 +268,7 @@ One sentence for each readable plate whose hidden description repeated its own l
 | `s-10-6-correct` | Seven symbols in a list, each with its word, its typed chip where it is an atlas element, and a line on when to use it. |
 | `s-10-8-correct` | One domain of the atlas as its name and chip, then two lists, its six variables and 10 reforms, each item with its drawing, name and chip. |
 | `s-10-9-correct` | Eight groups of drawings for close subjects in a list, each with the drawings’ words and IDs and what tells them apart. |
-| `s-10-list-41` | The 37 topic and atlas drawings that may be set at 24 px, as a list that gives each drawing’s word and ID. |
+| `s-10-list-41` | A list of 37 drawings, each with its word and ID. (Changed at 04:40 UTC on the accessibility lead's check, item 8.2: the first form opened with its caption's words.) |
 | `s-15-6-correct` | Two loops as drawings with their steps numbered, each with a sentence that reads it aloud, its connections with their grades and its count of minus signs. |
 | `s-15-10-correct` | A connection drawn from the technology layer to the core layer, then a card for a connection the atlas reviewed and did not draw, with its reasons. |
 | `s-15-14-correct` | A loop of two variables as a drawing, with a sentence that reads it aloud and the atlas’s revision of its evidence. |
@@ -277,7 +293,7 @@ One sentence for each readable plate whose hidden description repeated its own l
 | `s-13-12-correct` | `phase3_ch13_build.py` | A quotation set beside a variable of our systems atlas, with who said it, where and when, and its source line. |
 | `s-19-results` | `stage_c_ch19_build.py` | The guide’s own results, in two lists, Tested and Not tested. |
 | `s-19-devices` | `stage_c_ch19_build.py` | The device script as five numbered lists, and the ten things to listen for. |
-| `s-19-matrix` | `stage_c_ch19_build.py` | The verification matrix as a numbered list of 20 checks, each with what it shows, its method and the criteria it serves. |
+| `s-19-matrix` | `stage_c_ch19_build.py` | The verification matrix as a numbered list of 20 checks. (Cut at 04:39 UTC on the accessibility lead's check, item 8.2: the caption says the rest. Entry 47 of "Words for EC".) |
 
 The last two count the plate as B14 builds it: five scripts and 20 checks. If either count lands another way, the number in the sentence follows the plate.
 
@@ -289,7 +305,7 @@ The last two count the plate as B14 builds it: five scripts and 20 checks. If ei
 
 **No writer in this chat (1):** `s-12-owner-correct` is written by `stage_b_ch12_systems_build.py`, which section 2.2 gives to no one. Its sentence: "A federal records request as a numbered list of four steps, each with who acts, what they do, who owns the next step and its deadline." It is in "Requests" and in a register row.
 
-**Already one sentence since DR-294 (4):** `s-11-steps`, `s-11-marks-drawn`, `s-11-ballot-steps` and `s-11-court-steps`. Each still repeats its live words in full, since the sentence is also the table's hidden caption. AL may want to say whether a table's caption and its description should be the same words.
+**Already one sentence since DR-294 (4):** `s-11-steps`, `s-11-marks-drawn`, `s-11-ballot-steps` and `s-11-court-steps`. Each still repeats its live words in full, since the sentence is also the table's hidden caption. AL may want to say whether a table's caption and its description should be the same words. It has: the check's item 8.3 asks that the stage's description go, and entry 48 of "Words for EC" gives a sentence for each if the build has to have one.
 
 ## DR-473: where a bill's or a law's short title prints
 
@@ -531,6 +547,10 @@ The main session answered requests 1 to 3 before 02:29 UTC by the clock: all thr
 - D5-xxx | S4: Rule 18.15's clause is written for the board and not built | It changes a settled rule, which needs Dustin's name
 - D5-xxx | Six phrases in my list of short titles and my register rows were reworded, and one clause cut on the creative director's mark | The board prints them word for word to a reader outside the studio
 
+- D5-xxx | The opener's hidden description names its five selects and its answer lines and no value | One sentence then holds before and after every change, and the line over the fields is not said twice
+- D5-xxx | Rule 18.15's clause keeps "to the field's left" and "one row of a masthead" over the two other clauses on offer | The guide's masthead stands two rows tall, so "a bar one row tall" would not cover it, and "beside" would allow a label after its field
+- D5-xxx | DR-294's four tables take a description of the form and the count only, if the build must have one | The table's caption already names it, and the check's first choice is no description at all
+
 ## Measures
 
 - FE1-18, DR-472, FE13-11, FE1-11 with FE12-11, FE13-01: the two front files: +1,988 bytes in 2 changed file(s) of 2 named (ED). These are source files; their words reach the page through ES's build.
@@ -559,6 +579,8 @@ The main session answered requests 1 to 3 before 02:29 UTC by the clock: all thr
 - S8 (the creative director's: s-02-holds says its opening line once): -73 bytes in 1 changed file(s) of 1 named (ED)
 - S10 (the creative director's: Rule 24.1's key, part first in all six labels): +20 bytes in 2 changed file(s) of 3 named (ED)
 
+- The accessibility lead's check, item 8.2: s-10-list-41's description no longer repeats its caption: -60 bytes in 1 changed file(s) of 1 named (ED)
+
 The rows count every output file a run rewrote, the manifests and the entry files among them, so their sum runs over what reaches the page. Chapters 05 and 06 are not in these rows; ES's run of the systems chain measures them.
 
 ## Not made
@@ -584,6 +606,7 @@ The rows count every output file a run rewrote, the manifests and the entry file
 | A1-ED-17 | B18 (FE11-08 part c), fact F4 | The tracker's notes on the home page (A06) | The sentence on how one bill came to hold both parts is not made. The committee report the finding named does not say it | Apply 2, in the research lead's words and with its sources (H. Res. 1438 and H. Rept. 119-755), in fact F4 | A06 is a kit export, and the main session left the sentence out of this chat | Open, for Apply 2 |
 | A1-ED-18 | DR-473 | Chapters 01, 02, 14, 20, 21 and 23 | Fifteen groups of places print a bill's or a law's short title as its name; the list is in the editor's notes under "DR-473", and panel 1 of the board prints it | Each row of the list gives the words that would follow H12 | DR-473: places outside B18's named ones go to Dustin and stay unchanged | Open, for Dustin on the board |
 | A1-ED-19 | FE8-18 | Chapter 24, Rule 24.1's caption and alt (`phase4_ch24_words.py`) | Both name six numbered markers and a key, built ahead of EC's markers | If the markers do not land in this chat, take the two sentences out | The guide's check wants every word drawn in a picture in its alt, so the words had to be ready first | Closed: EC's markers and key landed at 02:42 UTC by EC's notes, and the plate prints the six labels from my list |
+| A1-ED-21 | B33 (FE6-04); the creative director's ruling (b); the accessibility lead's check, item 2.4 | Chapter 18, Rule 18.15's text and its "Why it works" (`stage_c_ch18_build.py`) | The rule says a search "has a visible label above its field", and the guide's own search sets "Find a rule" to the left of its field in the masthead, where it stays in view | One clause in the rule's second sentence and three words under "Why it works"; both are in these notes under "Words for the main session" | It changes an approved rule's words, which needs Dustin's name | Open, for Dustin on the board |
 
 Struck at 04:33 UTC: row A1-ED-20, the fold's summary against Rule 18.8. The creative director's S5 settles it: the summary reads "Each page at full length", and the words are with Engineer C as entry 42.
 
@@ -605,6 +628,8 @@ Struck at 04:33 UTC: row A1-ED-20, the fold's summary against Rule 18.8. The cre
 - The board's words: a script counted each of the 35 quoted pieces once in its file at 04:36 UTC. Each of the eleven picture descriptions was read against its plate's file and its `git diff 4131623a`. I counted six "Skip this specimen" links in the build of record (`a1/build1/guide.html`, 03:59 UTC) for row 28.
 - Rule 18.15 read in the chapter's own file, `18-components.json`; the shell's new words read in `guide_build.py` and `guide-shell.js`.
 
+- `s-10-list-41` (04:40 UTC): `stage_b_ch10_build.py --no-draw` ran under the lock and changed one line of `manifest-systems.json`, the description, by word diff; the 27 chapter 10 plates and the chapter's file kept their hashes. For entry 48 I counted the rows and columns of the four chapter 11 tables in their built files.
+
 ## Not tested
 
 - No browser. I opened none, so I have not seen any change drawn: the opener's pair, the new plate at 1440 or 390 px, chapter 06's one-line labels, the no-wrap span on the tagline, the two page heads of Rule 03.3 or chapter 05's title. DD looks at each.
@@ -620,3 +645,4 @@ Struck at 04:33 UTC: row A1-ED-20, the fold's summary against Rule 18.8. The cre
 - The board was read as text. That a pair's built picture sits off a phone's screen rests on the board's style rule, and I did not see it on a phone.
 - Entries 39, 42 and 43 of "Words for EC", item 9 of "Words for ES" and Rule 18.15's clause are words on paper. By the measures ledger Engineer C built entries 40 and 41 at 04:24 UTC; I have not read the built plates.
 - The seven picture descriptions I did not write (chapters 11, 14, 19 and 26) are not checked by me.
+- The accessibility lead's sentence for the iPhone step rests on its ruling R10 and the research lead's row, which quotes Apple's page; I opened no Apple page. Entries 44 to 48 are words on paper until Engineer C builds them.

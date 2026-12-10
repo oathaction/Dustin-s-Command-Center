@@ -1,23 +1,38 @@
 {
  "decisions": {
-  "reply_line": "Apply 1: by name, B37 as built: yes; Rule 14.20 takes Rule 14.10’s words: yes; and the short titles as recommended.",
+  "reply_line": "Apply 1: by name, B37 as built: yes; Rules 14.20 and 18.15 take the new words: yes; and the short titles as recommended.",
   "items": [
    {
     "code": "B37",
     "title": "Chapter 26’s token tools, as built (B37)",
-    "asks": "You asked to see this built before it stays in. It is saved apart from the rest of the pass, so a no takes it out."
+    "asks": "Do chapter 26’s token tools stay in the guide as built? You asked to see them built before they stay in. We saved this work apart from the rest of the pass, so if you say no, we take it out and the rest stays as it is."
    },
    {
     "code": "Rule 14.20",
-    "title": "Rule 14.20 follows Rule 14.10",
+    "title": "Rule 14.20, to match Rule 14.10",
     "today": "Choose the two years for a reason the measure line states, and when a longer record would change how a reader sees the move, give that record in a note (Rule 14.10).",
     "proposed": "Choose the two years for a reason the notes state, and when a longer record would change how a reader sees the move, give that record in a note (Rule 14.10).",
-    "asks": "You approved moving a chart’s reason for its first and last dates from the measure line to the notes (B21). Rule 14.20 still says the measure line, and your answer did not name it. Chat 17 would make the change with the chart pass."
+    "asks": "May Rule 14.20 take the same change? You approved moving the reason for a chart’s first and last dates from the measure line to the notes (B21). Rule 14.20 still says the measure line, and your answer did not name it. If you say yes, chat 17 makes the change with the chart pass."
+   },
+   {
+    "code": "Rule 18.15",
+    "title": "Rule 18.15, a label to the left of its field in the masthead",
+    "today": "It has a visible label above its field and a field of type search; a placeholder never stands in for the label.",
+    "proposed": "It has a visible label above its field, or to the field’s left where the search stands in one row of a masthead, and a field of type search; a placeholder never stands in for the label.",
+    "more": [
+     {
+      "label": "Why it works, its first sentence",
+      "today": "A placeholder vanishes at the first letter typed, so the label sits above the field, where it stays in view.",
+      "proposed": "A placeholder vanishes at the first letter typed, so the label sits above the field or beside it, where it stays in view."
+     }
+    ],
+    "asks": "May Rule 18.15 let a label stand to the left of its field in the masthead? The guide’s own search, which you approved as B33, sets “Find a rule” there, where it stays in view, and the rule’s words say above. In the phone menu, which has the room, the label stands above. The creative director and the accessibility lead both accept the built form. If you say no, the label moves above its field and the masthead’s first row grows taller."
    },
    {
     "code": "DR-473",
-    "title": "The other short titles",
-    "asks": "The editor found fifteen groups of places outside B18’s named ones where a bill’s or a law’s short title stands as its name. The studio recommends that rows 1 to 5, 7 and 8 follow H12’s new sentence in the chat that opens each: H.R. 7008 in chapters 01, 02 and 20 and S. 146, the law the carousel follows, in Apply 2; charts S01, S61 and S62 in chat 17. Rows 6 and 9 to 15 stand."
+    "title": "Short titles outside the places you named (DR-473)",
+    "asks": "Do seven rows of the list below change, and do the other eight stand? The editor found fifteen groups of places, outside the ones your answer to B18 named, where a bill’s or a law’s short title stands as its name. The studio recommends that rows 1 to 5, 7 and 8 follow house rule H12’s new sentence, quoted below, each in the chat that next opens its files: H.R. 7008 in chapters 01, 02 and 20 and S. 146, the law the carousel follows, in Apply 2, and charts S01, S61 and S62 in chat 17. Rows 6 and 9 to 15 would stay as they are.",
+    "h12": "A bill’s or a law’s short title is the name its sponsors chose. Give the number and say in plain words what the measure does. Print the short title once, as the measure’s own title, when a reader would search for it."
    }
   ]
  },
@@ -31,7 +46,7 @@
   {
    "change": "B33, the fold of chapters 20 and 21’s full-length frames (FE6-13)",
    "specified": "Each page’s first screen at the six sizes, with the full-length frames folded under a disclosure",
-   "built": "A crop in place: each frame stays once and is cropped to its page’s first window until the reader opens “Show each page at full length”",
+   "built": "A crop in place: each frame stays once and is cropped to its page’s first window until the reader opens the row “Each page at full length”",
    "why": "The kit holds first-screen views for three of a page’s six sizes at most, a new view changes a kit spec (DR-470), and placing each long frame twice would add 100,000 to 200,000 bytes"
   },
   {
@@ -44,7 +59,7 @@
    "change": "B33, the search’s label in the masthead (FE6-04)",
    "specified": "Rule 18.15 sets a label above its field",
    "built": "“Find a rule” stands left of its field on one line in the masthead, and above it in the phone menu",
-   "why": "A label above the field would raise the masthead’s first row. The label stays visible at all times, which is the rule’s reason. The creative director accepts the built form and asks that Rule 18.15 gain one clause by your name, which panel 1 asks"
+   "why": "A label above the field would raise the masthead’s first row. The label stays visible at all times, which is the rule’s reason. The creative director and the accessibility lead accept the built form, and panel 1 asks you for one clause in Rule 18.15"
   },
   {
    "change": "B33, the search’s bytes (FE6-04)",
@@ -55,7 +70,7 @@
   {
    "change": "B37, chapter 26’s opener (FE6-26)",
    "specified": "Five choices and one answer line, 2,500 to 4,000 bytes",
-   "built": "Five choices and one to four answer lines, each with its own Copy; four choices of 104 give the no-token line. 9,270 bytes, and 10,398 for all of B37",
+   "built": "Five choices and one to four answer lines, each with its own Copy; four of the 104 choices lead to no token, and the plate says so. 9,270 bytes, and 10,398 for all of B37",
    "why": "A choice of surface, role, emphasis, state and component can end at a family of two to four tokens (a warning’s words and its mark, a button’s label and its edge), as Rule 26.4’s own examples do"
   },
   {
@@ -98,7 +113,7 @@
    "change": "Rule 01.16’s source line (FE11-17)",
    "specified": "“a standing analysis by a think tank that lists labor unions among its funders”",
    "built": "“an analysis by a think tank that labor unions helped found”",
-   "why": "The institute’s own pages refused the research lead’s client, so its list of funders is not confirmed. Its own published history, read in full, supports the founding"
+   "why": "The institute’s site would not serve its pages to the research lead’s tool, so its list of funders is not confirmed. Its own published history, read in full, supports the founding"
   },
   {
    "change": "Two civic glosses on the vocabulary sheet (FE3-10)",
@@ -127,7 +142,7 @@
   {
    "change": "The new plate’s opening line (FE4-06)",
    "specified": "“Six things a reader can use, each asked for by a rule in this guide and shown in our own words.”",
-   "built": "“Each row gives the rule to read”, with the place each quoted line comes from",
+   "built": "“Six things a reader can use.” over the table, and a caption that says each row names the rule to read and where its line stands",
    "why": "No rule asks for a person in a piece, so the line may not say one does (the creative director’s reading). Two quoted lines come from other places than the finding named"
   },
   {
@@ -145,8 +160,8 @@
   {
    "change": "“Skip this specimen” (FE10-21)",
    "specified": "Before any specimen with more than 20 Tab stops, about 15 specimens",
-   "built": "The build counts Tab stops and places the link; a code plate counts as one specimen",
-   "why": "The finding’s own words are “any specimen”"
+   "built": "The build counts Tab stops and places the link. Six plates take it on this build, two of them code plates, since a code plate counts as one specimen",
+   "why": "The finding says “any specimen”, so a code plate takes the link too. Its figure of about 15 was a guess at the count, which is six"
   },
   {
    "change": "Three small faults in chapter 23’s plates (FE13-17)",
@@ -211,6 +226,46 @@
    "wrong": "None of the five has been run on a device; RL read the makers' pages for the three new parts and ran none",
    "fix": "Run each once on its device and record it as Rule 19.8 sets",
    "why": "No device here",
+   "status": "Open"
+  },
+  {
+   "owner": "Accessibility",
+   "code": "AL1-5",
+   "source": "AL, the check, item 2.4",
+   "where": "Rule 18.15 and the guide's own masthead",
+   "wrong": "Rule 18.15 says a search has \"a visible label above its field\". The guide's own search sets its label beside the field in the masthead's one-row bar. The label is always in view, which is the rule's reason, so nothing fails",
+   "fix": "When Rule 18.15 is next open: \"above its field, or beside it in a bar one row tall\"",
+   "why": "It changes an approved rule's sentence, which this chat does not name",
+   "status": "Open, for Dustin"
+  },
+  {
+   "owner": "Accessibility",
+   "code": "AL1-6",
+   "source": "AL, the check, item 6.8",
+   "where": "`s-19-criteria`, three rules in its style",
+   "wrong": "A check drawn as CSS content joins the control's name: the chosen filter choice is named \"✓ All\", and \"✓ Met\" marks read the same way. In version 21 too",
+   "fix": "The second declaration `content:\"\\2713\" / \"\"` on each of the three rules",
+   "why": "Not named in this chat; found while checking B14's filter",
+   "status": "Open, unless EC makes it with the other Shoulds"
+  },
+  {
+   "owner": "Accessibility",
+   "code": "AL1-7",
+   "source": "AL, the check, item 7.6",
+   "where": "The build's name for an interactive opener (`s-26-opener`, and `s-24-opener` from before)",
+   "wrong": "The group's name is its description's first six words, cut: \"The five steps that choose a…\"",
+   "fix": "Name an interactive opener by its own title",
+   "why": "The build's naming rule is shared by every opener; ES to say whether it can change now",
+   "status": "Open"
+  },
+  {
+   "owner": "Accessibility",
+   "code": "AL1-8",
+   "source": "AL, R5, proof (d)",
+   "where": "The page printed from the browser to a PDF",
+   "wrong": "Nobody has printed the whole page with the loading aid in place, during the pass or after it. The print events were run and released every chapter",
+   "fix": "Print once to PDF during the pass and once after, and count the chapters and the open disclosures in the file",
+   "why": "Not run in this chat by ES or by me",
    "status": "Open"
   },
   {
@@ -485,13 +540,13 @@
   },
   {
    "owner": "Editor",
-   "code": "A1-ED-20",
-   "source": "B33 (FE6-13), Rule 18.8",
-   "where": "Chapters 20 and 21, the fold’s summary on eight plates (`phase4_ch20_build.py`, `phase4_ch21_build.py`)",
-   "wrong": "The summary reads \"Show each page at full length\", a command. Rule 18.8 says a disclosure's \"words name what opens, such as “The lines in words”\", so the guide's own disclosure words itself another way than its rule",
-   "fix": "\"Each page at full length\"",
-   "why": "The finding, the brief, AL's ruling R12 and DD's Spec 6 all quote the built words, and its state reads true both ways",
-   "status": "Open, for Dustin and the creative director on the board"
+   "code": "A1-ED-21",
+   "source": "B33 (FE6-04); the creative director's ruling (b); the accessibility lead's check, item 2.4",
+   "where": "Chapter 18, Rule 18.15's text and its \"Why it works\" (`stage_c_ch18_build.py`)",
+   "wrong": "The rule says a search \"has a visible label above its field\", and the guide's own search sets \"Find a rule\" to the left of its field in the masthead, where it stays in view",
+   "fix": "One clause in the rule's second sentence and three words under \"Why it works\"; both are in these notes under \"Words for the main session\"",
+   "why": "It changes an approved rule's words, which needs Dustin's name",
+   "status": "Open, for Dustin on the board"
   },
   {
    "owner": "Engineer-C",
@@ -668,7 +723,7 @@
    "code": "RL-A1-4",
    "source": "F2, FE11-17",
    "where": "Rule 01.16's source line",
-   "wrong": "The reviewer's words \"lists labor unions among its funders\" and any funding share could not be read from the institute's About page, which refused my client (HTTP 403)",
+   "wrong": "The reviewer's words \"lists labor unions among its funders\" and any funding share could not be read from the institute's About page, which refused my request (HTTP 403)",
    "fix": "A person opens `https://www.epi.org/about/` in a browser and reads the funders list; the line can then name a share and its year",
    "why": "I could not open the page and did not go around its gate",
    "status": "Open; the changed words in F2 print meanwhile"
@@ -776,13 +831,13 @@
    }
   ],
   "rows_by_owner": {
-   "EC": 22103,
-   "ED": -3885,
+   "EC": 23147,
+   "ED": -3998,
    "DV": 2748,
    "RL": 16075,
    "ES": 27955
   },
-  "row_count": 68
+  "row_count": 77
  },
  "tested": [],
  "not_tested": []
