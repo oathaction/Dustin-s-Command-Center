@@ -93,21 +93,36 @@
     background: var(--oa-color-surface);
   }
 }
-/* The strip of thumbnails as a toolbar: a button over each thumbnail and its number. A button draws
-   nothing at rest; the strip's own bar marks the pages in view */
-.oa-spreads-strip {
-  position: relative;
+/* The strip of thumbnails as a toolbar: a button over each thumbnail, with the page's number as the
+   button's own word under it. While the toolbar stands, the strip's drawing gives up its numbers and
+   its bar, so each shows once. The button of a page in view draws the bar as its own lower edge, a
+   sign that is not color. The script lays the toolbar over the drawing and sets each button's
+   place, its width and the height of its thumbnail */
+.oa-spreads-strip [data-oa-pacing] text,
+.oa-spreads-strip [data-oa-pacing] [data-oa-pages][data-oa-current] {
+  visibility: hidden;
+}
+.oa-spreads-thumbs {
+  display: grid;
+  grid-template-columns: 100%;
 }
 .oa-spreads-thumb {
-  position: absolute;
-  top: 0;
+  grid-area: 1 / 1;
   box-sizing: border-box;
   margin: 0;
-  padding: 0;
+  padding: 0 0 3px;
   border: 0;
   border-radius: var(--oa-radius-none);
   background: transparent;
+  color: var(--oa-color-text-primary-on-newsprint);
+  font: var(--oa-type-caption);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
   cursor: pointer;
+}
+.oa-spreads-thumb[aria-current] {
+  padding-bottom: 0;
+  border-bottom: 3px solid currentColor;
 }
 .oa-spreads-thumb:hover {
   box-shadow: inset 0 0 0 var(--oa-border-width-rule) var(--oa-color-border-strong);
@@ -159,11 +174,12 @@
   flex: 0 1 auto;
   gap: var(--oa-space-200);
 }
+/* under 48em the two buttons share a row while each has 9rem; with larger text they take a row each */
 @media (max-width: 47.99em) {
   .oa-spreads-turn {
     display: grid;
     flex: 1 1 100%;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
   }
 }
 /* Go to page: the label, then a native select in the text field's drawing, with a chevron drawn
@@ -193,6 +209,7 @@
   width: 8px;
   height: 8px;
   margin-top: -7px;
+  box-sizing: border-box;
   border-right: 2px solid currentColor;
   border-bottom: 2px solid currentColor;
   transform: rotate(45deg);
@@ -536,6 +553,9 @@
   .oa-spreads-why,
   .oa-spreads-trues {
     display: none;
+  }
+  .oa-spreads-strip [data-oa-pacing] text {
+    visibility: visible;
   }
 }
 @media (forced-colors: active) {

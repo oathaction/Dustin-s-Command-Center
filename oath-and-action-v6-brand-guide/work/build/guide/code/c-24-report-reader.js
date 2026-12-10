@@ -113,30 +113,35 @@
     // under 48em the page's words are open when the reader starts; after that the reader's choice holds
     var wbox = box.querySelector('details.oa-spreads-words-box');
     if (wbox && !wide.matches) wbox.open = true;
-    // the strip of thumbnails as one toolbar, from 48em: a button over each thumbnail and its number,
-    // one Tab stop, Left and Right along the row, Home and End to its ends
+    // the strip of thumbnails as one toolbar, from 48em: a button over each thumbnail, one Tab stop,
+    // Left and Right along the row, Home and End to its ends. Each button holds its page's number in
+    // sight, on the line where the strip's drawing printed it, and keeps the page's full name; the
+    // toolbar lies over the drawing and may run a little below it
     function bar() {
       var frame = strip && t('toolbar') ? (strip.closest('.oa-app-frame') || strip.parentNode.closest('div')) : null;
       if (!frame) return;
       var tb = frame.querySelector('.oa-spreads-thumbs');
-      if (!wide.matches) { if (tb) tb.parentNode.removeChild(tb); thumbs = []; return; }
+      if (!wide.matches) { if (tb) tb.parentNode.removeChild(tb); frame.classList.remove('oa-spreads-strip'); thumbs = []; return; }
       if (tb) return;
       var vb = strip.viewBox.baseVal;
+      var n0 = strip.querySelector('text');
+      var line = n0 ? n0.y.baseVal.getItem(0).value - 1.3 * parseFloat(getComputedStyle(n0).fontSize) : 0;
       tb = make('div', 'oa-spreads-thumbs');
       tb.setAttribute('role', 'toolbar');
       tb.setAttribute('aria-label', t('toolbar'));
       tb.setAttribute('aria-orientation', 'horizontal');
+      tb.style.marginTop = -vb.height / vb.width * 100 + '%';
       thumbs = pages.map(function (p, i) {
-        var b = make('button', 'oa-spreads-thumb');
+        var b = make('button', 'oa-spreads-thumb', String(num[i]));
         b.type = 'button';
         b.setAttribute('aria-label', label(i));
         strip.querySelectorAll('[data-oa-pages]').forEach(function (r) {
           var ns = r.getAttribute('data-oa-pages').split(' '), j = ns.indexOf(String(num[i]));
           if (j < 0) return;
           var w = r.width.baseVal.value / ns.length;
-          b.style.left = (r.x.baseVal.value + j * w) / vb.width * 100 + '%';
+          b.style.marginLeft = (r.x.baseVal.value + j * w) / vb.width * 100 + '%';
           b.style.width = w / vb.width * 100 + '%';
-          b.style.height = (r.y.baseVal.value - 2) / vb.height * 100 + '%';
+          b.style.paddingTop = (line || r.y.baseVal.value) / vb.width * 100 + '%';
         });
         b.addEventListener('click', function () { go(num[i]); });
         tb.appendChild(b);

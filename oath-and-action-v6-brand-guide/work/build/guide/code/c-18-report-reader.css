@@ -177,6 +177,7 @@
   width: 8px;
   height: 8px;
   margin-top: -7px;
+  box-sizing: border-box;
   border-right: 2px solid currentColor;
   border-bottom: 2px solid currentColor;
   transform: rotate(45deg);
