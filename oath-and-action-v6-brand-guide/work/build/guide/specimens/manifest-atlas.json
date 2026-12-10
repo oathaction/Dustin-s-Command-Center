@@ -109,7 +109,7 @@
   "notes": "Drawn by the application kit (A14, dark), with the ratios the kit measured on that frame’s pixels.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a14.json": "1851e3bf409c888bda6a490f4afbbfe10b495a94a19c4acab0dd77aa15eda38e"
+   "work/build/app-kit/plates/a14.json": "c36665fd98f2ad67b81a8f42bda08f951d241a0f88ba914d5b45c0523f47da5d"
   }
  },
  "s-21-15-failure": {
@@ -133,7 +133,7 @@
   "notes": "Read from the atlas test’s report (plates/atlas-test.json, 1,408 lines, self-test PASS), counted by check and view for the four views.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/atlas-test.json": "c770ed2c8f28ad3eea2bc6aec27e61fd3b24a1dc0412c8ae5c72d78563a8d159"
+   "work/build/app-kit/plates/atlas-test.json": "afb43207a8ebf4b11e1f6e84d82744bbee8573e045c24bfe86cc1698718a65a6"
   }
  },
  "s-21-16-failure": {

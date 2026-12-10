@@ -309,7 +309,47 @@
   "work/build/guide/specimens/s-26-5-correct.html": 4453,
   "work/build/guide/specimens/s-26-5-failure.html": 2337,
   "work/build/scripts/phase-2/guide_build.py": 404940,
-  "work/build/scripts/phase-2/guide_check.js": 392357
+  "work/build/scripts/phase-2/guide_check.js": 392357,
+  "work/build/app-kit/plates/a22.json": 31644,
+  "work/build/app-kit/plates/a23.json": 15330,
+  "work/build/app-kit/plates/a25.json": 16056,
+  "work/build/app-kit/plates/a26.json": 61667,
+  "work/build/app-kit/plates/a27.json": 17158,
+  "work/build/app-kit/plates/a28.json": 42684,
+  "work/build/app-kit/plates/a29.json": 183555,
+  "work/build/app-kit/plates/a30.json": 21947,
+  "work/build/app-kit/plates/a31.json": 21273,
+  "work/build/app-kit/plates/a32.json": 71072,
+  "work/build/app-kit/plates/a33.json": 36570,
+  "work/build/app-kit/plates/a34.json": 67186,
+  "work/build/app-kit/plates/a35.json": 83911,
+  "work/build/app-kit/plates/a36.json": 23707,
+  "work/build/app-kit/plates/a37.json": 28825,
+  "work/build/app-kit/plates/a38.json": 78923,
+  "work/build/app-kit/plates/a39.json": 38894,
+  "work/build/app-kit/plates/a40.json": 70974,
+  "work/build/app-kit/plates/a41.json": 30385,
+  "work/build/app-kit/plates/a43.json": 47240,
+  "work/build/app-kit/plates/a44.json": 406611,
+  "work/build/app-kit/plates/a04.json": 55394,
+  "work/build/app-kit/plates/a05.json": 30801,
+  "work/build/app-kit/plates/a06.json": 285477,
+  "work/build/app-kit/plates/a07.json": 139148,
+  "work/build/app-kit/plates/a08.json": 238344,
+  "work/build/app-kit/plates/a09.json": 9191,
+  "work/build/app-kit/plates/a10.json": 14249,
+  "work/build/app-kit/plates/a11.json": 246411,
+  "work/build/app-kit/plates/a12.json": 143200,
+  "work/build/app-kit/plates/a13.json": 439554,
+  "work/build/app-kit/plates/a14.json": 191076,
+  "work/build/app-kit/plates/a15.json": 146450,
+  "work/build/app-kit/plates/a16.json": 63408,
+  "work/build/app-kit/plates/a17.json": 56608,
+  "work/build/app-kit/plates/a18.json": 53993,
+  "work/build/app-kit/plates/a19.json": 19708,
+  "work/build/app-kit/plates/a20.json": 11770,
+  "work/build/app-kit/plates/atlas-test.json": 83244,
+  "work/build/app-kit/plates/atlas-page.css": 59149
  },
  "rows": [
   {
@@ -1988,6 +2028,41 @@
    "time": "2026-12-10T05:26:40Z",
    "owner": "ES",
    "label": "a correction to the row before this one: its 71,369 bytes are every source change of this chat to guide_build.py and guide_check.js, which no earlier row had measured; the fix turn's share of them is 2,228 and 2,817 bytes; these are scripts, and the page's own figures are in the Engineer S notes under Measures",
+   "bytes": 0,
+   "files": []
+  },
+  {
+   "time": "2026-12-10T05:53:50Z",
+   "owner": "EC",
+   "label": "The close, chapter 22: plates A22 to A29 after the run order",
+   "bytes": 0,
+   "files": []
+  },
+  {
+   "time": "2026-12-10T05:53:50Z",
+   "owner": "EC",
+   "label": "The close, chapter 23: plates A30 to A43 after the run order",
+   "bytes": 0,
+   "files": []
+  },
+  {
+   "time": "2026-12-10T05:53:50Z",
+   "owner": "EC",
+   "label": "The close, chapter 24: plate A44 after the run order",
+   "bytes": 0,
+   "files": []
+  },
+  {
+   "time": "2026-12-10T05:53:50Z",
+   "owner": "EC",
+   "label": "The close, chapter 20: plates A04 to A10 after the run order",
+   "bytes": 0,
+   "files": []
+  },
+  {
+   "time": "2026-12-10T05:53:50Z",
+   "owner": "EC",
+   "label": "The close, chapter 21: plates A11 to A20, the atlas test's record and the atlas plates' style after the run order",
    "bytes": 0,
    "files": []
   }
