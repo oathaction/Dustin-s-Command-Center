@@ -24,7 +24,7 @@ picture: the three builders own img/. Its check files and the board's text for t
 or the chat's scratch folder, or a temporary folder).
 
 The second form opens one browser, only when the chat's browser gate prints "OK to open one", on a copy of the page
-wrapped as the host wraps it: axe at 1,440, 390 and 360 px in the light and the dark theme, no sideways scroll, every
+wrapped as the host wraps it: axe at 1440, 390 and 360 px in the light and the dark theme, no sideways scroll, every
 in-page link resolving, every picture loaded. Every proposal picture is a studio sketch: no file in the guide, the kit
 or the exports has changed.
 """
@@ -66,7 +66,7 @@ SLICES = {'screens': 'B01 B02 B03 B04 B05 B06 B07 B08 B09 B10 B15 B16 B21 B23 B3
           'print': 'B11 B13 B24 B25 B26 B28 B29 B39'.split(), 'identity': 'B30 C1 C2 C3 C4 C5 C6'.split()}
 TODAY_PICKS = ['B01', 'B05', 'B10', 'B13']   # panel 2's pictures of today's work, each the first Today picture of its decision
 
-SEARCH = ('A private review board for the Oath & Action brand guide, Edition 06, after a panel of outside specialists read the '
+SEARCH = ('A private review board for the Oath & Action brand guide, Edition 06, after a panel of thirteen simulated specialists read the '
           'whole rebuild. It lists the decisions Dustin Cathcart answers by name and shows each proposal as a studio sketch '
           'beside today’s work. Nothing in the guide, the kit or the exports has changed.')
 
@@ -267,7 +267,7 @@ def gap(what, who=None):
             + (f' The {e(who)} builder draws it.' if who else '') + '</p></div>')
 
 
-COLW = 1408    # the column a 1,440 px window gives the pictures
+COLW = 1408    # the column a 1440 px window gives the pictures
 GAP = 24       # between two pictures of one row
 
 
@@ -294,17 +294,21 @@ def picture(p, alt, kind, reduced=None, brief=None):
         return gap(f'The picture “{label}” ({p.get("file") or "no file named"}) is not in the board’s folder, or could not be read, at this build.')
     w, h = wh
     shown = p.get('shown_at', '')
+    shown = re.sub(r'^(?:half its pixels|its own pixels):\s*', '', shown)    # the editor's ES-3: say the size, and leave the file's pixels out
+    if kind == 'Today' and re.match(r'Today\b', label or ''):    # the editor's ES-1: the chip already says Today
+        label = re.sub(r'^Today[:,.]?\s*', '', label)
+        label = label[:1].upper() + label[1:]
     cls = ' class="px"' if 'one pixel' in shown else ''
     PICS += 1
     alt = p.get('alt') or alt
     chip = f'<span class="label">{e(kind)}</span><span class="vh">. </span>'
-    stop = lambda t: '' if t.rstrip().endswith(('.', '?', '”')) else '.'
+    stop = lambda t: '' if (not t.strip() or t.rstrip().endswith(('.', '?', '”'))) else '.'
     if brief is not None:
         cap = chip + brief
     else:
         cap = chip + inline(label) + stop(label)
         if reduced:
-            cap += (f' <span class="note">{e(say("k_reduced", "Reduced here to stand side by side, about"))} {reduced} {e(say("k_reduced2", "percent at a 1,440 px window; it opens alone at full size."))}'
+            cap += (f' <span class="note">{e(say("k_reduced", "Reduced here to stand side by side, about"))} {reduced} {e(say("k_reduced2", "percent at a 1440 px window; it opens alone at full size."))}'
                     + (f' {e(say("k_full", "At its stated size:"))} {inline(shown)}{stop(shown)}' if shown else '') + '</span>')
         elif shown:
             cap += f' <span class="note">{e(say("k_shown", "Shown at"))} {inline(shown)}{stop(shown)}</span>'
@@ -493,7 +497,7 @@ def sec_decide():
         out.append(f'<div class="solo apart" id="left-out"><p class="tag">{e(say("left_tag", "Set apart: the reply line leaves these out"))}</p>'
                    f'<h3 id="h-left">{e(say("h_left", "Not in the reply line"))}</h3><ul class="plain">'
                    + ''.join(f'<li><strong>{d["code"]}, {inline(d["title"])}.</strong> '
-                             + (f'<span class="label">{e(say("k_notrec", "Not recommended"))}</span> ' if standing(d) == 'no' else '') + inline(d['rec']) + '</li>' for d in left)
+                             + inline(d['rec']) + '</li>' for d in left)
                    + '</ul></div>')
     if alone:
         code = re.match(r'\*\*(B\d\d|C\d)', alone[0][1]).group(1)
@@ -591,11 +595,11 @@ def card(d, tag, alone=None):
         if who:
             out.append(gap(f'The sketch for {code} is not in the {who} builder’s manifest at this build.', who))
         else:
-            out.append(f'<p class="listed"><span class="label">{e(say("k_listed", "Listed, not drawn"))}</span> '
-                       + e(say('k_listed_note', 'No sketch was asked of the board’s builders for this decision. Its words above, from the report’s table, and the panel’s words below carry it.')) + '</p>')
+            out.append(f'<p class="listed"><span class="label">{e(say("k_listed", "Listed without a drawing"))}</span> '
+                       + e(say('k_listed_note', 'The board’s brief asked its builders for no sketch of this decision. Its words above, from the report’s table, and the panel’s words below carry it.')) + '</p>')
     out.append(f'<p class="panel"><strong>{inline(main[3])}:</strong> {inline(d["panel"])}</p>')
     if alone:
-        out.append(f'<div class="courses"><p class="note">{e(say("k_alone", "This decision carries no recommendation inside “as recommended”. Its courses, as the report sets them out:"))}</p>{alone}</div>')
+        out.append(f'<div class="courses"><p class="note">{e(say("k_alone", "This decision carries no recommendation inside “as recommended”. Its options, as the report sets them out:"))}</p>{alone}</div>')
     else:
         out.append(f'<p class="rec"><strong>{inline(main[4])}:</strong> {inline(d["rec"])}</p>')
     out.append(findings_block(d))
@@ -741,7 +745,7 @@ def board_lines():
                         f'{listed([n(w) for w in C["widths"]])} px in the light and the dark theme; sideways scroll {C["overflow_total"]}; '
                         f'{C["links"]} in-page links, {C["broken"]} unresolved; {C["imgs"]} pictures, {C["unloaded"]} not loaded, {C["upscaled"]} drawn larger than their stated size.'
                         + (' The page stands ' + listed([f'{n(h)} px tall at {n(int(w))} px' for w, h in C['heights'].items() if h]) + '.' if C.get('heights') else '')))
-    not_tested = [e(say('nt_browsers', 'This board in Safari, Firefox or a screen reader, at 1,024 px, and inside the host’s real wrapper (the check copies its base style).'))]
+    not_tested = [e(say('nt_browsers', 'This board in Safari, Firefox or a screen reader, at 1024 px, and inside the host’s real wrapper (the check copies its base style).'))]
     if not C:
         not_tested.insert(0, e(say('nt_check', 'This board’s browser check (axe, sideways scroll, links, pictures): not yet run on this build.')))
     if GAPS:
@@ -808,7 +812,7 @@ def page(body):
         css = css.replace('{' + k + '}', v)
     nb, nc = sum(d['grp'] == 'B' for d in DEC.values()), sum(d['grp'] == 'C' for d in DEC.values())
     ns = len(I['entries'])
-    lede = say('lede', f'A panel of outside specialists read the whole rebuild, and the studio turned what they found into a plan. This board shows that plan by sight. '
+    lede = say('lede', f'A panel of thirteen simulated specialists, each an agent and none a real person, read the whole rebuild, and the studio turned what they found into a plan. This board shows that plan by sight. '
                        f'It opens on what you decide, then sets out the ten moves and each named decision, {num(nb)} that change approved work and {num(nc)} that refine locked identity, '
                        f'with {num(ns)} studio sketches beside today’s work. Every sketch was made in a scratch copy: nothing in the guide, the kit or the exports has changed.')
     miss = ''.join(gap(f'The {k} builder’s manifest (sketches-{k}.json) is {why}, so its sketches are gaps on this build.', k) for k, why in I['missing_manifests'])
@@ -896,7 +900,7 @@ def build(args):
                 + sec_cards('B', 'approved', say('h_b', 'Approved work, by name'), say('tag_b', 'Settled work: needs your answer by name'),
                             say('lede_b', 'One card for each decision that changes work you approved, in the report’s order. Each card gives what it names, today’s and the proposed words from the report, its sketches, the findings behind it and the studio’s recommendation.'))
                 + sec_cards('C', 'identity', say('h_c', 'Locked identity, by name'), say('tag_c', 'Locked identity: the original stays in force until you answer'),
-                            say('lede_c', 'One card for each refinement of a locked mark. Each shows the original beside the proposal at 16, 24, 48 and 96 px and at display size, on Newsprint and on Charcoal.'))
+                            say('lede_c', 'One card for each refinement of a locked mark. Each shows the original beside the proposal at actual sizes. C1, C2 and C4 stand at 16, 24, 48 and 96 px and at display size, on Newsprint and on Charcoal. C3’s lockups stand at their minimum and at display size, C5’s diagram at 533, 600 and 1320 px, and C6’s headline at 26 px, at true size, twice and eight times.'))
                 + sec_scores() + sec_scope() + sec_plan())
         tested = sec_tested()
         out = page(code_links(G4.stackify(body + tested)))

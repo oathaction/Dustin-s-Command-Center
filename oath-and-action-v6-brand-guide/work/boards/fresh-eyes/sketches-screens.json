@@ -19,33 +19,33 @@
    },
    {
     "file": "img/20261209_B01-Home-First-Screen-1024x768-Today.webp",
-    "label": "Today, the first screen at 1,024 by 768 px, its bottom edge drawn",
+    "label": "Today, the first screen at 1024 by 768 px, its bottom edge drawn",
     "px": [
      2048,
      1632
     ],
-    "shown_at": "half its pixels: true size, 1,024 by 768 px and 48 px under it, where the window allows",
-    "alt": "Today’s home page at 1,024 px: the masthead with its row of three theme buttons, then the cells Explain and Track over their cards. A dashed line marks the screen’s bottom edge at 768 px."
+    "shown_at": "half its pixels: true size, 1024 by 768 px and 48 px under it, where the window allows",
+    "alt": "Today’s home page at 1024 px: the masthead with its row of three theme buttons, then the cells Explain and Track over their cards. A dashed line marks the screen’s bottom edge at 768 px."
    },
    {
     "file": "img/20261209_B01-Home-First-Screen-1024x1366-Today.webp",
-    "label": "Today, the first screen at 1,024 by 1,366 px, its bottom edge drawn",
+    "label": "Today, the first screen at 1024 by 1366 px, its bottom edge drawn",
     "px": [
      2048,
      2828
     ],
-    "shown_at": "half its pixels: true size, 1,024 by 1,366 px and 48 px under it, where the window allows",
-    "alt": "Today’s home page on an upright tablet, 1,024 by 1,366 px: the masthead with its theme row, Explain and Track with their cards, then Connect and Act, whose tracker carries a red take-part dot at about 1,215 px. A dashed line marks the screen’s bottom edge."
+    "shown_at": "half its pixels: true size, 1024 by 1366 px and 48 px under it, where the window allows",
+    "alt": "Today’s home page on an upright tablet, 1024 by 1366 px: the masthead with its theme row, Explain and Track with their cards, then Connect and Act, whose tracker carries a red take-part dot at about 1215 px. A dashed line marks the screen’s bottom edge."
    },
    {
     "file": "img/20261209_B01-Home-First-Screen-1440x900-Today.webp",
-    "label": "Today, the first screen at 1,440 by 900 px, its bottom edge drawn",
+    "label": "Today, the first screen at 1440 by 900 px, its bottom edge drawn",
     "px": [
      2880,
      1896
     ],
-    "shown_at": "half its pixels: true size, 1,440 by 900 px and 48 px under it, where the window allows",
-    "alt": "Today’s home page at 1,440 px. The masthead, a row with three theme buttons, then a Charcoal band with the words Explain, Track, Connect and Act, then four cards. No sentence says what Oath & Action is. A dashed line marks the screen’s bottom edge at 900 px."
+    "shown_at": "half its pixels: true size, 1440 by 900 px and 48 px under it, where the window allows",
+    "alt": "Today’s home page at 1440 px. The masthead, a row with three theme buttons, then a Charcoal band with the words Explain, Track, Connect and Act, then four cards. No sentence says what Oath & Action is. A dashed line marks the screen’s bottom edge at 900 px."
    }
   ],
   "proposed": [
@@ -61,40 +61,40 @@
    },
    {
     "file": "img/20261209_B01-Home-First-Screen-1024x768-Proposed.webp",
-    "label": "Proposed, the first screen at 1,024 by 768 px, its bottom edge drawn",
+    "label": "Proposed, the first screen at 1024 by 768 px, its bottom edge drawn",
     "px": [
      2048,
      1632
     ],
-    "shown_at": "half its pixels: true size, 1,024 by 768 px and 48 px under it, where the window allows",
-    "alt": "The proposed home page at 1,024 px. The promise takes two lines and the step line holds one line with its link. The cells Explain and Track each carry a line under the word. A dashed line marks the screen’s bottom edge."
+    "shown_at": "half its pixels: true size, 1024 by 768 px and 48 px under it, where the window allows",
+    "alt": "The proposed home page at 1024 px. The promise takes two lines and the step line holds one line with its link. The cells Explain and Track each carry a line under the word. A dashed line marks the screen’s bottom edge."
    },
    {
     "file": "img/20261209_B01-Home-First-Screen-1024x1366-Proposed.webp",
-    "label": "Proposed, the first screen at 1,024 by 1,366 px, its bottom edge drawn",
+    "label": "Proposed, the first screen at 1024 by 1366 px, its bottom edge drawn",
     "px": [
      2048,
      2828
     ],
-    "shown_at": "half its pixels: true size, 1,024 by 1,366 px and 48 px under it, where the window allows",
-    "alt": "The proposed home page on an upright tablet. The promise, the step line with a Charcoal dot, then the four pillars in two rows. The Act card’s red take-part dot at about 1,255 px is the one red on the screen. A dashed line marks the screen’s bottom edge."
+    "shown_at": "half its pixels: true size, 1024 by 1366 px and 48 px under it, where the window allows",
+    "alt": "The proposed home page on an upright tablet. The promise, the step line with a Charcoal dot, then the four pillars in two rows. The Act card’s red take-part dot at about 1255 px is the one red on the screen. A dashed line marks the screen’s bottom edge."
    },
    {
     "file": "img/20261209_B01-Home-First-Screen-1440x900-Proposed.webp",
-    "label": "Proposed, the first screen at 1,440 by 900 px, its bottom edge drawn",
+    "label": "Proposed, the first screen at 1440 by 900 px, its bottom edge drawn",
     "px": [
      2880,
      1896
     ],
-    "shown_at": "half its pixels: true size, 1,440 by 900 px and 48 px under it, where the window allows",
-    "alt": "The proposed home page at 1,440 px. Under a one-row masthead, one line reads “We explain how a decision is made and give you a practical way to take part.” Each pillar word has a line under it: “How a rule or a decision works”, “Where a decision stands”, “Who decides and how to reach them” and “One step you can take now”. The four cards follow. A dashed line marks the screen’s bottom edge."
+    "shown_at": "half its pixels: true size, 1440 by 900 px and 48 px under it, where the window allows",
+    "alt": "The proposed home page at 1440 px. Under a one-row masthead, one line reads “We explain how a decision is made and give you a practical way to take part.” Each pillar word has a line under it: “How a rule or a decision works”, “Where a decision stands”, “Who decides and how to reach them” and “One step you can take now”. The four cards follow. A dashed line marks the screen’s bottom edge."
    }
   ],
-  "caption": "Studio sketch. The reader promise sets under the masthead, word for word, on one line at 1,440 px, two at 1,024 px and three at 390 px. Each pillar’s word carries one line from Rule 01.21 and links to its part. Where the pillar row wraps, a line gives the open step, its date and its link, with its take-part mark in ink. On each of the four screens the one working red is the Act card’s take-part dot, or none; the wordmark’s ampersand and the lockmark’s lever are signature red. On the phone the step’s link stands about 250 px down, where today it sits 2,045 px down. The masthead is B02’s pick, one row 81 px tall with the theme switch in the footer.",
+  "caption": "Studio sketch. The reader promise sets under the masthead, word for word, on one line at 1440 px, two at 1024 px and three at 390 px. Each pillar’s word carries one line from Rule 01.21 and links to its part. Where the pillar row wraps, a line gives the open step, its date and its link, with its take-part mark in ink. On each of the four screens the one working red is the Act card’s take-part dot, or none; the wordmark’s ampersand and the lockmark’s lever are signature red. On the phone the step’s link stands about 250 px down, where today it sits 2045 px down. The masthead is B02’s pick, one row 81 px tall with the theme switch in the footer.",
   "alt_today": "Today’s home page at 390 px: the wordmark and Menu, a Charcoal cell that reads Explain and one explainer card, then the cell Track. A dashed line marks the screen’s bottom edge at 844 px.",
   "alt_proposed": "The proposed home page at 390 px. Under the masthead the promise takes three lines. Then, after a Charcoal dot, “You can take part now. Comments on the FDA’s proposed rule on NAC close January 19, 2027.” and the link “How to send a comment”. Then the cell Explain with “How a rule or a decision works” under the word, and its card. A dashed line marks the screen’s bottom edge.",
   "how_made": "The kit’s own website renderer (web-site.mjs) changed in the scratch copy behind a switch, then A06 built by the kit’s command with no fault. Each picture is captured from the kit’s exported page at device scale 2, 48 px taller than the screen, with the screen’s bottom edge drawn as a dashed line by script. With the switch off the scratch kit writes today’s page byte for byte.",
-  "fits": "Yes, with one change of size. Two of the four pillar lines take two lines in a 322 px cell at 1,440 px (“How a rule or a decision works” and “Who decides and how to reach them”), so the band stands 148 px tall where today’s stands 112, and the Act card’s link sits at 815 px of the 900 px screen where today it sits at 750. The promise holds one line at 1,440 px at 22 px type, 867 px wide, inside FE6-01’s eight columns. The step line shows only under 90em, where the pillar row wraps. On the upright tablet the promise and the step line move the Act card’s red from about 1,215 px to about 1,255 px, still inside the 1,366 px screen.",
+  "fits": "Yes, with one change of size. Two of the four pillar lines take two lines in a 322 px cell at 1440 px (“How a rule or a decision works” and “Who decides and how to reach them”), so the band stands 148 px tall where today’s stands 112, and the Act card’s link sits at 815 px of the 900 px screen where today it sits at 750. The promise holds one line at 1440 px at 22 px type, 867 px wide, inside FE6-01’s eight columns. The step line shows only under 90em, where the pillar row wraps. On the upright tablet the promise and the step line move the Act card’s red from about 1215 px to about 1255 px, still inside the 1366 px screen.",
   "findings": [
    "FE1-01",
    "FE3-01",
@@ -116,7 +116,7 @@
   "today": [
    {
     "file": "img/20261209_B02-Home-Masthead-1440-Today.webp",
-    "label": "Today at 1,440 px: the masthead is 141 px tall. The switch is the 10th Tab stop",
+    "label": "Today at 1440 px: the masthead is 141 px tall. The switch is the 10th Tab stop",
     "px": [
      2880,
      320
@@ -126,29 +126,29 @@
    },
    {
     "file": "img/20261209_B02-Home-Masthead-1024-Today.webp",
-    "label": "Today at 1,024 px: the same two rows",
+    "label": "Today at 1024 px: the same two rows",
     "px": [
      2048,
      320
     ],
-    "shown_at": "half its pixels: true size, the page’s top 160 px at 1,024 px",
-    "alt": "Today’s masthead at 1,024 px: the wordmark and seven parts on one row, with “Who Do They Answer To?” on one line, then a second row with the three theme buttons.",
+    "shown_at": "half its pixels: true size, the page’s top 160 px at 1024 px",
+    "alt": "Today’s masthead at 1024 px: the wordmark and seven parts on one row, with “Who Do They Answer To?” on one line, then a second row with the three theme buttons.",
     "view": "mast-1024"
    },
    {
     "file": "img/20261209_B02-Home-Footer-1440-Today.webp",
-    "label": "Today: the footer at 1,440 px, four groups",
+    "label": "Today: the footer at 1440 px, four groups",
     "px": [
      2880,
      874
     ],
     "shown_at": "half its pixels: true size",
-    "alt": "Today’s footer at 1,440 px: four groups of links, Our work, The atlas, Oath & Action and Help, over a Charcoal strip with the tagline.",
+    "alt": "Today’s footer at 1440 px: four groups of links, Our work, The atlas, Oath & Action and Help, over a Charcoal strip with the tagline.",
     "view": "footer"
    },
    {
     "file": "img/20261209_B02-Home-Track-Card-Today.webp",
-    "label": "Today: the Track card at 1,440 px, its source on twelve lines",
+    "label": "Today: the Track card at 1440 px, its source on twelve lines",
     "px": [
      620,
      1550
@@ -161,7 +161,7 @@
   "proposed": [
    {
     "file": "img/20261209_B02-Home-Masthead-1440-Option-B.webp",
-    "label": "Option B, the studio’s pick, at 1,440 px: the masthead with no switch, 81 px tall",
+    "label": "Option B, the studio’s pick, at 1440 px: the masthead with no switch, 81 px tall",
     "px": [
      2880,
      320
@@ -172,7 +172,7 @@
    },
    {
     "file": "img/20261209_B02-Home-Masthead-1440-Option-A.webp",
-    "label": "Option A at 1,440 px: one control named Theme in the masthead’s first row, 81 px tall. It is the 10th Tab stop",
+    "label": "Option A at 1440 px: one control named Theme in the masthead’s first row, 81 px tall. It is the 10th Tab stop",
     "px": [
      2880,
      320
@@ -194,24 +194,24 @@
    },
    {
     "file": "img/20261209_B02-Home-Masthead-1024-Option-B.webp",
-    "label": "Option B at 1,024 px: one row, every part on one line",
+    "label": "Option B at 1024 px: one row, every part on one line",
     "px": [
      2048,
      320
     ],
-    "shown_at": "half its pixels: true size, the page’s top 160 px at 1,024 px",
-    "alt": "The masthead at 1,024 px in Option B: the wordmark and seven parts on one row, “Who Do They Answer To?” on one line.",
+    "shown_at": "half its pixels: true size, the page’s top 160 px at 1024 px",
+    "alt": "The masthead at 1024 px in Option B: the wordmark and seven parts on one row, “Who Do They Answer To?” on one line.",
     "view": "mast-1024"
    },
    {
     "file": "img/20261209_B02-Home-Masthead-1024-Option-A.webp",
-    "label": "Option A at 1,024 px: the Theme control joins the row, and “Who Do They Answer To?” breaks onto two lines",
+    "label": "Option A at 1024 px: the Theme control joins the row, and “Who Do They Answer To?” breaks onto two lines",
     "px": [
      2048,
      320
     ],
-    "shown_at": "half its pixels: true size, the page’s top 160 px at 1,024 px",
-    "alt": "The masthead at 1,024 px in Option A: with the Theme control at the row’s end, the part “Who Do They Answer To?” takes two lines.",
+    "shown_at": "half its pixels: true size, the page’s top 160 px at 1024 px",
+    "alt": "The masthead at 1024 px in Option A: with the Theme control at the row’s end, the part “Who Do They Answer To?” takes two lines.",
     "view": "mast-1024"
    },
    {
@@ -237,11 +237,11 @@
     "view": "track"
    }
   ],
-  "caption": "Studio sketch. Both options return the masthead to one row, 81 px tall where today’s is 141. Option B, the studio’s pick, moves the three buttons to the footer as a fifth group named Theme, where they are the last Tab stop of 36; the choice is remembered. Option A keeps the switch in the masthead as one control named Theme, which opens the three choices; a keyboard reader reaches it in ten Tab presses, as today. At 1,024 px Option B’s row holds every part on one line, and Option A’s breaks “Who Do They Answer To?” onto two. Under 64em the switch stays at the top of the phone menu in both. Each pillar’s word links to its part. Under each tracker a disclosure, “The six steps in words”, shows the list a screen reader already hears. The Track card’s source runs three lines where today’s runs twelve: “Source: U.S. Senate, roll call vote 253, September 30, 2026; H.R. 7008, United States Congress.” The short line is the studio’s cut from runs of today’s line. Fact to be confirmed by the research lead.",
-  "alt_today": "Today’s masthead at 1,440 px: the wordmark and seven parts, then a second row with the buttons Light, Dark and Match my device.",
+  "caption": "Studio sketch. Both options return the masthead to one row, 81 px tall where today’s is 141. Option B, the studio’s pick, moves the three buttons to the footer as a fifth group named Theme, where they are the last Tab stop of 36; the choice is remembered. Option A keeps the switch in the masthead as one control named Theme, which opens the three choices; a keyboard reader reaches it in ten Tab presses, as today. At 1024 px Option B’s row holds every part on one line, and Option A’s breaks “Who Do They Answer To?” onto two. Under 64em the switch stays at the top of the phone menu in both. Each pillar’s word links to its part. Under each tracker a disclosure, “The six steps in words”, shows the list a screen reader already hears. The Track card’s source runs three lines where today’s runs twelve: “Source: U.S. Senate, roll call vote 253, September 30, 2026; H.R. 7008, United States Congress.” The short line is the studio’s cut from runs of today’s line. Fact to be confirmed by the research lead.",
+  "alt_today": "Today’s masthead at 1440 px: the wordmark and seven parts, then a second row with the buttons Light, Dark and Match my device.",
   "alt_proposed": "The masthead in one row with the wordmark and seven parts and no theme control. The reader promise stands under it.",
-  "how_made": "The same scratch renderer as B01’s sketch, built twice by the kit’s command with no fault, once for each option. The kit’s theme check presses the switch where each option draws it and passes: the choice holds after a reload. Tab stops counted by script on the exported page at 1,440 px.",
-  "fits": "Yes for Option B at 1,440 and 1,024 px: the four link groups take two columns each and the Theme group four, 421 px wide, so the three buttons hold one line. Option A fits at 1,440 px and breaks the row at 1,024 px. The short source line holds three lines in the 310 px card, inside Rule 23.2’s three. At 1,024 px the arrow after Track now follows its word, as FE6-10 asks for an arrow at a line’s end.",
+  "how_made": "The same scratch renderer as B01’s sketch, built twice by the kit’s command with no fault, once for each option. The kit’s theme check presses the switch where each option draws it and passes: the choice holds after a reload. Tab stops counted by script on the exported page at 1440 px.",
+  "fits": "Yes for Option B at 1440 and 1024 px: the four link groups take two columns each and the Theme group four, 421 px wide, so the three buttons hold one line. Option A fits at 1440 px and breaks the row at 1024 px. The short source line holds three lines in the 310 px card, inside Rule 23.2’s three. At 1024 px the arrow after Track now follows its word, as FE6-10 asks for an arrow at a line’s end.",
   "findings": [
    "FE6-08",
    "FE6-10",
@@ -267,7 +267,7 @@
      2160,
      2700
     ],
-    "shown_at": "half its pixels: true size, 1,080 by 1,350 px"
+    "shown_at": "half its pixels: true size, 1080 by 1350 px"
    }
   ],
   "proposed": [
@@ -278,7 +278,7 @@
      2160,
      2700
     ],
-    "shown_at": "half its pixels: true size, 1,080 by 1,350 px"
+    "shown_at": "half its pixels: true size, 1080 by 1350 px"
    },
    {
     "file": "img/20261209_B05-X-Card-With-B23-And-C1-500.webp",
@@ -305,7 +305,7 @@
   "alt_today": "Today’s X card, “Fewest laws in ten Congresses.”, with the figure 274 smaller than the headline. The Charcoal foot band holds the source line and the nine-dot lockmark. No name is on the card.",
   "alt_proposed": "The same card with the figure 274 more than twice as tall as today’s, the Oath & Action wordmark at the top left of the foot band above the source line, and a lockmark with round nodes at the lower right.",
   "how_made": "The kit’s one-figure card renderer (social-post.mjs) changed in the scratch copy behind three switches, with the identity builder’s proposed master (proposed-masters/20261209_Lockmark-Smooth-Display-Proposed.svg) copied into scratch for the sign-off. A33 built by the kit’s command: the X and Threads cards 0 faults, Newsprint 66.6 percent on the X card. The LinkedIn card faults, as B23’s note says.",
-  "fits": "Yes for this card. The three changes hold together: words end at 774 px and the band starts at 1,007 px. The wordmark draws 152 px wide in a 360 px feed, L1’s minimum with nothing to spare.",
+  "fits": "Yes for this card. The three changes hold together: words end at 774 px and the band starts at 1007 px. The wordmark draws 152 px wide in a 360 px feed, L1’s minimum with nothing to spare.",
   "findings": [
    "FE1-02",
    "FE9-01",
@@ -328,7 +328,7 @@
      2160,
      2700
     ],
-    "shown_at": "half its pixels: true size, 1,080 by 1,350 px"
+    "shown_at": "half its pixels: true size, 1080 by 1350 px"
    },
    {
     "file": "img/20261209_B05-X-Card-Feed-360-Today.webp",
@@ -348,7 +348,7 @@
      2160,
      2700
     ],
-    "shown_at": "half its pixels: true size, 1,080 by 1,350 px"
+    "shown_at": "half its pixels: true size, 1080 by 1350 px"
    },
    {
     "file": "img/20261209_B05-X-Card-Feed-360-Proposed.webp",
@@ -386,7 +386,7 @@
      2160,
      2700
     ],
-    "shown_at": "half its pixels: true size, 1,080 by 1,350 px"
+    "shown_at": "half its pixels: true size, 1080 by 1350 px"
    },
    {
     "file": "img/20261209_B05-Carousel-Slide-1-Feed-360-Today.webp",
@@ -406,7 +406,7 @@
      2160,
      2700
     ],
-    "shown_at": "half its pixels: true size, 1,080 by 1,350 px"
+    "shown_at": "half its pixels: true size, 1080 by 1350 px"
    },
    {
     "file": "img/20261209_B05-Carousel-Slide-1-Feed-360-Proposed.webp",
@@ -444,7 +444,7 @@
      2160,
      2700
     ],
-    "shown_at": "half its pixels: true size, 1,080 by 1,350 px"
+    "shown_at": "half its pixels: true size, 1080 by 1350 px"
    }
   ],
   "proposed": [
@@ -455,14 +455,14 @@
      2160,
      2700
     ],
-    "shown_at": "half its pixels: true size, 1,080 by 1,350 px"
+    "shown_at": "half its pixels: true size, 1080 by 1350 px"
    }
   ],
   "caption": "Studio sketch. The figure sets at the largest size from 106 to 240 px that holds one line of the 952 px live box, so “274” draws at 240 px. The headline keeps its 110 px, and the counts line and the context line follow at their sizes.",
   "alt_today": "Today’s X card: the headline “Fewest laws in ten Congresses.” in large type, then the figure 274 in smaller type, then two lines of words and the foot band.",
   "alt_proposed": "The same card with the figure 274 as its largest type, more than twice the height of today’s, under the same headline.",
   "how_made": "The kit’s one-figure card renderer (social-post.mjs) changed in the scratch copy behind a switch, then A33 built by the kit’s command. The size is set by an estimate of 0.6 em a character; the fitting rule itself is not built.",
-  "fits": "Yes on the X card and the Threads card: the kit finds 0 faults at 240 px. On the LinkedIn card it does not fit as written: “$1,384.1 million” at the rule’s 106 px floor measures 1,024 px, 72 px wider than the live box, and the kit stops the card. The report now writes that figure in B21’s unit, “$1.38 billion”, which was not drawn.",
+  "fits": "Yes on the X card and the Threads card: the kit finds 0 faults at 240 px. On the LinkedIn card it does not fit as written: “$1,384.1 million” at the rule’s 106 px floor measures 1024 px, 72 px wider than the live box, and the kit stops the card. The report now writes that figure in B21’s unit, “$1.38 billion”, which was not drawn.",
   "findings": [
    "FE9-08",
    "FE5-03"
@@ -483,7 +483,7 @@
      2160,
      2700
     ],
-    "shown_at": "half its pixels: true size, 1,080 by 1,350 px"
+    "shown_at": "half its pixels: true size, 1080 by 1350 px"
    }
   ],
   "proposed": [
@@ -494,7 +494,7 @@
      2160,
      2700
     ],
-    "shown_at": "half its pixels: true size, 1,080 by 1,350 px"
+    "shown_at": "half its pixels: true size, 1080 by 1350 px"
    }
   ],
   "caption": "Studio sketch. The title sets one step smaller, 48 px where today’s is 56, and takes four lines where today’s takes five. The freed height goes to the plot: its gridlines for 600 and 0 stand 332 px apart, where today they stand 192 px apart. The key reads “In six states prisons and jails form one system, so the rate includes people in jail”, FE5-03’s words.",
@@ -521,7 +521,7 @@
      1920,
      1080
     ],
-    "shown_at": "half its pixels: 960 by 540 px, a quarter of the 3,840 px file"
+    "shown_at": "half its pixels: 960 by 540 px, a quarter of the 3840 px file"
    },
    {
     "file": "img/20261209_B06-YouTube-Thumbnail-390-Today.webp",
@@ -547,12 +547,12 @@
   "proposed": [
    {
     "file": "img/20261209_B06-YouTube-Thumbnail-Proposed.webp",
-    "label": "The studio’s pick: the wordmark at an 80 px cap height on the 1,920 px layout",
+    "label": "The studio’s pick: the wordmark at an 80 px cap height on the 1920 px layout",
     "px": [
      1920,
      1080
     ],
-    "shown_at": "half its pixels: 960 by 540 px, a quarter of the 3,840 px file"
+    "shown_at": "half its pixels: 960 by 540 px, a quarter of the 3840 px file"
    },
    {
     "file": "img/20261209_B06-YouTube-Thumbnail-390-Proposed.webp",
@@ -581,7 +581,7 @@
      1920,
      1080
     ],
-    "shown_at": "half its pixels: 960 by 540 px, a quarter of the 3,840 px file",
+    "shown_at": "half its pixels: 960 by 540 px, a quarter of the 3840 px file",
     "alt": "The thumbnail with the wordmark at the smaller size the finding gave, 705 px wide on the band."
    },
    {
@@ -595,11 +595,11 @@
     "alt": "The thumbnail 390 px wide with the smaller wordmark on the band."
    }
   ],
-  "caption": "Studio sketch. The wordmark stands on the Charcoal band’s left, from x 96 on the 1,920 px layout, centered on the band, with the lower right kept clear for YouTube’s length. At an 80 px cap height it draws 86 px tall and 783 px wide on that layout. The question keeps its words and its size. No size holds L1’s minimum in YouTube’s 168 px suggested column: there the wordmark draws 7.6 px tall, and YouTube prints the channel’s name beside the thumbnail.",
+  "caption": "Studio sketch. The wordmark stands on the Charcoal band’s left, from x 96 on the 1920 px layout, centered on the band, with the lower right kept clear for the video’s length, which YouTube prints there. At an 80 px cap height it draws 86 px tall and 783 px wide on that layout. The question keeps its words and its size. No size holds L1’s minimum in YouTube’s 168 px suggested column: there the wordmark draws 7.6 px tall, and YouTube prints the channel’s name beside the thumbnail.",
   "alt_today": "Today’s thumbnail: “Which age groups reported voting in 2024?” over an empty Charcoal band. Further pictures show it 390 px and 168 px wide.",
   "alt_proposed": "The same thumbnail with the Oath & Action wordmark on the left of the Charcoal band. Further pictures show it 390 px and 168 px wide, and at the finding’s smaller size.",
   "how_made": "The kit’s own thumbnail page (A39, built in the scratch copy), with the wordmark’s display master added to the page by script before the capture. The kit’s renderer was not changed, so the kit’s checks did not read the wordmark.",
-  "fits": "In part. At an 80 px cap height the display master draws 783 px wide, where the creative director’s note gives 760 px; 760 px wide would be a 78 px cap height. On a 390 px phone it draws 17.6 px tall and on a 360 px list 16.2 px, both above L1’s 16 px minimum. FE9-05’s 72 px cap height draws 15.8 px tall at 390 px, under the minimum. At 168 px no workable size holds the minimum: it would need a wordmark 183 px tall on the 1,920 px layout, wider than the band’s clear run.",
+  "fits": "In part. At an 80 px cap height the display master draws 783 px wide, where the creative director’s note gives 760 px; 760 px wide would be a 78 px cap height. On a 390 px phone it draws 17.6 px tall and on a 360 px list 16.2 px, both above L1’s 16 px minimum. FE9-05’s 72 px cap height draws 15.8 px tall at 390 px, under the minimum. At 168 px no workable size holds the minimum: it would need a wordmark 183 px tall on the 1920 px layout, wider than the band’s clear run.",
   "findings": [
    "FE9-05",
    "FE7-04",
@@ -619,23 +619,23 @@
   "today": [
    {
     "file": "img/20261209_B06-Upright-End-Frame-Today.webp",
-    "label": "Today, 1,080 by 1,920 px",
+    "label": "Today, 1080 by 1920 px",
     "px": [
      2160,
      3840
     ],
-    "shown_at": "half its pixels: true size, 1,080 by 1,920 px"
+    "shown_at": "half its pixels: true size, 1080 by 1920 px"
    }
   ],
   "proposed": [
    {
     "file": "img/20261209_B06-Upright-End-Frame-Proposed.webp",
-    "label": "Proposed, 1,080 by 1,920 px",
+    "label": "Proposed, 1080 by 1920 px",
     "px": [
      2160,
      3840
     ],
-    "shown_at": "half its pixels: true size, 1,080 by 1,920 px"
+    "shown_at": "half its pixels: true size, 1080 by 1920 px"
    }
   ],
   "caption": "Studio sketch. The wordmark sits on the Charcoal band above the caption zone, Newsprint with its red ampersand, 64 px tall and 580 px wide, at x 120 with its foot at y 1,072. No other upright frame carries a mark. The hinge would play here once; a still cannot show it. The line that says where to act is B07’s, on its own card.",
@@ -659,12 +659,12 @@
   "today": [
    {
     "file": "img/20261209_B06-Upright-End-Frame-Today.webp",
-    "label": "Today, 1,080 by 1,920 px",
+    "label": "Today, 1080 by 1920 px",
     "px": [
      2160,
      3840
     ],
-    "shown_at": "half its pixels: true size, 1,080 by 1,920 px"
+    "shown_at": "half its pixels: true size, 1080 by 1920 px"
    }
   ],
   "proposed": [
@@ -675,7 +675,7 @@
      2160,
      3840
     ],
-    "shown_at": "half its pixels: true size, 1,080 by 1,920 px"
+    "shown_at": "half its pixels: true size, 1080 by 1920 px"
    },
    {
     "file": "img/20261209_B07-End-Frame-36-As-Given.webp",
@@ -684,7 +684,7 @@
      2160,
      3840
     ],
-    "shown_at": "half its pixels: true size, 1,080 by 1,920 px",
+    "shown_at": "half its pixels: true size, 1080 by 1920 px",
     "alt": "The end frame with the line “Go to Regulations.gov, docket USBC-2026-0760.” at 36 px on two lines under today’s step. The tagline’s second line sits on the Charcoal band’s top edge."
    }
   ],
@@ -711,7 +711,7 @@
      2160,
      2700
     ],
-    "shown_at": "half its pixels: true size, 1,080 by 1,350 px"
+    "shown_at": "half its pixels: true size, 1080 by 1350 px"
    }
   ],
   "proposed": [
@@ -722,7 +722,7 @@
      2160,
      2700
     ],
-    "shown_at": "half its pixels: true size, 1,080 by 1,350 px",
+    "shown_at": "half its pixels: true size, 1080 by 1350 px",
     "alt": "The last slide with the hinge divider, “What you can do” and the step under the finding. In the foot band the wordmark stands at the left and “Slide 6 of 6” at the right of one row, the source line under them and the lockmark at the lower right."
    },
    {
@@ -732,7 +732,7 @@
      2160,
      2700
     ],
-    "shown_at": "half its pixels: true size, 1,080 by 1,350 px"
+    "shown_at": "half its pixels: true size, 1080 by 1350 px"
    },
    {
     "file": "img/20261209_B08-Carousel-Slide-6-Option-With-Wordmark.webp",
@@ -741,7 +741,7 @@
      2160,
      2700
     ],
-    "shown_at": "half its pixels: true size, 1,080 by 1,350 px",
+    "shown_at": "half its pixels: true size, 1080 by 1350 px",
     "alt": "The last slide with the step, and a taller foot band holding the wordmark, the source line and “Slide 6 of 6” on its own line."
    }
   ],
@@ -811,11 +811,11 @@
     "shown_at": "half its pixels: true size, 390 by 780 px"
    }
   ],
-  "caption": "Studio sketch. Under 48em the questions stand before the drawing, in the markup too. “Start from a question” rises from 2,502 px to 461 px, and “Why did my rent go up?” shows on the first screen. The intro leads with the reader, in FE12-04’s words, and “a question you bring” links to the questions. A pressed question’s answer opens with the locator, its three reached parts filled, the sentence “This question reaches Wealth, Your household and Technology.” and the link “See these parts on the drawing”. The answer ends on “Who can change this”, from the atlas’s own record of decision makers.",
+  "caption": "Studio sketch. On a phone the questions stand before the drawing, and the markup holds them first at every width, as B10 now reads. “Start from a question” rises from 2502 px to 461 px, and “Why did my rent go up?” shows on the first screen. The intro leads with the reader, in FE12-04’s words, and “a question you bring” links to the questions. A pressed question’s answer opens with the locator, its three reached parts filled, the sentence “This question reaches Wealth, Your household and Technology.” and the link “See these parts on the drawing”. The answer ends on “Who can change this”, from the atlas’s own record of decision makers.",
   "alt_today": "Today’s atlas home at 390 px. The first screen holds the title, the button “Show every variable”, a sentence that counts 51 variables and 118 connections, and a card that reads “Outside forces”. The second picture shows today’s short answer on rent, a heading and a paragraph.",
   "alt_proposed": "The proposed atlas home at 390 px. Under the title, two sentences that start “Our systems atlas answers 16 everyday questions”, then the band “Start from a question” and the questions “Why did my rent go up?”, “Why is my grocery bill higher?” and “Why is my electric bill going up?”. The second picture shows the answer on rent, opening with a small drawing of eight boxes, three filled, and ending on “Who can change this”. The third picture shows the first screen with all four intro sentences, where the first question falls at the screen’s foot.",
   "how_made": "The kit’s atlas renderer (atlas-page.mjs) and chapter 21’s words changed in the scratch copy behind a switch, then A11 built by the kit’s command with no fault. First screens and the pressed state captured from the kit’s exported page at device scale 2; the question was pressed by the page’s own script. From 48em the sketch keeps today’s order by style.",
-  "fits": "In part. With FE12-04’s four sentences before the questions, the heading stands at 597 px and the first question at 767 px, so 13 px of it shows in a 780 px screen. The first picture is the nearest thing that fits: the first two sentences stay above the questions and the two that count variables and loops move to the head of the drawing, which puts the first question at 631 px and three questions on the first screen. The answer still opens under all sixteen questions, 1,415 px below the question pressed, since no finding moves it; the picture is scrolled to it.",
+  "fits": "In part. With FE12-04’s four sentences before the questions, the heading stands at 597 px and the first question at 767 px, so 13 px of it shows in a 780 px screen. The first picture is the nearest thing that fits: the first two sentences stay above the questions and the two that count variables and loops move to the head of the drawing, which puts the first question at 631 px and three questions on the first screen. The answer still opens under all sixteen questions, 1415 px below the question pressed, since no finding moves it; the picture is scrolled to it.",
   "findings": [
    "FE3-03",
    "FE6-03",
@@ -831,16 +831,16 @@
   "ord": 2,
   "decision": "B10",
   "move": 4,
-  "title": "The atlas home at 1,440 px with the questions first",
+  "title": "The atlas home at 1440 px with the questions first",
   "today": [
    {
     "file": "img/20261209_B10-Atlas-Home-1440-Today.webp",
-    "label": "Today: the first screen at 1,440 by 900 px, the drawing first",
+    "label": "Today: the first screen at 1440 by 900 px, the drawing first",
     "px": [
      2880,
      1800
     ],
-    "shown_at": "half its pixels: true size, 1,440 by 900 px, where the window allows"
+    "shown_at": "half its pixels: true size, 1440 by 900 px, where the window allows"
    }
   ],
   "proposed": [
@@ -851,7 +851,7 @@
      2880,
      1800
     ],
-    "shown_at": "half its pixels: true size, 1,440 by 900 px, where the window allows"
+    "shown_at": "half its pixels: true size, 1440 by 900 px, where the window allows"
    },
    {
     "file": "img/20261209_B10-Atlas-Home-1440-Pressed.webp",
@@ -860,15 +860,15 @@
      2880,
      1800
     ],
-    "shown_at": "half its pixels: true size, 1,440 by 900 px, where the window allows",
-    "alt": "The atlas home at 1,440 px with the rent question pressed. Under the sixteen questions the answer opens with the small locator, the line “This question reaches Wealth, Your household and Technology.” and the link “See these parts on the drawing”."
+    "shown_at": "half its pixels: true size, 1440 by 900 px, where the window allows",
+    "alt": "The atlas home at 1440 px with the rent question pressed. Under the sixteen questions the answer opens with the small locator, the line “This question reaches Wealth, Your household and Technology.” and the link “See these parts on the drawing”."
    }
   ],
-  "caption": "Studio sketch. The questions stand before the drawing in the markup at every width, as the creative director set it. At 1,440 px “Start from a question” rises from 994 px to 420 px and the first question from 1,157 px to 583 px, and the drawing starts at 979 px, under the first screen. A pressed question’s answer opens 412 px under its button, with the locator and the link to the drawing.",
-  "alt_today": "Today’s atlas home at 1,440 px: the masthead, the atlas’s title band with its intro, then the drawing of eight parts filling the screen. The questions are under it.",
-  "alt_proposed": "The proposed atlas home at 1,440 px: the title band with the reader-first intro, then the band “Start from a question” and the sixteen questions in their groups. The drawing starts under the screen’s foot.",
+  "caption": "Studio sketch. The questions stand before the drawing in the markup at every width, as the creative director set it. At 1440 px “Start from a question” rises from 994 px to 420 px and the first question from 1157 px to 583 px, and the drawing starts at 979 px, under the first screen. A pressed question’s answer opens 412 px under its button, with the locator and the link to the drawing.",
+  "alt_today": "Today’s atlas home at 1440 px: the masthead, the atlas’s title band with its intro, then the drawing of eight parts filling the screen. The questions are under it.",
+  "alt_proposed": "The proposed atlas home at 1440 px: the title band with the reader-first intro, then the band “Start from a question” and the sixteen questions in their groups. The drawing starts under the screen’s foot.",
   "how_made": "The same scratch renderer as the phone sketch, with a switch that keeps the questions first at every width. A11 built by the kit’s command with no fault; first screens captured from the exported page at device scale 2.",
-  "fits": "Yes. The questions stand above the drawing at every width, in the markup and on the screen. At 1,440 px the drawing then starts at 979 px, under a 900 px first screen.",
+  "fits": "Yes. The questions stand above the drawing at every width, in the markup and on the screen. At 1440 px the drawing then starts at 979 px, under a 900 px first screen.",
   "findings": [
    "FE6-09",
    "FE6-03",
@@ -890,7 +890,7 @@
      2624,
      1116
     ],
-    "shown_at": "half its pixels: true size, 1,312 by 558 px, where the window allows"
+    "shown_at": "half its pixels: true size, 1312 by 558 px, where the window allows"
    },
    {
     "file": "img/20261209_B16-Policy-Box-Today.webp",
@@ -899,7 +899,7 @@
      460,
      450
     ],
-    "shown_at": "half its pixels: true size, a 230 by 225 px crop of the Policy box at 1,440 px"
+    "shown_at": "half its pixels: true size, a 230 by 225 px crop of the Policy box at 1440 px"
    }
   ],
   "proposed": [
@@ -910,7 +910,7 @@
      2624,
      1116
     ],
-    "shown_at": "half its pixels: true size, 1,312 by 558 px, where the window allows"
+    "shown_at": "half its pixels: true size, 1312 by 558 px, where the window allows"
    },
    {
     "file": "img/20261209_B16-Policy-Box-Option-A.webp",
@@ -919,7 +919,7 @@
      460,
      450
     ],
-    "shown_at": "half its pixels: true size, a 230 by 225 px crop of the Policy box at 1,440 px"
+    "shown_at": "half its pixels: true size, a 230 by 225 px crop of the Policy box at 1440 px"
    },
    {
     "file": "img/20261209_B16-Policy-Box-Option-B.webp",
@@ -928,7 +928,7 @@
      460,
      450
     ],
-    "shown_at": "half its pixels: true size, a 230 by 225 px crop of the Policy box at 1,440 px"
+    "shown_at": "half its pixels: true size, a 230 by 225 px crop of the Policy box at 1440 px"
    },
    {
     "file": "img/20261209_B16-Policy-Box-Option-C.webp",
@@ -937,14 +937,14 @@
      460,
      450
     ],
-    "shown_at": "half its pixels: true size, a 230 by 225 px crop of the Policy box at 1,440 px"
+    "shown_at": "half its pixels: true size, a 230 by 225 px crop of the Policy box at 1440 px"
    }
   ],
   "caption": "Studio sketch. Wealth asks “Who owns what?” and Voice asks “Who gets heard?” in all three options; the three reviewers differ only on Policy’s line. The other four questions stay. The words are yours to choose (DR-35).",
-  "alt_today": "Today’s drawing of the atlas’s eight parts at 1,440 px. Wealth reads “Who holds the cards?”, Voice “Who pays for influence?” and Policy “Whose side are the rules on?”.",
+  "alt_today": "Today’s drawing of the atlas’s eight parts at 1440 px. Wealth reads “Who holds the cards?”, Voice “Who pays for influence?” and Policy “Whose side are the rules on?”.",
   "alt_proposed": "The same drawing with Wealth reading “Who owns what?”, Voice “Who gets heard?” and Policy “Who do the rules serve?”. Three crops of the Policy box show the three lines offered for it.",
-  "how_made": "Chapter 21’s words changed in the scratch copy behind a switch, then A11 built by the kit’s command with no fault for each option. The drawing captured from the kit’s exported page at 1,440 px, device scale 2.",
-  "fits": "Yes. Each proposed line holds one line in its box at 1,440 px, as today’s lines do.",
+  "how_made": "Chapter 21’s words changed in the scratch copy behind a switch, then A11 built by the kit’s command with no fault for each option. The drawing captured from the kit’s exported page at 1440 px, device scale 2.",
+  "fits": "Yes. Each proposed line holds one line in its box at 1440 px, as today’s lines do.",
   "findings": [
    "FE1-08",
    "FE11-04",
@@ -967,7 +967,7 @@
      320
     ],
     "shown_at": "half its pixels: true size, the home page’s top 160 px",
-    "alt": "Today’s masthead at 1,440 px, with About among its seven parts. No About page exists in the kit."
+    "alt": "Today’s masthead at 1440 px, with About among its seven parts. No About page exists in the kit."
    },
    {
     "file": "img/20261209_B02-Home-Footer-1440-Today.webp",
@@ -977,18 +977,18 @@
      874
     ],
     "shown_at": "half its pixels: true size",
-    "alt": "Today’s footer at 1,440 px: four groups of links. The group Oath & Action holds About and Subscribe."
+    "alt": "Today’s footer at 1440 px: four groups of links. The group Oath & Action holds About and Subscribe."
    }
   ],
   "proposed": [
    {
     "file": "img/20261209_B03-About-Page-1440-Proposed.webp",
-    "label": "Proposed: the first screen at 1,440 by 900 px",
+    "label": "Proposed: the first screen at 1440 by 900 px",
     "px": [
      2880,
      1800
     ],
-    "shown_at": "half its pixels: true size, 1,440 by 900 px, where the window allows"
+    "shown_at": "half its pixels: true size, 1440 by 900 px, where the window allows"
    },
    {
     "file": "img/20261209_B03-About-Footer-1440-Proposed.webp",
@@ -1012,20 +1012,20 @@
    },
    {
     "file": "img/20261209_B03-About-Page-Slots-1440-Proposed.webp",
-    "label": "Proposed: the slots that wait for Dustin’s words, 1,440 px",
+    "label": "Proposed: the slots that wait for your words, 1440 px",
     "px": [
      2880,
      1800
     ],
-    "shown_at": "half its pixels: true size, 1,440 by 900 px, where the window allows",
+    "shown_at": "half its pixels: true size, 1440 by 900 px, where the window allows",
     "alt": "Further down the About page: the headings “Who makes it”, “Who pays for it”, “Who decides” and “How to send a correction”, each over a box with a dashed edge labeled “Waiting for Dustin’s words”. No funder is named."
    }
   ],
-  "caption": "Studio sketch. One page, drawn with the site’s own masthead, type and footer. It opens on chapter 01’s sentence, then gives the mission and the voice line word for word, how we stay nonpartisan, when we take a position, and the newcomer route’s seven lines on how to read what we publish. Four facts only Dustin holds stand as slots marked “Waiting for Dustin’s words”: who makes it, who pays for it, who decides, and how to send a correction. No funder is invented. The page closes on the lockmark with “Democracy has a structure.”, the hinge divider and one step, “Subscribe to the weekly briefing.” The footer lists About, How we work, Who funds us, Corrections, Our positions, Subscribe and the Site map.",
-  "alt_today": "Today’s masthead at 1,440 px, with About among its seven parts. No About page exists in the kit.",
-  "alt_proposed": "The proposed About page at 1,440 px. Under the site’s masthead, with About marked as the current part, the label About, the title “About Oath & Action” on two lines, and the sentence “Oath & Action is a nonpartisan publication and a set of tools for people in every state who live under public rules they rarely get to read.” Then the heading “Our mission” with the mission and the voice line.",
+  "caption": "Studio sketch. One page, drawn with the site’s own masthead, type and footer. It opens on chapter 01’s sentence, then gives the mission and the voice line word for word, how we stay nonpartisan, when we take a position, and the newcomer route’s seven lines on how to read what we publish. Four facts only you hold stand as slots marked “Waiting for Dustin’s words”: who makes it, who pays for it, who decides, and how to send a correction. No funder is invented. The page closes on the lockmark with “Democracy has a structure.”, the hinge divider and one step, “Subscribe to the weekly briefing.” The footer lists About, How we work, Who funds us, Corrections, Our positions, Subscribe and the Site map.",
+  "alt_today": "Today’s masthead at 1440 px, with About among its seven parts. No About page exists in the kit.",
+  "alt_proposed": "The proposed About page at 1440 px. Under the site’s masthead, with About marked as the current part, the label About, the title “About Oath & Action” on two lines, and the sentence “Oath & Action is a nonpartisan publication and a set of tools for people in every state who live under public rules they rarely get to read.” Then the heading “Our mission” with the mission and the voice line.",
   "how_made": "The kit’s website renderer (web-site.mjs) given one new page kind in the scratch copy, and a content file of its own (A90) with a words file. Built by the kit’s command with no fault. The masthead is today’s, with its theme row, so the sketch stands apart from B02.",
-  "fits": "Yes. The page stands 4,008 px tall at 1,440 px and 4,399 px at 390 px, with no sideways scroll. The title breaks before its ampersand at 1,440 px; the editor may want “About Oath & Action” held on one line or broken after the ampersand. The newcomer route’s last line says every piece ends on one step, which waits on B08.",
+  "fits": "Yes. The page stands 4008 px tall at 1440 px and 4399 px at 390 px, with no sideways scroll. The title breaks before its ampersand at 1440 px; the editor asks that the name stay whole, so the title breaks after “About” where it has to break. The newcomer route’s last line says every piece ends on one step, which waits on B08.",
   "findings": [
    "FE1-06",
    "FE3-08",
@@ -1047,16 +1047,16 @@
      1440,
      1644
     ],
-    "shown_at": "half its pixels: true size, a 720 px wide crop of the page at 1,440 px"
+    "shown_at": "half its pixels: true size, a 720 px wide crop of the page at 1440 px"
    },
    {
     "file": "img/20261209_B09-Act-First-Screen-1440-Today.webp",
-    "label": "Today: the first screen at 1,440 px",
+    "label": "Today: the first screen at 1440 px",
     "px": [
      2880,
      1800
     ],
-    "shown_at": "half its pixels: true size, 1,440 by 900 px, where the window allows"
+    "shown_at": "half its pixels: true size, 1440 by 900 px, where the window allows"
    },
    {
     "file": "img/20261209_B09-Act-First-Screen-390-Today.webp",
@@ -1076,16 +1076,16 @@
      1440,
      2198
     ],
-    "shown_at": "half its pixels: true size, a 720 px wide crop of the page at 1,440 px"
+    "shown_at": "half its pixels: true size, a 720 px wide crop of the page at 1440 px"
    },
    {
     "file": "img/20261209_B09-Act-First-Screen-1440-Proposed.webp",
-    "label": "Proposed: “In short” under the headline, 1,440 px",
+    "label": "Proposed: “In short” under the headline, 1440 px",
     "px": [
      2880,
      1800
     ],
-    "shown_at": "half its pixels: true size, 1,440 by 900 px, where the window allows"
+    "shown_at": "half its pixels: true size, 1440 by 900 px, where the window allows"
    },
    {
     "file": "img/20261209_B09-Act-First-Screen-390-Proposed.webp",
@@ -1108,10 +1108,10 @@
    }
   ],
   "caption": "Studio sketch. The list grows from four steps to six, in FE3-02’s words: who may comment, what to write, what to leave out, the deadline and what happens next. Under the headline a block reads “In short: The Food and Drug Administration, the FDA, proposes to let products that contain NAC be sold as dietary supplements. Anyone may send the FDA a comment until January 19, 2027. This page shows where to send it and what to include.” Fact to be confirmed by the research lead: the statute’s words, the FDA’s question and each fact in the block.",
-  "alt_today": "Today’s Act page. The section “How to send a comment” lists four steps; the second reads “Write your comment, and include the docket number”. Two more pictures show the page’s first screen at 1,440 px and at 390 px, the headline followed by the intro.",
+  "alt_today": "Today’s Act page. The section “How to send a comment” lists four steps; the second reads “Write your comment, and include the docket number”. Two more pictures show the page’s first screen at 1440 px and at 390 px, the headline followed by the intro.",
   "alt_proposed": "The proposed section with six numbered steps, from “Open the docket’s comment page on Regulations.gov” to “After comments close, the law tells the FDA to consider them before it publishes a final rule”. Two more pictures show the first screen with a block that begins “In short:” between the headline and the intro.",
   "how_made": "The kit’s website renderer (web-site.mjs) changed in the scratch copy behind a switch, then A08 built by the kit’s command with no fault. Captured from the kit’s exported page at device scale 2.",
-  "fits": "Yes at 1,440 px: the six steps stand 542 px tall where four stand 266. On a phone, with “In short” above the intro, the block takes 222 px and moves the page’s first ask from 1,516 px down to 1,763 px. With “In short” in the intro’s place and the link under it, the last picture, the first ask stands at 1,477 px, 39 px higher than today. The calendar file was not drawn.",
+  "fits": "Yes at 1440 px: the six steps stand 542 px tall where four stand 266. On a phone, with “In short” above the intro, the block takes 222 px and moves the page’s first ask from 1516 px down to 1763 px. With “In short” in the intro’s place and the link under it, the last picture, the first ask stands at 1477 px, 39 px higher than today. The calendar file was not drawn.",
   "findings": [
    "FE3-02",
    "FE3-04",
@@ -1133,7 +1133,7 @@
      2880,
      1024
     ],
-    "shown_at": "half its pixels: true size, 1,440 px wide, where the window allows"
+    "shown_at": "half its pixels: true size, 1440 px wide, where the window allows"
    }
   ],
   "proposed": [
@@ -1144,14 +1144,14 @@
      2880,
      1220
     ],
-    "shown_at": "half its pixels: true size, 1,440 px wide, where the window allows"
+    "shown_at": "half its pixels: true size, 1440 px wide, where the window allows"
    }
   ],
   "caption": "Studio sketch. Before the article’s last section the hinge divider sets in the page’s ink at the width of the text column, with “What you can do” in the label style above the heading. The end mark draws once: the period and the mark share one span, as FE6-06 sets out. The end mark is inside approved scope; it is drawn here because the two changes meet in one section.",
   "alt_today": "The article’s last section today: the heading “See which districts your state has”, a paragraph, then a Charcoal box whose last line ends with a period and two ampersands of different sizes.",
-  "alt_proposed": "The same section with an ampersand between two rules above it, the label “What you can do” over the heading, and one ampersand at the end of the last line.",
+  "alt_proposed": "The same section with the hinge divider above it, a thin line with a small ampersand at its center, the label “What you can do” over the heading, and one ampersand at the end of the last line.",
   "how_made": "The kit’s website renderer (web-site.mjs) changed in the scratch copy behind the same switch, then A07 built by the kit’s command with no fault. A count on the built page finds one end mark showing where today’s shows two.",
-  "fits": "Yes. The divider is 533 px wide, the text column’s width at 1,440 px.",
+  "fits": "Yes. The divider is 533 px wide, the text column’s width at 1440 px.",
   "findings": [
    "FE1-05",
    "FE6-06"
@@ -1211,7 +1211,7 @@
      2880,
      1620
     ],
-    "shown_at": "half its pixels: 1,440 by 810 px, three quarters of the 1,920 by 1,080 px frame"
+    "shown_at": "half its pixels: 1440 by 810 px, three quarters of the 1920 by 1080 px frame"
    }
   ],
   "proposed": [
@@ -1222,7 +1222,7 @@
      2880,
      1620
     ],
-    "shown_at": "half its pixels: 1,440 by 810 px, three quarters of the 1,920 by 1,080 px frame"
+    "shown_at": "half its pixels: 1440 by 810 px, three quarters of the 1920 by 1080 px frame"
    }
   ],
   "caption": "Studio sketch. The video’s question, “Which age groups reported voting in 2024?”, stays above the chart for as long as the chart shows: the title style’s face at 48 px on one line, at x 96 with its top at y 54, and the chart 80 px lower. A viewer who arrives at 0:20 with the sound off can tell what the figures measure. The chart’s build with the voice was not drawn.",
@@ -1251,7 +1251,7 @@
      2880,
      1224
     ],
-    "shown_at": "half its pixels: true size, 1,440 px wide, the display master 64 px tall, where the window allows"
+    "shown_at": "half its pixels: true size, 1440 px wide, the display master 64 px tall, where the window allows"
    },
    {
     "file": "img/20261209_B31-Hinge-Stills-Charcoal.webp",
@@ -1260,7 +1260,7 @@
      2880,
      1226
     ],
-    "shown_at": "half its pixels: true size, 1,440 px wide, where the window allows",
+    "shown_at": "half its pixels: true size, 1440 px wide, where the window allows",
     "alt": "The same ten stills on Charcoal, the letters in Newsprint and the ampersand in its red for dark grounds."
    },
    {
@@ -1270,7 +1270,7 @@
      2520,
      762
     ],
-    "shown_at": "half its pixels: true size, 1,260 px wide, the lockmark 120 px, where the window allows",
+    "shown_at": "half its pixels: true size, 1260 px wide, the lockmark 120 px, where the window allows",
     "alt": "Ten stills of the lockmark in two rows. Today’s order: an empty frame at 0 ms; the links half drawn at 140 ms; links and eight nodes at 280 ms; the red lever arriving at 420 ms; the whole mark at 560 ms. The proposed order: the red lever alone at 0 and 140 ms; links growing out from it at 280 ms; the nodes arriving at 420 ms; the whole mark at 560 ms."
    },
    {
@@ -1280,7 +1280,7 @@
      2520,
      764
     ],
-    "shown_at": "half its pixels: true size, 1,260 px wide, where the window allows",
+    "shown_at": "half its pixels: true size, 1260 px wide, where the window allows",
     "alt": "The same ten stills of the lockmark on Charcoal."
    }
   ],
@@ -1303,12 +1303,12 @@
   "today": [
    {
     "file": "img/20261209_B15-Guide-Cover-1440-Today.webp",
-    "label": "Today: the cover at 1,440 px, whole",
+    "label": "Today: the cover at 1440 px, whole",
     "px": [
      2180,
      1968
     ],
-    "shown_at": "half its pixels: true size, 1,090 px wide"
+    "shown_at": "half its pixels: true size, 1090 px wide"
    },
    {
     "file": "img/20261209_B15-Guide-Colophon-Today.webp",
@@ -1339,7 +1339,7 @@
      2180,
      2034
     ],
-    "shown_at": "half its pixels: true size, 1,090 px wide"
+    "shown_at": "half its pixels: true size, 1090 px wide"
    },
    {
     "file": "img/20261209_B15-Guide-Colophon-Proposed.webp",
@@ -1363,10 +1363,10 @@
    }
   ],
   "caption": "Studio sketch. The cover’s paragraph opens with chapter 01’s sentence: “Oath & Action is a nonpartisan publication and a set of tools for people in every state who live under public rules they rarely get to read.” Ampersand B stands in Charcoal at the cover’s bottom right, 416 px tall, with its tail and the foot of its bowl under the cover’s edge and its beak inside. The colophon gains one row above Approval, in FE13-01’s words. The writer’s route and chapter 01’s new order are words and were not drawn.",
-  "alt_today": "Today’s cover at 1,440 px: the wordmark, “Brand Guide, Edition 06”, the tagline “A country that answers to its people.” in large type, the pillar row, a three-line paragraph that begins “This guide holds the rules” and two links. The right two fifths of the cover are empty.",
-  "alt_proposed": "The proposed cover at 1,440 px. The paragraph now runs four lines and begins “Oath & Action is a nonpartisan publication”. At the bottom right a large black ampersand rises from the cover’s lower edge, its lower third cut off and its small beak at the right kept whole.",
+  "alt_today": "Today’s cover at 1440 px: the wordmark, “Brand Guide, Edition 06”, the tagline “A country that answers to its people.” in large type, the pillar row, a three-line paragraph that begins “This guide holds the rules” and two links. The right two fifths of the cover are empty.",
+  "alt_proposed": "The proposed cover at 1440 px. The paragraph now runs four lines and begins “Oath & Action is a nonpartisan publication”. At the bottom right a large black ampersand rises from the cover’s lower edge, its lower third cut off and its small beak at the right kept whole.",
   "how_made": "Drawn by hand in HTML: the guide’s own cover, masthead and colophon markup and style, lifted from the strict build of the page into a light page with no chapters, then changed by script. The guide’s generator and shell were not changed. The ink outside the frame was counted in pixels on a canvas.",
-  "fits": "In part. With the beak kept inside, the crop can take only B’s foot, so B sits at the cover’s foot: 37.1 percent of its ink is outside the frame, inside Rule 04.8’s proposed 25 to 40 percent, and it clears the paragraph by 40 px. On a 1,440 by 900 px first screen only its top 78 px shows, so the cover still opens as type on Newsprint. The paragraph grows from three lines to four at 1,440 px and from four to eight at 390 px, where the links fall 114 px lower.",
+  "fits": "In part. With the beak kept inside, the crop can take only B’s foot, so B sits at the cover’s foot: 37.1 percent of its ink is outside the frame, inside Rule 04.8’s proposed 25 to 40 percent, and it clears the paragraph by 40 px. On a 1440 by 900 px first screen only its top 78 px shows, so the cover still opens as type on Newsprint. The paragraph grows from three lines to four at 1440 px and from four to eight at 390 px, where the links fall 114 px lower.",
   "findings": [
    "FE1-11",
    "FE12-11",
@@ -1383,12 +1383,12 @@
   "today": [
    {
     "file": "img/20261209_B33-Guide-First-Screen-1440-Today.webp",
-    "label": "Today: the guide’s first screen at 1,440 by 900 px",
+    "label": "Today: the guide’s first screen at 1440 by 900 px",
     "px": [
      2880,
      1800
     ],
-    "shown_at": "half its pixels: true size, 1,440 by 900 px, where the window allows"
+    "shown_at": "half its pixels: true size, 1440 by 900 px, where the window allows"
    }
   ],
   "proposed": [
@@ -1399,14 +1399,14 @@
      2880,
      1800
     ],
-    "shown_at": "half its pixels: true size, 1,440 by 900 px, where the window allows"
+    "shown_at": "half its pixels: true size, 1440 by 900 px, where the window allows"
    }
   ],
   "caption": "Studio sketch. The guide’s own search stands in the masthead’s first row from 64em: the label “Find a rule” and a 44 px field, 272 px wide, with the hint “Type a word, a rule number or a token name.” read to a screen reader. The parts keep their row under it, and the masthead keeps its 101 px. The picture also shows B15’s cover. The results list, the phone menu’s field and the folded frames were not drawn.",
   "alt_today": "The guide’s first screen today: a masthead with the wordmark, “Brand Guide Edition 06” and eight parts, the chapter list at the left, and the cover with the tagline in large type.",
   "alt_proposed": "The same screen with a label, “Find a rule”, and an empty search field with a magnifier at the right end of the masthead’s first row. At the foot of the screen the top of a large black ampersand shows.",
   "how_made": "Drawn by hand in HTML on the same light page as B15’s sketch: a field in the form of Rule 18.15’s search, added to the guide’s own masthead markup by script. No search runs behind it.",
-  "fits": "Yes at 1,440 px: the field and its label take 360 px of the first row and move nothing. Not measured at 1,024 px.",
+  "fits": "Yes at 1440 px: the field and its label take 360 px of the first row and move nothing. Not measured at 1024 px.",
   "findings": [
    "FE6-04"
   ]

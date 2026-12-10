@@ -13,7 +13,7 @@
      1152,
      1728
     ],
-    "shown_at": "a quarter of true size: the 24 by 36 in poster is 2,304 by 3,456 px at 96 px to the inch, shown 576 by 864 px. The dashed line is the board’s own mark for the 96 pt margins",
+    "shown_at": "a quarter of true size: the 24 by 36 in poster is 2304 by 3456 px at 96 px to the inch, shown 576 by 864 px. The dashed line is the board’s own mark for the 96 pt margins",
     "alt": "Today’s poster on Newsprint with a dashed line at its margins. The headline “The hearing & the vote.” fills the top on two lines, its first line ending just inside the right margin. A two-line deck, an open band, then the date, the time, the library and the room, with “Bring a question. Any rule you live with” above the third agenda column, three agenda columns and the ask card under a red band."
    }
   ],
@@ -25,7 +25,7 @@
      1152,
      1728
     ],
-    "shown_at": "a quarter of true size: the 24 by 36 in poster is 2,304 by 3,456 px at 96 px to the inch, shown 576 by 864 px. The dashed line is the board’s own mark for the 96 pt margins",
+    "shown_at": "a quarter of true size: the 24 by 36 in poster is 2304 by 3456 px at 96 px to the inch, shown 576 by 864 px. The dashed line is the board’s own mark for the 96 pt margins",
     "alt": "Studio sketch of the poster with the headline “You get” over “90 seconds.” at 272 pt; the second line ends inside the dashed right margin. No ampersand stands in the headline. The 7 p.m. agenda text opens “Name the rule and say how it affects you”. In both options the deck reads “A free workshop for anyone speaking at a public hearing for the first time: what to say, how long you get and where to sit. Bring a question about any rule you live with.” on four lines, and under “Meeting Room” two lines read “The room is step-free. To ask for an interpreter or captions, write to us by Thursday, October 29, at oathandaction.org/workshop.” with an Illustrative label. The date, the time and the ask card are today’s."
    },
    {
@@ -35,15 +35,15 @@
      1152,
      1728
     ],
-    "shown_at": "a quarter of true size: the 24 by 36 in poster is 2,304 by 3,456 px at 96 px to the inch, shown 576 by 864 px. The dashed line is the board’s own mark for the 96 pt margins",
-    "alt": "Studio sketch of the poster with the headline “The hearing rules” over ampersand B and “your 90 seconds.” at 176 pt; both lines end inside the dashed right margin. The headline is plainly smaller than today’s, and the open band under the deck is taller. In both options the deck reads “A free workshop for anyone speaking at a public hearing for the first time: what to say, how long you get and where to sit. Bring a question about any rule you live with.” on four lines, and under “Meeting Room” two lines read “The room is step-free. To ask for an interpreter or captions, write to us by Thursday, October 29, at oathandaction.org/workshop.” with an Illustrative label. The date, the time and the ask card are today’s."
+    "shown_at": "a quarter of true size: the 24 by 36 in poster is 2304 by 3456 px at 96 px to the inch, shown 576 by 864 px. The dashed line is the board’s own mark for the 96 pt margins",
+    "alt": "Studio sketch of the poster with the headline “The hearing rules” over ampersand B and “your 90 seconds.” at 176 pt; both lines end inside the dashed right margin. The headline is smaller than today’s, and the open band under the deck is taller. In both options the deck reads “A free workshop for anyone speaking at a public hearing for the first time: what to say, how long you get and where to sit. Bring a question about any rule you live with.” on four lines, and under “Meeting Room” two lines read “The room is step-free. To ask for an interpreter or captions, write to us by Thursday, October 29, at oathandaction.org/workshop.” with an Illustrative label. The date, the time and the ask card are today’s."
    }
   ],
-  "caption": "Studio sketch. Three posters at one scale, each with its 96 pt margins drawn. Option A sets at 272 pt: its second line measures 1,512.5 pt on the 1,536 pt column, 23.5 pt inside the margin. 276 pt also fits, with 1.3 pt to spare; I drew 272 pt, the creative director’s size, which leaves room for a wider word space. Option B needs 176 pt for its second line, 1,509.4 pt with ampersand B, where today’s headline sets at 288 pt. Both carry FE12-08’s standfirst with the question line as its last sentence, and FE3-18’s access line under the room. The access line’s facts and its date are invented and labeled Illustrative.",
+  "caption": "Studio sketch. Three posters at one scale, each with its 96 pt margins drawn. Option A sets at 272 pt: its second line measures 1,512.5 pt on the 1,536 pt column, 23.5 pt inside the margin. 276 pt also fits, with 1.3 pt to spare; the sketch takes 272 pt, the creative director’s size, which leaves room for a wider word space. Option B needs 176 pt for its second line, 1,509.4 pt with ampersand B, where today’s headline sets at 288 pt. Both carry FE12-08’s standfirst with the question line as its last sentence, and FE3-18’s access line under the room. The access line’s facts and its date are invented and labeled Illustrative.",
   "alt_today": "Today’s poster on Newsprint, 24 by 36 in, with a dashed line at its margins. The headline “The hearing & the vote.” fills the top on two lines at 288 pt. A two-line deck, an open band, then the date, the time, the library and the room, with “Bring a question. Any rule you live with” above the third agenda column, three agenda columns and the ask card under a red band.",
   "alt_proposed": "Two studio sketches of the poster with a dashed line at the margins. Option A reads “You get 90 seconds.” on two lines at 272 pt. Option B reads “The hearing rules & your 90 seconds.” on two lines at 176 pt, a smaller headline over a taller open band. In both options the deck reads “A free workshop for anyone speaking at a public hearing for the first time: what to say, how long you get and where to sit. Bring a question about any rule you live with.” on four lines, and under “Meeting Room” two lines read “The room is step-free. To ask for an interpreter or captions, write to us by Thursday, October 29, at oathandaction.org/workshop.” with an Illustrative label. The date, the time and the ask card are today’s.",
-  "how_made": "The kit’s own print-piece renderer (print-piece.mjs) in the scratch copy, with the poster’s function reading a sketch object from the words and two more rows on the sign scale (272 pt and 176 pt): content files A90 and A91 built by the kit’s command with no fault; its line check notes the access line’s label as a widow. Each whole poster is the kit’s 2,304 by 3,456 px proof resampled to half its pixels, with the margin line drawn on the picture afterward. Today’s is the repository’s export, which the scratch kit rebuilt byte for byte before the change.",
-  "fits": "Neither headline fits as its finding specifies. “You get 90 seconds.” at 288 pt (FE4-02): the second line is 1,601.5 pt wide and ends 65.5 pt past the right margin. It fits at 276 pt (1,534.7 pt) and is drawn at 272 pt (1,512.5 pt); the sign scale has no row at either size, so Rule 25.7 would gain one. “The hearing rules & your 90 seconds.” at 192 pt on two lines (FE3-05): the second line ends at 1,742.7 pt on a sheet 1,728 pt wide. It fits at 176 pt, a headline 39 percent smaller than today’s, and on three lines at 192 pt (built and measured, not shown). The deck takes four lines on its nine columns, one more than FE8-16 reckoned, because FE12-08’s standfirst is longer. The access line does not fit on one line in any style of the sign scale (129 characters): drawn in the 40 pt reading style on two lines, 1,388.8 and 1,038.2 pt, and the date, time, place and room rise 96 pt to give it room. Not drawn, by the creative director’s review: the date’s tighter tracking and raised colon (FE2-17, DR-425) and the code’s place on the ask card (FE12-16, DR-424).",
+  "how_made": "The kit’s own print-piece renderer (print-piece.mjs) in the scratch copy, with the poster’s function reading a sketch object from the words and two more rows on the sign scale (272 pt and 176 pt): content files A90 and A91 built by the kit’s command with no fault; its line check notes the access line’s label as a widow. Each whole poster is the kit’s 2304 by 3456 px proof resampled to half its pixels, with the margin line drawn on the picture afterward. Today’s is the repository’s export, which the scratch kit rebuilt byte for byte before the change.",
+  "fits": "Neither headline fits as its finding specifies. “You get 90 seconds.” at 288 pt (FE4-02): the second line is 1,601.5 pt wide and ends 65.5 pt past the right margin. It fits at 276 pt (1,534.7 pt) and is drawn at 272 pt (1,512.5 pt); the sign scale has no row at either size, so Rule 25.7 would gain one. “The hearing rules & your 90 seconds.” at 192 pt on two lines (FE3-05): the second line ends at 1,742.7 pt on a sheet 1,728 pt wide. It fits at 176 pt, a headline 39 percent smaller than today’s, and on three lines at 192 pt (built and measured, with no picture here). The deck takes four lines on its nine columns, one more than FE8-16 reckoned, because FE12-08’s standfirst is longer. The access line does not fit on one line in any style of the sign scale (129 characters): drawn in the 40 pt reading style on two lines, 1,388.8 and 1,038.2 pt, and the date, time, place and room rise 96 pt to give it room. Not drawn, by the creative director’s review: the date’s tighter tracking and raised colon (FE2-17, DR-425) and the code’s place on the ask card (FE12-16, DR-424).",
   "findings": [
    "FE4-02",
    "FE3-05",
@@ -70,7 +70,7 @@
      2880,
      1640
     ],
-    "shown_at": "half its pixels: true size, a 1,440 by 820 px crop of the poster’s right side at 96 px to the inch, from 864 px across and 370 px down. The dashed line is the right margin",
+    "shown_at": "half its pixels: true size, a 1440 by 820 px crop of the poster’s right side at 96 px to the inch, from 864 px across and 370 px down. The dashed line is the right margin",
     "alt": "The right side of today’s headline at true size: the end of “The hearing” reaches the dashed margin line, and “the vote.” ends short of it."
    }
   ],
@@ -82,7 +82,7 @@
      2880,
      1640
     ],
-    "shown_at": "half its pixels: true size, a 1,440 by 820 px crop of the poster’s right side at 96 px to the inch, from 864 px across and 370 px down. The dashed line is the right margin",
+    "shown_at": "half its pixels: true size, a 1440 by 820 px crop of the poster’s right side at 96 px to the inch, from 864 px across and 370 px down. The dashed line is the right margin",
     "alt": "The right side of option A at true size: the end of “You get” above the end of “90 seconds.”, whose period stops a little inside the dashed margin line."
    },
    {
@@ -92,13 +92,13 @@
      2880,
      1640
     ],
-    "shown_at": "half its pixels: true size, a 1,440 by 820 px crop of the poster’s right side at 96 px to the inch, from 864 px across and 370 px down. The dashed line is the right margin",
+    "shown_at": "half its pixels: true size, a 1440 by 820 px crop of the poster’s right side at 96 px to the inch, from 864 px across and 370 px down. The dashed line is the right margin",
     "alt": "The right side of option B at true size: the end of “The hearing rules” above the end of “your 90 seconds.”, both inside the dashed margin line, in letters about three-fifths the height of today’s."
    }
   ],
-  "caption": "Studio sketch. The same 1,440 by 820 px of each poster at true size, at the right margin. A capital stands 210 pt tall at 288 pt, 198 pt at 272 pt and 128 pt at 176 pt.",
+  "caption": "Studio sketch. The same 1440 by 820 px of each poster at true size, at the right margin. A capital stands 210 pt tall at 288 pt, 198 pt at 272 pt and 128 pt at 176 pt.",
   "alt_today": "The right side of today’s headline at true size, “The hearing” reaching the dashed right margin line.",
-  "alt_proposed": "Two crops at true size at the right margin. Option A, “You get 90 seconds.” at 272 pt, ends a little inside the line. Option B, “The hearing rules & your 90 seconds.” at 176 pt, ends inside the line in plainly smaller letters.",
+  "alt_proposed": "Two crops at true size at the right margin. Option A, “You get 90 seconds.” at 272 pt, ends a little inside the line. Option B, “The hearing rules & your 90 seconds.” at 176 pt, ends inside the line in smaller letters.",
   "how_made": "Each crop is captured at device scale 2 from the page the scratch kit drew for the poster (export-poster.html), the same box on each, with the margin line drawn on the picture afterward.",
   "fits": "See the whole posters: neither headline fits at the size its finding gives, and each is drawn at the size that fits.",
   "findings": [
@@ -160,8 +160,8 @@
   "caption": "Studio sketch. Page 10 prints chart S100’s own title and reading guide, word for word from its spec: the title at 20 pt on 107.25 pt, the guide on one line at 10 pt on 123.75 pt. The drawing starts at 132 pt in place of 99 and stands 542.9 pt against 575.9, since each of its three row gaps falls from 27 to 13 kit px. Page 11’s shorter guide is not drawn.",
   "alt_today": "Today’s page 10 of Research brief 01: the kicker “The route”, the evidence line, then the four-lane drawing of four numbered steps with no title and no reading guide.",
   "alt_proposed": "Studio sketch of page 10: under the evidence line, the title “Every step belongs to someone.” and the line “Read the four steps in number order; each names who acts. You can take part at steps 2 and 3.”, then the same four-lane drawing, 33 pt shorter.",
-  "how_made": "The kit’s own report renderer (report-page.mjs) changed in the scratch copy to print the chart spec’s title and reading guide on the full-page route, and chart S100’s row gap changed in its spec; A44 built by the kit’s command with no fault on any of its 20 pages. The whole pages are the kit’s 1,632 by 2,112 px proofs resampled to two-thirds; the crops are the proofs’ own pixels. Today’s is the repository’s export, which the scratch kit rebuilt byte for byte before the change.",
-  "fits": "Yes, with the head set close. The guide takes one line of the 504 pt width, as FE8-01 sets it. The 33 pt comes from the three row gaps, and the drawing ends at 674.9 pt, inside its 676.5 pt limit. The title’s capitals stand 10 pt under the evidence line’s baseline and the lane names about 18 pt under the guide, closer than the brief’s other chart heads. One more unit of air would need a row gap near 6 kit px, which I did not draw.",
+  "how_made": "The kit’s own report renderer (report-page.mjs) changed in the scratch copy to print the chart spec’s title and reading guide on the full-page route, and chart S100’s row gap changed in its spec; A44 built by the kit’s command with no fault on any of its 20 pages. The whole pages are the kit’s 1632 by 2112 px proofs resampled to two-thirds; the crops are the proofs’ own pixels. Today’s is the repository’s export, which the scratch kit rebuilt byte for byte before the change.",
+  "fits": "Yes, with the head set close. The guide takes one line of the 504 pt width, as FE8-01 sets it. The 33 pt comes from the three row gaps, and the drawing ends at 674.9 pt, inside its 676.5 pt limit. The title’s capitals stand 10 pt under the evidence line’s baseline and the lane names about 18 pt under the guide, closer than the brief’s other chart heads. One more unit of air would need a row gap near 6 kit px, which the sketch does not draw.",
   "findings": [
    "FE8-01"
   ]
@@ -276,7 +276,7 @@
     "alt": "The proposed page 19 at true size from “How to cite it” down: “How to correct it. If a figure or a date in this brief is wrong, write to the editor with the page number and the record you read. We print each correction in the reading file with its date.” and “What comes next. On January 12, 2027, we publish what the council decided and whether the step it named happened, as page 17 sets out.”"
    }
   ],
-  "caption": "Studio sketch. Two slots join the page between “How to cite it” and the colophon, each a head and its lines in the main column, in FE8-08’s words. The correction sentence is marked Waiting for Dustin’s own words: “We print each correction in the reading file with its date.” commits the publication, and the print designer’s words stand in only as a placeholder. The band of empty paper between the last line of text and the colophon falls from 231 pt to 82.5 pt, baseline to baseline. Both blocks are invented under the page’s Illustrative label.",
+  "caption": "Studio sketch. Two slots join the page between “How to cite it” and the colophon, each a head and its lines in the main column, in FE8-08’s words. The correction sentence, “We print each correction in the reading file with its date.”, commits the publication. The sketch marks it as waiting for your own words, and the print designer’s words hold its place until you write it. The band of empty paper between the last line of text and the colophon falls from 231 pt to 82.5 pt, baseline to baseline; the report’s 221 pt is the print designer’s measure of the clear paper. Both blocks are invented under the page’s Illustrative label.",
   "alt_today": "Today’s page 19 of Research brief 01: “How we made it” and “How to cite it” at the head, the colophon and the wordmark strip at the foot, and an empty band between.",
   "alt_proposed": "Studio sketch of page 19: under “How to cite it” two new blocks, “How to correct it” and “What comes next”, fill most of the band above the colophon.",
   "how_made": "The kit’s own report renderer changed in the scratch copy to set two more slots on the About template, hung from the citation on the page’s 33 pt spaces; A44 built by the kit’s command with no fault on any page. Pictures as for page 10.",
@@ -299,7 +299,7 @@
      2800,
      720
     ],
-    "shown_at": "half its pixels: twice true size, a 700 by 180 px crop of the page shown 1,400 by 360 px",
+    "shown_at": "half its pixels: twice true size, a 700 by 180 px crop of the page shown 1400 by 360 px",
     "alt": "The cover’s headline at twice size, “The decision behind the service.”, in Inter Tight 800 at 59 pt. The words stand close, and in “service” the r touches the v."
    }
   ],
@@ -311,7 +311,7 @@
      2800,
      720
     ],
-    "shown_at": "half its pixels: twice true size, a 700 by 180 px crop of the page shown 1,400 by 360 px",
+    "shown_at": "half its pixels: twice true size, a 700 by 180 px crop of the page shown 1400 by 360 px",
     "alt": "The same headline with slightly wider gaps between the words and a clear gap between the r and the v of “service”. It holds its two lines."
    },
    {
@@ -321,7 +321,7 @@
      2800,
      720
     ],
-    "shown_at": "half its pixels: twice true size, a 700 by 180 px crop of the page shown 1,400 by 360 px",
+    "shown_at": "half its pixels: twice true size, a 700 by 180 px crop of the page shown 1400 by 360 px",
     "alt": "The same headline with wider gaps between the words; the r and the v of “service” still touch. The second line ends just inside its measure."
    },
    {
@@ -331,7 +331,7 @@
      2800,
      720
     ],
-    "shown_at": "half its pixels: twice true size, a 700 by 180 px crop of the page shown 1,400 by 360 px",
+    "shown_at": "half its pixels: twice true size, a 700 by 180 px crop of the page shown 1400 by 360 px",
     "alt": "The same headline with today’s word gaps and a clear gap between the r and the v of “service”."
    },
    {
@@ -341,7 +341,7 @@
      2800,
      1040
     ],
-    "shown_at": "half its pixels: twice true size, a 700 by 260 px crop of the page shown 1,400 by 520 px",
+    "shown_at": "half its pixels: twice true size, a 700 by 260 px crop of the page shown 1400 by 520 px",
     "alt": "The headline at +0.05 em: “service.” falls to a third line and prints over the first line of the paragraph under the headline."
    }
   ],
@@ -349,7 +349,7 @@
   "alt_today": "The cover’s headline at twice size, “The decision behind the service.”, with today’s spacing: the words stand close and the r touches the v in “service”.",
   "alt_proposed": "Four versions of the same headline at twice size: with a wider word space and the r repaired, which holds two lines; with the wider word space alone; with the r repaired alone; and at the +0.05 em the finding sets, where “service.” falls to a third line over the paragraph below.",
   "how_made": "The kit’s own report renderer in the scratch copy, with a word-spacing rule on the Inter Tight styles of 32 pt and above and a span round each r and the letter after it; A44 built by the kit’s command once for each version. Each crop is captured at device scale 4 from the page the kit drew, so it stands at twice true size.",
-  "fits": "No, as specified. FE8-02 reckoned the cover’s second line had 8 pt to spare; by the kit’s measure it has 5.1 pt, and two word spaces at +0.05 em add 5.9 pt. Page 12’s headline breaks too: 412.3 pt on a 418 pt measure, and it breaks at +0.04 em (418.7 pt). Drawn at the nearest steps that hold. With the r repaired, +0.025 em is the largest word space I tested that builds all twenty pages with no fault; the two tight headlines would need a rebreak or a wider measure to take +0.05 em. The r repair is drawn another way than FE2-05’s builders note: a span round the r alone starts a new text run in Chromium and drops the pair’s kerning, so “ry” and “rv” open by 0.014 em and “re” and “rd” by 0.058 em (measured at 110 px). A span round the r and the letter after it, with its right margin set to the style’s tracking, keeps the kerning and opens every pair by the 0.03 em the rule removes.",
+  "fits": "No, as specified. FE8-02 reckoned the cover’s second line had 8 pt to spare; by the kit’s measure it has 5.1 pt, and two word spaces at +0.05 em add 5.9 pt. Page 12’s headline breaks too: 412.3 pt on a 418 pt measure, and it breaks at +0.04 em (418.7 pt). Drawn at the nearest steps that hold. With the r repaired, +0.025 em is the largest word space the builder tested that builds all twenty pages with no fault; the two tight headlines would need a rebreak or a wider measure to take +0.05 em. The r repair is drawn another way than FE2-05’s builders note: a span round the r alone starts a new text run in Chromium and drops the pair’s kerning, so “ry” and “rv” open by 0.014 em and “re” and “rd” by 0.058 em (measured at 110 px). A span round the r and the letter after it, with its right margin set to the style’s tracking, keeps the kerning and opens every pair by the 0.03 em the rule removes.",
   "findings": [
    "FE8-02",
    "FE2-05"
@@ -369,7 +369,7 @@
      2800,
      800
     ],
-    "shown_at": "half its pixels: twice true size, a 700 by 200 px crop of the page shown 1,400 by 400 px",
+    "shown_at": "half its pixels: twice true size, a 700 by 200 px crop of the page shown 1400 by 400 px",
     "alt": "Page 8’s question at twice size, “What does the record show?”, white on Prussian in Inter Tight 800 at 69 pt. The words stand close, and in “record” the letters after each r sit tight against it."
    }
   ],
@@ -381,7 +381,7 @@
      2800,
      800
     ],
-    "shown_at": "half its pixels: twice true size, a 700 by 200 px crop of the page shown 1,400 by 400 px",
+    "shown_at": "half its pixels: twice true size, a 700 by 200 px crop of the page shown 1400 by 400 px",
     "alt": "The same question with wider gaps between the words and more room after each r of “record”."
    },
    {
@@ -391,7 +391,7 @@
      2800,
      800
     ],
-    "shown_at": "half its pixels: twice true size, a 700 by 200 px crop of the page shown 1,400 by 400 px",
+    "shown_at": "half its pixels: twice true size, a 700 by 200 px crop of the page shown 1400 by 400 px",
     "alt": "The same question with wider gaps between the words and today’s letters."
    },
    {
@@ -401,7 +401,7 @@
      2800,
      800
     ],
-    "shown_at": "half its pixels: twice true size, a 700 by 200 px crop of the page shown 1,400 by 400 px",
+    "shown_at": "half its pixels: twice true size, a 700 by 200 px crop of the page shown 1400 by 400 px",
     "alt": "The same question with today’s word gaps and more room after each r of “record”."
    }
   ],
@@ -429,7 +429,7 @@
      1640,
      840
     ],
-    "shown_at": "half its pixels: true size, an 820 by 420 px crop of a 1,440 px wide window, where the title style sets at 110 px",
+    "shown_at": "half its pixels: true size, an 820 by 420 px crop of a 1440 px wide window, where the title style sets at 110 px",
     "alt": "The tagline “A country that answers to its people.” on three lines in Inter Tight 800 at 110 px on Newsprint. In “country” the arm of the r touches the y, and in “answers” the r sits against the s."
    }
   ],
@@ -441,14 +441,14 @@
      1640,
      840
     ],
-    "shown_at": "half its pixels: true size, an 820 by 420 px crop of a 1,440 px wide window, where the title style sets at 110 px",
+    "shown_at": "half its pixels: true size, an 820 by 420 px crop of a 1440 px wide window, where the title style sets at 110 px",
     "alt": "The same tagline with a clear gap between the r and the y of “country” and between the r and the s of “answers”. Every other letter stands where it stood."
    }
   ],
   "caption": "Studio sketch. The locked line’s words do not change. In the title style the letter after each r takes the font’s own space, 0.03 em more than Rule 06.4’s tracking gives it: 3.3 px at 110 px. The two pairs are “ry” in “country” and “rs” in “answers”.",
   "alt_today": "The tagline “A country that answers to its people.” at 110 px: the r touches the y in “country”.",
   "alt_proposed": "The same tagline with a clear gap after the r in “country” and in “answers”.",
-  "how_made": "Drawn by hand in HTML with the guide’s own fonts and tokens and the cover’s own tagline rule (the title style, 11ch wide, balanced), since the sketch does not rebuild the guide. Captured at device scale 2 in a 1,440 px window.",
+  "how_made": "Drawn by hand in HTML with the guide’s own fonts and tokens and the cover’s own tagline rule (the title style, 11ch wide, balanced), since the sketch does not rebuild the guide. Captured at device scale 2 in a 1440 px window.",
   "fits": "Yes. The tagline keeps its three lines.",
   "findings": [
    "FE2-05"
@@ -527,8 +527,8 @@
   "caption": "Studio sketch. In all three the trim takes 34.6 percent of B’s ink, inside Rule 04.8’s 25 to 40. Today the right trim falls at 60.8 of B’s 93.29 units and the beak starts at 64.71. In option A B keeps 4.8 pt to the unit, its left edge moves from 320 to 190 pt and its top from 353.6 to 432 pt, so the beak ends 18 pt inside the trim and the bottom edge alone cuts ink, 75 units down. The contents list moves up 247.5 pt to stand above B. In option B B sets at 3.2 pt to the unit from 320 pt, its top at 552 pt.",
   "alt_today": "Today’s cover of Research brief 01 and its lower right at true size: the large ampersand runs off the right edge left of its beak, so no beak shows.",
   "alt_proposed": "Two studio sketches of the cover, each with a true-size crop. In option A the ampersand keeps today’s size, stands further left and lower with its beak inside the page, and the contents list stands under the opening paragraph. In option B the ampersand is two-thirds the size in the lower right corner, beak inside.",
-  "how_made": "The kit’s own report renderer in the scratch copy, with the cover’s crop of B and the list’s first row placed by a flag; A44 built by the kit’s command for each option. The whole covers are the kit’s 1,632 by 2,112 px proofs resampled to half; the crops are the proofs’ own pixels. The ink shares are counted on a 933 by 1,027 px raster of the display master. Today’s is the repository’s export, which the scratch kit rebuilt byte for byte before the change.",
-  "fits": "Option A fits: the build holds no fault, and the cover stays inside Rule 05.1’s three limits (Newsprint 79.0 percent, as today’s 78.9). With B this far left the contents list at today’s place would clear B’s ink by 19 pt, so it is moved above B, as the creative director asked; I chose the 18 pt between the beak and the trim, the page system’s safe measure. Option B does not pass the kit: at two-thirds scale the cover is 87.4 percent Newsprint, outside Rule 05.1’s 60 to 85 for a cover, and the build stops there. The trim takes 34.6 percent of B’s ink in each: today through the right and bottom edges, in both options through the bottom edge alone.",
+  "how_made": "The kit’s own report renderer in the scratch copy, with the cover’s crop of B and the list’s first row placed by a flag; A44 built by the kit’s command for each option. The whole covers are the kit’s 1632 by 2112 px proofs resampled to half; the crops are the proofs’ own pixels. The ink shares are counted on a 933 by 1027 px raster of the display master. Today’s is the repository’s export, which the scratch kit rebuilt byte for byte before the change.",
+  "fits": "Option A fits: the build holds no fault, and the cover stays inside Rule 05.1’s three limits (Newsprint 79.0 percent, as today’s 78.9). With B this far left the contents list at today’s place would clear B’s ink by 19 pt, so it is moved above B, as the creative director asked; the builder chose the 18 pt between the beak and the trim, the page system’s safe measure. Option B does not pass the kit: at two-thirds scale the cover is 87.4 percent Newsprint, outside Rule 05.1’s 60 to 85 for a cover, and the build stops there. The trim takes 34.6 percent of B’s ink in each: today through the right and bottom edges, in both options through the bottom edge alone.",
   "findings": [
    "FE8-07",
    "FE2-03"
@@ -624,7 +624,7 @@
     "alt": "The proposed title and opening paragraph at true size: “Who sets” over “the hours?”, then four lines of text ending “about them.” alone on the last."
    }
   ],
-  "caption": "Studio sketch. The cover with FE12-07’s title, “Who sets the hours?”, the creative director’s pick, on two lines in the cover style, and FE4-09’s paragraph, which names the service counter. Page 4 already asks “Who do they answer to?”, so the editor reads the two questions together. The title is also the PDF’s title, the citation and the running feet, which this sketch does not redraw.",
+  "caption": "Studio sketch. The cover with FE12-07’s title, “Who sets the hours?”, the creative director’s pick, on two lines in the cover style, and FE4-09’s paragraph, which names the service counter. Page 4 already asks “Who do they answer to?”. The editor has read the two together, and both stand: the cover asks about one decision, and page 4 asks the brief’s wider question. The title is also the PDF’s title, the citation and the running feet, which this sketch does not redraw.",
   "alt_today": "Today’s cover of Research brief 01 with the title “The decision behind the service.”",
   "alt_proposed": "Studio sketch of the cover with the title “Who sets the hours?” on two lines and a four-line paragraph that names the town’s service counter.",
   "how_made": "The kit’s own report renderer in the scratch copy, with the cover’s title and paragraph replaced by a flag; A44 built by the kit’s command. Whole covers resampled to two-thirds; the crops are the proofs’ own pixels. Today’s is the repository’s export, which the scratch kit rebuilt byte for byte before the change.",
@@ -668,7 +668,7 @@
   "alt_today": "The head of today’s cover: “Report · The Public Record” with the boxed word Illustrative.",
   "alt_proposed": "The head of the proposed cover: the boxed word Illustrative followed by “: we invented everything in this brief, from the town to its figures, to show how a brief works.”",
   "how_made": "The kit’s own report renderer in the scratch copy, with the meaning set after the cover’s label by a flag; A44 built by the kit’s command with no fault on the cover. The crops are the proofs’ own pixels. Today’s is the repository’s export, which the scratch kit rebuilt byte for byte before the change.",
-  "fits": "Yes, on two lines, with the kicker’s row one unit higher. The finding says “in the caption style”; I kept the label’s box on the word and set the rest in the caption style, so a reader meets the same boxed word on every later page.",
+  "fits": "Yes, on two lines, with the kicker’s row one unit higher. The finding says “in the caption style”; the sketch keeps the label’s box on the word and sets the rest in the caption style, so a reader meets the same boxed word on every later page.",
   "findings": [
    "FE12-02"
   ]
@@ -746,7 +746,7 @@
      2304,
      700
     ],
-    "shown_at": "half its pixels: half of true size, the top 700 px of the 2,304 px wide poster shown 1,152 by 350 px",
+    "shown_at": "half its pixels: half of true size, the top 700 px of the 2304 px wide poster shown 1152 by 350 px",
     "alt": "The head of today’s poster: the masthead, then “Act · How to take part” with the boxed word Illustrative, then the top of the headline."
    },
    {
@@ -756,7 +756,7 @@
      2880,
      840
     ],
-    "shown_at": "half its pixels: true size, a 1,440 by 420 px crop of the poster from 96 px across and 60 px down",
+    "shown_at": "half its pixels: true size, a 1440 by 420 px crop of the poster from 96 px across and 60 px down",
     "alt": "The left of the same head at true size: the wordmark and lockmark, then “Act · How to take part” and the boxed word Illustrative."
    }
   ],
@@ -768,7 +768,7 @@
      2304,
      700
     ],
-    "shown_at": "half its pixels: half of true size, the top 700 px of the 2,304 px wide poster shown 1,152 by 350 px",
+    "shown_at": "half its pixels: half of true size, the top 700 px of the 2304 px wide poster shown 1152 by 350 px",
     "alt": "The head of the proposed poster: after the boxed word Illustrative the line runs on, “: we invented this workshop to show”, and a second line under the kicker reads “how a poster works, so no event is on this date.”, close over the headline."
    },
    {
@@ -778,7 +778,7 @@
      2880,
      840
     ],
-    "shown_at": "half its pixels: true size, a 1,440 by 420 px crop of the poster from 96 px across and 60 px down",
+    "shown_at": "half its pixels: true size, a 1440 by 420 px crop of the poster from 96 px across and 60 px down",
     "alt": "The left of the same head at true size: the kicker, the boxed word Illustrative, the start of its meaning running off the crop, and the second line, “how a poster works, so no event is on this date.”, over the tops of the headline’s letters."
    }
   ],
@@ -835,7 +835,7 @@
   "alt_today": "The cover of issue 01 as built, with the cropped ampersand.",
   "alt_proposed": "Two invented covers beside it: issue 02 with the title “The bids behind the road.” and a very large figure 3, and issue 03 with the title “The vote behind the bus route.” and a labeled placeholder frame for a photograph.",
   "how_made": "The kit’s own report renderer in the scratch copy: the cover’s photograph form as the kit holds it, and a one-figure form added for the sketch (the figure in the act numeral’s style at 264 pt, its label in the intro style); A44 built by the kit’s command once for each issue. Covers resampled to half. Issue 01 is the repository’s export.",
-  "fits": "The drawings set with no layout fault. Neither new cover passes Rule 05.1’s limits for a cover as drawn: issue 02 is 92.4 percent Newsprint and issue 03, with an empty frame, 94.6, against 60 to 85. A real photograph would bring issue 03 inside; the one-figure form needs a heavier figure or the rule needs a word on it. The one-figure form is my drawing: no approved specification places the figure.",
+  "fits": "The drawings set with no layout fault. Neither new cover passes Rule 05.1’s limits for a cover as drawn: issue 02 is 92.4 percent Newsprint and issue 03, with an empty frame, 94.6, against 60 to 85. A real photograph would bring issue 03 inside; the one-figure form needs a heavier figure or the rule needs a word on it. The one-figure form is the builder’s own drawing, since no approved specification places the figure.",
   "findings": [
    "FE8-03"
   ]
@@ -949,7 +949,7 @@
     "alt": "The head of the proposed front at true size: on the row of “Explainer · Reform 101”, at the right, the line “[Editor’s name] works on this campaign as [role]. Read the bio.” in the caption style."
    }
   ],
-  "caption": "Studio sketch. B20 is Dustin’s alone. This draws option 2 of four: the piece says so in one line, with that person’s role and a link to their bio. The line has no approved words. The name and the role stand in brackets, waiting for Dustin’s words, and the sentence around them is a plain stand-in. The studio recommends option 4.",
+  "caption": "Studio sketch. B20 is yours alone. This draws option 2 of four: the piece says so in one line, with that person’s role and a link to their bio. The line has no approved words. The name and the role stand in brackets, waiting for your words, and the sentence around them is a plain stand-in. The studio recommends option 4.",
   "alt_today": "Today’s front of the explainer and its head at true size: the kicker “Explainer · Reform 101” stands alone on its row, and no line names an editor’s role in the campaign.",
   "alt_proposed": "Studio sketch of the front and its head at true size, with one new line at the right of the kicker’s row: “[Editor’s name] works on this campaign as [role]. Read the bio.”",
   "how_made": "The kit’s own print-piece renderer in the scratch copy, with the line added by a flag; A45 built by the kit’s command with no fault. The whole pages are the kit’s proofs resampled to two-thirds; the crops are the proofs’ own pixels. Today’s is the repository’s export.",
