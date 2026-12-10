@@ -16,7 +16,7 @@ import fs from 'fs';
 import path from 'path';
 import { spawnSync } from 'child_process';
 import { ROOT, esc, mark, platform, safe_boxes, type_css } from '../lib.mjs';
-import { render as post_render } from './social-post.mjs';
+import { FIG_MAX, FIG_MIN, WM, WORDMARK, render as post_render, wordmark } from './social-post.mjs';
 import { render as share_render } from './share-image.mjs';
 import { keyline } from './hinge-keyline.mjs';
 import { GEN23, KF_CSS, OV, ROW_MIN, TG, VA, build_views, chart_card, chart_still, chip, composed, est_tag, page_words, part_box, pick } from './kit-frame.mjs';
@@ -71,6 +71,21 @@ function avatar(px) {
   return `<span class="so-av" style="width:${px}px;height:${px}px">${mark(AMP, { cls: 'so-av-b', width: bw, height: bh, red: 'signature' })}</span>`;
 }
 const illus = (F) => `<span class="so-illus">${esc(F.illustrative)}</span>`;
+// Apply 2 (B05, DR-466; the design director's Spec 3.1): our wordmark at 456 px, on Charcoal (a band) or on Newsprint (a
+// story, a photo), exported for A43's pages
+export const name_mark = (x, y, ground = 'charcoal') => wordmark(`so-wm${ground === 'newsprint' ? ' so-wm--np' : ''}`, `position:absolute;left:${x}px;top:${y}px`);
+// Spec 3.3: a series' band grows by the wordmark and its clear space; the wordmark stands 64 px under the band's top at the
+// margin, and the place words stand on its row, right-aligned to the lockmark's right edge, their baseline the wordmark's
+// (the 47 px line box starts 76 px under the band's top). lower: what stands at the band's lower left
+export const SERIES_BAND = 224 + WM.add;
+export function series_band(top, h, place, lower = '') {
+  return `<div class="so-band" style="top:${top}px;height:${h}px">${name_mark(M, M)}`
+    + `<p class="so-t" style="position:absolute;right:${M}px;top:76px;white-space:nowrap">${esc(place)}</p>${lower}</div>`;
+}
+// FE9-14 (Spec 3.10): a caret under the disc of the step a slide tells, a pointer that claims no status: a solid triangle
+// in the text's ink, 24 px wide and 14 px tall, its point up, centered on the disc's middle, from 93 px under the row's top
+// (10 px under the disc's foot). n: the step's number on the six-step row
+const caret = (n) => `<svg class="so-caret" aria-hidden="true" focusable="false" width="24" height="14" viewBox="0 0 24 14" style="position:absolute;left:${r2(ROW_K * (12 + 63 * (n - 1)) - 12)}px;top:93px"><path d="M12 0L24 14H0Z"/></svg>`;
 
 // chapter 11's tracker row, drawn by chapter 11's own code (tools/ch11_marks.py runs apply_systems_ch11.py, read-only)
 let MARKS = null;
@@ -114,6 +129,14 @@ function css() {
 .so-t.b{font-weight:700}.so-t.sb{font-weight:600}
 .so-band{position:absolute;left:0;right:0;box-sizing:border-box;background:var(--oa-color-surface-charcoal);color-scheme:dark}
 .so-band .so-t{color:var(--oa-color-text-secondary-on-charcoal)}
+.so-wm{color:var(--oa-color-text-primary-on-charcoal);--amp:var(--oa-color-identity-signature-on-charcoal)}
+.so-wm--np{color:var(--oa-color-text-primary-on-newsprint);--amp:var(--oa-color-identity-signature-on-newsprint)}
+.so-caret{fill:var(--oa-color-text-primary-on-newsprint)}
+.so-hinge{display:flex;align-items:center;gap:24px;color:var(--oa-color-text-primary-on-newsprint)}
+.so-hinge::before,.so-hinge::after{content:"";flex:1;height:2px;background:currentColor}
+.so-hinge svg{display:block;flex:none}
+.so-do{${type_css('label')};font-size:${FLOOR}px;line-height:1.4;color:var(--oa-color-text-primary-on-newsprint)}
+.so-step{${type_css('section', { size: '56px', lh: '1.1' })};color:var(--oa-color-text-primary-on-newsprint);text-wrap:balance}
 .so-sign{color:var(--oa-color-text-primary-on-charcoal);--link:var(--oa-color-text-primary-on-charcoal);--lever:var(--oa-color-identity-signature-on-charcoal)}
 .so-sign--np{color:var(--oa-color-text-primary-on-newsprint);--link:var(--oa-color-text-primary-on-newsprint);--lever:var(--oa-color-identity-signature-on-newsprint)}
 .so-av{display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:50%;overflow:hidden;background:var(--oa-component-app-icon-tile)}
@@ -156,8 +179,9 @@ function figure_card(which) {
   const head = W.headline;
   const k = [W.kicker[0], W.kicker[1]];
   const alt = W.alt || composed(`A33 ${which} full alt`, signed(`A Newsprint card headed ${k[0]} ${String(k[1]).trim()}. Headline: ${said_hl(head)} The figure ${W.figure}: ${W.counts}. ${context} A dark band at the foot gives the source, “${source}”.`));
+  // Apply 2 (B05, B23): the wordmark in the foot band and the figure as the card's largest type
   const r = post_render({ id: `a33-${which}`, platform: 'instagram.portrait', kicker: k, headline: head, b_where: 'braces', hinge_job: 'the one point the headline names',
-    figure: W.figure, counts: W.counts, context, source, alt, alt_short: W.alt_short, export_name: '' });
+    figure: W.figure, counts: W.counts, context, source, alt, alt_short: W.alt_short, export_name: '', name: 'band', figure_fit: true });
   // SO-3: the counts and context lines set balanced, by a class on a wrapper the card's own markup never carries, so
   // social-post.mjs and A01 stay byte for byte
   const html = `<div class="so-a33">${r.html.replace(/sp-b-keyline/g, `a33-${which}-b`).replace(' data-oa-master="20261028_Amp-B-Display-Master"', ' data-oa-master-keyline="20261028_Amp-B-Display-Master"')}</div>`;
@@ -203,7 +227,8 @@ async function app_a34() {
   const png = (crop) => { const f = fs.existsSync(dir) ? fs.readdirSync(dir).filter((x) => x.endsWith(`_S95-Social-Data-Card-${crop}-Newsprint.png`)).sort().pop() : null; return f ? path.join(dir, f) : null; };
   const faults = card.faults.map((x) => `S95: ${x}`);
   const P1350 = png('1080x1350'), P1080 = png('1080x1080');
-  if (!P1350 || !P1080) faults.push(`S95's card PNGs are not in ${dir}: run node work/build/chart-kit/oa-chart.mjs build s95 --grounds newsprint --no-sweep --out ${path.dirname(dir)} first (the run order, DL13b-5)`);
+  // Apply 2 (B23 with DR-481, the data lead's contract C2): the PNGs are the chart kit's own drawing of the card as placed
+  if (!P1350 || !P1080) faults.push(`S95's card PNGs are not in ${dir}: run python3 -I work/build/scripts/apply/apply2_dv_s95_placed.py work/build/chart-kit/specs/s95.json ${path.dirname(dir)}-placed/s95.json, then node work/build/chart-kit/oa-chart.mjs build ${path.dirname(dir)}-placed/s95.json --grounds newsprint --no-sweep --out ${path.dirname(dir)} first (the run order, DL13b-5 and the README)`);
   const { ls, sw } = chip(1080);
   // DQ-3 and DQ-4 (chat 14): each crop is the chart kit's own card, read as its file (image), and the chapter places the two
   // in one row, so a frame draws 122 px wide at a 360 px window (min_draw)
@@ -223,13 +248,16 @@ async function app_a34() {
 function steps_words() {
   const W = page_words(GEN23).A35;
   const headline = ruled('A35 headline (DL13b-7: no "vote")', JSON.stringify(W.headline), JSON.stringify(['A Senate vote', 'four months.']), JSON.stringify(['Filed in January', 'law by May.']));
-  const place = ruled('A35 slide place (DL13b-7)', W.place, '{n} of {total}', 'Slide {n} of {total}');
+  // Apply 2 (FE9-12): the carousel's place reads as the other series' do, "1 of 6", the generator's own word
+  const place = W.place;
   const source = ruled('A35 slide 6 source line (DL13b-7)', W.source, 'Source: Library of Congress, Congress.gov, S. 146, TAKE IT DOWN Act, 119th Congress, actions (Library of Congress summary actions), January 16 to May 19, 2025.',
     'Library of Congress, Congress.gov, S. 146, actions, January 16 to May 19, 2025. The Senate passed it with no recorded vote.');
   const record = W.record || composed('A35 record line (DL13b-7)', 'Record: Congress.gov, S. 146, 2025');
   const never = W.never || composed('A35 slide 1 line (SO-5)', 'Steps 2 and 3, a hearing and a committee vote, never happened.');
   return { W, headline: JSON.parse(headline), place, source, record, never };
 }
+// Apply 2 (FE4-12): the line under a step slide's head, the step's number, its name and its date
+const step_line = (W, st, n) => String(W.step_line || '{step} · {date}').replace('{step}', fmt(W.step_place, n, 6)).replace('{n}', n).replace('{name}', st.name).replace('{date}', st.date);
 const fmt = (s, n, total) => String(s).replace('{n}', n).replace('{total}', total);
 function trk() {
   const t = tracker_row(END_STATES, ROW_W);
@@ -238,8 +266,10 @@ function trk() {
 function slide(n, S, s62) {
   const W = S.W, H = 1350;
   const id = `a35-s${n}`;
-  let top = '', band_h = 224, band = '', exhibit = '';
-  const trow = `<div style="height:${r2(32 * ROW_K)}px">${trk()}</div>`;
+  // Apply 2 (B05 with B08; Spec 3.3 and 3.4): every slide's band takes the wordmark with the place words on its row
+  let top = '', band_h = SERIES_BAND, band = '', exhibit = '';
+  const st_n = n >= 2 && n <= 5 ? STEP_N[W.slides[n - 2].name] || n : 0;
+  const trow = `<div style="position:relative;height:${r2(32 * ROW_K)}px">${trk()}${st_n ? caret(st_n) : ''}</div>`;
   if (n === 1) {
     top = kicker(W.kicker) + `<div style="margin-top:40px">${hinge(S.headline, 110, `${id}-b`)}</div><div style="margin-top:80px">${trow}</div>`
       + `<p class="so-t" style="margin-top:24px">${esc(S.never)}</p>`;
@@ -248,28 +278,33 @@ function slide(n, S, s62) {
     // R-8 with CD-S5 and CR-7 (the design director, chat 14b): the step's name in the title style at 110 px, 16 px, its
     // place and date, 32 px, its sentence at 48 px on 60, 952 px wide and balanced; the tracker leaves the top and stands as
     // the slide's exhibit across the width, its foot 80 px above the band (each state as signed off, DQ-6)
-    top = `<p class="so-hl" style="font-size:110px">${esc(st.name)}</p>`
-      + `<p class="so-t b" style="margin-top:16px">${esc(fmt(W.step_place, STEP_N[st.name] || n, 6))} · ${esc(st.date)}</p>`
+    // Apply 2 (FE4-12): the head says what happened, and the step's name stands in the line under it
+    top = `<p class="so-hl" style="font-size:110px;text-wrap:balance">${esc(st.head || st.name)}</p>`
+      + `<p class="so-t b" style="margin-top:16px">${esc(step_line(W, st, STEP_N[st.name] || n))}</p>`
       + `<p class="so-t" style="margin-top:32px;font-size:48px;line-height:60px;width:952px;text-wrap:balance">${law_whole(st.what)}</p>`;
     exhibit = `<div style="position:absolute;left:${M}px;top:${r2(H - band_h - 80 - 32 * ROW_K)}px;width:${1080 - 2 * M}px">${trow}</div>`;
   } else {
+    // Apply 2 (B08; Spec 3.4): under the finding, the hinge divider in ink, "What you can do" in the label style and the
+    // series' one step in the section style
     top = `<p class="so-t"><span style="font-weight:700">${esc(s62.evidence_label)}</span> · ${esc(s62.grade_line)}</p>`
-      + `<p class="so-t sb" style="margin-top:32px;font-size:48px;line-height:1.25">${esc(W.finding)}</p>`;
-    band_h = 64 + 3 * 47 + 16 + 96 + 64;
+      + `<p class="so-t sb" style="margin-top:32px;font-size:48px;line-height:1.25">${esc(W.finding)}</p>`
+      + (W.step ? `<div class="so-hinge" style="margin-top:56px" aria-hidden="true">${mark(AMP, { width: r2(93.29 * 56 / 102.69), height: 56 })}</div>`
+        + `<p class="so-do" style="margin-top:40px">${esc(W.do_label)}</p>`
+        + `<p class="so-step" style="margin-top:20px">${law_whole(W.step)}</p>` : '');
+    band_h = 64 + WM.add + 3 * 47 + 64;
   }
   const place = fmt(S.place, n, 6);
-  band = `<div class="so-band" style="top:${H - band_h}px;height:${band_h}px">`
-    + (n === 6 ? `<p class="so-t" style="position:absolute;left:${M}px;top:${M}px;width:${1080 - 2 * M}px">${esc(S.source)}</p>` : '')
-    + `<div style="position:absolute;left:${M}px;bottom:${M}px;width:${1080 - 2 * M - SIGN - 32}px">${n < 6 ? `<p class="so-t">${esc(S.record)}</p>` : ''}<p class="so-t">${esc(place)}</p></div></div>`;
+  // the record line alone at the band's lower left; on the last slide the short source line, 824 px wide, beside the sign-off
+  band = series_band(H - band_h, band_h, place, `<div style="position:absolute;left:${M}px;bottom:${M}px;width:${1080 - 2 * M - SIGN - 32}px"><p class="so-t">${esc(n < 6 ? S.record : S.source)}</p></div>`);
   return `<div class="so" style="width:1080px;height:${H}px"><div style="position:absolute;left:${M}px;top:${M}px;width:${1080 - 2 * M}px">${top}</div>${exhibit}${band}${sign_off(920, 1190)}</div>`;
 }
 function square(i, S) {
   const W = S.W, st = W.slides[i - 1];
-  const top = `<div style="height:${r2(32 * ROW_K)}px">${trk()}</div>`
-    + `<p class="so-h3" style="margin-top:32px;font-size:72px">${esc(st.name)}</p>`
-    + `<p class="so-t b" style="margin-top:12px">${esc(fmt(W.step_place, STEP_N[st.name] || i, 6))} · ${esc(st.date)}</p>`
+  const top = `<div style="position:relative;height:${r2(32 * ROW_K)}px">${trk()}${caret(STEP_N[st.name] || i)}</div>`
+    + `<p class="so-h3" style="margin-top:32px;font-size:72px;text-wrap:balance">${esc(st.head || st.name)}</p>`
+    + `<p class="so-t b" style="margin-top:12px">${esc(step_line(W, st, STEP_N[st.name] || i))}</p>`
     + `<p class="so-t" style="margin-top:16px">${law_whole(st.what)}</p>`;
-  const band = `<div class="so-band" style="top:856px;height:224px"><div style="position:absolute;left:${M}px;bottom:${M}px;width:${1080 - 2 * M - SIGN - 32}px"><p class="so-t">${esc(S.record)}</p><p class="so-t">${esc(fmt(W.square_place || W.place, i, 4))}</p></div></div>`;
+  const band = series_band(1080 - SERIES_BAND, SERIES_BAND, fmt(W.square_place || W.place, i, 4), `<div style="position:absolute;left:${M}px;bottom:${M}px;width:${1080 - 2 * M - SIGN - 32}px"><p class="so-t">${esc(S.record)}</p></div>`);
   return `<div class="so" style="width:1080px;height:1080px"><div style="position:absolute;left:${M}px;top:270px;width:${1080 - 2 * M}px">${top}</div>${band}${sign_off(920, 920)}</div>`;
 }
 async function app_a35() {
@@ -329,14 +364,21 @@ async function app_a36() {
   const draft = JSON.stringify([['652', 'sentenced prisoners per 100,000 residents in Mississippi at the end of 2023'], ['96', 'in Massachusetts, the lowest of the 50 states']]);
   const figs = JSON.parse(ruled('A36 figure lines (DL13b-8)', JSON.stringify(W.figures), draft, JSON.stringify([
     ['96', 'sentenced prisoners per 100,000 residents in Massachusetts at the end of 2023'], ['652', 'sentenced prisoners per 100,000 residents in Mississippi at the end of 2023']])));
+  // Apply 2 (B23: FE9-09; B05; Spec 3.6): one line says what both figures count, the figures stand side by side, each
+  // over its place in bold; the source line takes the box's width, and the wordmark stands on the sign-off's row, on
+  // Newsprint, centered on the lockmark's middle
   const html = `<div class="so" style="width:1080px;height:1920px"><div style="position:absolute;left:65px;top:269px;width:950px">`
     + kicker(W.kicker) + `<div style="margin-top:40px">${hinge(W.headline, 110, 'a36-b')}</div>`
-    + figs.map(([f, w], i) => `<p class="so-fig" style="margin-top:${i ? 32 : 64}px">${esc(f)}</p><p class="so-t" style="margin-top:8px">${esc(w)}</p>`).join('')
-    + `</div><p class="so-t" style="position:absolute;left:65px;bottom:${1920 - 1248}px;width:822px">${esc(source)}</p>`
-    + sign_off(919, 1152, 'newsprint') + `<div class="so-band" style="top:1380px;height:540px"></div></div>`;
+    + (W.counts
+      ? `<p class="so-t" style="margin-top:64px">${esc(W.counts)}</p><div style="margin-top:24px;display:grid;grid-template-columns:459px 459px;column-gap:32px">`
+        + figs.map(([f, w]) => `<div><p class="so-fig">${esc(f)}</p><p class="so-t b" style="margin-top:8px;font-size:56px;line-height:67px">${esc(w)}</p></div>`).join('') + `</div>`
+      : figs.map(([f, w], i) => `<p class="so-fig" style="margin-top:${i ? 32 : 64}px">${esc(f)}</p><p class="so-t" style="margin-top:8px">${esc(w)}</p>`).join(''))
+    + `</div><p class="so-t" style="position:absolute;left:65px;bottom:${1920 - 1127}px;width:950px">${esc(source)}</p>`
+    + name_mark(65, 1175, 'newsprint') + sign_off(919, 1152, 'newsprint') + `<div class="so-band" style="top:1380px;height:540px"></div></div>`;
   const { ls, sw } = chip(1080);
   const alt = pick(VA(W, 'story'), 'A36 story alt', `${W.kicker[0]}${W.kicker[1]}. ${said_hl(W.headline)} ${figs.map(([f, w]) => `${f}: ${w}.`).join(' ')} ${source} Signed with the Oath & Action mark under the words, over a dark band where Instagram draws its reply bar.`);
-  return { views: [{ key: 'story', w: 1080, h: 1920, theme: 'light', html, alt, alt_words: true, floor_px: FLOOR, live: [65, 269, 950, 979], judge: true, sign_off: { x: 919, y: 1152, size: SIGN, ground: 'newsprint' },
+  // FE13-17 (register row A1-EC-2): the story ends on its Charcoal band, so its guide frame names that ground for its foot
+  return { views: [{ key: 'story', w: 1080, h: 1920, theme: 'light', html, alt, alt_words: true, floor_px: FLOOR, live: [65, 269, 950, 979], judge: true, foot: 'charcoal', sign_off: { x: 919, y: 1152, size: SIGN, ground: 'newsprint' },
     layers: [{ kind: 'hatch-in', x: 0, y: 0, w: 1080, h: 269, sw, ls, label: pick(OV(W, 'A36', 'top'), 'A36 overlay', 'Kept clear: top 269 px'), lx: 16, ly: 16 },
       { kind: 'hatch-in', x: 0, y: 1248, w: 1080, h: 672, sw, ls, label: pick(OV(W, 'A36', 'bottom'), 'A36 overlay', 'Kept clear: bottom 672 px'), lx: 16, ly: 1264 },
       { kind: 'hatch-in', x: 0, y: 269, w: 65, h: 979, sw, ls }, { kind: 'hatch-in', x: 1015, y: 269, w: 65, h: 979, sw, ls },
@@ -473,7 +515,7 @@ export async function render(spec) {
   if (!f) throw new Error(`${spec.id}: no social application`);
   const out = await f(spec);
   // one style for the type, whatever application is drawn last: the one-figure card's and the share card's rules ride with all
-  const post_css = post_render({ id: 'x', platform: 'instagram.portrait', kicker: ['', ''], headline: ['', ''], figure: '', counts: '', context: '', source: '' }).css;
+  const post_css = post_render({ id: 'x', platform: 'instagram.portrait', kicker: ['', ''], headline: ['', ''], figure: '', counts: '', context: '', source: '', name: 'band', figure_fit: true }).css;
   const share_css = share_render({ id: 'A09', platform: 'website.share_preview', band: 200 }).css;
   return { id: spec.id, type, css: css() + post_css + share_css, kit_css: out.kit_css || '', views: out.views, faults: out.faults || [],
     words_records: out.words_records, words_from: GEN23, switch_words: spec.switch_words || 'Show the safe areas', plate: { head: spec.plate_head, line: spec.plate_line } };
@@ -520,15 +562,42 @@ async function fit_a40(args) {
     const m = await lay(v);
     if (m.lines > 3) args.r.faults = [...(args.r.faults || []), `photo-1: the headline runs ${m.lines} lines at 88 px; R-8 allows three`];
   }
-  for (const v of r.views.filter((x) => /^photo-[34]$/.test(x.key))) {
+  // Apply 2 (B05; Spec 3.7): the place words stand 48 px over the wordmark, from y 1,095, so a photo's own words end at
+  // y 1,071 or above (1,140 before); photo 5 joins the pass, its source line the last of its words
+  for (const v of r.views.filter((x) => /^photo-[345]$/.test(x.key))) {
     let m = await lay(v);
-    if (m.foot > 1140) { v.html = v.html.replace(/(data-fit="note" style="font-size:)[\d.]+px;line-height:64px/, `$1${k40(13)}px;line-height:47px`); m = await lay(v); }
-    if (m.foot > 1140 && /data-fit="head"/.test(v.html)) { v.html = v.html.replace(/(data-fit="head" style="margin-top:16px;font-size:)\d+px/, '$196px'); m = await lay(v); }
-    if (m.foot > 1140) args.r.faults = [...(args.r.faults || []), `${v.key}: the record line ends at y ${Math.round(m.foot)}, past 1,140 (R-8, ST-7)`];
+    if (m.foot > A40_FOOT) { v.html = v.html.replace(/(data-fit="note" style="font-size:)[\d.]+px;line-height:\d+px/, `$1${k40(13)}px;line-height:47px`); m = await lay(v); }
+    if (m.foot > A40_FOOT && /data-fit="head"/.test(v.html)) { v.html = v.html.replace(/(data-fit="head" style="margin-top:16px;font-size:)\d+px/, '$196px'); m = await lay(v); }
+    if (m.foot > A40_FOOT) args.r.faults = [...(args.r.faults || []), `${v.key}: its last line of words ends at y ${Math.round(m.foot)}, past ${A40_FOOT.toLocaleString('en-US')} (R-8, ST-7; Spec 3.7)`];
   }
 }
+// Apply 2 (B23, FE9-08; Spec 3.8): each fitted figure laid out once at FIG_MAX on one line, in a page like the export's,
+// and its size written into every view that draws it: the largest whole px from FIG_MIN to FIG_MAX at which it holds one
+// line of the card's 952 px live box. A figure that would need less than FIG_MIN stops the card
+const FIT_RE = /(<p class="sp-fig sp-fig--fit" data-fit="fig" style="font-size:)\d+(px">)([^<]*)(<\/p>)/g;
+async function fit_figures(args) {
+  const { browser, fonts, tokens, dir, r } = args;
+  const figs = [...new Set(r.views.flatMap((v) => [...v.html.matchAll(FIT_RE)].map((m) => m[3])))];
+  if (!figs.length) return;
+  const pf = path.join(dir, 'fit-figures.html');
+  fs.writeFileSync(pf, `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>${fonts}</style><style>${tokens}</style><style>html,body{margin:0}${r.css}</style></head>`
+    + `<body><div class="sp" style="width:auto;height:auto;overflow:visible">${figs.map((f) => `<p class="sp-fig sp-fig--fit" style="font-size:${FIG_MAX}px;margin:0 !important;width:max-content">${f}</p>`).join('')}</div></body></html>`);
+  const p = await browser.newPage({ viewport: { width: 1080, height: 1350 } });
+  await p.goto('file://' + pf, { waitUntil: 'load' });
+  await p.evaluate(() => document.fonts.ready);
+  const widths = await p.evaluate(() => [...document.querySelectorAll('.sp-fig')].map((e) => e.getBoundingClientRect().width));
+  await p.close();
+  const live = 1080 - 2 * M, size = {};
+  figs.forEach((f, i) => {
+    size[f] = Math.min(FIG_MAX, Math.floor(FIG_MAX * live / widths[i]));
+    if (size[f] < FIG_MIN) args.r.faults = [...(args.r.faults || []), `the figure “${f}” holds one line of the ${live} px live box only at ${size[f]} px, under the ${FIG_MIN} px floor (Rule 23.2's Figure row)`];
+    console.log(`  ${args.spec.id} figure “${f}”: ${r2(widths[i])} px wide at ${FIG_MAX} px, set at ${size[f]} px`);
+  });
+  for (const v of r.views) v.html = v.html.replace(FIT_RE, (m, a, b, f, c) => `${a}${size[f]}${b}${f}${c}`);
+}
 export async function build(args) {
-  if (args.spec.id === 'A40') await fit_a40(args);
+  if (args.spec.id === 'A40' || args.spec.carousel) await fit_a40(args);
+  await fit_figures(args);
   const out = await build_views(args);
   const { r, spec, o, manifest, facts } = args;
   // chat 14: the new applications' exports and cards, whose words sit in fixed budgets
@@ -609,13 +678,18 @@ const q_html = (q, { left, width, bottom, size }) => `<p class="so-q" style="pos
 // ------------------------------------------------------------------------------------------------------------- A39
 // A wide frame alone in its row keys its overlay for ROW_MIN (kit-frame.mjs: the plate's narrowest draw, at a 360 px window),
 // so each numeral reads 13 px or more at every width (the closing check, 22:58 UTC)
+const THUMB_BAND = 496, THUMB_WM = [1565, 172.8];
 function a39_parts() {
   const g = PW23('A30'), F = g.frame, P = g.profile, W = PW23('A39');
   const tag = TAG2(g), q = QUESTION();
   const banner = channel_header(2560, 1440, tag, 131.3, 2028, [870, 56], 720);
   // DD-4b lays each out on a page half the file's size, exported at device scale 2; here at the file's pixels with every size
   // doubled, the same pixels, so the words, the boxes and Rule 05.1's measure share one scale
-  const thumb = `<div class="so" style="width:3840px;height:2160px">${q_html(q, { left: 192, width: 3456, bottom: 2 * (1080 - 776), size: 433.2 })}<div class="so-band" style="top:1728px;height:432px"></div></div>`;
+  // Apply 2 (B06, FE9-05; the design director's Spec 7.4): the wordmark stands at the band's left, its capitals 160 px on
+  // the 3,840 px file (80 px on the 1,920 px layout), so the display master draws 172.8 px tall and 1,565 px wide; the band
+  // grows from 432 to 496 px, so the wordmark keeps its clear space inside it; the lower right stays empty for the length
+  const thumb = `<div class="so" style="width:3840px;height:2160px">${q_html(q, { left: 192, width: 3456, bottom: 2 * (1080 - 776), size: 433.2 })}<div class="so-band" style="top:${2160 - THUMB_BAND}px;height:${THUMB_BAND}px"></div>`
+    + mark(WORDMARK, { cls: 'so-wm', width: THUMB_WM[0], height: THUMB_WM[1], label: 'Oath & Action', red: 'signature', style: `position:absolute;left:192px;top:1824px` }) + `</div>`;
   const shorts = `<div class="so" style="width:2160px;height:3840px">${q_html(q, { left: 128, width: 1904, bottom: 2 * (1920 - 1316), size: 243.6 })}<div class="so-band" style="top:2760px;height:1080px"></div></div>`;
   return { g, F, P, W, tag, q, banner, thumb, shorts };
 }
@@ -673,7 +747,7 @@ function app_a39() {
   views.push({ key: 'thumbnail', w: 3840, h: 2160, theme: 'light', html: thumb, floor_px: 256, feed_w: 390, live: [192, 108, 3456, 1944], judge: true, alt_words: true, min_draw: ROW_MIN,
     alt: pick(VA(W, 'thumbnail'), 'A39 thumbnail alt', `The video’s thumbnail, 3,840 by 2,160 px, on Newsprint: the question “${q}” in large type, over a Charcoal band along the foot, where YouTube draws the video’s length.`),
     layers: [{ x: 192, y: 108, w: 3456, h: 1944, sw: c19.sw, label: lg('title_safe', 'The title-safe insets, 192 px at the sides and 108 px at the top and foot of the 3,840 px file') },
-      { kind: 'solid', x: 0, y: 1728, w: 3840, h: 432, sw: c19.sw, label: lg('thumb_band', 'The Charcoal band, 432 px, under YouTube’s length badge and progress bar') },
+      { kind: 'solid', x: 0, y: 2160 - THUMB_BAND, w: 3840, h: THUMB_BAND, sw: c19.sw, label: lg('thumb_band', `The Charcoal band, ${THUMB_BAND} px, under YouTube’s length badge and progress bar`) },
       { kind: 'hatch-in', x: 3072, y: 1728, w: 768, h: 432, sw: c19.sw, label: lg('kept_clear', 'Kept clear of words: the lower right fifth, where YouTube draws over a thumbnail, our estimate') }],
     export: { name: 'YouTube-Thumbnail-Which-Age-Groups-3840x2160', platform: 'youtube.thumbnail', alt_short: q, carried_by: 'The video’s title and description (AL-64)' } });
   views.push({ key: 'thumbnail-feed-360', w: 360, h: 0, measure: true, pad_bottom: 16, theme: 'light', judge: false, min_draw: 360,
@@ -755,6 +829,8 @@ function app_a41() {
 // drawn 2.7907 times (DL14-6), set here at 1,080 px with every size the layout's times 2.7907, as A43's pages are, so the
 // chart kit's 13 px words land at 36.3 px (a 387 px feed, which kit-frame states from the floor)
 const K40 = 1080 / 387, k40 = (n) => +(n * K40).toFixed(3);
+// Apply 2 (Spec 3.7): a photo's own words end at y 1,071 or above, 24 px over the place words
+const A40_FOOT = 1071;
 // the four-width check (chat 14b, 03:31 UTC): the design director's phone layout under 48em draws a 1,080 px still alone in
 // its row at a 360 px window, 262 px wide (ROW_MIN), so the views once keyed for 270 px key for ROW_MIN
 const R10_MT = 0;   // R-10: photo 2's record line margin under S20's box (the design director, chat 14b's second pass)
@@ -795,8 +871,10 @@ async function a40_photos() {
   // the head sits 16 px down, so the title style's line box (taller than its 0.95 leading) stays inside the words box
   const head_of = (k) => (H34[k] ? `<p class="so-hl" data-fit="head" style="margin-top:16px;font-size:110px;width:840px;text-wrap:balance">${esc(H34[k])}</p>` : '');
   // the design director's turn 3 (R-8 amended): under the 110 px head, the note sets at the 36.56 px floor on 47 px
-  const note_of = (t, after_head) => (after_head
-    ? `<p class="so-t" data-fit="note" style="font-size:${k40(13)}px;line-height:47px;margin-top:32px;width:660px">${esc(t)}</p>`
+  // Apply 2 (Spec 3.7): photo 3's body sets at the photo's middle size, 41.86 px on 56 px (mid), and steps to the floor
+  // in the fit pass if its record line would pass y 1,071
+  const note_of = (t, after_head, mid = false) => (after_head
+    ? `<p class="so-t" data-fit="note" style="font-size:${mid ? k40(15) : k40(13)}px;line-height:${mid ? 56 : 47}px;margin-top:32px;width:660px">${esc(t)}</p>`
     : `<p class="so-t" data-fit="note" style="font-size:${k40(17)}px;line-height:64px;width:660px">${esc(t)}</p>`);
   const body = [
     `<p class="so-t" style="font-size:${k40(13)}px;line-height:47px"><span style="font-family:var(--oa-type-h3-font-family);font-weight:800;color:var(--oa-color-text-primary-on-newsprint)">${esc(s.evidence_label)}</span> · <span style="color:var(--oa-color-text-secondary-on-newsprint)">${esc(s.grade_line)}</span></p>`
@@ -820,13 +898,21 @@ async function a40_photos() {
     // R-8 with CD-S5, CR-7 and ST-7 (chat 14b): photos 3 and 4 open on the editor's short head in the title style at 110 px,
     // 840 px wide and balanced, then 32 px and the note; the fit pass steps the note to 36.56 px on 47, then the head to 96,
     // if the record line would pass y 1,140
-    head_of('photo-3') + note_of(notes[0], !!H34['photo-3']) + rec(24),
+    head_of('photo-3') + note_of(notes[0], !!H34['photo-3'], !!W.step_head) + rec(24),
     head_of('photo-4') + note_of(notes[1], !!H34['photo-4']) + rec(24),
-    T(short.split(/(?<=[a-z0-9]\.)\s+(?=[A-Z])/).map((x) => `<span>${esc(x)}</span>`).join(' '), 15, 56, ';width:840px') + (W.step ? T(esc(W.step), 17, 64, ';margin-top:32px;width:660px') : ''),
+    // Apply 2 (B08, FE9-06; Spec 3.7): photo 5 leads with the step as its headline, then how to take it at the floor across
+    // the safe width, then the source line in the secondary ink, 660 px wide; without a step_head, the old order
+    W.step_head
+      ? `<p class="so-hl" data-fit="head" style="margin-top:16px;font-size:110px;width:840px;text-wrap:balance">${esc(W.step_head)}</p>`
+        + (W.step ? T(esc(W.step), 13, 47, ';margin-top:32px;width:840px') : '')
+        + T(short.split(/(?<=[a-z0-9]\.)\s+(?=[A-Z])/).map((x) => `<span>${esc(x)}</span>`).join(' '), 13, 47, ';margin-top:32px;width:660px;color:var(--oa-color-text-secondary-on-newsprint)')
+      : T(short.split(/(?<=[a-z0-9]\.)\s+(?=[A-Z])/).map((x) => `<span>${esc(x)}</span>`).join(' '), 15, 56, ';width:840px') + (W.step ? T(esc(W.step), 17, 64, ';margin-top:32px;width:660px') : ''),
   ];
+  // Apply 2 (B05; Spec 3.7): the wordmark on the sign-off's row at x 120, on Newsprint, centered on the lockmark's middle;
+  // the place words 48 px over it, from y 1,095
   const html = body.map((b, i) => `<div class="so" style="width:1080px;height:1920px"><div style="position:absolute;left:120px;top:240px;width:840px">${b}</div>`
-    + `<p class="so-t" style="position:absolute;left:120px;bottom:660px;font-size:${k40(13)}px;line-height:44px;color:var(--oa-color-text-secondary-on-newsprint)">${esc(place.replace('{n}', i + 1).replace('{total}', body.length))}</p>`
-    + sign_off(684, 1164, 'newsprint') + `<div class="so-band" style="top:1380px;height:540px"></div></div>`);
+    + `<p class="so-t" style="position:absolute;left:120px;bottom:${1920 - 1139}px;font-size:${k40(13)}px;line-height:44px;color:var(--oa-color-text-secondary-on-newsprint)">${esc(place.replace('{n}', i + 1).replace('{total}', body.length))}</p>`
+    + name_mark(120, 1187, 'newsprint') + sign_off(684, 1164, 'newsprint') + `<div class="so-band" style="top:1380px;height:540px"></div></div>`);
   // AX-6: the drawing's labels as pairs, read from its own text in drawing order (the two years, the earlier values in
   // the categories' order, then each later value with its category's name); the labels as drawn where that order fails
   const tx = [...d.svg.matchAll(/<text\b[^>]*>([^<]*)<\/text>/g)].map((m) => m[1].replace(/&amp;/g, '&').trim()).filter(Boolean);
@@ -900,11 +986,13 @@ function s76_card() {
   const recv = rows.filter((x) => x.side === 'in' && x.id !== 'cash_start').reduce((a, x) => a + x.v, 0);
   const n = fs.readFileSync(path.join(ROOT, 'work/build/data/fec-house-campaigns-2024-by-candidate.csv'), 'utf8').trim().split('\n').length - 1;
   const faults = [];
-  const fig = `$${(ind.v / 1e6).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} million`;
+  // Apply 2 (B23 with B21's unit, DR-466; the data lead's contract C1 and sign-off 1): the sum from the data file, rounded
+  // last, in the largest unit that leaves 1 or more before the point; S76's title keeps it in millions until chat 17
+  const fig = `$${(ind.v / 1e9).toFixed(2)} billion`;
   const pct = Math.round(ind.v / recv * 100);
   const s76 = JSON.parse(fs.readFileSync(path.join(ROOT, 'work/build/chart-kit/specs/s76.json'), 'utf8'));
   // DL14-7's figures, with a stop if the data moves
-  if (fig !== '$1,384.1 million') faults.push(`S76's individuals line reads ${fig}, not DL14-7's $1,384.1 million`);
+  if (fig !== '$1.38 billion') faults.push(`S76's individuals line reads ${fig}, not $1.38 billion (DL14-7's $1,384.1 million in Rule 14.2's unit)`);
   if (n !== 1926) faults.push(`S76's candidates file holds ${n} campaigns, not DL14-7's 1,926`);
   if (pct !== 61) faults.push(`individuals' share of receipts is ${pct} percent, not DL14-7's 61`);
   const kick = W.kicker || JSON.parse(composed('A33 linkedin kicker', JSON.stringify(['Finding', ' · Campaign money'])));
@@ -912,10 +1000,11 @@ function s76_card() {
   const counts = pick(W.counts, 'A33 linkedin counts (DL14-7)', `given by individuals to the campaigns of all ${n.toLocaleString('en-US')} House candidates, 2023 to 2024`);
   const context = pick(W.context, 'A33 linkedin context (DL14-7)', `${pct} percent of all they took in, more than any other source`);
   const source = pick(W.source, 'A33 linkedin source (DL14-7)', 'Federal Election Commission, current campaigns file, 2023 to 2024 cycle, all House candidates. Summed by Oath & Action.');
-  faults.push(...phrases_faults(source, s76.source_line, 'A33 linkedin source line'));
+  // C1: the band's last sentence is a run of S76's first note, so the band is read against the source line and that note
+  faults.push(...phrases_faults(source, `${s76.source_line} ${(s76.notes || [])[0] || ''}`, 'A33 linkedin source line'));
   const alt = pick(W.alt, 'A33 linkedin full alt', signed(`A Newsprint card headed ${kick[0]}${kick[1]}. Headline: ${said_hl(head)} The figure ${fig}: ${counts}. ${context}. A dark band at the foot gives the source, “${source}”.`));
   const r = post_render({ id: 'a33-linkedin', platform: 'linkedin.image_portrait', kicker: kick, headline: head, b_where: 'braces', hinge_job: 'the one point the headline names',
-    figure: fig, counts, context, source, alt, alt_short: W.alt_short, export_name: '' });
+    figure: fig, counts, context, source, alt, alt_short: W.alt_short, export_name: '', name: 'band', figure_fit: true });
   const html = `<div class="so-a33">${r.html.replace(/sp-b-keyline/g, 'a33-linkedin-b').replace(' data-oa-master="20261028_Amp-B-Display-Master"', ' data-oa-master-keyline="20261028_Amp-B-Display-Master"')}</div>`;
   const post = pick(W.post, 'A33 linkedin post (AL-70)', `Individuals gave the campaigns of all ${n.toLocaleString('en-US')} House candidates ${fig} in the 2023 to 2024 cycle, ${pct} percent of all the campaigns took in. Source: Federal Election Commission, current campaigns for House and Senate file, 2023 to 2024 cycle. Summed by Oath & Action.`);
   return { W, r, html, alt, post, faults, alt_short: W.alt_short || `${said_hl(head)} ${fig}, ${counts}.` };

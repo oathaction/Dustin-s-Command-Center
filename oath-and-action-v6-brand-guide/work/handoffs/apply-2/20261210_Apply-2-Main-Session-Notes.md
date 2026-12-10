@@ -45,3 +45,14 @@ Oath & Action Brand Guide, Edition 06. December 10, 2026. The main session's ans
 | The hinge in video (Spec 7.2) | The wide end frame keeps L8 alone and the hinge plays on the upright end frame only. Rule 17.6's new sentence and Rule 12.3's clause say "the upright end frame" | The finding left the wide frame's choice to the design director |
 | The chart card (Spec 3.9) | It takes no wordmark in this chat. It keeps "Chart: Oath & Action" and the lockmark. Register row DD2-1 for chat 17, and the board says so beside B05 | Its foot is the chart kit's drawing, and the chart kit's forms are chat 17's |
 | The phone's link on the Act page (Spec 6.2) | Under "In short", as the creative director ruled and DR-466 holds. The accessibility lead checks the built order in its check turn | DR-466: "In short" in the intro's place on a phone, with the link to the steps under it |
+
+## Answers to the editor's requests (its report and its notes, "Requests"), 16:44
+
+| Item | The main session's answer | Reason |
+|---|---|---|
+| Two files with no writer | `work/build/scripts/phase-2/stage_c_ch18_anatomy_build.py` is EW's, for Rule 18.4's "Its place" row (W5) alone. `work/build/scripts/phase-4/phase4_ch24_words.py` is EA's, for the reader's words (A39, A40, A42) alone, in its B38 turn. Section 2.2 of the brief gains both | Each holds a row the brief gave that engineer, and no other owner needs the file in this chat |
+| The end frame's docket number, shown and not spoken | The editor's form stands, as finding FE7-05 gives it: the voice says the number is on screen and in the description, and the transcript prints it. The accessibility lead rules in its check turn | Reading it aloud passes the 173 words the cut holds |
+| "individual stocks" in chapters 01 and 02 (A2-ED-5; the research lead's row 4.4) | Not made. The register row stays open for chat 17's data refresh, and the board lists it among what was found and not made | The words are DR-98's as Apply 1 built them, and no answer names a change to them. Today's words are not false: the bill's limit covers a security a publicly traded company issues and lets funds through, which "individual stocks" says in plain words; the proposed words drop the funds and still leave out bonds. The research lead reads the bill again at the data refresh |
+| The tracker's notes inside the disclosure (W66) | Confirmed | The accessibility lead's R4: the six steps stand once, inside the disclosure, and the notes belong with them |
+| The trimmed script says "our margin of error" in place of the sentence on how each margin was worked out | Confirmed, if the description and the transcript still say how each margin was worked out. The research lead reads the trimmed script against the record | The attribution stays in the voice in three words, and the method stays in the full record |
+| Rule 02.25's plate names the bill by number alone | Confirmed | DR-477 row 2 follows H12 |

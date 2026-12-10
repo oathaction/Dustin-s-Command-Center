@@ -450,6 +450,10 @@ ${at(BP.tablet, '.ws-cpanel{padding:32px}')}
 .ws-ol li+li{margin-top:16px}
 .ws-ol li::marker{font-weight:var(--oa-font-weight-bold);font-variant-numeric:tabular-nums}
 .ws-cpanel{padding:24px;margin:32px 0 48px}
+/* Apply 2 (FE3-02 with Rule 20.9): the comment panel under its section's heading, its calendar download 8 px under it on
+   the page's ground, then 24 px to the steps */
+.ws-cpanel--head{margin:0 0 8px}
+.ws .ws-cpanel--head+.ws-body>.oa-download-row{margin:0 0 24px}
 .ws-cpanel .lab{margin-bottom:8px !important}
 .ws-cpanel .line{${type_css('h4')};color:var(--oa-color-text-primary);margin-bottom:24px !important}
 .ws-cpanel>*{max-width:var(--oa-layout-measure-body-ideal)}
@@ -806,11 +810,15 @@ function act_main(A, figs, pid, cols, marks) {
     : `<p class="ws-p ws-sec-end">${esc(C.mail)}</p>`;
   const comm = `<section class="ws-g" data-oa-section="Comment" aria-labelledby="${cid}">`
     + `<div class="ws-body"><div class="ws-hinge" aria-hidden="true">${mark(AMP24, { width: 21, height: 24 })}</div>`
-    + `<h2 class="ws-h2 ws-h2--tight" id="${cid}" tabindex="-1">${esc(C.heading)}</h2>`
-    + `<ol class="ws-ol">${C.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div>`
-    // DD-4, 10.5: the comment panel right after the steps, so it stands in the section's opening screen
-    + `<div class="ws-cpanel oa-surface-charcoal ws-panel"><p class="lab">${esc(C.panel_label)}</p><p class="line">${esc(C.deadline)}</p>${ask(A)}<p class="ws-addr">${esc(A.ask.address)}</p>${dl}</div>`
-    + `<div class="ws-body">${mail}<h3 class="ws-h3">${esc(C.others_heading)}</h3><p class="ws-p ws-sec-end">${esc(C.others)}</p>`
+    + `<h2 class="ws-h2 ws-h2--tight" id="${cid}" tabindex="-1">${esc(C.heading)}</h2></div>`
+    // DD-4, 10.5: the comment panel stands in the section's opening screen (Rule 20.9). Apply 2 (FE3-02 with Rule 20.9):
+    // the six steps run 921 px at 1440 px and 1,403 px at 360 px before a panel set after them, past the screen's foot at
+    // every width (Newsprint 95.0, 93.2, 87.5 and 87.7 percent, over the rule's 85). So the panel stands under the
+    // section's heading, before the steps, and its calendar download stands right under it on the page's ground: inside
+    // the panel, the download's row took the phones' screens under the rule's 60 percent (58.1 and 54.4). As built the
+    // four screens read 84.0, 76.2, 64.0 and 60.7 percent. A nearest form, for the design director to rule on
+    + `<div class="ws-cpanel oa-surface-charcoal ws-panel ws-cpanel--head"><p class="lab">${esc(C.panel_label)}</p><p class="line">${esc(C.deadline)}</p>${ask(A)}<p class="ws-addr">${esc(A.ask.address)}</p></div>`
+    + `<div class="ws-body">${dl}<ol class="ws-ol">${C.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>${mail}<h3 class="ws-h3">${esc(C.others_heading)}</h3><p class="ws-p ws-sec-end">${esc(C.others)}</p>`
     + `<h3 class="ws-h3">${esc(C.glance_heading)}</h3>${glance}<p class="ws-checked ws-glance-checked">${esc(C.checked)}</p>`
     + `<ul class="ws-links">${C.links.map(([w, h]) => `<li>${out_link(w, h, '', A.ask.hidden || '(another site)', true)}</li>`).join('')}</ul></div></section>`;
   return `<article class="ws-act">${head}${prop}${comm}</article>`;

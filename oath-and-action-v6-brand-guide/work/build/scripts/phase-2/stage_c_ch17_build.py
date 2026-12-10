@@ -1778,8 +1778,8 @@ def build_chapter():
             'The hinge and the lever are the two motions that belong to the identity, and each one plays only on request '
             f'(Rule 17.3) and ends exactly on its master. The hinge plays over {ms_words(HINGE)}: OATH and ACTION settle into place, then the ampersand '
             f'lands between them. The lever plays over {ms_words(LEVER)} in the lockmark: the lever lands at bottom right, '
-            'its links draw out from it and its nodes land together. In a video the hinge plays once, on the end frame, '
-            'after the step is spoken.',
+            'its links draw out from it and its nodes land together. In a video the hinge plays once, on the upright end '
+            'frame, after the step is spoken.',
             'Each player rests on the master itself (Rule 17.3). Play steps to the first frame and runs to the master, '
             'and Reset returns to the master; at rest Reset is unavailable, with the line “The mark is at rest on its '
             'master. Reset works once you press Play.”',
@@ -1813,7 +1813,7 @@ def build_chapter():
             {'label': 'Last frame', 'value': 'The approved master for the size shown, pixel for pixel'},
             {'label': 'Reduced motion', 'value': 'The master at once (Rule 17.4)'},
             # Apply 2, B06 (FE7-04; the editor's row M5)
-            {'label': 'In a video', 'value': 'The hinge alone, once, on the end frame, after the step is spoken (Rule 23.12)'},
+            {'label': 'In a video', 'value': 'The hinge alone, once, on the upright end frame, after the step is spoken (Rule 23.12)'},
         ],
         'related': ['04', '08'],
         'builders': [

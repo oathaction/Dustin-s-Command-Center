@@ -767,7 +767,8 @@ function view_home({ pid, P, A, F, panels, spec, frame, load = false }) {
   // answer opens under its own group and, from 64em, across the full row under the five groups (a dense grid; no node moves)
   const hubs = `<div class="wa-hubs" data-oa-part="questions">` + v.hubs.map((h) => `<div class="wa-hub"${pressed && h.questions.some((q) => q.id === pressed) ? ' data-oa-part="hub"' : ''}><p class="lab">${esc(h.title)}</p><div class="wa-qs" role="group" aria-label="${esc(h.title)}">`
     + h.questions.map((q) => `<button type="button" class="oa-toggle wa-q" aria-pressed="${q.id === pressed}" aria-controls="${aid(q.id)}" data-pathway="${esc(q.id)}" data-parts="${esc(q.parts.join(' '))}"`
-      + ` data-say="${esc(say(q))}">${tcheck}<span class="oa-toggle-label wa-stored" data-atlas-field="question">${esc(q.question)}</span></button>`).join('')
+      // the line the script speaks on a press; a frame is a picture and runs no script, so it carries none (bytes)
+      + `${frame ? '' : ` data-say="${esc(say(q))}"`}>${tcheck}<span class="oa-toggle-label wa-stored" data-atlas-field="question">${esc(q.question)}</span></button>`).join('')
     + `</div></div>` + shown.filter((a) => h.questions.some((q) => q.id === a.id)).map(region).join('')).join('') + `</div>`;
   // R13, item 1 (Spec 4.1): one order at every width: the title band, the questions, the drawing's section
   return `<section class="wa-sec" data-oa-section="System" aria-labelledby="${pid}-h1">${band}</section>`

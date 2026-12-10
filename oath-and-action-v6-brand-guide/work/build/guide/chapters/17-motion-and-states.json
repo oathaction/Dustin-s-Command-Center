@@ -374,7 +374,7 @@
       "id": "17.6",
       "title": "Move the hinge and the lever only as their own motions.",
       "rule": [
-        "The hinge and the lever are the two motions that belong to the identity, and each one plays only on request (Rule 17.3) and ends exactly on its master. The hinge plays over 680 ms: OATH and ACTION settle into place, then the ampersand lands between them. The lever plays over 560 ms in the lockmark: the lever lands at bottom right, its links draw out from it and its nodes land together. In a video the hinge plays once, on the end frame, after the step is spoken.",
+        "The hinge and the lever are the two motions that belong to the identity, and each one plays only on request (Rule 17.3) and ends exactly on its master. The hinge plays over 680 ms: OATH and ACTION settle into place, then the ampersand lands between them. The lever plays over 560 ms in the lockmark: the lever lands at bottom right, its links draw out from it and its nodes land together. In a video the hinge plays once, on the upright end frame, after the step is spoken.",
         "Each player rests on the master itself (Rule 17.3). Play steps to the first frame and runs to the master, and Reset returns to the master; at rest Reset is unavailable, with the line “The mark is at rest on its master. Reset works once you press Play.”",
         "Each is built from slide, draw and land (Rule 17.5), and each ends on a last frame that matches the approved master for its size, pixel for pixel. The ampersand and the lever keep signature red in every frame, and signature red never counts as a view’s working red (Rule 05.3)."
       ],
@@ -425,7 +425,7 @@
         },
         {
           "label": "In a video",
-          "value": "The hinge alone, once, on the end frame, after the step is spoken (Rule 23.12)"
+          "value": "The hinge alone, once, on the upright end frame, after the step is spoken (Rule 23.12)"
         }
       ],
       "related": [

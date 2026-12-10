@@ -42,7 +42,7 @@
  },
  "last_seen": {
   "work/build/guide/chapters/18-components.json": 115959,
-  "work/build/guide/chapters/17-motion-and-states.json": 49176,
+  "work/build/guide/chapters/17-motion-and-states.json": 49192,
   "work/build/guide/specimens/s-17-lever-correct.html": 30232,
   "work/build/guide/specimens/manifest-identity.json": 59649,
   "work/build/guide/chapters/01-purpose.json": 56345,
@@ -52,8 +52,8 @@
   "work/build/guide/specimens/s-01-10-failure.html": 6595,
   "work/build/guide/specimens/s-02-25-correct.html": 8815,
   "work/build/guide/specimens/s-02-lines.html": 9401,
-  "work/build/guide/chapters/08-lockmark.json": 15614,
-  "work/build/guide/chapters/12-graphic-devices.json": 25899,
+  "work/build/guide/chapters/08-lockmark.json": 15814,
+  "work/build/guide/chapters/12-graphic-devices.json": 25953,
   "work/build/chart-kit/specs/s10.json": 5907,
   "work/build/chart-kit/specs/s39.json": 5234,
   "work/build/guide/entries/14-example-log.json": 27732,
@@ -96,11 +96,68 @@
   "work/build/app-kit/plates/web-site.css": 56502,
   "work/build/app-kit/plates/a38.json": 78929,
   "work/build/app-kit/plates/a21.json": 72325,
-  "work/build/guide/chapters/16-photography.json": 55978,
+  "work/build/guide/chapters/16-photography.json": 57126,
   "work/build/guide/specimens/manifest-photography.json": 13965,
   "work/build/guide/specimens/s-16-10-correct.html": 4330,
   "work/build/guide/specimens/s-16-10-failure.html": 3341,
-  "work/build/guide/specimens/s-16-13-correct.html": 4358
+  "work/build/guide/specimens/s-16-13-correct.html": 4358,
+  "work/build/guide/chapters/21-atlas.json": 56027,
+  "work/build/guide/specimens/s-21-1-correct.html": 1174,
+  "work/build/guide/specimens/s-21-1-failure.html": 2999,
+  "work/build/guide/specimens/s-21-10-correct.html": 1215,
+  "work/build/guide/specimens/s-21-10-failure.html": 2971,
+  "work/build/guide/specimens/s-21-11-correct.html": 1033,
+  "work/build/guide/specimens/s-21-11-failure.html": 3177,
+  "work/build/guide/specimens/s-21-12-failure.html": 3110,
+  "work/build/guide/specimens/s-21-13-correct.html": 1147,
+  "work/build/guide/specimens/s-21-13-failure.html": 2190,
+  "work/build/guide/specimens/s-21-14-correct.html": 2643,
+  "work/build/guide/specimens/s-21-14-failure.html": 3988,
+  "work/build/guide/specimens/s-21-15-correct.html": 2718,
+  "work/build/guide/specimens/s-21-15-failure.html": 3460,
+  "work/build/guide/specimens/s-21-16-correct.html": 4889,
+  "work/build/guide/specimens/s-21-16-failure.html": 2839,
+  "work/build/guide/specimens/s-21-2-correct.html": 1178,
+  "work/build/guide/specimens/s-21-2-failure.html": 3358,
+  "work/build/guide/specimens/s-21-3-correct.html": 1593,
+  "work/build/guide/specimens/s-21-3-failure.html": 2466,
+  "work/build/guide/specimens/s-21-4-failure.html": 2461,
+  "work/build/guide/specimens/s-21-5-correct.html": 1139,
+  "work/build/guide/specimens/s-21-5-failure.html": 4052,
+  "work/build/guide/specimens/s-21-6-failure.html": 2484,
+  "work/build/guide/specimens/s-21-7-correct.html": 1829,
+  "work/build/guide/specimens/s-21-7-failure.html": 6084,
+  "work/build/guide/specimens/s-21-8-failure.html": 5991,
+  "work/build/guide/specimens/s-21-9-correct.html": 1177,
+  "work/build/guide/specimens/s-21-9-failure.html": 2477,
+  "work/build/guide/specimens/s-21-chips.html": 9317,
+  "work/build/guide/specimens/s-21-home.html": 3025,
+  "work/build/guide/specimens/s-21-how-to-read.html": 2779,
+  "work/build/guide/specimens/s-21-loop.html": 3033,
+  "work/build/guide/specimens/s-21-opener.html": 1816,
+  "work/build/guide/specimens/s-21-reform.html": 3039,
+  "work/build/guide/specimens/s-21-register.html": 3041,
+  "work/build/guide/specimens/manifest-atlas.json": 18667,
+  "work/build/app-kit/plates/a11.json": 243507,
+  "work/build/app-kit/plates/a12.json": 143200,
+  "work/build/app-kit/plates/a13.json": 441992,
+  "work/build/app-kit/plates/a14.json": 192253,
+  "work/build/app-kit/plates/a15.json": 149292,
+  "work/build/app-kit/plates/a16.json": 62966,
+  "work/build/app-kit/plates/a17.json": 67178,
+  "work/build/app-kit/plates/a18.json": 55763,
+  "work/build/app-kit/plates/a19.json": 20446,
+  "work/build/app-kit/plates/a20.json": 14659,
+  "work/build/app-kit/plates/atlas-page.css": 61675,
+  "work/build/guide/code/c-18-loop-stepper.css": 5041,
+  "work/build/guide/code/c-18-loop-stepper.html": 4776,
+  "work/build/guide/code/c-18-loop-stepper.js": 4202,
+  "work/build/guide/code/c-18-loop-stepper.keys.json": 3682,
+  "work/build/guide/code/c-18-id-chip.css": 2388,
+  "work/build/guide/code/c-18-id-chip.html": 831,
+  "work/build/guide/code/c-18-id-chip.keys.json": 1211,
+  "work/build/guide/specimens/s-18-22-anatomy.html": 8598,
+  "work/build/guide/specimens/s-18-24-anatomy.html": 3786
  },
  "rows": [
   {
@@ -384,6 +441,182 @@
      "path": "work/build/guide/specimens/manifest-identity.json",
      "before": 59508,
      "after": 59649
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T16:37:05Z",
+   "owner": "EM",
+   "label": "B06: Rule 17.6 names the upright end frame (the editor's M3 and M5 as amended)",
+   "bytes": 16,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/17-motion-and-states.json",
+     "before": 49176,
+     "after": 49192
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T16:38:26Z",
+   "owner": "EM",
+   "label": "B32 (FE7-09, FE7-10): Rule 16.10's rows Frame rate, Cuts, Title frame, Music, Opening, Level and the Name plate clause (the editor's M14 to M19)",
+   "bytes": 1148,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/16-photography.json",
+     "before": 55978,
+     "after": 57126
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T16:38:36Z",
+   "owner": "ED",
+   "label": "B05 and B06 after the main session's rulings of 16:36 UTC: Rule 08.2 says what a chart's card prints in the wordmark's place; Rule 12.3 says the upright end frame",
+   "bytes": 254,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/08-lockmark.json",
+     "before": 15614,
+     "after": 15814
+    },
+    {
+     "path": "work/build/guide/chapters/12-graphic-devices.json",
+     "before": 25899,
+     "after": 25953
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T16:38:58Z",
+   "owner": "EA",
+   "label": "B10, B16, DR-478, FE5-11, FE10-16, FE10-13, FE10-20, FE10-05 (atlas), FE12-17 (A11): chapter 21's words and plates' text, nine of ten applications built (A12 waits on the kit's pruning step)",
+   "bytes": 73,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/21-atlas.json",
+     "before": 55948,
+     "after": 56027
+    },
+    {
+     "path": "work/build/guide/specimens/s-21-16-correct.html",
+     "before": 4905,
+     "after": 4889
+    },
+    {
+     "path": "work/build/guide/specimens/s-21-7-correct.html",
+     "before": 1819,
+     "after": 1829
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T16:38:58Z",
+   "owner": "EA",
+   "label": "the same changes in the kit's atlas plates, which the page places (A11, A13 to A20; A12 unchanged): frames, style and sprite",
+   "bytes": 44456,
+   "files": [
+    {
+     "path": "work/build/app-kit/plates/a11.json",
+     "before": 246411,
+     "after": 264415
+    },
+    {
+     "path": "work/build/app-kit/plates/a13.json",
+     "before": 439554,
+     "after": 441992
+    },
+    {
+     "path": "work/build/app-kit/plates/a14.json",
+     "before": 191076,
+     "after": 192253
+    },
+    {
+     "path": "work/build/app-kit/plates/a15.json",
+     "before": 146450,
+     "after": 149292
+    },
+    {
+     "path": "work/build/app-kit/plates/a16.json",
+     "before": 63408,
+     "after": 62966
+    },
+    {
+     "path": "work/build/app-kit/plates/a17.json",
+     "before": 56608,
+     "after": 69122
+    },
+    {
+     "path": "work/build/app-kit/plates/a18.json",
+     "before": 53993,
+     "after": 55763
+    },
+    {
+     "path": "work/build/app-kit/plates/a19.json",
+     "before": 19708,
+     "after": 20446
+    },
+    {
+     "path": "work/build/app-kit/plates/a20.json",
+     "before": 11770,
+     "after": 14659
+    },
+    {
+     "path": "work/build/app-kit/plates/atlas-page.css",
+     "before": 59149,
+     "after": 61675
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T16:38:58Z",
+   "owner": "EA",
+   "label": "B12 (FE13-16 c) the stepper's step 1; FE10-20 and FE10-13 the ID chip: the code sets and their anatomy plates",
+   "bytes": 495,
+   "files": [
+    {
+     "path": "work/build/guide/code/c-18-loop-stepper.html",
+     "before": 4863,
+     "after": 4776
+    },
+    {
+     "path": "work/build/guide/code/c-18-id-chip.css",
+     "before": 1936,
+     "after": 2388
+    },
+    {
+     "path": "work/build/guide/code/c-18-id-chip.html",
+     "before": 751,
+     "after": 831
+    },
+    {
+     "path": "work/build/guide/specimens/s-18-22-anatomy.html",
+     "before": 8684,
+     "after": 8598
+    },
+    {
+     "path": "work/build/guide/specimens/s-18-24-anatomy.html",
+     "before": 3650,
+     "after": 3786
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T16:43:35Z",
+   "owner": "EA",
+   "label": "bytes saved: a frame carries no spoken line on its questions (data-say), since a frame runs no script",
+   "bytes": -22852,
+   "files": [
+    {
+     "path": "work/build/app-kit/plates/a11.json",
+     "before": 264415,
+     "after": 243507
+    },
+    {
+     "path": "work/build/app-kit/plates/a17.json",
+     "before": 69122,
+     "after": 67178
     }
    ]
   }

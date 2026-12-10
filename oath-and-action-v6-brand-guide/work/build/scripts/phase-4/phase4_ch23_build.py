@@ -166,10 +166,14 @@ _GAP = re.search(r'grew from (\d+) points in 2020 to (\d+) in 2024', S04['title'
 if not _GAP:
     stop('s04.json', 'the title no longer names the gap in 2020 and 2024')
 GAP_2024 = _GAP.group(2)
-_S76_FIG = re.search(r'(\$[\d,]+\.\d\smillion)', S76['title'])   # the title keeps a no-break space
-if not _S76_FIG:
-    stop('s76.json', 'the title no longer names the individuals’ dollars in millions')
-S76_FIGURE = _S76_FIG.group(1)
+# Apply 2 (B23 with B21's unit, DR-466; the data lead's contract C1 and sign-off 1): the card's figure is worked out from
+# the data file and rounded last, in the largest unit that leaves 1 or more before the point (Rule 14.2). S76's title
+# keeps the same sum in millions until chat 17's title pass, and the stop holds the two to one sum
+_S76_IND = [float(r['dollars']) for r in csv.DictReader(open(DATA / 'fec-house-campaigns-2024-money-in-out.csv'))
+            if r['side'] == 'in' and r['line_id'] == 'individuals']
+if len(_S76_IND) != 1 or f'${_S76_IND[0] / 1e6:,.1f}\u00a0million' not in S76['title']:
+    stop('fec-house-campaigns-2024-money-in-out.csv', 'the individuals’ dollars are no longer the sum S76’s title names')
+S76_FIGURE = f'${_S76_IND[0] / 1e9:.2f} billion'
 S20_GROUPS = list(S20['spec']['labels']['categories'].values())
 if len(S20_GROUPS) != 5:
     stop('s20.json', 'the chart no longer draws five age groups')
@@ -211,6 +215,7 @@ for _x in (_STEP_NOTICE, 'page 68928', 'November 2, 2026'):
         stop(STEP_FILE, f'FU1 no longer gives “{_x}” for the step’s notice')
 
 TAGLINE = 'A country that answers to its people.'
+PROMISE = 'We explain how a decision is made and give you a practical way to take part.'      # the reader promise (Rule 02.23)
 HANDLE = '@oathandaction'          # DR-302: a stand-in, labeled Illustrative
 ADDRESS = 'oathandaction.org'      # DR-308: a stand-in, labeled Illustrative
 
@@ -354,20 +359,21 @@ _EST = FRAME['estimate']
 PROFILE = {
     'name': 'Oath & Action',
     'handle': HANDLE,
-    'bio': {'x': TAGLINE + ' We explain how a decision is made and give you a practical way to take part.',
-            'threads': TAGLINE + ' We explain how a decision is made and give you a practical way to take part.',
-            'instagram': TAGLINE + ' We explain how a decision is made and give you a practical way to take part.'},
+    # Apply 2 (B04, DR-466): the reader promise first, then the tagline, both locked lines word for word, 114 characters
+    'bio': {'x': PROMISE + ' ' + TAGLINE, 'threads': PROMISE + ' ' + TAGLINE, 'instagram': PROMISE + ' ' + TAGLINE},
     'address': ADDRESS,
 }
 
 # The one-figure cards (A33): every word the card prints, then what it draws (AL-45)
 # LinkedIn's card (chat 14, the editor; DL14-7, and the data lead's band line of SO-8, EV14-3), each phrase checked
 _L_KICK = ['Explainer', ' · Campaign money']      # CE1: Rule 01.21 keeps "Finding" off a kicker
-_L_HEAD = ['Individuals gave', 'the most money.']      # turn 3: each line inside the card's live box at 110 px
+_L_HEAD = ['Individuals gave', 'House campaigns', 'the most.']      # Apply 2 (B19, FE11-15): three lines, each inside the live box
 _L_COUNTS = 'given by individuals to the campaigns of all 1,926 House candidates, 2023 to 2024'
 _L_CONTEXT = '61 percent of all they took in, more than any other source.'
 _L_SRC = ('Federal Election Commission, current campaigns for House and Senate file, 2023 to 2024 cycle. Summed by Oath '
-          '& Action.')
+          '& Action. Spending by outside groups is a separate record.')
+if 'Spending by outside groups is a separate record' not in S76['spec']['notes'][0]:
+    stop('s76.json', 'the first note no longer holds the sentence the LinkedIn card’s band quotes (the data lead’s C1)')
 _X_SRC = ('Library of Congress, Congress.gov, laws by Congress, 109th to 118th Congress (2005 to 2024). A count of laws, '
           'short or long.')
 _X_CONTEXT = 'The fewest of the ten Congresses from 2005 to 2024.'
@@ -378,60 +384,77 @@ _T_COUNTS = 'states and DC with a minimum wage above the federal $7.25 on Januar
 _T_CONTEXT = 'Up from ' + str(ABOVE_2010[0]) + ' states and DC on January 1, 2010.'
 
 
-# AL13b-8 (chat 14b, the editor): a posted alt says who signs the picture in words a reader knows, and leaves the
-# sign-off out where its words already name Oath & Action; "lockmark" stays a guide term (chapter 08), never in an alt
-SIGNED = 'Signed at the lower right with the Oath & Action mark.'
+# Apply 2 (B05, B08; the accessibility lead's R24): a posted alt reads the card's words in the order the eye takes them,
+# the place in a series first, and ends on the name, once, since the wordmark is the card's sign-off. It never describes
+# a mark, a band or a color. S95's card ends on its own sign line, which names Oath & Action (AL13b-8)
+NAME_END = 'Oath & Action.'
 
 
-def _signed(alt):
-    return alt if 'Oath & Action' in alt else f'{alt} {SIGNED}'
+def _named(alt):
+    return alt if alt.rstrip().endswith(('Oath & Action', NAME_END)) else f'{alt} {NAME_END}'
 
 
 def _card_alt(kicker, head, figure, counts, context, source):
-    return _signed(f'{kicker[0]}{kicker[1]}. {" ".join(head)} {figure}: {counts}. {context} In the dark band at '
-                   f'the foot, the source: {source}')
+    return _named(f'{kicker[0]}{kicker[1]}. {" ".join(head)} {figure}: {counts}. {context} Source: {source}')
 
 
 # S62's record (A35): the slides' and squares' words, every date, vote and number read above
 _A35_KICKER = ['Tracker', ' · Congress']
 _A35_HEAD = ['From bill to law', 'in four months.']
-_A35_NEVER = 'Steps 2 and 3, the hearing and the committee vote, never happened.'
+# Apply 2 (FE12-05, DR-477 row 7; the research lead's F3 and the main session's ruling "on this bill"): slide 1 names its
+# bill, and this is the one place the slides print the short title, as the law's own
+_A35_NEVER = (f'S. 146, titled the TAKE IT DOWN Act, became law on {STEPS["signed"]}. The Senate took it from committee and '
+              'passed it by unanimous consent, so on this bill steps 2 and 3, the hearing and the committee vote, never '
+              'happened.')
 _A35_RECORD = 'Record: Congress.gov, S. 146, 2025'
 _A35_SOURCE = ('Library of Congress, Congress.gov, S. 146, actions, January 16 to May 19, 2025. The Senate passed it with no '
                'recorded vote.')
+# Apply 2 (FE4-12, FE4-08 with FE9-03; F3): each step slide's head says what happened, and the step's name stands in the
+# line under it; slide 2 says what the law does, from Public Law 119-12's text as the research lead read it
 _A35_STEPS = [
-    {'name': 'Filed', 'n': 1, 'date': STEPS['filed'], 'what': 'S. 146, the TAKE IT DOWN Act, was introduced in the Senate.'},
-    {'name': 'First chamber', 'n': 4, 'date': STEPS['senate'],
+    {'name': 'Filed', 'n': 1, 'date': STEPS['filed'], 'head': 'A senator introduces the bill.',
+     'what': 'The bill makes it a federal crime to knowingly publish online an intimate image of a person without their '
+             'consent, real or computer-made. It gives platforms 48 hours to remove one after a valid request.'},
+    {'name': 'First chamber', 'n': 4, 'date': STEPS['senate'], 'head': 'The Senate passes it with no hearing.',
      'what': 'The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing '
              'and no vote, and passed it by unanimous consent, which means no senator objected, so no vote was recorded.'},
-    {'name': 'Second chamber', 'n': 5, 'date': STEPS['house'],
+    {'name': 'Second chamber', 'n': 5, 'date': STEPS['house'], 'head': f'The House votes {HOUSE_VOTE[0]} to {HOUSE_VOTE[1]}.',
      'what': f'The House passed it {HOUSE_VOTE[0]} to {HOUSE_VOTE[1]} under a suspension of the rules, which needs '
              'two-thirds of those voting.'},
-    {'name': 'President', 'n': 6, 'date': STEPS['signed'],
+    {'name': 'President', 'n': 6, 'date': STEPS['signed'], 'head': 'The President signs it into law.',
      'what': f'The President signed it, and it became Public Law {LAW_NO}.'},
 ]
+# Apply 2 (DR-477 row 7): the slide's finding names the bill by its number; chart S62's own title keeps its words until
+# chat 17, so the two differ in their first words alone, and the stop holds the rest to one sentence
+if not S62['title'].startswith('The TAKE IT DOWN Act went from introduction'):
+    stop('s62.json', 'the title no longer opens “The TAKE IT DOWN Act went from introduction”, which slide 6 recasts')
+_A35_FINDING = 'S. 146' + S62['title'][len('The TAKE IT DOWN Act'):]
+# Apply 2 (B08; F3): the series ends on one step, with the date the record gives
+_A35_STEP = f'See how your representative voted on {STEPS["house"]}, under Actions for S. 146 at Congress.gov.'
+DO_LABEL = 'What you can do'      # the label over the step on a series' last slide, page or photo
 # DQ-6 (chat 14): the tracker's states in chapter 11's words (the editor's, 20:36 UTC)
 _TRACKER = ('the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee '
             'vote, never happened')
 _TRACKER_DONE = 'the bill’s path as six numbered steps, with steps 1, 4, 5 and 6 done'
+_cap = lambda t: t[0].upper() + t[1:]
 
 
 def _slide_alts():
+    # Apply 2 (R24, the editor's S35): the place first, the slide's words in the eye's order, the step whole after
+    # "What you can do:", the name once at the end
     full, short = {}, {}
     h = ' '.join(_A35_HEAD)
-    full['slide-1'] = _signed(f'{_A35_KICKER[0]}{_A35_KICKER[1]}. {h} Under the headline, {_TRACKER_DONE}, then the '
-                              f'line: {_A35_NEVER} The band at the foot reads {_A35_RECORD}, and Slide 1 of 6.')
-    short['slide-1'] = f'{h[:-1]}: the record of S. 146, the TAKE IT DOWN Act, in six slides.'
+    full['slide-1'] = _named(f'1 of 6. {_A35_KICKER[0]}{_A35_KICKER[1]}. {h} {_cap(_TRACKER_DONE)}. {_A35_NEVER} '
+                             f'{_A35_RECORD}.')
+    short['slide-1'] = f'{h[:-1]}: the record of S. 146, titled the TAKE IT DOWN Act, in six slides.'
     for i, st in enumerate(_A35_STEPS):
-        step = f'{st["name"]}. Step {st["n"]} · {st["date"]}. {st["what"]}'
-        full[f'slide-{i + 2}'] = _signed(f'At the top, {_TRACKER}. {step} The band at the foot reads {_A35_RECORD}, and '
-                                         f'Slide {i + 2} of 6.')
-        full[f'x-{i + 1}'] = _signed(f'At the top, {_TRACKER}. {step} The band at the foot reads {_A35_RECORD}, and '
-                                     f'{i + 1} of 4.')
-        short[f'slide-{i + 2}'] = short[f'x-{i + 1}'] = f'Step {st["n"]}, {st["date"]}: {st["what"]}'
-    full['slide-6'] = _signed(f'{S62["label"]} · {S62["grade"]}. {S62["title"]} The band at the foot reads '
-                              f'{_A35_SOURCE} Slide 6 of 6.')
-    short['slide-6'] = S62['title']
+        step = f'{st["head"]} Step {st["n"]} · {st["name"]} · {st["date"]}. {st["what"]}'
+        full[f'slide-{i + 2}'] = _named(f'{i + 2} of 6. {_cap(_TRACKER)}. {step} {_A35_RECORD}.')
+        full[f'x-{i + 1}'] = _named(f'{i + 1} of 4. {_cap(_TRACKER)}. {step} {_A35_RECORD}.')
+        short[f'slide-{i + 2}'] = short[f'x-{i + 1}'] = f'Step {st["n"]}, {st["date"]}: {st["head"]} {st["what"]}'
+    full['slide-6'] = _named(f'6 of 6. {S62["label"]} · {S62["grade"]}. {_A35_FINDING} Source: {_A35_SOURCE} '
+                             f'{DO_LABEL}: {_A35_STEP}')
+    short['slide-6'] = _A35_FINDING
     return full, short
 
 
@@ -451,7 +474,7 @@ _A34_ALT = (f'{S95["label"]} · {S95["grade"]}. {S95["title"]} A dot for each of
             f'{RATE_MS} and Massachusetts {RATE_MA} are labeled, and a dashed line marks All states together: '
             f'{RATE_STATES}. Open dots mark states where prisons and jails form one system, so the rate includes jail '
             f'populations. Each dot is a state, highest at the left. {_S95_SIGN}.')
-_A34_ALT = _signed(_A34_ALT)      # S95's own sign line names Oath & Action, so the alt ends there (AL13b-8)
+_A34_ALT = _named(_A34_ALT)      # S95's own sign line names Oath & Action, so the alt ends there (AL13b-8)
 _A34_SHORT = S95['title']
 
 # S24 (A37): the post's words carry the finding, its qualification and its publisher (DL13b-9, AL-46); its figures are the
@@ -467,8 +490,10 @@ _A37_POST = (_A37_FINDING + ' Each is a filing for a tax ID; many never hire. So
 _A37_KICKER = ['Explainer', 'Business applications']
 _A37_HEAD = ['Applications rose', 'in every state.']
 
-_STORY_LINES = [[RATE_MA, 'sentenced prisoners per 100,000 residents in Massachusetts at the end of 2023'],
-                [RATE_MS, 'sentenced prisoners per 100,000 residents in Mississippi at the end of 2023']]
+# Apply 2 (B23: FE9-07, FE9-09; F7 row 7.3): one line says what both figures count, and each figure stands over its state
+_STORY_COUNT = 'Sentenced prisoners per 100,000 residents at the end of 2023'
+_STORY_LINES = [[RATE_MA, 'Massachusetts'], [RATE_MS, 'Mississippi']]
+_STORY_HEAD = ['State prison rates', f'ran from {RATE_MA} to {RATE_MS}.']
 
 # chat 14, the editor's turn (December 1, 2026): the facts the new channels' words carry, each read from its file with a
 # stop, so no figure is typed twice (DL14-10)
@@ -518,7 +543,7 @@ _S76_N = '1,926'
 _S76_PCT = '61'
 if f'all {_S76_N} House candidates' not in ' '.join(S76['spec']['notes']) or f'{_S76_PCT} percent' not in S76['title'].replace('\u00a0', ' '):
     stop('s76.json', 'the notes or the title no longer give 1,926 campaigns and 61 percent')
-_S76_FIG = S76_FIGURE.replace('\u00a0', ' ')
+_S76_FIG = S76_FIGURE
 # S18's note on the top 5 percent, for the post and page 3 (DL14-8)
 if '23.1 percent' not in S18['spec']['notes'][0] or 'before taxes' not in S18['spec']['notes'][1]:
     stop('s18.json', 'the notes no longer give the top 5 percent’s 23.1 percent and money income before taxes')
@@ -536,15 +561,30 @@ _STEP_WAY = (f'The step: the {STEP["agency"]} also runs the {STEP["survey"]}, a 
 if S20_GROUPS[0] != 'Under 35':
     stop('s20.json', 'the first age group is no longer “Under 35”, which photo 1’s headline names')
 _A40_HEAD = f'Homeownership under 35: {_S20_RATES[S20_GROUPS[0]][_S20_TO]} percent.'
-_A40_HEADS = {'photo-3': 'What the rise means', 'photo-4': 'About the two years'}
+# Apply 2 (FE9-06, FE4-14): each head says its photo's one thought
+_A40_HEADS = {'photo-3': 'The rise is larger than its margin of error.', 'photo-4': '2015 sits near the low.'}
+# photo 3's body (FE9-06; F7 row 7.7): S20's own gloss, word for word, then the margin and the rise for the first group,
+# each read from S20's note and title with a stop
+_S20_GLOSS = 'A margin of error is the range around a survey figure that sampling allows.'
+_S20_MARGIN = re.search(r'passes its margin of error, (about [\d.]+ points at 90 percent confidence)\.', S20['spec']['notes'][0])
+_S20_RISE = re.search(r'up ([\d.]+) points from', S20['title'])
+if _S20_GLOSS not in S20['spec']['notes'][0] or not _S20_MARGIN or not _S20_RISE:
+    stop('s20.json', 'the first note or the title no longer gives the gloss, the margin and the rise photo 3 prints')
+_A40_BODY3 = (f'{_S20_GLOSS} For householders under 35 it is {_S20_MARGIN.group(1)}, and the rise is '
+              f'{_S20_RISE.group(1)} points.')
 _A40_MEASURE = 'Homeownership rate, percent of households, by age of the householder'
 _A40_REC = phrases_in('Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025', S20['source'], 'A40 record')
 _A40_NOTE4 = S20['spec']['notes'][1] + ' ' + S20['spec']['notes'][2]
 # CD-M6 (turn 3): photo 2's record line fits two lines below the chart's whole box; the chart's own column heads print the
 # years, so its line names the publisher and the record alone
 _A40_REC_CHART = phrases_in('Record: Census Bureau, Housing Vacancy Survey', S20['source'], 'A40 record_chart')
-_A40_STEP = (f'Comment on the {STEP["survey"]}, a different {STEP["agency"]} survey, by {STEP["closes"]}: email '
-             f'{STEP["email"]} or go to Regulations.gov, docket {STEP["docket"]}.')
+# Apply 2 (B08, FE9-06, FE4-11; F2): photo 5 leads with the step as its headline, and the how says why it follows
+_A40_STEP_HEAD = f'Comment by {STEP["closes"]}.'
+_A40_STEP = (f'The {STEP["survey"]}, another {STEP["agency"]} survey, also asks whether a home is owned or rented. '
+             f'Comment on its questions by email to {STEP["email"]}, or at Regulations.gov, docket {STEP["docket"]}.')
+_A40_SRC = phrases_in('Source: U.S. Census Bureau, Current Population Survey/Housing Vacancy Survey, Tables 17 and B-5, '
+                      '2015 and 2025, United States. Survey estimates; margins of the changes computed by Oath & Action.',
+                      S20['source'], 'A40 source_short')
 
 PAGES = {
     'A30': {
@@ -662,14 +702,17 @@ PAGES = {
     'A35': {
         'kicker': _A35_KICKER,
         'headline': _A35_HEAD,
-        'slides': [{'name': s['name'], 'date': s['date'], 'what': s['what']} for s in _A35_STEPS],
-        'finding': S62['title'],
+        'slides': [{'name': s['name'], 'date': s['date'], 'what': s['what'], 'head': s['head']} for s in _A35_STEPS],
+        'finding': _A35_FINDING,
         'source': _A35_SOURCE,
         'record': _A35_RECORD,
         'never': _A35_NEVER,
-        'place': 'Slide {n} of {total}',
+        'place': '{n} of {total}',      # Apply 2 (FE9-12): one form across the series
         'square_place': '{n} of {total}',
         'step_place': 'Step {n}',      # CD-S6: the slide's place is its one counter
+        'step_line': 'Step {n} · {name} · {date}',      # Apply 2 (FE4-12): the step's name stands in the line under the head
+        'do_label': DO_LABEL,
+        'step': _A35_STEP,      # Apply 2 (B08): the last slide's one step
         'alt': _A35_FULL['slide-1'],
         'alt_short': _A35_SHORT['slide-1'],
         'view_alts': {**_A35_FULL,
@@ -678,24 +721,27 @@ PAGES = {
                                 '2 and 3 never happened, and the step’s name, number, date and what happened.'},
         'view_alts_short': _A35_SHORT,
         'tags': {'x-grid': 'Each square cut to 2:1 in X’s grid: ' + _EST},
-        'post': (S62['title'] + f' Unanimous consent means no senator objected, so the Senate recorded no vote; the House '
-                 f'passed it {HOUSE_VOTE[0]} to {HOUSE_VOTE[1]}. ' + S62['spec']['notes'][0] + ' Source: Library of Congress, Congress.gov, S. 146, '
-                 'actions, January 16 to May 19, 2025.'),
+        # Apply 2 (DR-477 row 7, B08, Rule 23.3): the short title once, as the law's own; S62's first note word for word;
+        # the series' one step last, inside Threads' 500 characters
+        'post': ('S. 146, titled the TAKE IT DOWN Act, went from introduction to law in four months, after the Senate took '
+                 'it from committee and passed it with no senator objecting. ' + S62['spec']['notes'][0]
+                 + ' Source: Library of Congress, Congress.gov, S. 146, actions, January 16 to May 19, 2025. ' + _A35_STEP),
         # AL13b-2 (chat 14b, the editor): X's four-picture post (x-1 to x-4) takes words of its own inside X's 280: the
         # finding and its source's publisher, title and period in 256 characters or fewer, then the link on its own line,
         # which X counts as 23 (Rule 23.3; check_limits())
-        'x_post': (S62['title'] + ' Source: Library of Congress, Congress.gov, S. 146, actions, January 16 to May 19, '
-                   f'2025.\n{ADDRESS}/charts/take-it-down-act (Illustrative)'),
+        'x_post': ('S. 146, titled the TAKE IT DOWN Act, went from introduction to law in four months. Source: Library of '
+                   'Congress, Congress.gov, S. 146, actions, January 16 to May 19, 2025. See how your representative voted on '
+                   f'{STEPS["house"]}, under Actions.\n{ADDRESS}/charts/take-it-down-act (Illustrative)'),
     },
     'A36': {
         'kicker': ['Explainer', ' · Prisons'],
-        'headline': ['Prison rates', 'by state, 2023.'],
+        'headline': _STORY_HEAD,
+        'counts': _STORY_COUNT,
         'figures': _STORY_LINES,
-        'view_alts': {'story': f'Explainer · Prisons. Prison rates by state, 2023. {_STORY_LINES[0][0]}: '
-                               f'{_STORY_LINES[0][1]}. {_STORY_LINES[1][0]}: {_STORY_LINES[1][1]}. Every state’s rate: '
+        'view_alts': {'story': f'Explainer · Prisons. {" ".join(_STORY_HEAD)} {_STORY_COUNT}: {_STORY_LINES[0][0]} in '
+                               f'{_STORY_LINES[0][1]}, {_STORY_LINES[1][0]} in {_STORY_LINES[1][1]}. Every state’s rate: '
                                'Bureau of Justice Statistics, Prisoners in 2023, Table 7. States count prisoners in different '
-                               'ways. Signed with the Oath & Action mark '  # DR-386 (W5b)
-                               'under the words, over a Charcoal band where Instagram draws its reply bar.'},
+                               'ways. Oath & Action.'},  # DR-386 (W5b); R24
     },
     'A37': {
         'post': _A37_POST,
@@ -925,7 +971,7 @@ PAGES = {
             'band': 'The band every web window shows, y 514 to 926 across the whole width: measured December 1, 2026.',
             'words': 'The word box, where the safe area and the band meet.',
             'title_safe': 'The safe area, 192 px from each side and 108 px from the top and foot of the 3,840 px file.',
-            'thumb_band': 'The Charcoal band, 432 px, under YouTube’s length and progress bar.',
+            'thumb_band': 'The Charcoal band, 496 px, under YouTube’s length and progress bar.',
             'kept_clear': 'Kept clear: the lower right 768 by 432 px, where YouTube prints the length: ' + _EST + '.',
             'shorts_band': 'The Charcoal band, the 1,080 px at the foot of the 3,840 px file.',
         },
@@ -941,13 +987,12 @@ PAGES = {
         'chart_measure': _A40_MEASURE,
         'record': _A40_REC,
         'record_chart': _A40_REC_CHART,
-        'source_short': phrases_in('Source: U.S. Census Bureau, Current Population Survey/Housing Vacancy Survey, Tables 17 '
-                                   'and B-5, 2015 and 2025, United States. Survey estimates; the 2025 average leaves out '
-                                   'October; margins of the changes computed by Oath & Action.', S20['source'],
-                                   'A40 source_short'),
+        # Apply 2 (the design director's Spec 3.7): six lines at most; the qualifier on October 2025 stands whole on photo 4
+        'source_short': _A40_SRC,
         # ST-7: photo 4 carries S20's note on the 2015 start beside the October gap, both word for word
-        'notes': [S20['spec']['notes'][0], _A40_NOTE4],
+        'notes': [_A40_BODY3, _A40_NOTE4],
         'place': '{n} of {total}',
+        'step_head': _A40_STEP_HEAD,
         'step': _A40_STEP,
         'post_title': _S20_LEAD,
         # Rule 23.20's table prints each photo's words in the order the photo draws them, record lines included (CE2,
@@ -955,24 +1000,23 @@ PAGES = {
         'photos': [
             [f'{S20["label"]} · {S20["grade"]}', _A40_HEAD, S20['title'], _A40_REC, '1 of 5'],
             [f'{S20["label"]} · {_A40_MEASURE}', f'{_S20_FROM} and {_S20_TO}', _S20_CHART, _A40_REC_CHART, '2 of 5'],
-            [_A40_HEADS['photo-3'], S20['spec']['notes'][0], _A40_REC, '3 of 5'],
+            [_A40_HEADS['photo-3'], _A40_BODY3, _A40_REC, '3 of 5'],
             [_A40_HEADS['photo-4'], _A40_NOTE4, _A40_REC, '4 of 5'],
-            ['Source: U.S. Census Bureau, Current Population Survey/Housing Vacancy Survey, Tables 17 and B-5, 2015 and 2025, '
-             'United States. Survey estimates; the 2025 average leaves out October; margins of the changes computed by Oath '
-             '& Action.', _A40_STEP, '5 of 5'],
+            [_A40_STEP_HEAD, _A40_STEP, _A40_SRC, '5 of 5'],
         ],
         'post_description': '\n\n'.join([
             f'Photo 1 of 5. {S20["label"]} · {S20["grade"]}. {_A40_HEAD} {S20["title"]} {_A40_REC}.',
             f'Photo 2 of 5. {S20["label"]} · {_A40_MEASURE}, {_S20_FROM} and {_S20_TO}: {_S20_CHART}. {_A40_REC_CHART}.',
-            f'Photo 3 of 5. {_A40_HEADS["photo-3"]}. {S20["spec"]["notes"][0]} {_A40_REC}.',
-            f'Photo 4 of 5. {_A40_HEADS["photo-4"]}. {_A40_NOTE4} {_A40_REC}.',
-            f'Photo 5 of 5. {S20["source"]} {_A40_STEP}',
+            f'Photo 3 of 5. {_A40_HEADS["photo-3"]} {S20["spec"]["notes"][0]} {_A40_REC}.',
+            f'Photo 4 of 5. {_A40_HEADS["photo-4"]} {_A40_NOTE4} {_A40_REC}.',
+            (f'Photo 5 of 5. {_A40_STEP_HEAD} {_A40_STEP} In the email’s subject line, name the American Community Survey '
+             f'and the Puerto Rico Community Survey. {S20["source"]}'),
             'The chart and its table are on our site, linked from our profile.']),
         'alt_short': {'photo-1': S20['title'], 'photo-2': f'A slope chart of the homeownership rate by age, {_S20_FROM} and '
                                                          f'{_S20_TO}: {_S20_CHART}.',
-                      'photo-3': S20['spec']['notes'][0], 'photo-4': _A40_NOTE4,
-                      'photo-5': f'The source line, and the step: comment on the {STEP["survey"]}, a different '
-                                 f'{STEP["agency"]} survey, by {STEP["closes"]}.'},
+                      'photo-3': f'{_A40_HEADS["photo-3"]} {_A40_BODY3}', 'photo-4': _A40_NOTE4,
+                      'photo-5': f'The step: comment on the {STEP["survey"]}, another {STEP["agency"]} survey, by '
+                                 f'{STEP["closes"]}. Then the source line.'},
         'view_alts': {
             'photo-2-app-390': ('The chart’s photo full screen on a 390 px phone in TikTok, with TikTok’s buttons and its '
                                 'caption drawn as labeled boxes over the right edge and the Charcoal band, and every word of '
@@ -1022,7 +1066,12 @@ PAGES = {
         'headline': ['Household income', 'by fifth, 2025.'],
         'pages': [{'heading': ''}, {'heading': 'Each fifth’s share of income, 2025'}, {'heading': 'What the shares count'},
                   {'heading': S18['spec']['table']['caption']}, {'heading': 'Source'},
-                  {'heading': 'Read the chart on our site'}],
+                  {'heading': DO_LABEL}],
+        # Apply 2 (B08; the design director's Spec 3.5; F2): page 6 opens with the step, on the piece's own survey, and the
+        # tagline closes it as the sign-off
+        'step': f'Comment on the {STEP["survey"]} by {STEP["closes"]}.',
+        'step_how': ('The Census Bureau is taking comments on this survey’s questions. Email '
+                     f'{STEP["email"]}, or go to Regulations.gov, docket {STEP["docket"]}.'),
         'record': phrases_in('Record: Census Bureau, American Community Survey, 2025', S18['source'], 'A43 record'),
         'place': '{n} of {total}',
         'site': ['The chart, its table and this document as a web page:', f'{ADDRESS}/charts/household-income-by-fifth',
@@ -1031,11 +1080,13 @@ PAGES = {
         # AL-68: the title, the finding, the source's three parts, the pages, and the link to the same document last
         'post': (S18['title'] + ' The figures count money income before taxes and leave out noncash benefits such as '
                  'food aid. Source: U.S. Census Bureau, American Community Survey 1-year estimates, Table B19082, 2025.\n\n'
-                 'Six pages step through the finding, the chart, what the shares count, the table and the source.\n\n'
+                 'Six pages step through the finding, the chart, what the shares count, the table, the source and one step. '
+                 f'The Census Bureau is taking comments on this survey, the {STEP["survey"]}, until {STEP["closes"]}: email '
+                 f'{STEP["email"]} or go to Regulations.gov, docket {STEP["docket"]}.\n\n'
                  f'The same document as a tagged PDF and a web page:\n{ADDRESS}/charts/household-income-by-fifth '
                  '(Illustrative)'),
         'legend': {'margin': 'The margin, 64 px on every side.',
-                   'band': 'The Charcoal band, 224 px, holding the page’s place and the sign-off.'},
+                   'band': 'The Charcoal band, 224 px, holding our wordmark, the page’s place and the sign-off.'},
     },
 }
 
@@ -1082,10 +1133,9 @@ PAGES['A41']['legend_lines'] = {
 _NAME_IG = FRAME['instagram_name'][0].lower() + FRAME['instagram_name'][1:]
 PAGES['A32']['legend_lines'] = {
     'profile-1440': [f'The profile’s name, {PROFILE["name"]}: {_NAME_IG}.', PAGES['A32']['tags']['profile'] + '.']}
-# Apply 1, FE13-17: one line for both widths is not made here. The kit's check L3d asks one legend line for each note a
-# frame draws, and it would not draw A33 and A37 with one (the close, 05:42 UTC on December 10, 2026). The two lines stand
-# as they stood, and the one line waits for Apply 2 with the kit's check (register row A1-EC-3).
-_LI_POSTS = [f'The page’s name at {w} px, {PROFILE["name"]}: typed by LinkedIn.' for w in (552, 390)]
+# Apply 2, FE13-17 (register row A1-EC-3): one line names both widths. The kit's check L3d now lets one legend line
+# serve the two notes that draw the same words (renderers/kit-frame.mjs)
+_LI_POSTS = [f'The page’s name at 552 and 390 px, {PROFILE["name"]}: typed by LinkedIn.']
 PAGES['A33']['legend_lines'] = {'linkedin-feed': list(_LI_POSTS)}
 PAGES['A37']['legend_lines'] = {'linkedin-card': _LI_POSTS + [PAGES['A37']['tags']['linkedin-card'] + '.']}
 
@@ -1131,16 +1181,19 @@ R['23.2'] = {
     'title': 'Draw a post at 1,080 by 1,350 px, its words inside the 3:4 box and over the 36 px floor, signed off at 96 px.',
     'rule': ['Draw every card at 1,080 by 1,350 px, the size X, Threads and Instagram all show whole. Keep every word and '
              'mark inside the centered 3:4 box, 1,012 px wide, which Instagram’s grid may cut to. Set no word under 36 px, '
-             'since a feed shows the card at about a third of its size, and sign off with the lockmark at 96 px on the '
-             'Charcoal foot band.'],
+             'since a feed shows the card at about a third of its size, and sign off on the Charcoal foot band with our '
+             'wordmark at its left and the lockmark at 96 px at its right.'],
     'why': 'One card posted whole on three platforms is one file to check. A feed draws it about 390 px wide, where 36 px '
            'words read at 13 px.',
     'basis': 'Rules 04.3, 06.3, 08.2 and 14.141; the platforms’ pages, read or searched November 25 and 28, 2026',
     'specs': [('Size', '1,080 by 1,350 px, 4:5'),
               ('Safe box', 'The centered 1,012 by 1,350 px'),
               ('Floor', '36 px; a headline 56 px bold or more, so a hinge headline’s B passes as large text'),
+              ('Figure', 'The card’s largest type, 106 to 240 px, on one line'),
               ('Margin', '64 px'),
-              ('Foot band', 'Charcoal, with a short source line and the 96 px sign-off'),
+              ('Foot band', 'Charcoal, with our wordmark, a short source line and the 96 px sign-off'),
+              ('Name', 'L1 in its Newsprint drawing with the red ampersand, at the band’s top left, 456 px wide or more, so '
+                       'a 360 px feed still draws it at L1’s 152 px minimum'),
               ('Short source line', 'The publisher, the record, the period and the one qualification that matters, in '
                                     'three lines or fewer'),
               ('B on Newsprint', 'A 1 px Charcoal keyline inside the mark')],
@@ -1148,8 +1201,8 @@ R['23.2'] = {
                  'To make a card for another finding, follow the application kit’s README, <code>work/build/app-kit/README.md</code>, section “A one-figure '
                  'card”, which names the content file’s keys, the command and both checks.'],
     'correct_caption': 'The one-figure cards for X and Threads, each at true size and in the 390 px feed a phone draws.',
-    'correct_alt': 'Two Newsprint cards, each with a kicker, a two-line headline, a large figure and a '
-                   'Charcoal foot band with the source and the lockmark, shown large and in a phone’s feed.',
+    'correct_alt': 'Two Newsprint cards, each with a kicker, a two-line headline, a figure in the card’s largest type and '
+                   'a Charcoal foot band with our wordmark, the source and the lockmark, shown large and in a phone’s feed.',
     'failure_caption': '<strong>Fails Rule 23.2.</strong> The source line sets at 24 px and runs to the card’s edge, '
                        'where the grid cuts it and a phone draws it at 9 px.',
     'failure_alt': ('The X card drawn whole, its source line set at 24 px across the band’s whole width, past the dashed '
@@ -1160,7 +1213,8 @@ R['23.3'] = {
     'rule': ['Write a full alt, the text a screen reader reads in the picture’s place (Rule 16.7), giving every word on the picture in reading order and then what the drawing shows, in '
              '1,000 characters or fewer, and a short one in a sentence for a field with a lower limit. Put the finding and '
              'its source’s publisher, title and period in the post’s own words, inside each platform’s limit, with the '
-             'link last on its own line.'],
+             'link last on its own line. A series’ post adds its one step before the link, with its date where the '
+             'record gives one.'],
     'why': 'A screen reader meets a picture only through its alt, and a reader who cannot see the card still needs the '
            'finding and where it came from.',
     'basis': 'Rules 14.141, 16.7 and 19.4; WCAG 2.2 success criterion 1.1.1; each platform’s pages, read or searched '
@@ -1199,7 +1253,8 @@ R['23.4'] = {
               ('Avatar’s box', 'The lower left, 400 by 200 px, our estimate'),
               ('Tagline', 'The section style at 80 px, right-aligned, two lines broken after “answers”'),
               ('Foot strip', 'Charcoal, 60 px, inside the bottom crop band'),
-              ('Bio', '160 characters at most on X, 150 on Instagram and 80 on TikTok (Rule 23.18); ours repeats the tagline')],
+              ('Bio', '160 characters at most on X, 150 on Instagram and 80 on TikTok (Rule 23.18); ours gives the reader '
+                      'promise, then the tagline, both word for word, in 114 characters')],
     'builders': ['Look at the profile on a phone and a desktop after you upload the header.'],
     'correct_caption': 'The X header at true size, and the profile on a desktop and a phone, every position estimated.',
     'correct_alt': 'A Newsprint header with the tagline at the right over a thin Charcoal strip, and two X profiles with '
@@ -1255,23 +1310,26 @@ R['23.7'] = {
     'title': 'Carry a sequence in a carousel, one whole step a slide.',
     'rule': ['A carousel is one post of up to 20 pictures a reader swipes through. Give each slide one whole step: its '
              'name, its number, its date and what happened, under the tracker, drawn as the record ends, so a reader who stops on any slide sees where the bill finished. Say on every slide where it '
-             'sits in the set. Begin with the headline and end with the finding and its source, and never run a sentence '
-             'from one slide to the next.'],
+             'sits in the set. Begin with the headline and end with the finding, its source and one step a reader can '
+             'take, and never run a sentence from one slide to the next.'],
     'why': 'A reader may stop on any slide, and a screen reader reads each picture by its own alt. A slide that holds a '
            'whole thought makes sense alone.',
     'basis': 'Rules 11.2, 11.4 and 14.141; WCAG 2.2 success criterion 1.3.2',
     'specs': [('Slides', 'Six at 1,080 by 1,350 px; Threads and Instagram take up to 20'),
-              ('Each slide', 'One step, its number, its date, what happened, and its place in the set'),
+              ('Each slide', 'One step, its number, its date, what happened, and its place in the set, as “2 of 6”'),
               ('Tracker', 'The guide’s six-step bill tracker at the record’s end, steps that never happened under a '
                           'slash and none marked now, drawn at 2.769 times its 390 px layout'),
               ('First slide', 'The headline, the tracker and a line saying which steps never happened'),
-              ('Foot band', 'Charcoal, 224 px, with the record line, the slide’s place and the 96 px sign-off'),
-              ('Last slide', 'The finding and the short source line')],
+              ('Foot band', 'Charcoal, 322 px, with our wordmark and the slide’s place on one row, the record line under '
+                            'them and the 96 px sign-off; on the last slide 367 px, where the short source line stands in '
+                            'the record line’s place'),
+              ('Last slide', 'The finding and the short source line, then the hinge divider, “What you can do” and one '
+                             'step, with its date where the record gives one (Rule 02.24)')],
     'builders': ['Read each slide alone, then read its alt alone.'],
-    'correct_caption': 'The six slides of S. 146’s path to law, from the headline to the finding.',
+    'correct_caption': 'The six slides of S. 146’s path to law, from the headline to the finding and the step.',
     'correct_alt': 'Six Newsprint slides: a headline with the bill’s tracker and a line on the two steps that never '
                    'happened, four slides each naming one step with its date, and a last slide with the finding and '
-                   'source.',
+                   'source, then the hinge divider and one step under the words What you can do.',
     'failure_caption': '<strong>Fails Rule 23.7.</strong> A sentence starts on one slide and ends on the next.',
     'failure_alt': 'Two slides side by side, a sentence broken across them.',
     'fail_words': [f'The House passed it {HOUSE_VOTE[0]} to {HOUSE_VOTE[1]} under a',
@@ -1305,7 +1363,8 @@ R['23.9'] = {
     'rule': ['Post a chart as the chart kit’s social card, which redraws it at card scale. On Instagram post the 1,080 by '
              '1,350 px portrait, whose words all sit inside the grid’s 3:4 cut. The 1,080 by 1,080 px square is the kit’s '
              'second crop, for a feed that shows a square whole. Each crop carries the chart’s evidence word, its title, a '
-             'short source line and the sign-off.'],
+             'short source line and the sign-off, and on the portrait the title sets one step smaller, so the plot stands '
+             '320 px tall or more.'],
     'why': 'A chart drawn for a page holds 13 px words, which a feed draws at about 5 px. The card sets every word at 36 px '
            'or more, and a 3:4 cell would cut the square’s words at both sides.',
     'basis': 'Rule 14.141; the social data card our founder and editor approved in two crops on November 13, 2026',
@@ -1334,7 +1393,7 @@ R['23.10'] = {
     'specs': [('Size', '1,080 by 1,920 px'),
               ('Kept clear', 'Top 269 px, bottom 672 px, 65 px each side'),
               ('Safe box', 'x 65 to 1,015, y 269 to 1,248'),
-              ('Figures', 'Each with what it counts, its place and its date, in one ink, size and weight'),
+              ('Figures', 'Each with its place, under one line that says what both count and when'),
               ('Source', 'The card’s source line, in two lines at 36 px, inside the safe box'),
               ('Foot band', 'Charcoal, 540 px, inside the bottom zone, carrying nothing'),
               ('Words', 'Only those its post carries')],
@@ -1641,10 +1700,10 @@ R['23.18'] = {
 R['23.19'] = {
     'title': 'Carry a chart in a photo carousel, one whole thought a photo, the chart drawn at the 36 px floor.',
     'rule': ['Post a chart on TikTok as five photos at 1,080 by 1,920 px, each holding one whole thought: the finding, the '
-             'chart, what it means, what it leaves out, and the source with the step to take. Draw the chart with the chart kit at '
+             'chart, what it means, what it leaves out, and the step to take with the source. Draw the chart with the chart kit at '
              '236 px on a 387 px layout, so its smallest words land at 36 px and read at 13 px on a phone, and set a record '
              'line under it, so the photo saved alone keeps where its figures come from. Print each photo’s place, “2 of '
-             '5”, and sign off at 96 px clear of TikTok’s buttons.'],
+             '5”, and sign off with our wordmark and the lockmark at 96 px, clear of TikTok’s buttons.'],
     'why': 'A reader may stop on any photo, and TikTok gives a photo no alt text, so each photo has to make sense alone and '
            'say where its figures come from.',
     'basis': 'Rules 02.24, 08.2, 14.141 and 23.7; TikTok for Developers, the photo post pages, read December 1, 2026',
@@ -1653,17 +1712,18 @@ R['23.19'] = {
               ('Chart', 'The chart kit’s own drawing at 236 px on the layout, nothing redrawn; its red line the photo’s one '
                         'working red'),
               ('Record line', 'Under the chart, two lines, clear of the sign-off by 14 px or more'),
-              ('Place', '“2 of 5”, in the label style, at the safe area’s foot'),
+              ('Place', '“2 of 5”, in the label style, 48 px over the wordmark'),
               ('Band', 'Charcoal, y 1,380 to 1,920, carrying nothing'),
-              ('Sign-off', 'The 96 px lockmark at x 684, y 1,164, clear of TikTok’s buttons')],
+              ('Sign-off', 'The 96 px lockmark at x 684, y 1,164, clear of TikTok’s buttons, with our wordmark on its row at '
+                           'x 120')],
     'builders': ['Read each photo alone at 390 px wide, then read the description without the photos.',
                  'For another chart, the application kit’s README, <code>work/build/app-kit/README.md</code>, section “A photo carousel”, says how the '
                  'photos are drawn today.'],
     'correct_caption': ('Five photos on homeownership for householders under 35, each at a quarter of its size, and the '
                         'chart’s photo full screen on a phone with TikTok’s buttons and caption over it.'),
     'correct_alt': ('Five tall Newsprint photos, each with its place in words: the finding as a headline, a slope chart of '
-                    'homeownership by age with its record line, two photos of notes, and one with the source line and a '
-                    'step; then the chart’s photo on a phone with TikTok’s buttons as a labeled box.'),
+                    'homeownership by age with its record line, two photos of notes, and one with the step and the source '
+                    'line; then the chart’s photo on a phone with TikTok’s buttons as a labeled box.'),
     'failure_caption': ('<strong>Fails Rule 23.19.</strong> The chart drawn for a page’s 722 px column sits on the photo '
                         'whole, so its labels read at about 5 px on a phone.'),
     'failure_alt': 'A tall photo with a wide chart shrunk across its middle, its labels too small to read.',
@@ -1765,8 +1825,8 @@ R['23.23'] = {
              'alt text on each chart. Give each page one whole thought and its place in words, “2 of 6”, and run no '
              'sentence onto the next page.',
              'LinkedIn shows each page as a picture with no alt text, so the post carries the reading too: the finding, '
-             'the source’s publisher, title and period, the number of pages and what they step through, and last the link '
-             'to the same document on our site.'],
+             'the source’s publisher, title and period, the number of pages and what they step through, the one step a '
+             'reader can take, and last the link to the same document on our site.'],
     'why': 'A reader may meet the document in LinkedIn’s viewer, which shows pictures, or download it as a PDF, so the '
            'file and the post each carry the whole reading.',
     'basis': 'Rules 14.141 and 23.7; LinkedIn Help on document posts, read December 1, 2026; WCAG 2.2 success criteria '
@@ -1776,16 +1836,16 @@ R['23.23'] = {
               ('Tags', 'A title shown in the viewer, the language en-US, real text, headings, the reading order and alt '
                        'text on the chart'),
               ('Decoration', 'Bands and rules tagged as artifacts, the parts a screen reader skips'),
-              ('Each page', 'One whole thought, its place in words in the foot band, and the 96 px sign-off'),
+              ('Each page', 'One whole thought, its place in words in the foot band, our wordmark and the 96 px sign-off'),
               ('Chart', 'The chart kit’s own drawing at 338 px on the layout, with its table as text on its own page'),
               ('Post words', 'The document’s title, the finding, the source’s publisher, title and period, the page count, '
-                             'and the link last; 3,000 characters at most')],
+                             'the step, and the link last; 3,000 characters at most')],
     'builders': ['Read the PDF start to finish with a screen reader before you upload it.'],
     'correct_caption': 'The six pages of the household income document, each at a quarter of its size, with a line that '
                        'opens the tagged PDF.',
     'correct_alt': ('Six Newsprint pages, each with a Charcoal foot band holding its place and the lockmark: a '
                     'headline over the finding; the chart of income shares by fifth; the notes; the table; the source line; '
-                    'and the tagline with where to read the chart on our site.'),
+                    'and one step under the words What you can do, with the tagline after it as the sign-off.'),
     'failure_caption': ('<strong>Fails Rule 23.23.</strong> A sentence starts on one page and ends on the next, so a reader '
                         'who stops on either page meets half a thought.'),
     'failure_alt': 'Two pages side by side, one sentence cut between them.',

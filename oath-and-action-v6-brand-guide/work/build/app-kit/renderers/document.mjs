@@ -23,13 +23,17 @@ import { spawnSync } from 'child_process';
 import { ROOT, esc, type_css } from '../lib.mjs';
 import { GEN23, ROW_MIN, build_views, chart_still, chip, composed, page_words, pick } from './kit-frame.mjs';
 // the pages key their overlay for ROW_MIN, the 262 px a page draws alone in its row at a 360 px window (the four-width check)
-import { sign_off, hinge_b, kicker, sized, word_overlaps, phrases_faults, block_words } from './social.mjs';
+import { sign_off, hinge_b, kicker, sized, word_overlaps, phrases_faults, block_words, name_mark } from './social.mjs';
 // CR-11 (chat 15, Engineer P; DR-390): the PDF sets the guide's faces as static TrueType (tools/print_fonts.py), so Chromium
 // embeds Inter as CID TrueType, never Type 3; the frames and the plate keep the WOFF2 faces
 import { print_font_css } from './print-parts.mjs';
 
 export const type = 'document';
 const K = 2.8125, M = 64, SIGN = 96, BAND = 224;
+// Apply 2 (B05, DR-466; the design director's Spec 3.5): the band keeps its 224 px and holds one row, as lockup L3 sets its
+// parts: the wordmark at x 64, y 1,213, the place words right-aligned to x 872 on the wordmark's baseline (their line box
+// from y 1,225), and the lockmark where it stood, each centered on the lockmark's middle
+const WM_Y = 1213, PLACE_R = 872, PLACE_Y = 1225;
 const px = (n) => +(n * K).toFixed(4);          // a 384 px layout's size, drawn at the page's 1,080 px
 const FLOOR = px(13);                            // 36.5625 px: 13 px on the 384 px layout (kit-frame states a 384 px feed)
 const r2 = (x) => +(+x).toFixed(2);
@@ -78,8 +82,10 @@ function css() {
 .dc-tb th[scope=row]{font-weight:700;white-space:nowrap;border-bottom:1px solid var(--oa-color-border-hairline);vertical-align:top;padding:${px(5)}px ${px(6)}px ${px(5)}px 0}
 .dc-ill{${type_css('label')};font-size:${FLOOR}px;padding:0 ${px(2)}px;border:1px solid var(--oa-color-border-strong-on-newsprint);color:var(--oa-color-text-secondary-on-newsprint);white-space:nowrap}
 .dc-band{position:absolute;left:0;right:0;top:${1350 - BAND}px;height:${BAND}px;box-sizing:border-box;background:var(--oa-color-surface-charcoal);color-scheme:dark}
-.dc-place{position:absolute;left:${M}px;bottom:${M}px;font-family:var(--oa-type-body-font-family);font-size:${FLOOR}px;line-height:47px;color:var(--oa-color-text-secondary-on-charcoal)}
+.dc-place{position:absolute;right:${1080 - PLACE_R}px;top:${PLACE_Y - (1350 - BAND)}px;white-space:nowrap;font-family:var(--oa-type-body-font-family);font-size:${FLOOR}px;line-height:47px;color:var(--oa-color-text-secondary-on-charcoal)}
 .dc .so-sign{color:var(--oa-color-text-primary-on-charcoal);--link:var(--oa-color-text-primary-on-charcoal);--lever:var(--oa-color-identity-signature-on-charcoal)}
+.dc .so-wm{color:var(--oa-color-text-primary-on-charcoal);--amp:var(--oa-color-identity-signature-on-charcoal)}
+.dc-sign{position:absolute;left:${M}px;bottom:${BAND + 64}px;width:${1080 - 2 * M}px;font-family:var(--oa-type-body-font-family);font-weight:600;font-size:${px(17)}px;line-height:1.4;color:var(--oa-color-text-primary-on-newsprint)}
 `;
 }
 
@@ -148,17 +154,28 @@ async function pages_of(spec) {
   // EV14-5 lifted)
   P.push(`<h2 class="dc-h2">${esc(heads[4])}</h2><p class="dc-small" style="margin-top:16px">${esc(src_text)}</p>`);
   // page 6: the tagline, and where to read the chart and its table on our site, in words
-  P.push(`<h2 class="dc-h2">${esc(heads[5])}</h2>`
+  // Apply 2 (B08; Spec 3.5): with a step, the page opens on it in the tagline's place and style, how to take it and the
+  // site's lines follow as body, and the tagline closes the page as its sign-off, in the body's size at weight 600, its last
+  // line 64 px over the band. No hinge divider here: the page turn is the break
+  const site_p = (top) => `<p class="dc-body" style="margin-top:${top}px">${esc(site[0])} ${esc(site[1]).split('/').map((x) => (/-/.test(x) ? `<span style="white-space:nowrap">${x}</span>` : x)).join('/<wbr>')} <span class="dc-ill">${esc(site[2])}</span></p>`;
+  let last_sign = '';
+  if (W.step) {
+    P.push(`<h2 class="dc-h2">${esc(heads[5])}</h2>`
+      + `<p class="dc-tag" style="margin-top:32px;text-wrap:balance">${esc(W.step)}</p>`
+      + (W.step_how ? `<p class="dc-body" style="margin-top:48px">${esc(W.step_how)}</p>` : '') + site_p(W.step_how ? 24 : 48));
+    last_sign = `<p class="dc-sign">${esc(tag[0])} <br>${esc(tag[1])}</p>`;
+  } else P.push(`<h2 class="dc-h2">${esc(heads[5])}</h2>`
     // AX-8 (chat 14b): the locked tagline one paragraph, its line broken by a <br>; the address broken only after a slash,
     // each of its parts that holds a hyphen kept whole
-    + `<p class="dc-tag" style="margin-top:32px">${esc(tag[0])} <br>${esc(tag[1])}</p>`
-    + `<p class="dc-body" style="margin-top:48px">${esc(site[0])} ${esc(site[1]).split('/').map((x) => (/-/.test(x) ? `<span style="white-space:nowrap">${x}</span>` : x)).join('/<wbr>')} <span class="dc-ill">${esc(site[2])}</span></p>`);
+    + `<p class="dc-tag" style="margin-top:32px">${esc(tag[0])} <br>${esc(tag[1])}</p>` + site_p(48));
   const n = P.length;
   const html = P.map((body, i) => {
     const pl = place.replace('{n}', i + 1).replace('{total}', n);
-    return `<section class="dc" data-oa-application="A43" data-oa-view="page-${i + 1}"><div class="dc-top">${body}</div>`
+    // the wordmark carries our name, once a page, as the PDF's figure with its alt; the lockmark beside it is drawn for
+    // the eye alone (the accessibility lead's R24: the name once)
+    return `<section class="dc" data-oa-application="A43" data-oa-view="page-${i + 1}"><div class="dc-top">${body}</div>${i === P.length - 1 ? last_sign : ''}`
       + `<div class="dc-band"><p class="dc-place">${esc(pl)}</p></div>`
-      + sign_off(920, 1190).replace('aria-hidden="true"', 'role="img" aria-label="Oath &amp; Action"') + `</section>`;
+      + name_mark(M, WM_Y) + sign_off(920, 1190) + `</section>`;
   });
   // AL-67's words in order, for check-dimensions.py: each page's first words and its place
   const order = P.map((b, i) => [b.replace(/<title>[\s\S]*?<\/title>|<desc>[\s\S]*?<\/desc>/g, '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim().split(' ').slice(0, 4).join(' '),
@@ -180,7 +197,7 @@ export async function render(spec) {
     return { key, w: 1080, h: 1350, theme: 'light', html: h, alt, alt_words: true, floor_px: FLOOR, judge: true, min_draw: ROW_MIN,
       live: [M, M, 1080 - 2 * M, 1350 - 2 * M], sign_off: { x: 920, y: 1190, size: SIGN },
       layers: [{ x: M, y: M, w: 1080 - 2 * M, h: 1350 - 2 * M, sw, ls, label: pick(((W.legend || {}).margin), 'A43 legend.margin', 'The margin, 64 px on every side') },
-        { kind: 'solid', x: 0, y: 1350 - BAND, w: 1080, h: BAND, sw, ls, label: pick(((W.legend || {}).band), 'A43 legend.band', 'The Charcoal band, 224 px, holding the page’s place and the sign-off') }] };
+        { kind: 'solid', x: 0, y: 1350 - BAND, w: 1080, h: BAND, sw, ls, label: pick(((W.legend || {}).band), 'A43 legend.band', 'The Charcoal band, 224 px, holding our wordmark, the page’s place and the sign-off') }] };
   });
   // PR-S5 (chat 14b): the plate no longer carries the chart kit's style again (about 30,000 bytes the head's own
   // data-oa-chart-kit style already applies); the PDF's page and the export pages still take it from kit_css

@@ -767,7 +767,7 @@
         },
         {
           "label": "Name plate",
-          "value": "“Dustin Cathcart, Founder and Editor, Oath & Action”, the first time he appears; chapter 23 places it above the caption zone, clear of each platform’s buttons and the captions"
+          "value": "“Dustin Cathcart, Founder and Editor, Oath & Action”, the first time he appears, on with his first shot and off with it; chapter 23 places it above the caption zone, clear of each platform’s buttons and the captions"
         },
         {
           "label": "Signature",
@@ -782,8 +782,28 @@
           "value": "Chapter 23, at 1920 by 1080 and 1080 by 1920, each with its safe area, the part no app button or crop covers, and its caption zone (Rules 16.11 and 23.11)"
         },
         {
+          "label": "Frame rate",
+          "value": "30 frames a second, which meets Instagram’s minimum and sits inside TikTok’s and LinkedIn’s ranges as we read them, so a cue time in tenths of a second lands on a whole frame"
+        },
+        {
+          "label": "Cuts",
+          "value": "Every change of frame is a cut. Nothing dissolves, wipes or fades, since Rule 17.5 holds three behaviors, slide, draw and land, and none of them fades"
+        },
+        {
+          "label": "Title frame",
+          "value": "Three seconds, or a second for every three words if that is longer (Rule 23.12)"
+        },
+        {
           "label": "Music",
-          "value": "Under the voice, and silent while a figure is read"
+          "value": "None while a chart is on screen. Where music plays under the voice, keep it at least 20 decibels quieter than the voice, the measure WCAG 2.2 sets for recorded speech in success criterion 1.4.7 (Level AAA)"
+        },
+        {
+          "label": "Opening",
+          "value": "The voice starts on the first frame, and no sound comes before it"
+        },
+        {
+          "label": "Level",
+          "value": "One loudness for every cut, measured across the whole video. None of the platforms we post to publishes a target"
         }
       ],
       "related": [

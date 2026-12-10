@@ -120,12 +120,36 @@
 /* Rule 07.4: a heading after a block of the section sits 48 px under it and 16 px over its own text */
 .ws-body>.ws-h3:not(:first-child),.ws-body+.ws-body>.ws-h3:first-child{margin-top:48px !important}
 /* the home page (spec 5) */
+/* Apply 2 (B01; the design director's Spec 1.1 and 1.2, the accessibility lead's R5): the reader promise under the masthead,
+   then, where the pillar row runs to more than one line (under 90em), the step line with the take-part disc in the text's
+   ink, a hairline under it. Neither is a heading. main takes no top padding on the home page: the promise makes the space */
+.ws-main.ws-main--home{padding-top:0}
+.ws-promise{margin:24px 0 16px !important}
+@container ws (min-width: 64em){.ws-promise{grid-column:1/9}}
+@container ws (min-width: 90em){.ws-promise{margin-bottom:24px !important}.ws-now-w{display:none}}
+.ws-now{display:flex;flex-wrap:wrap;align-items:center;column-gap:16px;border-bottom:1px solid var(--oa-color-border-hairline);padding-bottom:3px;margin:0 0 24px !important}
+.ws-now .tpm{display:inline-block;width:16px;height:16px;margin-right:8px;vertical-align:-2px}
+.ws-now b{font-weight:var(--oa-font-weight-bold)}
 .ws-home{row-gap:48px}
 .ws-sec{display:block;min-width:0}
-.ws-cell{position:relative;display:flex;align-items:center;min-height:88px;padding:20px}
-.ws-cell h2{display:flex;align-items:center;gap:12px;font-family:var(--oa-type-intro-font-family);font-style:var(--oa-type-intro-font-style);font-weight:var(--oa-type-intro-font-weight);font-size:1.1875rem;line-height:var(--oa-type-intro-line-height);letter-spacing:var(--oa-type-intro-letter-spacing);text-transform:var(--oa-type-intro-text-transform);font-variant-numeric:var(--oa-type-intro-font-variant-numeric);font-weight:var(--oa-font-weight-bold);color:var(--oa-color-text-primary)}
-.ws-cell h2 svg{color:var(--oa-color-text-primary)}
-.ws-cell .ar{position:absolute;width:24px;height:24px;color:var(--oa-color-text-primary);right:20px;top:calc(50% - 12px);transform:rotate(90deg)}
+/* Apply 2 (B01 and B02; the design director's Spec 1.3 and 2.3 on the accessibility lead's R3): a pillar's cell holds its
+   heading, whose link carries the 48 px icon and the word and takes the whole cell as its target; one line under the word,
+   a paragraph the link points to; and the arrow to the next pillar. The cell's content starts at its top padding, so the
+   four words share one line of sight; the word's line box is set in px, and the line starts where that box ends. Hover
+   underlines the word (Rule 17.9); focus draws Rule 17.9's ring on the cell's edge, 4 px inside it */
+.ws-cell{position:relative;display:grid;grid-template-columns:auto auto minmax(0,1fr);column-gap:12px;align-content:start;min-height:88px;padding:20px}
+.ws-cell h2{grid-column:1;grid-row:1;font-family:var(--oa-type-intro-font-family);font-style:var(--oa-type-intro-font-style);font-weight:var(--oa-type-intro-font-weight);font-size:1.1875rem;line-height:28px;letter-spacing:var(--oa-type-intro-letter-spacing);text-transform:var(--oa-type-intro-text-transform);font-variant-numeric:var(--oa-type-intro-font-variant-numeric);font-weight:var(--oa-font-weight-bold);color:var(--oa-color-text-primary)}
+.ws-cell-a{display:flex;align-items:center;gap:12px;min-height:48px;text-decoration:none}
+.ws-cell-a::after{content:"";position:absolute;inset:0}
+.ws-cell-a svg{flex:none;color:var(--oa-color-text-primary)}
+.ws-cell-a:hover span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+.ws .ws-cell-a:focus-visible{outline:none}
+.ws-cell-a:focus-visible::after{outline:var(--oa-border-width-focus-ring) solid var(--oa-color-focus-ring-on-charcoal);outline-offset:-4px}
+.ws-cell .ws-cell-l{grid-column:1/-1;grid-row:2;color:var(--oa-color-text-primary);text-wrap:balance;margin:-10px 0 0 60px}
+/* the arrow to the next pillar: straight after the word, 12 px from it, centered on the word's line box and pointing
+   down, wherever the next cell stands under this one; on the seam between two cells that stand side by side, where it
+   takes the cell's own ground on its 24 px box, so the focus ring stops clean at each side of it */
+.ws-cell .ar{grid-column:2;grid-row:1;align-self:center;width:24px;height:24px;color:var(--oa-color-text-primary);transform:rotate(90deg);pointer-events:none}
 .ws-card{padding-top:24px}
 .ws-card>*+*{margin-top:12px !important}
 .ws-card .ws-kick+*{margin-top:16px !important}
@@ -134,7 +158,7 @@
 .ws-card h3 a{--pad:max(0px, calc((var(--oa-size-target-touch) - 1lh) / 2));display:block;padding-block:var(--pad);margin-block:calc(-1 * var(--pad));text-decoration:none}
 .ws-card h3 a:hover,.ws-card h3 a:focus-visible{text-decoration:underline;text-decoration-thickness:2px}
 .ws-card .dek{font-family:var(--oa-type-body-small-font-family);font-style:var(--oa-type-body-small-font-style);font-weight:var(--oa-type-body-small-font-weight);font-size:var(--oa-type-body-small-font-size);line-height:var(--oa-type-body-small-line-height);letter-spacing:var(--oa-type-body-small-letter-spacing);text-transform:var(--oa-type-body-small-text-transform);font-variant-numeric:var(--oa-type-body-small-font-variant-numeric);text-wrap:pretty}
-.ws-card .st{font-family:var(--oa-type-body-small-font-family);font-style:var(--oa-type-body-small-font-style);font-weight:var(--oa-type-body-small-font-weight);font-size:var(--oa-type-body-small-font-size);line-height:var(--oa-type-body-small-line-height);letter-spacing:var(--oa-type-body-small-letter-spacing);text-transform:var(--oa-type-body-small-text-transform);font-variant-numeric:var(--oa-type-body-small-font-variant-numeric)}
+.ws-card .st,.ws-now,.ws-cell-l,.ws-trk-w ol{font-family:var(--oa-type-body-small-font-family);font-style:var(--oa-type-body-small-font-style);font-weight:var(--oa-type-body-small-font-weight);font-size:var(--oa-type-body-small-font-size);line-height:var(--oa-type-body-small-line-height);letter-spacing:var(--oa-type-body-small-letter-spacing);text-transform:var(--oa-type-body-small-text-transform);font-variant-numeric:var(--oa-type-body-small-font-variant-numeric)}
 .ws-card .ws-trk svg{display:block;max-width:100%;height:auto}
 /* Apply 2 (FE6-18, FE10-07): a tracker's discs and numerals grow together with the reader's text size: the drawing is as
    wide in rem as its artboard is in px at the default size, and its numerals are set in the drawing's own units */
@@ -143,23 +167,39 @@
 .ws-card .st b{font-weight:var(--oa-font-weight-bold)}
 .ws-card .dt,.ws-card .src{font-family:var(--oa-type-caption-font-family);font-style:var(--oa-type-caption-font-style);font-weight:var(--oa-type-caption-font-weight);font-size:var(--oa-type-caption-font-size);line-height:var(--oa-type-caption-line-height);letter-spacing:var(--oa-type-caption-letter-spacing);text-transform:var(--oa-type-caption-text-transform);font-variant-numeric:var(--oa-type-caption-font-variant-numeric);color:var(--oa-color-text-secondary)}
 .ws-card .dt+.src{margin-top:8px !important}
-.ws-card .go{display:inline-flex;align-items:center;min-height:var(--oa-size-target-touch);font-family:var(--oa-type-ui-font-family);font-style:var(--oa-type-ui-font-style);font-weight:var(--oa-type-ui-font-weight);font-size:var(--oa-type-ui-font-size);line-height:var(--oa-type-ui-line-height);letter-spacing:var(--oa-type-ui-letter-spacing);text-transform:var(--oa-type-ui-text-transform);font-variant-numeric:var(--oa-type-ui-font-variant-numeric);text-decoration-thickness:1px;text-underline-offset:.2em}
-.ws-card .go:hover{text-decoration-thickness:2px}
-@container ws (min-width: 48em){.ws-cell{min-height:112px;padding:32px 24px}.ws-cell h2{font-size:1.375rem}.ws-card{padding-top:32px}}
-@container ws (min-width: 64em){.ws-home{row-gap:48px}
- .ws-home>.ws-sec{grid-column:span 6}
+.ws .go{display:inline-flex;align-items:center;min-height:var(--oa-size-target-touch);font-family:var(--oa-type-ui-font-family);font-style:var(--oa-type-ui-font-style);font-weight:var(--oa-type-ui-font-weight);font-size:var(--oa-type-ui-font-size);line-height:var(--oa-type-ui-line-height);letter-spacing:var(--oa-type-ui-letter-spacing);text-transform:var(--oa-type-ui-text-transform);font-variant-numeric:var(--oa-type-ui-font-variant-numeric);text-decoration-thickness:1px;text-underline-offset:.2em}
+.ws .go:hover{text-decoration-thickness:2px}
+@container ws (min-width: 48em){.ws-cell{min-height:112px;padding:32px 24px}.ws-cell h2{font-size:1.375rem;line-height:32px}.ws-cell .ws-cell-l{margin-top:-8px}.ws-card{padding-top:32px}}
+/* Apply 2 (B02; Spec 2.6): from 64em the cards of one line share one set of rows (the cell, then the card's eight: kicker,
+   headline, dek, tracker, status, the steps in words, date line, source or link), so each part starts level with the same
+   part of its neighbors; a row no card fills takes no height. The 48 px under the cards is each section's own margin, since
+   a subgrid takes its parent's row gap. Without subgrid the cards draw as they did */
+@container ws (min-width: 64em){.ws-home{row-gap:0}
+ .ws-home>.ws-sec{grid-column:span 6;display:grid;grid-template-rows:subgrid;grid-row:span 9;margin-bottom:48px}
+ .ws-sec>.ws-card{display:grid;grid-template-rows:subgrid;grid-row:span 8;align-items:start}
+ .ws-card>.ws-kick{grid-row:1}.ws-card>h3{grid-row:2}.ws-card>.dek{grid-row:3}.ws-card>.ws-trk{grid-row:4}.ws-card>.st{grid-row:5}
+ .ws-card>.ws-trk-w{grid-row:6}.ws-card>.dt{grid-row:7}.ws-card>.src,.ws-card>.go{grid-row:8}
+ .ws-card>.go{justify-self:start}
+ .ws-card>.src{margin-top:8px !important}
  .ws-home>.ws-sec .ws-cell{margin-right:calc(var(--g) / -2)}
  .ws-home>.ws-sec:nth-child(2n) .ws-cell{margin-right:0;margin-left:calc(var(--g) / -2)}
- .ws-home>.ws-sec .ws-cell .ar{transform:none;right:calc(var(--g) / -2);z-index:1}
- .ws-home>.ws-sec:nth-child(2) .ws-cell .ar{right:24px}
- .ws-home>.ws-sec:nth-child(4) .ws-cell .ar{display:none}
+ .ws-home>.ws-sec .ws-cell .ar{position:absolute;grid-area:auto;top:calc(50% - 12px);right:calc(var(--g) / -2);transform:none;z-index:1;background:var(--oa-color-surface-charcoal)}
+ .ws-home>.ws-sec:nth-child(2) .ws-cell .ar{position:static;grid-column:2;grid-row:1;transform:rotate(90deg);background:none}
  .ws-home>.ws-atlas{grid-column:1/-1}}
 @container ws (min-width: 90em){.ws-home>.ws-sec{grid-column:span 3}
+ .ws-home>.ws-sec .ws-cell{min-height:152px}
  .ws-home>.ws-sec .ws-cell,.ws-home>.ws-sec:nth-child(2n) .ws-cell{margin-inline:calc(var(--g) / -2)}
  .ws-home>.ws-sec:first-child .ws-cell{margin-left:0}
  .ws-home>.ws-sec:nth-child(4) .ws-cell{margin-right:0}
- .ws-home>.ws-sec:nth-child(2) .ws-cell .ar{right:calc(var(--g) / -2)}}
-.ws-cell .ar.last{display:none}
+ .ws-home>.ws-sec:nth-child(2) .ws-cell .ar{position:absolute;grid-area:auto;transform:none;background:var(--oa-color-surface-charcoal)}}
+/* Apply 2 (B02; Spec 2.4, R4): a tracker's steps in words, Rule 18.8's disclosure on details and summary, with two changes
+   for a card: the row is as wide as its words and takes no rule above. Closed, the line under it sits 12 px under the
+   label's line box */
+.ws-card>.ws-trk-w{margin-top:0 !important}
+.ws-card>.ws-trk-w:not([open]){margin-bottom:-10px}
+.ws .ws-trk-w>.oa-disclosure-summary{display:inline-flex;width:auto;border-top:0;justify-content:flex-start}
+.ws .ws-trk-w ol{margin:0;padding-left:1.4em}
+.ws .ws-trk-w ol+p{margin-top:8px !important}
 /* Apply 2 (FE10-05): a drawing that sets its own color keeps it under forced colors, where its Charcoal panel is the
    system's ground; these three take the system's text color there */
 @media (forced-colors: active){.ws-cell svg,.ws-foot .sig svg{color:CanvasText}}
@@ -192,6 +232,15 @@
 .ws-open-col .ws-kick+.ws-h1{margin-top:24px !important}
 .ws-open-col .ws-h1+*{margin-top:32px !important}
 .ws-intro{font-family:var(--oa-type-intro-font-family);font-style:var(--oa-type-intro-font-style);font-weight:var(--oa-type-intro-font-weight);font-size:var(--oa-type-intro-font-size);line-height:var(--oa-type-intro-line-height);letter-spacing:var(--oa-type-intro-letter-spacing);text-transform:var(--oa-type-intro-text-transform);font-variant-numeric:var(--oa-type-intro-font-variant-numeric);text-wrap:pretty}
+/* Apply 2 (B09; Spec 6.1 and 6.2, R7): "In short", a paragraph straight after the headline with its label run in, a 2 px
+   rule on its left; under 64em it stands in the intro's place, with one link to the steps 12 px under it */
+.ws-short,.ws .ws-post{border-left:2px solid var(--oa-color-border-strong);padding-left:20px}
+.ws-short b{font-weight:var(--oa-font-weight-bold)}
+.ws-open-col>.ws-tosteps{margin-top:12px !important}
+@container ws (max-width: 63.999em){.ws-has-short>.ws-intro{display:none}}
+@container ws (min-width: 64em){.ws-tosteps{display:none}}
+/* Spec 6.5: the label over a last section's heading, under the hinge divider */
+.ws-wycd+.ws-h2{margin-top:0 !important}
 .ws-checked{font-family:var(--oa-type-caption-font-family);font-style:var(--oa-type-caption-font-style);font-weight:var(--oa-type-caption-font-weight);font-size:var(--oa-type-caption-font-size);line-height:var(--oa-type-caption-line-height);letter-spacing:var(--oa-type-caption-letter-spacing);text-transform:var(--oa-type-caption-text-transform);font-variant-numeric:var(--oa-type-caption-font-variant-numeric);color:var(--oa-color-text-secondary)}
 .ws-by{display:flex;flex-wrap:wrap;column-gap:24px;align-items:baseline;padding-top:16px;border-top:1px solid var(--oa-color-border-hairline)}
 .ws-by .nm{font-family:var(--oa-type-ui-font-family);font-style:var(--oa-type-ui-font-style);font-weight:var(--oa-type-ui-font-weight);font-size:var(--oa-type-ui-font-size);line-height:var(--oa-type-ui-line-height);letter-spacing:var(--oa-type-ui-letter-spacing);text-transform:var(--oa-type-ui-text-transform);font-variant-numeric:var(--oa-type-ui-font-variant-numeric)}
@@ -277,7 +326,7 @@
 .ws-addr{font-family:var(--oa-type-caption-font-family);font-style:var(--oa-type-caption-font-style);font-weight:var(--oa-type-caption-font-weight);font-size:var(--oa-type-caption-font-size);line-height:var(--oa-type-caption-line-height);letter-spacing:var(--oa-type-caption-letter-spacing);text-transform:var(--oa-type-caption-text-transform);font-variant-numeric:var(--oa-type-caption-font-variant-numeric);color:var(--oa-color-text-secondary);overflow-wrap:anywhere;margin-top:12px !important}
 .ws-doc{padding:24px}
 @container ws (min-width: 48em){.ws-doc{padding:32px}}
-.ws-doc .lab{font-family:var(--oa-type-label-font-family);font-style:var(--oa-type-label-font-style);font-weight:var(--oa-type-label-font-weight);font-size:var(--oa-type-label-font-size);line-height:var(--oa-type-label-line-height);letter-spacing:var(--oa-type-label-letter-spacing);text-transform:var(--oa-type-label-text-transform);font-variant-numeric:var(--oa-type-label-font-variant-numeric);color:var(--oa-color-text-secondary);margin-bottom:8px !important}
+.ws-doc .lab,.ws-wycd{font-family:var(--oa-type-label-font-family);font-style:var(--oa-type-label-font-style);font-weight:var(--oa-type-label-font-weight);font-size:var(--oa-type-label-font-size);line-height:var(--oa-type-label-line-height);letter-spacing:var(--oa-type-label-letter-spacing);text-transform:var(--oa-type-label-text-transform);font-variant-numeric:var(--oa-type-label-font-variant-numeric);color:var(--oa-color-text-secondary);margin-bottom:8px !important}
 .ws-doc .parts{font-family:var(--oa-type-body-small-font-family);font-style:var(--oa-type-body-small-font-style);font-weight:var(--oa-type-body-small-font-weight);font-size:var(--oa-type-body-small-font-size);line-height:var(--oa-type-body-small-line-height);letter-spacing:var(--oa-type-body-small-letter-spacing);text-transform:var(--oa-type-body-small-text-transform);font-variant-numeric:var(--oa-type-body-small-font-variant-numeric);color:var(--oa-color-text-primary);list-style:none;padding:0;margin:0}
 @container ws (min-width: 48em){.ws-doc .parts{display:flex;flex-wrap:wrap}.ws-doc .parts li+li::before{content:"·" / "";margin-inline:8px}}
 .ws-runin{font-weight:var(--oa-font-weight-semibold)}
@@ -693,5 +742,49 @@
     border-color: ButtonText;
   }
 }
+
+.oa-disclosure{margin: 0;padding: 0;}
+.oa-disclosure-summary{display: flex;align-items: center;justify-content: space-between;gap: var(--oa-space-100);box-sizing: border-box;width: 100%;min-height: var(--oa-size-target-touch);margin: 0;padding: var(--oa-space-100) 0;border: 0;border-top: var(--oa-border-width-hairline) solid var(--oa-color-border-hairline);background: transparent;color: var(--oa-color-text-primary);font: var(--oa-type-ui);text-align: start;overflow-wrap: anywhere;cursor: pointer;list-style: none;}
+.oa-disclosure-summary::-webkit-details-marker{display: none;}
+.oa-disclosure-label{min-width: 0;}
+.oa-disclosure-summary:hover .oa-disclosure-label{text-decoration: underline;text-decoration-thickness: var(--oa-border-width-underline);text-underline-offset: .2em;}
+.oa-disclosure-summary:focus-visible{outline: var(--oa-border-width-focus-ring) solid var(--oa-color-focus-ring);outline-offset: var(--oa-border-focus-offset);}
+.oa-disclosure-chevron{display: block;flex: none;width: var(--oa-size-icon-medium);height: var(--oa-size-icon-medium);transition: transform var(--oa-motion-duration-standard) var(--oa-motion-easing-standard);}
+.oa-disclosure[open] > .oa-disclosure-summary .oa-disclosure-chevron{transform: rotate(180deg);}
+.oa-disclosure-body{padding: 0 0 var(--oa-space-200);}
+.oa-disclosure-body[hidden]{display: none;}
+.oa-disclosure-body p{margin: 0;max-width: var(--oa-layout-measure-body-max);font: var(--oa-type-body-small);}
+.oa-disclosure-body p + p{margin-top: var(--oa-space-100);}
+@media (forced-colors: active){.oa-disclosure-summary{border-color: CanvasText;}}
+.oa-download-row{margin: 0 0 var(--oa-space-100);}
+.oa-download{display: inline-flex;align-items: center;gap: var(--oa-space-100);box-sizing: border-box;max-width: 100%;min-height: var(--oa-size-target-touch);padding: var(--oa-space-100) var(--oa-space-200) var(--oa-space-100) var(--oa-space-150);border: var(--oa-border-width-hairline) solid var(--oa-component-button-primary-fill);background: var(--oa-component-button-primary-fill);color: var(--oa-component-button-primary-label);font: var(--oa-type-ui);text-decoration: none;overflow-wrap: anywhere;}
+.oa-download-label{min-width: 0;}
+.oa-download-icon{display: block;flex: none;width: var(--oa-size-icon-medium);height: var(--oa-size-icon-medium);}
+.oa-download[href]:hover{background: var(--oa-component-button-primary-fill-hover);border-color: var(--oa-component-button-primary-fill-hover);text-decoration: underline;text-decoration-thickness: var(--oa-border-width-underline);text-underline-offset: .2em;}
+.oa-download:focus-visible{outline: var(--oa-border-width-focus-ring) solid var(--oa-color-focus-ring);outline-offset: var(--oa-border-focus-offset);}
+.oa-download[aria-disabled="true"]{background: transparent;border-style: dashed;border-color: var(--oa-component-button-disabled-edge);color: var(--oa-component-button-disabled-label);cursor: not-allowed;}
+@media (forced-colors: active){.oa-download{border-color: LinkText;}
+.oa-download[aria-disabled="true"]{border-color: GrayText;color: GrayText;}}
+.oa-copy{font: var(--oa-type-body);color: var(--oa-color-text-primary);}
+.oa-copy [data-icon]{fill: none;stroke: currentColor;stroke-width: var(--oa-component-icon-utility-line-medium);stroke-linecap: round;stroke-linejoin: round;}
+.oa-copy [data-icon][width="16"]{stroke-width: var(--oa-component-icon-utility-line-small);}
+.oa-copy-button{display: inline-flex;align-items: center;gap: var(--oa-space-100);box-sizing: border-box;min-height: var(--oa-size-target-touch);min-width: var(--oa-size-target-touch);margin: 0;padding:var(--oa-space-100) calc(var(--oa-space-200) + 1px) var(--oa-space-100)calc(var(--oa-space-150) + 1px);border: var(--oa-border-width-hairline) solid var(--oa-color-border-strong);border-radius: var(--oa-radius-none);background: transparent;color: var(--oa-color-text-primary);font: var(--oa-type-ui);cursor: pointer;}
+.oa-copy-button:hover{border-width: var(--oa-border-width-rule);padding:calc(var(--oa-space-100) - 1px) var(--oa-space-200) calc(var(--oa-space-100) - 1px)var(--oa-space-150);}
+.oa-copy-button:focus-visible{outline: var(--oa-border-width-focus-ring) solid var(--oa-color-focus-ring);outline-offset: var(--oa-border-focus-offset);}
+.oa-copy-icon{display: block;flex: none;width: var(--oa-size-icon-medium);height: var(--oa-size-icon-medium);}
+.oa-copy-vh{position: absolute;width: 1px;height: 1px;overflow: hidden;clip-path: inset(50%);white-space: nowrap;}
+@media (forced-colors: active){.oa-copy-button{border-color: ButtonText;}}
+
+/* Apply 2 (B09; the design director's Spec 6.3): the calendar download under an ask's address, drawn quiet on its panel,
+   so the red ask stays the panel's one filled control: no fill and no edge, its words in the panel's ink, underlined */
+.ws .oa-download-row{margin:8px 0 0}
+.ws .oa-download,.ws .oa-download[href]:hover{background:transparent;border-color:transparent;padding-inline:0;color:var(--oa-color-text-primary);text-decoration:none}
+.ws .oa-download-label{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.ws .oa-download:hover .oa-download-label{text-decoration-thickness:2px}
+/* Spec 6.4: the mailing address on its own lines, set apart from the running text by the rule "In short" takes, with
+   Rule 18.13's button 12 px under it */
+.ws .ws-mailbox{margin-top:16px;max-width:var(--oa-layout-measure-body-ideal)}
+.ws .ws-post{margin:0 0 12px !important}
+.ws .ws-mailbox+.ws-p{margin-top:16px !important}
 
 .ws .mk{display:block;overflow:visible;flex:none}.ws .mk .fi{fill:var(--ink)}.ws .mk .fs{fill:var(--sub)}.ws .mk .fb{fill:var(--bg)}.ws .mk .ft{fill:var(--txt2)}.ws .mk .fr{fill:var(--red)}.ws .mk .si{stroke:var(--ink)}.ws .mk .ss{stroke:var(--sub)}.ws .mk .sk{stroke:var(--key)}.ws .mk line,.ws .mk .nf{fill:none}.ws .mk text{font-family:var(--oa-font-family-reading);font-weight:700;font-variant-numeric:tabular-nums;text-anchor:middle}.ws .mk text:not([font-size]){font-size:0.8125rem}.ws .mk text.tl{font-weight:600}.ws .mk text.halo{paint-order:stroke;stroke:var(--bg);stroke-width:var(--oa-component-mark-halo);stroke-linejoin:round}.ws .mk .rn{stroke-width:var(--oa-component-mark-ring-now)}.ws .mk .ra{stroke-width:var(--oa-component-mark-ring-ahead)}.ws .mk .sl{stroke-width:var(--oa-component-mark-slash)}.ws .mk .lr{height:var(--oa-component-mark-line-reached)}.ws .mk .la{height:var(--oa-component-mark-line-ahead)}.ws .mk .td{r:calc(var(--oa-component-mark-take-part-disc) / 2)}.ws .mk .tk{stroke-width:var(--oa-component-mark-take-part-keyline)}.ws .mk .tc{r:calc(var(--oa-component-mark-take-part-disc) / 2 + var(--oa-component-mark-take-part-cut))}.ws .mk .tk{r:calc(var(--oa-component-mark-take-part-disc) / 2 - var(--oa-component-mark-take-part-keyline) / 2)}.ws-trk,.ws-steps{--ink:var(--oa-color-graphic-essential);--sub:var(--oa-color-graphic-subtle);--bg:var(--oa-color-surface);--txt:var(--oa-color-text-primary);--txt2:var(--oa-color-text-secondary);--red:var(--oa-color-palette-pillar-red);--key:var(--oa-component-button-ask-keyline-on-newsprint)}

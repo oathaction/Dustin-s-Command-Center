@@ -219,7 +219,7 @@
       "id": "20.3",
       "title": "Close every page with the same footer: the parts, help in one place, and the lockmark with the tagline.",
       "rule": [
-        "Every page ends with the same footer. Four lists name the site again: our work by pillar, the atlas, Oath & Action, and Help, whose one link, Contact us, opens our contact page. Help keeps its place in that order on every page, the atlas’s pages included.",
+        "Every page ends with the same footer. Four lists name the site again: our work by pillar, the atlas, Oath & Action, and Help, whose one link, Contact us, opens our contact page. Help keeps its place in that order on every page, the atlas’s pages included. From 64em a fifth group, Theme, holds the theme switch.",
         "Under the lists, a Charcoal strip closes the page with the lockmark at 24 px and the tagline on one line, and the web address after them."
       ],
       "tokens": [
@@ -257,11 +257,15 @@
         },
         {
           "label": "Lists",
-          "value": "Four groups, each a heading in the label style and links in the small body style on 44 px rows; four across from 48em, two by two on phones"
+          "value": "Four lists, each a heading in the label style and links in the small body style on 44 px rows; two by two on phones, four across from 48em, and five across from 64em, with the Theme group"
         },
         {
           "label": "Help",
           "value": "The fourth group, with Contact us its first link, on every page"
+        },
+        {
+          "label": "Theme",
+          "value": "The fifth group, from 64em: the theme switch under its legend, which is drawn as the other groups’ headings (Rule 18.4); under 64em the menu holds the switch"
         },
         {
           "label": "Lockmark row",
@@ -448,7 +452,7 @@
       "id": "20.6",
       "title": "Open the home page on one piece for each pillar, with the step a reader can take now.",
       "rule": [
-        "The home page opens on the pillar row, with one piece under each pillar: an explainer, a tracker, a guide and a step a reader can take now. Each piece is a card with its kicker, headline, a few lines and its date, in an “As of” line or in its source line. The Act card carries the take-part mark on its step and the view’s one red.",
+        "The home page opens on the reader promise, word for word, then the pillar row, with one piece under each pillar: an explainer, a tracker, a guide and a step a reader can take now. Each piece is a card with its kicker, headline, a few lines and its date, in an “As of” line or in its source line. The Act card carries the take-part mark on its step and the view’s one red.",
         "Below them, the atlas’s section opens on its title bar, then lists the everyday questions it answers beside a chart and its source line."
       ],
       "tokens": [
@@ -469,7 +473,7 @@
       },
       "correct": {
         "specimen": "s-20-6-correct",
-        "caption": "The home page at 1440, 1024, 390 and 360 px in the light theme, and at 1440 and 390 px in the dark theme. At 1024 px the pillar row breaks after Track, two pillars to a line, as Rule 09.1 sets it."
+        "caption": "The home page at 1440, 1024, 390 and 360 px in the light theme, and at 1440 and 390 px in the dark theme. At 1024 px the pillar row breaks after Track, two pillars to a line, as Rule 09.1 sets it, and the step line under the promise says what a reader can do now."
       },
       "failure": {
         "specimen": "s-20-6-failure",
@@ -477,20 +481,28 @@
       },
       "specs": [
         {
+          "label": "Reader promise",
+          "value": "Under the masthead, word for word, in the intro style, above the pillar row (Rule 02.23)"
+        },
+        {
           "label": "Pillar row",
-          "value": "Each pillar section opens with its cell: Charcoal, the 48 px pillar icon in one color, its word in the intro style, bold, and an arrow to the next; at 1440 px the four cells meet as one band, at 1024 px two to a line, and on phones one at the top of each section"
+          "value": "Each pillar section opens with its cell: Charcoal, the 48 px pillar icon in one color, its word in the intro style, bold, as a link to its part with the whole cell as its target, one line under the word in the small style that says what the pillar gives a reader, and an arrow to the next; at 1440 px the four cells meet as one band, at 1024 px two to a line, and on phones one at the top of each section"
         },
         {
           "label": "Cards",
-          "value": "309 px wide at 1440, 460 at 1024, 350 at 390 and 328 at 360: kicker, headline in the H3 style, a few lines in the small body style, and the date or “As of” line"
+          "value": "309 px wide at 1440, 460 at 1024, 350 at 390 and 328 at 360: kicker, headline in the H3 style, a few lines in the small body style, the date or “As of” line and, where the card cites a record, a short source line (Rule 23.2), with the full source on the piece’s own page; the four cards share one set of rows"
         },
         {
           "label": "Trackers",
-          "value": "Six circles at 24 px, 60 px apart, 57 px on the 309 px card; steps drawn only from the record"
+          "value": "Six circles at 24 px, 60 px apart, 57 px on the 309 px card; steps drawn only from the record; under each status line, a disclosure, “The six steps in words” (Rule 18.8)"
         },
         {
           "label": "The step",
           "value": "The take-part mark on step 3 of the rule, “You can take part now.” in bold, the deadline and a text link at least 44 px tall"
+        },
+        {
+          "label": "Step line",
+          "value": "Where the pillar row runs to more than one line, under the promise: the take-part mark in the text’s ink, “You can take part now.”, the deadline and the link “How to send a comment”, 44 px tall. The Act card keeps the view’s one red"
         },
         {
           "label": "The atlas",
@@ -532,7 +544,7 @@
       "title": "Build an article from its question to its step, with the chart whole in its column.",
       "rule": [
         "An article opens with the compact pillar row, its kicker and a headline that answers the reader’s question, then an intro of two or three sentences and the byline. Its body runs at the reading measure, and a chart keeps all its parts, its source line and its table in the body’s column.",
-        "The last section ends on a step the reader can take, and the last word carries ampersand B."
+        "The hinge divider opens the last section, which ends on a step the reader can take, and the last word carries ampersand B."
       ],
       "tokens": [
         "oa.type.title",
@@ -583,6 +595,10 @@
           "value": "S86, the count of governments by type, whole, six of 12 columns at 1440, each frame carrying only the drawing its width shows"
         },
         {
+          "label": "Hinge divider",
+          "value": "Before the last section (Rule 04.4), with “What you can do” as its label"
+        },
+        {
           "label": "Ending",
           "value": "The step on a Charcoal box, across the content width from 64em with its words in the body’s columns: a link to another site with its mark, and B after the last word"
         },
@@ -620,7 +636,7 @@
       "title": "Build an Act page as a process piece that names who decides and by when, with one way to take part in red.",
       "rule": [
         "An Act page opens on the step and its date: what the agency proposes, who decides and when comments close, with the rule’s steps beside the opening and the ask under the step that is open. It quotes the agency’s own summary, sets out what the record shows, from the request for the change to the concerns the law guards and the agency’s own findings, at the length the record holds, and takes no side.",
-        "After the hinge divider it lists how to comment, online and by mail, what becomes public and how to read other comments, and gives the ask again. The ask is a red link to the comment page that names the action and the place, with the docket number beside it, and the page says the day we checked its facts."
+        "After the hinge divider it says who may comment, what to write, where to send it, online and by mail, what becomes public and what happens after comments close, then how to read other comments, and gives the ask again. The ask is a red link to the comment page that names the action and the place, with the docket number beside it, and the page says the day we checked its facts."
       ],
       "tokens": [
         "oa.type.section",
@@ -648,7 +664,7 @@
       "specs": [
         {
           "label": "Opening",
-          "value": "The 24 px pillar row with Act current, the kicker “Act · How to take part” alone, the headline in the section style, the intro and “As of November 21, 2026”"
+          "value": "The 24 px pillar row with Act current, the kicker “Act · How to take part” alone, the headline in the section style, the intro and “As of November 21, 2026”; under 64em, “In short” stands in the intro’s place, with the link “How to send a comment” under the “As of” line"
         },
         {
           "label": "Status panel",
@@ -671,12 +687,24 @@
           "value": "Before the steps to comment (Rule 04.4)"
         },
         {
+          "label": "How",
+          "value": "Who may take part, what to bring or write, where to send or take it, what happens next"
+        },
+        {
           "label": "The ask",
           "value": "A link that names the action and the place, “Comment at Regulations.gov”, on one line where its panel gives it 304 px and in two phrases where it does not, as on phones, White on Pillar Red in the ask style, 48 px tall at least, with the mark for another site and “(another site)” for screen readers; on Charcoal, so it needs no keyline; the docket number in the panel’s label above it"
         },
         {
           "label": "The address",
           "value": "Printed in full under each ask, so a reader can copy it or read it on paper"
+        },
+        {
+          "label": "Calendar file",
+          "value": "Under each ask’s address, a download named as Rule 18.14 sets it, with the deadline’s day, hour and time zone and the comment address in its notes"
+        },
+        {
+          "label": "Mailing address",
+          "value": "An address block on its own lines, with the button “Copy the address” (Rule 18.13)"
         },
         {
           "label": "Red",
@@ -987,6 +1015,7 @@
     "Source: U.S. Census Bureau, Individual State Descriptions: 2022 Census of Governments, report G22-CG-ISD, April 30, 2024, and the Census of Governments glossary, retrieved November 21, 2026. Behind the article.",
     "Source: U.S. Census Bureau, 2022 Census of Governments: Organization, tables CG2200ORG01 and CG2200ORG02, released August 24, 2023, United States. Retrieved November 12, 2026. School districts run by a state, county, city or township count with that government. The article’s counts.",
     "Source: Office of the Clerk, U.S. House of Representatives, roll call 280, July 22, 2026; U.S. Senate, roll call vote 253, September 30, 2026; H.R. 7008, United States Congress. Retrieved November 11, 2026. The Senate vote was on ending debate on taking up the bill and needed 60 votes. The home page’s tracker.",
+    "Source for the tracker’s notes: Committee on House Administration, H. Rept. 119-479, February 3, 2026; U.S. House of Representatives, H. Res. 1438, 119th Congress, section 8; Committee on Rules, H. Rept. 119-755, July 20, 2026, and Rules Committee Print 119-38, July 17, 2026. Retrieved December 10, 2026.",
     "Source: Oath & Action’s systems atlas, Who Do They Answer To?, everyday answer “Electric and utility bills”, decision makers, as of October 15, 2026, United States. Snapshot of October 15, 2026. Roles as the atlas states them. The home page’s guide.",
     "Source: the platform rows for our website in our platform specifications, checked November 21, 2026: the share preview at 1200 by 630 px, the favicons and the app icons. Behind Rules 20.10 and 20.11."
   ]

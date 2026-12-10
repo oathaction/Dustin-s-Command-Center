@@ -741,8 +741,12 @@ ${r.head_links || ''}
             }
             if (wv.w === 1440) {
               const other = t === 'light' ? 'dark' : 'light';
-              // Apply 2 (B02 with DR-480): from 64em the switch stands in the footer
-              await p.click(`.oa-site-switch-foot .oa-theme-input[value="${other}"]`, { force: true });
+              // Apply 2 (B02 with DR-480): from 64em the switch stands in the footer, a page's length below the window. A
+              // press sent while the page is still settling after the scroll can miss it (seen once in six builds of A06,
+              // under load), so the check waits for the root to take the choice and presses once more if it has not
+              const press = async () => { await p.click(`.oa-site-switch-foot .oa-theme-input[value="${other}"]`, { force: true });
+                return p.waitForFunction((x) => document.documentElement.getAttribute('data-oa-theme') === x, other, { timeout: 1500 }).then(() => true, () => false); };
+              if (!(await press())) await press();
               await p.reload({ waitUntil: 'load' });
               f.checks.theme_after_reload = { chose: other, root: await p.evaluate(() => document.documentElement.getAttribute('data-oa-theme')), stored: await p.evaluate(() => { try { return localStorage.getItem('oa-theme'); } catch (e) { return 'unreadable'; } }),
                 checked: await p.evaluate(() => [...document.querySelectorAll('.oa-theme-input:checked')].map((x) => x.value)) };

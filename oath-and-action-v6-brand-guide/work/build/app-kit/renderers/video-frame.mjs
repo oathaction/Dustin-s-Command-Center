@@ -866,6 +866,48 @@ export function cues_of(text, n) {
   if (cur.length) cues.push(cur.join(' '));
   return cues;
 }
+// Apply 2, B32 (FE7-02, FE10-09; Rule 16.11's row "Pace", the research lead's F5 and the main session's ruling of December
+// 10, 2026): the words a voice says for a run of script. A plain word is one. A numeral counts as the words a voice says,
+// a hyphened number one word: "47.7" is forty-seven point seven (3), "2024" twenty twenty-four (2), "1.0" one point zero
+// (3), "12,353" twelve thousand three hundred fifty-three (5), "A-1" A one (2), "Regulations.gov" Regulations dot gov (3),
+// "USBC-2026-0760" U S B C twenty twenty-six zero seven six zero (10); "%" and "$" each add their word. The same count,
+// in Python, is check-dimensions.py's spoken_words(); the two are tested on one list of cases.
+const int_words = (v) => (v < 100 ? 1 : v < 1000 ? 2 + (v % 100 ? 1 : 0) : v < 1e6 ? int_words(Math.floor(v / 1000)) + 1 + (v % 1000 ? int_words(v % 1000) : 0)
+  : int_words(Math.floor(v / 1e6)) + 1 + (v % 1e6 ? int_words(v % 1e6) : 0));
+function number_words(part) {
+  const [int, dec] = part.replace(/,/g, '').split('.');
+  if (dec === undefined && /^0\d+$/.test(int)) return int.length;                    // a leading zero: digit by digit
+  const v = parseInt(int, 10);
+  if (dec === undefined && !part.includes(',') && int.length === 4 && v >= 1100 && v <= 2099) {   // a year, said in two halves
+    const yy = v % 100;
+    return v % 1000 === 0 || yy === 0 ? 2 : yy < 10 ? 3 : 2;
+  }
+  return int_words(v) + (dec !== undefined ? 1 + dec.length : 0);                   // "point" and each digit after it
+}
+export function spoken_words(text) {
+  let n = 0;
+  for (const raw of String(text).split(/\s+/)) {
+    let t = raw.replace(/^[“"‘'(\[]+/, '').replace(/[”"’')\],.?:;!]+$/, '');
+    if (!t) continue;
+    if (!/\d/.test(t)) { n += /^[A-Za-z][\w-]*(\.[A-Za-z]{2,})+$/.test(t) ? 2 * t.split('.').length - 1 : 1; continue; }
+    if (t.startsWith('$')) { n += 1; t = t.slice(1); }
+    if (t.endsWith('%')) { n += 1; t = t.slice(0, -1); }
+    const code = /[A-Za-z]/.test(t) && /-/.test(t);                                  // letters and figures joined by hyphens: a code
+    for (const part of t.split(/[-–/]/)) {
+      if (!part) continue;
+      if (/^[A-Za-z]+$/.test(part)) n += code && part.length > 1 && part === part.toUpperCase() ? part.length : 1;
+      else if (/^\d[\d,]*(\.\d+)?$/.test(part)) n += number_words(part);
+      else n += 1;
+    }
+  }
+  return n;
+}
+// Rule 16.11's pace, where a content file names none: 160 words a minute or fewer across the video (the low end of the
+// BBC Subtitle Guidelines' 160 to 180), and 0.3 seconds on screen for each spoken word
+export const PACE = { words_a_minute: 160, seconds_a_word: 0.3 };
+// a cue's spoken words: its text without the speaker's name a caption sets before the first words
+const cue_spoken = (c, who) => spoken_words(cue_text(c).replace(who ? new RegExp(`^${rx(who)}:\\s*`) : /^$/, ''));
+
 // a cue's own lines where the editor breaks it at a phrase (a lines list, or a line break in its text), else its text
 // broken at n characters; and its words as one run, for the timing and the transcript (the editor's request, chat 14)
 export const cue_lines = (c, n) => (Array.isArray(c.lines) && c.lines.length ? c.lines : /\n/.test(c.text || '') ? String(c.text).split(/\n/).map((x) => x.trim()).filter(Boolean) : wrap_chars(c.text, n));
@@ -1207,6 +1249,9 @@ async function dd4_files({ r, spec, o, manifest, stem, facts, tokens, browser, f
   // Apply 2, B32 (FE7-07): each cut's list, the one list for both where the words give the wide cut none of its own
   const lists = r.cue_lists || { vertical: cues, landscape: cues };
   const own = lists.landscape !== lists.vertical;
+  // EM-TODO-PACE: until A38's trimmed script is in chapter 23's words, the pace is read only where a content file names
+  // it (pace: {} takes Rule 16.11's figures); then it is read for every video unless a content file says pace: false
+  const pace = spec.pace ? { ...PACE, ...spec.pace } : null;
   // AL-57's checks on each list itself
   for (const [cut, list] of own ? Object.entries(lists) : [[null, cues]]) {
     const who = cut ? `the ${cut} cut’s ` : '';
@@ -1218,6 +1263,18 @@ async function dd4_files({ r, spec, o, manifest, stem, facts, tokens, browser, f
       for (const [cut2, c2] of Object.entries(spec.captions)) { if (cut && cut2 !== cut) continue; const ls = cue_lines(c, c2.chars); if (ls.length > 2 || ls.some((x) => x.length > c2.chars)) faults.push(`${who}cue ${i + 1} does not set in two lines of ${c2.chars} characters for the ${cut2} cut (AL-57)`); }
       if (i && c.start < list[i - 1].end - 1e-6) faults.push(`${who}cue ${i + 1} overlaps cue ${i}`);
     });
+    // Apply 2, B32 (Rule 16.11's row "Pace"): the script's spoken words a minute across the video, and each cue's time
+    // on screen for its spoken words; the speaker's name in a caption is not spoken
+    let speaker = null, total = 0;
+    if (pace) list.forEach((c, i) => {
+      speaker = c.speaker || speaker;
+      const w = cue_spoken(c, speaker), d = c.end - c.start;
+      total += w;
+      if (d < pace.seconds_a_word * w - 1e-6) faults.push(`${who}cue ${i + 1} holds ${w} spoken words for ${d.toFixed(2)} s, under the ${(pace.seconds_a_word * w).toFixed(1)} s that ${pace.seconds_a_word} s a word asks (Rule 16.11)`);
+    });
+    const len = list.length ? list[list.length - 1].end : 0, wpm = len ? total / len * 60 : 0;
+    if (pace) (facts.pace = facts.pace || {})[cut || 'both'] = { spoken_words: total, seconds: len, words_a_minute: +wpm.toFixed(1), limit: pace.words_a_minute, seconds_a_word: pace.seconds_a_word };
+    if (pace && wpm > pace.words_a_minute + 1e-6) faults.push(`${who}script runs ${total} spoken words in ${len} s, ${wpm.toFixed(1)} words a minute, over ${pace.words_a_minute} (Rule 16.11)`);
   }
   // one video takes one script: both lists hold the same words in the same order, and end together
   if (own) {
@@ -1253,7 +1310,7 @@ async function dd4_files({ r, spec, o, manifest, stem, facts, tokens, browser, f
     for (const [ext, text] of [['vtt', vtt], ['srt', srt]]) {
       const file = stem(c.name) + '.' + ext;
       fs.writeFileSync(path.join(o.exports, file), text);
-      manifest.files.push({ file, spec: spec.id, platform: row[ori], format: ext, chars: c.chars, cues: lists[ori].length, pair: stem(c.name) + (ext === 'vtt' ? '.srt' : '.vtt'),
+      manifest.files.push({ file, spec: spec.id, platform: row[ori], format: ext, chars: c.chars, cues: lists[ori].length, ...(pace ? { pace } : {}), pair: stem(c.name) + (ext === 'vtt' ? '.srt' : '.vtt'),
         note: (ori === 'landscape' ? 'closed captions for the landscape cut (YouTube, LinkedIn)' : 'closed captions for the vertical cut (YouTube Shorts where Studio takes a file, LinkedIn); TikTok and Reels take the app’s own captions, corrected (AL-56)') + `. ${ill}` });
     }
   }

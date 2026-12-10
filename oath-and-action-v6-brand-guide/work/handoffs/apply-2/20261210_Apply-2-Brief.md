@@ -73,6 +73,8 @@ Dustin's answers for this chat:
 | `work/build/scripts/phase-4/phase4_ch20_build.py`; `work/build/scripts/phase-4/closing_checks.cjs` | EW | |
 | `work/build/guide/code/c-18-masthead.*`, `c-18-theme-switch.*` | EW | |
 | `work/build/scripts/phase-2/stage_c_ch18_build.py` | EW first (Rules 18.4 and 18.15) | EA (the ID chip, Rule 18.21) |
+| `work/build/scripts/phase-2/stage_c_ch18_anatomy_build.py` (Rule 18.4's "Its place" row alone; added at 16:44 UTC) | EW | |
+| `work/build/scripts/phase-4/phase4_ch24_words.py` (the reader's words alone, in the B38 turn; added at 16:44 UTC) | EA | |
 | `work/build/app-kit/renderers/atlas-page.mjs`; specs a11 to a20; `work/build/app-kit/tools/atlas_*.py`; `work/build/scripts/phase-4/phase4_ch21_build.py` | EA | |
 | `work/build/guide/code/c-18-loop-stepper.*`, `c-18-id-chip.*`, `c-24-report-reader.*`, `c-18-report-reader.*`; `work/build/scripts/phase-4/phase4_ch24_build.py` (the reader alone); `stage_c_ch26_build.py` (A1-EC-6 alone) | EA | |
 | `work/build/app-kit/renderers/social.mjs`, `social-post.mjs`, `document.mjs`, `substack.mjs`, `email.mjs`, `share-image.mjs`, `kit-frame.mjs`; `work/build/app-kit/lib.mjs`; specs a22 to a37, a39 to a43 | ES | another engineer asks under Requests for a change to `lib.mjs` or `kit-frame.mjs` |

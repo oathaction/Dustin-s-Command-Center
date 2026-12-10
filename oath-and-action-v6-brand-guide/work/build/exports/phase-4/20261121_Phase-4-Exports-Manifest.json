@@ -1,5 +1,5 @@
 {
- "written": "2026-12-10T16:36:03.563Z",
+ "written": "2026-12-10T16:38:14.001Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "specs": "work/research/20261121_Platform-Specifications.json",
  "files": [
@@ -109,7 +109,7 @@
    "platform": "website.page_1440",
    "format": "png",
    "theme": "light",
-   "size": "1,440 by 3,145 px"
+   "size": "1,440 by 3,146 px"
   },
   {
    "file": "20261121_Web-Home-Page-1440-Dark.png",
@@ -117,7 +117,7 @@
    "platform": "website.page_1440",
    "format": "png",
    "theme": "dark",
-   "size": "1,440 by 3,145 px"
+   "size": "1,440 by 3,146 px"
   },
   {
    "file": "20261121_Web-Home-Page-1024-Light.png",
@@ -125,7 +125,7 @@
    "platform": "website.page_1024",
    "format": "png",
    "theme": "light",
-   "size": "1,024 by 3,708 px"
+   "size": "1,024 by 3,827 px"
   },
   {
    "file": "20261121_Web-Home-Page-390-Light.png",
@@ -133,7 +133,7 @@
    "platform": "website.page_390",
    "format": "png",
    "theme": "light",
-   "size": "390 by 5,633 px"
+   "size": "390 by 5,810 px"
   },
   {
    "file": "20261121_Web-Home-Page-390-Dark.png",
@@ -141,7 +141,7 @@
    "platform": "website.page_390",
    "format": "png",
    "theme": "dark",
-   "size": "390 by 5,633 px"
+   "size": "390 by 5,810 px"
   },
   {
    "file": "20261121_Web-Home-Page-360-Light.png",
@@ -149,7 +149,7 @@
    "platform": "website.page_360",
    "format": "png",
    "theme": "light",
-   "size": "360 by 5,803 px"
+   "size": "360 by 5,980 px"
   },
   {
    "file": "20261121_Web-Article-Page-Special-Districts.html",
@@ -166,7 +166,7 @@
    "platform": "website.page_1440",
    "format": "png",
    "theme": "light",
-   "size": "1,440 by 3,575 px"
+   "size": "1,440 by 3,727 px"
   },
   {
    "file": "20261121_Web-Article-Page-Special-Districts-1440-Dark.png",
@@ -174,7 +174,7 @@
    "platform": "website.page_1440",
    "format": "png",
    "theme": "dark",
-   "size": "1,440 by 3,575 px"
+   "size": "1,440 by 3,727 px"
   },
   {
    "file": "20261121_Web-Article-Page-Special-Districts-1024-Light.png",
@@ -182,7 +182,7 @@
    "platform": "website.page_1024",
    "format": "png",
    "theme": "light",
-   "size": "1,024 by 3,647 px"
+   "size": "1,024 by 3,800 px"
   },
   {
    "file": "20261121_Web-Article-Page-Special-Districts-390-Light.png",
@@ -190,7 +190,7 @@
    "platform": "website.page_390",
    "format": "png",
    "theme": "light",
-   "size": "390 by 4,940 px"
+   "size": "390 by 5,147 px"
   },
   {
    "file": "20261121_Web-Article-Page-Special-Districts-390-Dark.png",
@@ -198,7 +198,7 @@
    "platform": "website.page_390",
    "format": "png",
    "theme": "dark",
-   "size": "390 by 4,940 px"
+   "size": "390 by 5,147 px"
   },
   {
    "file": "20261121_Web-Article-Page-Special-Districts-360-Light.png",
@@ -206,7 +206,7 @@
    "platform": "website.page_360",
    "format": "png",
    "theme": "light",
-   "size": "360 by 5,065 px"
+   "size": "360 by 5,272 px"
   },
   {
    "file": "20261121_Web-Act-Page-Comment-On-A-Proposed-Rule.html",
@@ -218,12 +218,20 @@
    "note": "the working page; every width and theme is captured from it"
   },
   {
+   "file": "20261210_Web-Act-Page-Comment-Deadline.ics",
+   "spec": "A08",
+   "platform": "website.page_1440",
+   "format": "ics",
+   "size": "1 KB",
+   "note": "the comment deadline as a calendar file; the Act page links it under each ask"
+  },
+  {
    "file": "20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1440-Light.png",
    "spec": "A08",
    "platform": "website.page_1440",
    "format": "png",
    "theme": "light",
-   "size": "1,440 by 6,727 px"
+   "size": "1,440 by 7,897 px"
   },
   {
    "file": "20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1440-Dark.png",
@@ -231,7 +239,7 @@
    "platform": "website.page_1440",
    "format": "png",
    "theme": "dark",
-   "size": "1,440 by 6,727 px"
+   "size": "1,440 by 7,897 px"
   },
   {
    "file": "20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1024-Light.png",
@@ -239,7 +247,7 @@
    "platform": "website.page_1024",
    "format": "png",
    "theme": "light",
-   "size": "1,024 by 6,696 px"
+   "size": "1,024 by 7,843 px"
   },
   {
    "file": "20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-390-Light.png",
@@ -247,7 +255,7 @@
    "platform": "website.page_390",
    "format": "png",
    "theme": "light",
-   "size": "390 by 9,579 px"
+   "size": "390 by 11,063 px"
   },
   {
    "file": "20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-390-Dark.png",
@@ -255,7 +263,7 @@
    "platform": "website.page_390",
    "format": "png",
    "theme": "dark",
-   "size": "390 by 9,579 px"
+   "size": "390 by 11,063 px"
   },
   {
    "file": "20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-360-Light.png",
@@ -263,7 +271,7 @@
    "platform": "website.page_360",
    "format": "png",
    "theme": "light",
-   "size": "360 by 9,858 px"
+   "size": "360 by 11,505 px"
   },
   {
    "file": "20261121_Web-Share-Preview-Special-Districts-1200x630.png",

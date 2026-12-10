@@ -3,7 +3,7 @@
  "type": "atlas-page",
  "title": "Loops | Who Do They Answer To? | Oath & Action",
  "css": "atlas-page.css",
- "written": "2026-12-10T16:35:38.913Z",
+ "written": "2026-12-10T16:42:04.728Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "words": [
   {
@@ -269,11 +269,11 @@
   "work/boards/phase-2/atlas-editorial/shared/20261105_Atlas-Editorial-Data.json": "e8e36a9fbe6100c3a88bfaad14038a2f8797ef5de0e864b465eb1ba538a2f74c",
   "work/boards/phase-2/maps/20261028_Maps-Model-Data.json": "dbbe26c447ef55eda25ca013b34294a6171f6c453ef7a280fb73df8a5e4ce1fc",
   "work/build/app-kit/lib.mjs": "ce01ccbefe60d0f08e74b396badb2e1d447b61cdf7bebcccf94f12072e0ff4f8",
-  "work/build/app-kit/oa-app.mjs": "7c4d9fb4f1ebd7e42248664809b0ee763b88b59e02dfd91f5c0c9d489b62ef32",
-  "work/build/app-kit/renderers/atlas-page.mjs": "60374249c8bfffcae930bdc038b21cf6f2974749ed775adaaf7213b5881291c7",
+  "work/build/app-kit/oa-app.mjs": "c407e8b067a7c3806bffd6e38835e4d6ea69c2cd219d483175c9ce4099ca0bf5",
+  "work/build/app-kit/renderers/atlas-page.mjs": "9d4078c43749cfe8a6f00999e992c72ec7679fa17fe267490912b652ebfc2d5d",
   "work/build/app-kit/renderers/site-parts.mjs": "f5cf7879f60e04a28498473f3a2c7f65000d44d06691d7a88e162191e28943e6",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
-  "work/build/app-kit/renderers/web-site.mjs": "a4072abfd5c9de7f9a53e857a8a3e5e057a7fce536f7aabbf6e5c661026d77ab",
+  "work/build/app-kit/renderers/web-site.mjs": "07de68f78c9db0830df4e03a625a49cb6460131a385a23f7267dad849290f7fd",
   "work/build/app-kit/specs/a15-atlas-loop-index.json": "8de742ad4959b0b4880100ba774595d10f486c921e3e94c5213d57457c8e9fcc",
   "work/build/app-kit/tools/atlas_contrast.py": "c9f64745108cf08b8bc91dd7023fadd8adacae894330a57f8fa93a0fb60d0a3e",
   "work/build/app-kit/tools/atlas_figures.py": "31ac37dd643ea84261d04963ff7f58fcefdc053eb549b1da3871178c7fd81cab",
@@ -324,5 +324,19 @@
   "rules_kept": 479,
   "rules_dropped": 106,
   "frames_same": 62
+ },
+ "atlas_test": {
+  "ran": "2026-12-10T16:43:02.006Z",
+  "pass": 96,
+  "fail": 0,
+  "first_fail": null,
+  "self_test": "FAIL",
+  "self_test_misses": [
+   "FAIL T1: not planted, no reform page holds '.wa-tag' (a chip whose record the page never names (CE1, R22))",
+   "FAIL T10: not planted, no reform page holds '[data-reading=\"2\"] .ws-p' (a remedy block that no longer rejoins to the stored text)",
+   "FAIL T10: not planted, no reform page holds '[data-reading-label=\"2\"]' (the second reading with no label (RP1, R23))",
+   "FAIL T15: not planted, no reform page holds 'main' (a reform page whose tab title names another record (PR-S9))",
+   "FAIL T9: not planted, no reform page holds '.wa-note [data-atlas-kind=\"Connection\"]' (a drawn connection named nowhere (request 8))"
+  ]
  }
 }

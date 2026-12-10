@@ -697,12 +697,18 @@ R['16.10'] = {
               ('Forms', 'Dustin on camera as host; his voice over charts and atlas views'),
               ('First sentence', 'Asks or answers the question'),
               ('Charts', 'From the chart kit, each with its source line on screen while it shows (Rule 13.6)'),
-              ('Name plate', f'“{NAME_PLATE}”, the first time he appears; chapter 23 places it above the caption zone, clear of each platform’s buttons and the captions'),
+              ('Name plate', f'“{NAME_PLATE}”, the first time he appears, on with his first shot and off with it; chapter 23 places it above the caption zone, clear of each platform’s buttons and the captions'),
               # DR-392 (Q14d-1): the Signature row in its approved words
               ('Signature', 'L8, the monogram, on a landscape frame, 24 px in from the side and wholly above the graphics-safe area; an upright frame carries none (Rule 12.3)'),
               ('Ending', 'The step, then the end frame. A process piece names the step and leaves the position to the viewer (Rule 01.22); a position piece shows its label before the ask (Rule 01.23)'),
               ('Title and end frames', 'Chapter 23, at 1920 by 1080 and 1080 by 1920, each with its safe area, the part no app button or crop covers, and its caption zone (Rules 16.11 and 23.11)'),
-              ('Music', 'Under the voice, and silent while a figure is read')],
+              # Apply 2, B32 (FE7-09, FE7-10; the editor's rows M14, M15 and M17 to M19; the research lead's F5)
+              ('Frame rate', '30 frames a second, which meets Instagram’s minimum and sits inside TikTok’s and LinkedIn’s ranges as we read them, so a cue time in tenths of a second lands on a whole frame'),
+              ('Cuts', 'Every change of frame is a cut. Nothing dissolves, wipes or fades, since Rule 17.5 holds three behaviors, slide, draw and land, and none of them fades'),
+              ('Title frame', 'Three seconds, or a second for every three words if that is longer (Rule 23.12)'),
+              ('Music', 'None while a chart is on screen. Where music plays under the voice, keep it at least 20 decibels quieter than the voice, the measure WCAG 2.2 sets for recorded speech in success criterion 1.4.7 (Level AAA)'),
+              ('Opening', 'The voice starts on the first frame, and no sound comes before it'),
+              ('Level', 'One loudness for every cut, measured across the whole video. None of the platforms we post to publishes a target')],
     'builders': 'Write the question first, then the one sentence that answers it, and build the script from that '
                 'sentence outward.',
     # DR-380 (board 2, B1): W1's caption sentence, the alt's 0:03 and the 0:03 and 0:50 rows below

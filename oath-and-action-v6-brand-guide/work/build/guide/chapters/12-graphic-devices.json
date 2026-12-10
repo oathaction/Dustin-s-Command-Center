@@ -133,7 +133,7 @@
     {
       "id": "12.3",
       "title": "Sign a small header or a video’s corner with L8 at full strength.",
-      "rule": "Where a page or a frame has room only for a small mark, such as a report’s running head or the corner of a video, sign it with L8, the monogram, opaque, from its 48 px minimum, in its colors for the surface (Rule 03.5). In a landscape video, set it 24 px in from the frame’s side and wholly above the graphics-safe area, from y 18 on a 1,920 by 1,080 px frame. An upright video carries no corner mark, since the app signs it with our avatar and handle, and its end frame signs off with the wordmark inside the safe area.",
+      "rule": "Where a page or a frame has room only for a small mark, such as a report’s running head or the corner of a video, sign it with L8, the monogram, opaque, from its 48 px minimum, in its colors for the surface (Rule 03.5). In a landscape video, set it 24 px in from the frame’s side and wholly above the graphics-safe area, from y 18 on a 1,920 by 1,080 px frame. An upright video carries no corner mark, since the app signs it with our avatar and handle. The upright end frame signs off with the wordmark inside the safe area, and a landscape end frame keeps L8 alone.",
       "tokens": [
         "oa.color.identity.signature.onWhite",
         "oa.color.identity.signature.onCharcoal"
@@ -165,7 +165,7 @@
         },
         {
           "label": "In a video",
-          "value": "Landscape: 24 px in from the side, from y 18 at 1,920 by 1,080 px, wholly above the graphics-safe area, the EBU R 95 box 96 px in from each side and 54 px from the top and foot (Rule 23.11); upright: no corner mark, since the app’s avatar and handle sign it, and the wordmark on the end frame, inside the safe area (Rule 23.12)"
+          "value": "Landscape: 24 px in from the side, from y 18 at 1,920 by 1,080 px, wholly above the graphics-safe area, the EBU R 95 box 96 px in from each side and 54 px from the top and foot (Rule 23.11); upright: no corner mark, since the app’s avatar and handle sign it, and the wordmark on the upright end frame, inside the safe area (Rule 23.12)"
         },
         {
           "label": "Never",

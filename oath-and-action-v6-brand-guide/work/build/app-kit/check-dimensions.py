@@ -44,6 +44,11 @@ Checks, per file:
           where the row names an aspect, the export's width to height is checked against it, whatever sides the row sets. A
           min row that names no aspect states no ratio (substack.welcome_image's "600×600 px or larger", substack.cover),
           and the research lead leaves its aspect empty for that reason, so its ratio is not checked
+  PACE    (Apply 2, Engineer M; B32, Rule 16.11's row "Pace") a caption file whose entry names a "pace": the script's
+          spoken words a minute across the video, from 0 to the last cue's end, at or under its "words_a_minute" (160,
+          the low end of the BBC Subtitle Guidelines' 160 to 180), and each cue on screen its "seconds_a_word" (0.3) or
+          longer for each spoken word. A numeral counts as the words a voice says ("47.7 percent" is four); a speaker's
+          name set before a cue's words is not spoken. The kit writes the entry's pace from the content file
   LAYER   (Apply 2, Engineer M; FE7-12) an entry marked "alpha" is one part of a video frame on a clear ground, to lay
           over footage: the PNG carries an alpha channel, some of it is clear and some of it is drawn
   CLEAN   (Apply 2; FE7-12) an entry with "clean_of" is a frame with no caption drawn, for the edit: the captioned frame
@@ -234,6 +239,68 @@ def check_pdf(path, row):
     return faults, facts
 
 
+# Apply 2, B32 (Rule 16.11's row "Pace"): the words a voice says for a run of script. A plain word is one. A numeral counts
+# as the words a voice says, a hyphened number one word: "47.7" is forty-seven point seven (3), "2024" twenty twenty-four
+# (2), "1.0" one point zero (3), "12,353" twelve thousand three hundred fifty-three (5), "A-1" A one (2),
+# "Regulations.gov" Regulations dot gov (3), "USBC-2026-0760" U S B C twenty twenty-six zero seven six zero (10); "%" and
+# "$" each add their word. The same count, in JavaScript, is renderers/video-frame.mjs's spoken_words().
+def _int_words(v):
+    if v < 100:
+        return 1
+    if v < 1000:
+        return 2 + (1 if v % 100 else 0)
+    if v < 10 ** 6:
+        return _int_words(v // 1000) + 1 + (_int_words(v % 1000) if v % 1000 else 0)
+    return _int_words(v // 10 ** 6) + 1 + (_int_words(v % 10 ** 6) if v % 10 ** 6 else 0)
+
+
+def _number_words(part):
+    whole, _, dec = part.replace(",", "").partition(".")
+    has_dec = "." in part
+    if not has_dec and re.fullmatch(r"0\d+", whole):
+        return len(whole)                                  # a leading zero: digit by digit
+    v = int(whole)
+    if not has_dec and "," not in part and len(whole) == 4 and 1100 <= v <= 2099:
+        yy = v % 100                                       # a year, said in two halves
+        return 2 if (v % 1000 == 0 or yy == 0) else 3 if yy < 10 else 2
+    return _int_words(v) + ((1 + len(dec)) if has_dec else 0)      # "point" and each digit after it
+
+
+def spoken_words(text):
+    n = 0
+    for raw in str(text).split():
+        t = re.sub(r"[”\"’')\],.?:;!]+$", "", re.sub(r"^[“\"‘'(\[]+", "", raw))
+        if not t:
+            continue
+        if not re.search(r"\d", t):
+            n += 2 * len(t.split(".")) - 1 if re.fullmatch(r"[A-Za-z][\w-]*(\.[A-Za-z]{2,})+", t, flags=re.A) else 1
+            continue
+        if t.startswith("$"):
+            n, t = n + 1, t[1:]
+        if t.endswith("%"):
+            n, t = n + 1, t[:-1]
+        code = bool(re.search(r"[A-Za-z]", t)) and "-" in t        # letters and figures joined by hyphens: a code
+        for part in re.split(r"[-–/]", t):
+            if not part:
+                continue
+            if re.fullmatch(r"[A-Za-z]+", part):
+                n += len(part) if (code and len(part) > 1 and part == part.upper()) else 1
+            elif re.fullmatch(r"\d[\d,]*(\.\d+)?", part):
+                n += _number_words(part)
+            else:
+                n += 1
+    return n
+
+
+def _voices(path, ent):
+    """The speakers a WebVTT file names in its voice tags, from the file itself or from its pair."""
+    out = set()
+    for f in (Path(path), Path(path).with_name(ent["pair"]) if ent.get("pair") else None):
+        if f is not None and f.suffix.lower() == ".vtt" and f.exists():
+            out |= set(re.findall(r"<v ([^>]+)>", f.read_bytes().decode("utf-8", "replace")))
+    return out
+
+
 def read_cues(path):
     """The cues of a WebVTT or SubRip file: [(start s, end s, [lines], settings)]; raises ValueError on a malformed file."""
     t = Path(path).read_bytes().decode("utf-8")
@@ -285,6 +352,29 @@ def check_captions(path, ent):
             faults.append(f"cue {i} runs {len(text) / d:.1f} characters a second, over 20")
         if i > 1 and st < a[i - 2][1] - 1e-9:
             faults.append(f"cue {i} starts before cue {i - 1} ends")
+    # Apply 2, B32 (Rule 16.11's row "Pace"): where the entry names a pace, each cue's time for its spoken words and the
+    # script's words a minute across the video
+    pace = ent.get("pace")
+    if pace and a:
+        voices = _voices(path, ent)
+        label = re.compile(r"^[A-Z][\w.’'-]*(?: [A-Z][\w.’'-]*){0,3}: ")
+        total = 0
+        for i, (st, en, ls, cfg) in enumerate(a, 1):
+            text = " ".join(ls)
+            who = next((v for v in voices if text.startswith(v + ": ")), None)
+            if who:
+                text = text[len(who) + 2:]
+            elif not voices and i == 1:
+                text = label.sub("", text, count=1)
+            w = spoken_words(text)
+            total += w
+            if en - st < pace["seconds_a_word"] * w - 1e-9:
+                faults.append(f"cue {i} holds {w} spoken words for {en - st:.2f} s, under the {pace['seconds_a_word'] * w:.1f} s that "
+                              f"{pace['seconds_a_word']} s a word asks (Rule 16.11)")
+        wpm = total / a[-1][1] * 60 if a[-1][1] else 0
+        facts.update(spoken_words=total, words_a_minute=round(wpm, 1))
+        if wpm > pace["words_a_minute"] + 1e-9:
+            faults.append(f"the script runs {total} spoken words in {a[-1][1]:g} s, {wpm:.1f} words a minute, over {pace['words_a_minute']} (Rule 16.11)")
     pair = Path(path).with_name(ent["pair"]) if ent.get("pair") else None
     if pair is not None:
         if not pair.exists():
@@ -552,7 +642,7 @@ def run(exports, specs_path, out=None, waivers=None):
             want = f"{row.get('width')} x {row.get('height')} {row.get('unit')}" + (f", {row.get('match')}" if row.get("match") not in (None, "exact") else "") \
                    + (f", bleed {row.get('bleed')} in" if row.get("bleed") else "") \
                    + f"; {row.get('status') or 'no status'}, {row.get('basis') or 'no basis'}"
-        got = (f"captions, {facts['cues']} cues, {facts['length_s']} s" if "cues" in facts else
+        got = (f"captions, {facts['cues']} cues, {facts['length_s']} s" + (f", {facts['spoken_words']} spoken words, {facts['words_a_minute']} a minute" if "spoken_words" in facts else "") if "cues" in facts else
                f"{facts['pages']} pages of {facts.get('page_px')} px" if "page_px" in facts else
                f"sizes {facts['sizes']} px" if "sizes" in facts else f"viewBox {facts['viewBox']}" if "viewBox" in facts else
                f"page, lang {facts['lang']}, width {facts.get('width')}" if "lang" in facts else
@@ -681,6 +771,19 @@ def self_test():
         lay.save(d / "z1.png")
         Image.new("RGB", (1080, 1920), "white").save(d / "z2.png")
         Image.new("RGB", (1080, 1920), "white").save(d / "z3.png")
+        # Apply 2 (B32): the agreeing pair held to Rule 16.11's pace (120 words a minute; passes); a cue of five spoken
+        # words up 1.1 seconds; a script of 20 spoken words in 7 seconds, 171.4 a minute; and the count itself
+        pace = {"words_a_minute": 160, "seconds_a_word": 0.3}
+        (d / "pa.vtt").write_text("WEBVTT\n\n00:00:00.000 --> 00:00:01.100\nat 47.7 percent,\n\n00:00:01.100 --> 00:00:05.000\nA short cue.\n")
+        (d / "pb.vtt").write_text("WEBVTT\n\n00:00:00.000 --> 00:00:07.000\nOne two three four five six seven eight\nnine ten one two three four five six seven eight nine ten\n")
+        man["files"] += [{"file": "s.vtt", "platform": "vid", "format": "vtt", "chars": 34, "pair": "s.srt", "pace": pace},
+                         {"file": "s.srt", "platform": "vid", "format": "srt", "chars": 34, "pair": "s.vtt", "pace": pace},
+                         {"file": "pa.vtt", "platform": "vid", "format": "vtt", "chars": 42, "pace": pace},
+                         {"file": "pb.vtt", "platform": "vid", "format": "vtt", "chars": 60, "pace": pace}]
+        said = [("47.7 percent", 4), ("Citizens 18 to 24 reported voting at 47.7 percent, down 3.7 points from 2020.", 19), ("docket USBC-2026-0760.", 11),
+                ("Go to Regulations.gov.", 5), ("The figures are the Bureau’s Table A-1, November 2020 and 2024.", 14), ("12,353", 5), ("$1.38 billion", 6),
+                ("Comment on the American Community Survey by January 4, 2027.", 11), ("2005", 3), ("0760", 4)]
+        count_ok = all(spoken_words(t) == n for t, n in said)
         man["files"] += [{"file": "z1.png", "platform": "reel", "still": True, "alpha": True},
                          {"file": "z2.png", "platform": "reel", "still": True, "alpha": True},
                          {"file": "z3.png", "platform": "reel", "still": True, "clean_of": "y.png"},
@@ -691,9 +794,9 @@ def self_test():
         code, res = run(d, d / "specs.json", waivers=tw)
         want = [True, False, True, True, True, False, False, False, True, False, True, False, True, True, False, False,
                 True, True, False, True, False, True, True, False, True, False, True, False, True, False,
-                True, False, True, False]
+                True, True, False, False, True, False, True, False]
         got = [r["pass"] for r in res]
-        ok = got == want and code == 1 and bool(res[28].get("waived")) and bool(res[29].get("waived"))
+        ok = got == want and code == 1 and bool(res[28].get("waived")) and bool(res[29].get("waived")) and count_ok
         print(f"{'pass' if ok else 'FAIL'} self-test: exact PNG, a pixel short, a free height, a minimum, a PDF with bleed, a PDF with none, a missing file, an unknown row, "
               f"an ICO of 16, 32 and 48, one without 32, a square SVG with title and desc, one not square and bare, a working page, "
               f"a plain-text part, one with a line of symbols and a wrapped paragraph, a chart taller than wide, "
@@ -701,6 +804,8 @@ def self_test():
               f"a tagged PDF in px, an untagged one, a WebP photo, a video's still on a row of video formats, the same with no still mark, "
               f"a vertical still on a max row of two shapes, a still past its limits, and a min row's ratio (21:4 kept, 11 to 1 not, "
               f"11 to 1 under a waiver, and a file under its least size whose waiver sets aside its ratio alone), "
+              f"a caption pair held to the pace (both files), a cue up too short a time for its spoken words, a script over 160 words "
+              f"a minute, the spoken-word count on ten cases, "
               f"a layer on a clear ground, a layer with no alpha channel, a clean frame beside its captioned frame, and one "
               f"whose captioned frame is missing: {got}")
         bad += not ok

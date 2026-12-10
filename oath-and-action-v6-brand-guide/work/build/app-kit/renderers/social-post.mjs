@@ -12,6 +12,19 @@ const M = 64;          // the margin on every side (--oa-space-800, S95's card_m
 const SIGN = 96;       // Rule 08.2's sign-off: the 48 px master at exactly twice its size (DR-211)
 const GAP = 32;        // between the source line and the sign-off (--oa-space-400)
 const FLOOR = 36;      // every word at 36 px or more (Rule 14.141; R4-4)
+// Apply 2 (B05, DR-466; the design director's Spec 3.1): our name on a card is L1, the wordmark's display master, drawn
+// 456 px wide (so a 360 px feed draws it at L1's 152 px minimum) and 50.34 px tall, with Rule 03.3's clear space, 48 px,
+// kept on every side; a band that takes it grows by 98 px (50.34 + 48, to the whole pixel). social.mjs and document.mjs
+// draw the same mark on their own cards
+export const WORDMARK = 'work/build/assets/identity/wordmark/20261028_Wordmark-Display-Master.svg';
+export const WM = { w: 456, h: 50.34, clear: 48, add: 98 };
+// the wordmark on a ground: its letters in the text's ink and its ampersand in the signature red (no ampersand moment,
+// Rule 04.2); cls carries the ground's tokens
+export const wordmark = (cls, style = '') => mark(WORDMARK, { cls, width: WM.w, height: WM.h, label: 'Oath & Action', red: 'signature', ...(style ? { style } : {}) });
+// Apply 2 (B23, FE9-08; Spec 3.8): a figure that says figure_fit sets at the largest whole px size from 106 to 240 at
+// which it holds one line of the live box. The size is taken from the figure's measured width (social.mjs's build lays
+// it out at FIG_MAX and writes the size in), never from a count of characters
+export const FIG_MAX = 240, FIG_MIN = 106;
 
 export function render(spec) {
   const row = platform(spec.platform);
@@ -25,6 +38,8 @@ export function render(spec) {
   // nodes' color), as the chart kit's social card paints it, on whole pixels
   const sign = mark(LOCK48, { cls: 'sp-sign', width: SIGN, height: SIGN, red: 'signature',
     attrs: 'data-oa-sign-off="lockmark-48-at-96" shape-rendering="crispEdges"' });
+  // Apply 2: a content file opts in (name: 'band', figure_fit: true), so A01, the approved sample, draws as it did
+  const named = spec.name === 'band', fit = spec.figure_fit === true;
   const css = `
 .sp{position:relative;width:${W}px;height:${H}px;box-sizing:border-box;overflow:hidden;background:var(--oa-color-surface-newsprint);color:var(--oa-color-text-primary-on-newsprint);font-kerning:normal;font-variant-ligatures:common-ligatures}
 .sp p{margin:0}
@@ -40,7 +55,10 @@ export function render(spec) {
 .sp-band{position:absolute;left:0;right:0;bottom:0;box-sizing:border-box;padding:${M}px ${M}px ${M}px ${M}px;background:var(--oa-color-surface-charcoal);color-scheme:dark}
 .sp-src{width:${W - 2 * M - SIGN - GAP}px;font-family:var(--oa-type-body-font-family);font-weight:400;font-size:${FLOOR}px;line-height:47px;color:var(--oa-color-text-secondary-on-charcoal)}
 .sp-sign{position:absolute;left:${W - M - SIGN}px;top:${H - M - SIGN}px;color:var(--oa-color-text-primary-on-charcoal);--link:var(--oa-color-text-primary-on-charcoal);--lever:var(--oa-color-identity-signature-on-charcoal)}
-`;
+` + (named ? `.sp-band--named{padding-top:${M + WM.add}px}
+.sp-wm{position:absolute;left:${M}px;top:${M}px;color:var(--oa-color-text-primary-on-charcoal);--amp:var(--oa-color-identity-signature-on-charcoal)}
+` : '') + (fit ? `.sp-fig--fit{margin-top:64px !important;white-space:nowrap}
+` : '');
   const html = `<div class="sp" data-oa-application="${esc(spec.id)}">`
     + `<div class="sp-top">`
     + `<p class="sp-k">${esc(spec.kicker[0])}<span class="s">${esc(spec.kicker[1])}</span></p>`
@@ -49,11 +67,11 @@ export function render(spec) {
     + (spec.b_where === 'braces'
       ? `<p class="sp-hl">${spec.headline.map((l) => `<span class="ln">${/\{B\}/.test(l) ? esc(l).replace(/ /g, '&nbsp;').replace('{B}', B) : esc(l)}</span>`).join('')}</p>`
       : `<p class="sp-hl"><span class="ln">${esc(spec.headline[0])}</span><span class="ln">${B}&nbsp;${esc(spec.headline[1]).replace(/ /g, '&nbsp;')}</span></p>`)
-    + `<p class="sp-fig">${esc(spec.figure)}</p>`
+    + (fit ? `<p class="sp-fig sp-fig--fit" data-fit="fig" style="font-size:${FIG_MAX}px">${esc(spec.figure)}</p>` : `<p class="sp-fig">${esc(spec.figure)}</p>`)
     + `<p class="sp-what">${esc(spec.counts)}</p>`
     + `<p class="sp-ctx">${esc(spec.context)}</p>`
     + `</div>`
-    + `<div class="sp-band"><p class="sp-src">${esc(spec.source)}</p></div>`
+    + (named ? `<div class="sp-band sp-band--named">${wordmark('sp-wm')}<p class="sp-src">${esc(spec.source)}</p></div>` : `<div class="sp-band"><p class="sp-src">${esc(spec.source)}</p></div>`)
     + sign
     + `</div>`;
   // the overlay's layers: the margin, and the grid's centered crop from the platform row's safe area
