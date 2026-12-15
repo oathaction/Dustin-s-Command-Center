@@ -266,9 +266,10 @@ _PAGES = {
         'label': LABEL,
         'headline': ['What remains', 'after the bills?'],
         # Apply 3 (FE4-16), in two lines of 418 pt as page 7's intro beside it (the design director's Spec 8): the
-        # headline above already says "after the bills"
-        'intro': ('Of every 100 units Maria T.’s household brings in each month, 20 are left. Income is a flow, and '
-                  'savings build up as a stock.'),
+        # headline above already says "after the bills". The kit set the first form in three lines, ending on
+        # "a stock." (Engineer P, 21:46 UTC), so this one leaves 19 pt or more at the end of each line by advance widths
+        'intro': ('Maria T.’s household brings in 100 units a month, and 20 are left. Income is a flow, and savings '
+                  'build up as a stock.'),
         'evidence_label': 'Illustration',
         'grade_line': 'From her household’s budget for one month',
         'figure': '20',

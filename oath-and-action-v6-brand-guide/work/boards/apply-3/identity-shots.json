@@ -1,0 +1,989 @@
+{
+ "20261215_C1-Lockmark-Five-Sizes-Newsprint-1x-Original.webp": {
+  "width": 600,
+  "height": 288,
+  "device_scale": 1,
+  "source": "c1 sheet, block c1-np-o",
+  "note": "16, 24, 48, 96 and 240 px"
+ },
+ "20261215_C1-Lockmark-Five-Sizes-Newsprint-2x-Original.webp": {
+  "width": 1200,
+  "height": 576,
+  "device_scale": 2,
+  "source": "c1 sheet, block c1-np-o",
+  "note": "16, 24, 48, 96 and 240 px"
+ },
+ "20261215_C1-Lockmark-Five-Sizes-Newsprint-1x-Proposed.webp": {
+  "width": 600,
+  "height": 288,
+  "device_scale": 1,
+  "source": "c1 sheet, block c1-np-p",
+  "note": "16, 24, 48, 96 and 240 px"
+ },
+ "20261215_C1-Lockmark-Five-Sizes-Newsprint-2x-Proposed.webp": {
+  "width": 1200,
+  "height": 576,
+  "device_scale": 2,
+  "source": "c1 sheet, block c1-np-p",
+  "note": "16, 24, 48, 96 and 240 px"
+ },
+ "20261215_C1-Lockmark-Five-Sizes-Charcoal-1x-Original.webp": {
+  "width": 600,
+  "height": 288,
+  "device_scale": 1,
+  "source": "c1 sheet, block c1-ch-o",
+  "note": "16, 24, 48, 96 and 240 px"
+ },
+ "20261215_C1-Lockmark-Five-Sizes-Charcoal-2x-Original.webp": {
+  "width": 1200,
+  "height": 576,
+  "device_scale": 2,
+  "source": "c1 sheet, block c1-ch-o",
+  "note": "16, 24, 48, 96 and 240 px"
+ },
+ "20261215_C1-Lockmark-Five-Sizes-Charcoal-1x-Proposed.webp": {
+  "width": 600,
+  "height": 288,
+  "device_scale": 1,
+  "source": "c1 sheet, block c1-ch-p",
+  "note": "16, 24, 48, 96 and 240 px"
+ },
+ "20261215_C1-Lockmark-Five-Sizes-Charcoal-2x-Proposed.webp": {
+  "width": 1200,
+  "height": 576,
+  "device_scale": 2,
+  "source": "c1 sheet, block c1-ch-p",
+  "note": "16, 24, 48, 96 and 240 px"
+ },
+ "20261215_C1-Lockmark-16-24-48px-2x-Hard-Pixels-Original.webp": {
+  "width": 1296,
+  "height": 624,
+  "device_scale": 2,
+  "source": "c1-np-o at 2x, cells 16, 24 and 48 px, each pixel six times",
+  "note": ""
+ },
+ "20261215_C1-Lockmark-96px-1x-Hard-Pixels-Original.webp": {
+  "width": 400,
+  "height": 400,
+  "device_scale": 1,
+  "source": "c1-np-o at 1x, the 96 px cell, each pixel four times",
+  "note": ""
+ },
+ "20261215_C1-Lockmark-Print-Sizes-1x-Original.webp": {
+  "width": 280,
+  "height": 144,
+  "device_scale": 1,
+  "source": "c1-print-o",
+  "note": "0.25 in, 0.50 in and 1 in at 96 px to the inch"
+ },
+ "20261215_C1-Lockmark-Print-Sizes-2x-Original.webp": {
+  "width": 560,
+  "height": 288,
+  "device_scale": 2,
+  "source": "c1-print-o",
+  "note": "0.25 in, 0.50 in and 1 in at 96 px to the inch"
+ },
+ "20261215_C1-Lockmark-16-24-48px-2x-Hard-Pixels-Proposed.webp": {
+  "width": 1296,
+  "height": 624,
+  "device_scale": 2,
+  "source": "c1-np-p at 2x, cells 16, 24 and 48 px, each pixel six times",
+  "note": ""
+ },
+ "20261215_C1-Lockmark-96px-1x-Hard-Pixels-Proposed.webp": {
+  "width": 400,
+  "height": 400,
+  "device_scale": 1,
+  "source": "c1-np-p at 1x, the 96 px cell, each pixel four times",
+  "note": ""
+ },
+ "20261215_C1-Lockmark-Print-Sizes-1x-Proposed.webp": {
+  "width": 280,
+  "height": 144,
+  "device_scale": 1,
+  "source": "c1-print-p",
+  "note": "0.25 in, 0.50 in and 1 in at 96 px to the inch"
+ },
+ "20261215_C1-Lockmark-Print-Sizes-2x-Proposed.webp": {
+  "width": 560,
+  "height": 288,
+  "device_scale": 2,
+  "source": "c1-print-p",
+  "note": "0.25 in, 0.50 in and 1 in at 96 px to the inch"
+ },
+ "20261215_C2-Wordmark-Small-Masters-Newsprint-1x-Original.webp": {
+  "width": 780,
+  "height": 80,
+  "device_scale": 1,
+  "source": "c2-np-o",
+  "note": "the 16 px master at 16 px, the 24 px master at 24 px and at 32 px"
+ },
+ "20261215_C2-S1-And-Masthead-Newsprint-1x-Original.webp": {
+  "width": 588,
+  "height": 98,
+  "device_scale": 1,
+  "source": "c2cut-np-o",
+  "note": "S1 at 33 and 50 px tall, L3 at 282 by 48 px"
+ },
+ "20261215_C4-Wordmark-Display-Newsprint-1x-Original.webp": {
+  "width": 1385,
+  "height": 144,
+  "device_scale": 1,
+  "source": "c2d-np-o",
+  "note": "the display master at 48 and 96 px"
+ },
+ "20261215_C2-Wordmark-Small-Masters-Newsprint-2x-Original.webp": {
+  "width": 1560,
+  "height": 160,
+  "device_scale": 2,
+  "source": "c2-np-o",
+  "note": "the 16 px master at 16 px, the 24 px master at 24 px and at 32 px"
+ },
+ "20261215_C2-S1-And-Masthead-Newsprint-2x-Original.webp": {
+  "width": 1176,
+  "height": 196,
+  "device_scale": 2,
+  "source": "c2cut-np-o",
+  "note": "S1 at 33 and 50 px tall, L3 at 282 by 48 px"
+ },
+ "20261215_C4-Wordmark-Display-Newsprint-2x-Original.webp": {
+  "width": 2770,
+  "height": 288,
+  "device_scale": 2,
+  "source": "c2d-np-o",
+  "note": "the display master at 48 and 96 px"
+ },
+ "20261215_C2-Wordmark-16px-1x-Hard-Pixels-Original.webp": {
+  "width": 1216,
+  "height": 128,
+  "device_scale": 1,
+  "source": "c2-np-o at 1x, the 16 px cell, each pixel eight times",
+  "note": ""
+ },
+ "20261215_C2-Wordmark-24px-1x-Hard-Pixels-Original.webp": {
+  "width": 1326,
+  "height": 144,
+  "device_scale": 1,
+  "source": "c2-np-o at 1x, the 24 px cell, each pixel six times",
+  "note": ""
+ },
+ "20261215_C2-Wordmark-Small-Masters-Newsprint-1x-Proposed.webp": {
+  "width": 780,
+  "height": 80,
+  "device_scale": 1,
+  "source": "c2-np-p",
+  "note": "the 16 px master at 16 px, the 24 px master at 24 px and at 32 px"
+ },
+ "20261215_C2-S1-And-Masthead-Newsprint-1x-Proposed.webp": {
+  "width": 588,
+  "height": 98,
+  "device_scale": 1,
+  "source": "c2cut-np-p",
+  "note": "S1 at 33 and 50 px tall, L3 at 282 by 48 px"
+ },
+ "20261215_C4-Wordmark-Display-Newsprint-1x-Proposed.webp": {
+  "width": 1385,
+  "height": 144,
+  "device_scale": 1,
+  "source": "c2d-np-p",
+  "note": "the display master at 48 and 96 px"
+ },
+ "20261215_C2-Wordmark-Small-Masters-Newsprint-2x-Proposed.webp": {
+  "width": 1560,
+  "height": 160,
+  "device_scale": 2,
+  "source": "c2-np-p",
+  "note": "the 16 px master at 16 px, the 24 px master at 24 px and at 32 px"
+ },
+ "20261215_C2-S1-And-Masthead-Newsprint-2x-Proposed.webp": {
+  "width": 1176,
+  "height": 196,
+  "device_scale": 2,
+  "source": "c2cut-np-p",
+  "note": "S1 at 33 and 50 px tall, L3 at 282 by 48 px"
+ },
+ "20261215_C4-Wordmark-Display-Newsprint-2x-Proposed.webp": {
+  "width": 2770,
+  "height": 288,
+  "device_scale": 2,
+  "source": "c2d-np-p",
+  "note": "the display master at 48 and 96 px"
+ },
+ "20261215_C2-Wordmark-16px-1x-Hard-Pixels-Proposed.webp": {
+  "width": 1216,
+  "height": 128,
+  "device_scale": 1,
+  "source": "c2-np-p at 1x, the 16 px cell, each pixel eight times",
+  "note": ""
+ },
+ "20261215_C2-Wordmark-24px-1x-Hard-Pixels-Proposed.webp": {
+  "width": 1326,
+  "height": 144,
+  "device_scale": 1,
+  "source": "c2-np-p at 1x, the 24 px cell, each pixel six times",
+  "note": ""
+ },
+ "20261215_C2-Wordmark-Small-Masters-Charcoal-1x-Original.webp": {
+  "width": 780,
+  "height": 80,
+  "device_scale": 1,
+  "source": "c2-ch-o",
+  "note": "the 16 px master at 16 px, the 24 px master at 24 px and at 32 px"
+ },
+ "20261215_C2-S1-And-Masthead-Charcoal-1x-Original.webp": {
+  "width": 588,
+  "height": 98,
+  "device_scale": 1,
+  "source": "c2cut-ch-o",
+  "note": "S1 at 33 and 50 px tall, L3 at 282 by 48 px"
+ },
+ "20261215_C4-Wordmark-Display-Charcoal-1x-Original.webp": {
+  "width": 1385,
+  "height": 144,
+  "device_scale": 1,
+  "source": "c2d-ch-o",
+  "note": "the display master at 48 and 96 px"
+ },
+ "20261215_C2-Wordmark-Small-Masters-Charcoal-2x-Original.webp": {
+  "width": 1560,
+  "height": 160,
+  "device_scale": 2,
+  "source": "c2-ch-o",
+  "note": "the 16 px master at 16 px, the 24 px master at 24 px and at 32 px"
+ },
+ "20261215_C2-S1-And-Masthead-Charcoal-2x-Original.webp": {
+  "width": 1176,
+  "height": 196,
+  "device_scale": 2,
+  "source": "c2cut-ch-o",
+  "note": "S1 at 33 and 50 px tall, L3 at 282 by 48 px"
+ },
+ "20261215_C4-Wordmark-Display-Charcoal-2x-Original.webp": {
+  "width": 2770,
+  "height": 288,
+  "device_scale": 2,
+  "source": "c2d-ch-o",
+  "note": "the display master at 48 and 96 px"
+ },
+ "20261215_C2-Wordmark-Small-Masters-Charcoal-1x-Proposed.webp": {
+  "width": 780,
+  "height": 80,
+  "device_scale": 1,
+  "source": "c2-ch-p",
+  "note": "the 16 px master at 16 px, the 24 px master at 24 px and at 32 px"
+ },
+ "20261215_C2-S1-And-Masthead-Charcoal-1x-Proposed.webp": {
+  "width": 588,
+  "height": 98,
+  "device_scale": 1,
+  "source": "c2cut-ch-p",
+  "note": "S1 at 33 and 50 px tall, L3 at 282 by 48 px"
+ },
+ "20261215_C4-Wordmark-Display-Charcoal-1x-Proposed.webp": {
+  "width": 1385,
+  "height": 144,
+  "device_scale": 1,
+  "source": "c2d-ch-p",
+  "note": "the display master at 48 and 96 px"
+ },
+ "20261215_C2-Wordmark-Small-Masters-Charcoal-2x-Proposed.webp": {
+  "width": 1560,
+  "height": 160,
+  "device_scale": 2,
+  "source": "c2-ch-p",
+  "note": "the 16 px master at 16 px, the 24 px master at 24 px and at 32 px"
+ },
+ "20261215_C2-S1-And-Masthead-Charcoal-2x-Proposed.webp": {
+  "width": 1176,
+  "height": 196,
+  "device_scale": 2,
+  "source": "c2cut-ch-p",
+  "note": "S1 at 33 and 50 px tall, L3 at 282 by 48 px"
+ },
+ "20261215_C4-Wordmark-Display-Charcoal-2x-Proposed.webp": {
+  "width": 2770,
+  "height": 288,
+  "device_scale": 2,
+  "source": "c2d-ch-p",
+  "note": "the display master at 48 and 96 px"
+ },
+ "20261215_C4-Amp-B-Sizes-Newsprint-1x-Original.webp": {
+  "width": 929,
+  "height": 528,
+  "device_scale": 1,
+  "source": "c4-np-o",
+  "note": "48, 96, 240 and 480 px"
+ },
+ "20261215_C4-Amp-B-Sizes-Newsprint-1x-Proposed.webp": {
+  "width": 929,
+  "height": 528,
+  "device_scale": 1,
+  "source": "c4-np-p",
+  "note": ""
+ },
+ "20261215_C4-Amp-B-Sizes-Newsprint-2x-Original.webp": {
+  "width": 1858,
+  "height": 1056,
+  "device_scale": 2,
+  "source": "c4-np-o",
+  "note": "48, 96, 240 and 480 px"
+ },
+ "20261215_C4-Amp-B-Sizes-Newsprint-2x-Proposed.webp": {
+  "width": 1858,
+  "height": 1056,
+  "device_scale": 2,
+  "source": "c4-np-p",
+  "note": ""
+ },
+ "20261215_C4-Amp-B-Sizes-Charcoal-1x-Original.webp": {
+  "width": 929,
+  "height": 528,
+  "device_scale": 1,
+  "source": "c4-ch-o",
+  "note": "48, 96, 240 and 480 px"
+ },
+ "20261215_C4-Amp-B-Sizes-Charcoal-1x-Proposed.webp": {
+  "width": 929,
+  "height": 528,
+  "device_scale": 1,
+  "source": "c4-ch-p",
+  "note": ""
+ },
+ "20261215_C4-Amp-B-Sizes-Charcoal-2x-Original.webp": {
+  "width": 1858,
+  "height": 1056,
+  "device_scale": 2,
+  "source": "c4-ch-o",
+  "note": "48, 96, 240 and 480 px"
+ },
+ "20261215_C4-Amp-B-Sizes-Charcoal-2x-Proposed.webp": {
+  "width": 1858,
+  "height": 1056,
+  "device_scale": 2,
+  "source": "c4-ch-p",
+  "note": ""
+ },
+ "20261215_C4-Amp-B-Sizes-Red-1x-Original.webp": {
+  "width": 461,
+  "height": 288,
+  "device_scale": 1,
+  "source": "c4-red-o",
+  "note": "48, 96 and 240 px"
+ },
+ "20261215_C4-Amp-B-Sizes-Red-1x-Proposed.webp": {
+  "width": 461,
+  "height": 288,
+  "device_scale": 1,
+  "source": "c4-red-p",
+  "note": ""
+ },
+ "20261215_C4-Amp-B-Sizes-Red-2x-Original.webp": {
+  "width": 922,
+  "height": 576,
+  "device_scale": 2,
+  "source": "c4-red-o",
+  "note": "48, 96 and 240 px"
+ },
+ "20261215_C4-Amp-B-Sizes-Red-2x-Proposed.webp": {
+  "width": 922,
+  "height": 576,
+  "device_scale": 2,
+  "source": "c4-red-p",
+  "note": ""
+ },
+ "20261215_C4-Amp-B-Inner-Edge-24-Times-Original.webp": {
+  "width": 528,
+  "height": 792,
+  "device_scale": 2,
+  "source": "c4-edge-o at 2x",
+  "note": "the inner edge of the arm, 24 times at true size, the outline's points in red"
+ },
+ "20261215_C4-Amp-B-Inner-Edge-24-Times-Proposed.webp": {
+  "width": 528,
+  "height": 792,
+  "device_scale": 2,
+  "source": "c4-edge-p at 2x",
+  "note": "the inner edge of the arm, 24 times at true size, the outline's points in red"
+ },
+ "20261215_C5-Hinge-Diagram-1100px-Newsprint-1x-Original.webp": {
+  "width": 1148,
+  "height": 311,
+  "device_scale": 1,
+  "source": "c5-np-o",
+  "note": "the display master 1,100 px wide"
+ },
+ "20261215_C5-Hinge-Diagram-1100px-Newsprint-2x-Original.webp": {
+  "width": 2296,
+  "height": 622,
+  "device_scale": 2,
+  "source": "c5-np-o",
+  "note": "the display master 1,100 px wide"
+ },
+ "20261215_C5-Hinge-Diagram-1100px-Newsprint-1x-Proposed.webp": {
+  "width": 1148,
+  "height": 311,
+  "device_scale": 1,
+  "source": "c5-np-p",
+  "note": "the display master 1,100 px wide"
+ },
+ "20261215_C5-Hinge-Diagram-1100px-Newsprint-2x-Proposed.webp": {
+  "width": 2296,
+  "height": 622,
+  "device_scale": 2,
+  "source": "c5-np-p",
+  "note": "the display master 1,100 px wide"
+ },
+ "20261215_C5-Hinge-Diagram-1100px-Charcoal-1x-Original.webp": {
+  "width": 1148,
+  "height": 311,
+  "device_scale": 1,
+  "source": "c5-ch-o",
+  "note": "the display master 1,100 px wide"
+ },
+ "20261215_C5-Hinge-Diagram-1100px-Charcoal-2x-Original.webp": {
+  "width": 2296,
+  "height": 622,
+  "device_scale": 2,
+  "source": "c5-ch-o",
+  "note": "the display master 1,100 px wide"
+ },
+ "20261215_C5-Hinge-Diagram-1100px-Charcoal-1x-Proposed.webp": {
+  "width": 1148,
+  "height": 311,
+  "device_scale": 1,
+  "source": "c5-ch-p",
+  "note": "the display master 1,100 px wide"
+ },
+ "20261215_C5-Hinge-Diagram-1100px-Charcoal-2x-Proposed.webp": {
+  "width": 2296,
+  "height": 622,
+  "device_scale": 2,
+  "source": "c5-ch-p",
+  "note": "the display master 1,100 px wide"
+ },
+ "20261215_C5-Hinge-Diagram-533px-1x-Original.webp": {
+  "width": 581,
+  "height": 176,
+  "device_scale": 1,
+  "source": "c5-min-o",
+  "note": "at its minimum, 533 px wide"
+ },
+ "20261215_C5-Hinge-Diagram-533px-2x-Original.webp": {
+  "width": 1162,
+  "height": 352,
+  "device_scale": 2,
+  "source": "c5-min-o",
+  "note": "at its minimum, 533 px wide"
+ },
+ "20261215_C5-Hinge-Diagram-533px-1x-Proposed.webp": {
+  "width": 581,
+  "height": 176,
+  "device_scale": 1,
+  "source": "c5-min-p",
+  "note": "at its minimum, 533 px wide"
+ },
+ "20261215_C5-Hinge-Diagram-533px-2x-Proposed.webp": {
+  "width": 1162,
+  "height": 352,
+  "device_scale": 2,
+  "source": "c5-min-p",
+  "note": "at its minimum, 533 px wide"
+ },
+ "20261215_C3-L4-L7-L5-Newsprint-1x-Original.webp": {
+  "width": 678,
+  "height": 189,
+  "device_scale": 1,
+  "source": "c3-np-o",
+  "note": "L4 at 304 px, L7 Track with its word at 17 px, L5 at 388 px"
+ },
+ "20261215_C3-L4-L7-L5-Newsprint-2x-Original.webp": {
+  "width": 1356,
+  "height": 378,
+  "device_scale": 2,
+  "source": "c3-np-o",
+  "note": "L4 at 304 px, L7 Track with its word at 17 px, L5 at 388 px"
+ },
+ "20261215_C3-L4-L7-L5-Newsprint-1x-Proposed.webp": {
+  "width": 673,
+  "height": 189,
+  "device_scale": 1,
+  "source": "c3-np-p",
+  "note": "L4 at 304 px, L7 Track with its word at 17 px, L5 at 388 px"
+ },
+ "20261215_C3-L4-L7-L5-Newsprint-2x-Proposed.webp": {
+  "width": 1346,
+  "height": 378,
+  "device_scale": 2,
+  "source": "c3-np-p",
+  "note": "L4 at 304 px, L7 Track with its word at 17 px, L5 at 388 px"
+ },
+ "20261215_C3-L4-L7-L5-Charcoal-1x-Original.webp": {
+  "width": 678,
+  "height": 189,
+  "device_scale": 1,
+  "source": "c3-ch-o",
+  "note": "L4 at 304 px, L7 Track with its word at 17 px, L5 at 388 px"
+ },
+ "20261215_C3-L4-L7-L5-Charcoal-2x-Original.webp": {
+  "width": 1356,
+  "height": 378,
+  "device_scale": 2,
+  "source": "c3-ch-o",
+  "note": "L4 at 304 px, L7 Track with its word at 17 px, L5 at 388 px"
+ },
+ "20261215_C3-L4-L7-L5-Charcoal-1x-Proposed.webp": {
+  "width": 673,
+  "height": 189,
+  "device_scale": 1,
+  "source": "c3-ch-p",
+  "note": "L4 at 304 px, L7 Track with its word at 17 px, L5 at 388 px"
+ },
+ "20261215_C3-L4-L7-L5-Charcoal-2x-Proposed.webp": {
+  "width": 1346,
+  "height": 378,
+  "device_scale": 2,
+  "source": "c3-ch-p",
+  "note": "L4 at 304 px, L7 Track with its word at 17 px, L5 at 388 px"
+ },
+ "20261215_C3-L7-Four-Files-1x-Proposed.webp": {
+  "width": 956,
+  "height": 297,
+  "device_scale": 1,
+  "source": "c3-l7-p",
+  "note": "each file with the wordmark 44 px tall, and with its word at 13 px"
+ },
+ "20261215_C3-L6-884px-1x-Original.webp": {
+  "width": 884,
+  "height": 190,
+  "device_scale": 1,
+  "source": "c3-l6-o",
+  "note": ""
+ },
+ "20261215_C3-L6-884px-1x-Proposed.webp": {
+  "width": 884,
+  "height": 191,
+  "device_scale": 1,
+  "source": "c3-l6-p",
+  "note": ""
+ },
+ "20261215_C3-L7-Four-Files-2x-Proposed.webp": {
+  "width": 1912,
+  "height": 594,
+  "device_scale": 2,
+  "source": "c3-l7-p",
+  "note": "each file with the wordmark 44 px tall, and with its word at 13 px"
+ },
+ "20261215_C3-L6-884px-2x-Original.webp": {
+  "width": 1768,
+  "height": 380,
+  "device_scale": 2,
+  "source": "c3-l6-o",
+  "note": ""
+ },
+ "20261215_C3-L6-884px-2x-Proposed.webp": {
+  "width": 1768,
+  "height": 382,
+  "device_scale": 2,
+  "source": "c3-l6-p",
+  "note": ""
+ },
+ "20261215_C6-Hinge-Headlines-Newsprint-1x-Original.webp": {
+  "width": 576,
+  "height": 437,
+  "device_scale": 1,
+  "source": "c6-np-o",
+  "note": "title 56 px, section 44 px, H3 26 px"
+ },
+ "20261215_C6-H3-32px-And-H4-Newsprint-1x-Original.webp": {
+  "width": 456,
+  "height": 262,
+  "device_scale": 1,
+  "source": "c6-more-o",
+  "note": ""
+ },
+ "20261215_C6-H3-26px-Newsprint-1x-Original.webp": {
+  "width": 199,
+  "height": 61,
+  "device_scale": 1,
+  "source": "c6-h3-o",
+  "note": ""
+ },
+ "20261215_C6-Hinge-Headlines-Newsprint-2x-Original.webp": {
+  "width": 1152,
+  "height": 874,
+  "device_scale": 2,
+  "source": "c6-np-o",
+  "note": "title 56 px, section 44 px, H3 26 px"
+ },
+ "20261215_C6-H3-32px-And-H4-Newsprint-2x-Original.webp": {
+  "width": 912,
+  "height": 524,
+  "device_scale": 2,
+  "source": "c6-more-o",
+  "note": ""
+ },
+ "20261215_C6-H3-26px-Newsprint-2x-Original.webp": {
+  "width": 398,
+  "height": 122,
+  "device_scale": 2,
+  "source": "c6-h3-o",
+  "note": ""
+ },
+ "20261215_C6-H3-26px-Newsprint-1x-Eight-Times-Original.webp": {
+  "width": 1200,
+  "height": 248,
+  "device_scale": 1,
+  "source": "c6-h3-o at 1x, the second line's first 150 px, each pixel eight times",
+  "note": ""
+ },
+ "20261215_C6-Hinge-Headlines-Newsprint-1x-Proposed.webp": {
+  "width": 576,
+  "height": 438,
+  "device_scale": 1,
+  "source": "c6-np-p",
+  "note": "title 56 px, section 44 px, H3 26 px"
+ },
+ "20261215_C6-H3-32px-And-H4-Newsprint-1x-Proposed.webp": {
+  "width": 456,
+  "height": 263,
+  "device_scale": 1,
+  "source": "c6-more-p",
+  "note": ""
+ },
+ "20261215_C6-H3-26px-Newsprint-1x-Proposed.webp": {
+  "width": 199,
+  "height": 61,
+  "device_scale": 1,
+  "source": "c6-h3-p",
+  "note": ""
+ },
+ "20261215_C6-Hinge-Headlines-Newsprint-2x-Proposed.webp": {
+  "width": 1152,
+  "height": 876,
+  "device_scale": 2,
+  "source": "c6-np-p",
+  "note": "title 56 px, section 44 px, H3 26 px"
+ },
+ "20261215_C6-H3-32px-And-H4-Newsprint-2x-Proposed.webp": {
+  "width": 912,
+  "height": 526,
+  "device_scale": 2,
+  "source": "c6-more-p",
+  "note": ""
+ },
+ "20261215_C6-H3-26px-Newsprint-2x-Proposed.webp": {
+  "width": 398,
+  "height": 122,
+  "device_scale": 2,
+  "source": "c6-h3-p",
+  "note": ""
+ },
+ "20261215_C6-H3-26px-Newsprint-1x-Eight-Times-Proposed.webp": {
+  "width": 1200,
+  "height": 248,
+  "device_scale": 1,
+  "source": "c6-h3-p at 1x, the second line's first 150 px, each pixel eight times",
+  "note": ""
+ },
+ "20261215_C6-H3-26px-White-1x-Stays-Red.webp": {
+  "width": 386,
+  "height": 158,
+  "device_scale": 1,
+  "source": "c6-wh-s",
+  "note": ""
+ },
+ "20261215_C6-Second-Ask-17px-White-1x-Red.webp": {
+  "width": 300,
+  "height": 63,
+  "device_scale": 1,
+  "source": "c6-small-wh-o",
+  "note": "Illustrative: a hinge line at 17 px bold"
+ },
+ "20261215_C6-Second-Ask-17px-White-1x-Ink.webp": {
+  "width": 300,
+  "height": 63,
+  "device_scale": 1,
+  "source": "c6-small-wh-p",
+  "note": "Illustrative: a hinge line at 17 px bold"
+ },
+ "20261215_C6-H3-26px-White-2x-Stays-Red.webp": {
+  "width": 772,
+  "height": 316,
+  "device_scale": 2,
+  "source": "c6-wh-s",
+  "note": ""
+ },
+ "20261215_C6-Second-Ask-17px-White-2x-Red.webp": {
+  "width": 600,
+  "height": 126,
+  "device_scale": 2,
+  "source": "c6-small-wh-o",
+  "note": "Illustrative: a hinge line at 17 px bold"
+ },
+ "20261215_C6-Second-Ask-17px-White-2x-Ink.webp": {
+  "width": 600,
+  "height": 126,
+  "device_scale": 2,
+  "source": "c6-small-wh-p",
+  "note": "Illustrative: a hinge line at 17 px bold"
+ },
+ "20261215_C6-H3-26px-Charcoal-1x-Stays-Red.webp": {
+  "width": 386,
+  "height": 159,
+  "device_scale": 1,
+  "source": "c6-ch-s",
+  "note": ""
+ },
+ "20261215_C6-Second-Ask-17px-Charcoal-1x-Red.webp": {
+  "width": 300,
+  "height": 63,
+  "device_scale": 1,
+  "source": "c6-small-ch-o",
+  "note": "Illustrative: a hinge line at 17 px bold"
+ },
+ "20261215_C6-Second-Ask-17px-Charcoal-1x-Ink.webp": {
+  "width": 300,
+  "height": 63,
+  "device_scale": 1,
+  "source": "c6-small-ch-p",
+  "note": "Illustrative: a hinge line at 17 px bold"
+ },
+ "20261215_C6-H3-26px-Charcoal-2x-Stays-Red.webp": {
+  "width": 772,
+  "height": 318,
+  "device_scale": 2,
+  "source": "c6-ch-s",
+  "note": ""
+ },
+ "20261215_C6-Second-Ask-17px-Charcoal-2x-Red.webp": {
+  "width": 600,
+  "height": 126,
+  "device_scale": 2,
+  "source": "c6-small-ch-o",
+  "note": "Illustrative: a hinge line at 17 px bold"
+ },
+ "20261215_C6-Second-Ask-17px-Charcoal-2x-Ink.webp": {
+  "width": 600,
+  "height": 126,
+  "device_scale": 2,
+  "source": "c6-small-ch-p",
+  "note": "Illustrative: a hinge line at 17 px bold"
+ },
+ "20261215_B35-Pillar-Row-48px-Newsprint-1x-Original.webp": {
+  "width": 703,
+  "height": 96,
+  "device_scale": 1,
+  "source": "b35-row-np-o",
+  "note": ""
+ },
+ "20261215_B35-Symbols-24px-All-41-Newsprint-1x-Original.webp": {
+  "width": 832,
+  "height": 204,
+  "device_scale": 1,
+  "source": "b35-41-np-o",
+  "note": ""
+ },
+ "20261215_B35-Two-Fits-And-Search-24px-Newsprint-1x-Original.webp": {
+  "width": 184,
+  "height": 73,
+  "device_scale": 1,
+  "source": "b35-small-np-o",
+  "note": "CL-032, CL-039 and Search at 24 px"
+ },
+ "20261215_B35-Pillar-Row-48px-Newsprint-2x-Original.webp": {
+  "width": 1406,
+  "height": 192,
+  "device_scale": 2,
+  "source": "b35-row-np-o",
+  "note": ""
+ },
+ "20261215_B35-Symbols-24px-All-41-Newsprint-2x-Original.webp": {
+  "width": 1664,
+  "height": 408,
+  "device_scale": 2,
+  "source": "b35-41-np-o",
+  "note": ""
+ },
+ "20261215_B35-Two-Fits-And-Search-24px-Newsprint-2x-Original.webp": {
+  "width": 368,
+  "height": 146,
+  "device_scale": 2,
+  "source": "b35-small-np-o",
+  "note": "CL-032, CL-039 and Search at 24 px"
+ },
+ "20261215_B35-Pillar-Icons-48px-1x-Hard-Pixels-Original.webp": {
+  "width": 1296,
+  "height": 288,
+  "device_scale": 1,
+  "source": "b35-row-np-o at 1x, the four icons, each pixel six times",
+  "note": ""
+ },
+ "20261215_B35-Two-Fits-And-Search-24px-1x-Hard-Pixels-Original.webp": {
+  "width": 1472,
+  "height": 584,
+  "device_scale": 1,
+  "source": "b35-small-np-o at 1x, each pixel eight times",
+  "note": ""
+ },
+ "20261215_B35-Pillar-Row-48px-Newsprint-1x-Proposed.webp": {
+  "width": 703,
+  "height": 96,
+  "device_scale": 1,
+  "source": "b35-row-np-p",
+  "note": ""
+ },
+ "20261215_B35-Symbols-24px-All-41-Newsprint-1x-Proposed.webp": {
+  "width": 832,
+  "height": 204,
+  "device_scale": 1,
+  "source": "b35-41-np-p",
+  "note": ""
+ },
+ "20261215_B35-Two-Fits-And-Search-24px-Newsprint-1x-Proposed.webp": {
+  "width": 184,
+  "height": 73,
+  "device_scale": 1,
+  "source": "b35-small-np-p",
+  "note": "CL-032, CL-039 and Search at 24 px"
+ },
+ "20261215_B35-Pillar-Row-48px-Newsprint-2x-Proposed.webp": {
+  "width": 1406,
+  "height": 192,
+  "device_scale": 2,
+  "source": "b35-row-np-p",
+  "note": ""
+ },
+ "20261215_B35-Symbols-24px-All-41-Newsprint-2x-Proposed.webp": {
+  "width": 1664,
+  "height": 408,
+  "device_scale": 2,
+  "source": "b35-41-np-p",
+  "note": ""
+ },
+ "20261215_B35-Two-Fits-And-Search-24px-Newsprint-2x-Proposed.webp": {
+  "width": 368,
+  "height": 146,
+  "device_scale": 2,
+  "source": "b35-small-np-p",
+  "note": "CL-032, CL-039 and Search at 24 px"
+ },
+ "20261215_B35-Pillar-Icons-48px-1x-Hard-Pixels-Proposed.webp": {
+  "width": 1296,
+  "height": 288,
+  "device_scale": 1,
+  "source": "b35-row-np-p at 1x, the four icons, each pixel six times",
+  "note": ""
+ },
+ "20261215_B35-Two-Fits-And-Search-24px-1x-Hard-Pixels-Proposed.webp": {
+  "width": 1472,
+  "height": 584,
+  "device_scale": 1,
+  "source": "b35-small-np-p at 1x, each pixel eight times",
+  "note": ""
+ },
+ "20261215_B35-Pillar-Row-48px-Charcoal-1x-Original.webp": {
+  "width": 703,
+  "height": 96,
+  "device_scale": 1,
+  "source": "b35-row-ch-o",
+  "note": ""
+ },
+ "20261215_B35-Symbols-24px-All-41-Charcoal-1x-Original.webp": {
+  "width": 832,
+  "height": 205,
+  "device_scale": 1,
+  "source": "b35-41-ch-o",
+  "note": ""
+ },
+ "20261215_B35-Two-Fits-And-Search-24px-Charcoal-1x-Original.webp": {
+  "width": 184,
+  "height": 73,
+  "device_scale": 1,
+  "source": "b35-small-ch-o",
+  "note": "CL-032, CL-039 and Search at 24 px"
+ },
+ "20261215_B35-Pillar-Row-48px-Charcoal-2x-Original.webp": {
+  "width": 1406,
+  "height": 192,
+  "device_scale": 2,
+  "source": "b35-row-ch-o",
+  "note": ""
+ },
+ "20261215_B35-Symbols-24px-All-41-Charcoal-2x-Original.webp": {
+  "width": 1664,
+  "height": 410,
+  "device_scale": 2,
+  "source": "b35-41-ch-o",
+  "note": ""
+ },
+ "20261215_B35-Two-Fits-And-Search-24px-Charcoal-2x-Original.webp": {
+  "width": 368,
+  "height": 146,
+  "device_scale": 2,
+  "source": "b35-small-ch-o",
+  "note": "CL-032, CL-039 and Search at 24 px"
+ },
+ "20261215_B35-Pillar-Row-48px-Charcoal-1x-Proposed.webp": {
+  "width": 703,
+  "height": 96,
+  "device_scale": 1,
+  "source": "b35-row-ch-p",
+  "note": ""
+ },
+ "20261215_B35-Symbols-24px-All-41-Charcoal-1x-Proposed.webp": {
+  "width": 832,
+  "height": 204,
+  "device_scale": 1,
+  "source": "b35-41-ch-p",
+  "note": ""
+ },
+ "20261215_B35-Two-Fits-And-Search-24px-Charcoal-1x-Proposed.webp": {
+  "width": 184,
+  "height": 73,
+  "device_scale": 1,
+  "source": "b35-small-ch-p",
+  "note": "CL-032, CL-039 and Search at 24 px"
+ },
+ "20261215_B35-Pillar-Row-48px-Charcoal-2x-Proposed.webp": {
+  "width": 1406,
+  "height": 192,
+  "device_scale": 2,
+  "source": "b35-row-ch-p",
+  "note": ""
+ },
+ "20261215_B35-Symbols-24px-All-41-Charcoal-2x-Proposed.webp": {
+  "width": 1664,
+  "height": 408,
+  "device_scale": 2,
+  "source": "b35-41-ch-p",
+  "note": ""
+ },
+ "20261215_B35-Two-Fits-And-Search-24px-Charcoal-2x-Proposed.webp": {
+  "width": 368,
+  "height": 146,
+  "device_scale": 2,
+  "source": "b35-small-ch-p",
+  "note": "CL-032, CL-039 and Search at 24 px"
+ },
+ "20261215_R14-Forced-Colors-Light-Candidates.webp": {
+  "width": 1468,
+  "height": 506,
+  "device_scale": 1,
+  "source": "r14 sheet under forced colors, light",
+  "note": ""
+ },
+ "20261215_R14-Forced-Colors-Dark-Candidates.webp": {
+  "width": 1468,
+  "height": 506,
+  "device_scale": 1,
+  "source": "r14 sheet under forced colors, dark",
+  "note": ""
+ },
+ "20261215_R14-Candidates-As-Placed-Newsprint.webp": {
+  "width": 1468,
+  "height": 506,
+  "device_scale": 1,
+  "source": "r14 sheet, no forced colors",
+  "note": ""
+ }
+}

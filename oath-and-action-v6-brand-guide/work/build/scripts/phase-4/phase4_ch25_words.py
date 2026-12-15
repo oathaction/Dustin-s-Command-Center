@@ -98,11 +98,11 @@ PIECES = {
             'kicker': 'Explainer · Reform 101',
             'headline': 'Open primaries, explained.',
             # NB-1: the rule as a supporter of it would accept, with the step § 38 allows.
-            # Apply 3 (FE3-12; the research lead's F4, row 4.3): the deck says what a primary is. Three lines of 418 pt
-            # (static Inter 400, 14 pt, greedy wrap); the finding's own last clause, "that would change that", set four
+            # Apply 3 (FE3-12; the research lead's F4, row 4.3): the deck says what a primary is, in the finding's own
+            # first sentence, then who may vote and how to tell the committee. Two lines of 504 pt, 144 characters (the
+            # design director's Spec 11: the front holds two lines; the finding's whole deck set four)
             'standfirst': ('A primary is the election that chooses each party’s candidate. This sheet says who may vote '
-                           'in one in Massachusetts and how to tell the committee what you think of a bill to change '
-                           'it.'),
+                           'in one and how to tell the committee what you think.'),
             'blocks': [
                 {'label': '01 The rule now',
                  # ST-3, CE-10 and ST-4: "As of" before a status (Rule 13.10); the 15 is a real count, so it sits
@@ -225,14 +225,13 @@ PIECES = {
                 'Massachusetts’s rule is M.G.L. c. 53, §§ 37 and 38.'),
             # DR-414: the front's Question 3 line takes its own line on the back, after the source line (Engineer P
             # sets it), in H04's order; the shares count yes and no, without blanks.
-            'front_source_line': ('Question 3, on the front: Secretary of the Commonwealth of Massachusetts, election '
+            # Apply 3, B11 (the creative director's ruling; the main session's ruling of 21:58 UTC): the front's short
+            # first label leaves out what is real, so this line says the vote is on record. Three words before the
+            # colon; every word of the record after it stands as approved. Six lines of 246 pt, as before
+            'front_source_line': ('Question 3, on the front, is on record: Secretary of the Commonwealth of Massachusetts, election '
                                   'statistics, ballot questions, state election of November 3, 2026, Massachusetts. '
                                   'Retrieved December 5, 2026. Yes 1,036,345, no 1,613,458; the shares leave out blank '
                                   'ballots.'),
-            # Apply 3, B11 (the creative director's ruling on the explainer's first label): the front's short label
-            # leaves out what is real, so the back's notes say it, with the sources
-            'record_note': ('On the front, Massachusetts’s rule and the vote on Question 3 are on the public record. '
-                            'Bill H.99011 and its hearing are invented.'),
             'foot': None,   # as the front's
         },
         # The plate's one overlay layer and its switch (chapter 23's form).
@@ -275,13 +274,17 @@ PIECES = {
                 'editorial commitment. The web address, the chair’s address, the chair and the bill carry Illustrative '
                 'labels.'),
         'switch': 'Show the live area',
-        'legends': {'letter': ['Live area: every word sits 0.5 in or more inside the trim.']},
+        'legends': {'letter': ['Live area: every word sits 0.5 in or more inside the trim.'],
+                    'second_sheet': ['Live area: every word sits 0.5 in or more inside the trim.']},
         'masthead': [[_run('Oath & Action')], [_run(ADDRESS, LABEL)]],
         'wordmark_read_aloud': WORDMARK_READ,
         'date': 'December 5, 2026',
         # Apply 3, B28 (FE8-17): the inside address, under the date at the left margin, three lines of the four the
         # rule allows; invented, so one Illustrative label follows its last line (the accessibility lead's R8)
-        'inside_address': {'lines': ['Chair Whitcomb', 'Committee on Election Rules', 'State House, Boston, Massachusetts'],
+        # The second line names no committee (the main session's ruling of 21:34 UTC): a made-up name beside a real
+        # building would read as an error
+        'inside_address': {'lines': ['Chair Whitcomb', 'The committee hearing H.99011',
+                                     'State House, Boston, Massachusetts'],
                            'label': LABEL},
         'salutation': [_run('Dear Chair Whitcomb,', LABEL)],
         'paragraphs': [
@@ -294,6 +297,20 @@ PIECES = {
         ],
         'close': 'With respect,',
         'signature': ['Dustin Cathcart', 'Founder and Editor'],
+        # Apply 3, B28 (FE8-17; the design director's Spec 13; Engineer P's contract C6): the second sheet, the last
+        # sheet of a longer letter, as a view of its own. One paragraph that runs on from a first sheet, then the
+        # letter's own close and signature, and the page number's words for the footer. The bill is invented, so the
+        # sheet carries its own label
+        'second_sheet': {
+            'paragraphs': [
+                [_run('If the committee would like more copies of either before the hearing on H.99011', LABEL),
+                 _run(', or the sources behind the explainer’s chart, write to the editor and we will send them.')],
+            ],
+            'page': 'Page 2',
+            'alt': ('The second sheet of a longer letter, on white with no wordmark: the letter’s last paragraph, the '
+                    'close With respect, and the signature of Dustin Cathcart, Founder and Editor, over a footer with '
+                    'the lockmark at the left and Page 2 at the right. The bill carries an Illustrative label.'),
+        },
         # Rule 08.2's footer: the lockmark and the tagline at the left, the commitment at the right.
         'foot': {
             'tagline': TAGLINE,
@@ -388,6 +405,51 @@ PIECES = {
                           + [[_run(S04['title'])]] + [[_run(S04['measure_line'])]]
                           + [[_run(x)] for x in S04['notes']] + [[_run(S04['source_line'])]]),
     },
+    # ============================================================================== P08, slide: section
+    # Apply 3, B28 (FE8-12; the design director's Spec 12; Engineer P's contract C5): two more layouts, both on
+    # Newsprint. The deck's order is cover, section, content, data, ask (P03, P08, P04, P05, P09).
+    'P08': {
+        'name': 'Slide, section',
+        'section_label': 'Which primary',
+        'alt': ('A slide on Newsprint that opens section 02, Which primary: the numeral 02 set large over the question '
+                'Which primary can you vote in?'),
+        'legends': {'section': ['The slide grid’s margins: 120 px at the sides, 96 px at the top and foot.']},
+        'section_number': '02',
+        # Two lines of Display, 787 and 853 px on 1,680 by the design director's measure
+        'title': ['Which primary', 'can you vote in?'],
+        'foot': '02 Which primary · 3 of 12',
+        'lockmark_read_aloud': LOCKMARK_READ,
+        'speaker_notes': [
+            [_run('Section two asks which primary a Massachusetts voter can vote in. The next slide gives the rule.')],
+        ],
+    },
+    # ============================================================================== P09, slide: the ask
+    # The deck's last slide: the one ask card under its wordless red band, the day set large, and one step. The head is
+    # Rule 01.22's label, as on the explainer (FE1-15). `date` names the day and the date lines once for a screen
+    # reader; `title` is the step as plain words, for the slide's title in the tags and the .pptx, with the label read
+    # right after the bill's number. The research lead's F4, row 4.6, holds each weekday.
+    'P09': {
+        'name': 'Slide, the ask',
+        'kicker': 'What you can do',
+        'alt': ('A slide on Newsprint headed What you can do: a card under a red band with the day 14 set large beside '
+                'Monday, December 2026, the step Send written testimony on H.99011, an Illustrative bill, to the '
+                'committee by Monday, December 14., and under the card the line The committee hears the bill on '
+                'Tuesday, December 15, 2026.'),
+        'legends': {'ask': ['The slide grid’s margins: 120 px at the sides, 96 px at the top and foot.']},
+        'day': '14',
+        'date_lines': ['Monday', 'December 2026'],
+        'date': 'Monday, December 14, 2026',
+        'step': [_run('Send written testimony on H.99011', LABEL),
+                 _run(' to the committee by Monday, December\u00a014.')],
+        'title': 'Send written testimony on H.99011 (Illustrative) to the committee by Monday, December 14.',
+        'foot_line': 'The committee hears the bill on Tuesday, December 15, 2026.',
+        'foot': 'What you can do · 12 of 12',
+        'lockmark_read_aloud': LOCKMARK_READ,
+        'speaker_notes': [
+            [_run('The deck ends on one step with its date. Written testimony on H.99011', LABEL),
+             _run(' is due the day before the hearing, and the explainer’s front says where to send it.')],
+        ],
+    },
     # ============================================================================== P06, the event poster
     'P06': {
         'name': 'Event poster',
@@ -425,9 +487,10 @@ PIECES = {
                 'Photograph to commission',
                 'A resident testifying at a microphone in a state house hearing room, seen from the side at eye level, '
                 'with the committee’s dais in frame.',
-                # AX-12 (chat 15c): the frame is 1536 by 576 pt, exactly 8:3, so "About" goes; Rule 16.8's words name
-                # the ratio and the treatment, and no file size (the specs' row holds 6,400 by 2,400 px at 300 ppi).
-                '8:3, cropped from a 3:2 original · Black and white · Shot list, row 4',
+                # AX-12 (chat 15c): Rule 16.8's words name the ratio and the treatment, and no file size. Apply 3
+                # (the design director's Spec 9b; the main session's ruling of 21:58 UTC): the frame as built is 1,536
+                # by 408 pt, 64:17, which the line gives as 15:4; Dustin is asked by name at the next stop
+                '15:4, cropped from a 3:2 original · Black and white · Shot list, row 4',
                 'Focal point: the witness and the microphone on the left third, the dais across the top third.',
                 'Light: available light, as the room has it.',
                 'Caption to write from the record: who, what, where and when, then the credit.',
@@ -441,9 +504,8 @@ PIECES = {
         # straight after the date, time and place, with its one-word label
         'access': [_run('The room is step-free. To ask for an interpreter or captions, write to us by Thursday, '
                         'October\u00a029, at oathandaction.org/workshop.', LABEL)],
-        # RS-3: one line in the third column's 496 pt (403 pt, static Inter 400 at 40 pt), clear of "7:40 p.m.".
-        # Apply 3, B13 (FE8-16): the line now closes the deck. The key stays until the renderer stops reading it.
-        'bring': {'label': 'Bring a question', 'line': 'Any rule you live with'},
+        # Apply 3, B13 (FE8-16): "Bring a question" closes the deck now, and no form reads the old `bring` key, which
+        # left this module once Engineer P had typed the design director's Specs 9 and 9b.
         'agenda': [
             {'time': '6:30\u00a0p.m.', 'head': 'How a hearing works',
              'text': 'How a committee schedules a hearing, and who may speak.'},
@@ -569,7 +631,7 @@ W = {
     'instruction': 'Print each piece in the brand’s CMYK values on the shared scale, and set slides on their own grid.',
     'intro': [
         'This chapter sets the pieces we print and present beside a report: a one-page explainer printed on both '
-        'sides, a letterhead, three slide layouts, a poster for a workshop and a table tent. Each printed piece takes '
+        'sides, a letterhead, five slide layouts, a poster for a workshop and a table tent. Each printed piece takes '
         'the report’s 10 pt floor and prints in four-color process through the GRACoL 2013 uncoated profile, with '
         '0.125 in of bleed wherever its ground reaches an edge. The Letter pieces share the report’s print scale, the '
         'poster and the tent take sign sizes, and the slides take a grid of their own.',
@@ -772,10 +834,14 @@ R['25.4'] = {
               ('Second sheet', 'White stock with the lockmark and the page number in the footer and no wordmark; top '
                                'margin 1 in, the other margins as the first sheet')],
     'builders': ['Set the office app’s margins from the table before typing the first line.'],
-    'correct_caption': ('The letterhead with a letter set in its text area, at about nine-tenths of true size on a '
-                        '1,440 px screen.'),
-    'correct_alt': ('A Letter page with the wordmark at its head, a dated letter in its text area and a footer with '
-                    'the tagline and the editorial commitment.'),
+    # Apply 3, B28 (FE8-17): the plate shows the two sheets. The caption gives no scale until the plate is built
+    # with both and measured at 1,440 px (the editor's notes, register row A3-ED-11)
+    'correct_caption': ('The letterhead with a letter set in its text area, and the second sheet of a longer letter, '
+                        'which carries no wordmark and numbers its page in the footer.'),
+    'correct_alt': ('Two Letter pages. The first has the wordmark at its head, a dated letter with the chair’s address '
+                    'under the date, and a footer with the tagline and the editorial commitment. The second has no '
+                    'wordmark: a letter’s last paragraph, its close and signature, and a footer with the lockmark and '
+                    'Page 2.'),
     'failure_caption': ('<strong>Fails Rule 25.4.</strong> The letterhead prints a street address and an email address '
                         'the colophon has not settled.'),
     'failure_alt': ('A letterhead whose head prints, under the wordmark, Oath & Action, the street address 14 Elm '
@@ -785,9 +851,13 @@ R['25.4'] = {
 }
 R['25.5'] = {
     'title': 'Set slides at 1920 by 1080 on the slide grid, with Prussian for covers alone.',
-    'rule': ['A slide is 1920 by 1080 px, and the .pptx file sets it at 13.333 by 7.5 in. Its margins are 120 px at the sides and 96 px '
+    # Apply 3, B28 (FE8-12): the first sentence names the five layouts, and the scale gains its figure size
+    'rule': ['A deck draws from five layouts: a cover, a section opener, a content slide, a data slide and the ask, '
+             'which closes the deck on one step with its date. '
+             'A slide is 1920 by 1080 px, and the .pptx file sets it at 13.333 by 7.5 in. Its margins are 120 px at the sides and 96 px '
              'at the top and foot, twelve columns of 118 px with 24 px gutters run across it, and its words sit on a '
-             '24 px baseline. Titles set at 72 px or more, body text at 48, chart words at 36 and the footer at 28. A '
+             '24 px baseline. Titles set at 72 px or more, body text at 48, chart words at 36 and the footer at 28, and '
+             'a section’s numeral and the ask’s day set as figures at 288 px. A '
              'cover slide may take Prussian, with every word and mark in White and no red; every other slide is '
              'Newsprint. Each slide has its own title, and the speaker notes, the text under each slide that the '
              'presenter reads and a screen reader reaches, carry what the slide has no room for.'],
@@ -795,18 +865,28 @@ R['25.5'] = {
             'let a screen reader list the deck.'),
     'basis': ('Rule 05.3; Microsoft’s pages on slide size and accessible presentations, read December 1, 2026; our '
               'accessibility lead’s floors for slides, December 1, 2026'),
-    'specs': [('Size', '1920 by 1080 px; 13.333 by 7.5 in'),
+    'specs': [('Layouts', 'Five: the cover, the section opener, the content slide, the data slide and the ask, which '
+                          'comes last'),
+              ('Size', '1920 by 1080 px; 13.333 by 7.5 in'),
               ('Grid', 'Margins 120 px and 96 px; twelve columns of 118 px with 24 px gutters; a 24 px baseline'),
               ('Floors', 'Titles 72 px, body 48, chart words 36, footer 28'),
+              ('Figures', '288 px, twelve baseline units: a section’s numeral and the ask’s day'),
+              ('Section opener', 'The section’s numeral and its question, on Newsprint'),
+              ('The ask', 'The one ask card with its wordless red band, the day set large and one step, which is the '
+                          'slide’s title; on Newsprint'),
               ('Prussian', 'Covers only, every mark White, no red'),
               ('File', 'A .pptx with live text, titles in their placeholders and speaker notes, naming its fonts, '
                        'which embed when the file is saved from PowerPoint; PNGs and a tagged PDF from the same file')],
     'builders': ['Save the .pptx from PowerPoint with its fonts embedded, then open it in a second app before sending '
                  'it and check that its fonts and titles hold.'],
-    'correct_caption': ('The cover slide on Prussian and the content slide on Newsprint, each at about a fifth of its '
-                        '1,920 px width on a 1,440 px screen.'),
-    'correct_alt': ('Two slides: a dark blue cover with a white title and the wordmark, and a light slide with a '
-                    'two-line title, a short paragraph and a source line.'),
+    # Apply 3, B28: the plate draws four of the five layouts, in the deck's order; Rule 25.6's plate holds the data
+    # slide. No scale until the plate is built with all four and measured (register row A3-ED-11)
+    'correct_caption': ('The cover slide on Prussian, then the section opener, the content slide and the ask on '
+                        'Newsprint.'),
+    'correct_alt': ('Four slides: a dark blue cover with a white title and the wordmark; a light section opener with '
+                    'the numeral 02 over a question; a light slide with a two-line title, a short paragraph and a '
+                    'source line; and a light slide with a card under a red band, the day 14 set large beside its '
+                    'date, and one step.'),
     'failure_caption': '<strong>Fails Rule 25.5.</strong> A red button sits on a Prussian cover slide.',
     'failure_alt': 'A dark blue slide with a red button in its lower right corner.',
 }
@@ -847,7 +927,7 @@ R['25.7'] = {
     'title': 'Size a poster’s lines for the distance they are read from.',
     # DR-424 (board 3, A3, chat 15d): the poster prints with no photograph until one is commissioned, its headline at the
     # sign scale's 288 pt (2.91 in capitals, about 24 ft by 703.5.5's table); the guide keeps the photograph form, whose
-    # labeled frame is 1,536 by 576 pt (8:3, AX-12), with the headline at 192 pt (about 16 ft). DD15a-4.4's no-photograph
+    # labeled frame was 1,536 by 576 pt (8:3, AX-12) until Apply 3 and is 1,536 by 408 pt since (Spec 9b), with the headline at 192 pt (about 16 ft). DD15a-4.4's no-photograph
     # column (chat 15c, A3 sketch) keeps the masthead, the kicker and every line from the date down where the photograph
     # form sets them.
     'rule': ['A poster is 24 by 36 in, with 96 pt margins and a 48 pt baseline, and it prints with no photograph until '
@@ -856,7 +936,7 @@ R['25.7'] = {
              'the agenda close up. The date, time and place set in Inter 700, tracked at +0.03 em, so '
              'their letters meet the ADA standards’ spacing as a benchmark; nothing on the poster prints under 30 pt.',
              'The guide keeps the poster’s photograph form for a producer with a commissioned picture. A labeled frame '
-             'of 1,536 by 576 pt, 8:3, holds the picture’s place across the twelve columns, below the line under the '
+             'of 1,536 by 408 pt, about 15:4, holds the picture’s place across the twelve columns, below the line under the '
              'headline, and the headline sets at 192 pt, read from about 16 ft. The masthead, the kicker and every '
              'line from the date down keep their places in both forms.'],
     'why': ('A poster is read from across a room by someone deciding whether to stop, so its headline reaches farthest '
@@ -872,7 +952,7 @@ R['25.7'] = {
               ('Headline', 'Inter Tight 800: 272 pt on the printed poster, read from about 23 ft; 192 pt in the '
                            'photograph form, from about 16 ft'),
               ('Photograph', 'None on the printed poster until one is commissioned; in the photograph form, a labeled '
-                             'frame of 1,536 by 576 pt, 8:3, across the twelve columns'),
+                             'frame of 1,536 by 408 pt, about 15:4, across the twelve columns'),
               # CD15c-M1 (chat 15c): AX-12's step-under labels, so a producer who follows the row keeps them.
               ('Date, time and place', 'Inter 700 at +0.03 em: the date 96 pt, read from about 9 ft; the time and '
                                        'place 64 pt, from about 6 ft. Each Illustrative label sets one step under '
@@ -908,9 +988,10 @@ R['25.7'] = {
     # CR-M4: the sign scale's distance table under the poster. The build computes each cap height (size times
     # 0.7275, over 72) and its distance by the ADA standards' table 703.5.5, read as a benchmark.
     'scale_head': ['Style', 'Size and leading, pt', 'Cap height, in', 'Read from'],
-    # DR-424 (chat 15d): the printed poster's 288 pt headline is `sdisplayl` (the engineer's key, relayed by the main
+    # DR-424 (chat 15d): the printed poster's headline was `sdisplayl`, 288 pt, until Apply 3 set it in `sdisplaym`, 272 pt (the engineer's key, relayed by the main
     # session); `sdisplay` stays the photograph form's 192 pt. The printed form's row comes first, as on the plate.
-    'scale_rows': {'sdisplayl': 'Headline, printed poster', 'sdisplay': 'Headline, photograph form', 'sinfol': 'Date',
+    # Apply 3, B13: the printed headline's style is `sdisplaym`, 272 pt on the 288 pt line (Engineer P, 21:40 UTC)
+    'scale_rows': {'sdisplaym': 'Headline, printed poster', 'sdisplay': 'Headline, photograph form', 'sinfol': 'Date',
                    'sinfo': 'Time, place and room', 'sinfos': 'The step',
                    'skicker': 'Kicker', 'sread': 'Line under the headline', 'sheads': 'Agenda heads',
                    'stext': 'Agenda text', 'slabel': 'Small heads and pillars',
@@ -920,7 +1001,7 @@ R['25.7'] = {
     # the sizes from the poster renderer and prints each one's cap height and distance. "Labels" above became "Small
     # heads and pillars", what that style sets (Placeholder, Bring a question and the pillars).
     'scale_labels': {'64': 'Illustrative label on the date', '48': 'Illustrative label on the venue',
-                     '30': 'Illustrative label on the kicker and web address'},
+                     '30': 'Illustrative label on the kicker, the access line and the web address'},
     'scale_close': 'Close, under the 6 ft benchmark',
     'scale_ft': 'About {ft} ft',
 }

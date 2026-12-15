@@ -391,9 +391,9 @@
    ]
   },
   "ch Original 240 px at 1x": {
-   "full_color": 1420,
+   "full_color": 1416,
    "blended": 2378,
-   "share_full": 0.374,
+   "share_full": 0.373,
    "ink_box": [
     15,
     15,
@@ -473,8 +473,8 @@
    ]
   },
   "ch Original 240 px at 2x": {
-   "full_color": 8711,
-   "blended": 3507,
+   "full_color": 8707,
+   "blended": 3500,
    "share_full": 0.713,
    "ink_box": [
     30,
@@ -635,8 +635,8 @@
    ]
   },
   "ch Proposed 240 px at 2x": {
-   "full_color": 50188,
-   "blended": 1938,
+   "full_color": 50186,
+   "blended": 1947,
    "share_full": 0.963,
    "ink_box": [
     10,
@@ -663,214 +663,124 @@
   "np Original 16 px master at 1x": {
    "letters_solid_px": 677,
    "letters_blended_px": 470,
-   "share_solid": 0.59,
-   "twin_letters": {
-    "O": "different pixels",
-    "T": "different pixels",
-    "A": "different pixels"
-   }
+   "share_solid": 0.59
   },
   "np Original 24 px master at 1x": {
    "letters_solid_px": 1909,
    "letters_blended_px": 755,
-   "share_solid": 0.717,
-   "twin_letters": {
-    "O": "different pixels",
-    "T": "different pixels",
-    "A": "different pixels"
-   }
+   "share_solid": 0.717
   },
   "np Proposed 16 px master at 1x": {
    "letters_solid_px": 747,
    "letters_blended_px": 307,
-   "share_solid": 0.709,
-   "twin_letters": {
-    "O": "different pixels",
-    "T": "different pixels",
-    "A": "different pixels"
-   }
+   "share_solid": 0.709
   },
   "np Proposed 24 px master at 1x": {
    "letters_solid_px": 2012,
    "letters_blended_px": 528,
-   "share_solid": 0.792,
-   "twin_letters": {
-    "O": "different pixels",
-    "T": "different pixels",
-    "A": "different pixels"
-   }
+   "share_solid": 0.792
   },
   "ch Original 16 px master at 1x": {
-   "letters_solid_px": 676,
-   "letters_blended_px": 477,
-   "share_solid": 0.586,
-   "twin_letters": {
-    "O": "different pixels",
-    "T": "different pixels",
-    "A": "different pixels"
-   }
+   "letters_solid_px": 677,
+   "letters_blended_px": 473,
+   "share_solid": 0.589
   },
   "ch Original 24 px master at 1x": {
-   "letters_solid_px": 1913,
-   "letters_blended_px": 750,
-   "share_solid": 0.718,
-   "twin_letters": {
-    "O": "different pixels",
-    "T": "different pixels",
-    "A": "different pixels"
-   }
+   "letters_solid_px": 1907,
+   "letters_blended_px": 756,
+   "share_solid": 0.716
   },
   "ch Proposed 16 px master at 1x": {
-   "letters_solid_px": 745,
-   "letters_blended_px": 313,
-   "share_solid": 0.704,
-   "twin_letters": {
-    "O": "different pixels",
-    "T": "different pixels",
-    "A": "different pixels"
-   }
+   "letters_solid_px": 746,
+   "letters_blended_px": 312,
+   "share_solid": 0.705
   },
   "ch Proposed 24 px master at 1x": {
-   "letters_solid_px": 2012,
-   "letters_blended_px": 529,
-   "share_solid": 0.792,
-   "twin_letters": {
-    "O": "different pixels",
-    "T": "different pixels",
-    "A": "different pixels"
-   }
-  },
-  "np display master, original against proposed (C4), at 1x": {
-   "pixels_that_differ": 836,
-   "largest_level_difference": 41,
-   "of_pixels": 199584
-  },
-  "np display master, original against proposed (C4), at 2x": {
-   "pixels_that_differ": 2880,
-   "largest_level_difference": 71,
-   "of_pixels": 798336
-  },
-  "ch display master, original against proposed (C4), at 1x": {
-   "pixels_that_differ": 84,
-   "largest_level_difference": 38,
-   "of_pixels": 199440
-  },
-  "ch display master, original against proposed (C4), at 2x": {
-   "pixels_that_differ": 1466,
-   "largest_level_difference": 40,
-   "of_pixels": 797760
+   "letters_solid_px": 2010,
+   "letters_blended_px": 530,
+   "share_solid": 0.791
   }
  },
  "C4": {
-  "Newsprint 48 px at 1x": {
-   "pixels_that_differ": 82,
-   "largest_level_difference": 29,
-   "of_pixels": 2112
-  },
-  "Newsprint 96 px at 1x": {
-   "pixels_that_differ": 154,
-   "largest_level_difference": 37,
-   "of_pixels": 8352
-  },
-  "Newsprint 240 px at 1x": {
-   "pixels_that_differ": 509,
-   "largest_level_difference": 52,
-   "of_pixels": 52320
-  },
-  "Newsprint 480 px at 1x": {
-   "pixels_that_differ": 1088,
-   "largest_level_difference": 89,
-   "of_pixels": 209280
-  },
-  "Newsprint 48 px at 2x": {
-   "pixels_that_differ": 168,
-   "largest_level_difference": 46,
-   "of_pixels": 8352
-  },
-  "Newsprint 96 px at 2x": {
-   "pixels_that_differ": 148,
-   "largest_level_difference": 48,
-   "of_pixels": 33600
-  },
-  "Newsprint 240 px at 2x": {
-   "pixels_that_differ": 1609,
-   "largest_level_difference": 87,
-   "of_pixels": 209280
-  },
-  "Newsprint 480 px at 2x": {
-   "pixels_that_differ": 4007,
-   "largest_level_difference": 181,
-   "of_pixels": 837120
-  },
-  "Charcoal 48 px at 1x": {
+  "48 px at 1x: original against proposed": {
    "pixels_that_differ": 18,
    "largest_level_difference": 11,
    "of_pixels": 2112
   },
-  "Charcoal 96 px at 1x": {
-   "pixels_that_differ": 102,
-   "largest_level_difference": 45,
-   "of_pixels": 8352
+  "48 px at 1x: original against itself, drawn again": {
+   "pixels_that_differ": 0,
+   "largest_level_difference": 0,
+   "of_pixels": 2112
   },
-  "Charcoal 240 px at 1x": {
-   "pixels_that_differ": 527,
-   "largest_level_difference": 44,
-   "of_pixels": 52320
-  },
-  "Charcoal 480 px at 1x": {
-   "pixels_that_differ": 1512,
-   "largest_level_difference": 90,
-   "of_pixels": 209280
-  },
-  "Charcoal 48 px at 2x": {
-   "pixels_that_differ": 17,
+  "96 px at 1x: original against proposed": {
+   "pixels_that_differ": 23,
    "largest_level_difference": 21,
    "of_pixels": 8352
   },
-  "Charcoal 96 px at 2x": {
-   "pixels_that_differ": 202,
-   "largest_level_difference": 53,
-   "of_pixels": 33600
-  },
-  "Charcoal 240 px at 2x": {
-   "pixels_that_differ": 1372,
-   "largest_level_difference": 88,
-   "of_pixels": 209280
-  },
-  "Charcoal 480 px at 2x": {
-   "pixels_that_differ": 3597,
-   "largest_level_difference": 182,
-   "of_pixels": 837120
-  },
-  "Red 48 px at 1x": {
-   "pixels_that_differ": 7,
-   "largest_level_difference": 9,
-   "of_pixels": 2112
-  },
-  "Red 96 px at 1x": {
-   "pixels_that_differ": 20,
-   "largest_level_difference": 17,
+  "96 px at 1x: original against itself, drawn again": {
+   "pixels_that_differ": 0,
+   "largest_level_difference": 0,
    "of_pixels": 8352
   },
-  "Red 240 px at 1x": {
-   "pixels_that_differ": 521,
-   "largest_level_difference": 34,
+  "240 px at 1x: original against proposed": {
+   "pixels_that_differ": 65,
+   "largest_level_difference": 44,
    "of_pixels": 52320
   },
-  "Red 48 px at 2x": {
-   "pixels_that_differ": 44,
-   "largest_level_difference": 18,
+  "240 px at 1x: original against itself, drawn again": {
+   "pixels_that_differ": 0,
+   "largest_level_difference": 0,
+   "of_pixels": 52320
+  },
+  "480 px at 1x: original against proposed": {
+   "pixels_that_differ": 98,
+   "largest_level_difference": 89,
+   "of_pixels": 209280
+  },
+  "480 px at 1x: original against itself, drawn again": {
+   "pixels_that_differ": 0,
+   "largest_level_difference": 0,
+   "of_pixels": 209280
+  },
+  "48 px at 2x: original against proposed": {
+   "pixels_that_differ": 22,
+   "largest_level_difference": 22,
    "of_pixels": 8352
   },
-  "Red 96 px at 2x": {
-   "pixels_that_differ": 303,
-   "largest_level_difference": 38,
+  "48 px at 2x: original against itself, drawn again": {
+   "pixels_that_differ": 0,
+   "largest_level_difference": 0,
+   "of_pixels": 8352
+  },
+  "96 px at 2x: original against proposed": {
+   "pixels_that_differ": 32,
+   "largest_level_difference": 48,
    "of_pixels": 33600
   },
-  "Red 240 px at 2x": {
-   "pixels_that_differ": 1839,
-   "largest_level_difference": 69,
+  "96 px at 2x: original against itself, drawn again": {
+   "pixels_that_differ": 0,
+   "largest_level_difference": 0,
+   "of_pixels": 33600
+  },
+  "240 px at 2x: original against proposed": {
+   "pixels_that_differ": 96,
+   "largest_level_difference": 87,
    "of_pixels": 209280
+  },
+  "240 px at 2x: original against itself, drawn again": {
+   "pixels_that_differ": 0,
+   "largest_level_difference": 0,
+   "of_pixels": 209280
+  },
+  "480 px at 2x: original against proposed": {
+   "pixels_that_differ": 185,
+   "largest_level_difference": 181,
+   "of_pixels": 837120
+  },
+  "480 px at 2x: original against itself, drawn again": {
+   "pixels_that_differ": 0,
+   "largest_level_difference": 0,
+   "of_pixels": 837120
   }
  },
  "C5": {
@@ -960,15 +870,15 @@
   ],
   "ch L4: ink box at 2x, original then proposed (device px inside the cell)": [
    [
+    4,
     6,
-    6,
-    613,
+    612,
     95
    ],
    [
+    4,
     6,
-    6,
-    614,
+    612,
     95
    ]
   ],
@@ -984,16 +894,16 @@
   ],
   "ch L7 Track: ink box at 2x, original then proposed (device px inside the cell)": [
    [
-    6,
+    4,
     3,
-    590,
-    47
+    588,
+    48
    ],
    [
-    6,
     4,
-    584,
-    47
+    6,
+    582,
+    49
    ]
   ],
   "ch L7 Track: cell size in CSS px, original then proposed": [
@@ -1008,15 +918,15 @@
   ],
   "ch L5: ink box at 2x, original then proposed (device px inside the cell)": [
    [
-    6,
+    4,
     7,
-    782,
+    780,
     143
    ],
    [
-    6,
+    4,
     7,
-    782,
+    780,
     143
    ]
   ],
@@ -1102,17 +1012,17 @@
      57,
      70
     ],
-    756,
+    772,
     4.17
    ],
    [
     [
-     253,
-     233,
-     234
+     249,
+     205,
+     208
     ],
-    7,
-    1.17
+    14,
+    1.43
    ]
   ],
   "B on Charcoal, at 2x: its two most common colors and each one's contrast with the ground": [
@@ -1122,17 +1032,17 @@
      57,
      70
     ],
-    771,
+    755,
     4.49
    ],
    [
     [
-     71,
-     27,
-     30
+     42,
+     22,
+     23
     ],
-    14,
-    1.29
+    7,
+    1.09
    ]
   ],
   "B original on Newsprint, at 2x: its two most common colors and each one's contrast with the ground": [
@@ -1349,9 +1259,9 @@
    "blended": 253,
    "share_full": 0.162,
    "ink_box": [
-    4,
+    3,
     9,
-    46,
+    45,
     40
    ]
   },
@@ -1393,16 +1303,16 @@
    "blended": 516,
    "share_full": 0.445,
    "ink_box": [
-    8,
+    6,
     18,
-    90,
+    88,
     79
    ]
   },
   "Charcoal Original Connect at 2x": {
-   "full_color": 412,
-   "blended": 553,
-   "share_full": 0.427,
+   "full_color": 417,
+   "blended": 552,
+   "share_full": 0.43,
    "ink_box": [
     7,
     24,
@@ -1437,9 +1347,9 @@
    "blended": 0,
    "share_full": 1.0,
    "ink_box": [
-    5,
+    4,
     8,
-    46,
+    45,
     40
    ]
   },
@@ -1467,8 +1377,8 @@
   },
   "Charcoal Proposed Explain at 2x": {
    "full_color": 1210,
-   "blended": 701,
-   "share_full": 0.633,
+   "blended": 700,
+   "share_full": 0.634,
    "ink_box": [
     8,
     18,
@@ -1477,20 +1387,20 @@
    ]
   },
   "Charcoal Proposed Track at 2x": {
-   "full_color": 814,
-   "blended": 553,
-   "share_full": 0.595,
+   "full_color": 813,
+   "blended": 555,
+   "share_full": 0.594,
    "ink_box": [
-    8,
+    6,
     17,
-    91,
+    89,
     79
    ]
   },
   "Charcoal Proposed Connect at 2x": {
-   "full_color": 828,
-   "blended": 543,
-   "share_full": 0.604,
+   "full_color": 829,
+   "blended": 546,
+   "share_full": 0.603,
    "ink_box": [
     7,
     23,
@@ -1499,9 +1409,9 @@
    ]
   },
   "Charcoal Proposed Act at 2x": {
-   "full_color": 753,
-   "blended": 519,
-   "share_full": 0.592,
+   "full_color": 748,
+   "blended": 523,
+   "share_full": 0.589,
    "ink_box": [
     25,
     16,
