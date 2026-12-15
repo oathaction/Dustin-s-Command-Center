@@ -39,7 +39,13 @@ try { ({ chromium } = require('playwright')); } catch (e) { ({ chromium } = requ
       for (const s of job.shots || []) {
         fs.mkdirSync(path.dirname(s.out), { recursive: true });
         if (s.scroll) await page.evaluate((sel) => { const e = document.querySelector(sel); if (e) e.scrollIntoView({ block: 'start' }); }, s.scroll);
-        if (s.selector) {
+        if (s.selector && s.page_clip) {
+          // one picture of the whole page, cut at the element's own box: the page is never scrolled, so every element keeps
+          // the place on the device's pixels that the layout gave it, and two blocks of one sheet are drawn alike
+          const b = await page.evaluate((sel) => { const r = document.querySelector(sel).getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, width: r.width, height: r.height }; }, s.selector);
+          const x = Math.floor(b.x), y = Math.floor(b.y);
+          await page.screenshot({ path: s.out, fullPage: true, clip: { x, y, width: Math.ceil(b.x + b.width) - x, height: Math.ceil(b.y + b.height) - y } });
+        } else if (s.selector) {
           const el = page.locator(s.selector).first();
           if (s.viewport_clip) {
             await el.scrollIntoViewIfNeeded();

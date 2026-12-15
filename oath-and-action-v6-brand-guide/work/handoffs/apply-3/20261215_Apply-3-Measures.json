@@ -5,7 +5,7 @@
  "base_chapters": {},
  "base_parts": {},
  "last_seen": {
-  "work/build/guide/chapters/12-graphic-devices.json": 25977,
+  "work/build/guide/chapters/12-graphic-devices.json": 26015,
   "work/build/guide/chapters/18-components.json": 117336,
   "work/build/app-kit/plates/a44.json": 406896,
   "work/build/app-kit/plates/report-page.css": 12860,
@@ -15,13 +15,17 @@
   "work/build/app-kit/plates/a48.json": 27512,
   "work/build/app-kit/plates/a49.json": 19729,
   "work/build/app-kit/plates/print-piece.css": 11130,
-  "work/build/guide/chapters/03-identity.json": 27821,
+  "work/build/guide/chapters/03-identity.json": 27877,
   "work/build/guide/chapters/04-ampersand.json": 24860,
   "work/build/guide/chapters/08-lockmark.json": 16057,
   "work/build/guide/chapters/10-symbols.json": 38459,
   "work/build/guide/specimens/s-10-9-correct.html": 15374,
   "work/build/guide/specimens/manifest-systems.json": 90936,
-  "work/build/guide/shell/guide-shell.css": 96612
+  "work/build/guide/shell/guide-shell.css": 96612,
+  "work/build/guide/specimens/s-03-opener.html": 8107,
+  "work/build/guide/specimens/s-04-7-correct.html": 10336,
+  "work/build/guide/specimens/s-04-7-failure.html": 4717,
+  "work/build/guide/specimens/manifest-identity.json": 60084
  },
  "rows": [
   {
@@ -149,6 +153,52 @@
      "path": "work/build/guide/shell/guide-shell.css",
      "before": 96572,
      "after": 96612
+    }
+   ]
+  },
+  {
+   "time": "2026-12-15T21:51:39Z",
+   "owner": "EI",
+   "label": "B30: chapter 03's opener plate and caption (FE2-08), Rule 04.7's plates with B raised (FE2-10)",
+   "bytes": 901,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/03-identity.json",
+     "before": 27821,
+     "after": 27877
+    },
+    {
+     "path": "work/build/guide/specimens/s-03-opener.html",
+     "before": 7893,
+     "after": 8107
+    },
+    {
+     "path": "work/build/guide/specimens/s-04-7-correct.html",
+     "before": 10162,
+     "after": 10336
+    },
+    {
+     "path": "work/build/guide/specimens/s-04-7-failure.html",
+     "before": 4695,
+     "after": 4717
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-identity.json",
+     "before": 59649,
+     "after": 60084
+    }
+   ]
+  },
+  {
+   "time": "2026-12-15T21:51:39Z",
+   "owner": "EI",
+   "label": "B29: Rule 12.2's Crop row (FE2-03)",
+   "bytes": 38,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/12-graphic-devices.json",
+     "before": 25977,
+     "after": 26015
     }
    ]
   }

@@ -79,7 +79,7 @@ def page(title, body, extra_css=""):
     return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{title}</title>'
             f'<link rel="stylesheet" href="file://{TOKENS.as_posix()}"><style>{"".join(faces)}'
             "html,body{margin:0;background:#fff}body{font:13px/1.4 Inter,Arial,sans-serif;color:#121212;padding:16px}"
-            ".g{display:inline-block;padding:24px;margin:0 16px 16px 0;vertical-align:top}"
+            ".g{display:block;width:max-content;padding:24px;margin:0 0 16px}"
             ".np{background:#DCD9D2;color:#121212}.ch{background:#121212;color:#DCD9D2}.wh{background:#FFFFFF;color:#121212;outline:1px solid #ccc}.pr{background:#1F2D5A;color:#fff}"
             ".r{display:flex;align-items:flex-end;gap:32px;margin:0 0 24px}.r:last-child{margin-bottom:0}.b{padding:24px;margin:0 0 12px;width:max-content}"
             ".c{line-height:0}.t{font:11px/1.2 Inter,Arial,sans-serif;margin:0 0 6px;opacity:.75}"
@@ -109,7 +109,7 @@ def sheet(name, title, body, css="", shots=None, scales=(1, 2), width=1500, heig
     SHEETS[name] = page(title, body, css)
     for k in scales:
         job = {"html": str(OUT / "sheets" / f"{name}.html"), "width": width, "height": height, "scale": k,
-               "shots": [{"out": str(OUT / "cap" / f"{name}-{sid.lstrip('#')}-{k}x.png"), "selector": sid} for sid in (shots or [])]}
+               "shots": [{"out": str(OUT / "cap" / f"{name}-{sid.lstrip('#')}-{k}x.png"), "selector": sid, "page_clip": True} for sid in (shots or [])]}
         JOBS.append(job)
         if k == 1:      # where each cell stands inside its ground, in CSS px, for the measuring script
             JOBS.append({"html": job["html"], "width": width, "height": height, "scale": 1, "shots": [], "eval": CELLS,
@@ -330,9 +330,9 @@ def r14():
     SHEETS["r14"] = page("R14 forced colors", body, css)
     for scheme in ("light", "dark"):
         JOBS.append({"html": str(OUT / "sheets" / "r14.html"), "width": 1500, "height": 900, "scale": 1, "scheme": scheme, "forced": True,
-                     "shots": [{"out": str(OUT / "cap" / f"r14-forced-{scheme}.png"), "selector": "#r14"}]})
+                     "shots": [{"out": str(OUT / "cap" / f"r14-forced-{scheme}.png"), "selector": "#r14", "page_clip": True}]})
     JOBS.append({"html": str(OUT / "sheets" / "r14.html"), "width": 1500, "height": 900, "scale": 1,
-                 "shots": [{"out": str(OUT / "cap" / "r14-plain.png"), "selector": "#r14"}]})
+                 "shots": [{"out": str(OUT / "cap" / "r14-plain.png"), "selector": "#r14", "page_clip": True}]})
 
 
 def main():

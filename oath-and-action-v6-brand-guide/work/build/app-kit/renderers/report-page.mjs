@@ -202,12 +202,15 @@ function soft_hyphens(html) {
   }
   return parts.join('');
 }
-// FE8-14 (Apply 3): in a display style (every style set in Inter Tight) an apostrophe inside a word is kerned to the letter
-// after it, so no hole wider than a word space opens under it ("chart's", "can't"). The mark alone sits in a span whose
-// letter-spacing is APOS em; the word stays one word for a reader, a search and a copy, since the span holds no space and
-// names no role. Read in the text between tags only
-const APOS = -0.08;
-const apos = (html) => html.split(/(<[^>]*>)/).map((p, i) => (i % 2 ? p : p.replace(/\u2019(?=\p{L})/gu, '<span class="rp-apos">\u2019</span>'))).join('');
+// FE8-14 (Apply 3): in a display style (every style set in Inter Tight) an apostrophe between two letters is kerned to the
+// letters round it, so no hole wider than a word space opens under it ("chart's", "can't"). The mark alone sits in a span;
+// the word stays one word for a reader, a search and a copy, since the span holds no space and names no role (the
+// accessibility lead's R10). The design director's Spec 15, tuned at 128 px: letter-spacing APOS em after the mark and a
+// margin of APOS_L em before it, so the space either side of the mark matches the word's own letter gaps (0.03 to 0.06 em).
+// Only between two letters: after a full stop ("T.'s") a span would cut the face's own kerning of the stop and the mark.
+// Read in the text between tags only
+const APOS = -0.10, APOS_L = -0.02;
+const apos = (html) => html.split(/(<[^>]*>)/).map((p, i) => (i % 2 ? p : p.replace(/(?<=\p{L})\u2019(?=\p{L})/gu, '<span class="rp-apos">\u2019</span>'))).join('');
 // one text block placed by its first baseline: x and w in pt, bl the baseline in pt; k names the block for the line check
 function T(st, x, bl, w, html, o = {}) {
   const tag = o.tag || 'p';
@@ -490,9 +493,16 @@ TEMPLATES.cover = async (n, P, ctx) => {
   let h = mk(L3P, x, 66 - 159.09 * k, 1256.49 * k, 218.18 * k, { cls: 'rp-l3', label: rw('series.wordmark_read_aloud'), red: 'signature', part: 'masthead' });
   // the numeral's box ends 1.9 pt past x 552, the "1"'s right side bearing, so its ink is flush with the edge
   h += T('figm', 553.9 - 160, 75.75, 160, tx(wd(n, 'issue_numeral')), { cls: 'rp-num', attrs: 'data-part="numeral" aria-hidden="true"' });
-  const lw = opt(n, 'label');
-  h += T('label', x, U(7), LIVE_W, lw ? glue_chip(tx(wd(n, 'kicker')), lw) : tx(wd(n, 'kicker')), { cls: 'rp-kicker', attrs: 'data-part="kicker"' });
-  h += T('cover', x, U(11), LIVE_W, lines_html(wd(n, 'title', 'lines')), { tag: 'h1', attrs: 'data-part="title"' });
+  const lw = opt(n, 'label'), lm = lw ? opt(n, 'label_meaning') : null;
+  const title = T('cover', x, U(11), LIVE_W, lines_html(wd(n, 'title', 'lines')), { tag: 'h1', attrs: 'data-part="title"' });
+  if (lm) {
+    // B11 (Apply 3; FE12-02, Spec 7, the accessibility lead's R5): the brief's first label keeps its box after the kicker and
+    // its meaning follows it after a colon, in the caption style and its own case, on two lines from unit 6 (99 and 112.75).
+    // One paragraph, so a reader hears the label with its meaning, and it is read straight after the title, before any
+    // fact of the brief; on the page it stands where the kicker stands, over the title
+    h += title + T('label', x, U(6), LIVE_W, glue_chip(tx(wd(n, 'kicker')), lw) + `<span class="rp-meaning" data-part="label-meaning">${tx(': ' + lm)}</span>`, { k: 'first_label', cls: 'rp-kicker', attrs: 'data-part="kicker"' });
+    if (CTX.pass > 1 && LN('first_label', 2) > 2) ctx.faults.push(`page ${n}: the kicker with the first label's meaning sets in ${LN('first_label', 2)} lines, over 2 (B11)`);
+  } else h += T('label', x, U(7), LIVE_W, lw ? glue_chip(tx(wd(n, 'kicker')), lw) : tx(wd(n, 'kicker')), { cls: 'rp-kicker', attrs: 'data-part="kicker"' }) + title;
   h += T('intro', x, U(17), SPAN(8), tx(wd(n, 'dek')), { k: 'dek', attrs: 'data-part="dek"' });
   if (P.form === 'photograph') return h + placeholder(x, U(24.636), LIVE_W, 336, wd(n, 'photograph.label'), wd(n, 'photograph.lines', 'lines'));
   // B29 (Apply 3; DR-466, FE2-03, Spec 7): B at today's scale, 4.8 pt to the unit, moved left and down, so its beak's right
@@ -605,9 +615,12 @@ function booklet_map(n) {
 TEMPLATES.summary = async (n, P, ctx) => {
   const x = X0(n);
   let h = head(n, P);
-  h += T('headline', x, U(7), SPAN(10), lines_html(wd(n, 'headline', 'lines')), { tag: 'h2', attrs: 'data-part="headline"' });
-  h += T('intro', x, U(11), SPAN(10), tx(wd(n, 'intro')), { k: 'intro', attrs: 'data-part="intro"' });
-  const ev_bl = Math.ceil(Math.max(U(15), U(11) + (LN('intro', 2) - 1) * 22 + U(2)) / SYS.b - 1e-6) * SYS.b, dy = ev_bl - U(15);
+  // FE12-06 (Apply 3; Spec 15): a third headline line moves the intro, and all that hangs from it, down two units, as the
+  // timeline's head does (115.5, 148.5 and 181.5, then the intro from 214.5)
+  const hl = wd(n, 'headline', 'lines'), dd = Math.max(0, (Array.isArray(hl) ? hl.length : 1) - 2) * U(2);
+  h += T('headline', x, U(7), SPAN(10), lines_html(hl), { tag: 'h2', attrs: 'data-part="headline"' });
+  h += T('intro', x, U(11) + dd, SPAN(10), tx(wd(n, 'intro')), { k: 'intro', attrs: 'data-part="intro"' });
+  const ev_bl = Math.ceil(Math.max(U(15), U(11) + dd + (LN('intro', 2) - 1) * 22 + U(2)) / SYS.b - 1e-6) * SYS.b, dy = ev_bl - U(15);
   h += evidence(n, ev_bl, x, LIVE_W, chip(wd(n, 'chart_label'), 'rp-chip rp-chip-data'));
   // the editor's findings ({figure, head, text, pages}); an older module's parallel parts, figures and acts are read alike
   const F = opt(n, 'findings') || (opt(n, 'parts') || []).map((pt, i) => ({ ...pt, figure: ((opt(n, 'figures') || [])[i] || {}).figure, pages: (opt(n, 'acts') || [])[i] }));
@@ -877,17 +890,21 @@ TEMPLATES['reading-key'] = async (n, P, ctx) => {
     if (i !== 5 && bl > want + 0.01 && CTX.pass > 1) ctx.faults.push(`page ${n}: part ${i + 1}'s explanation falls to ${r3(bl)} pt, off its callout on ${r3(want)}: the entry above it runs ${LN(`parts.${i - 1}`, 2)} lines`);
     if (i === 5 && !wide && bl > top6 + h6 - 3.5 && CTX.pass > 1) ctx.faults.push(`page ${n}: part 6's explanation falls to ${r3(bl)} pt, under the drawing's foot at ${r3(top6 + h6)}`);
     const more = i === 4 && ptr ? `<br>${tx(ptr)}` : '';
-    rh += T('caption', RAIL_X(n), bl, RAIL_W, `<b class="rp-runin">${i + 1} ${tx(pt.name || '')}</b> ${tx(pt.explain || '')}${more}`, { k: `parts.${i}`, cls: 'rp-railtext' });
+    // FE8-13 (Apply 3; Spec 15): the entry opens with its part's name, and the circled numeral in column 9 is the entry's
+    // only number. The numeral is the entry's first child in the markup, drawn where it stood (in its circle, Inter 600 10 pt
+    // tabular, on the part's baseline), so a reader of the tags hears each number once, before its entry; the callouts group
+    // keeps the circle and the leader alone, as decoration
+    const cx = CX(n, 9) + SPAN(1) / 2, cy = bl - 3.5;
+    const num = `<span class="rp-t rp-railhead rp-callnum" data-bl="${r3(bl)}"${i === 5 && wide && bar6 != null ? ' data-over-marks' : ''} style="left:${r3(cx - 7 - RAIL_X(n))}pt;top:0;width:14pt">${i + 1}</span>`;
+    rh += T('caption', RAIL_X(n), bl, RAIL_W, `${num}<b class="rp-runin">${tx(pt.name || '')}</b> ${tx(pt.explain || '')}${more}`, { k: `parts.${i}`, cls: 'rp-railtext' });
     // page 9's own rule (hand-over 3, run-in heads): no entry meets the next, so the next stands one caption line and 5.5 pt
     // under this one's last line (callouts 33 pt apart hold two-line entries), not the rail's empty unit of hand-over 2.1
     next = snap(bl + 13.75 * (LN(`parts.${i}`, 2) - 1) + 19.25);
     // the callout: a 14 pt circle with a 0.75 pt Charcoal keyline in column 9, centred on the baseline less 3.5 pt; the
     // number in Inter 600 10 pt tabular on the part's baseline; a 0.75 pt Stone hairline to it from 6 pt clear of the main
     // field's edge, so it never meets a line that runs to the edge (addendum 7.4)
-    const cx = CX(n, 9) + SPAN(1) / 2, cy = bl - 3.5;
     calls += RULE(mx + MAIN_W + 6, cy, cx - 7 - (mx + MAIN_W + 6), 0.75, '--oa-color-border-hairline-on-newsprint')
-      + `<i class="rp-callout" style="left:${r3(cx - 7)}pt;top:${r3(cy - 7)}pt"></i>`
-      + T('railhead', cx - 7, bl, 14, String(i + 1), { cls: 'rp-callnum', attrs: i === 5 && wide && bar6 != null ? 'data-over-marks' : '' });
+      + `<i class="rp-callout" style="left:${r3(cx - 7)}pt;top:${r3(cy - 7)}pt"></i>`;
   });
   if (parts.length && next - 19.25 > U(42) + 0.01 && CTX.pass > 1) ctx.faults.push(`page ${n}: the explanations run past 693`);
   if (LN('intro', 2) > 2 && CTX.pass > 1) ctx.faults.push(`page ${n}: the intro sets in ${LN('intro', 2)} lines, over 2 (the specimen's evidence line sits on 247.5)`);
@@ -922,10 +939,12 @@ TEMPLATES['system-map'] = async (n, P, ctx) => {
   const d = P.chart ? await kit_chart(P.chart, 641, ctx.faults) : null;
   // B24 (Apply 3; FE8-01, the design director's Spec 1, the data lead's Contract 1): the drawing stands under its own title
   // and reading guide, each read from the chart's spec at build, so the page types no word of them. The title in H3 on unit
-  // 7 (115.5, level with page 11's headline), the guide in the caption style on unit 8, each one line; the drawing from unit
-  // 9 (148.5) and ending by unit 41, 528 pt of room. A spec with no reading guide keeps the form of chat 15b, from unit 6
+  // 7 (115.5, level with page 11's headline), the guide in the caption style on unit 8, each one line; the drawing from
+  // 140.25, half a unit under the guide's baseline, and ending by unit 41, 536.25 pt of room. This is Spec 1's fallback,
+  // which the data lead's Ruling 4 takes: S100's row gap is 10 kit px, not 6, since one key sets its one-column drawing too,
+  // and the drawing then stands 535.9 pt. A spec with no reading guide keeps the form of chat 15b, from unit 6
   const titled = !!(d && d.spec.title && d.spec.reading_guide);
-  const ctop = titled ? U(9) : U(6);
+  const ctop = titled ? U(8.5) : U(6);
   if (titled) {
     h += T('h3', x, U(7), LIVE_W, tx(d.spec.title), { tag: 'h2', k: 'chart_title', attrs: 'data-part="chart-title"' });
     h += T('caption', x, U(8), LIVE_W, tx(d.spec.reading_guide), { k: 'reading_guide', attrs: 'data-part="reading-guide"' });
@@ -981,8 +1000,10 @@ TEMPLATES.comparison = async (n, P, ctx) => {
   let h = head(n, P);
   h += T('headline', x, U(7), SPAN(10), lines_html(wd(n, 'headline', 'lines')), { tag: 'h2', attrs: 'data-part="headline"' });
   h += T('intro', x, U(11), SPAN(10), tx(wd(n, 'intro')), { k: 'intro', attrs: 'data-part="intro"' });
-  // CR-S2 (chat 15b): the evidence line on the chart label's row, 247.5, level with page 13's, ending in the chart label
-  h += evidence(n, U(15), x, LIVE_W, chip(wd(n, 'chart_label'), 'rp-chip rp-chip-data'));
+  // CR-S2 (chat 15b): the evidence line on the chart label's row, 247.5, level with page 13's, ending in the chart label.
+  // FE4-07 (Apply 3; Spec 15): under a third intro line it stands on the first unit 33 pt or more under that line (264)
+  const il12 = LN('intro', 2), cl12 = Math.max(U(15), Math.ceil((U(11) + (il12 - 1) * 22 + 33) / SYS.b - 1e-6) * SYS.b);
+  h += evidence(n, cl12, x, LIVE_W, chip(wd(n, 'chart_label'), 'rp-chip rp-chip-data'));
   const cards = wd(n, 'cards', 'list'), counts = opt(n, 'counts') || [];
   data_check(n, 'the counts', counts.map((c) => c.figure), 'routes', 'value', ctx);
   // the main session's call (02:34 UTC, on the data lead's Chart fits): each card's note one unit under its count, on 478.5,
@@ -1334,6 +1355,7 @@ ${style_css()}
 .rp-grp{position:absolute;left:0;top:0;width:100%;height:100%}
 .rp-lock{position:absolute;width:18pt;height:18pt;color:var(--oa-color-text-primary-on-newsprint);--link:var(--oa-color-palette-stone);--lever:var(--oa-color-identity-signature-on-newsprint)}
 .rp-glue{white-space:nowrap}
+.rp-meaning{font-weight:400;letter-spacing:0;text-transform:none}
 .rp-chip{display:inline-block;box-sizing:content-box;margin-left:6pt;padding:2pt 4.5pt 1pt;border:0.75pt solid var(--oa-color-border-strong-on-newsprint);font-family:var(--oa-type-label-font-family);font-style:normal;font-weight:700;font-size:10pt;line-height:7.25pt;letter-spacing:0.06em;text-transform:uppercase;color:var(--oa-color-text-primary-on-newsprint);vertical-align:baseline;white-space:nowrap}
 .rp-dark .rp-chip{border-width:1pt;padding:1.75pt 4.25pt 0.75pt;border-color:var(--oa-color-text-primary-on-charcoal);color:var(--oa-color-text-primary-on-charcoal)}
 .rp-prussian .rp-chip{border-color:var(--oa-color-palette-white);color:var(--oa-color-palette-white)}
@@ -1400,7 +1422,7 @@ ${style_css()}
 .oa-spreads-page .oa-app-scale{display:block;width:100%;height:auto}
 .rp-keyframe{position:absolute;display:block;box-sizing:border-box;border:0.75pt solid var(--oa-color-border-hairline-on-newsprint)}
 .rp-runin{font-weight:600}
-.rp-apos{letter-spacing:${APOS}em}
+.rp-apos{letter-spacing:${APOS}em;margin-left:${APOS_L}em}
 .rp-actnum{margin-right:9pt;vertical-align:baseline;font-variant-numeric:tabular-nums}
 .rp-entry-p{text-align:right;font-variant-numeric:tabular-nums}
 .rp-right{text-align:right}
@@ -1692,7 +1714,7 @@ function words_block(base) {
     c.querySelectorAll('.rp-chip').forEach((ch) => { const s = document.createElement('span'); s.className = 'oa-spreads-label'; s.textContent = ch.textContent.trim(); ch.replaceWith(' ', s); });
     c.querySelectorAll('br').forEach((b) => b.replaceWith(' '));
     // A2-EA-6 (Apply 3): an act's numeral stands off its name by a margin on the page; as text it takes a space ("01 The question")
-    c.querySelectorAll('.rp-actnum').forEach((s) => s.after(' '));
+    c.querySelectorAll('.rp-actnum, .rp-callnum').forEach((s) => s.after(' '));
     // FE8-14 (Apply 3): the kerning span round a display apostrophe is the drawing's alone; the words as text go without it
     c.querySelectorAll('.rp-apos').forEach((s) => s.replaceWith(s.textContent));
     c.normalize();
@@ -1707,6 +1729,7 @@ function words_block(base) {
     const pic = el.closest('[role="img"][aria-label]');
     if (pic && pic !== el && !el.classList.contains('rp-chart')) { if (!said.has(pic)) { said.add(pic); out.push(`<p>${esc(pic.getAttribute('aria-label'))}</p>`); } continue; }
     if (el.classList.contains('rp-chartchip') && !el.textContent.trim()) continue;
+    if (el.classList.contains('rp-callnum')) continue;   // FE8-13 (Apply 3): the numeral reads with its entry, never alone
     const tag = el.tagName;
     if (el.classList.contains('rp-tbl')) {
       const t = el.cloneNode(true);

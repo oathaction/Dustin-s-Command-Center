@@ -109,7 +109,7 @@
         },
         {
           "label": "Crop",
-          "value": "Where an edge cuts B, it cuts through strokes the eye can follow, with no piece of B left alone at the edge and no curve grazing it (Rule 04.8)"
+          "value": "Where an edge cuts B, it cuts through strokes the eye can follow, with no piece of B left alone at the edge and no curve grazing it, and B’s beak stays inside the page (Rule 04.8)"
         },
         {
           "label": "Place",

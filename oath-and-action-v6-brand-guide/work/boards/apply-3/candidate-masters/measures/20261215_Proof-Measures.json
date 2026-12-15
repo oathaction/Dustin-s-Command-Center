@@ -1,0 +1,1634 @@
+{
+ "C1": {
+  "np Original 16 px at 1x": {
+   "full_color": 39,
+   "blended": 80,
+   "share_full": 0.328,
+   "ink_box": [
+    1,
+    1,
+    15,
+    15
+   ],
+   "middle_link_width_device_px": 1.0,
+   "middle_link_levels": [
+    1.0
+   ]
+  },
+  "np Original 24 px at 1x": {
+   "full_color": 239,
+   "blended": 0,
+   "share_full": 1.0,
+   "ink_box": [
+    1,
+    1,
+    23,
+    23
+   ],
+   "middle_link_width_device_px": 1.0,
+   "middle_link_levels": [
+    1.0
+   ]
+  },
+  "np Original 48 px at 1x": {
+   "full_color": 507,
+   "blended": 0,
+   "share_full": 1.0,
+   "ink_box": [
+    1,
+    1,
+    47,
+    47
+   ],
+   "middle_link_width_device_px": 1.0,
+   "middle_link_levels": [
+    1.0
+   ]
+  },
+  "np Original 96 px at 1x": {
+   "full_color": 2028,
+   "blended": 0,
+   "share_full": 1.0,
+   "ink_box": [
+    2,
+    2,
+    94,
+    94
+   ],
+   "middle_link_width_device_px": 2.0,
+   "middle_link_levels": [
+    1.0,
+    1.0
+   ]
+  },
+  "np Original 240 px at 1x": {
+   "full_color": 1421,
+   "blended": 2377,
+   "share_full": 0.374,
+   "ink_box": [
+    15,
+    15,
+    227,
+    227
+   ],
+   "middle_link_width_device_px": 1.01,
+   "middle_link_levels": [
+    0.5,
+    0.51
+   ]
+  },
+  "np Original 16 px at 2x": {
+   "full_color": 276,
+   "blended": 188,
+   "share_full": 0.595,
+   "ink_box": [
+    2,
+    2,
+    30,
+    30
+   ],
+   "middle_link_width_device_px": 2.0,
+   "middle_link_levels": [
+    1.0,
+    1.0
+   ]
+  },
+  "np Original 24 px at 2x": {
+   "full_color": 956,
+   "blended": 0,
+   "share_full": 1.0,
+   "ink_box": [
+    2,
+    2,
+    46,
+    46
+   ],
+   "middle_link_width_device_px": 2.0,
+   "middle_link_levels": [
+    1.0,
+    1.0
+   ]
+  },
+  "np Original 48 px at 2x": {
+   "full_color": 2028,
+   "blended": 0,
+   "share_full": 1.0,
+   "ink_box": [
+    2,
+    2,
+    94,
+    94
+   ],
+   "middle_link_width_device_px": 2.0,
+   "middle_link_levels": [
+    1.0,
+    1.0
+   ]
+  },
+  "np Original 96 px at 2x": {
+   "full_color": 8112,
+   "blended": 0,
+   "share_full": 1.0,
+   "ink_box": [
+    4,
+    4,
+    188,
+    188
+   ],
+   "middle_link_width_device_px": 4.0,
+   "middle_link_levels": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "np Original 240 px at 2x": {
+   "full_color": 8691,
+   "blended": 3526,
+   "share_full": 0.711,
+   "ink_box": [
+    30,
+    31,
+    453,
+    453
+   ],
+   "middle_link_width_device_px": 2.0,
+   "middle_link_levels": [
+    1.0,
+    1.0
+   ]
+  },
+  "np Proposed 16 px at 1x": {
+   "full_color": 39,
+   "blended": 80,
+   "share_full": 0.328,
+   "ink_box": [
+    1,
+    1,
+    15,
+    15
+   ],
+   "middle_link_width_device_px": 1.0,
+   "middle_link_levels": [
+    1.0
+   ]
+  },
+  "np Proposed 24 px at 1x": {
+   "full_color": 239,
+   "blended": 0,
+   "share_full": 1.0,
+   "ink_box": [
+    1,
+    1,
+    23,
+    23
+   ],
+   "middle_link_width_device_px": 1.0,
+   "middle_link_levels": [
+    1.0
+   ]
+  },
+  "np Proposed 48 px at 1x": {
+   "full_color": 507,
+   "blended": 0,
+   "share_full": 1.0,
+   "ink_box": [
+    1,
+    1,
+    47,
+    47
+   ],
+   "middle_link_width_device_px": 1.0,
+   "middle_link_levels": [
+    1.0
+   ]
+  },
+  "np Proposed 96 px at 1x": {
+   "full_color": 1777,
+   "blended": 442,
+   "share_full": 0.801,
+   "ink_box": [
+    2,
+    2,
+    94,
+    94
+   ],
+   "middle_link_width_device_px": 2.0,
+   "middle_link_levels": [
+    1.0,
+    1.0
+   ]
+  },
+  "np Proposed 240 px at 1x": {
+   "full_color": 12163,
+   "blended": 1120,
+   "share_full": 0.916,
+   "ink_box": [
+    4,
+    5,
+    236,
+    235
+   ],
+   "middle_link_width_device_px": 5.0,
+   "middle_link_levels": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "np Proposed 16 px at 2x": {
+   "full_color": 276,
+   "blended": 188,
+   "share_full": 0.595,
+   "ink_box": [
+    2,
+    2,
+    30,
+    30
+   ],
+   "middle_link_width_device_px": 2.0,
+   "middle_link_levels": [
+    1.0,
+    1.0
+   ]
+  },
+  "np Proposed 24 px at 2x": {
+   "full_color": 740,
+   "blended": 272,
+   "share_full": 0.731,
+   "ink_box": [
+    2,
+    2,
+    46,
+    46
+   ],
+   "middle_link_width_device_px": 2.0,
+   "middle_link_levels": [
+    1.0,
+    1.0
+   ]
+  },
+  "np Proposed 48 px at 2x": {
+   "full_color": 1777,
+   "blended": 442,
+   "share_full": 0.801,
+   "ink_box": [
+    2,
+    2,
+    94,
+    94
+   ],
+   "middle_link_width_device_px": 2.0,
+   "middle_link_levels": [
+    1.0,
+    1.0
+   ]
+  },
+  "np Proposed 96 px at 2x": {
+   "full_color": 7714,
+   "blended": 887,
+   "share_full": 0.897,
+   "ink_box": [
+    4,
+    4,
+    188,
+    188
+   ],
+   "middle_link_width_device_px": 4.0,
+   "middle_link_levels": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "np Proposed 240 px at 2x": {
+   "full_color": 50005,
+   "blended": 2137,
+   "share_full": 0.959,
+   "ink_box": [
+    10,
+    10,
+    470,
+    470
+   ],
+   "middle_link_width_device_px": 10.0,
+   "middle_link_levels": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "ch Original 16 px at 1x": {
+   "full_color": 61,
+   "blended": 58,
+   "share_full": 0.513,
+   "ink_box": [
+    1,
+    1,
+    15,
+    15
+   ],
+   "middle_link_width_device_px": 1.0,
+   "middle_link_levels": [
+    1.0
+   ]
+  },
+  "ch Original 24 px at 1x": {
+   "full_color": 239,
+   "blended": 0,
+   "share_full": 1.0,
+   "ink_box": [
+    1,
+    1,
+    23,
+    23
+   ],
+   "middle_link_width_device_px": 1.0,
+   "middle_link_levels": [
+    1.0
+   ]
+  },
+  "ch Original 48 px at 1x": {
+   "full_color": 507,
+   "blended": 0,
+   "share_full": 1.0,
+   "ink_box": [
+    1,
+    1,
+    47,
+    47
+   ],
+   "middle_link_width_device_px": 1.0,
+   "middle_link_levels": [
+    1.0
+   ]
+  },
+  "ch Original 96 px at 1x": {
+   "full_color": 2028,
+   "blended": 0,
+   "share_full": 1.0,
+   "ink_box": [
+    2,
+    2,
+    94,
+    94
+   ],
+   "middle_link_width_device_px": 2.0,
+   "middle_link_levels": [
+    1.0,
+    1.0
+   ]
+  },
+  "ch Original 240 px at 1x": {
+   "full_color": 1420,
+   "blended": 2378,
+   "share_full": 0.374,
+   "ink_box": [
+    15,
+    15,
+    227,
+    227
+   ],
+   "middle_link_width_device_px": 1.0,
+   "middle_link_levels": [
+    0.5,
+    0.5
+   ]
+  },
+  "ch Original 16 px at 2x": {
+   "full_color": 320,
+   "blended": 144,
+   "share_full": 0.69,
+   "ink_box": [
+    2,
+    2,
+    30,
+    30
+   ],
+   "middle_link_width_device_px": 2.0,
+   "middle_link_levels": [
+    1.0,
+    1.0
+   ]
+  },
+  "ch Original 24 px at 2x": {
+   "full_color": 956,
+   "blended": 0,
+   "share_full": 1.0,
+   "ink_box": [
+    2,
+    2,
+    46,
+    46
+   ],
+   "middle_link_width_device_px": 2.0,
+   "middle_link_levels": [
+    1.0,
+    1.0
+   ]
+  },
+  "ch Original 48 px at 2x": {
+   "full_color": 2028,
+   "blended": 0,
+   "share_full": 1.0,
+   "ink_box": [
+    2,
+    2,
+    94,
+    94
+   ],
+   "middle_link_width_device_px": 2.0,
+   "middle_link_levels": [
+    1.0,
+    1.0
+   ]
+  },
+  "ch Original 96 px at 2x": {
+   "full_color": 8112,
+   "blended": 0,
+   "share_full": 1.0,
+   "ink_box": [
+    4,
+    4,
+    188,
+    188
+   ],
+   "middle_link_width_device_px": 4.0,
+   "middle_link_levels": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "ch Original 240 px at 2x": {
+   "full_color": 8711,
+   "blended": 3507,
+   "share_full": 0.713,
+   "ink_box": [
+    30,
+    31,
+    453,
+    453
+   ],
+   "middle_link_width_device_px": 2.0,
+   "middle_link_levels": [
+    1.0,
+    1.0
+   ]
+  },
+  "ch Proposed 16 px at 1x": {
+   "full_color": 61,
+   "blended": 58,
+   "share_full": 0.513,
+   "ink_box": [
+    1,
+    1,
+    15,
+    15
+   ],
+   "middle_link_width_device_px": 1.0,
+   "middle_link_levels": [
+    1.0
+   ]
+  },
+  "ch Proposed 24 px at 1x": {
+   "full_color": 239,
+   "blended": 0,
+   "share_full": 1.0,
+   "ink_box": [
+    1,
+    1,
+    23,
+    23
+   ],
+   "middle_link_width_device_px": 1.0,
+   "middle_link_levels": [
+    1.0
+   ]
+  },
+  "ch Proposed 48 px at 1x": {
+   "full_color": 507,
+   "blended": 0,
+   "share_full": 1.0,
+   "ink_box": [
+    1,
+    1,
+    47,
+    47
+   ],
+   "middle_link_width_device_px": 1.0,
+   "middle_link_levels": [
+    1.0
+   ]
+  },
+  "ch Proposed 96 px at 1x": {
+   "full_color": 1820,
+   "blended": 399,
+   "share_full": 0.82,
+   "ink_box": [
+    2,
+    2,
+    94,
+    94
+   ],
+   "middle_link_width_device_px": 2.0,
+   "middle_link_levels": [
+    1.0,
+    1.0
+   ]
+  },
+  "ch Proposed 240 px at 1x": {
+   "full_color": 12238,
+   "blended": 1024,
+   "share_full": 0.923,
+   "ink_box": [
+    5,
+    5,
+    236,
+    235
+   ],
+   "middle_link_width_device_px": 5.0,
+   "middle_link_levels": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "ch Proposed 16 px at 2x": {
+   "full_color": 320,
+   "blended": 144,
+   "share_full": 0.69,
+   "ink_box": [
+    2,
+    2,
+    30,
+    30
+   ],
+   "middle_link_width_device_px": 2.0,
+   "middle_link_levels": [
+    1.0,
+    1.0
+   ]
+  },
+  "ch Proposed 24 px at 2x": {
+   "full_color": 784,
+   "blended": 228,
+   "share_full": 0.775,
+   "ink_box": [
+    2,
+    2,
+    46,
+    46
+   ],
+   "middle_link_width_device_px": 2.0,
+   "middle_link_levels": [
+    1.0,
+    1.0
+   ]
+  },
+  "ch Proposed 48 px at 2x": {
+   "full_color": 1820,
+   "blended": 399,
+   "share_full": 0.82,
+   "ink_box": [
+    2,
+    2,
+    94,
+    94
+   ],
+   "middle_link_width_device_px": 2.0,
+   "middle_link_levels": [
+    1.0,
+    1.0
+   ]
+  },
+  "ch Proposed 96 px at 2x": {
+   "full_color": 7792,
+   "blended": 777,
+   "share_full": 0.909,
+   "ink_box": [
+    4,
+    4,
+    188,
+    188
+   ],
+   "middle_link_width_device_px": 4.0,
+   "middle_link_levels": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "ch Proposed 240 px at 2x": {
+   "full_color": 50188,
+   "blended": 1938,
+   "share_full": 0.963,
+   "ink_box": [
+    10,
+    10,
+    470,
+    470
+   ],
+   "middle_link_width_device_px": 10.0,
+   "middle_link_levels": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "C2": {
+  "np Original 16 px master at 1x": {
+   "letters_solid_px": 677,
+   "letters_blended_px": 470,
+   "share_solid": 0.59,
+   "twin_letters": {
+    "O": "different pixels",
+    "T": "different pixels",
+    "A": "different pixels"
+   }
+  },
+  "np Original 24 px master at 1x": {
+   "letters_solid_px": 1909,
+   "letters_blended_px": 755,
+   "share_solid": 0.717,
+   "twin_letters": {
+    "O": "different pixels",
+    "T": "different pixels",
+    "A": "different pixels"
+   }
+  },
+  "np Proposed 16 px master at 1x": {
+   "letters_solid_px": 747,
+   "letters_blended_px": 307,
+   "share_solid": 0.709,
+   "twin_letters": {
+    "O": "different pixels",
+    "T": "different pixels",
+    "A": "different pixels"
+   }
+  },
+  "np Proposed 24 px master at 1x": {
+   "letters_solid_px": 2012,
+   "letters_blended_px": 528,
+   "share_solid": 0.792,
+   "twin_letters": {
+    "O": "different pixels",
+    "T": "different pixels",
+    "A": "different pixels"
+   }
+  },
+  "ch Original 16 px master at 1x": {
+   "letters_solid_px": 676,
+   "letters_blended_px": 477,
+   "share_solid": 0.586,
+   "twin_letters": {
+    "O": "different pixels",
+    "T": "different pixels",
+    "A": "different pixels"
+   }
+  },
+  "ch Original 24 px master at 1x": {
+   "letters_solid_px": 1913,
+   "letters_blended_px": 750,
+   "share_solid": 0.718,
+   "twin_letters": {
+    "O": "different pixels",
+    "T": "different pixels",
+    "A": "different pixels"
+   }
+  },
+  "ch Proposed 16 px master at 1x": {
+   "letters_solid_px": 745,
+   "letters_blended_px": 313,
+   "share_solid": 0.704,
+   "twin_letters": {
+    "O": "different pixels",
+    "T": "different pixels",
+    "A": "different pixels"
+   }
+  },
+  "ch Proposed 24 px master at 1x": {
+   "letters_solid_px": 2012,
+   "letters_blended_px": 529,
+   "share_solid": 0.792,
+   "twin_letters": {
+    "O": "different pixels",
+    "T": "different pixels",
+    "A": "different pixels"
+   }
+  },
+  "np display master, original against proposed (C4), at 1x": {
+   "pixels_that_differ": 836,
+   "largest_level_difference": 41,
+   "of_pixels": 199584
+  },
+  "np display master, original against proposed (C4), at 2x": {
+   "pixels_that_differ": 2880,
+   "largest_level_difference": 71,
+   "of_pixels": 798336
+  },
+  "ch display master, original against proposed (C4), at 1x": {
+   "pixels_that_differ": 84,
+   "largest_level_difference": 38,
+   "of_pixels": 199440
+  },
+  "ch display master, original against proposed (C4), at 2x": {
+   "pixels_that_differ": 1466,
+   "largest_level_difference": 40,
+   "of_pixels": 797760
+  }
+ },
+ "C4": {
+  "Newsprint 48 px at 1x": {
+   "pixels_that_differ": 82,
+   "largest_level_difference": 29,
+   "of_pixels": 2112
+  },
+  "Newsprint 96 px at 1x": {
+   "pixels_that_differ": 154,
+   "largest_level_difference": 37,
+   "of_pixels": 8352
+  },
+  "Newsprint 240 px at 1x": {
+   "pixels_that_differ": 509,
+   "largest_level_difference": 52,
+   "of_pixels": 52320
+  },
+  "Newsprint 480 px at 1x": {
+   "pixels_that_differ": 1088,
+   "largest_level_difference": 89,
+   "of_pixels": 209280
+  },
+  "Newsprint 48 px at 2x": {
+   "pixels_that_differ": 168,
+   "largest_level_difference": 46,
+   "of_pixels": 8352
+  },
+  "Newsprint 96 px at 2x": {
+   "pixels_that_differ": 148,
+   "largest_level_difference": 48,
+   "of_pixels": 33600
+  },
+  "Newsprint 240 px at 2x": {
+   "pixels_that_differ": 1609,
+   "largest_level_difference": 87,
+   "of_pixels": 209280
+  },
+  "Newsprint 480 px at 2x": {
+   "pixels_that_differ": 4007,
+   "largest_level_difference": 181,
+   "of_pixels": 837120
+  },
+  "Charcoal 48 px at 1x": {
+   "pixels_that_differ": 18,
+   "largest_level_difference": 11,
+   "of_pixels": 2112
+  },
+  "Charcoal 96 px at 1x": {
+   "pixels_that_differ": 102,
+   "largest_level_difference": 45,
+   "of_pixels": 8352
+  },
+  "Charcoal 240 px at 1x": {
+   "pixels_that_differ": 527,
+   "largest_level_difference": 44,
+   "of_pixels": 52320
+  },
+  "Charcoal 480 px at 1x": {
+   "pixels_that_differ": 1512,
+   "largest_level_difference": 90,
+   "of_pixels": 209280
+  },
+  "Charcoal 48 px at 2x": {
+   "pixels_that_differ": 17,
+   "largest_level_difference": 21,
+   "of_pixels": 8352
+  },
+  "Charcoal 96 px at 2x": {
+   "pixels_that_differ": 202,
+   "largest_level_difference": 53,
+   "of_pixels": 33600
+  },
+  "Charcoal 240 px at 2x": {
+   "pixels_that_differ": 1372,
+   "largest_level_difference": 88,
+   "of_pixels": 209280
+  },
+  "Charcoal 480 px at 2x": {
+   "pixels_that_differ": 3597,
+   "largest_level_difference": 182,
+   "of_pixels": 837120
+  },
+  "Red 48 px at 1x": {
+   "pixels_that_differ": 7,
+   "largest_level_difference": 9,
+   "of_pixels": 2112
+  },
+  "Red 96 px at 1x": {
+   "pixels_that_differ": 20,
+   "largest_level_difference": 17,
+   "of_pixels": 8352
+  },
+  "Red 240 px at 1x": {
+   "pixels_that_differ": 521,
+   "largest_level_difference": 34,
+   "of_pixels": 52320
+  },
+  "Red 48 px at 2x": {
+   "pixels_that_differ": 44,
+   "largest_level_difference": 18,
+   "of_pixels": 8352
+  },
+  "Red 96 px at 2x": {
+   "pixels_that_differ": 303,
+   "largest_level_difference": 38,
+   "of_pixels": 33600
+  },
+  "Red 240 px at 2x": {
+   "pixels_that_differ": 1839,
+   "largest_level_difference": 69,
+   "of_pixels": 209280
+  }
+ },
+ "C5": {
+  "box_of_changed_pixels_in_the_1100_px_block_at_1x": [
+   33,
+   118,
+   1089,
+   259
+  ],
+  "block_size": [
+   1148,
+   311
+  ]
+ },
+ "C3": {
+  "np L4: ink box at 2x, original then proposed (device px inside the cell)": [
+   [
+    4,
+    6,
+    612,
+    95
+   ],
+   [
+    4,
+    6,
+    612,
+    95
+   ]
+  ],
+  "np L4: cell size in CSS px, original then proposed": [
+   [
+    304,
+    46.5
+   ],
+   [
+    304,
+    46.453125
+   ]
+  ],
+  "np L7 Track: ink box at 2x, original then proposed (device px inside the cell)": [
+   [
+    4,
+    3,
+    588,
+    47
+   ],
+   [
+    4,
+    4,
+    582,
+    47
+   ]
+  ],
+  "np L7 Track: cell size in CSS px, original then proposed": [
+   [
+    293.796875,
+    22.1875
+   ],
+   [
+    288.984375,
+    22.171875
+   ]
+  ],
+  "np L5: ink box at 2x, original then proposed (device px inside the cell)": [
+   [
+    4,
+    7,
+    780,
+    143
+   ],
+   [
+    4,
+    7,
+    780,
+    143
+   ]
+  ],
+  "np L5: cell size in CSS px, original then proposed": [
+   [
+    388,
+    69.59375
+   ],
+   [
+    388,
+    69.59375
+   ]
+  ],
+  "ch L4: ink box at 2x, original then proposed (device px inside the cell)": [
+   [
+    6,
+    6,
+    613,
+    95
+   ],
+   [
+    6,
+    6,
+    614,
+    95
+   ]
+  ],
+  "ch L4: cell size in CSS px, original then proposed": [
+   [
+    304,
+    46.5
+   ],
+   [
+    304,
+    46.453125
+   ]
+  ],
+  "ch L7 Track: ink box at 2x, original then proposed (device px inside the cell)": [
+   [
+    6,
+    3,
+    590,
+    47
+   ],
+   [
+    6,
+    4,
+    584,
+    47
+   ]
+  ],
+  "ch L7 Track: cell size in CSS px, original then proposed": [
+   [
+    293.796875,
+    22.1875
+   ],
+   [
+    288.984375,
+    22.171875
+   ]
+  ],
+  "ch L5: ink box at 2x, original then proposed (device px inside the cell)": [
+   [
+    6,
+    7,
+    782,
+    143
+   ],
+   [
+    6,
+    7,
+    782,
+    143
+   ]
+  ],
+  "ch L5: cell size in CSS px, original then proposed": [
+   [
+    388,
+    69.59375
+   ],
+   [
+    388,
+    69.59375
+   ]
+  ],
+  "L7 EXPLAIN: the live word's width less its last tracking, and the file's advance (units of 82.8)": [
+   395.72,
+   395.73
+  ],
+  "L7 TRACK: the live word's width less its last tracking, and the file's advance (units of 82.8)": [
+   311.38,
+   311.36
+  ],
+  "L7 CONNECT: the live word's width less its last tracking, and the file's advance (units of 82.8)": [
+   455.92,
+   455.93
+  ],
+  "L7 ACT: the live word's width less its last tracking, and the file's advance (units of 82.8)": [
+   185.89,
+   185.88
+  ]
+ },
+ "C6": {
+  "H3 26 px, original, at 1x: B's pixels": {
+   "pillar_red": 29,
+   "charcoal_keyline": 57,
+   "blends": 198,
+   "share_red": 0.102
+  },
+  "H3 26 px, original, at 2x: B's pixels": {
+   "pillar_red": 226,
+   "charcoal_keyline": 411,
+   "blends": 368,
+   "share_red": 0.225
+  },
+  "H3 26 px at 1x: keyline run before the first red pixel of a row, device px": {
+   "median": 1,
+   "rows": 1
+  },
+  "H3 26 px at 2x: keyline run before the first red pixel of a row, device px": {
+   "median": 2,
+   "rows": 12
+  },
+  "contrast, from the token colors as drawn": {
+   "Pillar Red on Newsprint": 2.96,
+   "Charcoal keyline on Newsprint": 13.29,
+   "headline ink on Newsprint": 13.29,
+   "Pillar Red on White": 4.17,
+   "Pillar Red on Charcoal": 4.49
+  },
+  "B proposed on Newsprint, at 2x: its two most common colors and each one's contrast with the ground": [
+   [
+    [
+     18,
+     18,
+     18
+    ],
+    772,
+    13.29
+   ],
+   [
+    [
+     169,
+     166,
+     161
+    ],
+    14,
+    1.72
+   ]
+  ],
+  "B on White, at 2x: its two most common colors and each one's contrast with the ground": [
+   [
+    [
+     230,
+     57,
+     70
+    ],
+    756,
+    4.17
+   ],
+   [
+    [
+     253,
+     233,
+     234
+    ],
+    7,
+    1.17
+   ]
+  ],
+  "B on Charcoal, at 2x: its two most common colors and each one's contrast with the ground": [
+   [
+    [
+     230,
+     57,
+     70
+    ],
+    771,
+    4.49
+   ],
+   [
+    [
+     71,
+     27,
+     30
+    ],
+    14,
+    1.29
+   ]
+  ],
+  "B original on Newsprint, at 2x: its two most common colors and each one's contrast with the ground": [
+   [
+    [
+     18,
+     18,
+     18
+    ],
+    304,
+    13.29
+   ],
+   [
+    [
+     230,
+     57,
+     70
+    ],
+    217,
+    2.96
+   ]
+  ]
+ },
+ "B35": {
+  "Newsprint Original Explain at 1x": {
+   "full_color": 62,
+   "blended": 379,
+   "share_full": 0.141,
+   "ink_box": [
+    4,
+    9,
+    44,
+    39
+   ]
+  },
+  "Newsprint Original Track at 1x": {
+   "full_color": 51,
+   "blended": 251,
+   "share_full": 0.169,
+   "ink_box": [
+    3,
+    9,
+    45,
+    40
+   ]
+  },
+  "Newsprint Original Connect at 1x": {
+   "full_color": 41,
+   "blended": 275,
+   "share_full": 0.13,
+   "ink_box": [
+    3,
+    12,
+    45,
+    36
+   ]
+  },
+  "Newsprint Original Act at 1x": {
+   "full_color": 33,
+   "blended": 248,
+   "share_full": 0.117,
+   "ink_box": [
+    12,
+    8,
+    36,
+    40
+   ]
+  },
+  "Newsprint Original Explain at 2x": {
+   "full_color": 641,
+   "blended": 764,
+   "share_full": 0.456,
+   "ink_box": [
+    9,
+    19,
+    87,
+    78
+   ]
+  },
+  "Newsprint Original Track at 2x": {
+   "full_color": 419,
+   "blended": 518,
+   "share_full": 0.447,
+   "ink_box": [
+    6,
+    18,
+    88,
+    79
+   ]
+  },
+  "Newsprint Original Connect at 2x": {
+   "full_color": 421,
+   "blended": 551,
+   "share_full": 0.433,
+   "ink_box": [
+    7,
+    24,
+    89,
+    72
+   ]
+  },
+  "Newsprint Original Act at 2x": {
+   "full_color": 370,
+   "blended": 530,
+   "share_full": 0.411,
+   "ink_box": [
+    25,
+    17,
+    71,
+    79
+   ]
+  },
+  "Newsprint Proposed Explain at 1x": {
+   "full_color": 400,
+   "blended": 0,
+   "share_full": 1.0,
+   "ink_box": [
+    4,
+    9,
+    44,
+    40
+   ]
+  },
+  "Newsprint Proposed Track at 1x": {
+   "full_color": 285,
+   "blended": 0,
+   "share_full": 1.0,
+   "ink_box": [
+    4,
+    8,
+    45,
+    40
+   ]
+  },
+  "Newsprint Proposed Connect at 1x": {
+   "full_color": 264,
+   "blended": 0,
+   "share_full": 1.0,
+   "ink_box": [
+    4,
+    12,
+    44,
+    36
+   ]
+  },
+  "Newsprint Proposed Act at 1x": {
+   "full_color": 245,
+   "blended": 0,
+   "share_full": 1.0,
+   "ink_box": [
+    12,
+    8,
+    35,
+    39
+   ]
+  },
+  "Newsprint Proposed Explain at 2x": {
+   "full_color": 1210,
+   "blended": 702,
+   "share_full": 0.633,
+   "ink_box": [
+    8,
+    18,
+    88,
+    79
+   ]
+  },
+  "Newsprint Proposed Track at 2x": {
+   "full_color": 817,
+   "blended": 554,
+   "share_full": 0.596,
+   "ink_box": [
+    6,
+    17,
+    89,
+    79
+   ]
+  },
+  "Newsprint Proposed Connect at 2x": {
+   "full_color": 825,
+   "blended": 553,
+   "share_full": 0.599,
+   "ink_box": [
+    7,
+    23,
+    90,
+    73
+   ]
+  },
+  "Newsprint Proposed Act at 2x": {
+   "full_color": 760,
+   "blended": 515,
+   "share_full": 0.596,
+   "ink_box": [
+    25,
+    16,
+    71,
+    80
+   ]
+  },
+  "Charcoal Original Explain at 1x": {
+   "full_color": 62,
+   "blended": 378,
+   "share_full": 0.141,
+   "ink_box": [
+    4,
+    9,
+    44,
+    39
+   ]
+  },
+  "Charcoal Original Track at 1x": {
+   "full_color": 49,
+   "blended": 253,
+   "share_full": 0.162,
+   "ink_box": [
+    4,
+    9,
+    46,
+    40
+   ]
+  },
+  "Charcoal Original Connect at 1x": {
+   "full_color": 38,
+   "blended": 275,
+   "share_full": 0.121,
+   "ink_box": [
+    3,
+    12,
+    45,
+    36
+   ]
+  },
+  "Charcoal Original Act at 1x": {
+   "full_color": 29,
+   "blended": 251,
+   "share_full": 0.104,
+   "ink_box": [
+    12,
+    8,
+    36,
+    40
+   ]
+  },
+  "Charcoal Original Explain at 2x": {
+   "full_color": 638,
+   "blended": 764,
+   "share_full": 0.455,
+   "ink_box": [
+    9,
+    19,
+    87,
+    78
+   ]
+  },
+  "Charcoal Original Track at 2x": {
+   "full_color": 414,
+   "blended": 516,
+   "share_full": 0.445,
+   "ink_box": [
+    8,
+    18,
+    90,
+    79
+   ]
+  },
+  "Charcoal Original Connect at 2x": {
+   "full_color": 412,
+   "blended": 553,
+   "share_full": 0.427,
+   "ink_box": [
+    7,
+    24,
+    89,
+    72
+   ]
+  },
+  "Charcoal Original Act at 2x": {
+   "full_color": 369,
+   "blended": 524,
+   "share_full": 0.413,
+   "ink_box": [
+    25,
+    17,
+    71,
+    79
+   ]
+  },
+  "Charcoal Proposed Explain at 1x": {
+   "full_color": 400,
+   "blended": 0,
+   "share_full": 1.0,
+   "ink_box": [
+    4,
+    9,
+    44,
+    40
+   ]
+  },
+  "Charcoal Proposed Track at 1x": {
+   "full_color": 285,
+   "blended": 0,
+   "share_full": 1.0,
+   "ink_box": [
+    5,
+    8,
+    46,
+    40
+   ]
+  },
+  "Charcoal Proposed Connect at 1x": {
+   "full_color": 264,
+   "blended": 0,
+   "share_full": 1.0,
+   "ink_box": [
+    4,
+    12,
+    44,
+    36
+   ]
+  },
+  "Charcoal Proposed Act at 1x": {
+   "full_color": 245,
+   "blended": 0,
+   "share_full": 1.0,
+   "ink_box": [
+    12,
+    8,
+    35,
+    39
+   ]
+  },
+  "Charcoal Proposed Explain at 2x": {
+   "full_color": 1210,
+   "blended": 701,
+   "share_full": 0.633,
+   "ink_box": [
+    8,
+    18,
+    88,
+    79
+   ]
+  },
+  "Charcoal Proposed Track at 2x": {
+   "full_color": 814,
+   "blended": 553,
+   "share_full": 0.595,
+   "ink_box": [
+    8,
+    17,
+    91,
+    79
+   ]
+  },
+  "Charcoal Proposed Connect at 2x": {
+   "full_color": 828,
+   "blended": 543,
+   "share_full": 0.604,
+   "ink_box": [
+    7,
+    23,
+    90,
+    73
+   ]
+  },
+  "Charcoal Proposed Act at 2x": {
+   "full_color": 753,
+   "blended": 519,
+   "share_full": 0.592,
+   "ink_box": [
+    25,
+    16,
+    71,
+    80
+   ]
+  },
+  "41 symbols at 2x, line as filed: closed ground regions in each": [
+   6,
+   3,
+   3,
+   0,
+   3,
+   5,
+   3,
+   4,
+   2,
+   2,
+   2,
+   2,
+   4,
+   2,
+   6,
+   4,
+   1,
+   4,
+   2,
+   5,
+   2,
+   1,
+   0,
+   2,
+   1,
+   8,
+   1,
+   1,
+   1,
+   3,
+   4,
+   3,
+   1,
+   0,
+   2,
+   4,
+   3,
+   0,
+   2,
+   4,
+   3
+  ],
+  "41 symbols at 2x, line at 4.3 units: closed ground regions in each": [
+   6,
+   4,
+   3,
+   0,
+   3,
+   5,
+   3,
+   4,
+   2,
+   2,
+   2,
+   2,
+   4,
+   2,
+   6,
+   4,
+   1,
+   4,
+   2,
+   5,
+   4,
+   1,
+   0,
+   2,
+   1,
+   9,
+   1,
+   1,
+   1,
+   3,
+   4,
+   5,
+   2,
+   0,
+   2,
+   4,
+   3,
+   0,
+   10,
+   4,
+   4
+  ],
+  "41 symbols: index of each drawing that loses a closed region at 4.3 units": []
+ },
+ "R14": {
+  "light": {
+   "ground": [
+    255,
+    255,
+    255
+   ],
+   "ink": [
+    0,
+    0,
+    0
+   ],
+   "contrast": 21.0,
+   "reddish_pixels": 0,
+   "pixels_off_the_ground_to_ink_line": 0,
+   "pixels": 742808
+  },
+  "dark": {
+   "ground": [
+    0,
+    0,
+    0
+   ],
+   "ink": [
+    255,
+    255,
+    255
+   ],
+   "contrast": 21.0,
+   "reddish_pixels": 0,
+   "pixels_off_the_ground_to_ink_line": 0,
+   "pixels": 742808
+  }
+ }
+}

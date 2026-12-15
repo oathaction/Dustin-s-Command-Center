@@ -221,10 +221,12 @@ ${SIGN_CHIPS.map(chip_sign).join('\n')}
 .pp-phflow p+p{margin-top:12pt}
 .pp-backflow .pp-sources{margin-top:5.5pt}
 .pp-cols p+p{margin-top:13.75pt}
+.pp-sources.pp-cols p+p{margin-top:0}
+.pp-sources.pp-cols{widows:1;orphans:1}
 .pp-sources p{margin:0}
 .pp-sources p+p{margin-top:0}
 .pp-sp{word-spacing:calc(6pt - 0.1825em)}
-.pp-meaning{font-weight:400;font-size:30pt;letter-spacing:0;text-transform:none}
+.pp-meaning{font-weight:400;font-size:30pt;line-height:30pt;letter-spacing:0;text-transform:none}
 .pp-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 `;
 }
@@ -293,7 +295,9 @@ async function p01_front(spec, W0, faults) {
   h += T('label', 54, U(6), 504, runs(W.kicker || F('kicker')), { attrs: 'data-part="kicker"' });
   h += RULE(54, 82.5, 504, 0.75, '--oa-color-border-hairline-on-newsprint');
   h += T('headline', 54, U(8), 504, tx(F('headline')), { tag: 'h1', attrs: 'data-part="headline"', style: 'white-space:nowrap' });
-  h += T('intro', 54, 165, SPAN(10), tx(F('standfirst')), { k: 'standfirst', attrs: 'data-part="standfirst"' });
+  // B28 (Apply 3; FE3-12, Spec 11): the deck takes the twelve columns, as the headline over it does, and holds two lines
+  h += T('intro', 54, 165, 504, tx(F('standfirst')), { k: 'standfirst', attrs: 'data-part="standfirst"' });
+  CHECKS.push({ sel: '[data-k="standfirst"]', last_max: 187, what: 'the deck (two lines)' });
   const blocks = Array.isArray(W.blocks) && W.blocks.length ? W.blocks : [0, 1, 2].map((i) => ({ label: `⟦${id}.front.blocks.${i}.label⟧`, text: `⟦${id}.front.blocks.${i}.text⟧` }));
   blocks.forEach((b, i) => {
     const x = SX(1 + 4 * i);
@@ -302,8 +306,17 @@ async function p01_front(spec, W0, faults) {
     // chat 15b (DR-414): block 01 gained the Question 3 line, so the blocks start one unit higher (labels U 13, words U 14;
     // DD15a-4.1 set U 14 and U 15), the labels 27.5 pt under the standfirst's last baseline (187), and the blocks still end
     // two units over the pointer
-    h += T('label', x, U(13), SPAN(4), b.label_chip ? runs([{ text: b.label, label: b.label_chip }]) : tx(b.label), { tag: 'h2', attrs: 'data-part="block-label"' });
-    h += T('body', x, U(14), SPAN(4), runs(b.text), { k: `blocks.${i}`, whole: true, attrs: 'data-part="block"' });
+    // B11 (Apply 3; FE12-02, the design director's Spec 10, the accessibility lead's R5): a block whose words hold the first
+    // label's meaning (`label_meaning`, with `label_chip`) sets its label alone; under it, in the caption style on two lines
+    // (231 and 244.75), the boxed word, a colon and the meaning, one paragraph; and its text starts two units lower, on 264.
+    // The block still ends by unit 23, so it holds eight lines
+    const first = !!(b.label_chip && b.label_meaning);
+    h += T('label', x, U(13), SPAN(4), b.label_chip && !first ? runs([{ text: b.label, label: b.label_chip }]) : tx(b.label), { tag: 'h2', attrs: 'data-part="block-label"' });
+    if (first) {
+      h += T('caption', x, U(14), SPAN(4), `<span class="pp-chip" style="margin-left:0">${esc(b.label_chip)}</span>${tx(': ' + b.label_meaning)}`, { attrs: 'data-part="label-meaning"' });
+      CHECKS.push({ sel: '[data-part="label-meaning"]', last_max: U(14) + 13.75, what: 'the first label and its meaning (two lines)' });
+    }
+    h += T('body', x, first ? U(16) : U(14), SPAN(4), runs(b.text), { k: `blocks.${i}`, whole: true, attrs: 'data-part="block"' });
   });
   // chat 15b (CR-S5): one more unit above the tracker head. The front has none to spare below it (the ask card ends on 708,
   // the foot zone starts at 709.75), so the pointer moves up to U 25, two units over the tracker head; every block must end
@@ -318,13 +331,15 @@ async function p01_front(spec, W0, faults) {
   // 0.1875 em, less 0.005 em of tracking; word-spacing makes up the rest), so the chip stands centred between its neighbours
   h += T('h4', 54, U(27), 504, `${runs(t.bill || F('tracker.bill'))}<span class="pp-step"><span class="pp-sp"> </span>${tx(t.step || F('tracker.step'))}</span>`, { tag: 'h2', attrs: 'data-part="tracker-head"' });
   CHIPS.push({ sel: '[data-part="tracker-head"] .pp-chip', what: 'the tracker head\u2019s chip' });
-  // FE8-15 (Apply 3; the data lead's Contract 4, way A): the tracker's pitch is two grid columns, 86 pt, so its steps 1, 3
-  // and 5 start on the three blocks' left edges (54, 226 and 398 pt). The kit draws a sixth of its width a step and rounds a
-  // width to a whole kit px, so the piece asks for 657 kit px (it asked for the live width, 641, a pitch of 83.94 pt) and
-  // places the drawing exactly six pitches wide, 516 pt: 516 / 657 pt a kit px for this drawing alone, where the print scale
-  // is 16.5 / 21, so its 13 px type sets at 10.210 pt in place of 10.214. The drawing's box ends at 570 pt; its last step's
-  // words end inside the live width, which the live-area check reads as it reads every word
-  const TRACK_PT = 6 * (SX(3) - SX(1)), TRACK_PX = Math.round(TRACK_PT / K_PRINT);
+  // FE8-15 (Apply 3; the data lead's Contract 4): the tracker's pitch is two grid columns, 86 pt, so its steps 1, 3 and 5
+  // start on the three blocks' left edges (54, 226 and 398 pt). The kit draws a sixth of its width a step and rounds a width
+  // to a whole kit px, so the piece asks for 656 kit px (it asked for the live width, 641, a pitch of 83.94 pt) and places
+  // the drawing exactly six pitches wide, 516 pt: 516 / 656 pt a kit px for this drawing alone, where the print scale is
+  // 16.5 / 21, so its 13 px type sets at 10.226 pt in place of 10.214. The whole px under six pitches, never the one over:
+  // at 657 "First chamber" fits one line where "Committee vote" and "Second chamber" take two, and at 656 the three break
+  // alike, as they do today (the data lead's reading, 21:30 UTC). The drawing's box ends at 570 pt; its last step's words
+  // end inside the live width, which the live-area check reads as it reads every word
+  const TRACK_PT = 6 * (SX(3) - SX(1)), TRACK_PX = Math.floor(TRACK_PT / K_PRINT);
   const d = spec.chart_front ? await kit_chart(spec.chart_front, TRACK_PX, faults) : null;
   let foot = 507.5;
   if (d) {
@@ -410,8 +425,19 @@ async function p01_back(spec, W0, faults) {
     // breaking only between citations, the note and the sources take 16 lines in the taller column (11 and 16 as built,
     // ending 44 pt into the foot zone); run on inside each column, the best whole-citation split takes about 15 by those
     // lines, against the 13 lines of the full measure, where the back has about 9 pt left above the foot zone (Not fixed)
-    + glossary + `<div class="pp-sources" data-part="sources"><p>${tx(F('louisiana_note'))}</p><p>${tx(F('source_line'))}</p>`
-    + (B.front_source_line ? `<p>${tx(B.front_source_line)}</p>` : '') + `</div></div>`;
+    // B28 (Apply 3; FE8-11, the design director's Spec 11): the Louisiana note, the source line and the Question 3 record in
+    // two balanced columns of 246 pt at the caption's 10/13.75, under the glossary's own two columns and on its 12 pt gutter.
+    // The paragraphs run on with no space between them, so the columns balance by lines: the note; the source line up to "Our
+    // count from"; the source line from there; the Question 3 record; then the note on what is on the record, its first
+    // sentence alone (two lines are all the block has before the foot zone). The right column may open in mid-sentence
+    + glossary + (() => {
+      const src = String(F('source_line')), cut = src.indexOf('Our count from');
+      const parts = [F('louisiana_note'), ...(cut > 0 ? [src.slice(0, cut).trim(), src.slice(cut)] : [src]), ...(B.front_source_line ? [B.front_source_line] : []),
+        ...(B.record_note ? [(String(B.record_note).match(/^.*?[.!?](?=\s|$)/) || [String(B.record_note)])[0]] : [])];
+      return `<div class="pp-sources pp-cols" data-part="sources">${parts.map((t) => `<p>${tx(t)}</p>`).join('')}</div></div>`;
+    })();
+  // the caption's line box keeps 3.25 pt under its baseline (10/13.75: the baseline 10.5 pt under the line's top)
+  CHECKS.push({ sel: '[data-part="sources"]', last_max: 709.75, foot_under: 3.25, what: 'the back\u2019s notes (the foot zone starts on 709.75)' });
   // DD15a-4.1: the back's foot is face A's
   h += sheet_foot(W0, id, B.foot ? 'back.' : 'front.', true);
   return h;
@@ -430,10 +456,23 @@ async function p02_sheet(spec, W, faults) {
   const mh = Array.isArray(W.masthead) ? W.masthead : [[{ text: `⟦${id}.masthead.0⟧` }], [{ text: `⟦${id}.masthead.1⟧` }]];
   h += T('caption', 558 - 280, 52.25, 280, mh.map((x) => runs(x)).join(' <br>'), { cls: 'pp-right', attrs: 'data-part="masthead"' });
   h += T('body', 54, U(9), SPAN(9), tx(wd(W, id, 'date')), { attrs: 'data-part="date"' });
-  h += T('body', 54, 181.5, SPAN(9), runs(wd(W, id, 'salutation')), { attrs: 'data-part="salutation"' });
+  // B28 (Apply 3; FE8-17, the design director's Spec 13, the accessibility lead's R8): the inside address under the date at
+  // the left margin, one empty line under it, from 181.5, a line a unit, four lines at most, one paragraph with a break a
+  // line and its one Illustrative label glued to its last word; then one empty line, the salutation; then the letter two
+  // units under the salutation. With no inside address in the words, the salutation and the letter keep 181.5 and 214.5
+  const ia = W.inside_address && Array.isArray(W.inside_address.lines) && W.inside_address.lines.length ? W.inside_address : null;
+  const ial = ia ? ia.lines.length : 0, sal = ia ? 181.5 + ial * 16.5 + 16.5 : 181.5, let_bl = sal + 33;
+  if (ia) {
+    if (ial > 4) faults.push(`the inside address holds ${ial} lines; the letter sets four at most (B28)`);
+    const last = ia.lines[ial - 1], m = String(last).match(/^([\s\S]*?)(\S+)$/);
+    const tail = ia.label ? (m ? `${tx(m[1])}<span class="pp-glue">${tx(m[2])}${chip(ia.label, 'pp-chip')}</span>` : tx(last) + chip(ia.label, 'pp-chip')) : tx(last);
+    h += T('body', 54, U(11), SPAN(9), [...ia.lines.slice(0, -1).map(tx), tail].join(' <br>'), { attrs: 'data-part="inside-address"' });
+    CHECKS.push({ sel: '[data-part="inside-address"]', last_max: 181.5 + (ial - 1) * 16.5, what: `the inside address (${ial} lines, one a unit)` });
+  }
+  h += T('body', 54, sal, SPAN(9), runs(wd(W, id, 'salutation')), { attrs: 'data-part="salutation"' });
   const paras = Array.isArray(W.paragraphs) ? W.paragraphs : [`⟦${id}.paragraphs⟧`];
   const sig = Array.isArray(W.signature) ? W.signature : [wd(W, id, 'signature')];
-  h += `<div class="pp-t pp-body pp-flow" data-bl="214.5" data-k="letter" data-part="letter" style="left:54pt;top:${top_px('body', 214.5)}px;width:${SPAN(9)}pt">`
+  h += `<div class="pp-t pp-body pp-flow" data-bl="${let_bl}" data-k="letter" data-part="letter" style="left:54pt;top:${top_px('body', let_bl)}px;width:${SPAN(9)}pt">`
     + paras.map((x, i) => `<p data-k="paragraphs.${i}">${runs(x)}</p>`).join('')
     + `<p class="pp-close">${tx(wd(W, id, 'close'))}</p><p class="pp-sig">${tx(sig[0])}</p>${sig.slice(1).map((x) => `<p>${tx(x)}</p>`).join('')}</div>`;
   // Rule 08.2's footer: the lockmark at 0.25 in, 9 pt, the tagline; the commitment right-aligned on the same baseline
@@ -443,6 +482,28 @@ async function p02_sheet(spec, W, faults) {
     + T('caption', 81, U(45), 240, tx(wd(W, id, 'foot.tagline')), { attrs: 'data-part="foot" data-artifact="pagination"', style: 'white-space:nowrap' })
     + T('caption', 558 - 260, U(45), 260, tx(wd(W, id, 'foot.commitment')), { cls: 'pp-right', attrs: 'data-part="foot" data-artifact="pagination"', style: 'white-space:nowrap' });
   CHECKS.push({ sel: '[data-k="letter"]', last_max: 660, what: 'the letter' });
+  return h;
+}
+// B28 (Apply 3; FE8-17, Spec 13): the second sheet of a longer letter, on the same bare white stock. No wordmark and no
+// masthead block; the text in one flow at body from x 54 across nine columns, its first baseline on unit 5 (82.5), so the
+// capitals start a little over one inch down; the paragraphs, the close and the signature with the first sheet's spaces,
+// ending by 660; the first sheet's hairline on unit 44 and the lockmark at 0.25 in, and the page number in the caption
+// style, right-aligned to 558 on unit 45, with no tagline and no commitment line. Its words are `second_sheet` in the
+// letter's words (paragraphs, close, signature, page). The guide shows it beside the first sheet, and it is a proof of its
+// own; the letter's two PDFs stay the first sheet's alone, since the sample letter closes on its first sheet
+async function p02_second(spec, W0, faults) {
+  const id = spec.id, W = W0.second_sheet || {};
+  const k2 = (k) => (W[k] != null && W[k] !== '' ? W[k] : (STANDS.push(`⟦${id}.second_sheet.${k}⟧`), `⟦${id}.second_sheet.${k}⟧`));
+  const paras = Array.isArray(W.paragraphs) && W.paragraphs.length ? W.paragraphs : [k2('paragraphs')];
+  const sig = Array.isArray(W.signature) && W.signature.length ? W.signature : (Array.isArray(W0.signature) ? W0.signature : [k2('signature')]);
+  let h = `<div class="pp-t pp-body pp-flow" data-bl="${U(5)}" data-k="letter2" data-part="letter" style="left:54pt;top:${top_px('body', U(5))}px;width:${SPAN(9)}pt">`
+    + paras.map((x, i) => `<p data-k="second.${i}">${runs(x)}</p>`).join('')
+    + `<p class="pp-close">${tx(W.close || W0.close || k2('close'))}</p><p class="pp-sig">${tx(sig[0])}</p>${sig.slice(1).map((x) => `<p>${tx(x)}</p>`).join('')}</div>`;
+  const cap = 10 * 0.7275, y0 = 742.5 - cap / 2 - 9;
+  h += RULE(54, U(44), 504, 0.75, '--oa-color-border-hairline-on-newsprint')
+    + mk(LOCK24, 54, y0, 18, 18, { red: 'signature', part: 'lockmark', artifact: 'pagination' })
+    + T('caption', 558 - 260, U(45), 260, tx(k2('page')), { cls: 'pp-right', attrs: 'data-part="foot" data-artifact="pagination"', style: 'white-space:nowrap' });
+  CHECKS.push({ sel: '[data-k="letter2"]', last_max: 660, what: 'the second sheet\u2019s letter' });
   return h;
 }
 const CHECKS = [];   // blocks whose last baseline a piece caps: { sel, last_max (pt), what }
@@ -503,19 +564,23 @@ async function p06_poster(spec, W, faults, form = spec.form === NO_PHOTO ? NO_PH
   // the photograph form's headline at 192 pt from 432. B13 (Apply 3; DR-466, Spec 9): the printed form's at 272 pt on the
   // 288 pt line (sdisplaym), baselines 528 and 816, where it stood at 288 pt; ampersand B at the type's cap
   const hs = printed ? 'sdisplaym' : 'sdisplay', cap = r3(0.7275 * SIGN[hs][2]);
-  const head1 = T(hs, 96, printed ? 528 : 432, PS6(12), hl.map((l) => hinge(l, cap)).join(' <br>'), { tag: 'h1', attrs: 'data-part="headline"', style: 'white-space:nowrap' });
-  // B13: the printed form's deck takes four lines of nine columns, 960 to 1176, and closes on the question line
-  const deck = T('sread', 96, printed ? 960 : 720, PS6(9), tx(wd(W, id, 'standfirst')), { k: 'standfirst', attrs: 'data-part="standfirst"' });
+  // Spec 9b: the photograph form's headline one unit lower, on 480 and 672, clear of the first label's second line
+  const head1 = T(hs, 96, printed ? 528 : 480, PS6(12), hl.map((l) => hinge(l, cap)).join(' <br>'), { tag: 'h1', attrs: 'data-part="headline"', style: 'white-space:nowrap' });
+  // B13: the printed form's deck takes four lines of nine columns, 960 to 1176, and closes on the question line. Spec 9b:
+  // the photograph form's takes three lines of the twelve columns, 768 to 912
+  const deck = T('sread', 96, printed ? 960 : 768, PS6(printed ? 9 : 12), tx(wd(W, id, 'standfirst')), { k: 'standfirst', attrs: 'data-part="standfirst"' });
   // R5.2: where the first label carries its meaning it is read straight after the headline and the deck, before any fact of
   // the piece; a kicker with no meaning keeps its place before the headline
   h += meaning ? head1 + deck + kicker : kicker + head1 + deck;
   LINESETS.push({ sel: '[data-part="headline"]', lines: hl.length, what: 'the headline' });
-  LINESETS.push({ sel: '[data-part="standfirst"]', lines: printed ? 4 : 2, what: 'the line under the headline' });
+  LINESETS.push({ sel: '[data-part="standfirst"]', lines: printed ? 4 : 3, view: printed ? 'poster' : 'photograph', what: 'the line under the headline' });
   if (!printed) {
     const ph = W.photograph || {};
     // chat 15c (AX-12, DD15a-4.4's photograph row): the frame 96 pt shorter, 864 to 1440 (1536 by 576 pt, about 8:3), so the
-    // date takes two lines with its 64 pt label
-    h += placeholder6(96, 864, 1536, 576, ph.label || wd(W, id, 'photograph.label'), Array.isArray(ph.lines) ? ph.lines : [wd(W, id, 'photograph.lines')]);
+    // date takes two lines with its 64 pt label. Spec 9b (Apply 3): the frame from 960 to 1368 (1536 by 408 pt, 64:17), 48 pt
+    // under the deck's last baseline and clear of the date's capitals, since the first label's second line, the deck's third
+    // line and the access line take the height
+    h += placeholder6(96, 960, 1536, 408, ph.label || wd(W, id, 'photograph.label'), Array.isArray(ph.lines) ? ph.lines : [wd(W, id, 'photograph.lines')]);
   }
   // chat 15c (AX-12, DD15a-4.4's date row): each Illustrative label one step under its item on the sign scale. The date and
   // its 64 pt label need 1,734 pt on one line against 1,536, so the date sets two lines, on 1584 and 1680: it breaks after
@@ -525,10 +590,10 @@ async function p06_poster(spec, W, faults, form = spec.form === NO_PHOTO ? NO_PH
   const dr = Array.isArray(dt) ? dt.map((r) => (typeof r === 'string' ? { text: r } : r)) : [{ text: String(dt) }];
   const d0 = dr[0].text || '', cut = d0.indexOf(', ');
   const date_html = cut < 0 ? runs(dr, 'pp-chip-s64') : `${tx(d0.slice(0, cut + 1))} <br>${runs([{ ...dr[0], text: d0.slice(cut + 2) }, ...dr.slice(1)], 'pp-chip-s64')}`;
-  // B13 (Apply 3; Spec 9): on the printed form the date, the time, the place and the room each rise 96 pt (the date on 1488
+  // B13 (Apply 3; Specs 9 and 9b): on both forms the date, the time, the place and the room each rise 96 pt (the date on 1488
   // and 1584, the time on 1680, the place on 1752, the room on 1824), and the access line takes the two lines under them.
-  // The date keeps its +0.03 em (DR-425). The photograph form keeps its places
-  const up = printed ? 96 : 0;
+  // The date keeps its +0.03 em (DR-425)
+  const up = 96;
   h += T('sinfol', 96, 1584 - up, PS6(12), date_html, { attrs: 'data-part="date"' });
   LINESETS.push({ sel: '[data-part="date"]', lines: cut < 0 ? 1 : 2, texts: cut < 0 ? null : [d0.slice(0, cut + 1), d0.slice(cut + 2)], what: 'the date and its label' });
   h += T('sinfo', 96, 1776 - up, PS6(12), tx(wd(W, id, 'time')), { attrs: 'data-part="time"' });
@@ -538,25 +603,18 @@ async function p06_poster(spec, W, faults, form = spec.form === NO_PHOTO ? NO_PH
   CHECKS.push({ sel: '[data-part="place"]', last_max: 1848 - up, what: 'the venue and its label (one line)' });
   LINESETS.push({ sel: '[data-part="place"]', lines: 1, what: 'the venue and its label' });
   h += T('sinfo', 96, 1920 - up, PS6(8), tx(wd(W, id, 'room')), { attrs: 'data-part="room"' });
-  if (printed) {
-    // B13 (Apply 3; FE3-18, Spec 9, the accessibility lead's R9): the access line straight after the date, time, place and
-    // room, in the 40 pt reading style on 48, two lines, 1872 and 1920, across the twelve columns, its one-word label glued to
-    // its last word. "Bring a question" leaves the printed form: its words close the deck (FE8-16)
-    if (W.access) {
-      h += T('sbring', 96, 1872, PS6(12), runs(W.access, 'pp-chip-s'), { k: 'access', attrs: 'data-part="access"' });
-      CHECKS.push({ sel: '[data-k="access"]', last_max: 1920, what: 'the access line' });
-      LINESETS.push({ sel: '[data-part="access"]', lines: 2, what: 'the access line and its label' });
-    } else faults.push('the poster\u2019s words hold no access line (B13, FE3-18)');
-  } else {
-    // chat 15b (15-MS-2; CR-S7 as the main session ruled it with CD-S8): "Bring a question" starts at the third agenda
-    // column's edge (column 9, 1,136 pt) over columns 9 to 12, its label on the room's baseline, its line wrapping to two
-    // lines (1968 and 2016); the room keeps columns 1 to 8, and their words stand 24 pt apart at least (a build fault)
-    const br = W.bring || {};
-    h += T('slabel', PX6(9), 1920, PS6(4), tx(br.label || wd(W, id, 'bring.label')), { tag: 'h2', attrs: 'data-part="bring"' });
-    h += T('sbring', PX6(9), 1968, PS6(4), tx(br.line || wd(W, id, 'bring.line')), { k: 'bring', attrs: 'data-part="bring"' });
-    CHECKS.push({ sel: '[data-k="bring"]', last_max: 2016, what: 'the "Bring a question" line' });
-    GUTTERS.push({ left: '[data-part="room"]', right: '[data-part="bring"]', min: 24, what: 'the room and "Bring a question"' });
-  }
+  // B13 (Apply 3; FE3-18, Specs 9 and 9b, the accessibility lead's R9): the access line straight after the date, time, place
+  // and room, in the 40 pt reading style on 48, two lines across the twelve columns, its one-word label glued to its last
+  // word: on 1872 and 1920 on the printed form, and on 1920 and 1968 on the photograph form. "Bring a question" leaves both
+  // forms: its words close the deck (FE8-16), so no form reads `bring`
+  if (W.access) {
+    const ab = printed ? 1872 : 1920;
+    // no `k`: the kit's line check reads a label set smaller than its line as a line of its own and calls it a widow; the
+    // line set below holds the block to its two lines
+    h += T('sbring', 96, ab, PS6(12), runs(W.access, 'pp-chip-s'), { attrs: 'data-part="access"' });
+    CHECKS.push({ sel: '[data-part="access"]', last_max: ab + 48, view: printed ? 'poster' : 'photograph', what: 'the access line' });
+    LINESETS.push({ sel: '[data-part="access"]', lines: 2, what: 'the access line and its label' });
+  } else faults.push('the poster\u2019s words hold no access line (B13, FE3-18)');
   const ag = Array.isArray(W.agenda) ? W.agenda : [0, 1, 2].map((i) => ({ time: `⟦${id}.agenda.${i}.time⟧`, head: `⟦${id}.agenda.${i}.head⟧`, text: `⟦${id}.agenda.${i}.text⟧` }));
   ag.forEach((a, i) => {
     const x = PX6(1 + 4 * i);
@@ -643,7 +701,13 @@ const PIECES = {
   P01: { faces: { front: p01_front, back: p01_back }, size: [612, 792], bleed: 9, ground: 'newsprint', foot_zone: 74,
     // a producer's explainer (PR-3, chat 15c) draws its two faces only: the grid view is the guide's plate of Rule 25.1
     views: (h, W, spec) => [{ key: 'front', w: 612, h: 792, inner: h.front, min_draw: TWO_UP }, { key: 'back', w: 612, h: 792, inner: h.back, min_draw: TWO_UP }, ...(OWN ? [] : [grid_view(W, spec)])] },
-  P02: { faces: { letter: p02_sheet }, size: [612, 792], bleed: 9, ground: 'white', foot_zone: 74 },   // bleed of bare paper: nothing bleeds, the press file keeps the row's 9 pt
+  P02: { faces: { letter: p02_sheet }, size: [612, 792], bleed: 9, ground: 'white', foot_zone: 74,   // bleed of bare paper: nothing bleeds, the press file keeps the row's 9 pt
+    // B28 (Apply 3): where the letter's words hold a second sheet, the guide's letterhead draws it beside the first, with a
+    // proof of its own under the date its content file gives (`new_exports`); it is never a page of the letter's PDFs. A
+    // producer's letterhead (A90 to A99) draws its own sheet alone
+    extra: (spec, W) => (!OWN && W && W.second_sheet ? { second_sheet: p02_second } : {}),
+    views: (h, W, spec) => [{ key: 'letter', w: 612, h: 792, inner: h.letter, ...(h.second_sheet ? { min_draw: TWO_UP } : {}) },
+      ...(h.second_sheet ? [{ key: 'second_sheet', w: 612, h: 792, inner: h.second_sheet, min_draw: TWO_UP, export_date: (spec.new_exports || {}).second_sheet || null }] : [])] },
   P07: { faces: { face_a: tent_face('face_a'), face_b: tent_face('face_b') }, size: [792, 612], bleed: 9, ground: 'newsprint', foot_zone: 0, live: 36,
     sheet: { size: [792, 1224], place: [['face_a', 0, true], ['face_b', 612, false]] },
     // DD15-C4: "flat", the sheet as it prints (face A turned, the score at 612); "standing", the two faces upright side by
@@ -695,7 +759,7 @@ export async function render(spec) {
   for (const f of faces) html[f] = await P.faces[f](spec, W, faults);
   // A3 (chat 15d): a form the guide shows beside the piece's own (the poster's photograph form); never a page of the PDFs,
   // which print r.faces. Its checks are the same blocks', so each is kept once
-  for (const [f, fn] of Object.entries(P.extra ? P.extra(spec) : {})) html[f] = await fn(spec, W, faults);
+  for (const [f, fn] of Object.entries(P.extra ? P.extra(spec, W) : {})) html[f] = await fn(spec, W, faults);
   for (const A of [CHECKS, GUTTERS, CHIPS, LINESETS]) { const seen = new Set(); const keep = A.filter((x) => { const k = JSON.stringify(x); if (seen.has(k)) return false; seen.add(k); return true; }); A.length = 0; A.push(...keep); }
   // the views the guide places (DD15-C4): a piece's faces as they print, or the piece's own views (the tent's flat sheet and
   // the two faces standing; the explainer's grid)
@@ -710,7 +774,7 @@ export async function render(spec) {
       html: `<div class="pp-piece${g}" data-oa-application="${esc(spec.id)}" data-oa-view="${f}" style="width:${r3(vw * PX)}px;height:${r3(vh * PX)}px">${vd.inner}</div>`,
       // the live box and the floor at the view's scale (build_views reads words at the view's scale): 36 pt in, 10 pt
       live: [lv * PX * sc, lv * PX * sc, (vw - 2 * lv) * PX * sc, (vh - 2 * lv) * PX * sc], floor_px: vd.turned ? null : r3((P.floor || 10) * PX * sc),
-      export: vd.export === false ? null : { name: `${spec.export_name}-${f.split(/[_-]/).map((x) => x[0].toUpperCase() + x.slice(1)).join('-')}-Proof-${Math.round(vw * PX * sc)}x${Math.round(vh * PX * sc)}`, platform: null, expect: { width: Math.round(vw * PX * sc), height: Math.round(vh * PX * sc) }, note: `the view at ${sc}x (${96 * sc} px to the inch), a proof of the printed piece` },
+      export: vd.export === false ? null : { name: `${spec.export_name}-${f.split(/[_-]/).map((x) => x[0].toUpperCase() + x.slice(1)).join('-')}-Proof-${Math.round(vw * PX * sc)}x${Math.round(vh * PX * sc)}`, platform: null, ...(vd.export_date ? { date: vd.export_date } : {}), expect: { width: Math.round(vw * PX * sc), height: Math.round(vh * PX * sc) }, note: `the view at ${sc}x (${96 * sc} px to the inch), a proof of the printed piece` },
       layers: vd.layers || [{ x: lv * PX, y: lv * PX, w: (vw - 2 * lv) * PX, h: (vh - 2 * lv) * PX, label: '⟦legend: the live area⟧' }] });
     // the overlay's legend lines are the editor's (ED15-R5: `legends`, by view, in the layers' order)
     const lg = (W.legends || {})[f] || [];
@@ -953,7 +1017,10 @@ export async function build(args) {
     const bx = await p.evaluate(boxes_of, r.piece.foot_zone ? r.size[1] - r.piece.foot_zone - 8.25 + 0 : 0);
     const gu = (r.gutters || []).length ? await p.evaluate(gutters_of, r.gutters) : [];
     const cg = (r.chips || []).length ? await p.evaluate(chip_gaps_of, r.chips) : [];
-    const ls = (r.linesets || []).length ? await p.evaluate(line_sets_of, r.linesets) : [];
+    // Apply 3 (B13): an entry that names a view (`view`) is read in that view alone, so two forms of one piece may hold one
+    // block to different lines (the poster's deck: four lines printed, three in the photograph form)
+    const ls_list = (r.linesets || []).filter((c) => !c.view || c.view === f);
+    const ls = ls_list.length ? await p.evaluate(line_sets_of, ls_list) : [];
     await p.close();
     for (const c of ls) {
       facts[`lines_${f}_${c.what}`] = c.got;
@@ -976,12 +1043,17 @@ export async function build(args) {
     faults.push(...bx.faults.map((x) => `${f}: ${x}`));
     for (const b of bl) if (Math.abs(b.got - b.want) > 0.1) faults.push(`${f}: "${b.text}" sits its first baseline at ${b.got} pt, not ${b.want}`);
     for (const c of r.checks) {
+      if (c.view && c.view !== f) continue;
       const last = await (async () => { const p2 = await browser.newPage({ viewport: { width: Math.round(v.w), height: Math.round(v.h) } });
         await p2.goto('file://' + pf, { waitUntil: 'load' }); await p2.evaluate(() => document.fonts.ready);
         const got = await p2.evaluate((sel) => { const el = document.querySelector(sel); if (!el) return null; const pg = (el.closest('.pp-face') || el.closest('.pp-piece')).getBoundingClientRect();
           const ps = [...el.querySelectorAll('p')]; const lastp = ps[ps.length - 1] || el; const pr = document.createElement('span'); pr.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
-          lastp.appendChild(pr); const y = (pr.getBoundingClientRect().top - pg.top) * 0.75; pr.remove(); return Math.round(y * 100) / 100; }, c.sel);
-        await p2.close(); return got; })();
+          lastp.appendChild(pr); const y = (pr.getBoundingClientRect().top - pg.top) * 0.75; pr.remove();
+          // B28 (Apply 3): a block set in columns ends where its lowest column ends, which its last paragraph may not be; its
+          // box's foot less `foot_under` (the space a last line keeps under its baseline) is its lowest baseline
+          const yb = (el.getBoundingClientRect().bottom - pg.top) * 0.75;
+          return { y: Math.round(y * 100) / 100, bottom: Math.round(yb * 100) / 100 }; }, c.sel);
+        await p2.close(); return got == null ? null : (c.foot_under != null ? Math.round((got.bottom - c.foot_under) * 100) / 100 : got.y); })();
       facts[`last_${f}_${c.what}`] = last;
       if (last != null && last > c.last_max + 0.1) faults.push(`${f}: ${c.what} ends on ${last} pt, past ${c.last_max}`);
     }

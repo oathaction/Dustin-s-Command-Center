@@ -55,9 +55,9 @@
  "s-03-opener": {
   "chapter": "03",
   "rule": null,
-  "alt": "The lockups at true size on Newsprint, each with its name, two to a row: L1, the wordmark, beside L8, the monogram; S1, OATH & over ACTION on two flush-left lines, beside L4, the monogram, a hairline and the tagline; L3, the wordmark with the lockmark at its right, beside L7, the wordmark, a hairline and the word TRACK. Where the column is wide enough, L5 follows: the wordmark over the tagline.",
+  "alt": "The lockups at true size on Newsprint, each with its name. First, the four to start with: the wordmark, L1; the masthead, L3, the wordmark with the lockmark at its right; the stacked lockup, S1, OATH & over ACTION on two flush-left lines; and the monogram, L8. Under a hairline and the label For taglines and sections: L4, the monogram, a hairline and the tagline; L7, the wordmark, a hairline and the word TRACK; and, where the column is wide enough, L5, the wordmark over the tagline.",
   "illustrative": false,
-  "notes": "Gate 2's fix pass, CD-S1: chapter 03's opener. Each mark is an <svg> holding one <use> of the master s-03-lockups carries with an id (stage_a_identity_lib.SHARE and REF), at the size that plate sets, from the same lockup functions, so the opener draws no master of its own. L5, 400 px wide here, shows where the column holds it; L6 keeps its own plate, s-03-l6. Boxes take whole-pixel sizes, so L3's masthead master lands on whole pixels where the stage does."
+  "notes": "Gate 2's fix pass, CD-S1: chapter 03's opener. Each mark is an <svg> holding one <use> of the master s-03-lockups carries with an id (stage_a_identity_lib.SHARE and REF), at the size that plate sets, from the same lockup functions, so the opener draws no master of its own. L5, 400 px wide here, shows where the column holds it; L6 keeps its own plate, s-03-l6. Boxes take whole-pixel sizes, so L3's masthead master lands on whole pixels where the stage does. Apply 3 (B30, FE2-08): the four a producer places most lead, named by job with the code after, and L4, L7 and L5 follow under a hairline and the label For taglines and sections, each at the size it had."
  },
  "s-03-3-correct": {
   "chapter": "03",
@@ -299,7 +299,7 @@
   "rule": "04.7",
   "alt": "Avatars and app icons at true size: ampersand B in red on a Charcoal circle at 180, 64 and 32 pixels and on a Charcoal rounded square at 180 and 64; then a Newsprint circle with a thin Charcoal keyline, a Prussian circle with a White ampersand, a one-color circle, and the 16 pixel ampersand as a favicon on a light and a dark browser tab.",
   "illustrative": false,
-  "notes": "A sheet that flows. B at 58 percent of the tile (V5's container proportion). The rounded square's corner is a placeholder radius; iOS and Android cut their own mask from a full-bleed square upload."
+  "notes": "A sheet that flows. B at 58 percent of the tile (V5's container proportion), centered left to right by its box and raised 2 percent of the tile (Apply 3, FE2-10): 3.6 px at 180 px, 1.28 px at 64 px and 0.64 px at 32 px. The rounded square's corner is a placeholder radius; iOS and Android cut their own mask from a full-bleed square upload."
  },
  "s-04-7-failure": {
   "chapter": "04",

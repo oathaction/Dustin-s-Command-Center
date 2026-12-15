@@ -5,7 +5,11 @@ Design director (DD). December 15, 2026. Print specifications for Engineer P (EP
 ## Status
 
 - Notes started 21:04 UTC.
-- Specs 1 to 9 (the first group: B24, B25, B29's cover, B13): first save 21:22 UTC. EP, ED and DV can build from them. Figures marked "scratch" were built by the kit in DD's scratch copy; a figure marked "from the builder" is the print builder's and waits for DD's own build.
+- `Specs 1 to 9 (B24, B25, B29's cover, B13's printed form)`: done, EP's, ED's and DV's now, 21:22 UTC. Corrected at 21:24 UTC from DD's scratch builds: Spec 5's card padding and Spec 9's access line.
+- `Specs 9b to 17 (the photograph form, B11, B28, B27, the package A fits, the guide's plates, B26)`: done, EP's, EI's and ED's now, 21:47 UTC. The browser gate was shut from 21:33 to 21:50 UTC. Three builds ran after it opened, at 21:51 and 21:52 UTC, and two specs changed on them at 21:55 UTC: Spec 11's record note (it does not fit) and Spec 9b (confirmed). Each spec says what was built, and "Not tested" lists the rest.
+- Answers to EP's requests 2 and 3 are in Spec 11 (the tracker's names) and Spec 9b (the photograph form). Answers to ED's request 5 are in "Words and fits for ED".
+- 21:57 UTC: one more scratch build of A44, with ED's words and Spec 15's two rules, waited on the gate ("WAIT: load 4.65") and did not run.
+- DD waits for the built work. The looks and the closing board are later turns.
 
 ## How to read a spec
 
@@ -183,29 +187,314 @@ Function: `p06_poster` in `print-piece.mjs`, the printed form (`NO_PHOTO`), and 
 
 - The first label (B11): the kicker's block on 240 keeps the boxed word, and its meaning follows in the sign scale's text size (Inter 400, 30 pt, no capitals, no tracking) on two lines, 240 and 288. With the 272 pt headline the second line stands 35 pt over the headline's capitals. ED's words; the room is 1,536 pt and two lines, about 95 characters a line after the kicker.
 - The access line's room for ED: 40/48, 1,536 pt, two lines, about 70 characters a line. FE3-18's 129 characters set in two lines, 1,388.8 and 1,038.2 pt wide. Its date must fall before the event (RL's F3).
-- Where this leaves the sketch: the sketch set the access line on 1872 and 1920, with its capitals 19 pt under the room's baseline, closer than the lines of the place above it stand to each other. Here it sits one unit lower, on the two rows "Bring a question" held, 67 pt under the room and 67 pt over the agenda's heads, so it reads as its own note.
+- Where this leaves the sketch: the sketch set the access line on 1872 and 1920, with its capitals 19 pt under the room's baseline, closer than the lines of the place above it stand to each other. Here it sits one unit lower, on the two rows "Bring a question" held, 67 pt under the room and 67 pt over the agenda's heads, so it reads as its own note. Built so in scratch at 21:51 UTC: no fault.
 - Where this leaves the findings: the headline is 272 pt where FE4-02 said 288, which runs 65.5 pt past the margin. The access line takes two lines in the 40 pt style where FE3-18 said one line in the small style. The deck takes four lines where FE8-16 reckoned three.
 - Refused and kept: the date's +0.03 em and no code placeholder.
 
+### Spec 9b. The poster's photograph form (B13; EP's request 3)
+
+Function: `p06_poster`, the branch `!printed` (the view `photograph`, Rule 25.7's plate; no export). It reads the same words as the printed form, so it takes the new headline, deck, first label and access line. Today's places cannot hold them: the first label's second line (288) meets the 192 pt headline's capitals (292), the four-line deck runs into the frame, and the date at 1488 stands inside the frame.
+
+| Part | Today | Spec |
+|---|---|---|
+| Kicker and first label | 240 | 240 and 288, as the printed form (Spec 10) |
+| Headline | `sdisplay`, 192/192, on 432 and 624 | `sdisplay`, on 480 and 672: one unit lower, so its capitals (from 340) clear the first label's second line by 45 pt |
+| Deck | `sread`, `PS6(9)`, from 720, two lines | `sread`, `PS6(12)` (1,536 pt), from 768, three lines: 768, 840 and 912. `LINESETS` reads 3 for this form |
+| Frame | `placeholder6(96, 864, 1536, 576, …)`: 864 to 1440 | `placeholder6(96, 960, 1536, 408, …)`: 960 to 1368, 48 pt under the deck's last baseline and 50 pt over the date's capitals |
+| Date, time, place, room, access line, agenda, ask card | As the printed form's today | As the printed form's in Spec 9: 1488 and 1584, 1680, 1752, 1824, 1920 and 1968, 2064 on, 2352 |
+| "Bring a question" | Label and line in columns 9 to 12 | Gone from this form too. No form reads `bring`, so ED may take the key out |
+
+- Built in scratch at 21:51 UTC as a content file in the photograph form, with ED's words: no fault, three exports written. The deck set three lines. By Inter's advance widths they are 1,450.2, 1,471.7 and 845.3 pt on 1,536.
+- The frame changes shape: 1,536 by 408 pt is 64:17, about 15:4, where today's 1,536 by 576 is 8:3. Three things Dustin approved take the height: the first label's second line, the deck's third line and the access line. A frame of 8:3 at full width would need 168 pt more than the sheet has. **Words for ED:** the art direction line that says "8:3, cropped from a 3:2 original" becomes "15:4, cropped from a 3:2 original", and any row of Rule 25.7 that states 8:3 or 576 pt follows. This is a change to an approved plate's frame that no answer names, so it goes to the main session (Requests).
+- The art direction lines fit the 408 pt frame in that build: the label and seven lines, the last about 18 pt over the frame's foot. It is close. If ED's line grows, the last line leaves the frame for the caption.
+- Style keys for ED's `scale_rows`: the printed headline `sdisplaym` (272/288); the photograph form's headline `sdisplay` (192/192); the access line `sbring` (40/48); the first label's meaning is Inter 400 at 30 pt, `stext`'s size, on the kicker's 48 pt line; the access line's label is the 30 pt chip (`pp-chip-s`), as the ask's.
+
+### Spec 10. The three first labels (B11; FE12-02)
+
+One form on all three: the first Illustrative label keeps its box, and its meaning follows the box after a colon, in the piece's small reading style, lowercase, with no tracking. A screen reader and a copy then read "Illustrative: we invented …" as one sentence (AL's R5 governs the markup). Every later label on the piece stays one word.
+
+**The brief's cover.** Function: `TEMPLATES.cover`. From the builder's patch (`label`), which fitted.
+- The kicker's block rises one unit: `T('label', x, U(6), LIVE_W, glue_chip(kicker, label) + '<span class="rp-caption" data-part="label-meaning" style="text-transform:none">: ' + meaning + '</span>', { cls: 'rp-kicker', attrs: 'data-part="kicker"' })`. Baselines 99 and 112.75.
+- The meaning sets in the caption style (10/13.75). Two lines at most; a third is a build fault. The title's capitals start on 138.6, 25.8 pt under the second line.
+- Room for ED's `cover.label_meaning`: about 50 characters on the first line, after the kicker and the box, and about 95 on the second. The 94 characters ED holds set in two lines (scratch, 21:13 UTC).
+
+**The poster.** Function: `p06_poster`, the kicker's block. From the builder's patch (`first_label`), which fitted.
+- `T('skicker', 96, 240, PS6(12), runs(kicker, 'pp-chip-s') + '<span data-part="label-meaning" style="font-weight:400;font-size:30pt;letter-spacing:0;text-transform:none">: ' + meaning + '</span>', …)`. Baselines 240 and 288 on the kicker's own 48 pt line.
+- Two lines at most (a `LINESETS` entry of 2). With the 272 pt headline the second line stands 35 pt over the headline's capitals.
+- Room for ED's `P06.label_meaning`: about 60 characters on the first line and about 100 on the second. ED's 86 characters fit.
+
+**The explainer's front.** Function: `p01_front`, the blocks' loop. The short form, at block 03's own label.
+
+| Part | Today (every block) | Spec, for a block whose words hold `label_meaning` |
+|---|---|---|
+| Label | `T('label', x, U(13), SPAN(4), label + chip, { tag: 'h2' })` | `T('label', x, U(13), SPAN(4), tx(b.label), { tag: 'h2', … })`: the label alone, 214.5 |
+| Meaning | None | `T('caption', x, U(14), SPAN(4), '<span class="pp-chip" style="margin-left:0">Illustrative</span>: ' + meaning, { attrs: 'data-part="label-meaning"' })`: caption, 10/13.75, two lines, 231 and 244.75. No `k`: the kit's line check leaves the box out of its measure and reads the first line as short. A `LINESETS` entry of 2 lines checks it |
+| Text | `T('body', x, U(14), …)`, limit U(23) | `T('body', x, U(16), …)`: from 264. The limit stays U(23), 379.5, so the block holds eight lines |
+
+- Blocks 01 and 02 keep their places. Block 03's text starts two units under theirs, which the label above it explains.
+- ED has cut block 03 to eight lines and typed the meaning. Room: body 11/16.5, 160 pt, eight lines, about 31 characters a line.
+- The sentence on Question 3 goes to the back's notes (Spec 11).
+- Built in scratch at 21:52 UTC with ED's words: the label, the two caption lines and eight lines of text, the last on 379.5, with no fault from block 03.
+
+### Spec 11. The explainer (B28; FE8-11, FE8-15, FE3-12, FE12-18)
+
+**The back's notes in two balanced columns.** Function: `p01_back`, the `pp-sources` block. From the builder's patch (`b28`), which fitted.
+- The block becomes `<div class="pp-sources pp-cols" data-part="sources">` (the class holds `column-count:2;column-gap:12pt;column-fill:balance`), two columns of 246 pt at the caption's 10/13.75.
+- Its paragraphs, in this order, each with `margin-top:0` so the columns balance by lines: the Louisiana note; the source line up to "Our count from"; the source line from "Our count from"; the Question 3 record (`front_source_line`); ED's `record_note`.
+- The glossary above it keeps its two columns and the same 12 pt gutter.
+- Room, as built in scratch at 21:52 UTC with ED's words and the three-line record note: the block is 29 lines, 15 and 14, and the kit stops it. The left column ends on 729 pt and the right on 714.2, and the foot zone starts on 709.75. So a column holds 13 lines, and the block 26. Without the record note the block is 26 lines: it is full. **The record note does not fit, in three lines or in two.** Two ways stay open, both ED's: fold the fact into the Question 3 line that the block already holds ("Question 3, on the front, is on the public record: …") where it adds no line, or cut two lines elsewhere in the block to seat the first sentence. The block already cites both records, M.G.L. c. 53 for the rule and the Secretary's statistics for the vote. EP reads the block's last baseline as built: 701.5 or above.
+- FE8-11's own split (the count's limits heading the right column) ran 19 pt into the foot zone, so the columns balance and the right one may open in mid-sentence.
+
+**The tracker's names (EP's request 2).** Ruling: the three two-word names break alike, after their first word: "Committee" over "vote", "First" over "chamber", "Second" over "chamber". As built at the 86 pt pitch "First chamber" sets on one line and ends about 7 pt from "Second", so the two read as one phrase. The pitch stays 86 pt and the stops stay on the blocks' edges. The break cannot be set from the piece: it wants either a forced break in a step's name in S107's labels, if the form's wrap honors one, or one key in `step-tracker.js` for the names' measure (77.7 pt, today's). Both files are outside this brief's list, so it goes to the main session for DV (Requests). The front is not done until the names break alike.
+
+**The front's deck (ED's fit for FE3-12).** No change to the template, and the deck holds two lines. A third line needs 22 pt, and the front has none: the blocks' labels stand 5.5 pt under where a third line would sit, block 01 fills its ten lines to U(23), the pointer needs its empty line over the tracker, and the ask card ends on 708 with the foot zone from 709.75. What the template can give: the deck's measure widens from `SPAN(10)` to the twelve columns, `T('intro', 54, 165, 504, …)`, as the headline above it spans. That holds two lines of about 75 characters, about 150 in all, where ten columns hold about 124. ED's deck is 182 characters and sets three lines at either measure (by Inter's advance widths: 480.4, 490.9 and 234.7 pt on 504). Built in scratch at 21:52 UTC, the three-line deck met the three blocks' labels and the kit stopped the front. **For ED:** write the deck to about 150 characters on two lines of 504 pt. If no such form keeps the sentence on what a primary is, the deck keeps today's two lines and FE3-12's deck goes to the register.
+
+**FE12-18 and FE8-15's period:** as EP has typed them (`whole` on the three blocks; the step's period is ED's). No measure of mine.
+
+### Spec 12. The two new slides (B28; FE8-12)
+
+File: `slide-deck.mjs`, two new layout functions beside `cover`, `content` and `data`, on the slide grid (1,920 by 1,080 px, margins 120, twelve columns of 118 with 24 gutters, `CX(c)`, `SPAN(k)`, a 24 px baseline). Not built: these are measures by arithmetic, from Inter Tight's advance widths, which reproduce the poster's built headline to 0.1 pt.
+
+One new row of `STY`: `figure: { face: 'it', w: 800, size: 288, lh: 288, track: -0.03 }`, twelve baseline units, for the section's numeral and the ask's day. Rule 25.5's scale row is ED's.
+
+**Section, on Newsprint** (`section(s, deck, where)`):
+
+| Part | Measure |
+|---|---|
+| Header | `head(s, deck, where)`: the lockmark at 120, 96 and the section label on 132, as the content slide |
+| Numeral | `T(deck, 'figure', 120 - 4.5, 480, SPAN(6), section_number, { role: 'number', attrs: 'aria-hidden="true"' })`: baseline 480, capitals from 270, its ink on the left margin (the figure's side bearing is 4.5 px at this size, the report's `SB` of 0.0156 em). Ink: `--oa-color-text-secondary-on-newsprint`, the numeral as structure, as the report's opener sets its own in the ground's secondary ink |
+| Question | `T(deck, 'display', 120, 744, SPAN(12), title, { tag: 'h1', lines: true, role: 'title' })`: Display 120/120, two lines at most, on 744 and 864, set low as the report's opener sets its question. ED's two lines are 787 and 853 px wide on 1,680 |
+| Footer | `T(deck, 'footer', 1800 - SPAN(4), 1032, SPAN(4), foot, { role: 'footer', align: 'right' })`. No source line |
+| Ground | `newsprint`. No red but the lockmark's own signature. No Prussian: Prussian is the cover's |
+
+**The ask, on Newsprint** (`ask(s, deck, where)`):
+
+| Part | Measure |
+|---|---|
+| Header | `head(…)`, the section label ED's kicker, "What you can do" |
+| Card | A box from x 120 to 1800, y 216 to 912 (1,680 by 696 px), with a 2 px keyline in `--oa-color-border-strong-on-newsprint`. Decorative |
+| Band | Inside the keyline at the card's head, 24 px tall (216 to 240), `--oa-color-action-ask-fill-on-newsprint`, wordless, with a 2 px Charcoal foot rule; `data-red="working"`. The poster's card at the slide's scale |
+| Day | `T(deck, 'figure', 168 - 4.5, 504, 400, day, { attrs: 'aria-hidden="true"' })`: baseline 504, capitals from 294.5, 54.5 px under the band. "14" is 293 px wide |
+| Date lines | `T(deck, 'title', 576, 408, 1176, lines, { tag: 'p', lines: true })`: Title 80/96, "Monday" on 408 and "December 2026" on 504, the day's baseline. x 576 clears the widest two-figure day (347 px) by 61 px. The day and the date lines are one picture named by the full date, as the report's page 16 tags its own |
+| Step | `T(deck, 'title', 168, 648, 1584, step, { tag: 'h1', role: 'title' })`: Title 80/96, three lines at most, on 648, 744 and 840. The Illustrative label is the 36 px chip (`sd-chip`) glued after the bill's number (`sd-glue`). With the chip, ED's step sets three lines of 940, 1,518 and 931 px on 1,584 |
+| Card's foot | 912: 48 px of padding under the third line's descenders |
+| Foot line | `T(deck, 'caption', 120, 984, SPAN(12), foot_line)`: Caption 36/48, one line, 46 px under the card |
+| Footer | On 1032 at the right, as every slide. No source line |
+| Ground | `newsprint` |
+
+- Rule 05.1: each slide is on Newsprint with no dark panel. The ask's band is 40,320 px², 1.9 percent of the slide, under the 5 percent limit, and it is the slide's one working red. The kit's own count is the proof; EP reads it at build.
+- The deck's order in the PDF and the `.pptx`: cover, section, content, data, ask, which is the order of the slides' own numbers (1, 3, 4, 5 and 12 of 12). The three approved PNGs keep their names (`-1-Cover`, `-2-Content`, `-3-Data`). The two new PNGs take today's date and the next numbers, `-4-Section` and `-5-Ask`, so a file's number is then its place in the kit's list and not in the deck. That mismatch is for the main session to rule (Requests).
+- The `.pptx`: the step is the ask slide's title placeholder and the question the section slide's; the card, the band and its rule are decorative shapes.
+- Piece ids: ED proposes `P08` (section) and `P09` (the ask). No objection from the drawing.
+
+### Spec 13. The letter: the inside address and the second sheet (B28; FE8-17)
+
+**The inside address.** Function: `p02_sheet`.
+
+| Part | Today | Spec |
+|---|---|---|
+| Date | `T('body', 54, U(9), SPAN(9), …)`, 148.5 | No change |
+| Inside address | None | `T('body', 54, U(11), SPAN(9), lines.map(tx).join(' <br>') + chip, { attrs: 'data-part="inside-address"' })`: body 11/16.5, at the left margin, one empty line under the date. Lines on 181.5, 198 and 214.5, and 231 for a fourth. Four lines at most; a fifth is a build fault. The one Illustrative chip is glued after the last line's last word |
+| Salutation | 181.5 | One empty line under the address: `181.5 + lines * 16.5 + 16.5`. Three lines give 247.5; four give 264 |
+| Letter | The flow from 214.5 | Two units under the salutation: 280.5 with three lines, 297 with four. The limit stays 660 |
+
+- With ED's three lines every part under the date moves down 66 pt. The sample letter is short and still ends well above 660.
+- No measure for a window prints (the main session's ruling, from RL's row 4.8). As drawn, the address stands from x 54 (0.75 in from the left) and from 173.5 to 214.5 pt down the sheet (2.41 to 2.98 in). A producer who uses a window envelope checks that against the maker's window.
+
+**The second sheet, a new export.** A second face of P02 (`p02_second`), on the same white stock, with no flood and no bleed.
+
+| Part | Measure |
+|---|---|
+| Head | No wordmark and no masthead block |
+| Text | One flow, `pp-flow`, body 11/16.5, `SPAN(9)` from x 54, first baseline on U(5), 82.5, so the capitals start 74.5 pt down, a top margin of one inch and 2.5 pt. Paragraphs, the close and the signature keep the first sheet's spaces (one empty line between paragraphs, 33 pt to the close, 49.5 pt for a hand signature). The limit is 660 |
+| Foot | The first sheet's hairline on U(44) and the lockmark at 54, 18 pt. The page number in the caption style, right-aligned to 558 on U(45): `T('caption', 558 - 260, U(45), 260, page, { cls: 'pp-right', attrs: 'data-part="foot" data-artifact="pagination"' })`. No tagline and no commitment line |
+| Margins | As the first sheet: 54 at the sides |
+
+- Export names, on the pattern of the first sheet's, with the date it is first made: `…_Letterhead-Second-Sheet-Proof-1632x2112.png`. EP rules whether the reading and press PDFs gain a page or the sheet takes files of its own.
+- **Words for ED:** the second sheet is the last sheet of a longer letter. It needs one short paragraph that continues a letter, then the close and the signature, and the page number's words ("2", or "Page 2"). The first sheet keeps its own close and signature as a one-sheet letter, and the plate's caption says the second sheet belongs to a longer one. If AL's R8 wants the close and signature on the second sheet alone, say so and the first sheet's flow ends on its paragraph.
+
+### Spec 14. The press files (B27; FE8-05, FE8-06)
+
+All of it in the press build alone (`press_pdf.py`, and the renderers' press mode), but the foot line's weight. Each figure is the studio's own starting figure, which the printer's specification replaces (the main session's ruling on RL's F5).
+
+**Where each dark ground stops (FE8-05).** Research brief 01, pages 4, 8, 14 and 20, the four dark pages that share a sheet side with a light page (17, 13, 7 and 1). Each is a verso or the back cover, so its spine is its right edge, x 612. In the press file the dark ground's box ends on x 607.5, 4.5 pt short of the spine trim, on all of the page's height and bleed. The strip from 607.5 to the spine edge, and any spine bleed the press page carries, takes the Newsprint ground, as the facing page prints it. Nothing else on the four pages moves: every word and mark stands 48 pt or more inside that edge. The proofs and the reading file keep the full ground.
+
+**Which rules print from black alone (FE8-06).**
+
+| Rule in the drawing | In the press file |
+|---|---|
+| A Charcoal rule, keyline or line of 2 pt or less (today's limit is 1 pt, D4-1102) | K 100 alone, overprinting, as the 1 pt rules do today. The move takes in page 3's 1.5 pt head rules, page 12's new head rules and the poster's 2 pt keyline and band rule |
+| A Stone hairline on a light ground (0.75 pt in `--oa-color-border-hairline-on-newsprint`: every foot rule, the table and row hairlines, page 9's leaders, the explainer's head rule) | K 100 alone at 0.5 pt, centred on the same line |
+| A chart's Stone gridlines and lane lines | The same: K 100 at 0.5 pt |
+| A light rule on a dark ground under 1 pt (the foot rule on pages 4 and 14) | 1 pt, centred on the same line, in the ground's rule ink. Prussian pages draw no foot rule, as today |
+| A rule over 2 pt, a flood, a bar, a mark | No change: the four-color build |
+
+**The foot lines' weight.** In the page's own style, so the proofs and the reading file move by this alone: `.rp-dark .rp-foot{font-weight:600}`, where today only `.rp-prussian .rp-foot` carries it. It moves the foot line of pages 4 and 14 (page 8 has it; page 20 has no foot). Every other word under 12 pt on a dark page is already Inter 600 or heavier (the kicker, the label chip, the pillar's word). The back cover's small lines are EP's to read against the same rule: reversed type under 12 pt sets in Inter 600 or heavier.
+
+The print pieces (A45, A46, A48, A49) take the two rule rows in their press files. None holds a dark ground beside a fold but the table tent, whose two faces are both Newsprint.
+
+### Spec 15. The package A fits (FE12-06, FE4-07, FE8-13, FE8-14, FE12-18)
+
+**FE12-06, page 3's headline in three lines.** Function: `TEMPLATES.summary`. Today a third headline line would sit on the intro's first baseline. Add the timeline template's own rule: `const hl = wd(n, 'headline', 'lines'), dd = Math.max(0, hl.length - 2) * U(2)`; the intro on `U(11) + dd`; and `ev_bl` reckoned from `U(11) + dd`. Nothing else changes: the findings already hang from `ev_bl`.
+- With ED's three lines (375.1, 287.6 and 241.0 pt on 418) and three-line intro: headline on 115.5, 148.5 and 181.5; intro on 214.5, 236.5 and 258.5; evidence line on 297; the findings' head rules on 330; the figures on 429; the unit lines on 445.5 (two lines for the first); heads on 495; texts from 528; the act-and-pages lines on 643.5 if the longest text keeps seven lines; the source line on 676.5. It fits by arithmetic with one unit to spare before the template's own fault (660). Not built with the three-line headline; a three-line intro under a two-line headline built with no fault at 21:23 UTC.
+- The page is full at that. If the build shows the act-and-pages lines past 660, the intro goes to two lines first.
+
+**FE4-07, page 12's third line.** Function: `TEMPLATES.comparison`. Today the evidence line is fixed on U(15), 22 pt under a third intro line. Spec: `const il = LN('intro', 2), cl = Math.max(U(15), snap(U(11) + (il - 1) * 22 + 33))`, and `evidence(n, cl, …)`. Two lines keep 247.5. Three lines give 264, with the wrapped chip on 277.75, 38.5 pt under the intro and 40 pt over the capitals of the two counts, which stay on U(28). ED's intro sets three lines (408.4, 377.3 and 104.5 pt). Not built.
+
+**FE8-13, page 9's key.** Function: `TEMPLATES['reading-key']`, the rail's entries. The run-in head drops its numeral: `<b class="rp-runin">${tx(pt.name)}</b>`, where today's opens with `${i + 1} `. The circled numeral in column 9 is then the only one drawn. So that a reader of the PDF's tags still hears each number once, the circled numeral joins its entry in the markup (the entry's first child, drawn where it stands today), and the callouts group keeps the circle and the leader alone as decoration. AL confirms the form. No place moves; a first line gains about 8 pt and may take one more word.
+
+**FE8-14, the apostrophe, tuned at twice size.** Files: `report-page.mjs` (`APOS`, `.rp-apos`, `apos()`), `slide-deck.mjs` (the same three).
+- The span's style: `letter-spacing:-0.10em;margin-left:-0.02em`, where EP typed the finding's −0.08 em with no margin. Tuned on a sheet of 132 settings at 128 px (Inter Tight 800; the Headline's −0.025 em, H4's −0.005 em and Display's −0.03 em), by measure and then by eye.
+- At that setting the space either side of the mark matches the word's own letter gaps (0.03 to 0.06 em): "chart’s" 0.039 before and 0.062 after; "can’t" 0.062 and 0.047; "party’s" 0.047 and 0.062. Today "can’t" holds 0.141 em after the mark. At −0.12 em the mark stands 0.023 em from the t's stem and reads as touching.
+- **One fault to fix in the span's rule:** the mark takes the span only between two letters, `(?<=\p{L})’(?=\p{L})`. EP's rule takes any apostrophe a letter follows, which catches "T.’s" on page 6. There the span cuts the font's own kerning of the period and the mark: the gap after the period opens from 0.023 em to 0.133 em and the word grows 0.11 em. With a letter required before the mark, page 6's chart title goes back to today's pixels and leaves the list of moved exports.
+- Pages that then move for FE8-14: 9 and 11 of the brief, and slide 2.
+
+**FE12-18, the ragged edge.** As EP typed it: the three blocks set whole words, with no soft hyphen. No measure of mine; I read the built front in the look.
+
+### Spec 16. The guide's plates for Rules 04.8, 12.2 and 12.4, with the beak inside (B29; FE2-03; for EI)
+
+B's display master holds its beak (the arm's flag) between x 64.71 and 84.14 of its 93.29 units, from y 44.57 down. Above y 76 no ink passes x 84.14, so a crop that takes B through the foot at 75 units, with the right edge at 84.14 or beyond, cuts no ink at the right and leaves the beak whole. Counted on a raster of the master's path (20 px a unit): 34.5 percent of the ink falls under 75 units (38.1 at 72, 31.2 at 78), inside Rule 04.8's 25 to 40. The beak joins the rest of the letter above that line, so what stays inside is one piece. Every plate keeps its size.
+
+| Plate | Function | Today | Spec |
+|---|---|---|---|
+| `s-04-8-correct` | `_cover(True)` in `stage_a_identity_s04.py` | `right:-142px;bottom:-30px`, B 440 px tall | `right:-15px;bottom:-119px`, B 440 px tall. B's top stands at 495 of the cover's 816 px; the foot cuts it 74.9 units down; the beak's right end stands on 503.8 px, 24 px (18 pt) inside the trim, as on the brief's cover; 34.6 percent of the ink is outside. The words end about 125 px over B |
+| `s-04-8-failure` | `_cover(False)` | `left:-40px;top:70px`, B 480 px tall | No change. Its B already stands with its beak inside, so its one fault is the one its caption names, behind the title. See "Not made" |
+| `s-12-pattern-correct` | `crop_b()` in `stage_b_identity_ch12.py`, with `CROP_RIGHT`, `CROP_FOOT` | `142 / 400, 30 / 440` | `CROP_RIGHT, CROP_FOOT = 15 / 400, 119 / 440`: s-04-8-correct's new proportions, as the constants' comment says. At 232 px tall B's top stands at 296.7 of the cover's 466 px, the beak's right end 12.8 px inside the right edge, 34.6 percent outside |
+| `s-12-watermark-correct` | `_page()`, `watermark_b()`, with `WM_CUT, WM_TOP, WM_H` | `50.0, 20, 320`; the text column 330 px | `WM_CUT, WM_TOP, WM_H = 91.0, 185, 240`, the three calls `watermark_b(320, …)` reading `WM_H`, and the correct pages' text column 310 px wide (`width:330px` becomes `310px`; the failure's 440 px stays). B's top stands at 185 of the page's 360 px; the foot cuts it 74.9 units down; the beak's right end stands 16 px inside the right edge; beside the words B's ink starts on x 374.5, 24.5 px clear of the text column, which ends on 350. Lower, from y 302, the bowl swells left to x 345; the words end near y 240 on both pages, and EI reads that on the built plate |
+| `s-12-watermark-failure` | `_page(…, behind=True)` | `left:-24px;top:{WM_TOP}px` at 320 px | The same B as the correct plate, 240 px tall, at `left:-24px;top:20px`: a top of its own, since `WM_TOP` now sinks B through the foot. It stands behind the heading and the paragraph, whole but for 24 px at the left, with its beak inside |
+
+- **For ED, rows I10 and I11:** the watermark leaves by the page's foot. Your first form holds: "sunk through the page’s foot with its beak inside". I6, I7, I13 and I14 hold as written.
+- B at 240 px is two thirds of the page's height, inside Rule 12.2's "at least half". It is smaller than today's 320 because a B that keeps its beak needs 84 of its 93 units of width inside the page, and the open margin is 182 px. At 320 px the text column would fall to 256 px.
+- `s-12-pattern-correct`'s notes print figures that a measure script wrote (`work/handoffs/phase-2/20261111_Stage-C-Round-1-Identity-Figures.json`, key `rule_12_4`, and an assert on `largest_that_passes`). The new crop needs that measure run again at the new proportions, or the notes written from EI's own render. The file has no writer in this chat, so EI asks the main session (Requests).
+- Each plate's `notes` take the new figures as built: the right trim's and the foot's place in B's units, and the share of ink outside. Drop "the beak … sits wholly outside" and "cutting B at 50 of its 93.29 units".
+- Not drawn by DD. The figures are geometry from the master's path, checked against the builder's count for the cover (34.6 percent) and the kit's scratch build of the cover.
+
+### Spec 17. B26, for stage 3 (FE8-02, FE2-05; DR-466)
+
+One value for every display line in print: a word space of +0.025 em, and the letter after r at the font's own space. From the builder's patch (`ws`, `rr`), the largest step that built all twenty pages.
+
+**The word space.** A `word-spacing:0.025em` rule on each Inter Tight style of 32 pt and above.
+
+| File | Styles | The space a gap gains |
+|---|---|---|
+| `report-page.mjs`, `STYLES` | `display` 69, `cover` 59, `headxl` 44, `headline` 32; the figure styles `numeral` 264, `figxxl` 198, `figxl` 99, `figl` 66, `figm` 48 | 1.73, 1.48, 1.10 and 0.80 pt in the four headline styles |
+| `print-piece.mjs`, the report's styles it sets and `SIGN` | The explainer's `headline` 32; the poster's `sdisplaym` 272 and `sdisplay` 192, and `sheads` 40; the tent's `tdisplay` 90 | 6.8 pt at 272; 4.8 at 192; 1.0 at 40; 2.25 at 90 |
+| `slide-deck.mjs`, `STY` | `display` 120, `title` 80, `figure` 288 | 3 px and 2 px |
+
+- Out of it: H3 and H4 (20 and 14 pt), every Inter and Lora style, and every date set as a figure. The poster's date keeps its own spacing (DR-425). Page 16's date block and page 17's month (`rp-tab`) take `word-spacing:0`, so Spec 5's 12.4 pt holds; on the same ground the ask slide's date lines stay out. This reads "every display line" as every headline and figure line, with dates held as DR-425 holds the poster's. It is for the board to tell Dustin.
+
+**The pair after r.** In the title, section and figure styles, each r that a letter follows is wrapped with that letter in one span: `<span style="letter-spacing:0;margin-right:{track}em">r?</span>`, where `{track}` is the style's own tracking (−0.03, −0.025). The pair then keeps the font's kerning and opens by the tracking the rule removes, and the letter after it keeps the style's space to the next. A span round the r alone starts a new run in Chromium and drops the pair's kerning ("ry" and "rv" open 0.014 em, "re" and "rd" 0.058 em at 110 px), so the pair is spanned. A doubled r goes in whole (`r+\p{L}`). The span holds no space and names no role; AL rules on it for a screen reader and a copy, as for the apostrophe's. Where an apostrophe follows the pair ("chart’s"), the two spans stand side by side and their margins add.
+
+**Pages to watch**, each line measured against its box at build, since B26 adds width and never takes it:
+
+| Line | Room |
+|---|---|
+| Brief, page 12's headline, second line, "with the results still to check." | 412.3 pt on 418 today. Five spaces add 4.0 pt and "re" adds 0.8: 417.1, with 0.9 to spare. The tightest line in the kit |
+| Brief, page 3's headline (ED's three lines) | 375.1 pt on 418 before B26; four spaces add 3.2 |
+| Brief, page 6's headline, the creative director's named page | Reads "after the bills"; two lines on 504, wide room |
+| Brief, the cover's title and pages 4, 8 and 14's questions | 50 pt or more to spare |
+| Brief, page 9's second line, "a chart’s record can show." | Takes the word space, the pair "rt" and the apostrophe's span together |
+| Poster, second line, "90 seconds." | 1,512.5 pt on 1,536; one space adds 6.8: 1,519.3, with 16.7 to spare |
+| Explainer's headline and the tent's message, each one line with no wrap | Read each against its 504 and 720 pt box |
+| Slide 2's title, second line | 1,162 px on 1,396 |
+
+The pixel proof for stage 3: on each export only display lines move, each inside its own block's box, and every other block stays where it is.
+
 ## Confirmed in scratch
 
-(to follow: the poster, page 10 at a row gap of 6, page 13 with event 3's words, pages 12, 16 and 17)
+Built by the kit's own command in `S/a3/DD/proj/`, with the builder's patch and DD's trial switches, the outputs in scratch. The words were the findings' own, before ED's.
+
+| Time (UTC) | Build | What it showed |
+|---|---|---|
+| 21:07 | A44, no change | Pages 1, 5, 10, 13 and 19 byte for byte with the repository's exports |
+| 21:09 | A44: pages 10, 13, 19 and 5, the cover's title, label and crop, the list on units 25 to 29 | One fault, the cover's four-line paragraph ending on "about them."; the cover 80.1 percent Newsprint |
+| 21:13 | A44 with trial words on pages 1, 3, 4, 7, 11, 14, 16 and 17; page 10 at a row gap of 10 from 140.25; page 19's slot box | Four faults: page 14's widow, page 17's four-line text, its collision with the check head, the slot's widow. Page 16's ninth line stood on 709.5 with no fault |
+| 21:23 | A44 with page 10 at a row gap of 6 from 148.5, event 3's new words in the list, page 12's head rules, page 16's tracking, page 17's rule | Two faults, both words (page 14's widow, the slot's widow). Page 10's drawing 526.429 pt tall from 148.5. Page 13's list on 330, 379.5 and 429 with a three-line third row, the notes on 495. Page 16's date ink from 319.5 to 551.625. Page 17's check head on 561, its items on 594, 627 and 660. Page 12's "held" alone on a line with no right padding |
+| 21:23 | The poster's printed form as a content file, with the builder's measures | One fault, the access line's label read as a widow. The access line's two lines 1,388.8 and 1,038.2 pt wide. Built with the access line on 1872 and 1920; Spec 9's 1920 and 1968 is not built |
+| 21:26 | The apostrophe sheet, 132 settings at 128 px | Spec 15's figures |
+| 21:51 | The poster's photograph form to Spec 9b, with ED's words | No fault. Headline on 480 and 672, deck in three lines, the frame's lines inside 408 pt |
+| 21:51 | The poster's printed form with the access line on 1920 and 1968 | No fault. Newsprint 87.6 percent, red 0.77 |
+| 21:52 | The explainer with ED's words, the short first label and the back in two columns with the record note | Seven faults: the three-line deck meets the three labels; the back's block ends on 729 and 714.2 pt, in the foot zone. Block 03 ends on its limit with no fault |
+
+## Words and fits for ED
+
+Answers to ED's request 5 and "Contracts". A room is style, measure, lines, and characters a line.
+
+| Place | ED's words as they stand | Fit |
+|---|---|---|
+| Page 3, `summary.headline` in three lines and `summary.intro` in three | 375.1, 287.6 and 241.0 pt on 418; the intro 408.2, 400.6 and 339.8 | Fits with Spec 15's rule for a third headline line. The page is then full: the act-and-pages lines fall on 643.5 and the source line on 676.5 |
+| Page 12, `revised_route.intro` in three lines | 408.4, 377.3 and 104.5 pt on 418 | Fits with Spec 15's rule: the evidence line moves to 264 |
+| Page 13's list | ED's six rows are DV's to carry | Three lines a row at most, 146 pt (Spec 3). Event 3 with its date set three lines in scratch |
+| Page 15's rail, the new "Fiscal year" entry | Head and five lines of 117 pt | Not read: it needs the built page. I read it in the look |
+| The explainer's deck, `P01.front.standfirst` | 182 characters, three lines at 418 and at 504 pt | Does not fit: the front holds two lines (Spec 11). Write to about 150 characters for two lines of 504 pt, or keep today's deck |
+| The back's `record_note` | 131 characters, three lines of 246 pt | Does not fit, whole or as its first sentence: the block is full at 26 lines (Spec 11). Fold "is on the public record" into the Question 3 line if it adds no line, or cut two lines elsewhere |
+| The letter's inside address, `P02.inside_address` | Three lines, one label | Fits: lines on 181.5, 198 and 214.5; four lines at most (Spec 13) |
+| The letter's second sheet | Not written | One short paragraph that continues a longer letter, the close, the signature, and the page number's words (Spec 13) |
+| The section slide | "Which primary" over "can you vote in?" | Fits: 787 and 853 px on 1,680, two lines of Display (Spec 12) |
+| The ask slide | The step with its label after the bill's number | Fits in three lines of Title on 1,584 px (Spec 12). The foot line is one line of Caption on 1,680 px |
+| The poster's photograph form | The same words as the printed form | Fits with Spec 9b. The art direction line's "8:3" becomes "15:4" if the main session agrees (Requests) |
+| `bring` | Still in the module | No form reads it once Specs 9 and 9b are typed. Take it out then |
+| Rows I10 and I11 | Two forms offered | The first: the watermark is sunk through the page's foot with its beak inside (Spec 16) |
 
 ## Requests
 
 - **DV, S100:** `labels.row_gap` 6 in place of 27, so the drawing stands 526.4 pt at 641 kit px and ends by 676.5 from a top of 148.5 (Spec 1). Test the links and arrowheads at that gap. If it crowds, say so, and EP takes the fallback (row gap 10, top 140.25).
 - **DV, S110:** the `listed` key as the builder's patch drew it: the lane's line, the six numbered discs, the year labels and a tick at each January 1; no label, no leader (Spec 3). The page draws the list.
 - **DV, page 12:** look at S103's cards as built, under a 1.5 pt head rule with no box (Spec 5). No spec or form changes; the page's own style draws it.
-- **AL:** the markup of page 13's list and of page 19's slot (the box is decoration; the label and the sentence are read).
+- **AL:** the markup of page 13's list, of page 19's slot (the box is decoration; the label and the sentence are read) and of page 9's key once the run-in numeral leaves (Spec 15: each number must still be read once).
+- **Main session, for DV: the tracker's names (Spec 11).** "Committee vote", "First chamber" and "Second chamber" must break alike after their first word. It needs a forced break in S107's step names or a key for the names' measure in `step-tracker.js`. Neither file is on this brief's list.
+- **Main session: the photograph form's frame (Spec 9b).** With the approved words the poster's photograph form has room for a frame of 1,536 by 408 pt, about 15:4, where the approved plate draws 8:3. It is a guide plate with no export. Say whether Dustin is asked by name, since it changes the shape of an approved drawing that no answer names. The other way to keep 8:3 is a frame on nine columns (1,146 by 430 pt), which leaves three columns empty beside it and stands 28 pt over the date; I do not recommend it.
+- **Main session: the new slides' file numbers (Spec 12).** The deck's order is cover, section, content, data, ask. The three approved PNGs keep `-1-`, `-2-` and `-3-` in their names under rule 11, so the new ones would be `-4-Section` and `-5-Ask`, out of step with the deck's order. Rule it, or tell EP to name the new files without a number.
+- **Main session, for EI: Rule 12.4's plate (Spec 16).** `s-12-pattern-correct` prints figures from `work/handoffs/phase-2/20261111_Stage-C-Round-1-Identity-Figures.json`, which a measure script wrote and no owner in this chat holds. The new crop needs that measure run again.
 
 ## Routine calls
+
+- D5-xxx | Page 10's title sits on unit 7 and its guide on unit 8, with the drawing from unit 9 and S100's row gap at 6 kit px, where the sketch set 107.25, 123.75, 132 and a gap of 13 | The sketch's head read close by its builder's own note; a whole unit of air above the title and under the guide, every baseline on the grid, and the title level with page 11's headline
+- D5-xxx | Page 19's first block is a dashed box with a label and one sentence | DR-489 makes it a slot, and the About page draws a slot so (`.ws-slot`); the box is its print twin at the brief's keyline weight
+- D5-xxx | Page 12's wrapped label is not moved | Both chips' boxes start on x 60.0 pt on today's proof; boxes align by their edges
+- D5-xxx | Page 12's lists keep today's measure by a right padding of 34 kit px | With none, "held" stood alone on a line
+- D5-xxx | Page 16's date lines take −0.032 em of tracking | The scale holds no size between 32 and 20 pt, so the finding's other way is closed
+- D5-xxx | The cover's contents list stands on units 25, 27 and 29 | Dustin asked for more air than the sketch's 30 pt; this gives 63 pt under a three-line paragraph and keeps the list clear of B's bowl
+- D5-xxx | Page 17's checks hang 33 pt under each other in place of a fixed pitch | A four-line text needs the room, and equal spaces between the checks read better at any length
+- D5-xxx | The poster's access line stands on 1920 and 1968, one unit under the sketch's | At 1872 its capitals stood 19 pt under the room, closer than the place's own lines; now it has 67 pt above and below
+- D5-xxx | The poster's access line carries no line-check key | The check reads its glued label as a one-word last line; a line-set entry checks it, as the date's and the place's
+- D5-xxx | The poster's photograph form sets its headline one unit lower, its deck across twelve columns and its frame at 1,536 by 408 pt | The first label's second line, the longer deck and the access line need height the form does not have at 8:3
+- D5-xxx | The explainer's deck stays two lines and may widen to twelve columns | The front has no free unit under the deck
+- D5-xxx | The back's record note is not seated as a paragraph | Built with it, the balanced block ran 29 lines and the kit stopped it; a column holds 13
+- D5-xxx | The slides gain one style, Figure at 288 px, for the section's numeral and the ask's day | The slide scale's largest is 120 px, and a day "set large" needs more; 288 is twelve baseline units
+- D5-xxx | The ask slide's step sets in the Title style on three lines | It is the slide's title, and with its label chip it is 3,141 px long on a 1,584 px measure
+- D5-xxx | The apostrophe's span takes −0.10 em and a left margin of −0.02 em, and only between two letters | Tuned at 128 px; the span cut the font's kerning after a period on page 6
+- D5-xxx | The watermark plates draw B at 240 px, sunk through the page's foot | A B that keeps its beak inside needs 84 of its 93 units of width in a 182 px margin
+- D5-xxx | `s-04-8-failure` is not re-placed | Its B already holds its beak inside; its one fault stays the one its caption names
+- D5-xxx | B26's word space leaves out dates set as figures | DR-425 holds the poster's date at its own spacing; page 16's date block then keeps Spec 5's measure
 
 ## Not made
 
 | Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
 |---|---|---|---|---|---|---|
 | A3-DD-1 | FE8-19, first part (B24) | A44 page 12, the evidence line | The reviewer read the wrapped label as starting a little to the right of the one above | None | Both chips' boxes start on x 60.0 pt on today's proof; chat 15c's CD-S14 fix made it. The 0.75 pt is the outlined chip's stroke before its letters, and boxes align by their edges | Closed as already made |
+| A3-DD-2 | FE2-03's list of five plates (B29) | `s-04-8-failure` | The finding lists it among the plates to re-place | None | Its B stands at left −40 px, top 70 px, 480 px tall, with its beak inside the cover; re-placing it would change a failure whose one fault is the one its caption names | Closed: no change needed |
+| A3-DD-3 | FE3-12 (B28's explainer) | A45's front, the deck | The finding's deck, and ED's cut of it, set three lines; the front holds two | Write the deck to about 150 characters on two lines of 504 pt | The front has no free unit: Spec 11 | Open, with ED |
+| A3-DD-4 | FE12-02 with the creative director's ruling (B11, B28) | A45's back, the sentence on Question 3 | ED's record note is three lines of 246 pt; the balanced block is full at 26 lines, 13 a column, and a 14th line enters the foot zone | Fold "is on the public record" into the Question 3 line the block already holds, or cut two lines elsewhere | No room: built in scratch, the kit stopped the back at 729 pt | Open, with ED |
+| A3-DD-5 | FE8-15 (B28) | A45's front, the tracker | At the 86 pt pitch "First chamber" sets on one line beside two-line names | A forced break in S107's names, or a key for the names' measure in the form | Neither file is on this brief's list | Open, with the main session |
+| A3-DD-6 | B13 with Rule 25.7's plate | A48's photograph form | The approved 8:3 frame does not fit with the approved words | A frame of 1,536 by 408 pt | It changes the shape of an approved drawing; Spec 9b | Open, with the main session |
 
 ## Tested
 
+- The scratch kit before any change: pages 1, 5, 10, 13 and 19 of A44 byte for byte with the repository's exports.
+- The three A44 builds after the base, the three poster builds and the explainer build in "Confirmed in scratch", each by the kit's own command under the lock, after the gate read "OK to open one". I looked at the staged proofs of pages 1, 3, 4, 5, 7, 10, 12, 13, 16, 17 and 19, the poster in both forms and the explainer's two faces at reduced size, and at page 12's head at its own pixels.
+- By pixels on today's proofs: page 12's two chips (both on x 60.0); page 16's keyline, step and date line; on the scratch proof, the date line after tracking.
+- The apostrophe sheet: 132 settings at 128 px, measured by script and five rows read by eye.
+- Ampersand B's ink shares: a raster of the display master's own path at 20 px a unit, even-odd fill. It gives 34.5 percent outside for today's cover, where the builder counted 34.6.
+- Line breaks by advance widths (Inter 400, Inter Tight 800, no kerning): the method reproduces the poster's built four-line deck and its built second headline line, 1,512.5 pt. Used for the photograph form's deck, the explainer's deck, page 3's and page 12's lines and the two slides.
+- No file in the repository changed but this one. `git status` showed no scratch output in the tree after the first scratch build.
+
 ## Not tested
+
+- Not built: page 3 with a three-line headline and page 12 with a three-line intro (the rules are in the scratch renderer; the gate shut again at 21:53 UTC on load); the explainer's back without the record note, or with ED's next form of it; the explainer's front at EP's 86 pt pitch (my scratch copy holds the old pitch).
+- Not built at all: the two new slides, the letter's inside address and second sheet, the press rows of Spec 14, page 9's key, the guide's five plates and B26 with ED's words. Their measures are arithmetic on the renderers' own numbers.
+- ED's words in the kit. Every scratch build used the findings' words or my trials, before ED's landed.
+- S100 at a row gap of 6 by the chart kit's own checks. The report's page build raised no fault; DV's check is the proof.
+- Any reading or press PDF. The kit made them for each build; I opened none.
+- Any page on the guide, any plate, and anything at 1440 or 390 px. That is the look, a later turn.
+- No fact. RL's rows govern every date and figure.

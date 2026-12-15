@@ -6,7 +6,8 @@
                    wide. The 24 px pixel master's own centers and sizes, with true circles.
 
 Each link is a filled bar from node center to node center, as the pixel masters draw it, so it scales with the mark in
-every tool and prints at a true width. Colors as every lockmark master carries them: links var(--link), nodes
+every tool and prints at a true width. Each node and the lever is one outline, a true circle, in the form of the 24 px
+and 48 px masters the build reads today. Colors as every lockmark master carries them: links var(--link), nodes
 currentColor, the lever var(--lever).
 
 Also written: the all-White twins for Prussian, and L3's print lockup with the smooth display lockmark in the lockmark's
@@ -46,6 +47,13 @@ def n(v):
     return L.fmt(v)
 
 
+def disc(cx, cy, r):
+    """A true circle as one outline, two half arcs, in the form the 24 px and 48 px masters give each node (DR-145): one
+    path to a node in the currentColor group, and the lever its own path. The build's readers of those masters
+    (stage_c_identity_ch17.lever_layer among them) read this form as it stands."""
+    return f"M{n(cx - r)} {n(cy)}A{n(r)} {n(r)} 0 1 0 {n(cx + r)} {n(cy)}A{n(r)} {n(r)} 0 1 0 {n(cx - r)} {n(cy)}Z"
+
+
 def body(kind):
     """The drawing without its <svg> wrapper: six links, eight nodes, the lever."""
     s = SPEC[kind]
@@ -56,10 +64,10 @@ def body(kind):
     for c in (c0, c1, c2):
         links.append(f'<rect x="{n(c0)}" y="{n(c - h)}" width="{n(span)}" height="{n(s["link"])}"/>')
         links.append(f'<rect x="{n(c - h)}" y="{n(c0)}" width="{n(s["link"])}" height="{n(span)}"/>')
-    nodes = [f'<circle cx="{n(x)}" cy="{n(y)}" r="{n(s["node_r"])}"/>'
+    nodes = [f'<path d="{disc(x, y, s["node_r"])}"/>'
              for y in (c0, c1, c2) for x in (c0, c1, c2) if not (x == c2 and y == c2)]
     return (f'<g fill="var(--link,#5D636D)">{"".join(links)}</g><g fill="currentColor">{"".join(nodes)}</g>'
-            f'<circle cx="{n(c2)}" cy="{n(c2)}" r="{n(s["lever_r"])}" fill="var(--lever,#E63946)"/>')
+            f'<path fill="var(--lever,#E63946)" d="{disc(c2, c2, s["lever_r"])}"/>')
 
 
 def smooth(kind):

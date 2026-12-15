@@ -23,6 +23,11 @@ Promotion C, November 11, 2026: the print L3 serves print and every width but th
 the masthead keep 48 px (DR-211), in Rules 03.4, 08.1 and 08.2. Rule 08.2's feed figures, on all four grounds, and the
 thumbnail figures come from work/handoffs/phase-2/20261111_Promotion-C-Identity-Figures.json (promotion_c_identity.py).
 
+Apply 3, stage 1, December 15, 2026 (the editor's rows I3 to I23 in work/handoffs/apply-3/): Rule 04.8 with its new title,
+first sentence and row "The beak" (B29, FE2-03); Rules 03.4, 03.6 and 04.1's sentences on dense screens and print, chapter
+03's introduction and opener caption, Rule 04.7's row "B's position" and Rule 08.2's row "Never a control" (B30: FE2-01,
+FE2-08, FE2-10, FE2-16). No master changes in stage 1; the second wordmark drawing and the masters follow Dustin's answer.
+
 Every word follows chapter 02's writing section (DR-73). Typographic quotes and apostrophes are set by smart() on the
 prose fields, so the source stays easy to edit."""
 import re

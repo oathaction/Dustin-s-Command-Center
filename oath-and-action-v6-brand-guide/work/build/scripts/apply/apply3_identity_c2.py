@@ -248,12 +248,28 @@ def main():
         stems = [x for k, x in ex if k == "v"]
         tstems = [x for k, x in tx if k == "v"]
         boxes = sorted([[round(v, 3) for v in L.box(sp)] for sp in L.parse(d)], key=lambda b: (b[0], -b[2]))
+        twin = {}
+        for name, (ax, bx) in (("O", SPEC[size]["o"]), ("A", SPEC[size]["a"]), ("T", SPEC[size]["t"])):
+            for which, src in (("proposed", d), ("today", today_d)):
+                subs = L.parse(src)
+                tb = {16: {"O": (0, 124.882), "A": (14.77, 73.055), "T": (27.846, 103.27)}, 24: {"O": (0, 178.732), "A": (21.578, 106.211), "T": (40.5, 149.707)}}[size][name]
+                x0, x1 = (ax, bx) if which == "proposed" else tb
+                one = [sp for sp in subs if abs(L.box(sp)[0] - x0) < 0.01 or (x0 < L.box(sp)[0] < x0 + 12 and L.box(sp)[2] < x0 + (22.1 if size == 24 else 14.1) and L.box(sp)[1] > 3)]
+                two = [sp for sp in subs if abs(L.box(sp)[0] - x1) < 0.01 or (x1 < L.box(sp)[0] < x1 + 12 and L.box(sp)[2] < x1 + (22.1 if size == 24 else 14.1) and L.box(sp)[1] > 3)]
+                pa = [p for sp in one for p in L.points(sp)]
+                pb = [p for sp in two for p in L.points(sp)]
+                if len(pa) != len(pb) or not pa:
+                    twin[f"{name} {which}"] = "two drawings: the outlines hold different points"
+                else:
+                    dx = pb[0][0] - pa[0][0]
+                    twin[f"{name} {which}"] = {"second_is_first_moved_px": round(dx, 3),
+                                               "largest_point_difference_px": round(max(max(abs(q[0] - p[0] - dx), abs(q[1] - p[1])) for p, q in zip(pa, pb)), 3)}
         res[f.name] = {
             "replaces": "work/build/assets/identity/" + TODAY[size],
             "vertical_edges_on_whole_px": [sum(1 for x in stems if x == int(x)), len(stems)],
             "today_vertical_edges_on_whole_px": [sum(1 for x in tstems if abs(x - round(x)) < 1e-9), len(tstems)],
             "h_segment_ends_on_whole_px": [sum(1 for k, x in ex if k == "h" and x == int(x)), sum(1 for k, x in ex if k == "h")],
-            "letter_boxes": boxes, **m,
+            "letter_boxes": boxes, "twin_letters": twin, **m,
         }
         p = re.sub(r'fill="(?:currentColor|var\([^"]*\))"', 'fill="#FFFFFF"', svg)
         p = L.retitle(p, f"{TITLE[size]}. Treatment D for Prussian: one color, White. {L.PROPOSAL}")

@@ -53,6 +53,8 @@ const r3 = (x) => Math.round(x * 1000) / 1000;
 const STY = {
   display: { face: 'it', w: 800, size: 120, lh: 120, track: -0.03 },
   title: { face: 'it', w: 800, size: 80, lh: 96, track: -0.025 },
+  // B28 (Apply 3; Spec 12): the section slide's numeral and the ask slide's day, twelve baseline units
+  figure: { face: 'it', w: 800, size: 288, lh: 288, track: -0.03 },
   body: { face: 'inter', w: 400, size: 48, lh: 72, track: 0 },
   caption: { face: 'inter', w: 400, size: 36, lh: 48, track: 0 },
   label: { face: 'inter', w: 700, size: 36, lh: 48, track: 0.06, caps: true },
@@ -72,6 +74,7 @@ const STANDS = [];
 const NOTES = [];
 const TABLE = { html: '' };   // layout faults a provisional build reports and places (content file "provisional": true)
 const ONE_LINE = [];   // chat 15c (CR-S14): blocks that must set on one line, read in the slide as drawn: { view, sel, what }
+const MAX_LINES = [];  // Apply 3 (B28): blocks that may set so many lines and no more, read the same way: { view, sel, max, what }
 function wd(o, key, where) {
   const v = key.split('.').reduce((x, k) => (x == null ? x : x[k]), o);
   if (v != null && v !== '' && !(Array.isArray(v) && !v.length)) return v;
@@ -97,11 +100,12 @@ function runs(v) {
 const runs_of = (v) => (typeof v === 'string' ? [{ text: v }] : Array.isArray(v) ? v.map((r) => (typeof r === 'string' ? { text: r } : r)) : []);
 const plain = (v) => runs_of(v).map((r) => `${r.text || ''}${r.label ? ` (${r.label})` : ''}`).join('');
 
-// FE8-14 (Apply 3), as report-page.mjs: in a display style (Inter Tight) an apostrophe inside a word is kerned to the letter
-// after it by a span whose letter-spacing is APOS em. The span holds the mark alone and no space, so the word stays one word;
-// the .pptx keeps its words as they are
-const APOS = -0.08;
-const apos = (html) => html.split(/(<[^>]*>)/).map((p, i) => (i % 2 ? p : p.replace(/\u2019(?=\p{L})/gu, '<span class="sd-apos">\u2019</span>'))).join('');
+// FE8-14 (Apply 3), as report-page.mjs: in a display style (Inter Tight) an apostrophe between two letters is kerned to the
+// letters round it by a span: letter-spacing APOS em after the mark and a margin of APOS_L em before it (the design
+// director's Spec 15, tuned at 128 px). The span holds the mark alone and no space, so the word stays one word; the .pptx
+// keeps its words as they are
+const APOS = -0.10, APOS_L = -0.02;
+const apos = (html) => html.split(/(<[^>]*>)/).map((p, i) => (i % 2 ? p : p.replace(/(?<=\p{L})\u2019(?=\p{L})/gu, '<span class="sd-apos">\u2019</span>'))).join('');
 // one text block by its first baseline (px), and its record for the .pptx
 function T(deck, st, x, bl, w, v, o = {}) {
   const lines = Array.isArray(v) && v.length && typeof v[0] === 'string' && o.lines ? v : null;
@@ -126,7 +130,11 @@ export function css() {
 .sd-t{position:absolute;margin:0;white-space:normal;text-wrap:pretty;hyphens:manual}
 ${Object.entries(STY).map(([k, s]) => `.sd-${k}{font-family:${FAM[s.face]};font-style:normal;font-weight:${s.w};font-size:${s.size}px;line-height:${s.lh}px;letter-spacing:${s.track}em;${s.caps ? 'text-transform:uppercase;' : ''}}`).join('\n')}
 .sd-glue{white-space:nowrap}
-.sd-apos{letter-spacing:${APOS}em}
+.sd-apos{letter-spacing:${APOS}em;margin-left:${APOS_L}em}
+.sd-secondary{color:var(--oa-color-text-secondary-on-newsprint)}
+.sd-grp{position:absolute;left:0;top:0;width:100%;height:100%}
+.sd-card{position:absolute;box-sizing:border-box;border:2px solid var(--oa-color-border-strong-on-newsprint)}
+.sd-band{position:absolute;left:0;right:0;top:0;height:24px;background:var(--oa-color-action-ask-fill-on-newsprint);box-shadow:inset 0 -2px var(--oa-color-border-strong-on-newsprint)}
 .sd-chip{display:inline-block;box-sizing:content-box;margin-left:18px;padding:6px 12px 3px;border:2px solid currentColor;font-family:var(--oa-type-label-font-family);font-weight:700;font-size:36px;line-height:28px;letter-spacing:0.06em;text-transform:uppercase;vertical-align:baseline;white-space:nowrap}
 .sd-mk{position:absolute;display:block;overflow:visible;color:var(--oa-color-text-primary-on-newsprint);--amp:var(--oa-color-identity-signature-on-newsprint);--lever:var(--oa-color-identity-signature-on-newsprint);--link:var(--oa-color-palette-stone)}
 .sd-prussian .sd-mk{color:var(--oa-color-palette-white);--amp:var(--oa-color-palette-white);--lever:var(--oa-color-palette-white);--link:var(--oa-color-palette-white)}
@@ -159,10 +167,48 @@ function cover(s, deck, where) {
   h += M(deck, LOCK48, 1752, 936, 48, 48, { part: 'sign-off', ink: 'white', key: 'lockmark-white' });
   return { html: h, ground: 'prussian' };
 }
-function head(s, deck, where) {
+function head(s, deck, where, key = 'section_label') {
   // Rule 08.2's page header: the lockmark's 48 px master at x 120, y 96 to 144, the section label beside it on 132
   return M(deck, LOCK48, 120, 96, 48, 48, { part: 'lockmark', ink: 'newsprint', key: 'lockmark' })
-    + T(deck, 'label', 192, 132, SPAN(7), wd(s, 'section_label', where), { role: 'header' });
+    + T(deck, 'label', 192, 132, SPAN(7), wd(s, key, where), { role: 'header' });
+}
+// B28 (Apply 3; FE8-12, the design director's Spec 12): two more layouts, both on Newsprint.
+// The section slide opens a section: the header; the section's numeral at the figure size in the ground's secondary ink,
+// its ink on the left margin (the figure's side bearing is 4.5 px at 288 px), baseline 480, hidden from a screen reader as
+// the content slide's number is; the section's question in Display on 744 and 864, the slide's title; the footer. No source
+// line, no red but the lockmark's own, no Prussian
+function section(s, deck, where) {
+  let h = head(s, deck, where);
+  h += T(deck, 'figure', 120 - 4.5, 480, SPAN(6), wd(s, 'section_number', where), { role: 'number', cls: 'sd-secondary', ink: 'secondary', attrs: 'aria-hidden="true"' });
+  h += T(deck, 'display', 120, 744, SPAN(12), wd(s, 'title', where), { tag: 'h1', lines: true, role: 'title', attrs: 'data-part="question"' });
+  MAX_LINES.push({ view: 'section', sel: '[data-part="question"]', max: 2, what: 'the question' });
+  h += T(deck, 'footer', 1800 - SPAN(4), 1032, SPAN(4), wd(s, 'foot', where), { role: 'footer', align: 'right' });
+  return { html: h, ground: 'newsprint' };
+}
+// The ask slide ends a deck on one step with its date: the header, with the kicker as its label; a card with a 2 px Charcoal
+// keyline from 120, 216 to 1800, 912 and, inside the keyline at its head, the wordless red band, 24 px tall with its 2 px
+// Charcoal foot rule (the poster's card at the slide's scale; the slide's one working red); in the card the day at the
+// figure size on 504, the weekday and the month in Title on 408 and 504 from x 576, and the step in Title from 648, three
+// lines at most, its Illustrative label the 36 px chip glued to the word it labels; under the card one line in Caption on
+// 984; the footer. The day and the date lines read once, as the full date (one picture named by it, as the report's page 16
+// tags its own); the step is the slide's title. The card, the band and its rule are drawing
+function ask(s, deck, where) {
+  let h = head(s, deck, where, 'kicker');
+  deck.push({ kind: 'rect', x: 120, y: 216, w: 1680, h: 696, line: 'ink', line_w: 2, key: 'card' },
+    { kind: 'rect', x: 122, y: 218, w: 1676, h: 22, fill: 'red', key: 'band' }, { kind: 'rect', x: 122, y: 240, w: 1676, h: 2, fill: 'ink', key: 'band-rule' });
+  h += `<div class="sd-card" data-part="card" style="left:120px;top:216px;width:1680px;height:696px"><i class="sd-band" aria-hidden="true" data-red="working" data-red-job="the step a reader can take"></i></div>`;
+  const dl = Array.isArray(s.date_lines) ? s.date_lines : [wd(s, 'date_lines', where)];
+  const day = plain(wd(s, 'day', where)), my = String(dl[1] || '').match(/^(\S+)\s+(\d{4})$/);
+  const full = s.date || (my ? `${dl[0]}, ${my[1]} ${day}, ${my[2]}` : `${dl.join(' ')} ${day}`);
+  h += `<div class="sd-grp" role="img" aria-label="${esc(full)}" data-part="date-block">`
+    + T(deck, 'figure', 168 - 4.5, 504, 400, day, { role: 'day', attrs: 'aria-hidden="true" data-part="day"' })
+    + T(deck, 'title', 576, 408, 1176, dl, { tag: 'p', lines: true, role: 'date', attrs: 'aria-hidden="true" data-part="date"' }) + `</div>`;
+  h += T(deck, 'title', 168, 648, 1584, wd(s, 'step', where), { tag: 'h1', role: 'title', attrs: 'data-part="step"' });
+  MAX_LINES.push({ view: 'ask', sel: '[data-part="step"]', max: 3, what: 'the step' }, { view: 'ask', sel: '[data-part="date"]', max: 2, what: 'the date lines' });
+  h += T(deck, 'caption', 120, 984, SPAN(12), wd(s, 'foot_line', where), { role: 'body', attrs: 'data-part="foot-line"' });
+  ONE_LINE.push({ view: 'ask', sel: '[data-part="foot-line"]', what: 'the line under the card' });
+  h += T(deck, 'footer', 1800 - SPAN(4), 1032, SPAN(4), wd(s, 'foot', where), { role: 'footer', align: 'right' });
+  return { html: h, ground: 'newsprint' };
 }
 function content(s, deck, where) {
   let h = head(s, deck, where);
@@ -206,7 +252,9 @@ async function data(s, deck, where, faults, spec, key = 'data') {
   return { html: h, ground: 'newsprint', kit_css: d.css };
 }
 
-const KEYS = ['cover', 'content', 'data'];
+// the five layouts; a deck whose content file names no "slides" draws the first three, as A47 did before B28
+const KEYS = ['cover', 'content', 'data', 'section', 'ask'];
+const KEYS3 = ['cover', 'content', 'data'];
 // PR-3 (chat 15c): a producer's content file (A90 to A99) with its own words, and its folder; set by render()
 let OWN = null;
 function own_words(spec) {
@@ -221,15 +269,16 @@ export async function render(spec) {
   STANDS.length = 0;
   NOTES.length = 0;
   ONE_LINE.length = 0;
+  MAX_LINES.length = 0;
   TABLE.html = '';
   OWN = /^A9\d$/.test(String(spec.id)) && spec.words ? { spec, dir: spec.__dir || process.cwd() } : null;
   let all = {};
   if (!OWN) { try { all = page_words(GEN25); } catch (e) { all = {}; } }
   const Wd = OWN ? own_words(spec) : (all[spec.id] || {});
   // the slides' kinds in order: the content file's "slides" (a producer's deck), else A47's three
-  const kinds = Array.isArray(spec.slides) && spec.slides.length ? spec.slides : KEYS;
+  const kinds = Array.isArray(spec.slides) && spec.slides.length ? spec.slides : KEYS3;
   const faults = [], views = [], decks = [], html = {};
-  for (const k of kinds) if (!KEYS.includes(k)) faults.push(`${spec.id}: "slides" names ${JSON.stringify(k)}; a slide is "cover", "content" or "data"`);
+  for (const k of kinds) if (!KEYS.includes(k)) faults.push(`${spec.id}: "slides" names ${JSON.stringify(k)}; a slide is "cover", "content", "data", "section" or "ask"`);
   const slides = Wd.slides || kinds.map(() => ({}));
   let kit_css = '';
   for (let i = 0; i < kinds.length; i++) {
@@ -237,7 +286,12 @@ export async function render(spec) {
     // a kind drawn twice takes its place in the deck after its name, so each view and export keeps its own key
     const key = kinds.filter((k) => k === kinds[i]).length > 1 ? `${kind}-${i + 1}` : kind;
     const s = slides[i] || {}, deck = [], where = `${spec.id}.slides.${i}`;
-    const out = kind === 'cover' ? cover(s, deck, where) : kind === 'content' ? content(s, deck, where) : await data(s, deck, where, faults, spec, key);
+    const out = kind === 'cover' ? cover(s, deck, where) : kind === 'content' ? content(s, deck, where) : kind === 'section' ? section(s, deck, where)
+      : kind === 'ask' ? ask(s, deck, where) : await data(s, deck, where, faults, spec, key);
+    // B28 (Apply 3): an export keeps its name for good, so a slide added to a deck later takes the number and the date its
+    // content file gives it ("slide_exports": { kind: { "n": 4, "date": "20261215" } }) and never renumbers the slides
+    // drawn before it; with none, a slide's number is its place in the deck
+    const ex = (spec.slide_exports || {})[kinds[i]] || {};
     if (out.kit_css) kit_css = out.kit_css;
     html[key] = `<div class="sd${out.ground === 'prussian' ? ' sd-prussian' : ''}" data-oa-application="${esc(spec.id)}" data-oa-view="${key}">${out.html}</div>`;
     const alt = s.alt || `⟦${where}.alt⟧`;
@@ -251,12 +305,12 @@ export async function render(spec) {
     // window, so their overlay keys are sized to that width (min_draw); a data slide drawn alone keeps ROW_MIN
     views.push({ key, w: W, h: H, theme: out.ground === 'prussian' ? 'dark' : 'light', alt, html: html[key], live: [120, 96, 1680, 888 + 96], floor_px: 28,
       ...(kind === 'data' ? {} : { min_draw: 122 }),
-      export: { name: `${spec.export_name}-${i + 1}-${key[0].toUpperCase()}${key.slice(1)}-1920x1080`, platform: 'slides.png_export' },
+      export: { name: `${spec.export_name}-${ex.n || i + 1}-${key[0].toUpperCase()}${key.slice(1)}-1920x1080`, platform: 'slides.png_export', ...(ex.date ? { date: ex.date } : {}) },
       // the legend line is the editor's (ED15-R5: each slide's `legends`, by view)
       layers: [{ x: 120, y: 96, w: 1680, h: 888, label: ((s.legends || {})[key] || [])[0] || (STANDS.push(`⟦${where}.legends.${key}.0⟧`), `⟦${where}.legends.${key}.0⟧`) }] });
   }
   return { id: spec.id, type, css: css(), kit_css, place_kit_css: false, views, faults, html, decks, W: Wd, stands: [...new Set(STANDS)],
-    one_line: [...ONE_LINE],
+    one_line: [...ONE_LINE, ...MAX_LINES],
     words_records: OWN ? [] : [{ generator: GEN25, id: spec.id }], words_from: OWN ? `${spec.id}'s content file` : GEN25, plate: { head: spec.plate_head, line: spec.plate_line }, switch_words: Wd.switch || (Wd.deck && Wd.deck.switch) || (STANDS.push(`⟦${spec.id}.switch⟧`), `⟦${spec.id}.switch⟧`) };
 }
 
@@ -300,6 +354,8 @@ export async function build(args) {
     await p.close();
     facts[`one_line_${c.view}_${c.what}`] = got;
     if (!got) faults.push(`${c.view}: ${c.what} is missing`);
+    else if (c.max && got.lines > c.max) faults.push(`${c.view}: ${c.what} sets ${got.lines} lines, over ${c.max} (B28)`);
+    else if (c.max) console.log(`  ${spec.id} ${c.view}: ${c.what} in ${got.lines} line(s) of ${c.max} at most, its words ending at ${got.right} px (the live area to 1800)`);
     else if (got.lines > 1) faults.push(`${c.view}: ${c.what} sets ${got.lines} lines, not one (CR-S14)`);
     else console.log(`  ${spec.id} ${c.view}: ${c.what} on one line, its words ending at ${got.right} px (the live area to 1800)`);
   }

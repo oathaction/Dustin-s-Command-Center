@@ -16,6 +16,8 @@ order the slide draws them, each with its place in px on the 1,920 by 1,080 slid
     (the words keep their own case for a screen reader), language en-US;
   - the marks and the chart as pictures (PNG at twice size, drawn by Chromium from the slide's own markup), each chart and
     the wordmark with its alt (descr), the lockmarks marked decorative (Office's decorative flag);
+  - a slide's drawn boxes (Apply 3, B28: the ask slide's card, its red band and the band's foot rule; a shape of kind
+    "rect" with a fill, or a line and its weight in px) as rectangles with no text, each marked decorative;
   - the speaker notes, one paragraph each;
   - the file's title in its core properties.
 Chat 15b (Engineer P, D4-1170, PR-2, PR-5): python-pptx dates each zip entry by the clock, and its template's properties
@@ -39,13 +41,18 @@ import zipfile
 from lxml import etree
 from pptx import Presentation
 from pptx.dml.color import RGBColor
+from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, MSO_AUTO_SIZE, PP_ALIGN
 from pptx.oxml.ns import qn
 from pptx.util import Emu, Pt
 
 EMU = 6350
 GROUND = {'prussian': RGBColor(0x1F, 0x2D, 0x5A), 'newsprint': RGBColor(0xDC, 0xD9, 0xD2), 'white': RGBColor(0xFF, 0xFF, 0xFF)}
-INK = {'white': RGBColor(0xFF, 0xFF, 0xFF), None: RGBColor(0x12, 0x12, 0x12), 'newsprint': RGBColor(0x12, 0x12, 0x12)}
+INK = {'white': RGBColor(0xFF, 0xFF, 0xFF), None: RGBColor(0x12, 0x12, 0x12), 'newsprint': RGBColor(0x12, 0x12, 0x12),
+       # Apply 3 (B28): the section numeral's ink, the ground's secondary (--oa-color-text-secondary-on-newsprint, Deep Stone)
+       'secondary': RGBColor(0x4E, 0x53, 0x5B)}
+# Apply 3 (B28): a drawn box's paints: Charcoal, and the ask band's red (--oa-color-action-ask-fill-on-newsprint)
+PAINT = {'ink': RGBColor(0x12, 0x12, 0x12), 'red': RGBColor(0xE6, 0x39, 0x46)}
 DECORATIVE = '{C183D7F6-B498-43B3-948B-1728B52AA6E4}'
 
 
@@ -111,8 +118,8 @@ def box(sh):
     return Emu(round(sh['x'] * EMU)), Emu(round(sh['top'] * EMU)), Emu(round(sh['w'] * EMU)), Emu(round(lines * sh['lh'] * EMU))
 
 
-def mark_decorative(pic):
-    cnv = pic._element.find(qn('p:nvPicPr')).find(qn('p:cNvPr'))
+def mark_decorative(pic, nv='p:nvPicPr'):
+    cnv = pic._element.find(qn(nv)).find(qn('p:cNvPr'))
     ext_lst = etree.SubElement(cnv, qn('a:extLst'))
     ext = etree.SubElement(ext_lst, qn('a:ext'))
     ext.set('uri', DECORATIVE)
@@ -154,6 +161,25 @@ def build(deck, out):
                     cnv.set('descr', '')
                     mark_decorative(pic)
                     pic.name = (sh.get('key') or 'mark') + ' (decorative)'
+            elif sh['kind'] == 'rect':
+                # Apply 3 (B28): a drawn box, no text, decorative; a line is drawn inside the box's edge, as CSS draws a border
+                lw = sh.get('line_w') or 0
+                rc = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Emu(round((sh['x'] + lw / 2) * EMU)), Emu(round((sh['y'] + lw / 2) * EMU)),
+                                            Emu(round((sh['w'] - lw) * EMU)), Emu(round((sh['h'] - lw) * EMU)))
+                rc.shadow.inherit = False
+                if sh.get('fill'):
+                    rc.fill.solid()
+                    rc.fill.fore_color.rgb = PAINT[sh['fill']]
+                else:
+                    rc.fill.background()
+                if sh.get('line'):
+                    rc.line.color.rgb = PAINT[sh['line']]
+                    rc.line.width = Emu(round(lw * EMU))
+                else:
+                    rc.line.fill.background()
+                rc._element.find(qn('p:nvSpPr')).find(qn('p:cNvPr')).set('descr', '')
+                mark_decorative(rc, 'p:nvSpPr')
+                rc.name = (sh.get('key') or 'box') + ' (decorative)'
         notes = slide.notes_slide.notes_text_frame
         notes.text = '\n'.join(sd.get('notes') or [])
     prs.core_properties.title = deck['title']
@@ -252,6 +278,13 @@ def report(out):
                 pics.append({'name': sh.name, 'alt': cnv.get('descr'), 'decorative': dec})
                 if not cnv.get('descr') and not dec:
                     rep['faults'].append(f'slide {i + 1}: picture {sh.name} has neither alt nor the decorative flag')
+            # Apply 3 (B28): a drawn box (an auto shape with no words) is decorative, or it is a fault
+            if sh.shape_type == 1 and not (sh.has_text_frame and sh.text_frame.text.strip()):
+                cnv = sh._element.find(qn('p:nvSpPr')).find(qn('p:cNvPr'))
+                dec = cnv.find('.//{http://schemas.microsoft.com/office/drawing/2017/decorative}decorative') is not None
+                pics.append({'name': sh.name, 'alt': cnv.get('descr'), 'decorative': dec, 'box': True})
+                if not dec:
+                    rep['faults'].append(f'slide {i + 1}: the drawn box {sh.name} is not marked decorative')
         notes = s.notes_slide.notes_text_frame.text if s.has_notes_slide else ''
         if not title:
             rep['faults'].append(f'slide {i + 1}: no title in its title placeholder')
