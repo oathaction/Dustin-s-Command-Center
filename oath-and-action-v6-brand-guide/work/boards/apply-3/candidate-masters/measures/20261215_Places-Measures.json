@@ -59,7 +59,22 @@
    144
   ]
  },
- "C1-Brief-Page-20-Strip": {
+ "C1-Brief-Closing-Strip": {
+  "export": "20261205_Research-Brief-01-Page-19-Proof-1632x2112.png",
+  "region_shown": [
+   0,
+   1640,
+   1632,
+   1910
+  ],
+  "box_of_all_changed_pixels": [
+   322,
+   1699,
+   1479,
+   1855
+  ]
+ },
+ "C4-Brief-Back-Cover": {
   "export": "20261205_Research-Brief-01-Page-20-Proof-1632x2112.png",
   "region_shown": [
    0,

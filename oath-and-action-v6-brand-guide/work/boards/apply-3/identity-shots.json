@@ -1056,20 +1056,6 @@
   "source": "20261205_Research-Brief-01-Page-05-Proof-1632x2112.png, the box (80, 70, 760, 180)",
   "note": "a running head, with the lockmark at 18 pt"
  },
- "20261215_C1-Brief-Page-20-Strip-Today.webp": {
-  "width": 1632,
-  "height": 700,
-  "device_scale": 2,
-  "source": "20261205_Research-Brief-01-Page-20-Proof-1632x2112.png, the box (0, 100, 1632, 800)",
-  "note": "page 20's closing strip, L6"
- },
- "20261215_C1-Brief-Page-20-Strip-Proposed.webp": {
-  "width": 1632,
-  "height": 700,
-  "device_scale": 2,
-  "source": "20261205_Research-Brief-01-Page-20-Proof-1632x2112.png, the box (0, 100, 1632, 800)",
-  "note": "page 20's closing strip, L6"
- },
  "20261215_C2-Email-Masthead-Today.webp": {
   "width": 564,
   "height": 96,
@@ -1551,6 +1537,76 @@
   "height": 250,
   "device_scale": 2,
   "source": "the identity chain's preview at the starting commit, plate s-12-watermark-correct, the mock report page's kicker and heading",
+  "note": ""
+ },
+ "20261215_C1-Brief-Closing-Strip-Today.webp": {
+  "width": 1632,
+  "height": 270,
+  "device_scale": 2,
+  "source": "20261205_Research-Brief-01-Page-19-Proof-1632x2112.png, the box (0, 1640, 1632, 1910)",
+  "note": "the brief's closing strip, L6, on page 19"
+ },
+ "20261215_C1-Brief-Closing-Strip-Proposed.webp": {
+  "width": 1632,
+  "height": 270,
+  "device_scale": 2,
+  "source": "20261205_Research-Brief-01-Page-19-Proof-1632x2112.png, the box (0, 1640, 1632, 1910)",
+  "note": "the brief's closing strip, L6, on page 19"
+ },
+ "20261215_C4-Brief-Back-Cover-Today.webp": {
+  "width": 1632,
+  "height": 700,
+  "device_scale": 2,
+  "source": "20261205_Research-Brief-01-Page-20-Proof-1632x2112.png, the box (0, 100, 1632, 800)",
+  "note": "the brief's back cover, with ampersand B's display master"
+ },
+ "20261215_C4-Brief-Back-Cover-Proposed.webp": {
+  "width": 1632,
+  "height": 700,
+  "device_scale": 2,
+  "source": "20261205_Research-Brief-01-Page-20-Proof-1632x2112.png, the box (0, 100, 1632, 800)",
+  "note": "the brief's back cover, with ampersand B's display master"
+ },
+ "20261215_B30-Wordmark-16-And-24px-At-1-25-Hard-Pixels-Pixel-Masters-Today.webp": {
+  "width": 1698,
+  "height": 270,
+  "device_scale": 1.25,
+  "source": "b30 sheet at 1.25 device pixels to the CSS pixel, each device pixel three times",
+  "note": ""
+ },
+ "20261215_B30-Wordmark-16-And-24px-At-1-25-Hard-Pixels-Pixel-Masters-Proposed.webp": {
+  "width": 1698,
+  "height": 270,
+  "device_scale": 1.25,
+  "source": "b30 sheet at 1.25 device pixels to the CSS pixel, each device pixel three times",
+  "note": ""
+ },
+ "20261215_B30-Wordmark-16-And-24px-At-1-25-Hard-Pixels-Display-Master.webp": {
+  "width": 1662,
+  "height": 270,
+  "device_scale": 1.25,
+  "source": "b30 sheet at 1.25 device pixels to the CSS pixel, each device pixel three times",
+  "note": ""
+ },
+ "20261215_B30-Wordmark-16-And-24px-At-1-5-Hard-Pixels-Pixel-Masters-Today.webp": {
+  "width": 2040,
+  "height": 324,
+  "device_scale": 1.5,
+  "source": "b30 sheet at 1.5 device pixels to the CSS pixel, each device pixel three times",
+  "note": ""
+ },
+ "20261215_B30-Wordmark-16-And-24px-At-1-5-Hard-Pixels-Pixel-Masters-Proposed.webp": {
+  "width": 2040,
+  "height": 324,
+  "device_scale": 1.5,
+  "source": "b30 sheet at 1.5 device pixels to the CSS pixel, each device pixel three times",
+  "note": ""
+ },
+ "20261215_B30-Wordmark-16-And-24px-At-1-5-Hard-Pixels-Display-Master.webp": {
+  "width": 1995,
+  "height": 324,
+  "device_scale": 1.5,
+  "source": "b30 sheet at 1.5 device pixels to the CSS pixel, each device pixel three times",
   "note": ""
  }
 }

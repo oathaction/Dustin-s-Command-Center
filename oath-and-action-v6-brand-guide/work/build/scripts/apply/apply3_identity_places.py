@@ -63,7 +63,7 @@ def jobs():
     add_dense = (f"(() => {{ const a = document.querySelector('.oa-masthead-wm--24'); const d = a.cloneNode(false); d.setAttribute('class', a.getAttribute('class').replace('--24', '--d'));"
                  f" d.setAttribute('viewBox', {json.dumps(vb)}); d.setAttribute('height', '24'); d.setAttribute('width', String(24 * 978.31 / 108)); d.innerHTML = {json.dumps(disp)};"
                  f" a.after(d); const st = document.createElement('style');"
-                 f" st.textContent = '.ws .oa-masthead-wm--d{{display:none}} @media (min-resolution:1.5dppx){{.ws .oa-masthead-wm--24,.ws .oa-masthead-wm--16{{display:none!important}}.ws .oa-masthead-wm--d{{display:block}}}} @container ws (min-width: 48em){{.ws .oa-masthead-wm--d{{display:none!important}}}}';"
+                 f" st.textContent = '.ws .oa-masthead-wm--d{{display:none}} @media (min-resolution:1.5dppx){{.ws .oa-masthead-wm--24,.ws .oa-masthead-wm--16{{display:none!important}}.ws .oa-masthead-wm--d{{display:block}}}} @container ws (min-width: 48em){{.ws .oa-masthead-wm--d{{display:none!important}}}} @container ws (max-width: 24.374em){{.ws .oa-masthead-wm--d{{height:16px;width:auto}}}}';"
                  f" document.head.appendChild(st); }})()")
     names = ("(() => { const l = document.querySelector('.oa-masthead-home'); const all = [...l.querySelectorAll('svg[role=\"img\"]')];"
              " const shown = all.filter((s) => s.getClientRects().length > 0);"
@@ -124,6 +124,14 @@ def cut():
         p = CAP / f"{f}.png"
         if p.exists():
             save(Image.open(p), name, k, f.replace("home-", "the scratch build's home page, "), what)
+    # B30: the wordmark at 16 and 24 px tall between 1x and 2x, each device pixel three times
+    for k, kn in (("125", "1-25"), ("15", "1-5")):
+        for bid, word in (("t", "Pixel-Masters-Today"), ("c", "Pixel-Masters-Proposed"), ("d", "Display-Master")):
+            p = CAP / f"b30-np-{bid}-{k}x.png"
+            if p.exists():
+                im = Image.open(p).convert("RGB")
+                save(im.resize((im.width * 3, im.height * 3), Image.NEAREST), f"B30-Wordmark-16-And-24px-At-{kn}-Hard-Pixels-{word}", float(kn.replace("-", ".")),
+                     f"b30 sheet at {kn.replace('-', '.')} device pixels to the CSS pixel, each device pixel three times")
     names = {}
     for f in sorted(CAP.glob("home-*-names.json")):
         names[f.stem.replace("-names", "")] = json.loads(f.read_text())

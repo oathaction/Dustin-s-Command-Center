@@ -1,0 +1,8 @@
+start-base             vs after-base            : 90 px x 47-170 y 446-966
+start-base             vs start-base2           : 0 px
+start-base             vs start-spacer          : 90 px x 47-170 y 446-966
+start-spacer           vs after-base            : 0 px
+start-hidden           vs after-hidden          : 0 px
+start-hidden-nonudge   vs after-hidden-nonudge  : 0 px
+start-base             vs start-hidden          : 62681 px x 0-357 y 5-2361
+after-base             vs after-hidden          : 62749 px x 0-357 y 5-2361
