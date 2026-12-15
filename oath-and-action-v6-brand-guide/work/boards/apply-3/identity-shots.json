@@ -554,7 +554,7 @@
  },
  "20261215_C3-L6-884px-1x-Original.webp": {
   "width": 884,
-  "height": 190,
+  "height": 191,
   "device_scale": 1,
   "source": "c3-l6-o",
   "note": ""
@@ -575,7 +575,7 @@
  },
  "20261215_C3-L6-884px-2x-Original.webp": {
   "width": 1768,
-  "height": 380,
+  "height": 382,
   "device_scale": 2,
   "source": "c3-l6-o",
   "note": ""
@@ -819,10 +819,10 @@
   "note": ""
  },
  "20261215_B35-Two-Fits-And-Search-24px-1x-Hard-Pixels-Original.webp": {
-  "width": 1472,
-  "height": 584,
+  "width": 1288,
+  "height": 511,
   "device_scale": 1,
-  "source": "b35-small-np-o at 1x, each pixel eight times",
+  "source": "b35-small-np-o at 1x, each pixel seven times",
   "note": ""
  },
  "20261215_B35-Pillar-Row-48px-Newsprint-1x-Proposed.webp": {
@@ -875,10 +875,10 @@
   "note": ""
  },
  "20261215_B35-Two-Fits-And-Search-24px-1x-Hard-Pixels-Proposed.webp": {
-  "width": 1472,
-  "height": 584,
+  "width": 1288,
+  "height": 511,
   "device_scale": 1,
-  "source": "b35-small-np-p at 1x, each pixel eight times",
+  "source": "b35-small-np-p at 1x, each pixel seven times",
   "note": ""
  },
  "20261215_B35-Pillar-Row-48px-Charcoal-1x-Original.webp": {
@@ -1638,5 +1638,306 @@
   "device_scale": 2,
   "source": "the guide's page, plate s-25-7-correct, its second frame, at 1440 px, chapters before chapter 25 hidden in both builds; the strict build of 22:45 UTC on December 15",
   "note": "the plate's frame at twice its size on the guide; captured at four device pixels to the CSS pixel by the main session"
+ },
+ "20261215_C1-Email-Masthead-Picture-2x-Original.webp": {
+  "width": 564,
+  "height": 96,
+  "device_scale": 2,
+  "source": "c1-email-o at 2x",
+  "note": "the email's masthead picture, 282 by 48 px made at twice size"
+ },
+ "20261215_C1-Email-Masthead-Picture-2x-Hard-Pixels-Original.webp": {
+  "width": 1128,
+  "height": 192,
+  "device_scale": 2,
+  "source": "c1-email-o at 2x, each pixel twice",
+  "note": ""
+ },
+ "20261215_C1-Email-Masthead-Picture-2x-Proposed.webp": {
+  "width": 564,
+  "height": 96,
+  "device_scale": 2,
+  "source": "c1-email-p at 2x",
+  "note": "the email's masthead picture, 282 by 48 px made at twice size"
+ },
+ "20261215_C1-Email-Masthead-Picture-2x-Hard-Pixels-Proposed.webp": {
+  "width": 1128,
+  "height": 192,
+  "device_scale": 2,
+  "source": "c1-email-p at 2x, each pixel twice",
+  "note": ""
+ },
+ "20261215_C3-L7-Explain-Connect-Act-1x-Original.webp": {
+  "width": 374,
+  "height": 163,
+  "device_scale": 1,
+  "source": "c3-l7x-o",
+  "note": "L7 for Explain, Connect and Act with each word at 17 px"
+ },
+ "20261215_C3-L7-Explain-Connect-Act-1x-Proposed.webp": {
+  "width": 367,
+  "height": 164,
+  "device_scale": 1,
+  "source": "c3-l7x-p",
+  "note": "L7 for Explain, Connect and Act with each word at 17 px"
+ },
+ "20261215_C3-L7-Explain-Connect-Act-2x-Original.webp": {
+  "width": 748,
+  "height": 326,
+  "device_scale": 2,
+  "source": "c3-l7x-o",
+  "note": "L7 for Explain, Connect and Act with each word at 17 px"
+ },
+ "20261215_C3-L7-Explain-Connect-Act-2x-Proposed.webp": {
+  "width": 734,
+  "height": 328,
+  "device_scale": 2,
+  "source": "c3-l7x-p",
+  "note": "L7 for Explain, Connect and Act with each word at 17 px"
+ },
+ "20261215_B35-Pillar-Icons-48px-Red-Black-1x-Original.webp": {
+  "width": 336,
+  "height": 97,
+  "device_scale": 1,
+  "source": "b35-rb-o",
+  "note": "the Red-Black edition at 48 px"
+ },
+ "20261215_B35-Pillar-Icons-48px-Red-Black-1x-Hard-Pixels-Original.webp": {
+  "width": 1296,
+  "height": 288,
+  "device_scale": 1,
+  "source": "b35-rb-o at 1x, the four icons, each pixel six times",
+  "note": ""
+ },
+ "20261215_B35-Pillar-Icons-48px-Red-Black-1x-Proposed.webp": {
+  "width": 336,
+  "height": 97,
+  "device_scale": 1,
+  "source": "b35-rb-p",
+  "note": "the Red-Black edition at 48 px"
+ },
+ "20261215_B35-Pillar-Icons-48px-Red-Black-1x-Hard-Pixels-Proposed.webp": {
+  "width": 1296,
+  "height": 288,
+  "device_scale": 1,
+  "source": "b35-rb-p at 1x, the four icons, each pixel six times",
+  "note": ""
+ },
+ "20261215_B30-Wordmark-16px-At-1-25-Hard-Pixels-Pixel-Masters-Today.webp": {
+  "width": 570,
+  "height": 60,
+  "device_scale": 1.25,
+  "source": "b30 sheet at 1.25 device pixels to the CSS pixel, the 16 px cell, each device pixel three times",
+  "note": ""
+ },
+ "20261215_B30-Wordmark-20px-At-1-25-Hard-Pixels-Pixel-Masters-Today.webp": {
+  "width": 693,
+  "height": 75,
+  "device_scale": 1.25,
+  "source": "b30 sheet at 1.25 device pixels to the CSS pixel, the 20 px cell, each device pixel three times",
+  "note": ""
+ },
+ "20261215_B30-Wordmark-24px-At-1-25-Hard-Pixels-Pixel-Masters-Today.webp": {
+  "width": 831,
+  "height": 90,
+  "device_scale": 1.25,
+  "source": "b30 sheet at 1.25 device pixels to the CSS pixel, the 24 px cell, each device pixel three times",
+  "note": ""
+ },
+ "20261215_B30-Wordmark-16px-At-1-25-Hard-Pixels-Pixel-Masters-Proposed.webp": {
+  "width": 570,
+  "height": 60,
+  "device_scale": 1.25,
+  "source": "b30 sheet at 1.25 device pixels to the CSS pixel, the 16 px cell, each device pixel three times",
+  "note": ""
+ },
+ "20261215_B30-Wordmark-20px-At-1-25-Hard-Pixels-Pixel-Masters-Proposed.webp": {
+  "width": 693,
+  "height": 75,
+  "device_scale": 1.25,
+  "source": "b30 sheet at 1.25 device pixels to the CSS pixel, the 20 px cell, each device pixel three times",
+  "note": ""
+ },
+ "20261215_B30-Wordmark-24px-At-1-25-Hard-Pixels-Pixel-Masters-Proposed.webp": {
+  "width": 831,
+  "height": 90,
+  "device_scale": 1.25,
+  "source": "b30 sheet at 1.25 device pixels to the CSS pixel, the 24 px cell, each device pixel three times",
+  "note": ""
+ },
+ "20261215_B30-Wordmark-16px-At-1-25-Hard-Pixels-Display-Master.webp": {
+  "width": 570,
+  "height": 60,
+  "device_scale": 1.25,
+  "source": "b30 sheet at 1.25 device pixels to the CSS pixel, the 16 px cell, each device pixel three times",
+  "note": ""
+ },
+ "20261215_B30-Wordmark-20px-At-1-25-Hard-Pixels-Display-Master.webp": {
+  "width": 693,
+  "height": 75,
+  "device_scale": 1.25,
+  "source": "b30 sheet at 1.25 device pixels to the CSS pixel, the 20 px cell, each device pixel three times",
+  "note": ""
+ },
+ "20261215_B30-Wordmark-24px-At-1-25-Hard-Pixels-Display-Master.webp": {
+  "width": 831,
+  "height": 90,
+  "device_scale": 1.25,
+  "source": "b30 sheet at 1.25 device pixels to the CSS pixel, the 24 px cell, each device pixel three times",
+  "note": ""
+ },
+ "20261215_C1-Lockmark-24-And-48px-At-1-25-Hard-Pixels-Pixel-Masters.webp": {
+  "width": 760,
+  "height": 480,
+  "device_scale": 1.25,
+  "source": "b30 sheet at 1.25 device pixels to the CSS pixel, the lockmark at 24 and 48 px, each device pixel four times",
+  "note": ""
+ },
+ "20261215_C1-Lockmark-24-And-48px-At-1-25-Hard-Pixels-Smooth-Masters.webp": {
+  "width": 760,
+  "height": 480,
+  "device_scale": 1.25,
+  "source": "b30 sheet at 1.25 device pixels to the CSS pixel, the lockmark at 24 and 48 px, each device pixel four times",
+  "note": ""
+ },
+ "20261215_B30-Wordmark-16px-At-1-5-Hard-Pixels-Pixel-Masters-Today.webp": {
+  "width": 684,
+  "height": 72,
+  "device_scale": 1.5,
+  "source": "b30 sheet at 1.5 device pixels to the CSS pixel, the 16 px cell, each device pixel three times",
+  "note": ""
+ },
+ "20261215_B30-Wordmark-20px-At-1-5-Hard-Pixels-Pixel-Masters-Today.webp": {
+  "width": 834,
+  "height": 90,
+  "device_scale": 1.5,
+  "source": "b30 sheet at 1.5 device pixels to the CSS pixel, the 20 px cell, each device pixel three times",
+  "note": ""
+ },
+ "20261215_B30-Wordmark-24px-At-1-5-Hard-Pixels-Pixel-Masters-Today.webp": {
+  "width": 993,
+  "height": 108,
+  "device_scale": 1.5,
+  "source": "b30 sheet at 1.5 device pixels to the CSS pixel, the 24 px cell, each device pixel three times",
+  "note": ""
+ },
+ "20261215_B30-Wordmark-16px-At-1-5-Hard-Pixels-Pixel-Masters-Proposed.webp": {
+  "width": 684,
+  "height": 72,
+  "device_scale": 1.5,
+  "source": "b30 sheet at 1.5 device pixels to the CSS pixel, the 16 px cell, each device pixel three times",
+  "note": ""
+ },
+ "20261215_B30-Wordmark-20px-At-1-5-Hard-Pixels-Pixel-Masters-Proposed.webp": {
+  "width": 834,
+  "height": 90,
+  "device_scale": 1.5,
+  "source": "b30 sheet at 1.5 device pixels to the CSS pixel, the 20 px cell, each device pixel three times",
+  "note": ""
+ },
+ "20261215_B30-Wordmark-24px-At-1-5-Hard-Pixels-Pixel-Masters-Proposed.webp": {
+  "width": 993,
+  "height": 108,
+  "device_scale": 1.5,
+  "source": "b30 sheet at 1.5 device pixels to the CSS pixel, the 24 px cell, each device pixel three times",
+  "note": ""
+ },
+ "20261215_B30-Wordmark-16px-At-1-5-Hard-Pixels-Display-Master.webp": {
+  "width": 684,
+  "height": 72,
+  "device_scale": 1.5,
+  "source": "b30 sheet at 1.5 device pixels to the CSS pixel, the 16 px cell, each device pixel three times",
+  "note": ""
+ },
+ "20261215_B30-Wordmark-20px-At-1-5-Hard-Pixels-Display-Master.webp": {
+  "width": 834,
+  "height": 90,
+  "device_scale": 1.5,
+  "source": "b30 sheet at 1.5 device pixels to the CSS pixel, the 20 px cell, each device pixel three times",
+  "note": ""
+ },
+ "20261215_B30-Wordmark-24px-At-1-5-Hard-Pixels-Display-Master.webp": {
+  "width": 993,
+  "height": 108,
+  "device_scale": 1.5,
+  "source": "b30 sheet at 1.5 device pixels to the CSS pixel, the 24 px cell, each device pixel three times",
+  "note": ""
+ },
+ "20261215_C1-Lockmark-24-And-48px-At-1-5-Hard-Pixels-Pixel-Masters.webp": {
+  "width": 912,
+  "height": 576,
+  "device_scale": 1.5,
+  "source": "b30 sheet at 1.5 device pixels to the CSS pixel, the lockmark at 24 and 48 px, each device pixel four times",
+  "note": ""
+ },
+ "20261215_C1-Lockmark-24-And-48px-At-1-5-Hard-Pixels-Smooth-Masters.webp": {
+  "width": 912,
+  "height": 576,
+  "device_scale": 1.5,
+  "source": "b30 sheet at 1.5 device pixels to the CSS pixel, the lockmark at 24 and 48 px, each device pixel four times",
+  "note": ""
+ },
+ "20261215_B30-Wordmark-16px-At-2-Hard-Pixels-Pixel-Masters-Today.webp": {
+  "width": 912,
+  "height": 96,
+  "device_scale": 2.0,
+  "source": "b30 sheet at 2 device pixels to the CSS pixel, the 16 px cell, each device pixel three times",
+  "note": ""
+ },
+ "20261215_B30-Wordmark-20px-At-2-Hard-Pixels-Pixel-Masters-Today.webp": {
+  "width": 1110,
+  "height": 120,
+  "device_scale": 2.0,
+  "source": "b30 sheet at 2 device pixels to the CSS pixel, the 20 px cell, each device pixel three times",
+  "note": ""
+ },
+ "20261215_B30-Wordmark-24px-At-2-Hard-Pixels-Pixel-Masters-Today.webp": {
+  "width": 1326,
+  "height": 144,
+  "device_scale": 2.0,
+  "source": "b30 sheet at 2 device pixels to the CSS pixel, the 24 px cell, each device pixel three times",
+  "note": ""
+ },
+ "20261215_B30-Wordmark-16px-At-2-Hard-Pixels-Pixel-Masters-Proposed.webp": {
+  "width": 912,
+  "height": 96,
+  "device_scale": 2.0,
+  "source": "b30 sheet at 2 device pixels to the CSS pixel, the 16 px cell, each device pixel three times",
+  "note": ""
+ },
+ "20261215_B30-Wordmark-20px-At-2-Hard-Pixels-Pixel-Masters-Proposed.webp": {
+  "width": 1110,
+  "height": 120,
+  "device_scale": 2.0,
+  "source": "b30 sheet at 2 device pixels to the CSS pixel, the 20 px cell, each device pixel three times",
+  "note": ""
+ },
+ "20261215_B30-Wordmark-24px-At-2-Hard-Pixels-Pixel-Masters-Proposed.webp": {
+  "width": 1326,
+  "height": 144,
+  "device_scale": 2.0,
+  "source": "b30 sheet at 2 device pixels to the CSS pixel, the 24 px cell, each device pixel three times",
+  "note": ""
+ },
+ "20261215_B30-Wordmark-16px-At-2-Hard-Pixels-Display-Master.webp": {
+  "width": 912,
+  "height": 96,
+  "device_scale": 2.0,
+  "source": "b30 sheet at 2 device pixels to the CSS pixel, the 16 px cell, each device pixel three times",
+  "note": ""
+ },
+ "20261215_B30-Wordmark-20px-At-2-Hard-Pixels-Display-Master.webp": {
+  "width": 1110,
+  "height": 120,
+  "device_scale": 2.0,
+  "source": "b30 sheet at 2 device pixels to the CSS pixel, the 20 px cell, each device pixel three times",
+  "note": ""
+ },
+ "20261215_B30-Wordmark-24px-At-2-Hard-Pixels-Display-Master.webp": {
+  "width": 1326,
+  "height": 144,
+  "device_scale": 2.0,
+  "source": "b30 sheet at 2 device pixels to the CSS pixel, the 24 px cell, each device pixel three times",
+  "note": ""
  }
 }

@@ -30,7 +30,9 @@ It writes one file, work/boards/apply-3/20261215_Apply-3-Identity-Board.html. It
 
 How a picture is shown: a capture at one device pixel to the CSS pixel stands at its own pixels with
 image-rendering: pixelated, so each of its pixels is one or a whole number of the screen's; a capture at two stands at
-half its pixels, true size, sharp on a dense screen; an enlargement stands at its own pixels.
+half its pixels, true size, sharp on a dense screen; an enlargement stands at its own pixels. No picture is ever scaled
+to its column: one wider than its column stands in a box that scrolls sideways, at every window width, and its caption
+says so.
 """
 import argparse
 import hashlib
@@ -106,15 +108,16 @@ def figure(fig):
         w, h = pw, ph
         bit = f'A capture at one device pixel to the CSS pixel, at its own pixels, {n(pw)} px wide.'
         cls = ' class="px"'
-    if w > COLW:
-        bit += ' Drawn at the column’s width here.'
+    wide = ' scrolls' if w > COLW else ''     # wider than the column at any window; the page's script marks the rest
     PICS[0] += 1
     label = fig['label']
     alt = fig.get('alt') or (fig['kind'] + '. ' + label.rstrip('.') + '.')
-    cap = f'<span class="label">{e(fig["kind"])}</span><span class="vh">. </span>' + inline(label) + stop(label) + f' <span class="note">{e(bit)}</span>'
-    return (f'<figure class="pic" style="--w:{w}px"><a class="imglink" href="img/{e(f)}" target="_blank" rel="noopener">'
+    cap = (f'<span class="label">{e(fig["kind"])}</span><span class="vh">. </span>' + inline(label) + stop(label) + f' <span class="note">{e(bit)}</span>'
+           ' <span class="note hint">Scroll the picture sideways to see all of it.</span>')
+    # a picture is never scaled: one wider than its column stands in a box that scrolls sideways, at every window width
+    return (f'<figure class="pic{wide}" style="--w:{w}px"><div class="sbox"><a class="imglink" href="img/{e(f)}" target="_blank" rel="noopener">'
             f'<img{cls} src="img/{e(f)}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{e(alt)}">'
-            f'<span class="vh"> (opens the picture alone)</span></a><figcaption>{cap}</figcaption></figure>')
+            f'<span class="vh"> (opens the picture alone)</span></a></div><figcaption>{cap}</figcaption></figure>')
 
 
 def view(v):
@@ -160,7 +163,11 @@ def sec_decide():
            f'<p class="lede">{inline(M["decide_lede"])}</p>']
     for a in asks:
         out.append(f'<div class="dcard" id="ask-{e(a["id"])}"><p class="tag">For your answer</p><h3>{inline(a["title"])}</h3>'
-                   f'<p>{inline(a["ask"])}</p><p class="rec"><strong>A yes lands.</strong> {inline(a["yes"])}</p>'
+                   f'<p>{inline(a["ask"])}</p>'
+                   + ('<ol class="opts" type="a">' + ''.join(f'<li>{inline(o)}</li>' for o in a['options']) + '</ol>' if a.get('options') else '')
+                   + (f'<p class="rec"><strong>{inline(a["pick_k"])}</strong> {inline(a["pick"])}</p>' if a.get('pick') else '')
+                   + (f'<p class="rec"><strong>A yes lands.</strong> {inline(a["yes"])}</p>' if a.get('yes') else '')
+                   + ''
                    + (f'<p class="note">{inline(a["note"])}</p>' if a.get('note') else '')
                    + f'<p class="note">Its card: <a href="#c-{e(a["card"])}">{inline(a["card_name"])}</a>.</p></div>')
     tw = M.get('twins') or {}
@@ -228,6 +235,14 @@ CSS_EXTRA = A2.CSS_EXTRA + r'''
 .dcard ul { max-width: 60rem; margin: 0 0 8px; padding-left: 1.2em }
 .dcard li { margin: 0 0 6px }
 .pic img.px { image-rendering: pixelated }
+.pic .sbox { max-width: 100%; overflow-x: auto }
+.pic .sbox .imglink { display: block; width: max-content; max-width: none }
+.pic .sbox img { max-width: none }
+.pic .hint { display: none }
+.pic.scrolls .hint { display: inline }
+.mast .wm { display: block; color: var(--ink); --amp: var(--red) }
+#decide ol.opts { max-width: 60rem; margin: 8px 0 12px; padding-left: 1.6em }
+#decide ol.opts li { margin: 0 0 8px }
 #decide table.narrow { max-width: 60rem; margin: 12px 0 }
 #decide table.narrow td, #decide table.narrow th { vertical-align: top }
 '''
@@ -244,7 +259,7 @@ def page(body):
             '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Inter+Tight:wght@700;800&display=swap">\n'
             f'<style>{css}</style>\n</head>\n<body>\n<div class="wrap">'
-            '<header class="mast"><span class="word" role="img" aria-label="Oath &amp; Action">OATH<span class="amp">&amp;</span>ACTION</span>'
+            f'<header class="mast">{wordmark_24()}'
             '<span class="kick">Edition 06, Apply 3 identity board, December 15, 2026</span>'
             '<div class="themes" role="group" aria-label="The board’s theme"><button type="button" data-t="auto" aria-pressed="true">Match my device</button>'
             '<button type="button" data-t="light" aria-pressed="false">Light</button><button type="button" data-t="dark" aria-pressed="false">Dark</button></div></header><main>'
@@ -256,7 +271,18 @@ def page(body):
             '</main><footer class="foot"><p>Built by <code>work/build/scripts/apply/apply3_identity_board_build.py</code> from '
             '<code>work/boards/apply-3/identity-manifest.json</code>. Every drawing shown as proposed is a candidate in '
             '<code>work/boards/apply-3/candidate-masters/</code>. No file under <code>work/build/assets/</code> has changed.</p></footer></div>\n'
-            f'<script>{B2.THEME_JS}</script>\n</body>\n</html>\n')
+            f'<script>{B2.THEME_JS}</script>\n<script>{SCROLL_JS}</script>\n</body>\n</html>\n')
+
+
+def wordmark_24():
+    """Today's 24 px wordmark master, inline, for the board's own masthead (the creative director's S1)."""
+    s = (ROOT / 'work/build/assets/identity/wordmark/20261028_Wordmark-24px-Master.svg').read_text()
+    s = re.sub(r'<title>[\s\S]*?</title>', '', s)
+    return s.replace('<svg', '<svg class="wm" role="img" aria-label="Oath &amp; Action" focusable="false" width="221" height="24"', 1)
+
+
+SCROLL_JS = ("(function(){function m(){document.querySelectorAll('.pic').forEach(function(p){var b=p.querySelector('.sbox');"
+             "if(b){p.classList.toggle('scrolls',b.scrollWidth>b.clientWidth+1)}})}m();addEventListener('resize',m);addEventListener('load',m)})();")
 
 
 def words():

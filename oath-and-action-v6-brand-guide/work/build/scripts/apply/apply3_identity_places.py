@@ -152,8 +152,7 @@ def cut():
         d = ImageChops.difference(a, b).getbbox()
         M["B30 avatar tile"] = {"export": av, "box_of_changed_pixels": list(d) if d else None}
         for im, side in ((a, "Today"), (b, "Built")):
-            name = save(im, f"B30-Avatar-Tile-1080-{side}", 1, f"{av}, {'the starting commit' if side == 'Today' else 'the working tree'}")
-            shots[name]["reduce"] = 2
+            save(im, f"B30-Avatar-Tile-1080-{side}", 1, f"{av}, {'the starting commit' if side == 'Today' else 'the working tree'}")
     names = {}
     for f in sorted(CAP.glob("home-*-names.json")):
         names[f.stem.replace("-names", "")] = json.loads(f.read_text())

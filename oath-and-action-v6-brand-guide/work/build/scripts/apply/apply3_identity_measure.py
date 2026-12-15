@@ -361,7 +361,10 @@ def b35():
                 save(big(sm, 7), f"B35-Two-Fits-And-Search-24px-1x-Hard-Pixels-{word}", 1, f"b35-small-np-{side} at 1x, each pixel seven times")
                 rb = cap("b35", f"b35-rb-{side}", 1)
                 save(rb, f"B35-Pillar-Icons-48px-Red-Black-1x-{word}", 1, f"b35-rb-{side}", "the Red-Black edition at 48 px")
-                save(big(rb, 6), f"B35-Pillar-Icons-48px-Red-Black-1x-Hard-Pixels-{word}", 1, f"b35-rb-{side} at 1x, each pixel six times")
+                rbs = Image.new("RGB", (4 * 48 + 3 * 8, 48), NP)      # the four icons 8 px apart, so six times fits the column
+                for i in range(4):
+                    rbs.paste(cell(rb, C[f"b35-rb-{side}"][i], 1), (i * 56, 0))
+                save(big(rbs, 6), f"B35-Pillar-Icons-48px-Red-Black-1x-Hard-Pixels-{word}", 1, f"b35-rb-{side} at 1x, the four icons, each pixel six times")
     # the 41 at 2x: ground regions closed in each drawing, line as filed and at 4.3 units
     for side in ("o", "p"):
         im = cap("b35", f"b35-41-np-{side}", 2)

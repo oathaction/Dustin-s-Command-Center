@@ -13,6 +13,7 @@ The text I quote: W3C, WCAG 2.2 (https://www.w3.org/TR/WCAG22/) and its Understa
 - R4 to R14 written: the reader's strip (EP), print (EP and ED), identity (IDN, EI, EV), 21:11 UTC.
 - Rulings done for this turn. I wait for the main session to resume me for the check of the built work. Two questions for the main session are under "Requests", 21:11 UTC.
 - Second turn, the check of stage 1 as built, started 22:46 UTC, on `S/look1/guide.html` (the strict build of 22:45 UTC) and the exports in `work/build/exports/phase-4/`. "The check, stage 1" lands under its own heading after "Rulings".
+- **The check, stage 1, is written, 23:25 UTC: three Musts, all EP's, on the reading PDFs (M1 the explainer's and poster's first labels in capitals with no `/ActualText`; M2 the cover title's `/ActualText` loses its question mark; M3 the letter's inside address joins its lines). Five Shoulds (EP four, EV one). R1 to R4, R10 and R12 pass; R5 to R9 pass apart from the Musts; axe finds no real violation on the 41 changed plates.**
 
 ## Rulings
 
@@ -190,9 +191,9 @@ Read on the guide's page `S/look1/guide.html` (the strict build of 22:45 UTC), t
 
 **2. R2, the spoken docket number (DR-487): passes against 1.2.5 at the end frame, and against 1.2.3.** As built: both cue lists end on "Go to Regulations.gov, docket USBC-2026-0760." as one cue of two lines (59.5 or 59.6 to 65.5 s), the number unbroken on its line, then the tagline to 69.0 s. That is the same in the two `.srt` and the two `.vtt` files. The step, the place line with the number, and the tagline are each spoken while the end frame shows (from 0:56 to the end), so every fact the end frame prints reaches the soundtrack. That meets 1.2.5 at the end frame by W3C's own note: "if all of the important information in the video track is already conveyed in the audio track, no additional audio description is necessary." Rule 23.12 as built: "Say every word on the frame aloud while it shows, a docket number included", and its Spoken row says how: "each letter by its name, the year as a year and every other figure one at a time, with a pause at each hyphen". That is the main session's form of 21:14 UTC. The kit counts the said number as 10 words (`check-dimensions.py` line 299). The build measured 183 spoken words in 69 s, 159.1 a minute, under Rule 16.11's 160. The transcript (1.2.3) prints the 0:56 words with the number, drops the place line from "On screen at 0:56" (now only the upright frame's wordmark), and keeps the step paragraph with the docket. The video is not made, so no voice has read it; the 0:03 name plate stays register row AL3-1.
 
-**3. R3, the shell's reset (DR-490, A2-EA-7): passes on Engineer I's proof; my repeat is below.** Engineer I's notes give all four items R3 asked for, with figures: codeMatch 29 sets and 58 stages, 0 bad, at four widths before and after, with no stage's result changed; the 40 pseudo-elements read 34 `content-box` and 6 `border-box` in both places after, with 4 stages that differed before in `box-sizing` and the height that follows from it; the plant flagged under the old rule and passing under the new; 58 of 58 code frames byte for byte the same. The rule is on the built page in R3's form. My repeat of item 2, live side only: ⟦see below⟧.
+**3. R3, the shell's reset (DR-490, A2-EA-7): passes on Engineer I's proof; my repeat is below.** Engineer I's notes give all four items R3 asked for, with figures: codeMatch 29 sets and 58 stages, 0 bad, at four widths before and after, with no stage's result changed; the 40 pseudo-elements read 34 `content-box` and 6 `border-box` in both places after, with 4 stages that differed before in `box-sizing` and the height that follows from it; the plant flagged under the old rule and passing under the new; 58 of 58 code frames byte for byte the same. The rule is on the built page in R3's form. My repeat of item 2, live side only, on the built page at 1440 px: 29 code sets; 40 pseudo-elements with content in the live stages, 34 `content-box` and 6 `border-box`. That is Engineer I's count.
 
-**4. R4, the reader's strip (AL2-2): ⟦see below⟧.** As built: `.rp-pacing{color:var(--oa-color-text-primary)}`, and `.rp-pc-n` and `.rp-pc-cur` take `fill:currentColor`.
+**4. R4, the reader's strip (AL2-2): passes.** As built: `.rp-pacing{color:var(--oa-color-text-primary)}`, and `.rp-pc-n` and `.rp-pc-cur` take `fill:currentColor`. On the guide's page (A44's pacing plate, the only strip the page draws; the reader's code stages draw none): on its Newsprint stage the numbers and the bar compute to rgb(18, 18, 18), Charcoal, 13.29 to 1. With the strip's art set dark by script, as AL2-2 was found, the ground computes to rgb(18, 18, 18) and the numbers and the bar to rgb(220, 217, 210), Newsprint, 13.29 to 1, where the start gave 1 to 1. The 13 px numbers clear 4.5 to 1 (1.4.3), and the 3 px bar clears 3 to 1 (1.4.11). Engineer P measured the same figures at 1440 and 390 px (its Tested list). No pacing picture is among the exports, so no picture compare applies; the plate's light ink is the same Charcoal as before.
 
 **5. R5 to R9, the reading PDFs (`pdf_tags.py --report` on each file, exit 0, and my tree walker):**
 - *The brief's cover label (R5):* one `/P` after the `/H1`, reading "Illustrative: we invented everything in this brief, from the town to its figures, to show how a brief works." in its own case. It passes R5's order and case, with S1's join to the kicker. The `/H1`'s `/ActualText` drops the question mark (M2).
@@ -210,7 +211,9 @@ Read on the guide's page `S/look1/guide.html` (the strict build of 22:45 UTC), t
 
 **7. R12 and FE2-16, Rule 08.2's row: passes.** As built: "Never a control: The lockmark is never a link, a button or a menu icon. Many apps use nine dots for a menu, so give the lockmark no pointer and no hover state, and draw no control near it with dots". No lockmark stands inside a link or a button, or carries a `tabindex`, on any of the twelve HTML exports (a parser over each file).
 
-**8. axe on the changed plates: ⟦see below⟧.** 41 plates in chapters 03, 04, 10, 12, 23, 24 and 25 differ from the start's page (a compare of each plate's markup between `S/build0/guide.html` and `S/look1/guide.html`). Chapters 08 and 18 changed in rule text alone, with no plate.
+**8. axe on the changed plates: passes, with one false finding set aside.** 41 plates in chapters 03, 04, 10, 12, 23, 24 and 25 differ from the start's page (a compare of each plate's markup between `S/build0/guide.html` and `S/look1/guide.html`). Chapters 08 and 18 changed in rule text alone, with no plate. A whole-page axe run on all 41 at once did not finish in 25 minutes on the 15.6 MB page. So I kept only the 41 plates in the page (`axe2.cjs`) and ran axe 4 on each plate's figure, at 1440 and 390 px. The `region` rule was off, since the page's landmarks were gone (`axe2.out`). Result: 0 violations on 40 plates at both widths. On `s-12-watermark-correct`, axe reported one `color-contrast` failure, 1.83 to 1 for the word "Track" (#a3a19c) against Newsprint. That reading is my method's fault: on the whole page the word stands on the plate's Charcoal block, 7.26 to 1, and axe run on that figure in the whole page found no violation. Moving the plates out of their sections made axe read the wrong ground. axe left some `color-contrast` nodes as "incomplete" (text over a picture or a gradient it cannot read): on `s-12-pattern-correct`, both watermark plates, `s-23-11-correct`, `s-23-15-correct`, `s-24-2-correct`, `-6-`, `-9-`, `-11-`, `-12-` and `s-24-opener`. I did not measure those by pixels. Not reached: the plates in both themes (the guide's page forces light, DR-204, so a dark reading would need each code stage alone), and the guide's rule text and tables around the plates.
+
+**My own conduct.** One browser run (`reader.cjs`, about 22:50 UTC) started in the same call as a gate read that said "WAIT: 2 browsers open". It ran three short page loads and closed. Every later run waited for "OK to open one" in its own call.
 
 ## Requests
 
@@ -238,13 +241,21 @@ Read on the guide's page `S/look1/guide.html` (the strict build of 22:45 UTC), t
 - Contrast ratios computed from `tokens.css`'s palette: Charcoal and Newsprint, Charcoal and White, White and Prussian, Pillar Red on Newsprint, White and Charcoal.
 - W3C's wording for 1.2.5, the audio description definition and its notes, 1.3.1, 1.3.2, 1.4.3 with its Note 5 and the logotype exception, and 1.4.11, fetched today.
 
+- The check (22:46 to 23:25 UTC): the footer's tree on three pages, 1440 and 390 px, light and dark, and a copy of a head (`S/a3/AL/chk/foot.cjs`); the four caption files, the transcript and Rule 23.12 as built; the shell's rule on the built page and its live pseudo-elements; the strip's computed fills on both grounds; `pdf_tags.py --report` on the five reading PDFs, and the tag tree of A44's pages 1, 9, 13 and 19, A45's, A48's and A49's page 1 and the whole deck, against the start's files for the labels; the `.pptx` by `python-pptx`; the reader's text of pages 10, 13 and 19 at 1440 and 390 px, with the `ol`'s indent; the apostrophe spans' places on the guide's page; Rule 08.2's row; a parser for lockmarks inside controls on the twelve HTML exports; axe on the 41 changed plates at 1440 and 390 px.
+
 ## Not tested
 
 - Any screen reader. Every reading here is Chromium's accessibility tree.
 - Firefox and Safari: I did not measure what their trees give for R1's form or for today's capitals.
-- What copy and paste gives from the footer's heads in R1's form (it may carry both copies of the words).
-- Any change in the real renderers or the built guide: this turn wrote rulings only.
+- In the rulings turn: what copy and paste gives from the footer's heads (measured in the check: both copies, S5), and any change in the real renderers or the built guide.
 - Regulations.gov's search with the docket number typed without hyphens (RL's F1).
-- `codeMatch` itself: I read its code and ran no part of it.
+- `codeMatch` itself: I read its code and Engineer I's results, and repeated only the live side of R3's item 2.
 - The `.pptx` reading order in PowerPoint or any screen reader.
 - Forced colors and the light contrast theme on any candidate master: none existed when I wrote R14.
+- The check: any screen reader on the reading PDFs. The tag trees are read by my walker and `pdf_tags.py`; I did not open them in Acrobat or any reader, so how a reader speaks a joined run ("RecordIllustrative") is inferred from the tags.
+- The check: veraPDF. I relied on Engineer P's runs and ran none.
+- The check: `apply_export_compare.py`. I relied on Engineers V's and P's compares.
+- The check: axe's "incomplete" contrast nodes, the plates in the dark theme, and the guide's rule text around the plates (item 8).
+- The check: the reader's pages at 360 px and 200 percent text, and the footer on the pages I did not open (seven of ten; Engineer V read all ten).
+- The check: the video. It is not made, and no voice has read the number.
+- The check: forced colors on the built footer and the strip.

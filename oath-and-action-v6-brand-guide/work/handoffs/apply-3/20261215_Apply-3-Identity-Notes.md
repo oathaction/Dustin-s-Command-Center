@@ -16,6 +16,7 @@ The locked identity stays in force. I write nothing under `work/build/assets/`. 
 - 22:25 UTC: the main session's second and third messages read: two more asks by name (T1, T5), then the poster's photograph form (its slot is in the manifest), Engineer I's contract C3 for the line weight, the one switch for the marks, and today's pictures from the starting commit.
 - 22:43 UTC: **the identity board is built and its own check passes:** `work/boards/apply-3/20261215_Apply-3-Identity-Board.html`, 145 pictures, axe 0 at 1440, 390 and 360 px in both themes, no sideways scroll, 13 links, none broken. Two labeled gaps stand in it, both the poster's pictures, which Engineer P's build supplies. The reply line's slot is marked. `identity-manifest.json: done, the main session's now for "reply_line", 22:43 UTC`. The editor and the creative director can read it.
 - **Where I stopped.** Everything on my list is drawn, proved and on the board but these, each under "Not tested" or "Requests": the guide's own plates for chapter 09 with the fits in the sprite; the opener's phone form for C6; the light contrast theme on a candidate.
+- 23:11 UTC: resumed for the board's one fix turn, on the creative director's review (M2 to M10, S1, S3 to S6, S9, S10) and the main session's rulings from 22:50 to 23:11 UTC.
 
 ## Specs
 
@@ -145,7 +146,7 @@ Boxes, capitals and ranges do not change: 152 by 16 px with 14 px capitals, 221 
 | `scripts/phase-2/guide_build.py` | 81, 82 | `WORDMARK_24`, `WORDMARK_16`, the shell's masthead |
 | `scripts/phase-2/guide_editor_common.py`, `stage_a_systems_ch05.py`, `stage_a_systems_ch06.py`, `stage_a_identity_s03.py` 69, 319, 551, 557, `stage_a_identity_s08.py` 195 | | Each names a small wordmark master or the masthead master by file. Chapters 05 and 06 rebuild through the systems chain, which nobody runs before stage 3: until then their plates hold today's inlined drawing |
 | `app-kit/renderers/web-page.mjs`, `substack.mjs` 24 | | `WM24` |
-| `app-kit/renderers/email.mjs` 21, 222, 277; `web-site.mjs` 28 | | `L3M` and `L3`, the masthead master |
+| `app-kit/renderers/web-site.mjs` 28 | | `L3`, the masthead master. (`email.mjs` 21 reads `L3M` today and moves to L3's print lockup with C1, by the ruling of 23:11 UTC) |
 | `scripts/phase-4/phase4_ch20_build.py`, `phase4_ch21_build.py`, `phase4_ch22_build.py` | | Plates that name the 24 px master |
 | `assets/identity/20261028_Identity-Minimum-Sizes.json` | | Its S1 and L3 rows |
 
@@ -226,11 +227,56 @@ No asset. The floor is by type style: in the title and section styles on Newspri
 - In a masthead that carries the dense drawing (B30), hide it from 48em, where L3 stands. My first mock left it shown and the home link held two displayed drawings at 1440 px on a 2x screen. With the rule in, the count is 1 at every width and density, and in print. At 360 px the dense drawing stands 16 px tall.
 - At 48em and wider on a denser screen, L3's dense form is its print lockup at 48 px tall, 276.4 px wide, where the masthead master is 282 px.
 
+### What the rulings of 22:25 to 23:11 UTC changed in this list
+
+- **Writers.** By the main session's rulings Engineer I writes, in stage 2 alone: `stage_c_identity_ch17.py` with chapter 17's plates (C1, C2, C4); `p2_marks.py`, for the one word IMPACT (C5); `chart-kit/forms/social-data-card.js`, the chart card's sign-off (C1); `guide/code/c-18-masthead.html` and `.css` with their keys in `stage_c_ch18_build.py` (C2, B30); `stage_b_identity_ch01.py` and `stage_a_identity_s1.py` (chapter 01's pillars figure for B35; the minimum sizes record); and `stage_a_identity_proofs.py` for the avatar plate `s-proofs-avatar`, which draws B as Rule 04.7 sets it and reads ampersand B's display master (C4). Engineer V holds the kit's renderers and waits for Engineer I's line that the code set is stable.
+- **The lockmark takes the marks' one switch.** A pixel master draws only where a CSS pixel is one device pixel; every other screen draws the smooth master for the size. I captured the lockmark at 24 and 48 px at 1.25 and 1.5, pixel master beside smooth, and both hold (C1's card).
+- **A picture made at twice size counts as a denser screen (the creative director's S6, ruled 23:11 UTC).** The email's masthead picture, 282 by 48 px made as 564 by 96, takes L3's print lockup: `email.mjs` 21, 222 and 277 read the new `20261215_L3-Horizontal-Print-Master.svg` at 48 px tall, 276.4 px wide, left in the same 282 px box, where they read `L3M` today. So the email no longer draws the 24 px wordmark master, and C2 does not reach it. The same holds for the email footer's lockmark (the smooth small master) and for a slide's pictures.
+- **The wordmark at 16 px tall between 1x and 2x is Dustin's choice (B30 on the board).** Option a: at 16 to 19 px tall the 16 px master also serves screens under 2x and the display master takes over from 2x; from 20 px tall the display master serves every screen over 1x. Option b: one switch at 1x at every size. In markup, option a needs the masthead's narrow form to switch its dense drawing at `(min-resolution: 2dppx)` and its wide form at "not 1x"; option b needs the one switch. The editor's J34 and J35 give the clause for Rules 03.4, 04.1 and 03.6. J34's form (a) says "from 16 to 23 px tall"; the main session ruled the board says 16 to 19, the wordmark's own range, so that row wants the editor's eye.
+- **The line weight from 2x** follows Engineer I's contract C3, as written above under B35: `Sprites.symbol` writes the stroke through `--oa-icon-line`, and the shell's one 2x rule sets it.
+- **Rule 04.3's failure plate (C6).** On a yes, `s-04-3-failure` sets its headline in the section style, where B keeps its red, so the plate still teaches its one fault (`_act_card` in `stage_a_identity_s04.py`, line 286).
+- **No kit card changes under C6.** Each card that sets a hinge headline sets it at 110 px (`social-post.mjs`, `social.mjs`, `document.mjs`) or 80 px (`share-image.mjs`), in the title style.
+
+### Which approved exports each master reaches, from the kit plates' own inputs
+
+Read from `work/build/app-kit/plates/a*.json`, key `inputs`, at 23:11 UTC.
+
+| Master | Applications whose plates read it |
+|---|---|
+| `Lockmark-48px-Master-Outline` (the 96 px sign-off, and 48 px in a picture made at twice size) | A09, A22, A23, A25 to A28, A30 to A37, A39 to A41, A43, A47, A49 |
+| `Lockmark-24px-Master-Outline` | A04 to A08, A11 to A20, A29, A44, A45, A46, A50 |
+| `Lockmark-Display-Master` | A44, A50 |
+| `L3-Horizontal-Print-Master` | A25, A28, A44, A48, and A29 after the ruling on the email's masthead |
+| `L3-Horizontal-Master`, the masthead | A04 to A08, A11 to A20, A29 (until that ruling lands), A50 |
+| `Wordmark-24px-Master` | A23, A26, A28 |
+| `Wordmark-Display-Master` | A09, A22, A23, A25 to A28, A30 to A41, A43 to A47, A49 |
+| `Amp-B-Display-Master` | A09, A10, A22, A23, A25 to A28, A30 to A37, A39 to A41, A44, A48 |
+| `L8-Monogram-Master` | A21, A38 |
+
+No kit plate reads the 16 px wordmark master, a small S1 master, the badge or the hinge diagram. C4 reaches 28 applications in all.
+
+### Names for a screen reader, for the seven lockup files (the creative director's S5, for the accessibility lead to read)
+
+Each file holds its words as outlines, so a page that places one gives it a name, as today's plates do.
+
+| File | Name |
+|---|---|
+| L4 | "Oath & Action. A country that answers to its people." |
+| L5 | "Oath & Action. A country that answers to its people." |
+| L6 | "Oath & Action. A country that answers to its people." |
+| L7, Explain | "Oath & Action, Explain" |
+| L7, Track | "Oath & Action, Track" |
+| L7, Connect | "Oath & Action, Connect" |
+| L7, Act | "Oath & Action, Act" |
+
+Today's plates name them at greater length for a reader of the guide ("Oath & Action, L4: monogram and tagline, A country that answers to its people."); the names above are for a page that uses the lockup as its own mark.
+
 ### For the masthead and footer rows (the editor's J10)
 
 | Place | On a 1x screen | On every other screen | In print |
 |---|---|---|---|
 | Masthead, from 48em | L3's masthead master, 282 by 48 px: the 24 px wordmark and the 48 px lockmark inside it | L3's print lockup at 48 px tall: the display wordmark and the smooth display lockmark | L3's print lockup |
+| The email's masthead picture, made at twice size | | L3's print lockup at 48 px tall, 276.4 px wide | |
 | Page header, 24 px | The 24 px master | The smooth small master | The smooth small master, from 0.25 in |
 | Footer, 24 px | The 24 px master | The smooth small master | The smooth small master |
 | Chart footer, 16 px | The 16 px master | The 16 px master | FE2-02 starts print at 0.25 in with the smooth small master; no print drawing under that size is proposed |
