@@ -1,5 +1,7 @@
 """Chat 15, data lead: writes the worked example's one data file (DV15-5, DV15a-10), the EAC's 50 rows, the six counts
 derived from them (DV15a-11, DV15a-15) and the explainer's invented bill actions (DV15a-14) into work/build/data/.
+Apply 3 (FE4-10, FE4-01, FE8-04): the worked example gains one row, the hours Maria T. is paid for in a month, and the
+timeline's `short` words become the six list lines page 13 sets under its axis.
 
 Run from the project folder:  python3 -I <this> <path to Primary_Types_and_Laws_by_State.xlsx>
 """
@@ -28,10 +30,10 @@ def write_meta(name, meta):
 RB = 'illustrative-research-brief-01'
 RB_COLS = {
     'id': ('id', 'the row’s key, unique in the file'),
-    'part': ('category', 'the chart or page part the row feeds: rail, allocation, route_earlier, route_now, routes, household, timeline, day, hours, day_week or meeting'),
+    'part': ('category', 'the chart or page part the row feeds: rail, allocation, route_earlier, route_now, routes, household, timeline, day, hours, day_week, meeting or work'),
     'key': ('integer', 'the row’s order within its part; in part hours, the hour it starts on a 24-hour clock'),
     'name': ('text', 'the row’s printed name: a use of the budget, a step, a route or a line of the household’s period'),
-    'value': ('integer', 'the row’s count: units of the service’s 100, units of the household’s 100, a route’s recorded steps, hours in a block of the day or a week, or a speaker’s minutes at the meeting'),
+    'value': ('integer', 'the row’s count: units of the service’s 100, units of the household’s 100, a route’s recorded steps, hours in a block of the day or a week, a speaker’s minutes at the meeting, or the hours of paid work in the household’s month'),
     'figure': ('text', 'the summary rail’s figure as printed (part rail only)'),
     'caption': ('text', 'the summary rail’s caption as printed (part rail only)'),
     'path': ('category', 'main for a step on the route (parts route_now and route_earlier)'),
@@ -153,6 +155,17 @@ assert shared_hours == 0
 # the meeting (page 16; the editor's words, invented): each speaker's time at public comment
 rows.append(dict(id='week-shared-hours', part='day_week', key=3, name='Hours a week when the service is open and the household is free', value=5 * shared_hours))
 rows.append(dict(id='meeting-speaker-minutes', part='meeting', key=1, name='Minutes each speaker has at public comment on November 10, 2026', value=3))
+# her paid hours (Apply 3, FE4-10; invented, set by the data visualization lead): Maria T. is paid by the hour, and her pay
+# is her household's whole income of 100 units, so the file can say what unpaid time off costs in the household's own units.
+# The cost is computed here and in the data check and is never stored: one paid hour brings in income / PAID_HOURS units,
+# and the two hours of a visit cost VISIT_HOURS times that. The row sits in a part of its own, so no chart's `where` reads it
+PAID_HOURS = 200
+VISIT_HOURS = 2   # page 7's "two hours" (the editor's words; the data check reads the page's own number)
+unit_per_hour = income / PAID_HOURS
+visit_cost = VISIT_HOURS * unit_per_hour
+assert visit_cost == 1 and visit_cost == int(visit_cost) and visit_cost <= left, visit_cost
+rows.append(dict(id='work-paid-hours', part='work', key=1,
+                 name='Hours a month Maria T. is paid for, by the hour; her pay is her household’s 100 units', value=PAID_HOURS))
 
 write_csv(RB, list(RB_COLS), rows)
 
@@ -179,14 +192,17 @@ write_meta(RB, {
     'url': [],
     'observation_period': 'One invented fiscal year, fiscal 2026, January to December 2026; one invented month for the household; invented dates from December 9, 2025 to January 12, 2027; one invented weekday',
     'geography': 'An invented town, unnamed',
-    'universe_or_base': 'One public service’s budget of 100 units; the town clerk’s public comment procedure; one invented household; the dated steps of one decision; one weekday’s hours',
-    'unit': 'units: each one percent of the service’s 100 (allocation) or of the household’s 100 (household); steps for the routes',
+    'universe_or_base': 'One public service’s budget of 100 units; the town clerk’s public comment procedure; one invented household; the dated steps of one decision; one weekday’s hours; the hours one resident is paid for in a month',
+    'unit': 'units: each one percent of the service’s 100 (allocation) or of the household’s 100 (household); steps for the routes; hours for the day and for her paid work',
     'date_retrieved': '2026-12-05',
-    'vintage': 'Invented December 1, 2026 (chat 15a’s words) and written to this file December 5, 2026',
+    'vintage': 'Invented December 1, 2026 (chat 15a’s words) and written to this file December 5, 2026; the row for her paid hours invented and added December 15, 2026',
     'qualification': 'Every value is invented to show how a research brief reads; no real town, service, procedure or household is shown. '
                      'The parts agree by construction: the allocation’s three uses sum to its total of 100, the household’s housing, other costs and what is left sum to its income of 100, '
                      'the route now has four recorded steps and the earlier route five, one of them never held, the summary rail’s four figures equal the parts they name, '
-                     'and in the invented weekday the service’s open hours (9 a.m. to 5 p.m., 40 hours over five weekdays, which the 40 units for public hours buy) and the household’s free hours (7 to 9 p.m.) share no block. Dates after October 26, 2026, the brief’s own date, are scheduled, not done',
+                     'and in the invented weekday the service’s open hours (9 a.m. to 5 p.m., 40 hours over five weekdays, which the 40 units for public hours buy) and the household’s free hours (7 to 9 p.m.) share no block. '
+                     f'Maria T. is paid by the hour for {PAID_HOURS} hours in the month, and her pay is her household’s whole income of {income} units, '
+                     f'so two hours of unpaid time off cost {VISIT_HOURS} times {income} divided by {PAID_HOURS}, which is {int(visit_cost)} of the {left} units left after the bills. '
+                     'Dates after October 26, 2026, the brief’s own date, are scheduled, not done',
     'columns': {c: {'type': t, 'description': d} for c, (t, d) in RB_COLS.items()},
     'printed_source_line': RB_LINE,
     'source_line_variants': {k: EDITOR_LINES.get(k, v) if (k != 'timeline' or ('2025' in EDITOR_LINES.get(k, '') and '2027' in EDITOR_LINES.get(k, ''))) else v for k, v in {
@@ -205,6 +221,7 @@ write_meta(RB, {
         'Written by chat 15’s data lead (make_data.py in the data lead’s scratch), from chat 15a’s words (20261201_Chapter-24-25-Words.md, R03, R06 to R09) and DV15a-10',
         'Every report chart reads this file with where: {"part": ...}; specs S99 to S105, and the 20-page edition’s added charts',
         'The source line variants are the editor’s words for each page’s source line (R03.22, R06.23, R07.15, R08.26), each naming an invented record; the household has none of its own',
+        'Apply 3 (FE4-10): the row work-paid-hours, in a part of its own that no chart reads. The data visualization lead set the figure; the cost of two hours is computed by the script and the data check and is not stored as a row. Her work schedule, October 2026, the record page 7’s source line names, is the invented record it comes from',
     ],
 })
 
