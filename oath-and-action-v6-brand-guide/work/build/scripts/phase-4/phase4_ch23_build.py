@@ -1628,10 +1628,11 @@ R['23.12'] = {
                  # Apply 1, FE13-04 (DR-379): the same line stands in Rule 22.5
                  'Find a dated step in the Federal Register’s list of documents open for comment, and check its closing '
                  'date on the day the piece goes out.'],
-    'correct_caption': ('The wide end frame: the step with its date and the tagline, each word spoken, and the right part '
+    # Apply 3 (DR-487; the editor's twin T3, made on the main session's ruling): the caption and the alt name the place line
+    'correct_caption': ('The wide end frame: the step with its date, the place to take it and the tagline, each word spoken, and the right part '
                         'left to YouTube’s end screen.' + ' The video is not yet made, so its script is Illustrative.'),
     'correct_alt': ('A wide end frame on Newsprint: L8 at the top right, the step Comment on the ' + STEP['survey']
-                    + ' by ' + STEP['closes'] + '. in large type at the left, the tagline ' + TAGLINE + ' under it, '
+                    + ' by ' + STEP['closes'] + '. in large type at the left, the place to take it and the tagline ' + TAGLINE + ' under it, '
                     'captions on a Charcoal band at the foot, and the right part empty.'),
     'failure_caption': ('<strong>Fails Rule 23.12.</strong> The step sits in the right part, where a video from YouTube’s '
                         'end screen covers its date.'),

@@ -982,11 +982,11 @@ R['16.13'] = {
     'failure_caption': '<strong>Fails Rule 16.13.</strong> The player failed to load and the page offers nothing in its '
                        'place, so a reader gets no finding, no transcript and no link.',
     'correct_alt': 'A video card: a Newsprint poster with a Charcoal band at its foot, the question Which age groups '
-                   'reported voting in 2024? and L8 at its corner; under it the title, the length 1:05, a one-sentence finding, a Play button and the links '
+                   'reported voting in 2024? and L8 at its corner; under it the title, the length 1:09, a one-sentence finding, a Play button and the links '
                    'Read the transcript and Watch on YouTube.',
     'failure_alt': 'An empty dark box at video size with the words Video unavailable in small gray type, and nothing else.',
     'title_text': 'Which age groups reported voting in 2024?',
-    'length': '1:05',
+    'length': '1:09',
     'summary': 'Citizens 18 to 24 reported voting at 47.7 percent in 2024, down 3.7 points from 2020, in the Census Bureau’s survey.',
     'play': 'Play',
     'links': ('Read the transcript', 'Watch on YouTube'),
