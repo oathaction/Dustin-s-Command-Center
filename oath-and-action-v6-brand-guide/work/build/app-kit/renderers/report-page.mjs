@@ -2096,7 +2096,7 @@ print(json.dumps({'newsprint': round(c['newsprint'] * 100, 1), 'charcoal': round
       // B27: the lapped sheets' grounds; and a light rule under 1 pt on a dark ground (the foot rule of a Charcoal page)
       // prints 1 pt wide, centred on its own line, in the ground's rule ink
       page_css: `@page{size:8.75in 11.25in;margin:0}.rp-sheet{position:relative;width:840px;height:1080px;overflow:hidden;break-after:page}.rp-sheet:last-child{break-after:auto}.rp-sheet>.rp{position:absolute;left:12px;top:12px}`
-        + `.rp-lapground{position:absolute;top:0;bottom:0;display:block}.rp-sheet-lap>.rp{background:transparent}.rp-sheet .rp-dark .rp-foot-rule{transform:scaleY(${r3(1 / 0.75)})}`,
+        + `.rp-lapground{position:absolute;top:0;bottom:0;display:block}.rp-sheet-lap>.rp.rp-dark{background:transparent !important}.rp-sheet .rp-dark .rp-foot-rule{height:1pt !important;margin-top:-0.125pt}`,
       body: sheets }));
     const src = path.join(dir, 'press-src.pdf');
     const p = await browser.newPage({ viewport: { width: 840, height: 1080 } });

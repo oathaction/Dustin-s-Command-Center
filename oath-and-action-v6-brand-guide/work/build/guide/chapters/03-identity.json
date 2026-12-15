@@ -269,7 +269,7 @@
     "19",
     "27"
    ],
-   "builders": "Read the height you will draw, then pick the master whose range holds it. For the wordmark, the 16 px master runs from 16 to 19 px tall, the 24 px master from 20 to 39 px and the display master from 40 px. For ampersand B, the 16 px master runs from 16 to 23 px, the 24 px master from 24 to 47 px and the display master from 48 px (Rule 04.1). The lockmark’s 16 and 24 px masters take B’s ranges. Its 48 px master serves 48 px, and exactly twice that, 96 px, in a social card’s sign-off; its display master serves every other size from 49 px (Rule 08.1). S1’s masters follow its capitals: the 16 px master for capitals 14 to 17 px, the 24 px master for 18 to 36 px and the display master from 37 px. The badge starts at 48 px, from its display master. In print, set the width in inches from the table."
+   "builders": "Read the height you will draw, then pick the master whose range holds it. For the wordmark on a 1x screen, the 16 px master runs from 16 to 19 px tall, the 24 px master from 20 to 39 px and the display master from 40 px. For ampersand B on a 1x screen, the 16 px master runs from 16 to 23 px, the 24 px master from 24 to 47 px and the display master from 48 px (Rule 04.1). The lockmark’s 16 and 24 px masters take B’s ranges. Its 48 px master serves 48 px, and exactly twice that, 96 px, in a social card’s sign-off; its display master serves every other size from 49 px (Rule 08.1). S1’s masters follow its capitals: the 16 px master for capitals 14 to 17 px, the 24 px master for 18 to 36 px and the display master from 37 px. The badge starts at 48 px, from its display master. In print, set the width in inches from the table."
   },
   {
    "id": "03.5",

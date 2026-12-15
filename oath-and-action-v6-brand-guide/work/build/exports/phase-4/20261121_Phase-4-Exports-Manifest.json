@@ -1,5 +1,5 @@
 {
- "written": "2026-12-15T21:57:03.344Z",
+ "written": "2026-12-15T22:09:17.349Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "specs": "work/research/20261121_Platform-Specifications.json",
  "files": [
@@ -3639,7 +3639,7 @@
    "platform": "print.office_pdf",
    "format": "pdf",
    "tagged": true,
-   "title": "Research brief 01: The decision behind the service",
+   "title": "Research brief 01: Who sets the hours?",
    "pages": 20,
    "size": "612 by 792 pt a page, the trim",
    "note": "the reading file: single Letter pages at trim, tagged, aiming at PDF/UA-1 (AL15a-8); also the office file"

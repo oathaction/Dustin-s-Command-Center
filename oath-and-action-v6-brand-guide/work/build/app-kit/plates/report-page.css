@@ -32,6 +32,7 @@
 .rp-grp{position:absolute;left:0;top:0;width:100%;height:100%}
 .rp-lock{position:absolute;width:18pt;height:18pt;color:var(--oa-color-text-primary-on-newsprint);--link:var(--oa-color-palette-stone);--lever:var(--oa-color-identity-signature-on-newsprint)}
 .rp-glue{white-space:nowrap}
+.rp-meaning{font-weight:400;letter-spacing:0;text-transform:none}
 .rp-chip{display:inline-block;box-sizing:content-box;margin-left:6pt;padding:2pt 4.5pt 1pt;border:0.75pt solid var(--oa-color-border-strong-on-newsprint);font-family:var(--oa-type-label-font-family);font-style:normal;font-weight:700;font-size:10pt;line-height:7.25pt;letter-spacing:0.06em;text-transform:uppercase;color:var(--oa-color-text-primary-on-newsprint);vertical-align:baseline;white-space:nowrap}
 .rp-dark .rp-chip{border-width:1pt;padding:1.75pt 4.25pt 0.75pt;border-color:var(--oa-color-text-primary-on-charcoal);color:var(--oa-color-text-primary-on-charcoal)}
 .rp-prussian .rp-chip{border-color:var(--oa-color-palette-white);color:var(--oa-color-palette-white)}
@@ -46,13 +47,14 @@
 .rp-foot{display:flex;align-items:baseline;gap:12pt;white-space:nowrap}
 .rp-foot-r{justify-content:flex-end}
 .rp-folio{font-weight:600;font-variant-numeric:tabular-nums}
-.rp-dark .rp-foot{color:var(--oa-color-text-primary-on-charcoal)}
+.rp-dark .rp-foot{color:var(--oa-color-text-primary-on-charcoal);font-weight:600}
 .rp-chart{display:block}
 .rp-chart,.rp-chartstand{position:absolute}
 .rp-mk{position:absolute;display:block;overflow:visible;color:var(--oa-color-text-primary-on-newsprint);--amp:var(--oa-color-identity-signature-on-newsprint);--lever:var(--oa-color-identity-signature-on-newsprint);--link:var(--oa-color-palette-stone)}
 .rp-bcrop{color:var(--oa-color-text-primary-on-newsprint)}
 .rp-num{text-align:right}
 .rp-chartchip{white-space:nowrap}
+.rp-pacing{color:var(--oa-color-text-primary)}
 .rp-pacing .rp-pc-lt{fill:var(--oa-color-surface-newsprint);stroke:var(--oa-color-border-strong-on-newsprint);stroke-width:1}
 .rp-pacing .rp-pc-dk{fill:var(--oa-color-surface-charcoal)}
 .rp-pacing .rp-pc-pr{fill:var(--oa-color-surface-prussian)}
@@ -72,13 +74,16 @@
 .rp-system .rp-sys-safe{fill:none;stroke:var(--oa-color-border-strong-on-newsprint);stroke-width:2;stroke-dasharray:12 8}
 .rp-system .rp-sys-trim{fill:none;stroke:var(--oa-color-border-strong-on-newsprint);stroke-width:3}
 .rp-cards{transform-origin:0 0}
+.rp .rp-cards .oac-h-cards>.oac-h-item{border:0;border-top:1.432pt solid var(--oa-color-border-strong-on-newsprint);padding:14px 0 0}
 .rp-cardbox{position:absolute;display:block;box-sizing:border-box;border:0.75pt solid var(--oa-color-border-strong-on-newsprint)}
 .rp-band{position:absolute;display:block;background:var(--oa-color-action-ask-fill-on-newsprint)}
 .rp-tab{font-variant-numeric:tabular-nums}
 .rp-list{list-style:none;padding:0}
 .rp-list li{position:relative;padding-left:12pt}
 .rp-list li::before{content:"";position:absolute;left:0;top:7.5pt;width:4pt;height:0.75pt;background:currentColor}
-.rp-checks{list-style:none;margin:0;padding:0}
+.rp-checks,.rp-tlist{list-style:none;margin:0;padding:0}
+.rp-tdate{font-weight:600}
+.rp-slot{position:absolute;display:block;box-sizing:border-box;border:0.75pt dashed var(--oa-color-border-strong-on-newsprint)}
 .rp-box{position:absolute;display:block;box-sizing:border-box;width:9pt;height:9pt;border:0.75pt solid var(--oa-color-border-strong-on-newsprint)}
 .rp-hinge{color:var(--oa-color-identity-hinge-divider-on-newsprint)}
 .rp-srctbl{position:absolute;margin:0;border:0;border-collapse:separate;border-spacing:0;table-layout:fixed}
@@ -94,7 +99,7 @@
 .oa-spreads-page .oa-app-scale{display:block;width:100%;height:auto}
 .rp-keyframe{position:absolute;display:block;box-sizing:border-box;border:0.75pt solid var(--oa-color-border-hairline-on-newsprint)}
 .rp-runin{font-weight:600}
-.rp-apos{letter-spacing:-0.08em}
+.rp-apos{letter-spacing:-0.1em;margin-left:-0.02em}
 .rp-actnum{margin-right:9pt;vertical-align:baseline;font-variant-numeric:tabular-nums}
 .rp-entry-p{text-align:right;font-variant-numeric:tabular-nums}
 .rp-right{text-align:right}

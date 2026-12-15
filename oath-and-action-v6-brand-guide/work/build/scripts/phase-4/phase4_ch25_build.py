@@ -52,11 +52,12 @@ def _load(name, folder):
 WD = _load('phase4_ch25_words', HERE)
 
 # The kit's application ids for chat 15a's pieces (the design director's proposal, Contracts; Engineer P names the spec
-# files a45-* on). One id a printed piece; the three slides are one deck, so one id with three slides.
+# files a45-* on). One id a printed piece; the slides are one deck, so one id with its slides in the deck's order.
+# Apply 3 (B28, FE8-12): the deck gains the section slide (P08) and the ask slide (P09), so A47 holds five.
 APPS = {
     'A45': ('P01',),                  # one-page explainer, two faces (front, back)
     'A46': ('P02',),                  # letterhead
-    'A47': ('P03', 'P04', 'P05'),     # slides: cover, content, data (S04), one deck and one .pptx
+    'A47': ('P03', 'P08', 'P04', 'P05', 'P09'),     # slides: cover, section, content, data (S04), ask; one deck and one .pptx
     'A48': ('P06',),                  # event poster, 24 by 36 in
     'A49': ('P07',),                  # table tent, 11 by 17 in folded
 }
@@ -340,8 +341,10 @@ RULES = {
     # chart, where its numeral read as a value; the plate places the faces with no overlay (DD12b-Q3), as 25.8 does. Rule
     # 25.1's grid plate draws the same sheet's 0.5 in line, and Rule 25.3's words never name the overlay
     '25.3': dict(apps=[('A45', ['front', 'back'])], switch='none', fail='wrong_title', related=(['13', '14'], ['13.2', '14.2'])),
-    '25.4': dict(apps=[('A46', ['letter'])], fail='address', related=(['03', '08'], ['03.2', '08.2'])),
-    '25.5': dict(apps=[('A47', ['cover', 'content'])], fail='red_on_prussian', related=(['05'], ['05.3'])),
+    # Apply 3 (B28): Rule 25.4's plate takes the letter's second sheet beside the first (FE8-17), and Rule 25.5's the two
+    # new layouts in the deck's order: cover, section, content, ask (FE8-12); the data slide stays on Rule 25.6's
+    '25.4': dict(apps=[('A46', ['letter', 'second_sheet'])], fail='address', related=(['03', '08'], ['03.2', '08.2'])),
+    '25.5': dict(apps=[('A47', ['cover', 'section', 'content', 'ask'])], fail='red_on_prussian', related=(['05'], ['05.3'])),
     '25.6': dict(apps=[('A47', ['data'])], fail='red_blue', related=(['14'], ['14.7'])),
     # DR-424 (chat 15d): the printed form (no photograph) first, then the photograph form a commissioned picture fills
     # CD15d-S1 (chat 16): the two forms as two named pieces (pieces=True), in place of one row stacked by PHONE_STACK_257

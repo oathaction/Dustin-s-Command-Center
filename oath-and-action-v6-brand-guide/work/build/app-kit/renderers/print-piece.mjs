@@ -52,7 +52,7 @@ const ADHOC = { action: [14, 16.5, 'inter'] };
 // DD15a-4.4 and 4.5: the sign scales of the poster (48 pt baseline) and the tent (18 pt baseline), as (face, weight, size,
 // leading, tracking, caps, tabular)
 const SIGN = {
-  sdisplay: ['it', 800, 192, 192, -0.03], sdisplayl: ['it', 800, 288, 288, -0.03], sdisplaym: ['it', 800, 272, 288, -0.03], sinfol: ['inter', 700, 96, 96, 0.03, false, true], sinfo: ['inter', 700, 64, 72, 0.03],
+  sdisplay: ['it', 800, 192, 192, -0.03], sdisplaym: ['it', 800, 272, 288, -0.03], sinfol: ['inter', 700, 96, 96, 0.03, false, true], sinfo: ['inter', 700, 64, 72, 0.03],
   sinfos: ['inter', 700, 48, 72, 0.03], skicker: ['inter', 700, 48, 48, 0.06, true], sread: ['inter', 400, 48, 72, 0],
   sheads: ['it', 800, 40, 48, -0.005], stext: ['inter', 400, 30, 48, 0], slabel: ['inter', 700, 30, 48, 0.06, true],
   sbring: ['inter', 400, 40, 48, 0], sph: ['inter', 400, 30, 36, 0],

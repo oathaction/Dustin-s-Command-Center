@@ -488,7 +488,9 @@ def rewrite(ops, inks, page_no, ctm0, res, writer_names, state0=None):
             if op in FILL_PAINT:
                 df = decide_fill('path', thin=bbox_thin(), hair=bool(dims) and min(dims) <= HAIR_MAX + EPS)
                 # B27: a dark flood over two fifths of the sheet makes this a dark page, for the paints that follow it
-                if df and df[2] in inks.dark_grounds and dims and inks.page_area and dims[0] * dims[1] >= DARK_SHARE * inks.page_area:
+                # (a ground is one rectangle; a large dark mark, such as the cover's ampersand, is no ground)
+                if (df and df[2] in inks.dark_grounds and dims and inks.page_area and dims[0] * dims[1] >= DARK_SHARE * inks.page_area
+                        and len(subs) == 1 and len(subs[0]) == 4):
                     inks.dark_pages.add(page_no)
             if op in STROKE_PAINT:
                 ds = decide_stroke(gs['lw'] * scale(gs['ctm']))

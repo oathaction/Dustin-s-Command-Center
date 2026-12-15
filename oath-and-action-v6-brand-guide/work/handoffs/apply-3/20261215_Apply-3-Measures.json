@@ -5,7 +5,7 @@
  "base_chapters": {},
  "base_parts": {},
  "last_seen": {
-  "work/build/guide/chapters/12-graphic-devices.json": 26015,
+  "work/build/guide/chapters/12-graphic-devices.json": 26025,
   "work/build/guide/chapters/18-components.json": 117336,
   "work/build/app-kit/plates/a44.json": 406896,
   "work/build/app-kit/plates/report-page.css": 12860,
@@ -15,8 +15,8 @@
   "work/build/app-kit/plates/a48.json": 27512,
   "work/build/app-kit/plates/a49.json": 19729,
   "work/build/app-kit/plates/print-piece.css": 11130,
-  "work/build/guide/chapters/03-identity.json": 27877,
-  "work/build/guide/chapters/04-ampersand.json": 24860,
+  "work/build/guide/chapters/03-identity.json": 27907,
+  "work/build/guide/chapters/04-ampersand.json": 24895,
   "work/build/guide/chapters/08-lockmark.json": 16057,
   "work/build/guide/chapters/10-symbols.json": 38459,
   "work/build/guide/specimens/s-10-9-correct.html": 15374,
@@ -25,7 +25,69 @@
   "work/build/guide/specimens/s-03-opener.html": 8107,
   "work/build/guide/specimens/s-04-7-correct.html": 10336,
   "work/build/guide/specimens/s-04-7-failure.html": 4717,
-  "work/build/guide/specimens/manifest-identity.json": 60084
+  "work/build/guide/specimens/manifest-identity.json": 61000,
+  "work/build/guide/specimens/s-04-8-correct.html": 4954,
+  "work/build/guide/specimens/s-12-pattern-correct.html": 5142,
+  "work/build/guide/specimens/s-12-watermark-correct.html": 7129,
+  "work/build/guide/specimens/s-12-watermark-failure.html": 5316,
+  "work/build/app-kit/plates/a04.json": 52710,
+  "work/build/app-kit/plates/a05.json": 41257,
+  "work/build/app-kit/plates/a06.json": 297548,
+  "work/build/app-kit/plates/a07.json": 146898,
+  "work/build/app-kit/plates/a08.json": 264156,
+  "work/build/app-kit/plates/a09.json": 9191,
+  "work/build/app-kit/plates/a50.json": 40517,
+  "work/build/app-kit/plates/a11.json": 236704,
+  "work/build/app-kit/plates/a12.json": 147237,
+  "work/build/app-kit/plates/a13.json": 443594,
+  "work/build/app-kit/plates/a14.json": 193853,
+  "work/build/app-kit/plates/a15.json": 149773,
+  "work/build/app-kit/plates/a16.json": 65698,
+  "work/build/app-kit/plates/a17.json": 48399,
+  "work/build/app-kit/plates/a18.json": 55127,
+  "work/build/app-kit/plates/a19.json": 19810,
+  "work/build/app-kit/plates/a20.json": 14271,
+  "work/build/app-kit/plates/web-site.css": 69713,
+  "work/build/app-kit/plates/atlas-page.css": 62126,
+  "work/build/guide/specimens/manifest-web.json": 18744,
+  "work/build/guide/specimens/manifest-atlas.json": 19098,
+  "work/build/guide/chapters/20-web.json": 49440,
+  "work/build/guide/chapters/21-atlas.json": 57095,
+  "work/build/app-kit/plates/a38.json": 81280,
+  "work/build/app-kit/plates/a21.json": 65496,
+  "work/build/app-kit/plates/video-frame.css": 3750,
+  "work/build/guide/chapters/23-social-and-video.json": 83775,
+  "work/build/guide/specimens/manifest-social.json": 36860,
+  "work/build/guide/specimens/s-23-captions.html": 5080,
+  "work/build/guide/specimens/s-16-13-correct.html": 4358,
+  "work/build/guide/specimens/manifest-photography.json": 14075,
+  "work/build/guide/chapters/16-photography.json": 58219,
+  "work/build/app-kit/plates/a10.json": 14249,
+  "work/build/app-kit/plates/favicon-set.css": 1531,
+  "work/build/app-kit/plates/a22.json": 32462,
+  "work/build/app-kit/plates/a23.json": 15330,
+  "work/build/app-kit/plates/a25.json": 16056,
+  "work/build/app-kit/plates/a26.json": 61523,
+  "work/build/app-kit/plates/a27.json": 17158,
+  "work/build/app-kit/plates/a28.json": 43212,
+  "work/build/app-kit/plates/a29.json": 183271,
+  "work/build/app-kit/plates/a30.json": 22026,
+  "work/build/app-kit/plates/a31.json": 25817,
+  "work/build/app-kit/plates/a32.json": 78236,
+  "work/build/app-kit/plates/a33.json": 42946,
+  "work/build/app-kit/plates/a34.json": 67202,
+  "work/build/app-kit/plates/a35.json": 99224,
+  "work/build/app-kit/plates/a36.json": 27694,
+  "work/build/app-kit/plates/a37.json": 28922,
+  "work/build/app-kit/plates/a39.json": 44303,
+  "work/build/app-kit/plates/a40.json": 74965,
+  "work/build/app-kit/plates/a41.json": 30463,
+  "work/build/app-kit/plates/a43.json": 52141,
+  "work/build/app-kit/plates/substack.css": 7092,
+  "work/build/app-kit/plates/social.css": 17344,
+  "work/build/guide/specimens/manifest-newsletter.json": 18275,
+  "work/build/guide/chapters/22-newsletter.json": 0,
+  "work/build/app-kit/plates/atlas-test.json": 83252
  },
  "rows": [
   {
@@ -201,6 +263,215 @@
      "after": 26015
     }
    ]
+  },
+  {
+   "time": "2026-12-15T22:07:15Z",
+   "owner": "EI",
+   "label": "B29: the plates of Rules 04.8, 12.2 and 12.4 re-placed with the beak inside, with their captions and alts (FE2-03; the design director's Spec 16); Rule 03.4's builders line (the main session's ruling, 21:34 UTC)",
+   "bytes": 988,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/03-identity.json",
+     "before": 27877,
+     "after": 27907
+    },
+    {
+     "path": "work/build/guide/chapters/04-ampersand.json",
+     "before": 24860,
+     "after": 24895
+    },
+    {
+     "path": "work/build/guide/chapters/12-graphic-devices.json",
+     "before": 26015,
+     "after": 26025
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-identity.json",
+     "before": 60084,
+     "after": 61000
+    },
+    {
+     "path": "work/build/guide/specimens/s-12-pattern-correct.html",
+     "before": 5143,
+     "after": 5142
+    },
+    {
+     "path": "work/build/guide/specimens/s-12-watermark-correct.html",
+     "before": 7131,
+     "after": 7129
+    }
+   ]
+  },
+  {
+   "time": "2026-12-15T22:09:00Z",
+   "owner": "EV",
+   "label": "DR-490 (AL2-1): the footer's five heads, typed twice",
+   "bytes": 13764,
+   "files": [
+    {
+     "path": "work/build/app-kit/plates/a05.json",
+     "before": 39672,
+     "after": 41257
+    },
+    {
+     "path": "work/build/app-kit/plates/a06.json",
+     "before": 295685,
+     "after": 297548
+    },
+    {
+     "path": "work/build/app-kit/plates/a07.json",
+     "before": 145035,
+     "after": 146898
+    },
+    {
+     "path": "work/build/app-kit/plates/a08.json",
+     "before": 262293,
+     "after": 264156
+    },
+    {
+     "path": "work/build/app-kit/plates/a50.json",
+     "before": 39896,
+     "after": 40517
+    },
+    {
+     "path": "work/build/app-kit/plates/a11.json",
+     "before": 235462,
+     "after": 236704
+    },
+    {
+     "path": "work/build/app-kit/plates/a12.json",
+     "before": 145995,
+     "after": 147237
+    },
+    {
+     "path": "work/build/app-kit/plates/a13.json",
+     "before": 442352,
+     "after": 443594
+    },
+    {
+     "path": "work/build/app-kit/plates/a14.json",
+     "before": 192611,
+     "after": 193853
+    },
+    {
+     "path": "work/build/app-kit/plates/a15.json",
+     "before": 149152,
+     "after": 149773
+    },
+    {
+     "path": "work/build/app-kit/plates/a16.json",
+     "before": 65355,
+     "after": 65698
+    },
+    {
+     "path": "work/build/app-kit/plates/web-site.css",
+     "before": 69676,
+     "after": 69713
+    }
+   ]
+  },
+  {
+   "time": "2026-12-15T22:09:01Z",
+   "owner": "EV",
+   "label": "DR-487: the docket number spoken, 69 seconds (with V10 and T3)",
+   "bytes": 350,
+   "files": [
+    {
+     "path": "work/build/app-kit/plates/a38.json",
+     "before": 81092,
+     "after": 81280
+    },
+    {
+     "path": "work/build/guide/chapters/23-social-and-video.json",
+     "before": 83661,
+     "after": 83775
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-social.json",
+     "before": 36835,
+     "after": 36860
+    },
+    {
+     "path": "work/build/guide/specimens/s-23-captions.html",
+     "before": 5057,
+     "after": 5080
+    }
+   ]
+  },
+  {
+   "time": "2026-12-15T22:09:01Z",
+   "owner": "EV",
+   "label": "FE2-10 (B30): B raised 2 percent on the tile",
+   "bytes": 1855,
+   "files": [
+    {
+     "path": "work/build/app-kit/plates/favicon-set.css",
+     "before": 1441,
+     "after": 1531
+    },
+    {
+     "path": "work/build/app-kit/plates/a22.json",
+     "before": 31644,
+     "after": 32462
+    },
+    {
+     "path": "work/build/app-kit/plates/a30.json",
+     "before": 21947,
+     "after": 22026
+    },
+    {
+     "path": "work/build/app-kit/plates/a31.json",
+     "before": 25657,
+     "after": 25817
+    },
+    {
+     "path": "work/build/app-kit/plates/a32.json",
+     "before": 78160,
+     "after": 78236
+    },
+    {
+     "path": "work/build/app-kit/plates/a33.json",
+     "before": 42787,
+     "after": 42946
+    },
+    {
+     "path": "work/build/app-kit/plates/a34.json",
+     "before": 67162,
+     "after": 67202
+    },
+    {
+     "path": "work/build/app-kit/plates/a35.json",
+     "before": 99185,
+     "after": 99224
+    },
+    {
+     "path": "work/build/app-kit/plates/a37.json",
+     "before": 28763,
+     "after": 28922
+    },
+    {
+     "path": "work/build/app-kit/plates/a39.json",
+     "before": 44185,
+     "after": 44303
+    },
+    {
+     "path": "work/build/app-kit/plates/a40.json",
+     "before": 74926,
+     "after": 74965
+    },
+    {
+     "path": "work/build/app-kit/plates/a41.json",
+     "before": 30385,
+     "after": 30463
+    }
+   ]
+  },
+  {
+   "time": "2026-12-15T22:09:01Z",
+   "owner": "EV",
+   "label": "MS-A2-1: the atlas test's record kept whole",
+   "bytes": 0,
+   "files": []
   }
  ],
  "pages": []

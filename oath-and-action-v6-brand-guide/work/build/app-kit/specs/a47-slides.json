@@ -4,9 +4,20 @@
  "type": "slide-deck",
  "guide": true,
  "chart": "s04",
+ "slides": [
+  "cover",
+  "section",
+  "content",
+  "data",
+  "ask"
+ ],
+ "new_exports": {
+  "section": "20261215",
+  "ask": "20261215"
+ },
  "platform": "slides.layout",
- "spec_source": "Chapter 25's three slides, P03 cover, P04 content, P05 data (DD15a-4.3 with the design director's chat 15 corrections; AL15a-10; DV15a-3, DV15a-12). Words: phase4_ch25_build.py --page-words A47. Chart: S04, approved, unchanged.",
+ "spec_source": "Chapter 25's five slides in the deck's order: P03 cover, P08 section, P04 content, P05 data, P09 the ask (DD15a-4.3 with the design director's chat 15 corrections; AL15a-10; DV15a-3, DV15a-12; Apply 3, B28: the section and ask layouts, the design director's Spec 12). Words: phase4_ch25_build.py --page-words A47. Chart: S04, approved, unchanged.",
  "export_name": "Slides-Open-Primaries-Briefing",
  "plate_head": "Slides: cover, content and data",
- "plate_line": "Three slides at 1,920 by 1,080 px, with the deck as a .pptx and a tagged PDF."
+ "plate_line": "Five slides at 1,920 by 1,080 px, with the deck as a .pptx and a tagged PDF."
 }

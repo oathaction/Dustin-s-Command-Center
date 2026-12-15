@@ -82,7 +82,7 @@
       },
       "correct": {
         "specimen": "s-12-watermark-correct",
-        "caption": "A report page on Newsprint and a section opener on Charcoal at true size, each with B in its open right margin, running off the right edge, which cuts through B’s loop and crossing stroke."
+        "caption": "A report page on Newsprint and a section opener on Charcoal at true size, each with B in its open right margin, sunk through the page’s foot with its beak inside."
       },
       "failure": {
         "specimen": "s-12-watermark-failure",
@@ -194,7 +194,7 @@
       },
       "correct": {
         "specimen": "s-12-pattern-correct",
-        "caption": "The Report 3 cover at true size, signed with the large crop of B off its bottom-right corner, clear of the words."
+        "caption": "The Report 3 cover at true size, signed with the large crop of B, sunk through its bottom edge at the right with the beak inside, clear of the words."
       },
       "failure": {
         "specimen": "s-12-pattern-failure",

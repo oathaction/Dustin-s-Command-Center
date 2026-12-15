@@ -422,7 +422,7 @@
    },
    "correct": {
     "specimen": "s-04-8-correct",
-    "caption": "A half-letter report cover at true size, 5.5 by 8.5 in, with B cropped off the bottom-right corner."
+    "caption": "A half-letter report cover at true size, 5.5 by 8.5 in, with B sunk through the bottom edge at the right and its beak inside the trim."
    },
    "failure": {
     "specimen": "s-04-8-failure",

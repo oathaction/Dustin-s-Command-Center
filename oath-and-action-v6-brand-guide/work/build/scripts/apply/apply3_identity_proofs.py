@@ -358,5 +358,56 @@ def main():
     print(f"{len(SHEETS)} sheets, {len(JOBS)} capture jobs, {sum(len(j['shots']) for j in JOBS)} pictures")
 
 
+
+
+# ------------------------------------------------------------------------------------------- the guide's own plates
+PLATES = ["s-03-opener", "s-03-1-correct", "s-03-lockups", "s-03-l6", "s-03-6-correct", "s-04-opener", "s-04-1-correct", "s-04-3-correct",
+          "s-04-5-correct", "s-08-opener", "s-08-1-correct", "s-08-2-correct", "s-12-watermark-correct"]
+
+
+def plates_page(preview, root):
+    """The identity chain's preview page (stage_a_identity_build.py --preview) made to stand alone: each master placed
+    by reference is set inline from `root`, as guide_build.svg_inline sets it, and the fonts come from the repository's
+    files. `root` is the project copy the chain ran in."""
+    html = pathlib.Path(preview).read_text()
+    root = pathlib.Path(root)
+
+    def put(m):
+        tag = m.group(0)
+        get = lambda k: (re.search(rf'\s{k}="([^"]*)"', tag) or [None, ""])[1]
+        s = (root / get("src")).read_text()
+        s = re.sub(r"<\?xml[^>]*\?>\s*|<!--[\s\S]*?-->", "", s)
+        s = re.sub(r"<(title|desc)\b[^>]*>[\s\S]*?</\1>", "", s).strip()
+        s = re.sub(r'<svg\b([^>]*)>', lambda g: "<svg" + re.sub(r'\s(width|height|id|aria-hidden|focusable)="[^"]*"', "", g.group(1)) + ">", s, count=1)
+        alt = get("alt")
+        a11y = f'role="img" aria-label="{alt}"' if alt else 'aria-hidden="true"'
+        return s.replace("<svg", f'<svg width="{get("width")}" height="{get("height")}" class="{get("class")}" style="{get("style")}" {a11y} focusable="false"', 1)
+    html = re.sub(r"<img data-inline [^>]*>", put, html)
+    faces = []
+    for row in json.loads((FONTS / "20261111_Font-Manifest.json").read_text())["files"]:
+        ws = sorted(row["weights"])
+        weight = f"{ws[0]} {ws[-1]}" if ws[0] != ws[-1] else str(ws[0])
+        faces.append(f"@font-face{{font-family:'{row['family']}';font-style:{row['style']};font-weight:{weight};"
+                     f"src:url('file://{(FONTS / row['file']).as_posix()}') format('woff2');unicode-range:{row['unicode_range']};}}")
+    html = re.sub(r'<link rel="preconnect"[^>]*>|<link href="https://fonts\.googleapis\.com[^>]*>', "", html)
+    html = re.sub(r'<link rel="stylesheet" href="file://[^"]*tokens\.css">', f'<link rel="stylesheet" href="file://{TOKENS.as_posix()}"><style>{"".join(faces)}</style>', html)
+    return html
+
+
+def plates(today_preview, today_root, prop_preview, prop_root):
+    jobs = []
+    for side, prev, root in (("today", today_preview, today_root), ("proposed", prop_preview, prop_root)):
+        f = OUT / "sheets" / f"plates-{side}.html"
+        f.write_text(plates_page(prev, root))
+        for k in (1, 2):
+            jobs.append({"html": str(f), "width": 1440, "height": 1000, "scale": k,
+                         "shots": [{"out": str(OUT / "cap" / f"plate-{p}-{side}-{k}x.png"), "selector": f'[data-oai="{p}"]', "page_clip": True} for p in PLATES]})
+    (OUT / "sheets" / "jobs-plates.json").write_text(json.dumps(jobs, indent=1))
+    print(f"{len(jobs)} plate jobs, {sum(len(j['shots']) for j in jobs)} pictures")
+
+
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 2 and sys.argv[2] == "--plates":     # <scratch> --plates <today preview> <today root> <proposed preview> <proposed root>
+        plates(*sys.argv[3:7])
+    else:
+        main()

@@ -192,7 +192,7 @@
   "chapter": "24",
   "rule": "24.5",
   "width_px": null,
-  "alt": "The top of a brief’s cover with the Oath & Action masthead, the number 01 and a two-line title, beside the whole cover with a large ampersand cut by its lower right corner.",
+  "alt": "The top of a brief’s cover with the Oath & Action masthead, the number 01 and a two-line title, beside the whole cover with a large ampersand at the lower right, cut by the page’s foot, its beak inside the trim.",
   "illustrative": false,
   "notes": "Drawn by the application kit (A44: p01-masthead, p01). It draws print at true points (1 pt as 1.333 px), so its type sits off the screen type scale by design (D2-254's print exemption, 15c-GC-1, chat 15d).",
   "check_exempt": [
@@ -216,7 +216,7 @@
   "chapter": "24",
   "rule": "24.6",
   "width_px": null,
-  "alt": "A large 0 above the words “hours a week”, then the head “Open while Maria T. is free” and two sentences.",
+  "alt": "A large 0 above the words “hours open each week while Maria T. is free”, then the head “The service closes at 5 p.m. on weekdays” and two sentences.",
   "illustrative": false,
   "notes": "Drawn by the application kit (A44: p03-finding). It draws print at true points (1 pt as 1.333 px), so its type sits off the screen type scale by design (D2-254's print exemption, 15c-GC-1, chat 15d).",
   "check_exempt": [
@@ -288,7 +288,7 @@
   "chapter": "24",
   "rule": "24.9",
   "width_px": null,
-  "alt": "An evidence page from its kicker to its source line: a two-line headline, a line naming the units counted and a short reading guide, then a label reading Illustration with a line naming the town’s budget, three bars with their values, a note and a source line. The reading guide serves the whole spread, so it also names the lanes drawn on the facing page.",
+  "alt": "An evidence page from its kicker to its source line: a two-line headline, a line naming the units counted and a short reading guide, then a label reading Illustration with a line naming the town’s budget, three bars with their values, a note and a source line.",
   "illustrative": false,
   "notes": "Drawn by the application kit (A44: p11-head). It draws print at true points (1 pt as 1.333 px), so its type sits off the screen type scale by design (D2-254's print exemption, 15c-GC-1, chat 15d).",
   "check_exempt": [

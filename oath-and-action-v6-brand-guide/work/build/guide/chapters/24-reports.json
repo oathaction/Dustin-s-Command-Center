@@ -331,7 +331,7 @@
       "id": "24.5",
       "title": "Give a cover one focal element: a photograph, one figure or the crop of B.",
       "rule": [
-        "A cover carries the masthead, the issue’s number, a kicker, the title, a short line on what the brief follows, and one focal element. Use a photograph when one of the decision being made is commissioned, one figure set large when the issue’s finding is a single number, and the crop of ampersand B, running off the lower right corner, when there is neither. A cover never takes two. Its kicker opens with the content label Report and the series’ name (Rule 01.21)."
+        "A cover carries the masthead, the issue’s number, a kicker, the title, a short line on what the brief follows, and one focal element. Use a photograph when one of the decision being made is commissioned, one figure set large when the issue’s finding is a single number, and the crop of ampersand B, sunk through the foot of the page at the lower right, when there is neither. A cover never takes two. Its kicker opens with the content label Report and the series’ name (Rule 01.21)."
       ],
       "tokens": [
         "oa.type.title",
@@ -370,7 +370,7 @@
         },
         {
           "label": "Crop of B",
-          "value": "In the surface’s ink, never red, with 25 to 40 percent of its ink outside the trim"
+          "value": "In the surface’s ink, never red, with 25 to 40 percent of its ink outside the trim. The bottom edge takes the cut, and the beak stays whole, 18 pt or more inside the trim (Rule 04.8)"
         },
         {
           "label": "In a series",
@@ -494,7 +494,7 @@
         },
         {
           "label": "Foot",
-          "value": "In the ground’s type ink; on Prussian, Inter 600 and no hairline"
+          "value": "In the ground’s type ink and Inter 600 on every dark page, since small reversed type can fill in at a regular weight; no reversed rule under 1 pt, and no hairline on Prussian"
         }
       ],
       "related": [
@@ -581,7 +581,7 @@
       },
       "correct": {
         "specimen": "s-24-9-correct",
-        "caption": "Page 11 from its kicker to its source line: the headline that states the chart’s finding, the measure line and the reading guide, then the evidence line, the bars with their values, the notes and the source line. The reading guide serves the whole spread, so it also names the lanes on page 10."
+        "caption": "Page 11 from its kicker to its source line: the headline that states the chart’s finding, the measure line and the reading guide, then the evidence line, the bars with their values, the notes and the source line."
       },
       "failure": {
         "specimen": "s-24-9-failure",
@@ -606,7 +606,7 @@
         },
         {
           "label": "Full-page form",
-          "value": "A route in its lanes across the whole page, its headline on the facing page"
+          "value": "A route in its lanes across the whole page, under its own title and reading guide; the spread’s headline sits on the facing page"
         }
       ],
       "related": [
@@ -656,6 +656,10 @@
         {
           "label": "Check",
           "value": "The arithmetic holds, and each figure on a page equals its row"
+        },
+        {
+          "label": "Quote",
+          "value": "The resident’s question or their account of the problem, in their own words"
         }
       ],
       "related": [
@@ -731,7 +735,7 @@
       "id": "24.12",
       "title": "Close with the back cover’s locked lines, and keep the series from issue to issue.",
       "rule": [
-        "Page 19 tells how the brief was made and how to cite it, with the colophon and L6, our editorial signature, across its foot. The back cover prints our tagline, our reader promise and the four pillars word for word, with ampersand B whole in signature red. Every issue keeps the grid, the scale, each page’s head and its running foot, the line along the page’s foot that names the brief or the part beside the folio, the page number. It keeps the order of the templates and the back cover too, and makes its own title, cover form, numeral, pillars and photographs.",
+        "Page 19 tells how the brief was made, how to cite it, how to correct it and what comes next, with the colophon and L6, our editorial signature, across its foot. The back cover prints our tagline, our reader promise and the four pillars word for word, with ampersand B whole in signature red. Every issue keeps the grid, the scale, each page’s head and its running foot, the line along the page’s foot that names the brief or the part beside the folio, the page number. It keeps the order of the templates and the back cover too, and makes its own title, cover form, numeral, pillars and photographs.",
         "Every length draws from the same seventeen templates. The tables below give each length’s pages in order and what each template holds."
       ],
       "tokens": [
@@ -831,6 +835,10 @@
         {
           "label": "Reading file",
           "value": "Tagged, Letter pages at trim, RGB, aiming at PDF/UA-1"
+        },
+        {
+          "label": "Fold",
+          "value": "Where a dark page and a light page share one side of a sheet, the light ground crosses the fold by 4.5 pt onto the dark page, our starting figure. Ask the printer for its folding tolerance, and widen the lap to twice that figure if it is larger"
         },
         {
           "label": "Proof",
