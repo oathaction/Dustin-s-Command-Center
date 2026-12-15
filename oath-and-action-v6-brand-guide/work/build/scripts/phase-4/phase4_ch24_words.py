@@ -593,14 +593,17 @@ _PAGES = {
         'meeting': None,
         'rail': [
             {'kind': 'see', 'head': 'See page {route}', 'anchor': 'moves[0]', 'text': 'who decides'},
-            # Apply 3 (FE3-23, in a nearest form; the editor's read of stage 1): the rail has no room for a second
-            # definition beside move 2, so this pointer names the fiscal year, which page 11's rail gives
-            {'kind': 'see', 'head': 'See page {budget}', 'anchor': 'moves[1]', 'text': 'budget and fiscal year'},
+            {'kind': 'see', 'head': 'See page {budget}', 'anchor': 'moves[1]', 'text': 'the budget’s figures'},
             {'kind': 'definition', 'head': 'Visits per open hour', 'anchor': 'moves[1]',
              'text': 'How many people use the service in each hour it is open. The town’s counter log keeps the '
                      'count.'},
             {'kind': 'see', 'head': 'See page {meeting}', 'anchor': 'moves[2]', 'text': 'date, time and room'},
             {'kind': 'see', 'head': 'See page {after}', 'anchor': 'moves[3]', 'text': 'what we will check'},
+            # Apply 3 (FE3-23; the research lead's F2, row 2.6; the design director's fix L4 of the look, stage 1):
+            # the definition stands last in the rail, under "See page 17", in its short form, so the two
+            # cross-references keep the moves they serve. The rail has no room for it beside move 2, which uses the term
+            {'kind': 'definition', 'head': 'Fiscal year', 'anchor': 'moves[3]',
+             'text': 'The 12 months a budget covers. Here, January to December 2026.'},
         ],
     },
     # ---------------------------------------------------------------------------------------------- 16, The ask

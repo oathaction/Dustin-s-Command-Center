@@ -23,6 +23,10 @@ const TARGETS = [
   { name: 'S110-Page-13', fig: '#fig-s-24-opener', frame: '[data-oa-page-frame="A44 p13"]', thumb: 13 },
   { name: 'S106-Explainer-Back', fig: '#fig-s-25-3-correct', frame: '[data-oa-page-frame="A45 back"]' },
 ];
+// DV_TARGETS=look takes two more frames for the eye alone: page 12 (S103's cards) and the explainer's front (the tracker)
+if (process.env.DV_TARGETS === 'look') TARGETS.splice(0, TARGETS.length,
+  { name: 'S103-Page-12', fig: '#fig-s-24-opener', frame: '[data-oa-page-frame="A44 p12"]', thumb: 12 },
+  { name: 'S107-Explainer-Front', fig: '#fig-s-25-3-correct', frame: '[data-oa-page-frame="A45 front"]' });
 const CALM = '.masthead,nav.rail,.chapter>.local-toc,.route-head,.rail-more{position:static!important}.skip{display:none!important}'
   + '*{animation:none!important;transition:none!important;caret-color:transparent!important}';
 const idxPath = path.join(IDXDIR || IMG, 'dv-index-' + STATE.toLowerCase() + '.json');
