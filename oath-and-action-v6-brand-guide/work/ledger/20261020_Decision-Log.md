@@ -10606,3 +10606,22 @@ Engineer S, from `work/handoffs/apply-2/20261210_Apply-2-Engineer-S-Notes.md`, "
 | D5-564 | The creative director's confirmation (21:57 UTC): Musts M1 to M4 met; B10 craft 4, B23 craft 4, the board's evidence honesty 4 with its last lines filled; B07's accessibility stays at 3 until Dustin answers ask 3. The board goes to him with that one score under 4, and its Tested list says so | The mend changes the 65 seconds he chose (DR-466), so the score cannot rise before his answer |
 | D5-565 | The first quick check's failures fall under seven kinds, not six as the main session's notes and commit ed9fcb89 say; D5-538 has the seven | The clerk's count from the results file |
 | D5-566 | The Apply 2 board is published privately at https://claude.ai/artifact/5noeZNWt8mxKaGKA9qxE34 (slug 26c9c599-0930-4842-b363-d78e133a8823, version 1796942196-b14b; the page and 220 pictures, 221 files), 22:36 UTC, in six parts, since one call with all 221 files was refused | The chat stops here for Dustin's four answers by name |
+
+### Answered by Dustin on the Apply 2 board
+
+The board went to Dustin on December 10 at 22:36 UTC (D5-566) with four asks by name and one reply line. His words in reply, on December 15: "Apply 2 board: by name, B38 as built: yes; Rule 12.7's Place row takes the new words: yes; the docket number: spoken, at 69 seconds; the read-aloud line names the variable first: yes."
+
+| # | Decision | Source |
+|---|---|---|
+| DR-485 | By name, the report reader stays as built (B38): the "Go to page" select, the thumbnails as one toolbar, the button to the page with the dated step, the full size that shows one whole page, the page's words first on a phone, and the thumbnail buttons' numbers and page-in-view bar added for the quick check. Its commits stay in (`git log --grep=B38`) | Dustin, December 15, ask 1 on the Apply 2 board |
+| DR-486 | Rule 12.7's "Place" row takes the new words: "Top right of the view’s header; in the atlas, at the breadcrumb row’s right end, and under it on a phone (Rule 21.1)". Apply 3 makes it in chapter 12's builder (register row A2-DV-6) | Dustin, December 15, ask 2 |
+| DR-487 | The voice says the end frame's docket number, and the cut runs 69 seconds: course (a) of ask 3, 183 words at the rule's pace, with no approved sentence leaving the script. This changes the 65 seconds of DR-466 by four seconds, by name. Apply 3 makes it in the script, the cue files, the transcript and Rule 23.12's rows, and B07's accessibility score, 3 on the board, is scored again once it is built (register row A2-ED-8) | Dustin, December 15, ask 3 |
+| DR-488 | The loop page's read-aloud line names the variable first and sets its chip after it in parentheses, a named exception to Rules 13.9 and 21.6 (FE5-20, part 2). The chat that next opens the atlas pages makes it, with the exception written into both rules; on the board's list that is chat 17 (register row A2-EA-1) | Dustin, December 15, ask 4 |
+
+### Main session (after the board)
+
+| # | Decision | Reason |
+|---|---|---|
+| D5-567 | The board is not republished after Dustin's answers; the decision log holds them | Apply 1's board was left the same way, and a republish would change the page he answered |
+| D5-568 | The docket number's mend goes to Apply 3 though it moves video exports, and the read-aloud line goes to chat 17 | The board told Dustin so in ask 3's last sentence and in its list of what moved on; Apply 3's prompt names the mend as the one change it makes in a video export |
+| D5-569 | Handoff V50 carries the date December 15 in its file name | The file is first created on the day Dustin answered (CLAUDE.md, file naming) |
