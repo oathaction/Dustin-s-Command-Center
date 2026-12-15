@@ -6,12 +6,17 @@
 .sd-t{position:absolute;margin:0;white-space:normal;text-wrap:pretty;hyphens:manual}
 .sd-display{font-family:var(--oa-type-title-font-family);font-style:normal;font-weight:800;font-size:120px;line-height:120px;letter-spacing:-0.03em;}
 .sd-title{font-family:var(--oa-type-title-font-family);font-style:normal;font-weight:800;font-size:80px;line-height:96px;letter-spacing:-0.025em;}
+.sd-figure{font-family:var(--oa-type-title-font-family);font-style:normal;font-weight:800;font-size:288px;line-height:288px;letter-spacing:-0.03em;}
 .sd-body{font-family:var(--oa-type-body-font-family);font-style:normal;font-weight:400;font-size:48px;line-height:72px;letter-spacing:0em;}
 .sd-caption{font-family:var(--oa-type-body-font-family);font-style:normal;font-weight:400;font-size:36px;line-height:48px;letter-spacing:0em;}
 .sd-label{font-family:var(--oa-type-body-font-family);font-style:normal;font-weight:700;font-size:36px;line-height:48px;letter-spacing:0.06em;text-transform:uppercase;}
 .sd-footer{font-family:var(--oa-type-body-font-family);font-style:normal;font-weight:400;font-size:28px;line-height:48px;letter-spacing:0em;}
 .sd-glue{white-space:nowrap}
-.sd-apos{letter-spacing:-0.08em}
+.sd-apos{letter-spacing:-0.1em;margin-left:-0.02em}
+.sd-secondary{color:var(--oa-color-text-secondary-on-newsprint)}
+.sd-grp{position:absolute;left:0;top:0;width:100%;height:100%}
+.sd-card{position:absolute;box-sizing:border-box;border:2px solid var(--oa-color-border-strong-on-newsprint)}
+.sd-band{position:absolute;left:0;right:0;top:0;height:24px;background:var(--oa-color-action-ask-fill-on-newsprint);box-shadow:inset 0 -2px var(--oa-color-border-strong-on-newsprint)}
 .sd-chip{display:inline-block;box-sizing:content-box;margin-left:18px;padding:6px 12px 3px;border:2px solid currentColor;font-family:var(--oa-type-label-font-family);font-weight:700;font-size:36px;line-height:28px;letter-spacing:0.06em;text-transform:uppercase;vertical-align:baseline;white-space:nowrap}
 .sd-mk{position:absolute;display:block;overflow:visible;color:var(--oa-color-text-primary-on-newsprint);--amp:var(--oa-color-identity-signature-on-newsprint);--lever:var(--oa-color-identity-signature-on-newsprint);--link:var(--oa-color-palette-stone)}
 .sd-prussian .sd-mk{color:var(--oa-color-palette-white);--amp:var(--oa-color-palette-white);--lever:var(--oa-color-palette-white);--link:var(--oa-color-palette-white)}

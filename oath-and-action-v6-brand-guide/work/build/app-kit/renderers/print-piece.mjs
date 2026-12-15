@@ -706,7 +706,7 @@ const PIECES = {
     // proof of its own under the date its content file gives (`new_exports`); it is never a page of the letter's PDFs. A
     // producer's letterhead (A90 to A99) draws its own sheet alone
     extra: (spec, W) => (!OWN && W && W.second_sheet ? { second_sheet: p02_second } : {}),
-    views: (h, W, spec) => [{ key: 'letter', w: 612, h: 792, inner: h.letter, ...(h.second_sheet ? { min_draw: TWO_UP } : {}) },
+    views: (h, W, spec) => [{ key: 'letter', w: 612, h: 792, inner: h.letter, alt: typeof W.alt === 'string' ? W.alt : null, ...(h.second_sheet ? { min_draw: TWO_UP } : {}) },
       ...(h.second_sheet ? [{ key: 'second_sheet', w: 612, h: 792, inner: h.second_sheet, min_draw: TWO_UP, export_date: (spec.new_exports || {}).second_sheet || null }] : [])] },
   P07: { faces: { face_a: tent_face('face_a'), face_b: tent_face('face_b') }, size: [792, 612], bleed: 9, ground: 'newsprint', foot_zone: 0, live: 36,
     sheet: { size: [792, 1224], place: [['face_a', 0, true], ['face_b', 612, false]] },
@@ -766,7 +766,7 @@ export async function render(spec) {
   const vdefs = P.views ? P.views(html, W, spec) : faces.map((f) => ({ key: f, w: tw, h: th, inner: html[f] }));
   for (const vd of vdefs) {
     const f = vd.key;
-    const aw = (W[f] && W[f].alt) || (W.alts && W.alts[f]) || (vdefs.length === 1 && typeof W.alt === 'string' ? W.alt : null);
+    const aw = vd.alt || (W[f] && W[f].alt) || (W.alts && W.alts[f]) || (vdefs.length === 1 && typeof W.alt === 'string' ? W.alt : null);
     const alt = aw || `⟦${spec.id}.${f}.alt⟧`;
     if (!aw) STANDS.push(`⟦${spec.id}.${f}.alt⟧`);
     const sc = vd.scale || P.scale || 2, lv = P.live || 36, vw = vd.w, vh = vd.h;

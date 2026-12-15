@@ -1,5 +1,5 @@
 {
- "written": "2026-12-15T22:09:17.349Z",
+ "written": "2026-12-15T22:25:08.712Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "specs": "work/research/20261121_Platform-Specifications.json",
  "files": [
@@ -3762,7 +3762,16 @@
    "view": "cover"
   },
   {
-   "file": "20261205_Slides-Open-Primaries-Briefing-2-Content-1920x1080.png",
+   "file": "20261215_Slides-Open-Primaries-Briefing-2-Section-1920x1080.png",
+   "spec": "A47",
+   "platform": "slides.png_export",
+   "format": "png",
+   "theme": "light",
+   "size": "1,920 by 1,080 px",
+   "view": "section"
+  },
+  {
+   "file": "20261205_Slides-Open-Primaries-Briefing-3-Content-1920x1080.png",
    "spec": "A47",
    "platform": "slides.png_export",
    "format": "png",
@@ -3771,7 +3780,7 @@
    "view": "content"
   },
   {
-   "file": "20261205_Slides-Open-Primaries-Briefing-3-Data-1920x1080.png",
+   "file": "20261205_Slides-Open-Primaries-Briefing-4-Data-1920x1080.png",
    "spec": "A47",
    "platform": "slides.png_export",
    "format": "png",
@@ -3780,11 +3789,20 @@
    "view": "data"
   },
   {
+   "file": "20261215_Slides-Open-Primaries-Briefing-5-Ask-1920x1080.png",
+   "spec": "A47",
+   "platform": "slides.png_export",
+   "format": "png",
+   "theme": "light",
+   "size": "1,920 by 1,080 px",
+   "view": "ask"
+  },
+  {
    "file": "20261205_Slides-Open-Primaries-Briefing.pptx",
    "spec": "A47",
    "platform": "slides.powerpoint",
    "format": "pptx",
-   "slides": 3,
+   "slides": 5,
    "note": "live text, the faces named, titles in their placeholders, speaker notes (AL15a-10)"
   },
   {
@@ -3795,7 +3813,7 @@
    "tagged": true,
    "table": true,
    "title": "Who votes in the primary that decides the seat?",
-   "pages": 7,
+   "pages": 11,
    "expect": {
     "width": 1920,
     "height": 1080

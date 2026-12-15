@@ -7,8 +7,8 @@
  "last_seen": {
   "work/build/guide/chapters/12-graphic-devices.json": 26025,
   "work/build/guide/chapters/18-components.json": 117336,
-  "work/build/app-kit/plates/a44.json": 406896,
-  "work/build/app-kit/plates/report-page.css": 12860,
+  "work/build/app-kit/plates/a44.json": 412911,
+  "work/build/app-kit/plates/report-page.css": 13307,
   "work/build/app-kit/plates/a47.json": 38897,
   "work/build/app-kit/plates/slide-deck.css": 3518,
   "work/build/app-kit/plates/a46.json": 13162,
@@ -87,7 +87,36 @@
   "work/build/app-kit/plates/social.css": 17344,
   "work/build/guide/specimens/manifest-newsletter.json": 18275,
   "work/build/guide/chapters/22-newsletter.json": 0,
-  "work/build/app-kit/plates/atlas-test.json": 83252
+  "work/build/app-kit/plates/atlas-test.json": 83252,
+  "work/build/guide/chapters/24-reports.json": 41037,
+  "work/build/guide/specimens/s-24-1-correct.html": 2335,
+  "work/build/guide/specimens/s-24-1-failure.html": 3114,
+  "work/build/guide/specimens/s-24-10-correct.html": 544,
+  "work/build/guide/specimens/s-24-10-failure.html": 2439,
+  "work/build/guide/specimens/s-24-11-correct.html": 541,
+  "work/build/guide/specimens/s-24-11-failure.html": 2118,
+  "work/build/guide/specimens/s-24-12-correct.html": 8429,
+  "work/build/guide/specimens/s-24-12-failure.html": 2082,
+  "work/build/guide/specimens/s-24-13-correct.html": 542,
+  "work/build/guide/specimens/s-24-13-failure.html": 2039,
+  "work/build/guide/specimens/s-24-2-correct.html": 565,
+  "work/build/guide/specimens/s-24-2-failure.html": 4334,
+  "work/build/guide/specimens/s-24-3-correct.html": 3595,
+  "work/build/guide/specimens/s-24-3-failure.html": 2345,
+  "work/build/guide/specimens/s-24-4-correct.html": 540,
+  "work/build/guide/specimens/s-24-4-failure.html": 2085,
+  "work/build/guide/specimens/s-24-5-correct.html": 549,
+  "work/build/guide/specimens/s-24-5-failure.html": 1974,
+  "work/build/guide/specimens/s-24-6-correct.html": 544,
+  "work/build/guide/specimens/s-24-6-failure.html": 2227,
+  "work/build/guide/specimens/s-24-7-correct.html": 544,
+  "work/build/guide/specimens/s-24-7-failure.html": 1878,
+  "work/build/guide/specimens/s-24-8-correct.html": 542,
+  "work/build/guide/specimens/s-24-8-failure.html": 2037,
+  "work/build/guide/specimens/s-24-9-correct.html": 541,
+  "work/build/guide/specimens/s-24-9-failure.html": 2017,
+  "work/build/guide/specimens/s-24-opener.html": 1119,
+  "work/build/guide/specimens/manifest-reports.json": 13107
  },
  "rows": [
   {
@@ -472,6 +501,39 @@
    "label": "MS-A2-1: the atlas test's record kept whole",
    "bytes": 0,
    "files": []
+  },
+  {
+   "time": "2026-12-15T22:23:38Z",
+   "owner": "EP",
+   "label": "B24, B25, B29, B11 (cover), B27 (foot line), FE8-13, FE8-14 tuned, FE12-06, FE4-07 and the editor's chapter 24 words: A44's plate, the report style, chapter 24's file and specimens",
+   "bytes": 7291,
+   "files": [
+    {
+     "path": "work/build/app-kit/plates/a44.json",
+     "before": 406896,
+     "after": 412911
+    },
+    {
+     "path": "work/build/app-kit/plates/report-page.css",
+     "before": 12860,
+     "after": 13307
+    },
+    {
+     "path": "work/build/guide/chapters/24-reports.json",
+     "before": 40338,
+     "after": 41037
+    },
+    {
+     "path": "work/build/guide/specimens/s-24-12-correct.html",
+     "before": 8288,
+     "after": 8429
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-reports.json",
+     "before": 13118,
+     "after": 13107
+    }
+   ]
   }
  ],
  "pages": []

@@ -4,11 +4,16 @@ Oath & Action Brand Guide, Edition 06. December 15, 2026. Engineer I (EI): the i
 
 ## Status
 
-- 21:04 UTC: read the brief, the role file, DR-465 to DR-491, D5-570 to D5-574 and findings FE2-01, FE2-03, FE2-08, FE2-10, FE2-16, FE2-22 and FE2-23 with their later layers. Proving the chains on the untouched tree next.
-- 21:09 UTC: the four chains I use, each run once on the untouched tree under the lock, with a hash of every file under `work/build/guide`, `work/build/assets`, `work/build/tokens`, `work/handoffs/phase-2` and the stage A proofs taken before and after (11,472 files): `stage_a_identity_build.py` rewrote the five files D4-222 names and nothing else (the letterhead proof +10,108 bytes, `s-04-1-correct` +72, `s-09-3-correct` +184, `s-09-3-failure` +160, `s-17-hinge-failure` +1,240), and 0 files differ once the five go back; `stage_b_ch12_systems_build.py`, `stage_b_ch10_build.py --no-draw` and `stage_c_ch18_build.py` each rewrote 0 files. My wrapper `S/a3/EI/chain_identity.sh` copies the five, runs the chain and puts them back every time.
-- 21:09 UTC: `stage_b_ch12_systems_build.py`: Rule 12.7's Place row (DR-486) typed and built. Done, nobody's next.
-- 21:14 UTC: `stage_c_ch18_build.py`: Rule 18.21's clause (DR-490, A2-EA-8) typed and built; `--check` says current. Done, nobody's next.
-- 21:18 UTC: `guide-shell.css`: the reset for code stages in the accessibility lead's form (R3). Proved at 21:44 UTC; the proof has its own section below. **For EV:** `web-page.mjs` reads `guide-shell.css` (the 1x and 2x switch rules alone, `res_switch_css()`), so the build now names the shell among the inputs of plates A04 to A08, A11 to A20 and A50. My change touches neither rule it reads; your chapter 20 and 21 run orders clear the warning.
+- 21:04 UTC: read the brief, the role file, DR-465 to DR-491, D5-570 to D5-574 and findings FE2-01, FE2-03, FE2-08, FE2-10, FE2-16, FE2-22 and FE2-23 with their later layers.
+- 21:09 UTC: the four chains I use, each run once on the untouched tree under the lock, with a hash of every file under `work/build/guide`, `work/build/assets`, `work/build/tokens`, `work/handoffs/phase-2` and the stage A proofs taken before and after (11,472 files). `stage_a_identity_build.py` rewrote the five files D4-222 names and nothing else (the letterhead proof +10,108 bytes, `s-04-1-correct` +72, `s-09-3-correct` +184, `s-09-3-failure` +160, `s-17-hinge-failure` +1,240), and 0 files differ once the five go back. `stage_b_ch12_systems_build.py`, `stage_b_ch10_build.py --no-draw` and `stage_c_ch18_build.py` each rewrote 0 files. My wrapper `S/a3/EI/chain_identity.sh` copies the five, runs the chain and puts them back every time; it ran three times after that, and the five hold their first bytes at the end.
+- `stage_b_ch12_systems_build.py`: done, nobody's next, 21:09 UTC. Rule 12.7's Place row (DR-486).
+- `stage_c_ch18_build.py`: done, nobody's next, 21:14 UTC. Rule 18.21's clause (DR-490, A2-EA-8); `--check` says current.
+- `guide-shell.css`: done for stage 1, nobody's next, 21:18 UTC, proved at 21:44 UTC. The reset for code stages in the accessibility lead's form (R3); the proof has its own section below. **For EV:** `web-page.mjs` reads `guide-shell.css` (the 1x and 2x switch rules alone, `res_switch_css()`), so the build names the shell among the inputs of plates A04 to A08, A11 to A20 and A50. My change touches neither rule it reads; your chapter 20 and 21 run orders clear the warning.
+- `stage_b_ch10_build.py`: done, nobody's next, 21:27 UTC. Rule 10.9's seventh group, its sentence on lists, the two rows, the caption and the new row in `s-10-9-correct`. **For ED:** the studio's likeness test scores Explain and Education 0.9233, at the 99.5th percentile, over the flag of 0.9091, so the why takes your second form (I29) with the figure 0.92; the sentence as built is under Requests, item 9.
+- `stage_a_identity_chapters.py`, `stage_a_identity_s03.py`, `stage_a_identity_s04.py`, `stage_b_identity_ch12.py`: done for stage 1, nobody's next, 22:07 UTC. Every stage 1 row of the editor's set 1 (I3 to I24) is typed and built, with the main session's three rulings of 21:34 and 21:58 UTC: Rule 03.4's builders line takes "on a 1x screen"; Rule 12.2's mock page keeps its heading and alt; the crop's measure was run once into `20261111_Stage-C-Round-1-Identity-Figures.json`. Rule 04.3's "Master" row and Rule 04.6's rows are unchanged.
+- **Rule 04.7's plates and its row agree** (the editor's I19): the tiles in `s-04-7-correct` and `s-04-7-failure` raise B 2 percent of the tile, unrounded. The identity proofs' avatar plate does not, since its file has no writer: Requests, item 1.
+- **The design director's Spec 16 is built, with one measure left as it was:** Rule 12.2's correct pages keep their 330 px text block where the spec gives 310. Requests, item 3, has the reason and the figures.
+- 22:22 UTC: stage 1 is complete on my side. I wait for the main session: the design director's look at the eight changed plates, the editor's read of two sentences, and "identity answer logged" for stage 2. Stage 2's preparation is under Contracts.
 
 ## The reset's proof (DR-490, register row A2-EA-7), as the accessibility lead's R3 asks
 
@@ -117,6 +122,35 @@ Stage 2, in the accessibility lead's form (R11: every drawing a named image, exa
 
 Tried in scratch on a copy of my built page; the figures are below.
 
+### The two mechanisms, tried in scratch (`S/a3/EI/mech/mech_test.cjs`, results in `mech-results.json`)
+
+**A. The line through `--oa-icon-line`.** One symbol whose stroke reads `var(--oa-icon-line,3.3508)`, used in the switch at 24 px and at 48 px, with the rule `@media (min-resolution: 2dppx) { .oa-at-1x { display: none } .oa-at-2x { display: inline; --oa-icon-line: 4.3 } .oa-at-1x[href$="-48px"] + .oa-at-2x { --oa-icon-line: 5.33 } [data-icon="CL-051"] > .oa-at-2x { --oa-icon-line: initial } }`. Ink measured across the line on a capture; Chromium's edges fall on quarter pixels, so each figure is good to half a device pixel.
+
+| Drawing | 1x | 1.5x | 2x | 3x |
+|---|---|---|---|---|
+| The 48 px switch | the fit, 2 px | the fit, 2 px | the master, 4.0 device pixels, 2.00 px | 6.0 device pixels, 2.00 px |
+| The 24 px switch | the fit, 1 px | the fit | the master, 1.5 device pixels (4.3 units is 1.61) | 2.5 device pixels, 0.83 px (4.3 units is 0.81) |
+| The 24 px switch marked CL-051 | the fit | the fit | the master, 1.5 device pixels (its own line is 1.26) | 2.0 device pixels, 0.67 px (its own line is 0.63) |
+| The master at 48 px with no switch | 1.5 px | | 2.5 device pixels, 1.25 px | 4.0 device pixels, 1.33 px |
+| The master as the sprite writes it today, `stroke-width` an attribute, with `stroke-width: 5.33` set on its `<use>` by a rule | 1.5 px | | 2.5 device pixels | 4.0 device pixels |
+
+The last row is the proof that a rule on the `<use>` alone changes nothing: it draws exactly as the master with no rule. The identity designer's landing list gives the line as a rule "beside line 140" that selects the size; it needs `Sprites.symbol`'s change as well (C3, step 1). At 2x the 24 px line at 4.3 units and the line at 3.35 both capture as 1.5 device pixels inside this measure's half-pixel grain; the 3x row parts them.
+
+**B. The masthead's third drawing.** A copy of my built page with the cover's display master added to the home link as `svg.wm.wm-d` and C4's three rules, with `print` added to the first query.
+
+| Window | Density | Drawings in the link | Shown | Its box | The link's name | The masthead |
+|---|---|---|---|---|---|---|
+| 1440 px | 1x | 3 | 1, `wm-24` | 221 by 24 | "Oath & Action", one image | 101 px |
+| 1440 px | 2x | 3 | 1, `wm-d` | 217.39 by 24 | the same | 101 px |
+| 1024 px | 1.5x | 3 | 1, `wm-d` | 217.39 by 24 | the same | 101 px |
+| 390 px | 1x | 3 | 1, `wm-24` | 221 by 24 | the same | 89 px |
+| 390 px | 2x and 3x | 3 | 1, `wm-d` | 217.39 by 24 | the same | 89 px |
+| 360 px | 1x | 3 | 1, `wm-16` | 152 by 16 | the same | 89 px |
+| 360 px | 3x | 3 | 1, `wm-d` | 144.92 by 16 | the same | 89 px |
+| 1440 px, print media | 1x | 3 | none drawn: the masthead is `display: none` | | none | 0 |
+
+No window scrolled sideways on screen, and the masthead keeps its height. Under print media the page reads 1,802 px wide in a 1,440 px window, on the starting build too, so it is no part of this prototype.
+
 ### C5. What `guide_check.js` and the strict build will ask of each new master
 
 The strict build (`guide_build.py --strict`):
@@ -148,24 +182,87 @@ Other checks a landing meets: `sprite_check.js` (every symbol beside its file, a
 
 ## Requests
 
-(None yet.)
+1. **Main session: the identity proofs' avatar, a twin with no writer (rule 19).** `stage_a_identity_proofs.py`, `_b_tile()` (line 107), draws `s-proofs-avatar`: "Ampersand B alone on the Charcoal tile, as Rule 04.7 sets it for social avatars and the app icon." Its B stands centered in the tile. Rule 04.7's new row reads "Centered left to right by its box and raised 2 percent of the tile, because B’s ink sits low in its box". The mend is one clause, the foot padding I gave `_tile()` in `stage_a_identity_s04.py`. The file is in the identity chain I run and in no owner's list.
+2. **The design director: chapter 03's opener has no spec.** The editor's I22 leaves "the order and sizes" to the design director, and Specs 1 to 17 hold none. I built the fresh-eyes sketch's order, which the editor's alt (I24) describes: Wordmark (L1), Masthead (L3), Stacked (S1), Monogram (L8); a hairline; the label "For taglines and sections" in the plate's tag style; then L4, L7, and L5 where the column holds it. Every lockup keeps its size. The hairline is the surface's hairline token, 28 px under the four and 20 px over the label. Captures: `S/a3/EI/shots/b4/newsprint-1x-1440/s-03-opener.png` and `newsprint-2x-390/`.
+3. **The design director: Spec 16's 310 px text block, which I did not take.** The spec narrows the correct pages' block from 330 to 310 px so that the column "ends on 350" and B's ink at x 374.5 clears it by 24.5 px. Every box in a specimen is border-box (`.oai * { box-sizing: border-box }`), so the block's 330 px hold its 40 px paddings: the words run from x 41 and end on 291 today, and at 310 they would end on 271 and wrap again. As built with 330: the words' ink ends at x 286 and y 265 on the Newsprint page (y 238 on the Charcoal page); B's ink begins at x 373 beside them and at x 340 at the foot; the nearest watermark pixel stands 91.8 px from the words. So the clearance the spec asks for holds with the block as it was, and no word moves. Say if you want 310 all the same. One more figure as built: the page's 1 px keyline sits inside its 360 px, so the foot cuts B 74.0 units down, where the spec says 74.9, and 35.7 percent of the ink is outside.
+4. **The design director: Rule 12.4's plate could now carry a larger B.** Its generator chose 232 px in November as "the largest that keeps Rule 04.8's measures". At the new place the measure passes every height to 268 px (at 232: 34.2 percent outside, one piece, 57.3 px from the words against a 27.2 px line). Spec 16 keeps 232, and so did I; the notes say both.
+5. **The design director and the creative director, for their look:** on a 390 px phone the true-size plates of 528 and 600 px scroll sideways in their frames, as they always have, so the first view of `s-04-8-correct` and of the two watermark plates ends left of the beak. The 360 px plate of Rule 12.4 shows its whole crop.
+6. **Main session, for stage 2: two files with no writer.** `work/build/chart-kit/forms/social-data-card.js` holds its own copy of the lockmark's 48 px master and draws the 96 px sign-off on a chart's card; C1 moves that sign-off to the smooth display master. `work/build/guide/code/c-18-masthead.html` and `.css`, the masthead a builder copies, carry two wordmarks and would need the third to follow Rule 03.6's new sentence. `stage_b_identity_ch01.py` and `stage_a_identity_s1.py` are in the same case for chapter 01's pillars figure and the minimum sizes record.
+7. **The identity designer and the editor: three thresholds.** The end mark switches at exactly 1 device pixel to the CSS pixel (DR-180), the icons at 2 (DR-179), and B30's wordmark at 1.5. FE2-01 says the end mark already switches at 1.5, and it does not. Rules 03.4 and 04.1 print 1.5 since 21:26 UTC. C4 has the detail.
+8. **The identity designer: the line weight needs more than a rule in the shell.** Your landing list sets the master's line "beside line 140". A rule on the `<use>` changes nothing, measured (the mechanisms, table A, last row). `Sprites.symbol` has to write the stroke through a custom property first; C3 gives the steps and the bytes.
+9. **The editor, to read as built.** Rule 10.9's why: "... one pair in a hundred scores 0.91 or more. Six of the seven groups of neighbors score under that, and their risk lies in the subjects, since a builder looking for a hearing can reach for Public meeting although the two drawings score −0.09. Of those, Doctrine favoring the appointing coalition and Local government come closest, at 0.84, closer than 88 pairs in a hundred. Explain and Education score 0.92, so their risk lies in the drawings too." Rule 03.4's builders line: "For the wordmark on a 1x screen, the 16 px master runs from 16 to 19 px tall, ... For ampersand B on a 1x screen, the 16 px master runs from 16 to 23 px, ...".
 
 ## Routine calls
+
+- D5-xxx | The reset takes the accessibility lead's form, `.code-stage :where(*)::before`, at weight (0,1,1) | R3 rules it; a set's own `box-sizing` still wins, since each plate's style comes later in the page
+- D5-xxx | The reset's "after" page is the starting build with the one rule exchanged, and my own strict build is checked by text to hold the same rule | Other owners' changes to a code set since the start would otherwise enter a proof of one selector
+- D5-xxx | Rule 10.9's why takes the editor's second form, with the pair's sentence last in the paragraph | The studio's test scores the pair over the flag; set after "Of those ...", so "those" still points at the six
+- D5-xxx | Chapter 10's generator picks that sentence from the figure and stops if an earlier group ever reaches the flag | The words cannot outlive the figures
+- D5-xxx | The likeness record of a pair measured after the first run says when it joined, from a table in the generator | The script wrote "measured in the round 3 fix pass" for any later pair, which was false for this one
+- D5-xxx | Rule 04.7's two plates raise B 2 percent of the tile, unrounded, by a foot padding of 4 percent on each tile | The editor's I19: a correct plate obeys its own row; the main session ruled the same form for the kit's tiles at 21:34 UTC
+- D5-xxx | Chapter 03's opener follows the fresh-eyes sketch's order at today's sizes | No spec names another; the editor's alt gives that order, and the builder found L4 and L5 at their minimums
+- D5-xxx | Rule 12.2's correct pages keep their 330 px text block, where Spec 16 gives 310 | The block is border-box, so the clearance the spec wants holds already and no word moves (Requests, item 3)
+- D5-xxx | Rule 12.4's plate keeps B at 232 px, and its generator now asks that the height in use passes the measure at the proportions in use | Spec 16 keeps every plate's size; at the new place the old test, "the largest that passes", gives 268 px
+- D5-xxx | The crop's measure ran through `rule_12_4()` alone, once, under the lock | The script's command line also writes November's comparison page again, a closed board's record
+- D5-xxx | Rule 03.4's builders line takes "on a 1x screen" twice, after "For the wordmark" and after "For ampersand B" | The ruling gives the three words and no place; both sentences give ranges the new sentences qualify, and the lockmark's ranges wait for C1
+- D5-xxx | `s-04-8-failure` stays as it is | Spec 16: its B already stands with its beak inside, so its one fault is the one its caption names
+- D5-xxx | Stage 2's line weight goes through a custom property in the sprite's symbols, and the display master enters the masthead as a third inline drawing | Each tried in scratch first; a rule on the `<use>` alone was measured to do nothing
 
 ## Measures
 
 - DR-486: +24 bytes in 1 changed file(s) of 1 named (EI)
 - DR-490 (A2-EA-8), Rule 18.21: +133 bytes in 1 changed file(s) of 1 named (EI)
+- B29 words (FE2-03: Rule 04.8's title, sentence and The beak row), B30 words (FE2-01, FE2-08's introduction, FE2-10's row, FE2-16): +1,411 bytes in 3 changed file(s) of 3 named (EI)
+- B35 words (FE2-22, FE2-23: Rule 10.9, s-10-9-correct): +1,674 bytes in 3 changed file(s) of 3 named (EI)
+- DR-490 (A2-EA-7), the shell's reset: +40 bytes in 1 changed file(s) of 1 named (EI)
+- B30: chapter 03's opener plate and caption (FE2-08), Rule 04.7's plates with B raised (FE2-10): +901 bytes in 5 changed file(s) of 5 named (EI)
+- B29: Rule 12.2's Crop row (FE2-03): +38 bytes in 1 changed file(s) of 1 named (EI)
+- B29: the plates of Rules 04.8, 12.2 and 12.4 re-placed with the beak inside, with their captions and alts (FE2-03; the design director's Spec 16); Rule 03.4's builders line (the main session's ruling, 21:34 UTC): +988 bytes in 6 changed file(s) of 8 named (EI)
+
+By my own hashes against my first snapshot: 17 files under `work/build/guide` moved by my changes, +5,209 bytes in all, and two figures files under `work/handoffs/phase-2`, +543. The five plates FE2-03 names weigh 3 bytes less than before (`s-04-8-correct` 0, `s-04-8-failure` unchanged, `s-12-pattern-correct` -1, `s-12-watermark-correct` -2, `s-12-watermark-failure` 0). FE2-22 estimated about 2,000 bytes for the new row and it took 921; nothing ran over its estimate. My last strict build weighs 15,615,724 bytes with every owner's work as it stood at 22:08 UTC, against 15,595,414 at the opening.
+
+Two files outside `work/build/guide` are generator outputs and moved with their generators: `work/handoffs/phase-2/20261110_Stage-B-Ch10-Figures.json` (the new pair's likeness and its record, +541 bytes) and `work/handoffs/phase-2/20261111_Stage-C-Round-1-Identity-Figures.json` (key `rule_12_4` alone: its 36 heights, `largest_that_passes` 232 to 268, and the two proportions; `ch17` and `date` are byte for byte the same).
 
 ## Moved exports
 
-None. My stage 1 changes touch no kit export.
+None. My stage 1 changes touch no kit export, and no file under `work/build/assets` or `work/build/tokens` differs from my first snapshot (11,472 files hashed at 21:05 and at 22:22 UTC).
 
 ## Not made
 
 | Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
 |---|---|---|---|---|---|---|
+| EI3-1 | FE2-10; the editor's I19 | The identity proofs' avatar plate, `s-proofs-avatar` (`stage_a_identity_proofs.py`, `_b_tile()`) | B stands centered in the tile, and Rule 04.7's row now raises it 2 percent | The foot padding `_tile()` takes in `stage_a_identity_s04.py`, one clause | The file has no writer in this chat | Open, for the main session |
+| EI3-2 | FE2-03 | `s-04-8-failure` | The finding lists it among five plates to re-place | None: its B already keeps its beak inside | The design director's Spec 16 leaves it as it is | Closed by Spec 16 |
+| EI3-3 | The design director's Spec 16 | `s-12-watermark-correct`, the text block | The spec gives 310 px and the plate keeps 330 | 310, if the design director still wants it once the border-box measure is known | The clearance the spec asks for holds at 330, and 310 would wrap the words again | Open, for the design director |
+| EI3-4 | The measure of December 15 | `s-12-pattern-correct` | B stands at 232 px where the measure now passes to 268 | `CROP_B_H = 268`, if the design director wants the largest B again | Spec 16 keeps every plate's size | Open, for the design director |
+| EI3-5 | FE2-01; my reading of `END_CSS` | Rules 03.4, 04.1 and 04.6 | Three thresholds for one kind of switch: 1, 1.5 and 2 device pixels to the CSS pixel | One sentence that says why they differ, or one threshold | No answer names it, and the masters land in stage 2 | Open, for the identity designer and the editor |
+| EI3-6 | My reading at 390 px | `s-04-8-correct` and the two watermark plates on a phone | The frame's first view ends left of the beak, since a true-size plate wider than the column scrolls | A fit view for these plates, or nothing | Every wide true-size plate behaves so, and no finding names it | Open, low |
+| EI3-7 | The reset's proof | `S/a3/EI/plates_shot.cjs`, my capture of plates from two builds | A plate that did not change still differs by antialiasing when the page above it grew, since the figure's top falls on another fraction of a pixel (218,656.828 against 219,244.203 for `s-04-7-correct`) | Compare by measure on the page, as I did for the tiles, or draw each plate alone | Found at the end of the run | Open, a note for whoever compares plates across builds |
 
 ## Tested
 
+- **The chains, before any edit:** the four generators on the untouched tree, each with hashes of 11,472 files before and after (Status, 21:09 UTC).
+- **Every run after that** (the identity chain three times, chapter 10's builder twice, chapter 12's systems builder once, chapter 18's once, the crop's measure once), each under the lock with hashes before and after: only the files each change names moved. At the end, 19 output files of mine differ from the first snapshot, the five files of D4-222 hold their first bytes, and nothing under `work/build/assets` or `work/build/tokens` differs. The other eleven changed files under `work/build/guide` are chapters 16, 23 and 24's and the kit's manifests, other owners' work.
+- **Words against the editor's rows,** by a word-level `git diff` of each chapter file after its run: I1 to I5, I9, I16 to I21 and I25 to I30 read as written, with curly apostrophes and no-break spaces as the files set them. I6, I7, I10, I11, I13, I14 and I22 to I24 are typed from the rows; I read each caption on its capture and each alt in `manifest-identity.json` against its row.
+- **The reset:** the four items of R3, in their own section.
+- **Strict builds into `S/a3/EI/b1` to `b4`,** each under the lock, after each group. Every warning in every one names another owner's region: the kit's plates older than `oa-app.mjs`, `timeline.js`, the report and print renderers and the brief's data file, and chapter 23's plates mid-change. The last, at 22:08 UTC: 466 rules, 27 warnings, all of chapters 24 and 25's kit plates. None names chapters 03, 04, 08, 09, 10, 12 or 18, the shell or the sprite. I repaired none of them.
+- **`stage_c_ch18_build.py --check`:** current, at 21:14 and again at 22:22 UTC.
+- **The likeness test** on Explain and Education, by chapter 10's builder with `icon_likeness_check.js`'s own functions: 0.9233, percentile 99.5; the run's distribution equals the stored one (7,750 pairs, flag 0.9091).
+- **The crop's measure** (`stage_c_identity_round1.rule_12_4`), first as a dry run that wrote to scratch, then once into the figures file: at 232 px, 34.2 percent outside, one piece, 57.3 px from the words; largest that passes 268; one piece at 268 at every offset within 4 px. On my own raster of the master's path (`S/a3/EI/crop_measure.py`, 20 px to the unit, which gives the findings' own figures back: 34.5 percent for today's cover, 38.1 and 31.2 at 72 and 78 units): the three new crops are one piece with the beak whole, 34.7, 34.7 and 35.7 percent outside, and Rule 12.4's crop holds both at every offset within 4 px.
+- **The changed plates read on a built page** (`S/a3/EI/b4/guide.html`; `b2` for chapter 10's), each figure captured at 1440 px at 1x and at 390 px at 2x and read by eye: `s-03-opener`, `s-04-7-correct`, `s-04-8-correct`, `s-10-9-correct`, `s-12-pattern-correct`, `s-12-watermark-correct`, `s-12-watermark-failure`. In each crop the beak stands whole inside the edge and B sinks through the foot; the opener shows four, the hairline, the label and three at 1440 px, and six lockups in one column at 390 px; the new row of Rule 10.9's plate sets Explain and Education with their words, IDs and 0.92.
+- **The watermark's clearance, measured on the built plate:** Requests, item 3.
+- **The tiles, measured on the page** (`S/a3/EI/tiles_measure.cjs`): all nine tiles of the two plates on the starting build and on mine. B's height is 0.58 of the tile and its center stands on the tile's center left to right in both; its rise is 0 before and 2.0 percent of the tile after (3.60 px at 180 px, 1.27 at 64, 0.96 at 48, 0.63 at 32).
+- **Stage 2's two mechanisms,** in scratch (Contracts).
+- **Every edited `.py` file compiles** (`py_compile` after each save). I edited no `.js` or `.mjs` file in the repository.
+
 ## Not tested
+
+- `guide_check.js` on the page, at any width: I ran its `codeMatch` alone. Its self-test, axe, the keyboard paths, forced colors, the text and red tests and `fitSwitch` did not run on my build. The main session's check or the accessibility lead's turn covers them.
+- `guide_build.py --self-test` and `sprite_check.js`: not run; I changed neither the build nor the sprite.
+- The changed plates at 1024 and 360 px, in print, and under forced colors. The captures at 1440 px at 2x were taken and not read by eye, but for the tile row.
+- `s-04-7-failure` and `s-04-8-failure` by eye on the built page; the first by measure only, the second by its unchanged bytes.
+- A pixel compare of each changed plate against the starting build inside the region its decision names: my captures cannot give it (register row EI3-7). The tiles are proved by measure and the crops by geometry and by eye.
+- The words of other owners' plates and every kit export: not mine to read.
+- The identity chain's letterhead PDF (`--pdf`): never run.
+- Stage 2's steps beyond the two mechanisms: no candidate master was placed in a build, since the identity designer builds each in its own scratch copy.
+- The design director's and the creative director's looks, and the editor's read of the two sentences under Requests, item 9, have not happened yet.
