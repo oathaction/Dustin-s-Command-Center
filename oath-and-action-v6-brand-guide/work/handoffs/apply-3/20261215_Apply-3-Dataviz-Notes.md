@@ -7,8 +7,11 @@ DV holds `work/build/chart-kit/specs/s100.json`, `s106.json` and `s110.json`, th
 ## Status
 
 - 21:09 UTC: notes started. Rulings and Contracts below are final enough to build from. Each says where a later line could move it.
-- `timeline.js`: not yet edited. I write `timeline.js: done, HH:MM UTC` here the moment the last form edit is in.
-- `step-tracker.js`: no edit in this chat (Ruling 3). Engineers P and V plan for one form edit, the timeline's.
+- **`timeline.js`: done, 21:17 UTC.** This is the chart kit's only form edit in this chat; `step-tracker.js` is not edited (Ruling 3). Engineers P and V can plan their run orders after it. With `listed` absent the form draws the same bytes as before: 3,240 drawings of the kit's 108 specs, hashed before and after, are identical.
+- 21:15 UTC: `work/build/data/illustrative-research-brief-01.csv` holds the new row, `work-paid-hours`, value 200. The data check passes, 44 of 44.
+- 21:16 UTC: `s106.json` and its sidecar `eac-primary-types-2026-counts.meta.json` rewritten by their generators, one line each: the chart's source line now ends at the Massachusetts statute, as the editor's module has held it since chat 15b (Request 1). The explainer's back prints its source lines from the words module, so no export should move; the export compare at my close says whether one did.
+- S110's spec does not set `listed` yet. It follows with the editor's six list lines and event 3. Until then S110 draws as it did, so page 13 builds as today.
+- Waiting on: the editor's six list lines, event 3 and S106's guide; the design director's spec for page 10 (`row_gap`) and page 13; the research lead's F2 and F4.
 
 ## Rulings
 
@@ -116,7 +119,12 @@ None of mine. The editor writes every word a chart prints.
 
 ## Requests
 
-(being written)
+1. **For the main session: S106's spec and its sidecar held a source line the generators no longer write.** Before any change of mine, I ran both generators in a scratch copy to prove they reproduce today's files. Every file came back the same but two: `work/build/chart-kit/specs/s106.json` (`source_line`) and `work/build/data/eac-primary-types-2026-counts.meta.json` (`printed_source_line`). Both ended with a sentence the editor moved out of the back's source line in chat 15b, into `back.front_source_line`:
+   - On disk until 21:16 UTC, after "Massachusetts’s rule is M.G.L. c. 53, §§ 37 and 38.": "Secretary of the Commonwealth of Massachusetts, election statistics, Question 3, state election of November 3, 2026, Massachusetts. Retrieved December 5, 2026. Yes 1,036,345, no 1,613,458; the shares leave out blank ballots."
+   - As the generators write it from the editor's module: the line ends at "Massachusetts’s rule is M.G.L. c. 53, §§ 37 and 38."
+   What I did: my data row needs `ch24_25_chart_data.py` to run, and that script writes the sidecar, so the sidecar took the generator's line at 21:15 UTC. The kit then failed S106 ("the source line differs from ... printed_source_line"), which would have stopped Engineer P's build of the explainer, so I ran `ch24_25_chart_specs.py` at 21:16 UTC and the spec took the same line. The kit passes S106 again. Question 3 is not S106's data, so the shorter line is the right one for the chart, and the explainer's back prints its two source lines from the words module, where the Question 3 record keeps its own line. This is a change no finding names. If you want the old line kept, the place to keep it is a line in the editor's module, and I will run the generators again.
+2. **For the editor, with the accessibility lead's R6.1: S110's alt.** With `listed`, the drawing holds the axis and six numbered discs, and the list under it carries the events. R6.1 gives the alt's form: it names the chart and says "Six events, numbered on the axis and listed in order under it." The alt is `CHARTS['S110']['alt']` in `phase4_ch24_words.py`; my generator carries it into `s110.json`, and the page reads `d.spec.alt` unless it sets `chart_alt`.
+3. **For the main session: my scratch scripts.** The brief's file table gives me no line for new scripts, so the four I wrote stand in `S/a3/DV/`: `draw_all.mjs` (every kit drawing hashed, the proof that the form edit moved nothing), `draw_one.mjs`, `still.mjs` and `capture.cjs` (the before and after pictures). Say if you want them kept as `work/build/scripts/apply/apply3_dv_*`, and I will copy them.
 
 ## Routine calls
 

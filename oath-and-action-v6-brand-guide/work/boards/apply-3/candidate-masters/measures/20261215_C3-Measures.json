@@ -1,0 +1,204 @@
+{
+ "20261215_L4-Monogram-And-Tagline-Candidate.svg": {
+  "adds": true,
+  "prussian_twin": "20261215_L4-Monogram-And-Tagline-Prussian-White-Candidate.svg",
+  "bytes": 17799,
+  "tagline_line_1": {
+   "scale": 0.22,
+   "box": [
+    368.65,
+    25.12,
+    338.05,
+    29.17
+   ]
+  },
+  "tagline_line_2": {
+   "scale": 0.22,
+   "box": [
+    368.65,
+    60.95,
+    185.7,
+    29.22
+   ]
+  },
+  "box": [
+   706.7,
+   108
+  ]
+ },
+ "20261215_L5-Wordmark-And-Tagline-Candidate.svg": {
+  "adds": true,
+  "prussian_twin": "20261215_L5-Wordmark-And-Tagline-Prussian-White-Candidate.svg",
+  "bytes": 20406,
+  "tagline": {
+   "scale": 0.24,
+   "box": [
+    0,
+    142.86,
+    581.35,
+    32.01
+   ]
+  },
+  "box": [
+   978.31,
+   175.5
+  ]
+ },
+ "20261215_L6-Editorial-Signature-Candidate.svg": {
+  "adds": true,
+  "prussian_twin": "20261215_L6-Editorial-Signature-Prussian-White-Candidate.svg",
+  "bytes": 21898,
+  "tagline": {
+   "scale": 0.15,
+   "box": [
+    80,
+    185.18,
+    363.34,
+    20.0
+   ]
+  },
+  "box": [
+   1400,
+   300
+  ],
+  "wordmark_scale": 0.47037,
+  "lockmark_box": [
+   1170.5,
+   74.9,
+   148,
+   148
+  ],
+  "lockmark_ink": [
+   1173.58,
+   77.98,
+   1315.42,
+   219.82
+  ],
+  "lockmark_ink_middle_y": 148.9,
+  "strip_middle_y": 150,
+  "wordmark_left": 80,
+  "lockmark_ink_right_margin": 84.58
+ },
+ "20261215_L7-Section-Masthead-Explain-Candidate.svg": {
+  "adds": true,
+  "prussian_twin": "20261215_L7-Section-Masthead-Explain-Prussian-White-Candidate.svg",
+  "bytes": 6207,
+  "box": [
+   1487.98,
+   108
+  ],
+  "word": "EXPLAIN",
+  "word_origin_x": 1098.31,
+  "word_ink": [
+   1104.36,
+   1487.98
+  ],
+  "word_advance_units": 395.73,
+  "word_advance_em": 4.7793,
+  "kerns_font_units": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "baseline_y": 84.12,
+  "cap_top_y": 23.88,
+  "cap_units": 60.24,
+  "cap_band_middle_y": 54.0,
+  "hairline_x": 1038.31,
+  "width_px_where_wordmark_is_40_px_tall": 551.1,
+  "width_px_where_word_is_13_px": 233.6
+ },
+ "20261215_L7-Section-Masthead-Track-Candidate.svg": {
+  "adds": true,
+  "prussian_twin": "20261215_L7-Section-Masthead-Track-Prussian-White-Candidate.svg",
+  "bytes": 6130,
+  "box": [
+   1407.55,
+   108
+  ],
+  "word": "TRACK",
+  "word_origin_x": 1098.31,
+  "word_ink": [
+   1101.66,
+   1407.55
+  ],
+  "word_advance_units": 311.36,
+  "word_advance_em": 3.7604,
+  "kerns_font_units": [
+   0,
+   0,
+   -81,
+   0
+  ],
+  "baseline_y": 84.12,
+  "cap_top_y": 23.88,
+  "cap_units": 60.24,
+  "cap_band_middle_y": 54.0,
+  "hairline_x": 1038.31,
+  "width_px_where_wordmark_is_40_px_tall": 521.3,
+  "width_px_where_word_is_13_px": 221.0
+ },
+ "20261215_L7-Section-Masthead-Connect-Candidate.svg": {
+  "adds": true,
+  "prussian_twin": "20261215_L7-Section-Masthead-Connect-Prussian-White-Candidate.svg",
+  "bytes": 7759,
+  "box": [
+   1550.9,
+   108
+  ],
+  "word": "CONNECT",
+  "word_origin_x": 1098.31,
+  "word_ink": [
+   1102.49,
+   1550.9
+  ],
+  "word_advance_units": 455.93,
+  "word_advance_em": 5.5064,
+  "kerns_font_units": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "baseline_y": 84.12,
+  "cap_top_y": 23.88,
+  "cap_units": 60.24,
+  "cap_band_middle_y": 54.0,
+  "hairline_x": 1038.31,
+  "width_px_where_wordmark_is_40_px_tall": 574.4,
+  "width_px_where_word_is_13_px": 243.5
+ },
+ "20261215_L7-Section-Masthead-Act-Candidate.svg": {
+  "adds": true,
+  "prussian_twin": "20261215_L7-Section-Masthead-Act-Prussian-White-Candidate.svg",
+  "bytes": 5404,
+  "box": [
+   1280.85,
+   108
+  ],
+  "word": "ACT",
+  "word_origin_x": 1098.31,
+  "word_ink": [
+   1100.33,
+   1280.85
+  ],
+  "word_advance_units": 185.88,
+  "word_advance_em": 2.245,
+  "kerns_font_units": [
+   -81,
+   0
+  ],
+  "baseline_y": 84.12,
+  "cap_top_y": 23.88,
+  "cap_units": 60.24,
+  "cap_band_middle_y": 54.0,
+  "hairline_x": 1038.31,
+  "width_px_where_wordmark_is_40_px_tall": 474.4,
+  "width_px_where_word_is_13_px": 201.1
+ }
+}

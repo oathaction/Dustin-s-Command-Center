@@ -1,13 +1,18 @@
 /* Timeline (coverage plan 3.3, core; S09). Dated events on lanes along one true time scale, each event's date and name
  * printed; shaded bands mark stretches the notes explain. On a phone each lane becomes a dated list (DR-64).
  * encode: date (date), lane (category), label (text), key (id).
- * labels: lanes ([{value, label, question}]), bands ([{from, to, label, note}]), axis_years ([years]). */
+ * labels: lanes ([{value, label, question}]), bands ([{from, to, label, note}]), axis_years ([years]).
+ * labels.listed (true; Apply 3, FE8-04 and FE5-15): the page that places the drawing sets the events' words as a numbered
+ * list in date order, so the wide drawing holds each lane's line and its numbered discs alone, with no label and no
+ * leader, and the axis gains a tick at each January 1 it names. Each disc's number is its event's place in date order
+ * within its lane, from 1, the number the list gives it. The phone drawing is already a dated list and does not change.
+ * A spec that sets it must be placed by a page that prints the list (Research brief 01's page 13 prints S110's). */
 (function (K) {
   'use strict';
   K.register_chart({
     form: 'timeline', name: 'Timeline', family: 'change-over-time',
     encode: { date: 'date', lane: 'category', label: 'text', key: 'id' },
-    labels: ['lanes', 'bands', 'axis_years', 'cut_at', 'domain', 'date_format', 'numbered', 'compact', 'dot_numbers'],
+    labels: ['lanes', 'bands', 'axis_years', 'cut_at', 'domain', 'date_format', 'numbered', 'compact', 'dot_numbers', 'listed'],
     phone: 'differs',
     draw: function (c) {
       var rows = c.rows, ed = c.field('date'), el = c.field('lane'), et = c.field('label'), ek = c.field('key'), L = c.labels, W = c.width;
@@ -119,6 +124,27 @@
       }
       lanes.forEach(function (ln) {
         var evs = rows.filter(function (r) { return r[el] === ln.value; }).sort(function (a, b) { return a[ed] < b[ed] ? -1 : 1; });
+        if (L.listed) {
+          // Apply 3 (FE8-04, FE5-15): labels.listed. The page lists the events' words under the drawing, so the lane keeps
+          // its name where it has one, its line and a numbered disc at each event; no label and no leader is drawn. Where
+          // two events stand too close for discs, plain dots are drawn and a warning says the list's numbers have no disc
+          var llhL = Math.round(small * 1.25);
+          var qhL = ln.question ? K.wrap(ln.question, small, x0 - 12, 400).length * llhL + size + 10 : ln.label ? size + 6 : 0;
+          var laneHL = Math.max(12, qhL), baseL = y + laneHL;
+          laneTops.push([y, laneHL]);
+          if (ln.label) c.text(0, y + size, ln.label, { role: 'label', weight: 700 });
+          if (ln.question) c.text(0, y + size + small + 6, ln.question, { role: 'tick', fill: 'secondary', max: x0 - 12 });
+          var ptsL = evs.map(function (r) { return { x: xs(K.time(r[ed])), r: r }; }), dnL = true;
+          for (var li = 1; li < ptsL.length; li++) if (ptsL[li].x - ptsL[li - 1].x < 2 * 8 + 2) dnL = false;
+          if (!dnL) c.warn('labels.listed: two events stand too close for numbered discs; plain dots drawn, so the list\u2019s numbers have no disc to match');
+          c.line(x0, baseL, x1, baseL, { stroke: 'gridline', width: c.t('line-hairline'), mark: false });
+          ptsL.forEach(function (p, i) {
+            if (dnL) discs.push([p, baseL, i + 1]);
+            else c.circle(p.x, baseL, c.t('dot-vertex-radius'), { fill: 'subject', data: { key: p.r[ek], field: ed, value: p.r[ed] } });
+          });
+          y = baseL + 26;
+          return;
+        }
         // stack labels in rows above the lane's line so none overlap and no leader runs through a label (D3-93). A few
         // layouts are tried (labels right of their event where they fit, or left first; three wrap widths) and the first
         // with no leader through a label is kept, else the one with fewest
@@ -181,6 +207,8 @@
         if (yr < lo || yr > hi) return;
         var yw = c.measure(String(yr), 'tick');
         c.text(Math.min(xs(yr), W - yw / 2), ay, String(yr), { role: 'tick', anchor: 'middle' });
+        // labels.listed: a tick at each January 1 the axis names, from the axis toward its year
+        if (L.listed) c.line(xs(yr), ay - small - 6, xs(yr), ay - small + 1, { stroke: 'baseline', width: c.t('line-baseline'), mark: false });
       });
       c.line(x0, ay - small - 6, x1, ay - small - 6, { stroke: 'baseline', width: c.t('line-baseline'), mark: false });
       draw_discs();

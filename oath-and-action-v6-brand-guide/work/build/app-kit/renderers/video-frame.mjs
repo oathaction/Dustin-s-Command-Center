@@ -932,7 +932,9 @@ export function spoken_words(text) {
   return n;
 }
 // Rule 16.11's pace, where a content file names none: 160 words a minute or fewer across the video (the low end of the
-// BBC Subtitle Guidelines' 160 to 180), and 0.3 seconds on screen for each spoken word
+// BBC Subtitle Guidelines' 160 to 180), and 0.3 seconds on screen for each spoken word. Apply 3 (DR-487): a content file
+// may also set the length its video holds to (pace.seconds) and the spoken words its script holds to (pace.spoken_words);
+// each cut's list is then held to both, and the kit writes them into the caption files' manifest entries with the pace
 export const PACE = { words_a_minute: 160, seconds_a_word: 0.3 };
 // a cue's spoken words: its text without the speaker's name a caption sets before the first words
 const cue_spoken = (c, who) => spoken_words(cue_text(c).replace(who ? new RegExp(`^${rx(who)}:\\s*`) : /^$/, ''));
@@ -1369,6 +1371,9 @@ async function dd4_files({ r, spec, o, manifest, stem, facts, tokens, browser, f
     const len = list.length ? list[list.length - 1].end : 0, wpm = len ? total / len * 60 : 0;
     if (pace) (facts.pace = facts.pace || {})[cut || 'both'] = { spoken_words: total, seconds: len, words_a_minute: +wpm.toFixed(1), limit: pace.words_a_minute, seconds_a_word: pace.seconds_a_word };
     if (pace && wpm > pace.words_a_minute + 1e-6) faults.push(`${who}script runs ${total} spoken words in ${len} s, ${wpm.toFixed(1)} words a minute, over ${pace.words_a_minute} (Rule 16.11)`);
+    // Apply 3 (DR-487): the length and the spoken words the content file sets for this video
+    if (pace && pace.seconds != null && len > pace.seconds + 1e-6) faults.push(`${who}cues run to ${len} s, past the ${pace.seconds} s the video holds to`);
+    if (pace && pace.spoken_words != null && total > pace.spoken_words) faults.push(`${who}script holds ${total} spoken words, over the ${pace.spoken_words} the video holds to`);
   }
   // one video takes one script: both lists hold the same words in the same order, and end together
   if (own) {

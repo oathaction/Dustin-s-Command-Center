@@ -48,7 +48,9 @@ Checks, per file:
           spoken words a minute across the video, from 0 to the last cue's end, at or under its "words_a_minute" (160,
           the low end of the BBC Subtitle Guidelines' 160 to 180), and each cue on screen its "seconds_a_word" (0.3) or
           longer for each spoken word. A numeral counts as the words a voice says ("47.7 percent" is four); a speaker's
-          name set before a cue's words is not spoken. The kit writes the entry's pace from the content file
+          name set before a cue's words is not spoken. The kit writes the entry's pace from the content file.
+          (Apply 3, DR-487) Where the pace names "seconds" or "spoken_words", the last cue ends at or before the one and
+          the script holds the other or fewer (A38: 69 seconds and 183 spoken words)
   TIERS   (Apply 2; the accessibility lead's R30) this check reads no word's size. The kit holds every word of a video
           frame to the tiers of AL-55 inside its build (renderers/video-frame.mjs, dd4_word_faults), with one row of
           its own there: The end frame's place line: 36 px upright, 40 px wide (DR-466)
@@ -427,6 +429,11 @@ def check_captions(path, ent):
         facts.update(spoken_words=total, words_a_minute=round(wpm, 1))
         if wpm > pace["words_a_minute"] + 1e-9:
             faults.append(f"the script runs {total} spoken words in {a[-1][1]:g} s, {wpm:.1f} words a minute, over {pace['words_a_minute']} (Rule 16.11)")
+        # Apply 3 (DR-487): the length and the spoken words the content file sets for this video
+        if pace.get("seconds") is not None and a[-1][1] > pace["seconds"] + 1e-9:
+            faults.append(f"the cues run to {a[-1][1]:g} s, past the {pace['seconds']:g} s the video holds to")
+        if pace.get("spoken_words") is not None and total > pace["spoken_words"]:
+            faults.append(f"the script holds {total} spoken words, over the {pace['spoken_words']} the video holds to")
     pair = Path(path).with_name(ent["pair"]) if ent.get("pair") else None
     if pair is not None:
         if not pair.exists():
@@ -835,7 +842,13 @@ def self_test():
                          {"file": "s.srt", "platform": "vid", "format": "srt", "chars": 34, "pair": "s.vtt", "pace": pace},
                          {"file": "pa.vtt", "platform": "vid", "format": "vtt", "chars": 42, "pace": pace},
                          {"file": "pb.vtt", "platform": "vid", "format": "vtt", "chars": 60, "pace": pace}]
+        # Apply 3 (DR-487): a file held to a length and a word count it meets (5 s, 6 words); the same file held to
+        # 4 seconds; the same file held to 5 spoken words
+        (d / "pc.vtt").write_text("WEBVTT\n\n00:00:00.000 --> 00:00:02.500\nOne two three\n\n00:00:02.500 --> 00:00:05.000\nfour five six\n")
+        held = lambda **kv: {"file": "pc.vtt", "platform": "vid", "format": "vtt", "chars": 42, "pace": {**pace, **kv}}
+        man["files"] += [held(seconds=5, spoken_words=6), held(seconds=4), held(spoken_words=5)]
         said = [("47.7 percent", 4), ("Citizens 18 to 24 reported voting at 47.7 percent, down 3.7 points from 2020.", 19), ("docket USBC-2026-0760.", 11),
+                ("Go to Regulations.gov, docket USBC-2026-0760.", 16),
                 ("Go to Regulations.gov.", 5), ("The figures are the Bureau’s Table A-1, November 2020 and 2024.", 14), ("12,353", 5), ("$1.38 billion", 6),
                 ("Comment on the American Community Survey by January 4, 2027.", 11), ("2005", 3), ("0760", 4)]
         count_ok = all(spoken_words(t) == n for t, n in said)
@@ -859,7 +872,7 @@ def self_test():
         code, res = run(d, d / "specs.json", waivers=tw)
         want = [True, False, True, True, True, False, False, False, True, False, True, False, True, True, False, False,
                 True, True, False, True, False, True, True, False, True, False, True, False, True, False,
-                True, True, False, False, True, False, True, False, True, False]
+                True, True, False, False, True, False, False, True, False, True, False, True, False]
         got = [r["pass"] for r in res]
         ok = got == want and code == 1 and bool(res[28].get("waived")) and bool(res[29].get("waived")) and count_ok
         print(f"{'pass' if ok else 'FAIL'} self-test: exact PNG, a pixel short, a free height, a minimum, a PDF with bleed, a PDF with none, a missing file, an unknown row, "
@@ -870,7 +883,8 @@ def self_test():
               f"a vertical still on a max row of two shapes, a still past its limits, and a min row's ratio (21:4 kept, 11 to 1 not, "
               f"11 to 1 under a waiver, and a file under its least size whose waiver sets aside its ratio alone), "
               f"a caption pair held to the pace (both files), a cue up too short a time for its spoken words, a script over 160 words "
-              f"a minute, the spoken-word count on ten cases, a calendar file, one with bare line feeds, a long line and no UID, "
+              f"a minute, a file inside its length and word count, one past its length, one over its word count, "
+              f"the spoken-word count on eleven cases, a calendar file, one with bare line feeds, a long line and no UID, "
               f"a layer on a clear ground, a layer with no alpha channel, a clean frame beside its captioned frame, and one "
               f"whose captioned frame is missing: {got}")
         bad += not ok

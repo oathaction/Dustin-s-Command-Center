@@ -56,6 +56,15 @@ tl = part('timeline')
 ds = [r['date'] for r in tl]
 ok(ds == sorted(ds), 'timeline: rows in date order')
 ok(any(r['date'] == '2026-11-10' for r in tl), 'timeline: the council meets on November 10, 2026 (DR-358)')
+# Apply 3 (FE4-10): her paid hours, and what unpaid time off costs in the household's own units. The cost is computed here
+# and never stored; `cost_of(hours)` is what the words below are read against
+paid = v('work-paid-hours')
+ok(by['work-paid-hours']['part'] == 'work' and len(part('work')) == 1, 'her paid hours: one row, in a part of its own that no chart reads')
+ok(paid > 0 and 'her pay is her household’s 100 units' in by['work-paid-hours']['name'] and v('household-income') == 100,
+   f'her paid hours: {paid} hours in the month, and the row says her pay is the household’s {v("household-income")} units')
+cost_of = lambda hours: hours * v('household-income') / paid
+ok(cost_of(2) == 1 and cost_of(2) <= v('household-left-over'),
+   f"two hours of unpaid time off: 2 x {v('household-income')} / {paid} = {cost_of(2):g} unit, a whole unit, of the {v('household-left-over')} left over")
 ok(v('day-service-week-hours') == 5 * 2 * len(svc) == v('allocation-public-hours'), f"the service’s week: 5 weekdays x {2 * len(svc)} hours = {v('day-service-week-hours')} = the 40 units for public hours (the creative director’s note 9)")
 
 # ---- the editor's words against the file
@@ -106,6 +115,17 @@ try:
     # chat 15b (ST-13, Engineer P): the table totals hours since S109 went hour by hour; each block is two hours
     ok(c9['table']['rows'] == want and c9['table']['total'] == ['Hours', str(2 * len(svc)), str(2 * len(hhd))], 'words, day: the table’s Yes and No equal the data file’s blocks, its total their hours')
     ok('40 hours a week' in json.dumps(W24.page_words('day'), ensure_ascii=False), 'words, day: the page says 40 hours a week, the 40 units’ hours')
+    # Apply 3 (FE4-10): wherever the brief's words say what some hours cost her, in units of the household's 100, the figure
+    # is the file's: "Two hours cost her one of the 20 units" reads as hours 2, cost 1, of 20. With "about" the stated figure
+    # is the computed one rounded to a whole unit; without it the two are equal
+    NUM = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'eight': 8, 'ten': 10}
+    num = lambda w: NUM.get(w.lower(), int(w) if w.isdigit() else None)
+    said = list(re.finditer(r'\b(\w+) hours? (?:off |of unpaid time off |away )?costs? (?:her|Maria T\.|the household) (about |around |nearly )?(\w+) of the (\d+) units', nb(text), flags=re.I))
+    for m in said:
+        h, c, of = num(m.group(1)), num(m.group(3)), int(m.group(4))
+        fits = h is not None and c is not None and (abs(cost_of(h) - c) < 0.5 if m.group(2) else cost_of(h) == c)
+        ok(fits and of == v('household-left-over'), f'words: "{m.group(0)}" equals the data file’s {h} x {v("household-income")} / {paid} = {cost_of(h) if h else "?"} of its {v("household-left-over")} units left over')
+    COST_SENTENCES = len(said)
     # counts stated in words: "four recorded steps", "five steps" and the like must agree
     for m in re.finditer(r'\b(four|five|three) (recorded )?steps\b', text):
         n = {'three': 3, 'four': 4, 'five': 5}[m.group(1)]
@@ -119,6 +139,14 @@ for sid in ('s99', 's100', 's101', 's102', 's103', 's104', 's105', 's108', 's109
     ok(s['dataset'] == 'illustrative-research-brief-01' and s.get('illustrative') == 'Illustrative data' and s['evidence'] == 'illustration',
        f'{sid.upper()}: reads the one file, labeled Illustrative data, evidence Illustration')
 
+# Apply 3: the brief states the cost once the editor's sentence is in (page 7's intro); until then this prints as a note,
+# since the row can land before the words do. REQUIRE_COST turns it into a fault
+REQUIRE_COST = False
+if 'COST_SENTENCES' in dir() and COST_SENTENCES == 0:
+    if REQUIRE_COST:
+        faults.append('words: no sentence says what two hours cost her in units (FE4-10); the data file holds her paid hours for it')
+    else:
+        print('NOTE  no sentence in the words module says yet what some hours cost her in units (FE4-10)')
 for p in passes:
     print('PASS', p)
 for f in faults:

@@ -185,6 +185,7 @@ ${at(BP.wide, `.ws-foot-lists>nav{grid-column:1/9}
  .ws-foot .grp-theme{grid-column:9/13}
  .ws-foot .grp-theme .oa-theme-row{flex-wrap:nowrap}`)}
 .ws-foot h2{${type_css('label')};color:var(--oa-color-text-secondary);margin:0 0 8px}
+.ws-foot h2 .vh{text-transform:none}
 .ws-foot ul{list-style:none;padding:0}
 .ws-foot li a{display:flex;align-items:center;min-height:var(--oa-size-target-touch);${type_css('body-small')};color:var(--oa-color-text-primary);text-decoration:none}
 .ws-foot li a:hover{text-decoration:underline;text-decoration-thickness:1px}
@@ -649,11 +650,16 @@ function pillar_row(current) {
 // { theme, target, group }, the one site_head() takes; a caller that passes none gets the sw of the last site_head() call,
 // which every page makes just before its footer, so the masthead's switch and the footer's set one target.
 // FE10-20: a group headed by the publication's name carries translate="no", so a browser's translator leaves the name
+// Apply 3 (DR-490, register row AL2-1; the accessibility lead's R1): each head holds its words twice, from one string
+// escaped once: drawn and hidden from the accessibility tree, then in the tree and hidden from sight (.ws .vh, with
+// .ws-foot h2 .vh{text-transform:none}, since the label style's capitals inherit). A screen reader then hears "Our work"
+// where the capitals gave it "OUR WORK", and no drawn pixel moves. theme_switch() writes the fifth head the same way
 let LAST_SW = null;
 const NAME = 'Oath & Action';
+const foot_head = (w) => `<span aria-hidden="true">${w}</span><span class="vh">${w}</span>`;
 export function footer(W, sw = LAST_SW) {
   const f = W.footer;
-  const groups = f.groups.map(([h, links], i) => `<div class="grp"><h2 id="{pid}-fg${i}"${h === NAME ? ' translate="no"' : ''}>${esc(h)}</h2><ul aria-labelledby="{pid}-fg${i}">`
+  const groups = f.groups.map(([h, links], i) => `<div class="grp"><h2 id="{pid}-fg${i}"${h === NAME ? ' translate="no"' : ''}>${foot_head(esc(h))}</h2><ul aria-labelledby="{pid}-fg${i}">`
     + links.map(([w, href]) => `<li><a href="${esc(href)}">${esc(w)}</a></li>`).join('') + `</ul></div>`).join('');
   const theme = sw ? `<div class="grp grp-theme">${theme_switch({ ...sw, group: `${sw.group}-foot`, cls: 'oa-site-switch-foot', head: 'h2' })}</div>` : '';
   // DD-4, 10.1: the lists on the page's own ground under a 2 px rule, then the closing strip, the footer's one dark panel

@@ -7,11 +7,11 @@
  "url": [],
  "observation_period": "One invented fiscal year, fiscal 2026, January to December 2026; one invented month for the household; invented dates from December 9, 2025 to January 12, 2027; one invented weekday",
  "geography": "An invented town, unnamed",
- "universe_or_base": "One public service’s budget of 100 units; the town clerk’s public comment procedure; one invented household; the dated steps of one decision; one weekday’s hours",
- "unit": "units: each one percent of the service’s 100 (allocation) or of the household’s 100 (household); steps for the routes",
+ "universe_or_base": "One public service’s budget of 100 units; the town clerk’s public comment procedure; one invented household; the dated steps of one decision; one weekday’s hours; the hours one resident is paid for in a month",
+ "unit": "units: each one percent of the service’s 100 (allocation) or of the household’s 100 (household); steps for the routes; hours for the day and for her paid work",
  "date_retrieved": "2026-12-05",
- "vintage": "Invented December 1, 2026 (chat 15a’s words) and written to this file December 5, 2026",
- "qualification": "Every value is invented to show how a research brief reads; no real town, service, procedure or household is shown. The parts agree by construction: the allocation’s three uses sum to its total of 100, the household’s housing, other costs and what is left sum to its income of 100, the route now has four recorded steps and the earlier route five, one of them never held, the summary rail’s four figures equal the parts they name, and in the invented weekday the service’s open hours (9 a.m. to 5 p.m., 40 hours over five weekdays, which the 40 units for public hours buy) and the household’s free hours (7 to 9 p.m.) share no block. Dates after October 26, 2026, the brief’s own date, are scheduled, not done",
+ "vintage": "Invented December 1, 2026 (chat 15a’s words) and written to this file December 5, 2026; the row for her paid hours invented and added December 15, 2026",
+ "qualification": "Every value is invented to show how a research brief reads; no real town, service, procedure or household is shown. The parts agree by construction: the allocation’s three uses sum to its total of 100, the household’s housing, other costs and what is left sum to its income of 100, the route now has four recorded steps and the earlier route five, one of them never held, the summary rail’s four figures equal the parts they name, and in the invented weekday the service’s open hours (9 a.m. to 5 p.m., 40 hours over five weekdays, which the 40 units for public hours buy) and the household’s free hours (7 to 9 p.m.) share no block. Maria T. is paid by the hour for 200 hours in the month, and her pay is her household’s whole income of 100 units, so two hours of unpaid time off cost 2 times 100 divided by 200, which is 1 of the 20 units left after the bills. Dates after October 26, 2026, the brief’s own date, are scheduled, not done",
  "columns": {
   "id": {
    "type": "id",
@@ -19,7 +19,7 @@
   },
   "part": {
    "type": "category",
-   "description": "the chart or page part the row feeds: rail, allocation, route_earlier, route_now, routes, household, timeline, day, hours, day_week or meeting"
+   "description": "the chart or page part the row feeds: rail, allocation, route_earlier, route_now, routes, household, timeline, day, hours, day_week, meeting or work"
   },
   "key": {
    "type": "integer",
@@ -31,7 +31,7 @@
   },
   "value": {
    "type": "integer",
-   "description": "the row’s count: units of the service’s 100, units of the household’s 100, a route’s recorded steps, hours in a block of the day or a week, or a speaker’s minutes at the meeting"
+   "description": "the row’s count: units of the service’s 100, units of the household’s 100, a route’s recorded steps, hours in a block of the day or a week, a speaker’s minutes at the meeting, or the hours of paid work in the household’s month"
   },
   "figure": {
    "type": "text",
@@ -118,6 +118,7 @@
  "notes": [
   "Written by chat 15’s data lead (make_data.py in the data lead’s scratch), from chat 15a’s words (20261201_Chapter-24-25-Words.md, R03, R06 to R09) and DV15a-10",
   "Every report chart reads this file with where: {\"part\": ...}; specs S99 to S105, and the 20-page edition’s added charts",
-  "The source line variants are the editor’s words for each page’s source line (R03.22, R06.23, R07.15, R08.26), each naming an invented record; the household has none of its own"
+  "The source line variants are the editor’s words for each page’s source line (R03.22, R06.23, R07.15, R08.26), each naming an invented record; the household has none of its own",
+  "Apply 3 (FE4-10): the row work-paid-hours, in a part of its own that no chart reads. The data visualization lead set the figure; the cost of two hours is computed by the script and the data check and is not stored as a row. Her work schedule, October 2026, the record page 7’s source line names, is the invented record it comes from"
  ]
 }

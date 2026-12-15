@@ -23,12 +23,14 @@ export const UTILITY_SPRITE = ['oa-sym-u-menu-24px', 'oa-sym-u-close-24px', 'oa-
 // chapter 18's switch, its fieldset alone, for one target and one radio group
 // head: a heading element for the legend's word, where the switch stands as a group among headed groups (the footer's
 // fifth group: the accessibility lead's R1.3, Apply 2), so a reader who moves by headings finds it and the radio group
-// still takes its name from its legend
+// still takes its name from its legend. Apply 3 (DR-490, register row AL2-1; the accessibility lead's R1): the head holds
+// its word twice, drawn and hidden from the accessibility tree, then in the tree and hidden from sight (the site's .vh),
+// as web-site.mjs's foot_head() writes the footer's other heads, so a screen reader hears "Theme" and not its capitals
 export function theme_switch({ theme = 'device', target = null, group = 'oa-theme', cls = '', head = null } = {}) {
   let f = read('c-18-theme-switch.html').match(/<fieldset class="oa-theme"[\s\S]*?<\/fieldset>/)[0];
   if (head) {
     if (!/<legend class="oa-theme-legend">[^<]+<\/legend>/.test(f)) throw new Error('the theme switch has no legend of plain words to head');
-    f = f.replace(/(<legend class="oa-theme-legend">)([^<]+)(<\/legend>)/, `$1<${head}>$2</${head}>$3`);
+    f = f.replace(/(<legend class="oa-theme-legend">)([^<]+)(<\/legend>)/, `$1<${head}><span aria-hidden="true">$2</span><span class="vh">$2</span></${head}>$3`);
   }
   f = target ? f.replace(/data-oa-theme-for="[^"]*"/, `data-oa-theme-for="${target}"`) : f.replace(/\s*data-oa-theme-for="[^"]*"/, '');
   f = f.replace(/name="oa-theme"/g, `name="${group}"`).replace(/\s+checked>/g, '>').replace(new RegExp(`(value="${theme}")`), '$1 checked');

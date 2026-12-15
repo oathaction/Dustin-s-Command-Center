@@ -811,7 +811,7 @@ h3.plate-label { text-wrap: pretty; overflow-wrap: break-word }
 }
 .code-root { display: flow-root }
 .code-stage :where(a, code, pre, kbd, button, input, select, textarea) { all: revert }
-.code-stage :where(*, *::before, *::after) { box-sizing: revert }
+.code-stage :where(*), .code-stage :where(*)::before, .code-stage :where(*)::after { box-sizing: revert }
 .code-panels { display: grid; gap: var(--oa-space-300); margin-top: var(--oa-space-300); min-width: 0 }
 .code-panel { min-width: 0 }
 .code-panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--oa-space-100) var(--oa-space-300);

@@ -1,0 +1,235 @@
+{
+ "20261215_Wordmark-16px-Candidate.svg": {
+  "replaces": "work/build/assets/identity/wordmark/20261028_Wordmark-16px-Master.svg",
+  "vertical_edges_on_whole_px": [
+   20,
+   20
+  ],
+  "today_vertical_edges_on_whole_px": [
+   0,
+   20
+  ],
+  "h_segment_ends_on_whole_px": [
+   40,
+   50
+  ],
+  "letter_boxes": [
+   [
+    0.0,
+    1.0,
+    13.0,
+    15.0
+   ],
+   [
+    3.0,
+    4.0,
+    10.0,
+    12.0
+   ],
+   [
+    15.0,
+    1.0,
+    29.0,
+    15.0
+   ],
+   [
+    20.5,
+    4.5,
+    23.5,
+    9.0
+   ],
+   [
+    28.0,
+    1.0,
+    39.0,
+    15.0
+   ],
+   [
+    42.0,
+    1.0,
+    54.0,
+    15.0
+   ],
+   [
+    73.0,
+    1.0,
+    87.0,
+    15.0
+   ],
+   [
+    78.5,
+    4.5,
+    81.5,
+    9.0
+   ],
+   [
+    88.008,
+    1.0,
+    101.674,
+    15.0
+   ],
+   [
+    104.0,
+    1.0,
+    115.0,
+    15.0
+   ],
+   [
+    118.0,
+    1.0,
+    121.0,
+    15.0
+   ],
+   [
+    124.0,
+    1.0,
+    137.0,
+    15.0
+   ],
+   [
+    127.0,
+    4.0,
+    134.0,
+    12.0
+   ],
+   [
+    140.0,
+    1.0,
+    151.0,
+    15.0
+   ]
+  ],
+  "n": {
+   "slope": 0.6393,
+   "weight_across": 3.09,
+   "meets_stem_at_y": [
+    6.506,
+    9.494
+   ]
+  }
+ },
+ "20261215_S1-Stacked-16px-Candidate.svg": {
+  "replaces": "work/build/assets/identity/lockups/20261107_S1-Stacked-Master-16px.svg",
+  "line_two_moved_left": 73.0,
+  "drop": 17,
+  "ink_right": 78.0
+ },
+ "20261215_Wordmark-24px-Candidate.svg": {
+  "replaces": "work/build/assets/identity/wordmark/20261028_Wordmark-24px-Master.svg",
+  "vertical_edges_on_whole_px": [
+   20,
+   20
+  ],
+  "today_vertical_edges_on_whole_px": [
+   0,
+   20
+  ],
+  "h_segment_ends_on_whole_px": [
+   40,
+   50
+  ],
+  "letter_boxes": [
+   [
+    0.0,
+    1.0,
+    21.0,
+    23.0
+   ],
+   [
+    5.0,
+    5.0,
+    16.0,
+    19.0
+   ],
+   [
+    21.0,
+    1.0,
+    43.0,
+    23.0
+   ],
+   [
+    29.597,
+    6.4,
+    34.403,
+    14.0
+   ],
+   [
+    40.0,
+    1.0,
+    59.0,
+    23.0
+   ],
+   [
+    61.0,
+    1.0,
+    80.0,
+    23.0
+   ],
+   [
+    106.0,
+    1.0,
+    128.0,
+    23.0
+   ],
+   [
+    114.597,
+    6.4,
+    119.403,
+    14.0
+   ],
+   [
+    128.329,
+    1.0,
+    148.662,
+    23.0
+   ],
+   [
+    150.0,
+    1.0,
+    169.0,
+    23.0
+   ],
+   [
+    171.0,
+    1.0,
+    176.0,
+    23.0
+   ],
+   [
+    179.0,
+    1.0,
+    200.0,
+    23.0
+   ],
+   [
+    184.0,
+    5.0,
+    195.0,
+    19.0
+   ],
+   [
+    203.0,
+    1.0,
+    221.0,
+    23.0
+   ]
+  ],
+  "n": {
+   "slope": 0.6659,
+   "weight_across": 5.17,
+   "meets_stem_at_y": [
+    9.875,
+    14.125
+   ]
+  }
+ },
+ "20261215_S1-Stacked-24px-Candidate.svg": {
+  "replaces": "work/build/assets/identity/lockups/20261107_S1-Stacked-Master-24px.svg",
+  "line_two_moved_left": 106.0,
+  "drop": 26,
+  "ink_right": 115.0
+ },
+ "20261215_L3-Horizontal-Masthead-Candidate.svg": {
+  "replaces": "work/build/assets/identity/lockups/20261110_L3-Horizontal-Master.svg"
+ }
+}

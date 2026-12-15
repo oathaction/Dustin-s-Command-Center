@@ -5,7 +5,16 @@
  "base_chapters": {},
  "base_parts": {},
  "last_seen": {
-  "work/build/guide/chapters/12-graphic-devices.json": 25977
+  "work/build/guide/chapters/12-graphic-devices.json": 25977,
+  "work/build/guide/chapters/18-components.json": 117336,
+  "work/build/app-kit/plates/a44.json": 406896,
+  "work/build/app-kit/plates/report-page.css": 12860,
+  "work/build/app-kit/plates/a47.json": 38897,
+  "work/build/app-kit/plates/slide-deck.css": 3518,
+  "work/build/app-kit/plates/a46.json": 13162,
+  "work/build/app-kit/plates/a48.json": 27512,
+  "work/build/app-kit/plates/a49.json": 19729,
+  "work/build/app-kit/plates/print-piece.css": 11130
  },
  "rows": [
   {
@@ -20,6 +29,62 @@
      "after": 25977
     }
    ]
+  },
+  {
+   "time": "2026-12-15T21:14:24Z",
+   "owner": "EI",
+   "label": "DR-490 (A2-EA-8), Rule 18.21",
+   "bytes": 133,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/18-components.json",
+     "before": 117203,
+     "after": 117336
+    }
+   ]
+  },
+  {
+   "time": "2026-12-15T21:22:51Z",
+   "owner": "EP",
+   "label": "A2-EW-4 hatch, A2-EA-6 space, AL2-2 strip, FE8-14 apostrophe (A44's plate and the report style)",
+   "bytes": 210,
+   "files": [
+    {
+     "path": "work/build/app-kit/plates/a44.json",
+     "before": 406611,
+     "after": 406896
+    },
+    {
+     "path": "work/build/app-kit/plates/report-page.css",
+     "before": 12935,
+     "after": 12860
+    }
+   ]
+  },
+  {
+   "time": "2026-12-15T21:22:51Z",
+   "owner": "EP",
+   "label": "FE8-14 apostrophe on slide 2 (A47's plate and the slide style)",
+   "bytes": 95,
+   "files": [
+    {
+     "path": "work/build/app-kit/plates/a47.json",
+     "before": 38835,
+     "after": 38897
+    },
+    {
+     "path": "work/build/app-kit/plates/slide-deck.css",
+     "before": 3485,
+     "after": 3518
+    }
+   ]
+  },
+  {
+   "time": "2026-12-15T21:22:51Z",
+   "owner": "EP",
+   "label": "print-piece.mjs moved (FE12-18, FE8-15): A46, A48, A49 redrawn, their records alone",
+   "bytes": 0,
+   "files": []
   }
  ],
  "pages": []

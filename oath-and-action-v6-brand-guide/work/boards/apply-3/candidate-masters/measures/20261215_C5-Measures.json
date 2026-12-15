@@ -1,0 +1,83 @@
+{
+ "method_proof": {
+  "UNDERSTAND": {
+   "master_box": [
+    44.4,
+    139.65,
+    315.67,
+    166.4
+   ],
+   "this_method_box": [
+    44.4,
+    139.65,
+    315.67,
+    166.4
+   ],
+   "largest_box_difference_units": 0.003,
+   "master_area": 2849.8,
+   "this_method_area": 2850.6,
+   "subpaths": [
+    14,
+    14
+   ]
+  },
+  "IMPACT": {
+   "master_box": [
+    1098.36,
+    139.65,
+    1250.41,
+    166.35
+   ],
+   "this_method_box": [
+    1098.35,
+    139.65,
+    1250.42,
+    166.35
+   ],
+   "largest_box_difference_units": 0.01,
+   "master_area": 1531.4,
+   "this_method_area": 1532.2,
+   "subpaths": [
+    8,
+    8
+   ]
+  }
+ },
+ "20261215_Hinge-Diagram-V2-Display-Candidate.svg": {
+  "replaces": "work/build/assets/identity/hinge/20261028_Hinge-Diagram-V2-Display-Master.svg",
+  "prussian_twin": "20261215_Hinge-Diagram-V2-Display-Prussian-White-Candidate.svg",
+  "label": "IMPROVE",
+  "label_box": [
+   1085.98,
+   139.65,
+   1262.79,
+   166.35
+  ],
+  "label_width": 176.8,
+  "impact_box": [
+   1098.36,
+   139.65,
+   1250.41,
+   166.35
+  ],
+  "action_center_x": 1174.385,
+  "label_center_x": 1174.385,
+  "view_box": [
+   -12.0,
+   -120.5,
+   1464.7,
+   349.0
+  ],
+  "label_inside_view_box": true,
+  "label_cap_px_at_533": 9.46,
+  "c4": {
+   "scale": 1.2174,
+   "edge_x": 669.72,
+   "from_y": 63.74,
+   "to_y": 75.04,
+   "end_x_was": 669.72,
+   "segments_removed": 2,
+   "deviation_units_of_100": 0.1265
+  }
+ }
+}

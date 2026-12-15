@@ -21,7 +21,9 @@
  ],
  "pace": {
   "words_a_minute": 160,
-  "seconds_a_word": 0.3
+  "seconds_a_word": 0.3,
+  "seconds": 69,
+  "spoken_words": 183
  },
  "words_generator": "work/build/scripts/phase-4/phase4_ch23_build.py",
  "zones": {
@@ -463,6 +465,7 @@
   "Census Bureau",
   "American Community Survey",
   "Regulations.gov",
+  "USBC-2026-0760",
   "Table A-1",
   "January 4, 2027",
   "47.7 percent",

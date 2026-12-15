@@ -49,3 +49,4 @@ day-service-week-hours,day_week,1,"Hours a week the service is open, Monday to F
 day-shared-hours,day_week,2,Hours in a weekday when the service is open and the household is free,0,,,,,,,,,,,,,,,,,
 week-shared-hours,day_week,3,Hours a week when the service is open and the household is free,0,,,,,,,,,,,,,,,,,
 meeting-speaker-minutes,meeting,1,"Minutes each speaker has at public comment on November 10, 2026",3,,,,,,,,,,,,,,,,,
+work-paid-hours,work,1,"Hours a month Maria T. is paid for, by the hour; her pay is her household’s 100 units",200,,,,,,,,,,,,,,,,,

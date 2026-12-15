@@ -110,6 +110,10 @@ LOOKALIKES = [   # the round 2 brief's side by side checks, with what tells each
                            'government is a low town hall with a tall doorway.'),
     (('CL-048', 'CL-023'), 'Both hold a page. Public records lifts it out of an open folder, and Evidence rests a '
                            'magnifier with a check on it.'),
+    # Apply 3 (B35, FE2-22): a pillar icon and a topic symbol that meet in one view, the header's pillar row over a
+    # story's kicker. No drawing changes; the rule sets Education's word alone there
+    (('CL-019', 'CL-068'), 'Both draw an open book under rays. Explain has the rays alone, and Education sets a light '
+                           'bulb among them.'),
 ]
 # D2-971: five of the 41 that draw as one shape at 24 px (the craft and accessibility team's question 1). Rule 10.9 keeps
 # any two of them out of one view at that size; the plate shows them at 24 px, with what tells them apart from 48 px.
@@ -1422,6 +1426,13 @@ def chapter(rows, reads24, like, sheets, figs, icons):
 
     close = like['pairs']['CL-027|CL-031']
     far = like['pairs']['CL-005|CL-073']
+    # Apply 3 (B35, FE2-22): the seventh group's pair, read against the flag, chooses the sentence (the editor's row I29)
+    book = like['pairs']['CL-019|CL-068']
+    under = [all(like['pairs']['|'.join(sorted((g[a], g[b])))]['likeness'] < flag for a in range(len(g)) for b in range(a + 1, len(g)))
+             for g, _ in LOOKALIKES]
+    if not all(under[:-1]) or LOOKALIKES[-1][0] != ('CL-019', 'CL-068'):
+        raise SystemExit('Rule 10.9: the why\'s sentence on the groups of neighbors no longer fits the figures; reword it')
+    n_groups = C.num(len(LOOKALIKES))
     g24 = LOOKALIKE_24[0]
     v24 = [like['pairs']['|'.join(sorted((g24[a], g24[b])))]['likeness'] for a in range(len(g24)) for b in range(a + 1, len(g24))]
     over = sum(1 for v in v24 if v >= flag)
@@ -1443,14 +1454,22 @@ def chapter(rows, reads24, like, sheets, figs, icons):
             'Three reform drawings draw as one shape too, two framed panels with a link between them: '
             f'{lab("R-06")}, R-06; {lab("R-41")}, R-41; and {lab("R-44")}, R-44. Never set two of them in one view at '
             '48 px or smaller.',
+            # Apply 3 (B35): FE2-22's seventh group and FE2-23's sentence on lists, in the editor's words
+            'Explain and Education both draw an open book under rays. Explain has the rays alone, and Education sets a '
+            'light bulb among them. In a view that holds the pillar row, set Education’s word alone.',
+            'In a list or a menu at 24 px, count the rows that would carry a page or a card. Where three or more would, '
+            'set every row’s word alone.',
             'Bill and State house have no drawing. Set those words alone.'],
         'why': {'text': [
             'A likeness test compares two drawings at 24 px, where only their outlines are left, and scores the pair from '
             f'{C.MINUS}1 to 1. Among the {like["distribution"]["pairs"]:,} pairs in the set, one pair in a hundred scores '
-            f'{flag:.2f} or more. The six groups of neighbors all score under that, and their risk lies in the subjects, '
-            f'since a builder looking for a hearing can reach for {lab("CL-005")} although the two drawings score '
+            f'{flag:.2f} or more. '
+            + (f'The {n_groups} groups of neighbors all score under that, and their risk lies in the subjects, ' if under[-1] else
+               f'{C.num(len(LOOKALIKES) - 1).capitalize()} of the {n_groups} groups of neighbors score under that, and their risk lies in the subjects, ')
+            + f'since a builder looking for a hearing can reach for {lab("CL-005")} although the two drawings score '
             f'{fmt_like(far["likeness"])}. Of those, {lab("CL-027")} and {lab("CL-031")} come closest, at '
-            f'{fmt_like(close["likeness"])}, closer than {close["percentile"]:.0f} pairs in a hundred.',
+            f'{fmt_like(close["likeness"])}, closer than {close["percentile"]:.0f} pairs in a hundred.'
+            + ('' if under[-1] else f' Explain and Education score {fmt_like(book["likeness"])}, so their risk lies in the drawings too.'),
             f'The five page-and-magnifier drawings score from {fmt_like(min(v24))} to {fmt_like(max(v24))} among '
             f'themselves, and {C.num(over)} of their 10 pairs score {flag:.2f} or more, so the test agrees with what a reader '
             f'sees at 24 px. Their pixel fits, which a screen under 2x draws, sit further apart, from '
@@ -1467,7 +1486,7 @@ def chapter(rows, reads24, like, sheets, figs, icons):
             + ' At 48 px, the smallest size all three take, only the marks inside the panels tell them apart.'],
             'basis': 'Design judgment, measured with the likeness test'},
         'correct': {'specimen': 's-10-9-correct',
-                    'caption': 'Six groups to check, each with what tells its drawings apart and their outline likeness '
+                    'caption': f'{n_groups.capitalize()} groups to check, each with what tells its drawings apart and their outline likeness '
                                'at 24 px, then the five that draw as one shape at 24 px, and the three reform drawings '
                                'that do at 48 px and under.'},
         'failure': {'specimen': 's-10-9-failure',
@@ -1481,6 +1500,9 @@ def chapter(rows, reads24, like, sheets, figs, icons):
                                                      'at 24 px'},
             {'label': 'One shape at 48 px and under', 'value': 'R-06, R-41 and R-44: at most one of them in a view at '
                                                               '48 px or smaller'},
+            {'label': 'Explain and Education', 'value': 'In a view that holds the pillar row, set Education’s word alone'},
+            {'label': 'A list at 24 px', 'value': 'Where three or more rows would carry a page or a card, set every row’s '
+                                                  'word alone'},
             {'label': 'No drawing', 'value': 'Bill and State house: set the word alone'},
         ],
         'files': ['work/build/scripts/phase-2/icon_likeness_check.js',

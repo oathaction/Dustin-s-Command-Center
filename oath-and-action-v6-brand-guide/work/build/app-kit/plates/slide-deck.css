@@ -11,6 +11,7 @@
 .sd-label{font-family:var(--oa-type-body-font-family);font-style:normal;font-weight:700;font-size:36px;line-height:48px;letter-spacing:0.06em;text-transform:uppercase;}
 .sd-footer{font-family:var(--oa-type-body-font-family);font-style:normal;font-weight:400;font-size:28px;line-height:48px;letter-spacing:0em;}
 .sd-glue{white-space:nowrap}
+.sd-apos{letter-spacing:-0.08em}
 .sd-chip{display:inline-block;box-sizing:content-box;margin-left:18px;padding:6px 12px 3px;border:2px solid currentColor;font-family:var(--oa-type-label-font-family);font-weight:700;font-size:36px;line-height:28px;letter-spacing:0.06em;text-transform:uppercase;vertical-align:baseline;white-space:nowrap}
 .sd-mk{position:absolute;display:block;overflow:visible;color:var(--oa-color-text-primary-on-newsprint);--amp:var(--oa-color-identity-signature-on-newsprint);--lever:var(--oa-color-identity-signature-on-newsprint);--link:var(--oa-color-palette-stone)}
 .sd-prussian .sd-mk{color:var(--oa-color-palette-white);--amp:var(--oa-color-palette-white);--lever:var(--oa-color-palette-white);--link:var(--oa-color-palette-white)}

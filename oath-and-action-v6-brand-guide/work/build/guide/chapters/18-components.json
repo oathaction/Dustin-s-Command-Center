@@ -1737,7 +1737,7 @@
         },
         {
           "label": "Thumbnails",
-          "value": "Where a reader draws a strip of thumbnails, as the report reader in chapter 24 does from 48em, each is a button named by its page’s number and name, in one toolbar named “All pages” with one Tab stop: the Left and Right arrow keys move along it, Home and End go to its ends, and Enter or Space turns to that page, with focus kept on the button"
+          "value": "Where a reader draws a strip of thumbnails, as the report reader in chapter 24 does from 48em, each is a button named by its page’s number and name, in one toolbar named “All pages” with one Tab stop: the Left and Right arrow keys move along it, Home and End go to its ends, and Enter or Space turns to that page, with focus kept on the button; each button shows its page’s number under its thumbnail, and the button of a page in view carries a 3 px bar along its lower edge"
         },
         {
           "label": "Forced colors",

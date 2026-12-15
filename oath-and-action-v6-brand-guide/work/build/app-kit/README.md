@@ -227,7 +227,10 @@ longer than a line has to break once; `keep_whole_breaks` records each such brea
      in the same order. Rule 16.11 sets the rest, and the kit checks each: a wide line 42 characters or fewer; an upright
      line 26 or fewer and no wider than 660 px at 47 px; each cue 1 to 7 seconds at 20 characters a second or fewer; 160
      spoken words a minute or fewer across the video, and 0.3 seconds on screen for each spoken word. A numeral counts as
-     the words a voice says, so "47.7 percent" counts as four;
+     the words a voice says, so "47.7 percent" counts as four, and a docket number such as "USBC-2026-0760" counts as
+     ten: each letter, the year as a year and every other figure one at a time. In the content file, `pace` may also
+     hold the video to a length and a word count, `"seconds"` and `"spoken_words"` (the starter's 69 and 183); the kit
+     and `check-dimensions.py` fault a cue list that runs past the one or a script that holds more than the other;
    - `step` and `step_record`, the end frame's step with its date and the record that holds it, and `place`, the line
      under the step that names where to act, as a list of runs that each stay whole on a line (Rule 23.12);
    - `source_short`, the upright chart frame's short source line, three lines or fewer, each phrase a run of the chart's
@@ -428,7 +431,10 @@ python3 -I work/build/app-kit/tools/pdf_tags.py FILE.pdf ["Document title"] [--m
 - **`cue N runs 21.3 characters a second, over 20`**: lengthen the cue's time or split its words.
 - **`cue N holds 5 spoken words for 1.10 s, under the 1.5 s that 0.3 s a word asks`**: give the cue more time, or move
   words to the cue beside it. A numeral counts as the words a voice says.
-- **`script runs 198 spoken words in 65 s, 182.8 words a minute, over 160`**: trim the script, or let the video run longer.
+- **`script runs 198 spoken words in 69 s, 172.2 words a minute, over 160`**: trim the script, or let the video run longer.
+- **`cues run to 71 s, past the 69 s the video holds to`** or **`script holds 185 spoken words, over the 183 the video
+  holds to`**: the content file's `pace` sets a length (`seconds`) and a word count (`spoken_words`) for this video. Trim
+  the script, or change the two figures together where a longer cut is approved.
 - **`the vertical cut's cue N line "..." draws 665.83 px wide at 47 px, over the 660 px a caption line holds`**: break the
   line sooner. A line of 26 characters can still run wide where its letters are wide.
 - **`the wide cut's cue list and the upright cut's do not hold the same words in the same order`**: one video takes one

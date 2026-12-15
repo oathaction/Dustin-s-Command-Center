@@ -813,7 +813,10 @@ PAGES = {
         # where to act, two runs that each stay whole on a line
         'place': ['Go to Regulations.gov,', f'docket {STEP["docket"]}.'],
         # Apply 2, B32 (FE4-04, FE3-13, FE7-02, FE7-07, FE10-08, FE10-09; DR-466): the script trimmed to 172 spoken words
-        # in 65 seconds, and a cue list for each cut, the editor's set 3 as final at 17:11 UTC. The upright cut: two lines
+        # in 65 seconds, and a cue list for each cut, the editor's set 3 as final at 17:11 UTC. Apply 3 (DR-487, which
+        # changes DR-466's 65 seconds by name; the editor's V1): the voice says the end frame's place line whole, the
+        # docket number included, so the script holds 183 spoken words in 69 seconds; every cue before 0:59.5 keeps its
+        # times and words, and the place line is one cue of two lines in both cuts. The upright cut: two lines
         # of 26 characters or fewer. Each cue runs 1 to 7 seconds at 20 characters a second or fewer and stays up 0.3
         # seconds or longer for each spoken word; the kit checks every figure, and that both lists say the same words
         'cues': _cue_list([
@@ -844,9 +847,9 @@ PAGES = {
             (54.4, 56.0, 'on jobs, housing', 'and schooling.', 'host'),
             (56.0, 58.1, 'Comment on the American', 'Community Survey', 'end'),
             (58.1, 59.6, f'by {STEP["closes"]}.', None, 'end'),
-            (59.6, 61.5, 'Go to Regulations.gov.', None, 'end'),
+            (59.6, 65.5, 'Go to Regulations.gov,', f'docket {STEP["docket"]}.', 'end'),
             # the locked line whole in one cue (H01), its two lines broken after "answers" as the end frame breaks it
-            (61.5, 65.0, 'A country that answers', 'to its people.', 'end'),
+            (65.5, 69.0, 'A country that answers', 'to its people.', 'end'),
         ]),
         # the wide cut's own list: two lines of 42 characters or fewer, the limit in Netflix's Timed Text Style Guide
         'cues_landscape': _cue_list([
@@ -866,8 +869,8 @@ PAGES = {
             (50.0, 53.0, 'The Bureau is taking comments', 'on another survey,', 'host'),
             (53.0, 56.0, 'one that reports every year', 'on jobs, housing and schooling.', 'host'),
             (56.0, 59.5, f'Comment on the {STEP["survey"]}', f'by {STEP["closes"]}.', 'end'),
-            (59.5, 61.5, 'Go to Regulations.gov.', None, 'end'),
-            (61.5, 65.0, 'A country that answers', 'to its people.', 'end'),
+            (59.5, 65.5, 'Go to Regulations.gov,', f'docket {STEP["docket"]}.', 'end'),
+            (65.5, 69.0, 'A country that answers', 'to its people.', 'end'),
         ]),
         # each frame shows the cue its own cut holds at its moment; the chart frames' alts are set under this table (they
         # were the kit's, built from the words it draws, until the frames took a build state). Apply 2: the captions follow the two lists, and the end frames' alts are the editor's M31
@@ -899,19 +902,19 @@ PAGES = {
                                   f'Newsprint name plate reads “{_PLATE}” in three lines, and a '
                                   'Charcoal band fitted to its line holds the app’s closed captions: “The Census Bureau '
                                   'asks”.')},
-            '1920-end': {'time': '1:00', 'caption': ['Go to Regulations.gov.'],
+            '1920-end': {'time': '1:00', 'caption': ['Go to Regulations.gov,', f'docket {STEP["docket"]}.'],
                          'alt': ('The video’s end frame at 1:00, 1,920 by 1,080 px, on Newsprint: the L8 monogram at its top '
                                  f'right; at the left the step “Comment on the {STEP["survey"]} by {STEP["closes"]}.” in large '
                                  f'type, under it the place line “Go to Regulations.gov, docket {STEP["docket"]}.”, and under '
                                  f'that the tagline “{TAGLINE}”; on a Charcoal band at its foot, the player’s '
-                                 'closed captions: “Go to Regulations.gov.”. The right part stays empty for YouTube’s end '
+                                 f'closed captions: “Go to Regulations.gov, docket {STEP["docket"]}.”. The right part stays empty for YouTube’s end '
                                  'screen.')},
-            '1080-end': {'time': '1:00', 'caption': ['Go to Regulations.gov.'],
+            '1080-end': {'time': '1:00', 'caption': ['Go to Regulations.gov,', f'docket {STEP["docket"]}.'],
                          'alt': ('The video’s end frame at 1:00, an upright frame 1,080 by 1,920 px, on Newsprint: '
                                  f'the step “Comment on the {STEP["survey"]} by {STEP["closes"]}.” '
                                  f'in large type, under it the place line “Go to Regulations.gov, docket {STEP["docket"]}.” on '
                                  f'two lines, and the tagline “{TAGLINE}”; under them a Charcoal band with the Oath & Action '
-                                 'wordmark and the app’s closed captions: “Go to Regulations.gov.”.')},
+                                 f'wordmark and the app’s closed captions: “Go to Regulations.gov, docket {STEP["docket"]}.”.')},
         },
         'transcript': {
             'title': _QUESTION,
@@ -934,14 +937,14 @@ PAGES = {
             'on_screen': [
                 {'at': '0:00', 'words': 'The Oath & Action monogram at the top right of every landscape frame.'},  # DR-392
                 {'at': '0:03', 'words': f'The name plate: {_PLATE}.'},
-                # Apply 2 (the editor's M42): the question over the wide chart, and the end frame's place line and wordmark
+                # Apply 2 (the editor's M42): the question over the wide chart, and the end frame's place line and wordmark.
+                # Apply 3 (DR-487; the editor's V5): the voice now says the place line, so the line at 0:56 keeps the wordmark alone
                 {'at': '0:08', 'words': f'Above the chart on the wide frame, the video’s question: {_QUESTION}'},
                 {'at': '0:08', 'words': ('The chart of reported voting by age, 2020 and 2024, as our chart kit draws it '
                                          + _S04_SCALE.replace('the scale runs from', 'on a scale from') + ': '
                                          + _S04_LABELS + '. Under it, its source line: “' + S04['source'] + '”'),
                  'link': 'table'},
-                {'at': '0:56', 'words': (f'The end frame, under the step: Go to Regulations.gov, docket {STEP["docket"]}. On '
-                                         'the upright frame, the Oath & Action wordmark.')},
+                {'at': '0:56', 'words': 'On the upright end frame, the Oath & Action wordmark.'},
             ],
         },
         # DQ-4: each overlay layer's words in the live legend, with its figures and basis
@@ -1586,10 +1589,10 @@ R['23.11'] = {
 }
 R['23.12'] = {
     'title': 'End on the step to take, in large words the voice reads aloud, clear of YouTube’s end screen.',
-    # Apply 2, B07 (FE7-05; the editor's M27 and M28)
+    # Apply 2, B07 (FE7-05; the editor's M27 and M28). Apply 3 (DR-487; the editor's V6 and V7): the voice says a docket number too
     'rule': ['Close every video on an end frame that holds the step in one sentence, with its date, then the place to take '
              'it, and under them the tagline, “A country that answers to its people.”, word for word. Say every word on the '
-             'frame aloud while it shows, but for a docket number, which the description and the transcript give, and hold '
+             'frame aloud while it shows, a docket number included, and hold '
              'the frame for three seconds, or a second for every three words if that is longer. Give the other ways to '
              'take the step in the description.',
              'On a 1,920 by 1,080 px frame, leave the right part empty, x 1,152 to 1,824, for YouTube’s end screen, the '
@@ -1611,7 +1614,8 @@ R['23.12'] = {
               ('End screen', 'x 1,152 to 1,824, y 54 to 824, kept empty on a landscape frame; our choice, since YouTube '
                              'states no zone'),
               ('On screen', 'Three seconds, or a second for every three words if that is longer'),
-              ('Spoken', 'Every word on the frame but a docket number'),
+              ('Spoken', 'Every word on the frame. Say a docket number so a listener can type it: each letter by its name, the '
+                         'year as a year and every other figure one at a time, with a pause at each hyphen'),
               ('Address and handle', 'Our own address and handle stay in the description. The frame names the public body’s '
                                      'own place for the step in words a viewer can type'),
               ('Sign-off', 'Upright: the wordmark on the Charcoal band above the caption zone, 56 px tall at x 120, its foot at '
