@@ -202,11 +202,18 @@ function soft_hyphens(html) {
   }
   return parts.join('');
 }
+// FE8-14 (Apply 3): in a display style (every style set in Inter Tight) an apostrophe inside a word is kerned to the letter
+// after it, so no hole wider than a word space opens under it ("chart's", "can't"). The mark alone sits in a span whose
+// letter-spacing is APOS em; the word stays one word for a reader, a search and a copy, since the span holds no space and
+// names no role. Read in the text between tags only
+const APOS = -0.08;
+const apos = (html) => html.split(/(<[^>]*>)/).map((p, i) => (i % 2 ? p : p.replace(/\u2019(?=\p{L})/gu, '<span class="rp-apos">\u2019</span>'))).join('');
 // one text block placed by its first baseline: x and w in pt, bl the baseline in pt; k names the block for the line check
 function T(st, x, bl, w, html, o = {}) {
   const tag = o.tag || 'p';
   const at_ = (o.k ? ` data-k="${esc(o.k)}"` : '') + (o.attrs ? ' ' + o.attrs : '');
-  const body = o.k && CTX.hyph.has(o.k) ? soft_hyphens(html) : html;
+  const hy = o.k && CTX.hyph.has(o.k) ? soft_hyphens(html) : html;
+  const body = STYLES[st] && STYLES[st].face === 'it' ? apos(hy) : hy;
   if (o.k && CTX.blocks) CTX.blocks[o.k] = bl;
   // a block's part names a slot a rail entry may anchor to (data-part="source" is the slot source_line, and so on)
   const part = (o.attrs || '').match(/data-part="([^"]+)"/);
@@ -1272,10 +1279,9 @@ ${style_css()}
 .rp-pacing .rp-pc-ink-pr{fill:var(--oa-color-palette-white)}
 .rp-pacing .rp-pc-mark-lt{fill:var(--oa-color-tint-stone-n55)}
 .rp-pacing .rp-pc-mark-dk,.rp-pacing .rp-pc-mark-pr{fill:none}
-.rp-pacing .rp-pc-cur{fill:var(--oa-color-text-primary-on-newsprint);visibility:hidden}
+.rp-pacing .rp-pc-cur{fill:currentColor;visibility:hidden}
 .rp-pacing .rp-pc-cur[data-oa-current]{visibility:visible}
-.rp-pacing .rp-pc-n{font-family:var(--oa-type-caption-font-family);font-size:13px;fill:var(--oa-color-text-primary-on-newsprint);text-anchor:middle;font-variant-numeric:tabular-nums}
-.rp-system .rp-sys-bleed{fill:url(#rp-sys-hatch)}
+.rp-pacing .rp-pc-n{font-family:var(--oa-type-caption-font-family);font-size:13px;fill:currentColor;text-anchor:middle;font-variant-numeric:tabular-nums}
 .rp-system .rp-sys-hatchline{fill:var(--oa-color-tint-stone-n70)}
 .rp-system .rp-sys-page{fill:var(--oa-color-surface-newsprint)}
 .rp-system .rp-sys-col{fill:var(--oa-color-tint-stone-n88)}
@@ -1306,6 +1312,7 @@ ${style_css()}
 .oa-spreads-page .oa-app-scale{display:block;width:100%;height:auto}
 .rp-keyframe{position:absolute;display:block;box-sizing:border-box;border:0.75pt solid var(--oa-color-border-hairline-on-newsprint)}
 .rp-runin{font-weight:600}
+.rp-apos{letter-spacing:${APOS}em}
 .rp-actnum{margin-right:9pt;vertical-align:baseline;font-variant-numeric:tabular-nums}
 .rp-entry-p{text-align:right;font-variant-numeric:tabular-nums}
 .rp-right{text-align:right}
@@ -1486,6 +1493,17 @@ function page_facts() {
     if (el.closest('.rp-hang') && rects.length) { const hang = 0.39 * size; rects[0] = [rects[0][0] + hang, rects[0][1], rects[0][2] - hang, rects[0][3]]; }
     const blk = el.closest('[data-bl], .rp-chart, .rp-ph, .rp-chartstand, .rp-tbl, .rp-srctbl, .rp-map, .rp-l6, svg');
     if (blk && !blk.__rpid) blk.__rpid = ++out.nblk;
+    // FE8-14 (Apply 3): a display apostrophe's kerning span cuts its word's text in three for the page, never for a reader.
+    // The mark and the letters after it join the run before them, so a run, its boxes and the checks that read them stay
+    // whole words ("a chart's record can show." is one run, as it was before the span)
+    const last = out.words[out.words.length - 1];
+    if (last && last.blk === (blk ? blk.__rpid : 0) && (el.classList.contains('rp-apos') || (n.previousSibling && n.previousSibling.nodeType === 1 && n.previousSibling.classList.contains('rp-apos') && /\S$/.test(n.previousSibling.textContent) && /^\S/.test(n.textContent)))) {
+      last.text += t;
+      const lr = last.rects[last.rects.length - 1], f = rects[0];
+      if (Math.abs(lr[1] - f[1]) < 0.5) { lr[2] = f[0] + f[2] - lr[0]; rects.shift(); }
+      last.rects.push(...rects);
+      continue;
+    }
     out.words.push({ blk: blk ? blk.__rpid : 0, over: !!el.closest('[data-over-marks]'), foot: !!el.closest('[data-artifact="pagination"]'), text: t, size: Math.round(size * 100) / 100, weight: cs.fontWeight, color: svg ? cs.fill : cs.color, bg: bg(el), svg: !!svg, cls: String(el.getAttribute('class') || ''), rects });
   }
   page.querySelectorAll('svg').forEach((s) => {
@@ -1585,6 +1603,11 @@ function words_block(base) {
     const c = el.cloneNode(true);
     c.querySelectorAll('.rp-chip').forEach((ch) => { const s = document.createElement('span'); s.className = 'oa-spreads-label'; s.textContent = ch.textContent.trim(); ch.replaceWith(' ', s); });
     c.querySelectorAll('br').forEach((b) => b.replaceWith(' '));
+    // A2-EA-6 (Apply 3): an act's numeral stands off its name by a margin on the page; as text it takes a space ("01 The question")
+    c.querySelectorAll('.rp-actnum').forEach((s) => s.after(' '));
+    // FE8-14 (Apply 3): the kerning span round a display apostrophe is the drawing's alone; the words as text go without it
+    c.querySelectorAll('.rp-apos').forEach((s) => s.replaceWith(s.textContent));
+    c.normalize();
     return c.innerHTML.replace(/­|&shy;/g, '').replace(/<(?!\/?span\b)[^>]+>/g, '').replace(/\s+/g, ' ').replace(/&nbsp;/g, ' ').trim();
   };
   const out = [];
@@ -2119,7 +2142,10 @@ print(json.dumps({'newsprint': round(c['newsprint'] * 100, 1), 'charcoal': round
   // the trim, the live line (36 pt), the mirrored margins, the twelve columns, the rail's three columns at the outside edge
   if (spec.parts && spec.parts.system) {
     const B = SYS.bleed * PX, PWp = W_PX, Wd = 2 * PWp + 2 * B, Hd = H_PX + 2 * B;
-    let g = `<rect class="rp-sys-bleed" x="0" y="0" width="${r3(Wd)}" height="${r3(Hd)}"/>`;
+    // A2-EW-4 (Apply 3): the bleed takes its hatch by its own style, never by a rule in the shared style. The guide's build
+    // gives every id in a specimen the specimen's name and renames the references it finds in that specimen's markup; a rule
+    // in plates/report-page.css kept the bare id, so the hatch never drew on the guide's page (closing_checks.cjs, check 9)
+    let g = `<rect class="rp-sys-bleed" style="fill:url(#rp-sys-hatch)" x="0" y="0" width="${r3(Wd)}" height="${r3(Hd)}"/>`;
     [2, 3].forEach((n, i) => {
       const ox = B + i * PWp, oy = B;
       g += `<rect class="rp-sys-page" x="${r3(ox)}" y="${r3(oy)}" width="${PWp}" height="${H_PX}"/>`;

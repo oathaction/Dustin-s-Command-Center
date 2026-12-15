@@ -1,0 +1,26 @@
+{
+ "base_commit": "ed4f1708",
+ "base_page_bytes": 15400153,
+ "stop_net_bytes": 150000,
+ "base_chapters": {},
+ "base_parts": {},
+ "last_seen": {
+  "work/build/guide/chapters/12-graphic-devices.json": 25977
+ },
+ "rows": [
+  {
+   "time": "2026-12-15T21:09:46Z",
+   "owner": "EI",
+   "label": "DR-486",
+   "bytes": 24,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/12-graphic-devices.json",
+     "before": 25953,
+     "after": 25977
+    }
+   ]
+  }
+ ],
+ "pages": []
+}

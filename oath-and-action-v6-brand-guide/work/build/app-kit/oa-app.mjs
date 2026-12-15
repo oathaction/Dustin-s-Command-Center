@@ -1291,8 +1291,29 @@ async function finish(o, list, results) {
     const T = path.join(KIT, 'tools/atlas_test.py');
     const rep = path.join(o.out, 'atlas-test.json');
     const run = spawnSync('python3', ['-I', T, o.out, '--plates', o.plates, '--json', rep, '--ids', ...atlas_ids], { encoding: 'utf8', cwd: ROOT, maxBuffer: 64 * 1024 * 1024 });
-    const st = spawnSync('python3', ['-I', T, '--self-test', o.out, '--plates', o.plates], { encoding: 'utf8', cwd: ROOT, maxBuffer: 64 * 1024 * 1024 });
-    const lines = (run.stdout || '').split('\n').filter((x) => /^(PASS|FAIL) T\d+ /.test(x));
+    // Apply 3 (register row MS-A2-1): a build of some of the atlas plates keeps the record whole. The atlas plates it did not
+    // draw (`rest`) keep the lines their own last test wrote, and the self-test, which plants a fault on a page of each view,
+    // reads the plates' own frames (every atlas plate as it stands, as the strict guide build reads them), since the output
+    // folder of such a build may hold one view alone. A build of every atlas plate runs as it always has.
+    const repf = path.join(o.plates, 'atlas-test.json');
+    let old_rep = null;
+    try { old_rep = JSON.parse(fs.readFileSync(repf, 'utf8')); } catch (e) { old_rep = null; }
+    const rest = {};
+    for (const f of fs.readdirSync(o.plates).filter((x) => /^a\d+\.json$/.test(x)).sort()) {
+      let pd = null;
+      try { pd = JSON.parse(fs.readFileSync(path.join(o.plates, f), 'utf8')); } catch (e) { pd = null; }
+      if (pd && pd.type === 'atlas-page' && !atlas_ids.includes(pd.id)) rest[pd.id] = (pd.atlas_test && pd.atlas_test.ran) || null;
+    }
+    const part = Object.keys(rest).length > 0;
+    const st = spawnSync('python3', ['-I', T, '--self-test', ...(part ? [] : [o.out]), '--plates', o.plates], { encoding: 'utf8', cwd: ROOT, maxBuffer: 64 * 1024 * 1024 });
+    const own = (run.stdout || '').split('\n').filter((x) => /^(PASS|FAIL) T\d+ /.test(x));
+    const of_id = (ls, id) => ls.filter((x) => x.split(' ')[2] === id);
+    const old_lines = ((old_rep && old_rep.lines) || []).filter((x) => typeof x === 'string');
+    const kept = {}, lost = [];
+    for (const id of Object.keys(rest)) { if (of_id(old_lines, id).length) kept[id] = rest[id]; else lost.push(id); }
+    // the record's lines stand in the test's own order, one plate after another by its id
+    const rec_ids = part ? [...atlas_ids, ...Object.keys(kept)].sort() : atlas_ids;
+    const lines = part ? rec_ids.flatMap((id) => of_id(atlas_ids.includes(id) ? own : old_lines, id)) : own;
     const self = /self-test: PASS/.test(st.stdout || '') ? 'PASS' : 'FAIL';
     const when = new Date().toISOString();
     // PR-S1 (chat 12): a plate whose drawing and result are both unchanged keeps the time its test last ran, and so does the
@@ -1313,15 +1334,17 @@ async function finish(o, list, results) {
       pl.atlas_test = rec;
       fs.writeFileSync(pf, JSON.stringify(pl, null, 1));
     }
-    // the report for Rule 21.16's plate: every line of the last run, beside the plates
-    const repf = path.join(o.plates, 'atlas-test.json');
-    let old_rep = null;
-    try { old_rep = JSON.parse(fs.readFileSync(repf, 'utf8')); } catch (e) { old_rep = null; }
-    const rep_rec = { ran: when, by: 'work/build/app-kit/tools/atlas_test.py', ids: atlas_ids, self_test: self, lines };
-    if (all_kept && old_rep && JSON.stringify({ ...old_rep, ran: null }) === JSON.stringify({ ...rep_rec, ran: null })) rep_rec.ran = old_rep.ran;
+    // the report for Rule 21.16's plate: every line of the last run, beside the plates. After a build of some atlas plates
+    // (MS-A2-1) it names, under `kept`, each plate whose lines it kept with the time that plate's own test ran; and it stays
+    // as it was, byte for byte, when the plates drawn tested as they last did
+    const rep_rec = { ran: when, by: 'work/build/app-kit/tools/atlas_test.py', ids: rec_ids, self_test: self, lines, ...(part ? { kept } : {}) };
+    const bare = (r) => JSON.stringify({ ...r, ran: null, kept: null });
+    if (all_kept && old_rep && bare(old_rep) === bare(rep_rec)) { rep_rec.ran = old_rep.ran; delete rep_rec.kept; if (old_rep.kept) rep_rec.kept = old_rep.kept; }
     fs.writeFileSync(repf, JSON.stringify(rep_rec, null, 1));
     const nf = lines.filter((x) => x.startsWith('FAIL')).length;
     console.log(`atlas test: ${lines.length - nf} PASS, ${nf} FAIL; self-test ${self}`);
+    if (part) console.log(`  the record is kept whole: ${own.length} line(s) from this build (${atlas_ids.join(', ')}), ${lines.length - own.length} kept for ${Object.keys(kept).join(', ') || 'no other plate'}; the self-test read the plates\u2019 frames`);
+    if (lost.length) console.log(`  the record holds no line for ${lost.join(', ')}: run chapter 21\u2019s whole order (README, "The guide\u2019s own run orders")`);
     lines.filter((x) => x.startsWith('FAIL')).slice(0, 12).forEach((x) => console.log('  ' + x));
     if (nf || self !== 'PASS') process.exitCode = 1;
   }

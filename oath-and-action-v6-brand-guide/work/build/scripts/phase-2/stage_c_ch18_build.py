@@ -1318,7 +1318,9 @@ rule(n=21, set='c-18-report-reader', name='Report reader',
          ('Thumbnails', 'Where a reader draws a strip of thumbnails, as the report reader in chapter 24 does from 48em, '
                         'each is a button named by its page’s number and name, in one toolbar named “All pages” with one '
                         'Tab stop: the Left and Right arrow keys move along it, Home and End go to its ends, and Enter or '
-                        'Space turns to that page, with focus kept on the button'),
+                        'Space turns to that page, with focus kept on the button; each button shows its page’s '
+                        'number under its thumbnail, and the button of a page in view carries a 3 px bar along its '
+                        'lower edge'),      # DR-490 (Apply 3, register row A2-EA-8): the clause for the number and the bar
          (L_FC, 'An unavailable button keeps its dashed edge, and the arrows draw in currentColor.'),
          (L_TH, f'The page sits on --oa-color-field-ground, {FIELD_N} on Newsprint and {FIELD_C} on Charcoal, inside a '
                 'hairline edge that parts it from the ground.'),

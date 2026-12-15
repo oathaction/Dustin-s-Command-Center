@@ -1,0 +1,55 @@
+{
+ "20261215_Lockmark-Smooth-Display-Candidate.svg": {
+  "field": 48,
+  "centers": [
+   4.5,
+   23.5,
+   42.5
+  ],
+  "node_diameter": 7.0,
+  "lever_diameter": 9.0,
+  "link": 1.0,
+  "node_diameter_over_pitch": 0.368,
+  "ink_box": [
+   1.0,
+   1.0,
+   47.0,
+   47.0
+  ],
+  "bytes": 1223,
+  "prussian_twin": "20261215_Lockmark-Smooth-Display-Prussian-White-Candidate.svg"
+ },
+ "20261215_Lockmark-Smooth-Small-Candidate.svg": {
+  "field": 24,
+  "centers": [
+   3.5,
+   11.5,
+   19.5
+  ],
+  "node_diameter": 5.0,
+  "lever_diameter": 7.0,
+  "link": 1.0,
+  "node_diameter_over_pitch": 0.625,
+  "ink_box": [
+   1.0,
+   1.0,
+   23.0,
+   23.0
+  ],
+  "bytes": 1220,
+  "prussian_twin": "20261215_Lockmark-Smooth-Small-Prussian-White-Candidate.svg"
+ },
+ "20261215_L3-Horizontal-Print-Candidate.svg": {
+  "replaces": "work/build/assets/identity/lockups/20261110_L3-Horizontal-Print-Master.svg",
+  "lockmark_box": [
+   1038.31,
+   -55.09,
+   218.18,
+   218.18
+  ],
+  "units_per_lockmark_unit": 4.545416666666667,
+  "prussian_twin": "20261215_L3-Horizontal-Print-Prussian-White-Candidate.svg",
+  "link_width_in_lockup_units": 4.545,
+  "link_px_at_282_wide": 1.02
+ }
+}

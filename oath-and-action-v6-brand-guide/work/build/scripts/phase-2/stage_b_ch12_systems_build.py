@@ -566,8 +566,9 @@ def chapter(ctx, figs, existing):
                                                 f'gaps, {figs["locator"]["columns"]} columns, {figs["locator"]["state_locator_px"][0]} by '
                                                 f'{figs["locator"]["state_locator_px"][1]} px, the state filled; the headline '
                                                 'beside it keeps at least 200 px on a 360 px phone'},
-            {'label': 'Place', 'value': 'Top right of the view’s header; hidden on phones in the atlas, where the '
-                                        'breadcrumb carries it'},
+            # DR-486 (Apply 3, register row A2-DV-6): the locator shows at every width (DR-478), so the row says where
+            {'label': 'Place', 'value': 'Top right of the view’s header; in the atlas, at the breadcrumb row’s right '
+                                        'end, and under it on a phone (Rule 21.1)'},
             {'label': 'Ink', 'value': 'Charcoal for the current part', 'token': 'oa.color.graphic.essential.onNewsprint'},
         ],
         'files': ['work/boards/phase-2/data-viz/shared/geo/us-state-tile-grid.json'],

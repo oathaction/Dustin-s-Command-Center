@@ -110,7 +110,9 @@ const plain = (v) => (typeof v === 'string' ? v : Array.isArray(v) ? v.map((r) =
 function T(st, x, bl, w, html, o = {}) {
   const tag = o.tag || 'p';
   const at_ = (o.k ? ` data-k="${esc(o.k)}"` : '') + (o.attrs ? ' ' + o.attrs : '');
-  const body = o.k ? soft_hyphens(html) : html;   // CR-S9 (chat 15b): a running-text block takes the editor's breaks
+  // CR-S9 (chat 15b): a running-text block takes the editor's breaks. FE12-18 (Apply 3): a block that says `whole` takes
+  // none, so every word in it stays whole and its right edge runs ragged (the explainer's three blocks)
+  const body = o.k && !o.whole ? soft_hyphens(html) : html;
   return `<${tag} class="pp-t pp-${st}${o.cls ? ' ' + o.cls : ''}" lang="en-US" data-bl="${r3(bl)}"${at_} style="left:${r3(x)}pt;top:${top_px(st, bl)}px;width:${r3(w)}pt${o.style ? ';' + o.style : ''}">${body}</${tag}>`;
 }
 // CR-S9, DD15-8 (chat 15b): a soft hyphen only at a break the editor's chapter 25 list allows (the generator's
@@ -300,7 +302,7 @@ async function p01_front(spec, W0, faults) {
     // DD15a-4.1 set U 14 and U 15), the labels 27.5 pt under the standfirst's last baseline (187), and the blocks still end
     // two units over the pointer
     h += T('label', x, U(13), SPAN(4), b.label_chip ? runs([{ text: b.label, label: b.label_chip }]) : tx(b.label), { tag: 'h2', attrs: 'data-part="block-label"' });
-    h += T('body', x, U(14), SPAN(4), runs(b.text), { k: `blocks.${i}`, attrs: 'data-part="block"' });
+    h += T('body', x, U(14), SPAN(4), runs(b.text), { k: `blocks.${i}`, whole: true, attrs: 'data-part="block"' });
   });
   // chat 15b (CR-S5): one more unit above the tracker head. The front has none to spare below it (the ask card ends on 708,
   // the foot zone starts at 709.75), so the pointer moves up to U 25, two units over the tracker head; every block must end
@@ -315,7 +317,12 @@ async function p01_front(spec, W0, faults) {
   // 0.1875 em, less 0.005 em of tracking; word-spacing makes up the rest), so the chip stands centred between its neighbours
   h += T('h4', 54, U(27), 504, `${runs(t.bill || F('tracker.bill'))}<span class="pp-step"><span class="pp-sp"> </span>${tx(t.step || F('tracker.step'))}</span>`, { tag: 'h2', attrs: 'data-part="tracker-head"' });
   CHIPS.push({ sel: '[data-part="tracker-head"] .pp-chip', what: 'the tracker head\u2019s chip' });
-  const d = spec.chart_front ? await kit_chart(spec.chart_front, 641, faults) : null;
+  // FE8-15 (Apply 3): the tracker's pitch is two grid columns, 86 pt, so its steps 1, 3 and 5 start on the three blocks' left
+  // edges (54, 226 and 398 pt). The kit draws a sixth of its width a step, so the piece asks for six pitches' width, 516 pt,
+  // where it asked for the live width (641 kit px, a pitch of 83.94 pt). The drawing's box then ends at 570 pt; its last
+  // step's words end inside the live width, which the live-area check reads as it reads every word
+  const TRACK_PT = 6 * (SX(3) - SX(1));
+  const d = spec.chart_front ? await kit_chart(spec.chart_front, r3(TRACK_PT / K_PRINT), faults) : null;
   let foot = 507.5;
   if (d) {
     const c = place_chart(d, 54, 455.5, d.spec.alt);

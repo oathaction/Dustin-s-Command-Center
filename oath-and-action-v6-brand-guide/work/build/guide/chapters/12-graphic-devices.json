@@ -382,7 +382,7 @@
         },
         {
           "label": "Place",
-          "value": "Top right of the view’s header; hidden on phones in the atlas, where the breadcrumb carries it"
+          "value": "Top right of the view’s header; in the atlas, at the breadcrumb row’s right end, and under it on a phone (Rule 21.1)"
         },
         {
           "label": "Ink",

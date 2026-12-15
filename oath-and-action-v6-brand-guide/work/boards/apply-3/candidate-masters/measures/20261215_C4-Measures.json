@@ -1,0 +1,132 @@
+{
+ "20261215_Amp-B-Display-Candidate.svg": {
+  "replaces": "work/build/assets/identity/ampersand/20261028_Amp-B-Display-Master.svg",
+  "scale": 1.0,
+  "edge_x": 71.0,
+  "from_y": 58.0,
+  "to_y": 67.29,
+  "end_x_was": 71.0,
+  "segments_removed": 2,
+  "deviation_units_of_100": 0.1266
+ },
+ "20261215_Amp-B-Display-Prussian-White-Candidate.svg": {
+  "replaces": "work/build/assets/identity/prussian/20261028_Amp-B-Display-Master-Prussian-White.svg",
+  "scale": 1.0,
+  "edge_x": 71.0,
+  "from_y": 58.0,
+  "to_y": 67.29,
+  "end_x_was": 71.0,
+  "segments_removed": 2,
+  "deviation_units_of_100": 0.1266
+ },
+ "20261215_Wordmark-Display-Candidate.svg": {
+  "replaces": "work/build/assets/identity/wordmark/20261028_Wordmark-Display-Master.svg",
+  "scale": 1.0,
+  "edge_x": 440.4,
+  "from_y": 62.0,
+  "to_y": 71.29,
+  "end_x_was": 440.4,
+  "segments_removed": 2,
+  "deviation_units_of_100": 0.1266
+ },
+ "20261215_Wordmark-Display-Prussian-White-Candidate.svg": {
+  "replaces": "work/build/assets/identity/prussian/20261028_Wordmark-Display-Master-Prussian-White.svg",
+  "scale": 1.0,
+  "edge_x": 440.4,
+  "from_y": 62.0,
+  "to_y": 71.29,
+  "end_x_was": 440.4,
+  "segments_removed": 2,
+  "deviation_units_of_100": 0.1266
+ },
+ "20261215_S1-Stacked-Display-Candidate.svg": {
+  "replaces": "work/build/assets/identity/lockups/20261107_S1-Stacked-Master.svg",
+  "scale": 1.0,
+  "edge_x": 440.4,
+  "from_y": 62.0,
+  "to_y": 71.29,
+  "end_x_was": 440.4,
+  "segments_removed": 2,
+  "deviation_units_of_100": 0.1266
+ },
+ "20261215_S1-Stacked-Display-Prussian-White-Candidate.svg": {
+  "replaces": "work/build/assets/identity/prussian/20261107_S1-Stacked-Master-Prussian-White.svg",
+  "scale": 1.0,
+  "edge_x": 440.4,
+  "from_y": 62.0,
+  "to_y": 71.29,
+  "end_x_was": 440.4,
+  "segments_removed": 2,
+  "deviation_units_of_100": 0.1266
+ },
+ "20261215_S1-Stacked-Display-Charcoal-Candidate.svg": {
+  "replaces": "work/build/assets/identity/lockups/20261107_S1-Stacked-Master-Charcoal.svg",
+  "scale": 1.0,
+  "edge_x": 440.4,
+  "from_y": 62.0,
+  "to_y": 71.29,
+  "end_x_was": 440.4,
+  "segments_removed": 2,
+  "deviation_units_of_100": 0.1266
+ },
+ "20261215_L8-Monogram-Candidate.svg": {
+  "replaces": "work/build/assets/identity/lockups/20261028_L8-Monogram-Master.svg",
+  "scale": 1.0,
+  "edge_x": 170.73,
+  "from_y": 62.0,
+  "to_y": 71.29,
+  "end_x_was": 170.73,
+  "segments_removed": 2,
+  "deviation_units_of_100": 0.1266
+ },
+ "20261215_L8-Monogram-Prussian-White-Candidate.svg": {
+  "replaces": "work/build/assets/identity/prussian/20261028_L8-Monogram-Master-Prussian-White.svg",
+  "scale": 1.0,
+  "edge_x": 170.73,
+  "from_y": 62.0,
+  "to_y": 71.29,
+  "end_x_was": 170.73,
+  "segments_removed": 2,
+  "deviation_units_of_100": 0.1266
+ },
+ "20261215_Hinge-Badge-Display-Candidate.svg": {
+  "replaces": "work/build/assets/identity/badge/20261028_Hinge-Badge-Display-Master.svg",
+  "scale": 1.2174,
+  "edge_x": 149.65,
+  "from_y": 141.042,
+  "to_y": 129.738,
+  "end_x_was": 149.65,
+  "segments_removed": 3,
+  "deviation_units_of_100": 0.1272
+ },
+ "20261215_Hinge-Badge-Display-Prussian-White-Candidate.svg": {
+  "replaces": "work/build/assets/identity/prussian/20261028_Hinge-Badge-Display-Master-Prussian-White.svg",
+  "scale": 1.2174,
+  "edge_x": 149.65,
+  "from_y": 141.042,
+  "to_y": 129.738,
+  "end_x_was": 149.65,
+  "segments_removed": 3,
+  "deviation_units_of_100": 0.1272
+ },
+ "20261215_Hinge-Diagram-V2-Compact-Candidate.svg": {
+  "replaces": "work/build/assets/identity/hinge/20261028_Hinge-Diagram-V2-Compact-Master.svg",
+  "scale": 1.2174,
+  "edge_x": 669.72,
+  "from_y": 63.74,
+  "to_y": 75.04,
+  "end_x_was": 669.72,
+  "segments_removed": 2,
+  "deviation_units_of_100": 0.1265
+ },
+ "20261215_Hinge-Diagram-V2-Compact-Prussian-White-Candidate.svg": {
+  "replaces": "work/build/assets/identity/prussian/20261028_Hinge-Diagram-V2-Compact-Master-Prussian-White.svg",
+  "scale": 1.2174,
+  "edge_x": 669.72,
+  "from_y": 63.74,
+  "to_y": 75.04,
+  "end_x_was": 669.72,
+  "segments_removed": 2,
+  "deviation_units_of_100": 0.1265
+ }
+}

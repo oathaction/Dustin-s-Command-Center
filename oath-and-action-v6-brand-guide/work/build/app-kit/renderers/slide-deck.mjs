@@ -97,10 +97,16 @@ function runs(v) {
 const runs_of = (v) => (typeof v === 'string' ? [{ text: v }] : Array.isArray(v) ? v.map((r) => (typeof r === 'string' ? { text: r } : r)) : []);
 const plain = (v) => runs_of(v).map((r) => `${r.text || ''}${r.label ? ` (${r.label})` : ''}`).join('');
 
+// FE8-14 (Apply 3), as report-page.mjs: in a display style (Inter Tight) an apostrophe inside a word is kerned to the letter
+// after it by a span whose letter-spacing is APOS em. The span holds the mark alone and no space, so the word stays one word;
+// the .pptx keeps its words as they are
+const APOS = -0.08;
+const apos = (html) => html.split(/(<[^>]*>)/).map((p, i) => (i % 2 ? p : p.replace(/\u2019(?=\p{L})/gu, '<span class="sd-apos">\u2019</span>'))).join('');
 // one text block by its first baseline (px), and its record for the .pptx
 function T(deck, st, x, bl, w, v, o = {}) {
   const lines = Array.isArray(v) && v.length && typeof v[0] === 'string' && o.lines ? v : null;
-  const html = lines ? lines.map(tx).join(' <br>') : runs(v);   // PR-6 (chat 15b): a space before each break, so the tags read whole words
+  const html0 = lines ? lines.map(tx).join(' <br>') : runs(v);   // PR-6 (chat 15b): a space before each break, so the tags read whole words
+  const html = STY[st] && STY[st].face === 'it' ? apos(html0) : html0;
   deck.push({ kind: 'text', style: st, x, bl, top: top_px(st, bl), w, lines: lines || null, runs: lines ? null : runs_of(v), align: o.align || 'left',
     role: o.role || 'text', ink: o.ink || null, ...SREC(st) });
   const tag = o.tag || 'p';
@@ -120,6 +126,7 @@ export function css() {
 .sd-t{position:absolute;margin:0;white-space:normal;text-wrap:pretty;hyphens:manual}
 ${Object.entries(STY).map(([k, s]) => `.sd-${k}{font-family:${FAM[s.face]};font-style:normal;font-weight:${s.w};font-size:${s.size}px;line-height:${s.lh}px;letter-spacing:${s.track}em;${s.caps ? 'text-transform:uppercase;' : ''}}`).join('\n')}
 .sd-glue{white-space:nowrap}
+.sd-apos{letter-spacing:${APOS}em}
 .sd-chip{display:inline-block;box-sizing:content-box;margin-left:18px;padding:6px 12px 3px;border:2px solid currentColor;font-family:var(--oa-type-label-font-family);font-weight:700;font-size:36px;line-height:28px;letter-spacing:0.06em;text-transform:uppercase;vertical-align:baseline;white-space:nowrap}
 .sd-mk{position:absolute;display:block;overflow:visible;color:var(--oa-color-text-primary-on-newsprint);--amp:var(--oa-color-identity-signature-on-newsprint);--lever:var(--oa-color-identity-signature-on-newsprint);--link:var(--oa-color-palette-stone)}
 .sd-prussian .sd-mk{color:var(--oa-color-palette-white);--amp:var(--oa-color-palette-white);--lever:var(--oa-color-palette-white);--link:var(--oa-color-palette-white)}
