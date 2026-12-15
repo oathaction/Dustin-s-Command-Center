@@ -184,10 +184,6 @@ def c2():
                 if g == "np":
                     save(big(c, 8 if size == 16 else 6), f"C2-Wordmark-{size}px-1x-Hard-Pixels-{word}", 1,
                          f"c2-np-{side} at 1x, the {size} px cell, each pixel {'eight' if size == 16 else 'six'} times")
-    for g in ("np", "ch"):
-        for k in (1, 2):
-            a, b = cap("c2", f"c2d-{g}-o", k), cap("c2", f"c2d-{g}-p", k)
-            out[f"{g} display master, original against proposed (C4), at {k}x"] = differ(a, b)
     M["C2"] = out
 
 
@@ -200,9 +196,14 @@ def c4():
             a, b = cap("c4", f"c4-{g}-o", k), cap("c4", f"c4-{g}-p", k)
             save(a, f"C4-Amp-B-Sizes-{gname}-{k}x-Original", k, f"c4-{g}-o", "48, 96, 240 and 480 px" if g != "red" else "48, 96 and 240 px")
             save(b, f"C4-Amp-B-Sizes-{gname}-{k}x-Proposed", k, f"c4-{g}-p")
-            for i, rect in enumerate(C[f"c4-{g}-o"]):
-                s = (48, 96, 240, 480)[i]
-                out[f"{gname} {s} px at {k}x"] = differ(cell(a, rect, k), cell(b, C[f"c4-{g}-p"][i], k))
+    # the count of pixels the change moves: each drawing alone on a page at one place; the original drawn twice is the noise
+    X = cells("c4x-o")["x"]
+    for k in (1, 2):
+        o, p, o2 = cap("c4x-o", "x", k), cap("c4x-p", "x", k), cap("c4x-o2", "x", k)
+        for i, rect in enumerate(X):
+            s = (48, 96, 240, 480)[i]
+            out[f"{s} px at {k}x: original against proposed"] = differ(cell(o, rect, k), cell(p, rect, k))
+            out[f"{s} px at {k}x: original against itself, drawn again"] = differ(cell(o, rect, k), cell(o2, rect, k))
     for side, word in (("o", "Original"), ("p", "Proposed")):
         save(cap("c4", f"c4-edge-{side}", 2), f"C4-Amp-B-Inner-Edge-24-Times-{word}", 2, f"c4-edge-{side} at 2x", "the inner edge of the arm, 24 times at true size, the outline's points in red")
     M["C4"] = out

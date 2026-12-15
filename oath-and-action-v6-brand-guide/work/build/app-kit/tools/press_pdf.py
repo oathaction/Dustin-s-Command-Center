@@ -16,9 +16,14 @@ What a build does, in order:
   1. Inks (this script, on Chromium's RGB file). Every vector color the drawing sets in DeviceRGB is written as DeviceCMYK
      from the inks table, `work/build/app-kit/color/20261205_Print-Inks.json` (each token's sRGB to its CMYK through
      GRACoL2013UNC_CRPC3.icc, relative colorimetric with black point compensation, the values DD15a-5 sets for board 3).
-     Charcoal type and every Charcoal rule, keyline or line of 1 pt or less paint from the black plate alone (C0 M0 Y0
-     K100) and overprint (/OP and /op true, /OPM 1), so the Newsprint ink runs on under them (DD15a-1.8, DV15a-13 item 10).
-     Charcoal floods, bars and marks wider than 1 pt keep the four-color build (C84 M58 Y27 K92). With --rich-type-from PT,
+     Charcoal type and every Charcoal rule, keyline or line of 2 pt or less paint from the black plate alone (C0 M0 Y0
+     K100) and overprint (/OP and /op true, /OPM 1), so the Newsprint ink runs on under them (DD15a-1.8, DV15a-13 item 10;
+     the limit was 1 pt until Apply 3, B27). Charcoal floods, bars and marks wider than 2 pt keep the four-color build
+     (C84 M58 Y27 K92). Apply 3 (B27, FE8-06; the design director's Spec 14): on a light page a Stone hairline, a rule or
+     line of 1 pt or less in the Stone ink, prints as a thin solid line in place of a screened thicker one: from the black
+     plate alone, overprinting, 0.5 pt wide, centred on the line the drawing set. A page whose ground is a dark flood
+     (Charcoal or Prussian over two fifths of the sheet or more) keeps its Stone rules in their build, since a black line
+     would vanish there. Each figure is the studio's starting figure; the printer's own specification governs. With --rich-type-from PT,
      Charcoal type of PT or more takes the four-color build too (the design director's call; default: all Charcoal type
      from the black plate). Every other ink knocks out. A vector color that is no token is converted by the same profile
      and intent, and listed.
@@ -68,7 +73,10 @@ PROFILE_SHA = '0c0d5b0893c6637244a1d47108e50046c7e570c296dcf639aaa04ce2f884265c'
 INKS = os.path.join(KIT, 'color/20261205_Print-Inks.json')
 OUTPUT_CONDITION_ID = 'CGATS21_CRPC3'
 OUTPUT_CONDITION = 'GRACoL 2013 uncoated, CGATS.21-2 CRPC3, white uncoated stock'
-THIN = 1.0          # pt: a Charcoal line, rule or keyline this thin or thinner paints from the black plate alone
+THIN = 2.0          # pt: a Charcoal line, rule or keyline this thin or thinner paints from the black plate alone (B27; 1.0 before)
+HAIR_MAX = 1.0      # pt: a Stone rule or line this thin or thinner on a light page is a hairline (B27)
+HAIR = 0.5          # pt: the weight a Stone hairline prints at, from the black plate alone
+DARK_SHARE = 0.4    # a Charcoal or Prussian fill over this share of the sheet makes the page a dark page
 TAC_MAX = 280.0     # percent, the profile's total ink (DD15a-2.8)
 # PR-7 (chat 15b): the separations' reading may pass TAC_MAX by their 8-bit rounding alone: half a step of 255 on each of
 # the four plates (4 x 0.5 / 2.55 = 0.78 percent); the proof is Ghostscript's tiffsep with overprint simulated, so a
@@ -148,6 +156,12 @@ class Inks:
         self.table = table
         self.rich_type_from = rich_type_from
         self.charcoal = '#121212'
+        # B27 (Apply 3): the Stone hairline's ink, the grounds that make a page dark, and what the step did with each hairline
+        self.stone = '#5D636D'
+        self.dark_grounds = {'#121212', '#1F2D5A'}
+        self.page_area = 0.0
+        self.dark_pages = set()
+        self.hair = {'rules_narrowed': 0, 'lines_narrowed': 0, 'black_only_shape_kept': 0, 'kept_on_dark_pages': 0}
         self.used = {}        # (hex, plate) -> count
         self.untokened = {}   # hex -> count
         self.k_runs = []      # (page, x0, y0, x1, y1) of black-plate type, in PDF points from the media's bottom left
@@ -189,7 +203,7 @@ def rewrite(ops, inks, page_no, ctm0, res, writer_names, state0=None):
     subs = []
     cur = (0.0, 0.0)
 
-    def decide_fill(kind, size_pt=None, thin=False):
+    def decide_fill(kind, size_pt=None, thin=False, hair=False):
         """('k-only' | 'rich' | 'ink', cmyk list, hex)"""
         rgb = gs['fill']
         if gs['fcs'] != 'DeviceRGB':
@@ -203,6 +217,11 @@ def rewrite(ops, inks, page_no, ctm0, res, writer_names, state0=None):
             if thin:
                 return ('k', [0, 0, 0, 1], hx)
             return ('rich', c, hx)
+        if hx == inks.stone and kind == 'path' and hair:
+            if page_no in inks.dark_pages:
+                inks.hair['kept_on_dark_pages'] += 1
+            else:
+                return ('k', [0, 0, 0, 1], hx)
         return ('ink', c, hx)
 
     def decide_stroke(width_pt):
@@ -214,7 +233,40 @@ def rewrite(ops, inks, page_no, ctm0, res, writer_names, state0=None):
             return ('k', [0, 0, 0, 1], hx)
         if hx == inks.charcoal:
             return ('rich', c, hx)
+        if hx == inks.stone and width_pt <= HAIR_MAX + EPS:
+            if page_no in inks.dark_pages:
+                inks.hair['kept_on_dark_pages'] += 1
+            else:
+                return ('k', [0, 0, 0, 1], hx)
         return ('ink', c, hx)
+
+    def box_dims():
+        if not pts:
+            return None
+        xs = [p[0] for p in pts]
+        ys = [p[1] for p in pts]
+        return max(xs) - min(xs), max(ys) - min(ys)
+
+    def narrow_rule():
+        """B27: a Stone hairline drawn as one rectangle is set HAIR pt wide, centred on its own line. True when the path's
+        one `re` was rewritten; a hairline of another shape keeps its shape and takes the black plate alone."""
+        m = gs['ctm']
+        if path_start is None or abs(m[1]) > 1e-6 or abs(m[2]) > 1e-6:
+            return False
+        path_ops = [(i, o) for i, o in enumerate(out[path_start:], path_start) if o[1] in PATH_OPS]
+        if len(path_ops) != 1 or path_ops[0][1][1] != b're':
+            return False
+        i, (operands, _) = path_ops[0]
+        x, y, w, h = (f(v) for v in operands)
+        pw, ph = abs(w * m[0]), abs(h * m[3])
+        if pw <= ph:
+            nw = math.copysign(HAIR / abs(m[0]), w)
+            x, w = x + (w - nw) / 2, nw
+        else:
+            nh = math.copysign(HAIR / abs(m[3]), h)
+            y, h = y + (h - nh) / 2, nh
+        out[i] = (nums([x, y, w, h]), b're')
+        return True
 
     def emit(df, ds):
         """the operations that set this paint's colors and overprint, against what is already set"""
@@ -432,16 +484,34 @@ def rewrite(ops, inks, page_no, ctm0, res, writer_names, state0=None):
             continue
         if op in PAINT:
             df = ds = None
+            dims = box_dims()
             if op in FILL_PAINT:
-                df = decide_fill('path', thin=bbox_thin())
+                df = decide_fill('path', thin=bbox_thin(), hair=bool(dims) and min(dims) <= HAIR_MAX + EPS)
+                # B27: a dark flood over two fifths of the sheet makes this a dark page, for the paints that follow it
+                if df and df[2] in inks.dark_grounds and dims and inks.page_area and dims[0] * dims[1] >= DARK_SHARE * inks.page_area:
+                    inks.dark_pages.add(page_no)
             if op in STROKE_PAINT:
                 ds = decide_stroke(gs['lw'] * scale(gs['ctm']))
+            # B27: a Stone hairline on its way to the black plate takes its 0.5 pt here: a rule's rectangle is narrowed on
+            # its own centre line; a stroked line takes the width for this paint alone
+            restore_w = None
+            if df and df[0] == 'k' and df[2] == inks.stone:
+                if narrow_rule():
+                    inks.hair['rules_narrowed'] += 1
+                else:
+                    inks.hair['black_only_shape_kept'] += 1
             e = emit(df, ds)
+            if ds and ds[0] == 'k' and ds[2] == inks.stone and scale(gs['ctm']) > 0:
+                e.append((nums([HAIR / scale(gs['ctm'])]), b'w'))
+                restore_w = (nums([gs['lw']]), b'w')
+                inks.hair['lines_narrowed'] += 1
             if df and df[0] == 'k' or ds and ds[0] == 'k':
                 inks.k_lines += 1
             ins = path_start if path_start is not None else len(out)
             out[ins:ins] = e
             out.append((operands, op))
+            if restore_w:
+                out.append(restore_w)
             path_start = None
             pts = []
             subs = []
@@ -519,6 +589,8 @@ def step_inks(src, dst, inks):
         res = page['/Resources'].get_object() if '/Resources' in page else DictionaryObject()
         add_gs_names(res, OP_STATES)
         cs = ContentStream(page.get_contents(), w)
+        mb = [f(v) for v in page.mediabox]
+        inks.page_area = abs((mb[2] - mb[0]) * (mb[3] - mb[1]))
         new = rewrite(cs.operations, inks, i + 1, [1, 0, 0, 1, 0, 0], res, OP_STATES)
         cs.operations = new
         page.replace_contents(cs)
@@ -1125,7 +1197,10 @@ def main(argv=None):
     if inks.untokened:
         rep['notes'].append('vector colors that are no token, converted by the profile: ' + ', '.join(sorted(inks.untokened)))
     rep['black_plate'] = {'type_runs': len(inks.k_runs) + inks.k_turned, 'upright_runs_read': len(inks.k_runs), 'turned_runs': inks.k_turned,
-                          'lines_and_rules': inks.k_lines, 'four_color_type_runs': inks.rich}
+                          'lines_and_rules': inks.k_lines, 'four_color_type_runs': inks.rich,
+                          # B27 (Apply 3): the limits this build used, the Stone hairlines it set at 0.5 pt, and the dark pages
+                          'thin_charcoal_pt': THIN, 'stone_hairline_pt': HAIR, 'stone_hairlines': dict(inks.hair),
+                          'dark_pages': sorted(inks.dark_pages)}
     if not a.no_proof and inks.k_runs:
         kp = k_proof(a.dst, inks.k_runs, work)
         cyans = sorted({v for r in kp if r['cyan_under_k100'] for v in r['cyan_under_k100']})

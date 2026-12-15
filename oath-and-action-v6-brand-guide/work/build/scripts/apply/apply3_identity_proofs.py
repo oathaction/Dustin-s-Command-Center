@@ -193,6 +193,16 @@ def c4():
     sheet("c4", "C4 ampersand B", body, shots=[f"#c4-{k}-{x}" for k in ("np", "ch", "red", "edge") for x in "op"], width=1700)
 
 
+def c4x():
+    """For the count of pixels C4 moves: the original and the proposal each alone on a page, at one place, since a browser
+    draws one outline a little differently at two places on a page. A third page draws the original again, as the measure
+    of the browser's own noise."""
+    AT, AC = A / "identity/ampersand/20261028_Amp-B-Display-Master.svg", cand("Amp-B-Display")
+    for name, f in (("c4x-o", AT), ("c4x-p", AC), ("c4x-o2", AT)):
+        body = f'<div class="g np" id="x" style="color:{CH}">' + cells(inline(f, h=s) for s in (48, 96, 240, 480)) + "</div>"
+        sheet(name, "C4 pixel count", body, shots=["#x"], width=1100)
+
+
 def c5():
     HT, HC = A / "identity/hinge/20261028_Hinge-Diagram-V2-Display-Master.svg", cand("Hinge-Diagram-V2-Display")
     body = ""
@@ -340,7 +350,7 @@ def main():
         sys.exit("give the scratch folder")
     (OUT / "sheets").mkdir(parents=True, exist_ok=True)
     (OUT / "cap").mkdir(parents=True, exist_ok=True)
-    for fn in (c1, c2, c4, c5, c3, c6, b35, r14):
+    for fn in (c1, c2, c4, c4x, c5, c3, c6, b35, r14):
         fn()
     for name, html in SHEETS.items():
         (OUT / "sheets" / f"{name}.html").write_text(html)

@@ -578,7 +578,9 @@ def s_04_7_failure():
 def _cover(crop_ok=True):
     W, H = 528, 816
     if crop_ok:
-        crop = (f'<span aria-hidden="true" style="position:absolute;right:-142px;bottom:-30px">'
+        # Apply 3 (B29, FE2-03; the design director's Spec 16): B sinks through the foot at the right with its beak
+        # inside, where it ran off the bottom-right corner (right:-142px;bottom:-30px) and lost its beak to the trim
+        crop = (f'<span aria-hidden="true" style="position:absolute;right:-15px;bottom:-119px">'
                 f'{mark(AMP["display"], h=440, mode="ink", decorative=True)}</span>')
     else:
         crop = (f'<span aria-hidden="true" style="position:absolute;left:-40px;top:70px">'
@@ -594,12 +596,18 @@ def _cover(crop_ok=True):
 def s_04_8_correct():
     body = _cover(True)
     alt = ("A half-letter report cover at true size, 5.5 by 8.5 inches, on Newsprint: the wordmark and the title How a county "
-           "budget gets written at top left, and a very large Charcoal ampersand B running off the bottom-right corner. Illustrative.")
+           "budget gets written at top left, and a very large Charcoal ampersand B at the bottom right, sunk through the "
+           "cover's bottom edge with its beak whole inside the trim. Illustrative.")
     return rec("s-04-8-correct", "04.8", 528, alt, body, illustrative=True, check_exempt=["scale"],
                notes="A print piece set in points (D2-205): kicker 10 pt, title 34 pt, deck 12 pt, so check_exempt scale. "
-                     "B display master at 440 px tall in the surface's ink, 142 px past the right edge and 30 px past the bottom: 30.5 percent of its ink "
-                     "outside. The trim falls at 258 px of 400: it cuts a 116 px chord through the upper bowl (whose edge is at 273), leaves 14 px of ink beyond the lower counter's tip (244), and clears the beak (277 to 366), which sits wholly outside. The bottom trim falls 24 px below the lower counter, so no hairline of ink runs along the edge. What stays "
-                     "inside is one piece at every offset within 4 px, and each stroke at the trim runs over 90 px across (measured on a 1x render). The stage is the cover, so the keyline is the trim; the Illustrative label sits in the caption (CD review B2).")
+                     "B display master at 440 px tall in the surface's ink, 15 px past the right edge and 119 px past the bottom "
+                     "(Apply 3, B29; the design director's Spec 16). The right trim falls at 89.8 of B's 93.29 units and cuts no "
+                     "ink: the beak, 64.71 to 84.14 units, stands whole inside, its right end 24 px (18 pt) from the trim, as on "
+                     "Research brief 01's cover. The foot falls 74.9 units under B's top and takes the tail and the foot of the "
+                     "bowl through two chords, 21 and 34 units across (92 and 146 px): 34.7 percent of the ink is outside, "
+                     "counted on a raster of the master's path at 20 px to the unit, and what stays inside is one piece. B's top "
+                     "stands at 495 of the cover's 816 px. The stage is the cover, so the keyline is the trim; the Illustrative "
+                     "label sits in the caption (CD review B2).")
 
 
 @spec

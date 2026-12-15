@@ -32,10 +32,14 @@ DEVICES = ("divider", "index", "watermark", "signature", "pattern")
 PREFIXES = tuple(f"s-12-{d}" for d in DEVICES)
 W = 600                                                    # every plate fits a chapter column (D2-424)
 PHONE_W = 360                                              # a plate that is one phone-size piece fits a 360 px screen (CA-S5)
-# Where the page's right edge cuts B, in units of the display master (93.29 wide): through the upper loop, the crossing
-# stroke and the lower bowl's counter, left of the arm (64.71 to 84.14) and of the loop's outer edge (63.86), so no piece
-# of B stands alone at the edge and no curve grazes it (round 3, CD-S10, CA-S10; Rule 04.8's crop rule)
-WM_CUT, WM_TOP, WM_H, PAGE_H = 50.0, 20, 320, 360
+# Apply 3 (B29, FE2-03; the design director's Spec 16): the watermark keeps its beak. Until now the page's right edge
+# cut B at 50 of its 93.29 units, left of the arm (64.71 to 84.14), so the beak fell outside (round 3, CD-S10, CA-S10).
+# Now the right edge stands at 91 units and cuts no ink, B's top stands 185 px down the page and the page's foot takes
+# the tail and the foot of the bowl, as Rule 04.8 sets a crop. B is 240 px tall, two thirds of the page, since a B that
+# keeps its beak needs 84 of its 93 units inside the open margin. The failure plate draws the same B at the top left,
+# behind the words, from a top of its own.
+WM_CUT, WM_TOP, WM_H, PAGE_H = 91.0, 185, 240, 360
+WM_TOP_BEHIND = 20
 B_W, B_H = 93.29, 102.69
 
 
@@ -143,11 +147,11 @@ def watermark_b(height, surface):
 
 
 def _page(surface, eyebrow, title, text, wm, behind=False, h=PAGE_H):
-    """A page at true size: the text column at left, the watermark in the open margin at right and running off the
-    page's edge, or behind the text when behind=True (the failure)."""
-    # behind the text for the failure, at the same height, so its only fault is where it stands (its foot no longer
-    # grazes the page's bottom edge, round 3)
-    pos = f"left:-24px;top:{WM_TOP}px" if behind else f"right:{-(B_W - WM_CUT) * WM_H / B_H:.1f}px;top:{WM_TOP}px"
+    """A page at true size: the text column at left, the watermark in the open margin at right, sunk through the
+    page's foot with its beak inside (Apply 3, B29), or behind the text when behind=True (the failure)."""
+    # behind the text for the failure, the same B at the same height, whole but for 24 px at the left, so its only
+    # fault is where it stands
+    pos = f"left:-24px;top:{WM_TOP_BEHIND}px" if behind else f"right:{-(B_W - WM_CUT) * WM_H / B_H:.1f}px;top:{WM_TOP}px"
     return (f'<div class="oai-s-{surface}" style="position:relative;width:552px;height:{h}px;overflow:hidden;'
             f'border:1px solid {hair(surface)}">'
             f'<div aria-hidden="true" style="position:absolute;{pos};line-height:0">{wm}</div>'
@@ -167,22 +171,25 @@ OPENER = ("Track", "Follow the decision and keep its record within reach.",
 @spec
 def s_12_watermark_correct():
     body = (f'<div class="oai-pad">{head_label()}<div class="oai-stack" style="gap:16px">'
-            f'<div class="oai-cell">{_page("newsprint", *BRIEF, watermark_b(320, "newsprint"))}'
+            f'<div class="oai-cell">{_page("newsprint", *BRIEF, watermark_b(WM_H, "newsprint"))}'
             f'<span class="oai-tag">A report page on Newsprint: Charcoal at 8 percent</span></div>'
-            f'<div class="oai-cell">{_page("charcoal", *OPENER, watermark_b(320, "charcoal"))}'
+            f'<div class="oai-cell">{_page("charcoal", *OPENER, watermark_b(WM_H, "charcoal"))}'
             f'<span class="oai-tag">A section opener on Charcoal: Newsprint at 10 percent</span></div></div></div>')
     alt = ("Two Illustrative pages at true size. A report page on Newsprint headed Research brief, The decision behind the "
            "service., with a paragraph at left, and a very large ampersand B in Charcoal at 8 percent in the open right "
-           "margin, running off the page's right edge, which cuts through its loop and its crossing stroke. A section opener "
+           "margin, sunk through the page's foot with its beak whole inside the page. A section opener "
            "on Charcoal headed Track, Follow the decision and keep its record within reach., with the same B in Newsprint at "
            "10 percent in its right margin. Neither watermark sits behind any words.")
     return rec("s-12-watermark-correct", "12.2", W, alt, body, illustrative=True,
-               notes="B's display master (ampersand/20261028_Amp-B-Display-Master.svg) at 320 px tall, in Charcoal with "
+               notes=f"B's display master (ampersand/20261028_Amp-B-Display-Master.svg) at {WM_H} px tall, in Charcoal with "
                      "opacity oa.opacity.watermarkOnLight (0.08, 1.17 to 1) and in Newsprint with oa.opacity.watermarkOnDark "
                      "(0.10, 1.24 to 1), the two opacities our fifth edition's quiet signatures used, now tokens (Rule 05.6). "
-                     "B's top 20 px under the page's top, and the page's right edge cutting B at 50 of its 93.29 units: through "
-                     "the loop, the crossing stroke and the lower counter, left of the arm, so no piece of B stands alone at the "
-                     "edge (round 3, CD-S10, CA-S10). The report page's heading is our fifth edition's watermark mockup's "
+                     f"Apply 3 (B29; the design director's Spec 16): B's top stands {WM_TOP} px under the page's top, and the "
+                     f"page's right edge stands at {WM_CUT:g} of B's 93.29 units and cuts no ink, so the beak, 64.71 to 84.14 "
+                     "units, stands whole with its right end 16 px inside the page. The page's foot falls 74.0 units under "
+                     "B's top, inside the page's 1 px keyline, and takes the tail and the foot of the bowl: 35.7 percent of "
+                     "the ink is outside, counted on a raster of the master's path, and what stays inside is one piece (Rule "
+                     "04.8). The report page's heading is our fifth edition's watermark mockup's "
                      "(architecture map, V5 03); the opener's line is Track's job line, as chapter 01 and Rule 09.4 print it; "
                      "the paragraphs are invented.")
 
@@ -190,11 +197,13 @@ def s_12_watermark_correct():
 @spec
 def s_12_watermark_failure():
     body = (f'<div class="oai-pad">{dnp()}<div style="margin-top:12px">{head_label()}'
-            f'{_page("newsprint", *BRIEF, watermark_b(320, "newsprint"), behind=True)}</div></div>')
+            f'{_page("newsprint", *BRIEF, watermark_b(WM_H, "newsprint"), behind=True)}</div></div>')
     alt = ("Failure case: do not publish. The Illustrative report page with the large Charcoal B at 8 percent moved behind "
            "its heading and paragraph, so its edges cross the letters.")
     return rec("s-12-watermark-failure", "12.2", W, alt, body, illustrative=True,
-               notes="Our fifth edition's rule: a watermark belongs in an open margin, never behind text. Failure band per D2-308.")
+               notes="Our fifth edition's rule: a watermark belongs in an open margin, never behind text. The correct plate's "
+                     f"B, {WM_H} px tall, at the top left behind the words, with its beak inside, so its one fault is where it "
+                     "stands (Apply 3, the design director's Spec 16). Failure band per D2-308.")
 
 
 # ============================================================================================ 12.3 the compact signature
@@ -275,10 +284,13 @@ def s_12_signature_failure():
 #
 # The crop keeps Rule 04.8's proportions as s-04-8-correct sets them: B's display master in the surface's ink, its right
 # edge 142/400 of its width past the cover's right edge and its foot 30/440 of its height past the cover's foot. Its
-# height on this cover, CROP_B_H, is the largest that keeps Rule 04.8's measures, chosen on a render by
-# stage_c_identity_round1.py rule-12-4 (CROP_FIGS, key rule_12_4).
+# height on this cover, CROP_B_H, was the largest that kept Rule 04.8's measures at the November place, chosen on a
+# render by stage_c_identity_round1.py rule-12-4 (CROP_FIGS, key rule_12_4). At the Apply 3 place it keeps that height,
+# and the measure, run again, finds every height to 268 px passes.
 CROP_B_H = 232
-CROP_RIGHT, CROP_FOOT = 142 / 400, 30 / 440          # s-04-8-correct: 142 of B's 400 px width, 30 of its 440 px height
+# Apply 3 (B29, FE2-03; the design director's Spec 16): s-04-8-correct's new proportions, B sunk through the foot with
+# its beak inside. Until now 142 / 400 and 30 / 440, the crop off the bottom-right corner.
+CROP_RIGHT, CROP_FOOT = 15 / 400, 119 / 440          # s-04-8-correct: 15 of B's 400 px width, 119 of its 440 px height
 CROP_FIGS = ROOT / "work/handoffs/phase-2/20261111_Stage-C-Round-1-Identity-Figures.json"
 # The retired hinge arcs, kept only to draw Rule 12.4's failure plate: their step, and the open area they filled at the
 # cover's foot. Nothing in the guide sets them as a device any longer (DR-216).
@@ -286,10 +298,16 @@ STEP, ARCS_H = 16, 220
 
 
 def crop_figures():
-    """The crop's measures at CROP_B_H, from the render that chose it."""
+    """The crop's measures at CROP_B_H, from stage_c_identity_round1.py's render. Apply 3 (B29): the measure was run
+    again at the new proportions on December 15, 2026. B keeps the 232 px it had (the design director's Spec 16: every
+    plate keeps its size), and the figures must be the new place's and must pass at that height; the largest height that
+    passes there is the measure's own figure, printed in the notes."""
     f = json.loads(CROP_FIGS.read_text())["rule_12_4"]
-    assert f["largest_that_passes"] == CROP_B_H, f"the measure chose {f['largest_that_passes']} px; CROP_B_H is {CROP_B_H}"
-    return f["by_height"][str(CROP_B_H)]
+    p = f["proportions"]
+    assert (abs(p["right_past_edge_share_of_width"] - CROP_RIGHT) < 1e-4 and abs(p["foot_past_edge_share_of_height"] - CROP_FOOT) < 1e-4), \
+        f"{CROP_FIGS.name} holds the crop's figures at other proportions; run stage_c_identity_round1.py's rule_12_4 again"
+    assert f["by_height"][str(CROP_B_H)]["passes"], f"the crop at {CROP_B_H} px does not keep Rule 04.8's measures"
+    return dict(f["by_height"][str(CROP_B_H)], largest=f["largest_that_passes"])
 
 
 def crop_b(b_h=None):
@@ -333,20 +351,23 @@ def cover_signed(b_h=None):
 def s_12_pattern_correct():
     f = crop_figures()
     alt = ("An Illustrative report cover at true size on Newsprint, 360 by 466 pixels, with the kicker Report 3, the title How "
-           "state committees record their votes and a short paragraph at the top. A large Charcoal ampersand B runs off the "
-           "bottom right corner, cut by the cover's right edge and its foot. What stays inside reads as one letter, clear of "
-           "the words.")
+           "state committees record their votes and a short paragraph at the top. A large Charcoal ampersand B stands at the "
+           "bottom right, sunk through the cover's foot, with its beak whole inside the right edge. What stays inside reads as "
+           "one letter, clear of the words.")
     return rec("s-12-pattern-correct", "12.4", PHONE_W, alt, cover_signed(), illustrative=True,
                notes=f"DR-216: the large crop of B (Rule 04.8) signs the cover's open corner. B's display master "
                      f"({AMP['display']}) at {CROP_B_H} px tall in the surface's ink, oa.color.text.primary.onNewsprint, at "
                      f"s-04-8-correct's proportions: {CROP_RIGHT * 100:.1f} percent of its width past the right edge and "
                      f"{CROP_FOOT * 100:.1f} percent of its height past the foot. Measured on a 1x Chromium render "
                      f"({CROP_FIGS.name}, key rule_12_4): {f['ink_outside_share'] * 100:.1f} percent of B's ink falls outside "
-                     f"the cover, within Rule 04.8's 25 to 40 percent; what stays inside is one piece, at this place and at "
-                     f"every offset within 4 px; B's ink stands {f['clearance_px']:g} px from the words, over the body text's "
-                     f"{f['body_line_height_px']:g} px line height. The largest B, in 4 px steps, that keeps all three with "
-                     f"2 px to spare. The cover is a report's first screen, with type at the phone floor (D2-254); its words "
-                     f"are invented.")
+                     f"the cover, within Rule 04.8's 25 to 40 percent; what stays inside is one piece; B's ink stands "
+                     f"{f['clearance_px']:g} px from the words, over the body text's {f['body_line_height_px']:g} px line "
+                     f"height. Apply 3 (B29; the design director's Spec 16): the right edge stands at 89.8 of B's 93.29 units "
+                     f"and cuts no ink, so the beak stands whole, its right end 12.8 px inside the edge, and the foot falls "
+                     f"74.9 units under B's top. On a raster of the master's path the crop stays one piece with its beak "
+                     f"whole at every offset within 4 px. B keeps the {CROP_B_H} px it had; the measure, run again on "
+                     f"December 15, 2026, finds every height to {f['largest']} px keeps all three with 2 px to spare. The "
+                     f"cover is a report's first screen, with type at the phone floor (D2-254); its words are invented.")
 
 
 @spec
@@ -416,7 +437,7 @@ def _rules():
           "reader needs. These two opacities are the only ones a page may use (Rule 05.6).",
           DJ + ", carried from our fifth edition's quiet signatures; the opacities are tokens",
           "A report page on Newsprint and a section opener on Charcoal at true size, each with B in its open right margin, "
-          "running off the right edge, which cuts through B's loop and crossing stroke.",
+          "sunk through the page's foot with its beak inside.",
           "The report page with the watermark moved behind its heading and paragraph. Its edges cross the letters, and the "
           "words lose the clean ground they need.",
           tokens=["oa.opacity.watermarkOnLight", "oa.opacity.watermarkOnDark"],
@@ -479,8 +500,8 @@ def _rules():
           "looks like a stock report template. The crop of B and the watermark sign an open area with the ampersand from "
           "our wordmark.",
           APPROVED,
-          "The Report 3 cover at true size, signed with the large crop of B off its bottom-right corner, clear of the "
-          "words.",
+          "The Report 3 cover at true size, signed with the large crop of B, sunk through its bottom edge at the right "
+          "with the beak inside, clear of the words.",
           "Nothing on this cover says Oath & Action, and the arcs take the corner the crop of B would sign.",
           specs=[SP_("Plain", "The first choice for an open area"),
                  SP_("Crop of B", "A cover or a section opener, bottom right, at Rule 04.8's measures"),

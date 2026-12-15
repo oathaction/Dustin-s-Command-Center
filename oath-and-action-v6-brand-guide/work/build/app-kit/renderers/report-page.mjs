@@ -1370,7 +1370,7 @@ ${style_css()}
 .rp-foot{display:flex;align-items:baseline;gap:12pt;white-space:nowrap}
 .rp-foot-r{justify-content:flex-end}
 .rp-folio{font-weight:600;font-variant-numeric:tabular-nums}
-.rp-dark .rp-foot{color:var(--oa-color-text-primary-on-charcoal)}
+.rp-dark .rp-foot{color:var(--oa-color-text-primary-on-charcoal);font-weight:600}
 .rp-chart{display:block}
 .rp-chart,.rp-chartstand{position:absolute}
 .rp-mk{position:absolute;display:block;overflow:visible;color:var(--oa-color-text-primary-on-newsprint);--amp:var(--oa-color-identity-signature-on-newsprint);--lever:var(--oa-color-identity-signature-on-newsprint);--link:var(--oa-color-palette-stone)}
@@ -2073,10 +2073,30 @@ print(json.dumps({'newsprint': round(c['newsprint'] * 100, 1), 'charcoal': round
   if (exporting) {
     const title = rw('series.pdf_title');
     const ground = (h) => (/rp-prussian/.test(h.slice(0, 200)) ? 'prussian' : /rp-dark/.test(h.slice(0, 200)) ? 'charcoal' : 'newsprint');
-    const sheets = r.pages.map((pg) => `<div class="rp-sheet" style="background:var(--oa-color-surface-${ground(pg.html)})">${pg.html}</div>`).join('\n');
+    // B27 (Apply 3; FE8-05, the design director's Spec 14), in the press file alone: where a dark page shares a side of a
+    // sheet with a light one, its dark ground stops 4.5 pt short of the spine trim on all of the sheet's height, and the
+    // strip from there to the spine edge, with the spine's bleed, takes Newsprint, as the facing page prints it. A fold
+    // that drifts then shows a light edge beside a light page. In a booklet of N pages, page n shares its side with page
+    // N + 1 - n; an even page's spine is its right edge and an odd page's its left. The proofs and the reading file keep
+    // the full ground. The figure is the studio's starting figure; the printer's folding tolerance governs
+    const LAP = 4.5, ORD = words_all().order || [], NP = ORD.length;
+    const tone_of = (n) => (ORD.find((q) => +q.n === +n) || {}).tone || 'light';
+    const lapped = [];
+    const sheets = r.pages.map((pg) => {
+      const g = ground(pg.html), lap = g !== 'newsprint' && NP >= 4 && NP % 2 === 0 && tone_of(NP + 1 - pg.n) === 'light';
+      if (!lap) return `<div class="rp-sheet" style="background:var(--oa-color-surface-${g})">${pg.html}</div>`;
+      lapped.push(pg.n);
+      // the sheet is 630 by 810 pt with the trim 9 pt in: the dark box runs from the sheet's far edge to 4.5 pt short of
+      // the spine trim; the page's own ground is taken off, so the box and the strip are the only grounds
+      const box = verso(pg.n) ? `left:0;width:${r3(SYS.bleed + SYS.trim[0] - LAP)}pt` : `left:${r3(SYS.bleed + LAP)}pt;right:0`;
+      return `<div class="rp-sheet rp-sheet-lap" style="background:var(--oa-color-surface-newsprint)"><i class="rp-lapground" aria-hidden="true" style="${box};background:var(--oa-color-surface-${g})"></i>${pg.html}</div>`;
+    }).join('\n');
     const xf = path.join(dir, 'press.html');
     fs.writeFileSync(xf, export_html({ title, fonts: print_font_css(), tokens, kit_css: KIT_CSS.css || kit_css, body_css: r.css,
-      page_css: `@page{size:8.75in 11.25in;margin:0}.rp-sheet{position:relative;width:840px;height:1080px;overflow:hidden;break-after:page}.rp-sheet:last-child{break-after:auto}.rp-sheet>.rp{position:absolute;left:12px;top:12px}`,
+      // B27: the lapped sheets' grounds; and a light rule under 1 pt on a dark ground (the foot rule of a Charcoal page)
+      // prints 1 pt wide, centred on its own line, in the ground's rule ink
+      page_css: `@page{size:8.75in 11.25in;margin:0}.rp-sheet{position:relative;width:840px;height:1080px;overflow:hidden;break-after:page}.rp-sheet:last-child{break-after:auto}.rp-sheet>.rp{position:absolute;left:12px;top:12px}`
+        + `.rp-lapground{position:absolute;top:0;bottom:0;display:block}.rp-sheet-lap>.rp{background:transparent}.rp-sheet .rp-dark .rp-foot-rule{transform:scaleY(${r3(1 / 0.75)})}`,
       body: sheets }));
     const src = path.join(dir, 'press-src.pdf');
     const p = await browser.newPage({ viewport: { width: 840, height: 1080 } });
@@ -2090,7 +2110,8 @@ print(json.dumps({'newsprint': round(c['newsprint'] * 100, 1), 'charcoal': round
     // "press": "warn" in the content file reports the preflight's faults without stopping the build, while Engineer P's tool
     // and the pages settle; the final build runs without it
     if (!pr.ok && spec.press !== 'warn') faults.push(...pr.faults.map((x) => 'press PDF: ' + x));
-    facts.press_pdf = { file, report: pr.report };
+    facts.press_pdf = { file, report: pr.report, lapped_pages: lapped };
+    if (lapped.length) console.log(`  ${spec.id} press PDF: the dark ground stops ${LAP} pt short of the spine on page(s) ${lapped.join(', ')} (B27)`);
     if (fs.existsSync(dest)) manifest.files.push({ file, spec: spec.id, platform: 'print.pdf_x4', format: 'pdf', pages: r.pages.length, size: '630 by 810 pt a page, TrimBox 9 9 621 801, BleedBox the page',
       note: 'the press file: PDF/X-4, CMYK through GRACoL2013UNC_CRPC3.icc, black-plate type overprinting (Engineer P\'s tools/press_pdf.py)' });
     const rep = pr.report || {};
