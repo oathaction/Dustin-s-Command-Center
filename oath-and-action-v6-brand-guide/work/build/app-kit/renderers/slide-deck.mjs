@@ -288,10 +288,11 @@ export async function render(spec) {
     const s = slides[i] || {}, deck = [], where = `${spec.id}.slides.${i}`;
     const out = kind === 'cover' ? cover(s, deck, where) : kind === 'content' ? content(s, deck, where) : kind === 'section' ? section(s, deck, where)
       : kind === 'ask' ? ask(s, deck, where) : await data(s, deck, where, faults, spec, key);
-    // B28 (Apply 3): an export keeps its name for good, so a slide added to a deck later takes the number and the date its
-    // content file gives it ("slide_exports": { kind: { "n": 4, "date": "20261215" } }) and never renumbers the slides
-    // drawn before it; with none, a slide's number is its place in the deck
-    const ex = (spec.slide_exports || {})[kinds[i]] || {};
+    // B28 (Apply 3; the main session's ruling of 21:58 UTC): a slide's picture is numbered by its place in the deck, so a
+    // producer's files stand in the deck's order (1 Cover, 2 Section, 3 Content, 4 Data, 5 Ask). A slide first drawn after
+    // the deck's own date takes the date its content file gives it ("new_exports": { kind: "20261215" }); the others keep
+    // the deck's date
+    const ex = { date: (spec.new_exports || {})[kinds[i]] || null };
     if (out.kit_css) kit_css = out.kit_css;
     html[key] = `<div class="sd${out.ground === 'prussian' ? ' sd-prussian' : ''}" data-oa-application="${esc(spec.id)}" data-oa-view="${key}">${out.html}</div>`;
     const alt = s.alt || `⟦${where}.alt⟧`;
@@ -305,7 +306,7 @@ export async function render(spec) {
     // window, so their overlay keys are sized to that width (min_draw); a data slide drawn alone keeps ROW_MIN
     views.push({ key, w: W, h: H, theme: out.ground === 'prussian' ? 'dark' : 'light', alt, html: html[key], live: [120, 96, 1680, 888 + 96], floor_px: 28,
       ...(kind === 'data' ? {} : { min_draw: 122 }),
-      export: { name: `${spec.export_name}-${ex.n || i + 1}-${key[0].toUpperCase()}${key.slice(1)}-1920x1080`, platform: 'slides.png_export', ...(ex.date ? { date: ex.date } : {}) },
+      export: { name: `${spec.export_name}-${i + 1}-${key[0].toUpperCase()}${key.slice(1)}-1920x1080`, platform: 'slides.png_export', ...(ex.date ? { date: ex.date } : {}) },
       // the legend line is the editor's (ED15-R5: each slide's `legends`, by view)
       layers: [{ x: 120, y: 96, w: 1680, h: 888, label: ((s.legends || {})[key] || [])[0] || (STANDS.push(`⟦${where}.legends.${key}.0⟧`), `⟦${where}.legends.${key}.0⟧`) }] });
   }
