@@ -209,7 +209,7 @@
   {
    "id": "03.4",
    "title": "Keep every mark at or above its minimum size.",
-   "rule": "On screen, no identity mark draws its capitals under 14 px, and no tagline inside a lockup sets under 13 px. In print, no capitals under 3 mm and no tagline under 7 pt. Under a lockup’s minimum, switch to the lockup the table names. Only the end mark, ampersand B at the close of an article, may stand under B’s 16 px minimum, at the text’s cap height, because it follows a word and names nothing on its own (Rule 04.6). The wordmark’s 16 px and 24 px masters are drawn for screens that give each CSS pixel one device pixel. On a denser screen, 1.5 device pixels to the CSS pixel or more, as most phones are, and in print, place the display master at every size from 16 px tall.",
+   "rule": "On screen, no identity mark draws its capitals under 14 px, and no tagline inside a lockup sets under 13 px. In print, no capitals under 3 mm and no tagline under 7 pt. Under a lockup’s minimum, switch to the lockup the table names. Only the end mark, ampersand B at the close of an article, may stand under B’s 16 px minimum, at the text’s cap height, because it follows a word and names nothing on its own (Rule 04.6). The wordmark’s 16 px and 24 px masters are drawn for screens that give each CSS pixel one device pixel. On every denser screen, such as a phone, and in print, place the display master at every size from 16 px tall.",
    "tokens": [],
    "why": {
     "text": "We drew and checked each master at its smallest size, where the wordmark keeps its six enclosed counters, the holes inside letters such as O and A, and the ampersand keeps its two. Our fifth edition scaled one drawing to every size, and at its own 120 px minimum a notch in the ampersand closed into a seventh enclosed shape.",
@@ -327,7 +327,7 @@
   {
    "id": "03.6",
    "title": "Use L3 for the masthead, and drop the lockmark when the bar gets narrow.",
-   "rule": "The masthead is the bar across the top of every page and email. From 48em wide, 768 px at the default text size, it sets L3 from its masthead master: the wordmark at left and, to its right, the lockmark’s 48 px master at 48 px. Under 48em, it sets L1 from the 24 px master beside the menu button, and under 24.375em, 390 px, from the 16 px master. On a dense screen each of those two widths draws the display master at the same height (Rule 03.4). Email takes L3 as an image.",
+   "rule": "The masthead is the bar across the top of every page and email. From 48em wide, 768 px at the default text size, it sets L3 from its masthead master: the wordmark at left and, to its right, the lockmark’s 48 px master at 48 px. Under 48em, it sets L1 from the 24 px master beside the menu button, and under 24.375em, 390 px, from the 16 px master. On every denser screen each of those two widths draws the display master at the same height (Rule 03.4). Email takes L3 as an image.",
    "tokens": [],
    "why": {
     "text": "The masthead is the one place every reader sees the mark, so it carries the fullest lockup the width allows. The lockmark needs about 34 px to show its nine nodes and its lever, and on a phone that room goes to the menu button.",

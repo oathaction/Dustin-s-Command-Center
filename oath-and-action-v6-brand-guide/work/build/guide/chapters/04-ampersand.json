@@ -16,7 +16,7 @@
   {
    "id": "04.1",
    "title": "Draw the ampersand from B’s master for its size.",
-   "rule": "B has three masters: the 16 px master for 16 to 23 px tall, the 24 px master for 24 to 47 px, and the display master from 48 px. Place the one whose range holds your height. The 16 px and 24 px masters are drawn for screens that give each CSS pixel one device pixel. On a denser screen, 1.5 device pixels to the CSS pixel or more, as most phones are, and in print, place the display master at every size from 16 px tall. The end mark keeps the drawings Rule 04.6 sets.",
+   "rule": "B has three masters: the 16 px master for 16 to 23 px tall, the 24 px master for 24 to 47 px, and the display master from 48 px. Place the one whose range holds your height. The 16 px and 24 px masters are drawn for screens that give each CSS pixel one device pixel. On every denser screen, such as a phone, and in print, place the display master at every size from 16 px tall. The end mark keeps the drawings Rule 04.6 sets.",
    "tokens": [
     "oa.color.identity.signature.onNewsprint"
    ],

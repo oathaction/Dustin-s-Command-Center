@@ -15,17 +15,17 @@
   "work/build/app-kit/plates/a48.json": 27222,
   "work/build/app-kit/plates/a49.json": 19729,
   "work/build/app-kit/plates/print-piece.css": 11306,
-  "work/build/guide/chapters/03-identity.json": 27907,
-  "work/build/guide/chapters/04-ampersand.json": 24895,
+  "work/build/guide/chapters/03-identity.json": 27869,
+  "work/build/guide/chapters/04-ampersand.json": 24852,
   "work/build/guide/chapters/08-lockmark.json": 16057,
   "work/build/guide/chapters/10-symbols.json": 38459,
   "work/build/guide/specimens/s-10-9-correct.html": 15374,
   "work/build/guide/specimens/manifest-systems.json": 90936,
   "work/build/guide/shell/guide-shell.css": 96612,
-  "work/build/guide/specimens/s-03-opener.html": 8107,
+  "work/build/guide/specimens/s-03-opener.html": 8858,
   "work/build/guide/specimens/s-04-7-correct.html": 10336,
   "work/build/guide/specimens/s-04-7-failure.html": 4717,
-  "work/build/guide/specimens/manifest-identity.json": 61000,
+  "work/build/guide/specimens/manifest-identity.json": 61456,
   "work/build/guide/specimens/s-04-8-correct.html": 4954,
   "work/build/guide/specimens/s-12-pattern-correct.html": 5142,
   "work/build/guide/specimens/s-12-watermark-correct.html": 7129,
@@ -622,6 +622,34 @@
      "path": "work/build/guide/specimens/manifest-print.json",
      "before": 8879,
      "after": 9218
+    }
+   ]
+  },
+  {
+   "time": "2026-12-15T23:01:50Z",
+   "owner": "EI",
+   "label": "B30 fix turn: Rules 03.4, 03.6 and 04.1's sentences without 1.5 (the editor's I16b to I18b); chapter 03's opener, the design director's L10 and L11",
+   "bytes": 1126,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/03-identity.json",
+     "before": 27907,
+     "after": 27869
+    },
+    {
+     "path": "work/build/guide/chapters/04-ampersand.json",
+     "before": 24895,
+     "after": 24852
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-identity.json",
+     "before": 61000,
+     "after": 61456
+    },
+    {
+     "path": "work/build/guide/specimens/s-03-opener.html",
+     "before": 8107,
+     "after": 8858
     }
    ]
   }

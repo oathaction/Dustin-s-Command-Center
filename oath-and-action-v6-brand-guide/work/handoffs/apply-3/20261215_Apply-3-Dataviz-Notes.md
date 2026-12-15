@@ -17,7 +17,8 @@ DV holds `work/build/chart-kit/specs/s100.json`, `s106.json` and `s110.json`, th
 - If the editor changes a chart's word after 21:40 UTC, the two generators must run again, in this order, from the project folder, each under the lock: `python3 -I work/build/scripts/phase-4/ch24_25_chart_data.py <the commission's workbook>`, then `python3 -I work/build/scripts/phase-4/ch24_25_chart_specs.py`, then `python3 -I work/build/scripts/phase-4/ch24_25_chart_data_check.py` and the kit's `check`. The workbook is `S/a3/DV/eac/Primary_Types_and_Laws_by_State.xlsx` (from `https://www.eac.gov/sites/default/files/2024-04/Primary_Types_and_Laws_by_State.xlsx`; its SHA-256 is the one the sidecar records). At 21:40 UTC a scratch run of both gave the files on disk byte for byte, so the specs and the data file are in step with the editor's modules as they stood then. Say so under your Status, or resume me.
 - **21:39 UTC: I wait for Engineer P's build, and end this turn.** Everything of mine that needs no built page is done. `work/build/app-kit/plates/a44.json` was last written at 21:15 UTC and `a45.json` at 20:50 UTC, both before my specs landed at 21:31 UTC. When chapter 24's order (A44, A03) and chapter 25's A45 have run with `s100.json`, `s110.json`, `s106.json` and the tracker at 656 kit px, resume me for: my look at page 10, page 13, page 12 and the explainer's front and back in their exports and on a built page at 1440 and 390 px; the six after pictures (`work/build/scripts/apply/apply3_dv_capture.cjs`, into `work/boards/apply-3/img/`); the export compare for what should not have moved; and my sign-off of the pages as built.
 - **`s107: done, 22:01 UTC`.** Engineer P can build A45. What "done" holds, plainly: `s107.json` did not change, because nothing I can write in a step's name forces a break. The kit's wrap (`K.wrap` in `kit.js`) breaks at spaces alone and reads a line break in a name as a space; I tried a newline, a newline between spaces and a line separator in a scratch copy at 657 and 720 kit px, and "First chamber" stayed on one line each time (the line separator joined the two words for good). The design director's ruling is met all the same, by the width: `print-piece.mjs` now draws the tracker at 656 kit px (its `TRACK_PX`), where each name's measure is 101.33 kit px and "First chamber", 101.5 wide, breaks after "First". All three two-word names break after their first word there, as on the approved front. A new check proves it and guards it: `node work/build/scripts/apply/apply3_dv_tracker_names.mjs` passes at 656 and faults at 657. The kit's `check` and `build --no-png` pass S107, and all 3,240 drawings hash as they did at 21:31 UTC; S107's are the chat's starting bytes. See Request 4 for the one way to a true forced break, which is the main session's to give.
-- For the design director's closing board: the six before pictures are in `work/boards/apply-3/img/`, named `20261215_S100-Page-10-Before-<width>.png`, `20261215_S110-Page-13-Before-<width>.png` and `20261215_S106-Explainer-Back-Before-<width>.png`, at 1440 and 390 px, 2x. Each shows the chart's whole page as the guide's page places it. The after pictures will take the same names with "After".
+- **23:01 UTC: "Sign-off, stage 1" is written below.** Signed as built: page 10, page 13, the explainer's back and its front. Sent back, one fault: page 12, step 3 of the earlier route's card, which ends on the one word "held" in the exports (for the design director and Engineer P; Request 5 for the main session). The twelve pictures for the closing board are in `work/boards/apply-3/img/`, six before and six after, all taken at one depth with the chapters ahead of each plate hidden.
+- For the design director's closing board (first written 21:39 UTC; the six pictures were retaken at 22:53 and 22:54 UTC at the fixed depth, with the six after pictures at 22:54 and 22:55 UTC and keep their names): the six before pictures are in `work/boards/apply-3/img/`, named `20261215_S100-Page-10-Before-<width>.png`, `20261215_S110-Page-13-Before-<width>.png` and `20261215_S106-Explainer-Back-Before-<width>.png`, at 1440 and 390 px, 2x. Each shows the chart's whole page as the guide's page places it. The after pictures will take the same names with "After".
 
 ## Rulings
 
@@ -166,9 +167,60 @@ Two kinds. The words and the specs I can sign now, from the editor's modules, th
 - `s106.json`: the reading guide (above) and the source line (Request 1).
 - `timeline.js`: the `listed` key (Ruling 2). S09, the one other chart on the form, draws the same bytes.
 
-### Waiting: the pages as built
+## Sign-off, stage 1
 
-Page 10, page 13, the explainer's back and front (the tracker), and page 12's cards, which the design director asks me to see. I sign each from its export at true size and from its frame on a built page at 1440 and 390 px.
+Written 23:01 UTC, from Engineer P's build of record (the exports of 22:33 and 22:34 UTC in `work/build/exports/phase-4/`) and the guide's strict build of 22:45 UTC (`S/look1/guide.html`). I read each proof at its own 1,632 by 2,112 px, each frame on the guide's page at 1440 and 390 px, and the reading files' text for pages 10, 12 and 13 and the explainer's back.
+
+### Signed as built
+
+| What | Owner of the page | What I checked | Verdict |
+|---|---|---|---|
+| Page 10, S100 at a row gap of 10 from 140.25 pt | Engineer P, to the design director's Spec 1 | The proof: the title "Every step belongs to someone." and the guide print word for word from the spec, the title under the evidence line, the guide on one line, the four lane names under it. The drawing's four steps, three links and three arrowheads are whole, each link with a long run into the next step; the drawing ends above the source line. Against the start's proof, pixels move between 100.9 and 675 pt and nowhere else. On the guide's page at 1440 and 390 px the frame shows the same page. The reading file gives the title, then the guide, then the drawing | **Signed** |
+| Page 13, S110's axis with the page's list | Engineer P, to Spec 3 and my Contract 2 | The proof: one axis, a tick at January 1 of 2026 and of 2027 with its year under it, six numbered discs in date order, no label and no leader. The list under it holds the same six in two columns, 1 to 3 then 4 to 6, each number matching its disc, each date in full with its full stop, each line the editor's words, event 3 naming Maria T. Disc 6 stands clear of the 2027 tick. Against the start's proof, pixels move from 274.9 to 675.4 pt; the head is the same pixel for pixel. On the guide's page at 1440 and 390 px the frame shows the same page. The reading file reads the axis's six numbers, then the six lines in order, each once | **Signed** |
+| The explainer's back, S106's guide | Engineer P, the editor's words | The proof: the guide's third line gives both counts, "hold 15 states, and closed and partially closed primaries hold 18 between them", over bars that read 9, 9, 4, 8, 15 and 5. The drawing did not move. The notes stand in two columns and still hold the Question 3 record with its figures, now opening "Question 3, on the front, is on record:" (three words the editor added under Spec 11). Against the start's proof, pixels move at the guide's third line and in the notes and nowhere else; the two pictures from the guide's page say the same | **Signed**, against the research lead's F4 |
+| The explainer's front, the tracker at 656 kit px | Engineer P, my Contract 4 | The proof: "Committee", "First" and "Second" each stand over "vote", "chamber" and "chamber"; "Filed", "Committee" and "Second" start on the three blocks' left edges (144, 603 and 1,062 px of 1,632, which is 54, 226 and 398 pt). The same on the guide's page at 1440 px. The guard passes at 656 | **Signed** |
+
+### Sent back
+
+| What | To | The exact fault | The fix |
+|---|---|---|---|
+| Page 12, S103's cards under the 1.5 pt head rule | The design director (Spec 5) and Engineer P; the main session for the choice (Request 5) | The rule in place of the box is right, and I sign that part. But with the box gone the list's measure is wider, and in the earlier route's card step 3 now breaks "Committee hearing, committee, never" / "held". The approved page broke it "Committee hearing, committee," / "never held". The one word left on the second line is half of the card's finding. It is so in the proof, the reading PDF and the press PDF (read with `pdftotext`). The guide's own frame of the same page breaks it the old way at 1440 and 390 px, so the plate and the exports now disagree: the line sits on the edge of its measure | Either holds "never held" together. (a) Engineer P keeps the list's old measure in the page's style, 12 pt in from the right as the box's padding gave it. (b) I set a no-break space between "never" and "held" in the data file's `steps` cell, through `ch24_25_chart_data.py`, which holds the pair together at every width and in the kit's own drawing. I prefer (b), and it changes a word space in S103, a chart this brief does not give me, so it waits for the main session's word |
+
+### The changed words that state or frame a chart
+
+Read at 22:58 UTC in the two words modules as they stand, and on the built pages. The table under "Sign-offs" above holds my first reading of 21:35 UTC; every row of it stands but one, page 6's intro, which the editor has since reset.
+
+| Piece | The words | Verdict |
+|---|---|---|
+| Brief, page 3 | Headline "The council sets the hours and hears the public on November 10."; the first finding, "0", "hours open each week while Maria T. is free", "The service closes at 5 p.m. on weekdays" | Signed: the meeting is timeline-7, and the zero is `week-shared-hours` |
+| Brief, page 6 | "Maria T.’s household brings in 100 units a month, and 20 are left. Income is a flow, and savings build up as a stock." | Signed: 100, 35, 45, 20 |
+| Brief, page 7 | "A visit takes unpaid time off. Two hours cost her one of the 20 units she keeps each month." | Signed: 2 x 100 / 200 = 1; the data check reads it |
+| Brief, page 9 | "Each chart that follows is built from these parts. Red marks one thing: the step on page 16." | Signed for its first sentence, the one that changed: pages 10 to 13 keep the parts page 9 names. The sentence on red did not change and I did not read it again |
+| Brief, page 10 | S100's title and guide; the page's alt | Signed |
+| Brief, page 11 | "Public hours is the dark bar." | Signed |
+| Brief, page 12 | "Until March 2026 a question went to a committee that held no hearing on it. Now it goes on the council’s agenda in four recorded steps." | Signed |
+| Brief, page 13 | The six list lines, event 3's sentence, S110's alt, the page's alt | Signed |
+| Brief, page 17 | "We also count again the hours a week the service is open while Maria T. is free, which page 7 puts at zero." | Signed: page 7's figure is 0 |
+| Rule 24.9's row and Rule 24.12's System map and Timeline rows | "A route in its lanes across the whole page, under its own title and reading guide; the spread’s headline sits on the facing page"; "one axis with its numbered events, the events as a numbered list in date order" | Signed: each says what the page now draws |
+| Explainer, back | S106's guide | Signed against F4 |
+| Rule 25.3's Tracker row | "Six steps on a pitch of 86 pt, two grid columns, so steps 1, 3 and 5 start on the three blocks’ left edges" | Signed: 86 pt exactly, as built |
+| Letter, second sheet | "or the sources behind the explainer’s chart, write to the editor and we will send them" | Signed: the back names each source |
+| Slides | No word of the data slide changed (its title, measure line and source line are the start's). Slide 2's source line moved its full stop inside the quotation mark; it cites the atlas and no chart. The two new slides hold no chart | Nothing of mine to sign; none sent back |
+
+### Run on the tree as it stands, 22:47 UTC
+
+- `apply3_dv_tracker_names.mjs`: passes at 656 kit px.
+- `apply3_dv_draw_all.mjs`: 3,240 drawings, each identical to the 21:31 UTC run; against the chat's start, S100's 30 and S110's 30 moved and no other.
+- Both generators in a scratch copy: every spec and data file comes back byte for byte, so the editor has changed no chart's word since 21:31 UTC (the editor's own Status says the same at 22:03 and 22:50 UTC).
+- `ch24_25_chart_data_check.py`: 51 passed, 0 faults. The kit's `check` on S99 to S110 and S09: 13 pass.
+
+### The pictures
+
+Twelve in `work/boards/apply-3/img/`, for the design director's closing board: `20261215_S100-Page-10-`, `20261215_S110-Page-13-` and `20261215_S106-Explainer-Back-`, each `Before-` and `After-` at `1440` and `390`, 2x. Before is `S/build0/guide.html`, after is `S/look1/guide.html`. Each shows the chart's whole page as the guide's page places it.
+
+Depth, by the main session's ruling of 22:39 UTC: in both builds every chapter ahead of the plate's own is hidden (23 for the brief's reader, 24 for the explainer), and a spacer sets the frame's top edge 40,000.125 px down the document. The eighth of a pixel matters: aimed at 40,000 exactly, the edge measured 39,999.9995 in one build and 40,000.0004 in the other, and at 2x the two pictures of page 13 came out one device row apart. I retook all twelve.
+
+What the pairs show, counted by script: the explainer's back differs between before and after in two bands of rows alone, the guide's third line and the notes. Pages 10 and 13 differ where they should and also, faintly, at hairline edges in parts that did not change: the kicker label's rules, the second line of page 13's headline, the foot rule. Those parts are identical pixel for pixel in the two exports, their markup is the same in both builds, and two takes of the same build are identical. So something in how the reader scales a page differs between the two builds by a fraction of a device pixel. A reader sees nothing of it and the pictures serve the board, and I did not find the cause (Request 6).
 
 ## Words for
 
@@ -183,6 +235,8 @@ None of mine. The editor writes every word a chart prints.
 2. **For the editor: S110's alt.** Met at 21:28 UTC. The editor typed the alt in R6.1's form before I asked, and the spec holds it.
 3. **For the main session: my scratch scripts.** Answered at 21:34 UTC and done at 21:36 UTC. The four stand in `work/build/scripts/apply/`: `apply3_dv_draw_all.mjs` (every kit drawing hashed; the proof that a form edit moved no other chart), `apply3_dv_draw_one.mjs`, `apply3_dv_still.mjs` (a spec drawn as the print renderers draw it) and `apply3_dv_capture.cjs` (the before and after pictures). Each parses and names its command in its head; three were run from the repository after the copy.
 4. **For the main session, 22:01 UTC: the forced break as you ruled it cannot be written in S107's names.** The wrap that sets a step's name is `K.wrap` in `kit.js`, which this brief says nobody touches, and it has no forced break: it splits a name at spaces, tabs and line breaks alike and fills each line greedily. The step tracker's form passes the name straight to it. So the names break alike by the drawing's width and by nothing in the spec, with 0.17 kit px to spare at 656. That is a fixed sum (the kit measures words from its own table), and the new check fails the day a name, the font table, the form or the width moves it. If you want the break held by a key instead, it is one line in `step-tracker.js`, a `labels.name_max` that caps the names' measure at today's 98.8 kit px, with that key in S107's generator; it makes every kit plate stale once more, which is why I have not asked for it. Register row A3-DV-3 holds it for chat 17. Engineer P's front is right as it stands at 656.
+5. **For the main session, 23:01 UTC: page 12's step 3 ends on "held".** The fault and two fixes are under "Sign-off, stage 1", "Sent back". Fix (b) is mine to run in one pass of the data generator, and it changes a word space in S103's steps, so I wait for your word. Fix (a) is Engineer P's and touches no chart.
+6. **For the main session and Engineer P, 23:01 UTC: the report reader's pages differ faintly between two builds where nothing changed.** At one depth, with the earlier chapters hidden, pages 10 and 13 in the reader differ at hairline edges in their unchanged heads (page 13 at 1440 px: 682 pixels in the kicker's row, 2,392 at the headline's second line, 1,422 at the foot rule, by up to 202 of 255 levels), where the two exports are identical and two takes of one build are identical. The explainer's back, in Rule 25.3's plate, shows none of it. It may be the same kind of thing as the 90 pixels on Rule 20.6's plate, inside the reader's scaling. No reader sees it. A pixel proof of a reader page between two builds should be read from the exports.
 
 ## Routine calls
 
@@ -198,6 +252,8 @@ None of mine. The editor writes every word a chart prints.
 - D5-xxx | The data script reads the timeline's sentences and the six list lines from the editor's module | One home for the words (DV15-4); the script's own copies had drifted from the module in one line
 - D5-xxx | Both generators were run for S106 and its sidecar at 21:16 UTC, before the editor's guide landed | The sidecar's line had moved with my data run, and the kit failed S106 until the spec took the same line, which stopped Engineer P's build of the explainer
 - D5-xxx | The data check gains three lines for S106's guide and four for S110's list | Each new printed figure is read against its file by a script, as Rule 24.10 asks of the brief
+- D5-xxx | The twelve pictures are taken with the earlier chapters hidden and the frame's top 40,000.125 px down the page | The main session's ruling on depth; an eighth of a pixel keeps the edge off a device pixel's boundary at 2x, where two builds had come out a row apart
+- D5-xxx | Page 12 is sent back for one line break and S103's data is left as it is | The fix that holds "never held" together in the data file changes a chart this brief does not give me
 - D5-xxx | The before and after pictures show each chart's whole page as the guide's page places it, at 1440 and 390 px, 2x | The three changes are to the page round the drawing as much as to the drawing
 
 ## Measures
@@ -242,6 +298,7 @@ None written by me. My specs, form and data file move these exports of Engineer 
 - The kit's full `build` of S100 at a row gap of 6, in a browser, into scratch: 0 faults. Read by eye at 1440 and 390 px: the four-lane drawing clean, the one-column drawing crowded (Ruling 4). S100 drawn at row gaps of 27, 13, 10 and 6 at 641 and 358 kit px, with the one-column links read in the SVG.
 - S107 drawn through `kit-frame.mjs`'s `chart_still` at 641, 656 and 657 kit px, with each name's lines read in the SVG, and the six names measured with the kit's own `K.measure` (Ruling 3).
 - The tracker's names, 22:01 UTC: in a scratch copy of the kit, S107 with a newline, a newline between spaces and a line separator (U+2028) after each two-word name's first word, drawn at 657 and 720 kit px: no forced break in any. `apply3_dv_tracker_names.mjs`, which draws S107 through `chart_still` and reads each name's lines: passes at 656 and 641 kit px, faults at 657 ("First chamber" on one line). The kit's `check` on S107 and S62 and `build --no-png` on S107: pass, 0 faults. `apply3_dv_draw_all.mjs` again: 3,240 drawings, each identical to the 21:31 UTC run, and S107's identical to the chat's start.
+- Stage 1's sign-off, 22:47 to 23:01 UTC: the five proofs read at full size (pages 10, 12 and 13, the explainer's back and front); each compared with the start's proof by script, with the bands of rows that moved; `pdftotext` on pages 10, 12 and 13 of the brief's reading file, page 12 of its press file and the start's reading file, and the explainer's back; the frames on the guide's built page at 1440 and 390 px for pages 10, 12 and 13 and the explainer's back and front (the front and page 12 looked at, the three charts' pairs also compared by script); the guard, the drawing hashes, the generators' scratch run, the data check and the kit's `check`, as listed under "Sign-off, stage 1". Two takes of the after pictures at 1440 px: identical, 0 pixels.
 - `ch24_25_chart_data_check.py`: 51 passed, 0 faults, at 21:31 UTC. It now reads the paid hours, the cost sentence on page 7, the six list lines and S106's two counts.
 - `node --check` on `timeline.js` and `python3 -I -m py_compile` on the three scripts after each save.
 - `git status` after each generator run: `s100.json`, `s106.json`, `s110.json`, the brief's data file and its sidecar, the counts' sidecar, the three scripts and `timeline.js`, and no other file of the chart kit or the data folder.
@@ -249,13 +306,12 @@ None written by me. My specs, form and data file move these exports of Engineer 
 
 ## Not tested
 
-- The explainer's front as built at 656 kit px. Engineer P's renderer holds the width; I read the names' lines in the kit's drawing and have not seen the built page.
-- Any page as built with my specs: page 10, page 13, the explainer's back and front, page 12. Engineer P's last build of chapter 24 was at 21:15 UTC, before the specs landed.
-- The after pictures, and so any pixel compare of before against after.
-- The kit's full `build` in a browser on the three specs as they now stand. The browser gate has said WAIT at each asking since 21:31 UTC. The same checks ran without a browser (`build --no-png`).
-- The export compare against the start commit for the exports my changes should not move (the explainer's back but for the guide's line; every other page of the brief). It reads built exports.
+- The kit's full `build` in a browser on the three specs as they stand. The same checks ran without a browser (`build --no-png`, with the sweep), and I gave the browser to the pictures.
+- The whole export compare against the start commit (`apply_export_compare.py`). I compared five proofs by my own script; Engineer P's compare covers the rest.
 - The reading PDF's tags for page 13 (the accessibility lead's R6 proof) and veraPDF: Engineer P's and the accessibility lead's.
-- Two of the six before pictures by eye: page 10 and the explainer's back at 390 px.
+- The press PDFs by eye, and the explainer's front on the guide's page at 390 px by eye (the frame there is 139 px wide).
+- The cause of the faint edge differences in the reader between the two builds (Request 6).
+- The slides' pictures: no chart word changed on them, and I opened none.
 - New Mexico's Senate Bill 16 was not read again; the 18 rests on chat 15a's reading, as the research lead's F4 says.
 
 ## Change log
@@ -264,7 +320,7 @@ Created:
 
 - `work/handoffs/apply-3/20261215_Apply-3-Dataviz-Notes.md` (this file)
 - `work/build/scripts/apply/apply3_dv_draw_all.mjs`, `apply3_dv_draw_one.mjs`, `apply3_dv_still.mjs`, `apply3_dv_capture.cjs`, `apply3_dv_tracker_names.mjs`
-- `work/boards/apply-3/img/`: six pictures, `20261215_S100-Page-10-Before-1440.png` and `-390.png`, `20261215_S110-Page-13-Before-1440.png` and `-390.png`, `20261215_S106-Explainer-Back-Before-1440.png` and `-390.png`
+- `work/boards/apply-3/img/`: twelve pictures, `20261215_S100-Page-10-`, `20261215_S110-Page-13-` and `20261215_S106-Explainer-Back-`, each `Before-` and `After-`, at `1440.png` and `390.png`
 
 Modified:
 

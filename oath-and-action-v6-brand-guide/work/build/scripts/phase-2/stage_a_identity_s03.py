@@ -353,8 +353,36 @@ OPENER_CSS = (".oai-op3-w{container-type:inline-size}"
               ".oai-op3-c{display:flex;flex-direction:column;gap:10px;align-items:flex-start}"
               ".oai-op3-m{display:flex;align-items:flex-end}.oai-op3 .oai-tag{line-height:20px}"
               ".oai .oai-op3-k{margin:28px 0 16px;padding-top:19px;border-top:1px solid var(--oa-color-border-hairline-on-newsprint);line-height:20px}"
-              "@container (min-width:712px){.oai-op3{grid-template-columns:340px 340px;row-gap:28px}.oai-op3-c--wide{grid-column:1/-1}}"
-              "@container (max-width:399.98px){.oai-op3-c--wide{display:none}}")
+              # the fix turn (the design director's look, L10 and L11): see OP3 below
+              ".oai-op3-nw{display:none}"
+              "@container (min-width:718px){.oai-op3{grid-template-columns:400px minmax(0,1fr);gap:28px 24px}.oai-op3-c--wide{grid-column:1/-1}"
+              ".oai-op3-c--b1 .oai-op3-m{margin:%LIFT1%}.oai-op3-c--b7 .oai-op3-m{margin:%LIFT7%}}"
+              "@container (max-width:399.98px){.oai-op3-c--wide,.oai-op3-wd{display:none}.oai-op3-nw{display:flex}}")
+# Apply 3, the fix turn (the design director's look, L10 and L11; the order stays).
+# L11: L5 keeps its 400 px. At L1's 296 px its tagline would set near 9.9 px, under the 13 px floor that gives L5 its
+# 388 px minimum (Rule 03.4), so the other course holds: L1 and S1 rise to L5's cap height, 40.9 px, and L1 then
+# draws the display master 400 px wide, L5's own wordmark. Under 400 px a column holds neither, so there L1 keeps
+# the 32 px it had, from the 24 px master, as L5 leaves the plate. The two columns become 400 px and the rest, 24 px
+# apart, from 718 px, so L7's 294 px still fits beside them.
+# L10: where two lockups share a row their wordmarks share one baseline, and the names under them stay level. L3's
+# wordmark stands 13 px over its box's foot, since the lockmark hangs under it, and L1's 4 units of 108, so L1's
+# box takes a foot margin of the difference; L7's wordmark, the 24 px master at 22.2 px, stands 0.94 px over its
+# foot and L4's monogram 1.76 px. Each margin has a head margin that makes it a whole pixel, so every row stays on
+# whole pixels and L3's masthead master still lands on them.
+OP3_K5 = 400 / 978.31                                   # L5 at 400 px: the scale of its wordmark; capitals 100 units
+OP3_L7 = l7_width(17, "TRACK")
+
+
+def _op3_lift(px):
+    """A foot margin of px with the head margin that rounds the pair up to whole pixels."""
+    return f"{math.ceil(px) - px:.3f}px 0 {px:.3f}px"
+
+
+OP3_LIFT1 = 13 - 4 * round(108 * OP3_K5, 2) / 108       # L3's wordmark baseline over its foot, less L1's
+OP3_LIFT7 = ((round(108 * 304 / 706.7, 1) - 104 * 304 / 706.7)                      # L4's monogram: its baseline over its box's foot
+             - (lambda h, box: box - ((box - h) / 2 + 23 / 24 * h))(108 * OP3_L7 / (1098.31 + L7_EST["TRACK"] * 82.8),
+                                                                    round(108 * OP3_L7 / (1098.31 + L7_EST["TRACK"] * 82.8), 1)))
+OPENER_CSS = OPENER_CSS.replace("%LIFT1%", _op3_lift(OP3_LIFT1)).replace("%LIFT7%", _op3_lift(OP3_LIFT7))
 
 
 @spec
@@ -362,22 +390,25 @@ def s_03_opener():
     LIB.REF[0] = "s-03-lockups"
     try:
         # the four to start with, then the three for taglines and sections; every call and size as before Apply 3
-        first = [("L1", "Wordmark", wordmark(32, decorative=True)),
+        first = [("L1", "Wordmark", (wordmark(108 * OP3_K5, decorative=True), wordmark(32, decorative=True))),
                  ("L3", "Masthead", l3_small(24)),
-                 ("S1", "Stacked", s1(40, decorative=True)),
+                 ("S1", "Stacked", s1(100 * OP3_K5, decorative=True)),
                  ("L8", "Monogram", mark(L8["today"], w=120, decorative=True))]
         more = [("L4", "Monogram and tagline", l4(304)),
-                ("L7", "Section masthead", l7(l7_width(17, "TRACK"), "TRACK")),
+                ("L7", "Section masthead", l7(OP3_L7, "TRACK")),
                 ("L5", "Wordmark and tagline", l5(400))]
     finally:
         LIB.REF[0] = None
     # the plate's stage gives the opener its 24 px inset (16 px on a phone), so the grid takes the whole width
-    def box(m):
+    def box(m, cls=""):
+        if isinstance(m, tuple):          # L1: the drawing for a column that holds L5, then the one for a phone
+            return box(m[0], " oai-op3-wd") + box(m[1], " oai-op3-nw")
         hs = [float(x) for x in re.findall(r'(?<![-\w])height(?:="|:)([\d.]+)', m)[:1]]     # the mark's own height, not a line-height
-        return f'<div class="oai-op3-m" style="height:{math.ceil(hs[0]) if hs else 0}px">{m}</div>'
+        return f'<div class="oai-op3-m{cls}" style="height:{math.ceil(hs[0]) if hs else 0}px">{m}</div>'
+    cell_cls = {"L5": " oai-op3-c--wide", "L1": " oai-op3-c--b1", "L7": " oai-op3-c--b7"}
     def grid(cells):
         return ('<div class="oai-op3">'
-                + "".join(f'<div class="oai-op3-c{" oai-op3-c--wide" if code == "L5" else ""}">{box(m)}<p class="oai-tag">{E(name)} ({code})</p></div>'
+                + "".join(f'<div class="oai-op3-c{cell_cls.get(code, "")}">{box(m)}<p class="oai-tag">{E(name)} ({code})</p></div>'
                           for code, name, m in cells)
                 + '</div>')
     body = (f'<div class="oai-op3-w">{grid(first)}<p class="oai-tag oai-op3-k">For taglines and sections</p>{grid(more)}</div>')
@@ -393,7 +424,11 @@ def s_03_opener():
                      "column holds it; L6 keeps its own plate, s-03-l6. Boxes take whole-pixel sizes, so L3's masthead master "
                      "lands on whole pixels where the stage does. Apply 3 (B30, FE2-08): the four a producer places most "
                      "lead, named by job with the code after, and L4, L7 and L5 follow under a hairline and the label For "
-                     "taglines and sections, each at the size it had.")
+                     "taglines and sections. The fix turn (the design director's L10 and L11): L5 keeps its 400 px, since at "
+                     "L1's 296 px its tagline would fall under the 13 px floor, so L1 and S1 rise to L5's cap height, 40.9 px, "
+                     "and L1 draws the display master 400 px wide; under 400 px, where L5 leaves the plate, L1 keeps 32 px "
+                     "from the 24 px master. In a row of two the wordmarks share one baseline: L3's with L1's and L7's with "
+                     "L4's monogram's, each by a whole pixel of margin on the higher box, so the names stay level.")
 
 
 # ------------------------------------------------------------------------------------------- 03.3
