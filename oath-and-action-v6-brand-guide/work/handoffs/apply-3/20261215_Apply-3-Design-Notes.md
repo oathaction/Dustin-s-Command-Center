@@ -26,7 +26,7 @@ Function: `TEMPLATES['system-map']`, the full-page form (the second definition, 
 | Chart title | Not printed | `T('h3', x, U(7), LIVE_W, tx(d.spec.title), { tag: 'h2', attrs: 'data-part="chart-title"' })`. H3, 20/22, baseline 115.5, one line. A second line is a build fault |
 | Reading guide | Not printed | `T('caption', x, U(8), LIVE_W, tx(d.spec.reading_guide), { k: 'reading_guide', attrs: 'data-part="reading-guide"' })`. Caption, 10/13.75, baseline 132, one line of 504 pt. A second line is a build fault |
 | Drawing | `place_chart(d, x, U(6))`, top 99, limit 577.5 pt | `place_chart(d, x, U(9))`, top 148.5. It ends by U(41), 676.5, so the limit in the fault's message becomes 528 pt |
-| S100's row gap | 27 kit px (733 kit px, 575.9 pt) | 6 kit px, by DV. Three gaps of 21 kit px less: 670 kit px, 526.4 pt, ending on 674.9 |
+| S100's row gap | 27 kit px (733 kit px, 575.9 pt) | 6 kit px, by DV. Three gaps of 21 kit px less: 670 kit px, 526.4 pt, ending on 674.9 (scratch, 21:23 UTC: the kit drew it 526.429 pt tall from 148.5, with no fault) |
 | Source line | U(42), 693 | No change |
 
 - The words are the spec's own, read at build: `d.spec.title` ("Every step belongs to someone.") and `d.spec.reading_guide`. No word is typed in the words module, so the page cannot drift from the chart.
@@ -92,7 +92,8 @@ With `sb = snap(ch + SYS.b + (cl - 1) * SYS.b + 33)`, the first unit 33 pt or mo
 
 **Page 12, the two lists.** Function: the report's own style block in `report-page.mjs` (the rule after `.rp-cards{transform-origin:0 0}`), scoped to the report's cards. No chart spec or form changes.
 
-- Add: `.rp .rp-cards .oac-h-cards>.oac-h-item{border:0;border-top:1.432pt solid var(--oa-color-border-strong-on-newsprint);padding:14px 0 0}`. Inside the cards' zoom of 1.0476 that draws a 1.5 pt Charcoal head rule, page 3's weight (`RULE(cx, U(17) + dy, w, 1.5, …)`), with no side and no foot edge.
+- Add: `.rp .rp-cards .oac-h-cards>.oac-h-item{border:0;border-top:1.432pt solid var(--oa-color-border-strong-on-newsprint);padding:14px 34px 0 0}`. Inside the cards' zoom of 1.0476 that draws a 1.5 pt Charcoal head rule, page 3's weight (`RULE(cx, U(17) + dy, w, 1.5, …)`), with no side and no foot edge.
+- The right padding of 34 kit px is today's two side paddings and two edges together, so each list keeps today's measure and every line breaks where it breaks today. With no right padding the wider measure set "never" on the first line and left "held" alone on the second (scratch, 21:23 UTC).
 - Each list then starts on its column's left edge, x 60 and x 318, under its figure and its note, and the two lists no longer need one height.
 - The cards keep `place_chart(d, x, U(30))`: the rule's top edge on 495.
 - DV sees page 12 as built, since S103's drawing changes there by the page's style alone (Requests).
@@ -164,7 +165,7 @@ No template changes on pages 3, 4, 7 and 14. Page 16 gains one check and page 17
 
 ### Spec 9. The poster (B13; FE4-02, FE8-16, FE12-08, FE3-18, with B11's first label)
 
-Function: `p06_poster` in `print-piece.mjs`, the printed form (`NO_PHOTO`), and one new row of `SIGN`. Started from the builder's patch, which fitted. The sketch read a `sketch` object from the words; the apply pass writes the measures into the function. These figures are from the builder and wait for DD's own build (Confirmed in scratch).
+Function: `p06_poster` in `print-piece.mjs`, the printed form (`NO_PHOTO`), and one new row of `SIGN`. Started from the builder's patch, which fitted. The sketch read a `sketch` object from the words; the apply pass writes the measures into the function. DD built it in scratch at 21:23 UTC as a content file with the kit's own command; the one fault was the access line's label read as a widow, which the access row below removes.
 
 | Part | Today | Spec |
 |---|---|---|
@@ -176,12 +177,13 @@ Function: `p06_poster` in `print-piece.mjs`, the printed form (`NO_PHOTO`), and 
 | Time | `sinfo`, 1776 | 1680 |
 | Place | `sinfo`, 1848 | 1752, with its `CHECKS` limit |
 | Room | `sinfo`, 1920, `PS6(8)` | 1824 |
-| Access line | None | `T('sbring', 96, 1872, PS6(12), runs(W.access, 'pp-chip-s'), { k: 'access', attrs: 'data-part="access"' })`: the 40 pt reading style on 48, two lines, 1872 and 1920, across the twelve columns, with its Illustrative label glued to its last word. `LINESETS` reads 2 |
+| Access line | None | `T('sbring', 96, 1920, PS6(12), runs(W.access, 'pp-chip-s'), { attrs: 'data-part="access"' })`: the 40 pt reading style on 48, two lines, 1920 and 1968, across the twelve columns, with its Illustrative label glued to its last word. A `LINESETS` entry of 2 lines checks it, as the date's and the place's do. It carries no `k`: with one, the kit's line check reads the glued label as a last line of one word and stops the build (scratch, 21:23 UTC) |
 | Agenda | Heads on 2064, text from 2160, limit 2304 | No change. The 7 p.m. text is ED's trimmed form (FE4-02) |
 | Ask card | 2352 to 2493 | No change. No code placeholder (DR-424) |
 
 - The first label (B11): the kicker's block on 240 keeps the boxed word, and its meaning follows in the sign scale's text size (Inter 400, 30 pt, no capitals, no tracking) on two lines, 240 and 288. With the 272 pt headline the second line stands 35 pt over the headline's capitals. ED's words; the room is 1,536 pt and two lines, about 95 characters a line after the kicker.
 - The access line's room for ED: 40/48, 1,536 pt, two lines, about 70 characters a line. FE3-18's 129 characters set in two lines, 1,388.8 and 1,038.2 pt wide. Its date must fall before the event (RL's F3).
+- Where this leaves the sketch: the sketch set the access line on 1872 and 1920, with its capitals 19 pt under the room's baseline, closer than the lines of the place above it stand to each other. Here it sits one unit lower, on the two rows "Bring a question" held, 67 pt under the room and 67 pt over the agenda's heads, so it reads as its own note.
 - Where this leaves the findings: the headline is 272 pt where FE4-02 said 288, which runs 65.5 pt past the margin. The access line takes two lines in the 40 pt style where FE3-18 said one line in the small style. The deck takes four lines where FE8-16 reckoned three.
 - Refused and kept: the date's +0.03 em and no code placeholder.
 
