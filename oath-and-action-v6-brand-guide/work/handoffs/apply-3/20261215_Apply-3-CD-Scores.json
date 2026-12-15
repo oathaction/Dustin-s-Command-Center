@@ -1,0 +1,361 @@
+{
+ "title": "Apply 3: the creative director's first look, scores",
+ "date": "2026-12-15",
+ "written_utc": "23:09",
+ "by": "CD, creative director of Apply 3",
+ "board_looked_at": {
+  "file": "work/boards/apply-3/20261215_Apply-3-Identity-Board.html",
+  "built_utc": "22:49:31",
+  "bytes": 153888,
+  "pictures": 147
+ },
+ "rubric": "Master Brief section 6: 1 to 5 on each criterion, ship threshold 4 on every criterion",
+ "criteria": [
+  "craft",
+  "clarity",
+  "brand_fidelity",
+  "usefulness",
+  "evidence_honesty",
+  "accessibility"
+ ],
+ "items": {
+  "C1": {
+   "sign_as_built": true,
+   "scores": {
+    "craft": 5,
+    "clarity": 4,
+    "brand_fidelity": 5,
+    "usefulness": 4,
+    "evidence_honesty": 5,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "True circles. Links draw 2.0 device pixels at 24 and 48 px on a 2x screen and at 96 px on a 1x screen. Same pixels as today at 16, 24 and 48 px on a 1x screen. Both smooth masters hold at 1.25 and 1.5 in my own capture",
+    "clarity": "Three ranges by screen (1x, denser, print) need Rule 08's table, and its words are not typed yet",
+    "brand_fidelity": "Node width over node pitch is 0.368 and 0.625, the approved 48 px and 24 px masters' own. One weight on a page",
+    "usefulness": "The landing list names each reader. The email's masthead picture keeps a stepped lockmark beside a smooth footer mark",
+    "evidence_honesty": "Measured by script, with each departure from the finding listed",
+    "accessibility": "Forced colors checked at 21 to 1. Never a control. The light contrast theme is not tested"
+   },
+   "judged_from": [
+    "C1-Lockmark-Five-Sizes-Newsprint-1x",
+    "C1-Lockmark-Five-Sizes-Newsprint-2x",
+    "C1-Lockmark-16-24-48px-2x-Hard-Pixels",
+    "C1-Brief-Cover-Lockup",
+    "C1-Brief-Running-Head",
+    "C1-Card-Sign-Off-Hard-Pixels"
+   ],
+   "no_better_or_worse_than_today": "No better at 16, 24 and 48 px on a 1x screen, where the pixels are the same by design. At 240 px a blunter drawing than the fifth edition's; the largest placements I found are 96 px in the kit and 120 px on Rule 08.1's plate"
+  },
+  "C2": {
+   "sign_as_built": true,
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 5,
+    "usefulness": 5,
+    "evidence_honesty": 5,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "Stems, bars, feet and apexes sharp on both grounds, twins identical. C's stroke stays between pixels, and C to T opens to 2.33 px at 16 px",
+    "clarity": "Two masters with unchanged boxes and ranges. The screen each serves waits on B30's choice",
+    "brand_fidelity": "Boxes, widths and ratios unchanged, ampersand B untouched",
+    "usefulness": "Twelve files with every reader listed",
+    "evidence_honesty": "By-eye choices and departures written on the card, with two open register rows",
+    "accessibility": "One name and one displayed drawing in the home link, counted in the built page. No screen reader run"
+   },
+   "judged_from": [
+    "C2-Wordmark-Small-Masters-Newsprint-1x",
+    "C2-Wordmark-Small-Masters-Charcoal-1x",
+    "C2-Wordmark-16px-1x-Hard-Pixels",
+    "C2-Wordmark-24px-1x-Hard-Pixels"
+   ],
+   "no_better_or_worse_than_today": "C is no better. The joint from C to T at 16 px is looser than today's. On a 2x screen the redrawn masters are no better than today's, and B30 gives that screen the display master"
+  },
+  "C3": {
+   "sign_as_built": true,
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 5,
+    "usefulness": 5,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "Each file matches the guide's assembly to the eye. L7's word is 4.8 px narrower than the plate's estimate for Track, so the plate must follow the file",
+    "clarity": "One file for each lockup. L7's limit on a 1x screen needs its sentence in Rule 03.2",
+    "brand_fidelity": "The locked tagline exact, as outlines. Approved layouts kept",
+    "usefulness": "Seven files where a producer had none",
+    "evidence_honesty": "An original is shown for L7 Track alone",
+    "accessibility": "L6 draws no ground and follows forced colors. The landing list gives no name for a screen reader yet"
+   },
+   "judged_from": [
+    "C3-L4-L7-L5-Newsprint-2x",
+    "C3-L4-L7-L5-Newsprint-1x",
+    "C3-L7-Four-Files-2x-Proposed",
+    "C3-L6-884px-1x"
+   ],
+   "no_better_or_worse_than_today": "No visible change, by design. The gain is the producer's"
+  },
+  "C4": {
+   "sign_as_built": true,
+   "scores": {
+    "craft": 5,
+    "clarity": 5,
+    "brand_fidelity": 5,
+    "usefulness": 5,
+    "evidence_honesty": 5,
+    "accessibility": 5
+   },
+   "reasons": {
+    "craft": "One straight segment where two curves stood. By character, one run of the path differs and nothing else",
+    "clarity": "One edge, shown at 24 times with its points",
+    "brand_fidelity": "B's shape, size and box unchanged",
+    "usefulness": "Seventeen files named, with a tool that lands them",
+    "evidence_honesty": "The edge's 0.127 units measured, the finding's 0.18 explained, the file count corrected from fourteen to seventeen",
+    "accessibility": "No effect on any reader. Forced colors checked on the candidates"
+   },
+   "judged_from": [
+    "C4-Amp-B-Inner-Edge-24-Times",
+    "C4-Amp-B-Sizes-Newsprint-1x",
+    "C4-Brief-Back-Cover"
+   ],
+   "no_better_or_worse_than_today": "No better to a reader at any size: 18 pixels move at 48 px, by 11 levels at most. Better to a producer who opens the file"
+  },
+  "C5": {
+   "sign_as_built": true,
+   "scores": {
+    "craft": 5,
+    "clarity": 5,
+    "brand_fidelity": 5,
+    "usefulness": 4,
+    "evidence_honesty": 5,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "IMPROVE sets as UNDERSTAND sets and stands centered under ACTION",
+    "clarity": "The diagram reads the mission's two verbs",
+    "brand_fidelity": "Understand and improve are the locked mission's own verbs. IMPACT is in no locked line",
+    "usefulness": "The diagram's first generator still says IMPACT and needs its note, and the condensed copies keep the old word",
+    "evidence_honesty": "The outlining method proved against the master's two labels",
+    "accessibility": "Rule 04.5's alt follows in stage 2. Capitals stand 9.46 px at the 533 px minimum, as today"
+   },
+   "judged_from": [
+    "C5-Hinge-Diagram-1100px-Newsprint-1x",
+    "C5-Hinge-Diagram-1100px-Newsprint-2x",
+    "C5-Hinge-Diagram-533px-1x"
+   ]
+  },
+  "C6": {
+   "sign_as_built": true,
+   "scores": {
+    "craft": 4,
+    "clarity": 5,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 5
+   },
+   "reasons": {
+    "craft": "A clean B in the headline's ink at 26 px where today draws an outline with red specks",
+    "clarity": "A floor by type style, which a producer follows without measuring",
+    "brand_fidelity": "An H3 hinge headline on Newsprint loses its red mark. B's shape carries the hinge alone",
+    "usefulness": "The kit's cards that change are not listed, and Rule 04.3's failure plate needs its new headline",
+    "evidence_honesty": "The opener's phone form and a kit card with the floor are not shown",
+    "accessibility": "Measured: ink on Newsprint 13.29 to 1, red on White 4.17, red on Charcoal 4.49, each over 3 to 1 for large text"
+   },
+   "judged_from": [
+    "C6-H3-26px-Newsprint-1x",
+    "C6-H3-26px-Newsprint-2x",
+    "C6-H3-26px-Newsprint-1x-Eight-Times",
+    "C6-Hinge-Headlines-Newsprint-1x",
+    "C6-H3-32px-And-H4-Newsprint-2x"
+   ],
+   "no_better_or_worse_than_today": "At H3's largest, 32 px on a 2x screen, today's red B still reads as red, and the proposal is no better there"
+  },
+  "C6_second_question": {
+   "sign_as_built": true,
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 5,
+    "accessibility": 5
+   },
+   "reasons": {
+    "craft": "One sentence, no drawing",
+    "clarity": "Two thresholds in one sentence, 24 px and 18.66 px bold, ask a producer to know large text",
+    "brand_fidelity": "No hinge style sets that small today, so nothing a reader sees changes",
+    "usefulness": "Guards a case that does not exist yet",
+    "evidence_honesty": "Asked apart from C6, with the measured ratios and an Illustrative label",
+    "accessibility": "Closes the gap under 4.5 to 1 for small text"
+   },
+   "judged_from": [
+    "C6-Second-Ask-17px-White-2x-Red",
+    "C6-Second-Ask-17px-White-2x-Ink",
+    "C6-Second-Ask-17px-Charcoal-2x-Red",
+    "C6-Second-Ask-17px-Charcoal-2x-Ink"
+   ]
+  },
+  "B35": {
+   "fits": {
+    "Explain": {
+     "sign_as_built": true,
+     "scores": {
+      "craft": 4,
+      "clarity": 5,
+      "brand_fidelity": 5,
+      "usefulness": 4,
+      "evidence_honesty": 4,
+      "accessibility": 4
+     },
+     "reasons": {
+      "craft": "Sharp 2 px line. The cover line meets the spine 1 px lower and the side rays step on their diagonals",
+      "clarity": "Reads as the open book beside its word",
+      "brand_fidelity": "Every stroke within one pixel of the master in my overlay",
+      "usefulness": "Lands as files. The sprite's size 48 and the row's switch are not built",
+      "evidence_honesty": "The Red-Black edition is not on the board, and the likeness test is not run",
+      "accessibility": "A decoration beside its word. Forced colors checked"
+     },
+     "judged_from": [
+      "B35-Pillar-Row-48px-Newsprint-1x",
+      "B35-Pillar-Icons-48px-1x-Hard-Pixels",
+      "scratch a3/CD/v/probe8-over-a.png"
+     ]
+    },
+    "Track": {
+     "sign_as_built": true,
+     "scores": {
+      "craft": 5,
+      "clarity": 5,
+      "brand_fidelity": 5,
+      "usefulness": 4,
+      "evidence_honesty": 4,
+      "accessibility": 4
+     },
+     "reasons": {
+      "craft": "The closest of the four to its master. The pin keeps a 2 px hole and the handle stays hollow",
+      "clarity": "Reads as the pin, the path and the glass",
+      "brand_fidelity": "Every stroke within one pixel of the master",
+      "usefulness": "As Explain",
+      "evidence_honesty": "As Explain",
+      "accessibility": "As Explain"
+     },
+     "judged_from": [
+      "B35-Pillar-Row-48px-Newsprint-1x",
+      "B35-Pillar-Icons-48px-1x-Hard-Pixels",
+      "scratch a3/CD/v/probe8-over-a.png"
+     ]
+    },
+    "Connect": {
+     "sign_as_built": true,
+     "scores": {
+      "craft": 4,
+      "clarity": 5,
+      "brand_fidelity": 5,
+      "usefulness": 4,
+      "evidence_honesty": 4,
+      "accessibility": 4
+     },
+     "reasons": {
+      "craft": "Two rings with a lens 4 px wide at its widest. The pair stands about 1 px narrower than the master with a 2 px line",
+      "clarity": "Reads as two rings joined",
+      "brand_fidelity": "Every stroke within one pixel of the master",
+      "usefulness": "As Explain",
+      "evidence_honesty": "As Explain",
+      "accessibility": "As Explain"
+     },
+     "judged_from": [
+      "B35-Pillar-Row-48px-Newsprint-1x",
+      "B35-Pillar-Icons-48px-1x-Hard-Pixels",
+      "scratch a3/CD/v/probe8-over-b.png"
+     ]
+    },
+    "Act": {
+     "sign_as_built": true,
+     "scores": {
+      "craft": 4,
+      "clarity": 5,
+      "brand_fidelity": 4,
+      "usefulness": 4,
+      "evidence_honesty": 4,
+      "accessibility": 4
+     },
+     "reasons": {
+      "craft": "Knuckles on whole-pixel gaps. The hand is 1 px narrower at its right edge",
+      "clarity": "Reads as the pressing hand",
+      "brand_fidelity": "23 by 31 px where today's stands 24 by 32, so 'today's size' needs the figure beside it",
+      "usefulness": "As Explain",
+      "evidence_honesty": "As Explain",
+      "accessibility": "As Explain"
+     },
+     "judged_from": [
+      "B35-Pillar-Row-48px-Newsprint-1x",
+      "B35-Pillar-Icons-48px-1x-Hard-Pixels",
+      "scratch a3/CD/v/probe8-over-b.png"
+     ],
+     "no_better_or_worse_than_today": "1 px smaller each way than today's drawing on a 1x screen"
+    }
+   }
+  }
+ },
+ "rulings": {
+  "a_wordmark_16px_between_1x_and_2x": {
+   "ruling": "The identity designer's pick: from 16 to 23 px tall the 16 px master also serves screens under 2x and the display master takes over from 2x; from 24 px tall the display master serves every screen over 1x",
+   "pictures": [
+    "B30-Wordmark-16-And-24px-At-1-25-Hard-Pixels-Display-Master",
+    "B30-Wordmark-16-And-24px-At-1-25-Hard-Pixels-Pixel-Masters-Proposed",
+    "B30-Wordmark-16-And-24px-At-1-5-Hard-Pixels-Display-Master",
+    "B30-Wordmark-16-And-24px-At-1-5-Hard-Pixels-Pixel-Masters-Proposed"
+   ]
+  },
+  "b_c2_symmetric_a": {
+   "ruling": "Accept",
+   "pictures": [
+    "C2-Wordmark-16px-1x-Hard-Pixels",
+    "C2-Wordmark-24px-1x-Hard-Pixels"
+   ]
+  },
+  "c_b35_one_pixel_moves": {
+   "ruling": "Accept both as fits, each named in the ask's yes line",
+   "pictures": [
+    "scratch a3/CD/v/probe8-over-a.png",
+    "scratch a3/CD/v/probe8-over-b.png"
+   ]
+  },
+  "d_poster_photograph_frame": {
+   "ruling": "Accept the 15:4 frame for the plate on three conditions: the design director's fix L2 built and the picture retaken; the focal point line written for a band; the ask says shallower",
+   "pictures": [
+    "T9-Rule-25-7-Poster-Photograph-Form-Today",
+    "T9-Rule-25-7-Poster-Photograph-Form-Built"
+   ]
+  },
+  "e_board_shows_enough": {
+   "ruling": "Not yet. Enough at 1,440 px for C2, C3, C4, C5 and C6. Musts M2 to M6 stand in the way for C1, B35, B30 and the phone width"
+  }
+ },
+ "board": {
+  "sign_as_built": false,
+  "scores": {
+   "craft": 3,
+   "clarity": 3,
+   "brand_fidelity": 4,
+   "usefulness": 4,
+   "evidence_honesty": 3,
+   "accessibility": 4
+  },
+  "reasons": {
+   "craft": "Eleven pictures scaled to the column with hard pixels; at 390 px, 126 of 147 pictures reduced; two pictures with white strips; a typed wordmark in the masthead",
+   "clarity": "The reply slot holds studio words, and B30's choice is not an ask",
+   "brand_fidelity": "Locked lines exact. The board's own masthead types the name with a sans ampersand",
+   "usefulness": "Each card says what was measured, what it replaces, what follows and where it departs",
+   "evidence_honesty": "Captions say 'at its own pixels' over reduced pictures; Rule 08.1's built plate prints today's figures beside the new drawing; one Tested line disagrees with the designer's notes; the Red-Black fits are unseen",
+   "accessibility": "From the designer's check, axe 0 at three widths in both themes, run before the board's last build. I did not run axe"
+  },
+  "musts": 10,
+  "shoulds": 10
+ }
+}

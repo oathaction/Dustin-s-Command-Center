@@ -374,8 +374,10 @@ OP3_L7 = l7_width(17, "TRACK")
 
 
 def _op3_lift(px):
-    """A foot margin of px with the head margin that rounds the pair up to whole pixels."""
-    return f"{math.ceil(px) - px:.3f}px 0 {px:.3f}px"
+    """A foot margin of px with the head margin that rounds the pair up to whole pixels. Both are set in 64ths of a
+    pixel, the browser's own layout unit, so the pair sums to a whole pixel exactly and the row under it stays on one."""
+    foot = round(px * 64) / 64
+    return f"{math.ceil(foot) - foot!r}px 0 {foot!r}px"        # a 64th is exact in binary, so repr prints it whole
 
 
 OP3_LIFT1 = 13 - 4 * round(108 * OP3_K5, 2) / 108       # L3's wordmark baseline over its foot, less L1's
