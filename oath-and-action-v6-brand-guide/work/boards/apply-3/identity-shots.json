@@ -1608,5 +1608,35 @@
   "device_scale": 1.5,
   "source": "b30 sheet at 1.5 device pixels to the CSS pixel, each device pixel three times",
   "note": ""
+ },
+ "20261215_B30-Avatar-Tile-1080-Today.webp": {
+  "width": 1080,
+  "height": 1080,
+  "device_scale": 1,
+  "source": "20261128_Avatar-Ampersand-B-Charcoal-Tile-1080x1080.png, the starting commit",
+  "note": "",
+  "reduce": 2
+ },
+ "20261215_B30-Avatar-Tile-1080-Built.webp": {
+  "width": 1080,
+  "height": 1080,
+  "device_scale": 1,
+  "source": "20261128_Avatar-Ampersand-B-Charcoal-Tile-1080x1080.png, the working tree",
+  "note": "",
+  "reduce": 2
+ },
+ "20261215_T9-Rule-25-7-Poster-Photograph-Form-Today.webp": {
+  "width": 1432,
+  "height": 2136,
+  "device_scale": 2,
+  "source": "the guide's page, plate s-25-7-correct, its second frame, at 1440 px, chapters before chapter 25 hidden in both builds; the page at ed4f1708",
+  "note": "the plate's frame at twice its size on the guide; captured at four device pixels to the CSS pixel by the main session"
+ },
+ "20261215_T9-Rule-25-7-Poster-Photograph-Form-Built.webp": {
+  "width": 1432,
+  "height": 2136,
+  "device_scale": 2,
+  "source": "the guide's page, plate s-25-7-correct, its second frame, at 1440 px, chapters before chapter 25 hidden in both builds; the strict build of 22:45 UTC on December 15",
+  "note": "the plate's frame at twice its size on the guide; captured at four device pixels to the CSS pixel by the main session"
  }
 }

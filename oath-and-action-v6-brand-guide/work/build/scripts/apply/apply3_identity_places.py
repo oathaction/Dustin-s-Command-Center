@@ -132,6 +132,16 @@ def cut():
                 im = Image.open(p).convert("RGB")
                 save(im.resize((im.width * 3, im.height * 3), Image.NEAREST), f"B30-Wordmark-16-And-24px-At-{kn}-Hard-Pixels-{word}", float(kn.replace("-", ".")),
                      f"b30 sheet at {kn.replace('-', '.')} device pixels to the CSS pixel, each device pixel three times")
+    # B30: the avatar tile, today (the starting commit's export) beside built (the working tree's, by Engineer V in stage 1)
+    av = "20261128_Avatar-Ampersand-B-Charcoal-Tile-1080x1080.png"
+    built = ROOT / "work/build/exports/phase-4" / av
+    if built.exists():
+        a, b = Image.open(START / av).convert("RGB"), Image.open(built).convert("RGB")
+        d = ImageChops.difference(a, b).getbbox()
+        M["B30 avatar tile"] = {"export": av, "box_of_changed_pixels": list(d) if d else None}
+        for im, side in ((a, "Today"), (b, "Built")):
+            name = save(im, f"B30-Avatar-Tile-1080-{side}", 1, f"{av}, {'the starting commit' if side == 'Today' else 'the working tree'}")
+            shots[name]["reduce"] = 2
     names = {}
     for f in sorted(CAP.glob("home-*-names.json")):
         names[f.stem.replace("-names", "")] = json.loads(f.read_text())

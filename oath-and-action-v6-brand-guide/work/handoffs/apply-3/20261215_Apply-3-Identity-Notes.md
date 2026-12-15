@@ -9,8 +9,13 @@ The locked identity stays in force. I write nothing under `work/build/assets/`. 
 - Started 21:04 UTC. Read the brief whole, the role file, the findings for C1 to C6, B35 and B30, the creative director's rulings, DR-466, DR-467 and DR-330, and the identity builder's notes.
 - 21:05 UTC: "Specs" first written, from the findings and the files on disk. Rows marked "to confirm" are confirmed or corrected as each candidate is drawn.
 - 21:13 UTC: the main session's message read. The accessibility lead's rulings R11 to R14 read. The C6 card carries a second, separate ask by name (a B under large-scale size takes the headline's ink on every ground).
-- 21:27 UTC: every candidate drawn by script and measured: C4 (13 files), C1 (6), C2 (12), C5 (2), C3 (14), B35 (8 fits in two editions, 2 small fits, Search). 66 files in `work/boards/apply-3/candidate-masters/`, measures in its `measures/` folder. Next: the proofs at actual sizes, then the real places, the landing list and the board.
+- 21:27 UTC: every candidate drawn by script and measured: C4 (13 files), C1 (6), C2 (12), C5 (2), C3 (14), B35 (11: four fits in two editions, two small fits, Search). 58 files in `work/boards/apply-3/candidate-masters/`, measures in its `measures/` folder. Next: the proofs at actual sizes, then the real places, the landing list and the board.
 - **22:27 UTC, for the main session at once, the wordmark between 1x and 2x (your ruling of 22:25 UTC).** I drew the display master at 16 and 24 px tall beside the pixel masters on captures at 1.25 and 1.5 device pixels to a CSS pixel (`S/a3/IDN/cap/b30-np-d-125x.png`, `-15x.png`; the board's B30 card will hold them). **At 24 px tall the display master holds at both.** **At 16 px tall it is marginal at both, and I would not call it a pass:** the word reads, but the gap from C to T is 0.59 CSS px, which is 0.73 device pixels at 1.25 and 0.89 at 1.5, so it draws as a gray seam and never as clear ground, and T, I, O and N stand 1.2 to 1.7 device pixels apart. At 2x that gap is 1.18 device pixels and holds. The pixel masters at 1.25 and 1.5 keep 3 px gaps and blur their stems, since no stem lands on whole device pixels there. My recommendation: at 24 px tall, the display master on every screen over 1x, as you ruled; at 16 px tall, the display master from 2x and the 16 px master under 2x, or accept the seam. It is your ruling to change or keep; the board shows both so Dustin can see it.
+- 21:45 UTC, a slip in the room's rule 8: I ran the guide's identity generator in a scratch copy without reading the browser gate first. I did not know it opens a browser to draw chapter 09's enlarged pictures. It ran about a minute while the main session's guide check was running. Every later run waited for the gate.
+- 22:10 UTC: the lockmark's two smooth masters redrawn with each node and the lever as one outline, since chapter 17's reader of the lockmark (`stage_c_identity_ch17.lever_layer`) failed on circles. Same geometry.
+- 22:25 UTC: the main session's second and third messages read: two more asks by name (T1, T5), then the poster's photograph form (its slot is in the manifest), Engineer I's contract C3 for the line weight, the one switch for the marks, and today's pictures from the starting commit.
+- 22:43 UTC: **the identity board is built and its own check passes:** `work/boards/apply-3/20261215_Apply-3-Identity-Board.html`, 145 pictures, axe 0 at 1440, 390 and 360 px in both themes, no sideways scroll, 13 links, none broken. Two labeled gaps stand in it, both the poster's pictures, which Engineer P's build supplies. The reply line's slot is marked. `identity-manifest.json: done, the main session's now for "reply_line", 22:43 UTC`. The editor and the creative director can read it.
+- **Where I stopped.** Everything on my list is drawn, proved and on the board but these, each under "Not tested" or "Requests": the guide's own plates for chapter 09 with the fits in the sprite; the opener's phone form for C6; the light contrast theme on a candidate.
 
 ## Specs
 
@@ -20,11 +25,11 @@ The list of candidates. Each is drawn by a script kept in `work/build/scripts/ap
 
 | Candidate | What it is | Replaces in use, or adds |
 |---|---|---|
-| `Lockmark-Smooth-Display-Candidate.svg` | Field 48 units; node centers at 4.5, 23.5 and 42.5; nodes of radius 3.5; a lever of radius 4.5; links 1 unit wide, drawn as filled bars | New. Takes the place of `lockmark/20261107_Lockmark-Display-Master.svg` (the fifth edition's drawing, which retires from use) at 49 px and up on a 1x screen, and of `lockmark/20261109_Lockmark-48px-Master-Outline.svg` at 48 px on denser screens, at the 96 px sign-off and in print from 0.50 in |
+| `Lockmark-Smooth-Display-Candidate.svg` | Field 48 units; node centers at 4.5, 23.5 and 42.5; nodes of radius 3.5; a lever of radius 4.5; links 1 unit wide, drawn as filled bars; each node and the lever one outline, a true circle | New. Takes the place of `lockmark/20261107_Lockmark-Display-Master.svg` (the fifth edition's drawing, which retires from use) at 49 px and up on a 1x screen, and of `lockmark/20261109_Lockmark-48px-Master-Outline.svg` at 48 px on denser screens, at the 96 px sign-off and in print from 0.50 in |
 | `Lockmark-Smooth-Small-Candidate.svg` | Field 24 units; centers at 3.5, 11.5 and 19.5; nodes of radius 2.5; a lever of radius 3.5; links 1 unit wide | New. Takes the place of `lockmark/20261109_Lockmark-24px-Master-Outline.svg` from 24 to 47 px on denser screens and in print from 0.25 in |
 | `Lockmark-Smooth-Display-Prussian-White-Candidate.svg`, `Lockmark-Smooth-Small-Prussian-White-Candidate.svg` | The two above, all White, as the Prussian files are made | New, in `prussian/` |
 | `L3-Horizontal-Print-Candidate.svg` and its Prussian White twin | Today's L3 print lockup with the smooth display lockmark in the lockmark's place, same box, same proportion (48/22 cap heights) | Replaces in use `lockups/20261110_L3-Horizontal-Print-Master.svg` and `prussian/20261110_L3-Horizontal-Print-Master-Prussian-White.svg` |
-| No file | Page 20's closing strip and L6's lockmark are placements of the smooth display master; L6's file is in C3 | The renderer's placement changes; see "Contracts" |
+| No file | The brief's closing strip (page 19 of the built brief) and L6's lockmark are placements of the smooth display master; L6's file is in C3 | The renderer's placement changes; see "Contracts" |
 
 Kept as they are: `20261028_Lockmark-16px-Master.svg` from 16 to 23 px on every screen (the creative director's ruling, DR-467); the 24 px and 48 px pixel masters on 1x screens at 24 to 47 px and at 48 px.
 
@@ -52,7 +57,7 @@ Not in C2: the condensed wordmark's 16 px and 24 px masters. FE2-04 does not nam
 
 ### C4, ampersand B's inner edge
 
-One change to one path: the two curves on the arm's inner edge become one straight segment. The edge moves 0.127 units of B's 100 at most. Candidates: `Amp-B-Display-Candidate.svg`, and one candidate for every master that carries the same outline. The list of files is found by script and stands under "Contracts"; from the files' names I expect the wordmark's display master, S1's display master with its Charcoal twin, L8, L3's October and print masters, the badge's display master, the hinge diagram's display and compact masters, and their Prussian copies (to confirm by script).
+One change to one path: the two curves on the arm's inner edge become one straight segment. The edge moves 0.127 units of B's 100 at most. Candidates, confirmed by script (`apply3_identity_c4.py --survey`): `Amp-B-Display`, `Wordmark-Display`, `S1-Stacked-Display` with its Charcoal edition, `L8-Monogram`, `Hinge-Badge-Display` and `Hinge-Diagram-V2-Compact`, each `-Candidate.svg`, with six Prussian White twins; and, written with their other change, `L3-Horizontal-Print` (C1) and `Hinge-Diagram-V2-Display` (C5). L3's October master is a record and stays.
 
 ### C5, the hinge diagram's second word
 
@@ -60,9 +65,8 @@ One change to one path: the two curves on the arm's inner edge become one straig
 |---|---|---|
 | `Hinge-Diagram-V2-Display-Candidate.svg` | The display master with IMPROVE outlined in IMPACT's place, set as the generator sets its labels; with C4's edge | `hinge/20261028_Hinge-Diagram-V2-Display-Master.svg` |
 | `Hinge-Diagram-V2-Display-Prussian-White-Candidate.svg` | All White | `prussian/20261028_Hinge-Diagram-V2-Display-Master-Prussian-White.svg` |
-| `Hinge-Diagram-V2-Display-Condensed-Candidate.svg` and its Prussian twin, if the condensed copy carries labels (to confirm) | The same word in the condensed copy | `hinge/20261028_Hinge-Diagram-V2-Display-Condensed-Master.svg` and its Prussian twin |
 
-The compact masters carry no labels and take C4's edge alone.
+The compact master carries no labels and takes C4's edge alone. The condensed copies carry labels; they are a Gate 2 proposal that is not in use, so they are not redrawn.
 
 ### C6, the keyline's floor
 
@@ -72,7 +76,7 @@ No master changes. A proof only: a hinge headline at 26 px, today and proposed, 
 
 | Candidate | What it is | Replaces in use, or adds |
 |---|---|---|
-| `Pillar-Icon-CL-019-Explain-48px-Fit-Candidate.svg`, `-CL-020-Track-`, `-CL-021-Connect-`, `-CL-022-Act-` | Four pixel fits on the 48 px grid with a 2 px line, for 1x screens. Act at today's size. No shape changes | New, in `pillar-icons/svg/`, each in the two editions the 16 and 24 px fits have (Black, Red-Black) |
+| `Pillar-Icon-CL-019-Explain-48px-Fit-Candidate.svg`, `-CL-020-Track-`, `-CL-021-Connect-`, `-CL-022-Act-` | Four pixel fits on the 48 px grid with a 2 px line, for 1x screens. Act at today's size. No shape changes | New, in `pillar-icons/svg/`, each in the two editions the 16 and 24 px fits have (Black, Red-Black): eight files named `Pillar-Icon-<ID>-<Word>-48px-Fit-<Edition>-Candidate.svg` |
 | `Civic-Line-CL-032-Local-Reporting-24px-Fit-Candidate.svg` | The picture block opened to an outline; the second sheet's edge dropped | `civic-line-v6/fit-24/20261111_Civic-Line-CL-032-Local-Reporting-24px-Fit-Black.svg` |
 | `Civic-Line-CL-039-Feed-Ranking-24px-Fit-Candidate.svg` | Each card's short line dropped | `civic-line-v6/fit-24/20261111_Civic-Line-CL-039-Feed-Ranking-24px-Fit-Black.svg` |
 | `Utility-Search-24px-Candidate.svg` | The ring at radius 7.5 about 10.5, 10.5; the handle from 16, 16 | `utility/svg-24/20261110_Utility-Search-24px.svg` |
@@ -97,7 +101,7 @@ The landing list, for EI and EV in stage 2 and EP for the print renderers. Nothi
 | The two Prussian White twins | `.../prussian/20261215_Lockmark-Smooth-Display-Master-Prussian-White.svg`, `.../prussian/20261215_Lockmark-Smooth-Small-Master-Prussian-White.svg` | `prussian/20261107_Lockmark-Display-Master-Prussian-White.svg`, and the two Outline twins on the same terms |
 | `L3-Horizontal-Print-Candidate.svg` and its twin | `.../lockups/20261215_L3-Horizontal-Print-Master.svg`, `.../prussian/20261215_L3-Horizontal-Print-Master-Prussian-White.svg` | `lockups/20261110_L3-Horizontal-Print-Master.svg` and its twin, everywhere |
 
-The ranges after a yes. On a 1x screen: the 16 px master from 16 to 23 px, the 24 px master from 24 to 47 px, the 48 px master at 48 px, the smooth display master from 49 px. On a screen of 1.5 device pixels to the CSS pixel or more: the 16 px master from 16 to 23 px, the smooth small master from 24 to 47 px, the smooth display master from 48 px. In print: the smooth small master from 0.25 in, the smooth display master from 0.50 in. A raster export made at twice size, such as an email image or a slide's picture, counts as a denser screen. A social card's 96 px sign-off takes the smooth display master.
+The ranges after a yes. On a 1x screen: the 16 px master from 16 to 23 px, the 24 px master from 24 to 47 px, the 48 px master at 48 px, the smooth display master from 49 px. On every screen that gives a CSS pixel more than one device pixel (the marks' one switch, the end mark's `(resolution: 1dppx)`, as the main session ruled at 22:25 UTC): the 16 px master from 16 to 23 px, the smooth small master from 24 to 47 px, the smooth display master from 48 px. In print: the smooth small master from 0.25 in, the smooth display master from 0.50 in. A raster export made at twice size, such as an email image or a slide's picture, counts as a denser screen. A social card's 96 px sign-off takes the smooth display master.
 
 | Reads it | Line | What changes |
 |---|---|---|
@@ -105,13 +109,13 @@ The ranges after a yes. On a 1x screen: the 16 px master from 16 to 23 px, the 2
 | `scripts/phase-2/stage_a_identity_lib.py` | 312 to 314 | `L3["print"]` names the new print lockup |
 | `scripts/phase-2/stage_a_identity_s03.py` | 122 to 143 | `l6()` draws its lockmark with `lockmark(148 * k, ...)`: after the table changes it draws the smooth display master in the same 148 unit box. Or it places L6's file (C3) |
 | `scripts/phase-2/stage_a_identity_s08.py` | 53 to 73, 88, 127 to 166, 195 | The opener and Rule 08.1's and 08.2's plates: the construction and the 120 px drawing from the smooth display master; the masters row gains the two smooth masters; the sign-off on the card |
-| `scripts/phase-2/guide_build.py` | 2871 to 2875 | `LOCKMARK_24`, the shell's sign mark at 24 px: a second drawing from the smooth small master behind `@media (min-resolution: 1.5dppx)`, each `aria-hidden` as today |
+| `scripts/phase-2/guide_build.py` | 2871 to 2875 | `LOCKMARK_24`, the shell's sign mark at 24 px: a second drawing from the smooth small master, shown where the screen is not 1x (the marks' one switch), each `aria-hidden` as today |
 | `app-kit/renderers/social-post.mjs` 10 and 47, `share-image.mjs` 20, 38 and 86, `social.mjs` 28 and 38 | | `LOCK48` at 96 px becomes the smooth display master. Take `shape-rendering="crispEdges"` off the sign-off, or the circles draw with steps. `data-oa-sign-off="lockmark-48-at-96"` names the old form; `lib.mjs` line 103 is the one reader of that attribute |
 | `app-kit/renderers/slide-deck.mjs` | 47, 152, 157 | `LOCK48` at 48 px in a picture made at twice size: the smooth display master |
 | `app-kit/renderers/print-piece.mjs` | 38, 269, 432; 544, 557 | `LOCK24` at 18 pt: the smooth small master. `LOCK48P` at 36 pt: the smooth display master |
-| `app-kit/renderers/report-page.mjs` | 38, 231; 1165, 1197; 39 | `LOCK24` at 18 pt in the page head: the smooth small master. `LOCKD` on page 20's strip, in its 93.45 unit box: the smooth display master, the box unchanged. `L3P` on the cover: the new print lockup |
+| `app-kit/renderers/report-page.mjs` | 38, 231; 1165, 1197; 39 | `LOCK24` at 18 pt in the page head: the smooth small master. `LOCKD` on the closing strip (page 19 of the built brief), in its 93.45 unit box: the smooth display master, the box unchanged. `L3P` on the cover: the new print lockup |
 | `app-kit/renderers/email.mjs` | 22, 223, 224, 228, 229, 278, 279 | `LOCK24` drawn as a 48 by 48 px picture: the smooth small master, without `crispEdges` |
-| `app-kit/renderers/web-page.mjs` 15 and 186, `web-site.mjs` 29 and 662 | | `LOCK24` at 24 px in the footer: the 24 px master on a 1x screen and the smooth small master behind `@media (min-resolution: 1.5dppx)`, one shown at a time (the accessibility lead's R11 form) |
+| `app-kit/renderers/web-page.mjs` 15 and 186, `web-site.mjs` 29 and 662 | | `LOCK24` at 24 px in the footer: the 24 px master on a 1x screen and the smooth small master on every other screen, one shown at a time (the accessibility lead's R11 form) |
 | `app-kit/renderers/web-site.mjs` | 30, 827 | `LOCKD` at 96 px: the smooth display master |
 | `app-kit/renderers/substack.mjs` 25 and 49; `print-piece.mjs` 447; `scripts/phase-4/phase4_ch22_build.py` 1197 | | `L3P`: the new print lockup |
 | `scripts/phase-4/phase4_ch20_build.py` 1361 to 1363, `phase4_ch23_build.py` 2436 | | The plates that draw the kit's footers and sign-offs follow the kit |
@@ -157,7 +161,7 @@ Rule rows: Rule 03.1's Files line, Rule 03.2's Files line, Rule 03.6's Files lin
 | `L7-Section-Masthead-Explain-Candidate.svg`, `-Track-`, `-Connect-`, `-Act-` | `.../lockups/20261215_L7-Section-Masthead-Explain-Master.svg`, `-Track-`, `-Connect-`, `-Act-` |
 | A Prussian White twin of each | `.../prussian/<the same stem>-Prussian-White.svg` |
 
-- Who places them: `stage_a_identity_s03.py` builds L4, L5, L6 and L7 in `l4()`, `l5()`, `l6()` and `l7()` (lines 86 to 168). Each can place its file in place of the assembly. `report-page.mjs` builds page 20's strip from parts (line 1165 to 1197) and can stay as it is.
+- Who places them: `stage_a_identity_s03.py` builds L4, L5, L6 and L7 in `l4()`, `l5()`, `l6()` and `l7()` (lines 86 to 168). Each can place its file in place of the assembly. `report-page.mjs` builds the brief's closing strip from parts (line 1165 to 1197) and can stay as it is.
 - Hooks: the files read `currentColor`, `--amp` and, for the hairline, a new hook `--hair` whose default is Stone, the hairline's token on Newsprint, White and Charcoal. `mark_style()` needs no change for those three grounds. L6 is one ink throughout (`currentColor`), since it stands on Prussian in White, and draws no ground: place it on a Prussian strip of its own 1400 by 300 box, or place its White twin.
 - Rule 03.2: the Files line gains the seven files; the builders line "L4, L5 and L7: none has a master file yet" goes, in ED's words. L7's figures: the word's own width is 4.779 em for EXPLAIN, 3.760 for TRACK, 5.506 for CONNECT and 2.245 for ACT, where `L7_EST` estimated 5.55, 4.02, 5.86 and 2.41. The files are 1487.98, 1407.55, 1550.90 and 1280.85 units wide on 108. With the word at 13 px the longest, Connect, is 243.5 px wide, so the 250 px minimum holds.
 - L7 on a 1x screen: each file holds the display master, which Rule 03.4 gives to a wordmark 40 px tall or more. That is 552 px wide for Explain, 522 for Track, 575 for Connect and 475 for Act. Narrower than that on a 1x screen, build L7 from the 24 px or 16 px wordmark master as today. The files serve print, denser screens and those widths up.
@@ -211,24 +215,138 @@ No asset. The floor is by type style: in the title and section styles on Newspri
 - The sprite reads one file for each drawing and size in a family's folder (`guide_build.py`, the `FAMILIES` table at line 3194 and its checks to line 3390). So each replaced fit and the old Search file move out of their folder when the new one lands, to an `_archive/` beside it (`utility/_archive/` exists), and the two manifests follow: `civic-line-v6/fit-24/20261111_Civic-Line-24px-Fits-In-Use-Manifest.json` and `utility/20261110_Utility-Icons-Manifest.json`.
 - The pillar family holds sizes 16 and 24 today. `guide_build.py` lines 3299 to 3320 list the sizes it wants and fail a file it does not expect, so the family gains 48 there and in its self-test fixtures (line 4471 on), with a symbol id in the family's form, `oa-sym-cl-019-48px`. `pillar-icons/20261110_Pillar-Icons-Manifest.json` gains the eight files.
 - `scripts/phase-2/stage_b_identity_ch09.py`, `glyph()` (line 82 to 110): at exactly 48 px in the pillar row, one svg holding two uses, the fit with `oa-at-1x` and the master with `oa-at-2x`, as a 24 px symbol is written. Larger sizes and a drawing inside a tile keep the master alone.
-- `guide/shell/guide-shell.css`, beside line 140: from 2x the 48 px row's master draws with `stroke-width: 5.33` (2 px at 48 px), and a 24 px symbol's master with `stroke-width: 4.3` (0.8 px at 24 px), CL-051 Market Power excepted. Both rules select the size, so no other use of a master changes its line.
+- The line's weight from 2x, by Engineer I's contract C3 in its notes, which governs: a rule on the `<use>` cannot change a master's line, since each shape carries its own `stroke-width`. `Sprites.symbol` writes each stroke of the 41 masters as `var(--oa-icon-line, <the file's own width>)`, and the shell's one 2x rule sets `--oa-icon-line: 4.3` on a 24 px switch's master, `5.33` on a 48 px switch's, and leaves CL-051 Market Power on its own line. The rule lives in the shared line the kit's pages copy, so no other use of a master changes its line. My sheets set the two widths on the masters directly, which draws the same line.
 - Rule rows, in ED's words: Rule 09.3's 48 px row and Files line, Rule 09.1 where it names the 48 px row's drawing, Rule 10.4's "24 px, by screen" row and its line row ("the master's 0.50 to 0.63 px at 24 px" becomes 0.8 px from 2x; "1 px in each fit" stands), Rule 10.2's line row where the pillar row at 48 px is meant. Figures: the fits' line is 2 px; the master's line at 5.33 units is 2.00 px at 48 px; at 4.3 units it is 0.81 px at 24 px, 1.6 device pixels on a 2x screen. CL-032's fit goes from 162 ink pixels to 143, CL-039's from 169 to 157. Search's ring: radius 7.5 about 10.5, 10.5, so its 2 px line covers x 2 to 4 and 17 to 19; the handle starts at 16, 16.
+
+### Readers found by building, beyond the tables above
+
+- `scripts/phase-2/stage_c_identity_ch17.py`, 127 to 206: chapter 17's hinge and lever plates read `WM[24]`, `WM["display"]`, `LOCK[48]` and `LOCK["display"]` and name each part of the drawing. `lever_layer` reads a lockmark's nodes as paths in the `currentColor` group and its lever as a path that reads `--lever`, or as circles of radius 3.8 and 4.75. The smooth masters are written in the first form, so it reads them as they stand; `_split_wordmark` reads the redrawn 24 px wordmark as it stands (six subpaths left of B, eight right). Chapter 17's plates redraw with C1, C2 and C4. No owner holds this file in this chat; see Requests.
+- `work/build/chart-kit/forms/social-data-card.js`, line 14: its own copy of the 48 px lockmark as `LOCK48`, for a chart card's 96 px sign-off (Engineer I found it). A chart's card keeps the stepped sign-off until that copy follows. See Requests.
+- `work/build/guide/code/c-18-masthead.html` and `.css`, the copyable masthead: the site's phone masthead takes its two wordmark drawings from this code set, so my scratch build of the home page at 390 px drew today's 24 px master. C2 and B30 reach the phone masthead only when this code set follows. No owner holds it in this chat (Engineer I's request too).
+- In a masthead that carries the dense drawing (B30), hide it from 48em, where L3 stands. My first mock left it shown and the home link held two displayed drawings at 1440 px on a 2x screen. With the rule in, the count is 1 at every width and density, and in print. At 360 px the dense drawing stands 16 px tall.
+- At 48em and wider on a denser screen, L3's dense form is its print lockup at 48 px tall, 276.4 px wide, where the masthead master is 282 px.
+
+### For the masthead and footer rows (the editor's J10)
+
+| Place | On a 1x screen | On every other screen | In print |
+|---|---|---|---|
+| Masthead, from 48em | L3's masthead master, 282 by 48 px: the 24 px wordmark and the 48 px lockmark inside it | L3's print lockup at 48 px tall: the display wordmark and the smooth display lockmark | L3's print lockup |
+| Page header, 24 px | The 24 px master | The smooth small master | The smooth small master, from 0.25 in |
+| Footer, 24 px | The 24 px master | The smooth small master | The smooth small master |
+| Chart footer, 16 px | The 16 px master | The 16 px master | FE2-02 starts print at 0.25 in with the smooth small master; no print drawing under that size is proposed |
+| Sign-off on a social card, 96 px | The smooth display master | The smooth display master | |
+| Sign-off on a cover or poster, 48 px | The 48 px master | The smooth display master | The smooth display master, 0.50 in |
+
+## Words for ED
+
+Figures and a draft for the rows that wait on me. The words are yours.
+
+| Where it goes | The words, or the figures for them |
+|---|---|
+| J17, Rule 03.2's Files line | The seven files, by the names in "Contracts", C3: `20261215_L4-Monogram-And-Tagline-Master.svg`, `20261215_L5-Wordmark-And-Tagline-Master.svg`, `20261215_L6-Editorial-Signature-Master.svg` and `20261215_L7-Section-Masthead-Explain-Master.svg`, `-Track-`, `-Connect-`, `-Act-`, each in `work/build/assets/identity/lockups/` |
+| J17, L7's limit on a 1x screen, a draft | "Each L7 file holds the display master. On a 1x screen, place it where the wordmark stands 40 px tall or more, which is 575 px wide for the longest, Connect. Narrower than that on a 1x screen, build L7 from the 24 px or 16 px wordmark master (Rule 03.4)." The widths by word: Explain 552 px, Track 522, Connect 575, Act 475 |
+| J10, Rule 08.2's rows | The table "For the masthead and footer rows" under "Contracts" |
+| J13, Rule 03.1's Width row | No figure moves: 9.78, 10.05 and 10.86 stand |
+| J14 and J15, the wordmark by screen | See my Status line of 22:27 UTC. At 16 px tall the display master is marginal on screens of 1.25 and 1.5; the main session rules |
+| Rule 08.1, the why | "At 48 px the display master covers 15 percent of its field with ink" describes the retiring drawing. The smooth display master's nodes are 7 of 48 units and its links 1 |
+| The board's words | Every word on the board is in `work/build/scripts/apply/apply3_identity_manifest.py`; change a word there and run it, then the board's builder |
 
 ## Requests
 
-None yet.
+1. **Main session: the wordmark at 16 px tall between 1x and 2x.** My Status line of 22:27 UTC. I recommend the display master from 2x at 16 px tall, or your word that the seam between C and T is accepted. The board's B30 card shows it either way.
+2. **Main session: does the lockmark take the same switch?** I took your ruling of 22:25 UTC to cover every mark, so the board and the landing list give the smooth lockmarks to every screen that is not 1x. At 1.25 the smooth small master's links are 1.25 device pixels at 24 px. I did not capture the lockmark at 1.25 or 1.5.
+3. **Main session: T1's proposed heading.** Your message gave "Who sets the hours?" and the editor's J31, written later, gives "Who wrote the contract?", because the mock page is about a trash contract. The board asks with the editor's words. Change the manifest's T1 row if you rule the other way.
+4. **Main session and Engineer P: the poster's two pictures.** The board holds their slot. Save them as `work/boards/apply-3/img/20261215_T9-Rule-25-7-Poster-Photograph-Form-Today.webp` and `...-Built.webp`, lossless. A capture at two device pixels to the CSS pixel also needs `"device_scale": 2` under its file name in `work/boards/apply-3/identity-shots.json`. Then run the board's builder.
+5. **Main session: the accessibility lead's R14 and the explicit-color editions.** R14 says no candidate holds a hard-coded hex fill. Every master candidate draws its ink in `currentColor` and its red through `--amp` or `--lever`, with today's hex as the hook's fallback, as today's masters do. Three kinds of file keep explicit colors because the files they replace do, and the build places them by rule: the Prussian White twins (`#FFFFFF`, found by `_prussian_file`), S1's Charcoal editions (`#121212` and `#E63946`), and the icon fits (`#121212`, which `Sprites.symbol` turns to `currentColor`). Say if any should change form.
+6. **Main session: files with no writer in this chat that a yes reaches.** `scripts/phase-2/stage_c_identity_ch17.py` and chapter 17's plates (C1, C2, C4); `chart-kit/forms/social-data-card.js`, its own copy of the 48 px lockmark (C1); `guide/code/c-18-masthead.*`, the copyable masthead (C2, B30); `scripts/phase-2/stage_a_identity_s1.py`, which writes `Identity-Minimum-Sizes.json`; `scripts/phase-2/p2_marks.py`, the hinge diagram's first generator, which still says IMPACT.
+7. **Main session, for Dustin if you agree: Rule 04.3's failure plate under C6.** `s-04-3-failure` draws an Act card whose H3 hinge headline has a red B, to teach one red mark to a view. Under C6's floor an H3 B on Newsprint is never red. The plate needs a headline in the section style, or a new fault. No answer names it.
+8. **Main session: C in the two small wordmarks.** C's stroke is 3.67 px wide at 16 px and 5.33 px at 24 px, so its inner edge falls between pixels. FE2-04 does not name C and I did not redraw it. Its register row is under "Not made".
+9. **The editor:** the board's words wait for your read. Each is in the manifest script named above.
+10. **The creative director:** the board is ready for your look. The proposed files are in `work/boards/apply-3/candidate-masters/`, and each card's "Where this leaves the finding's measure" lists what I changed.
 
 ## Routine calls
 
+- D5-xxx | Each candidate that replaces a master lands under a new dated name, and today's file stays as the record | DR-181's form; the brief gives stage 2 "the masters' new file names"
+- D5-xxx | A candidate that carries two decisions is drawn with both, and each script takes `--without-c4` or `--without-c1` | L3's print lockup, the hinge diagram and the lockup files each hold more than one change
+- D5-xxx | C4 lands in the nine masters in use and their eight twins; records and the condensed proposals keep the old edge | A record is the drawing as it was approved; the finding names the masters that carry "the same path"
+- D5-xxx | C4's change is made in each file's own text at the two curves alone | So no other character of a path moves, and a diff shows one run
+- D5-xxx | The smooth lockmarks draw each node and the lever as one outline of two arcs, in the 24 px and 48 px masters' form | Chapter 17's reader of the lockmark reads that form, and the brief asks for "the outline forms the kit reads"
+- D5-xxx | In L6 and in L3's print lockup the smooth lockmark keeps today's box | The box is the lockup's own proportion; the ink grows inside it, as it does in the masthead's pixel lockup
+- D5-xxx | Both A's of each small wordmark are one symmetric drawing with feet and apex on whole pixels | The finding asks for one drawing to a repeated letter and whole-pixel edges; today's two A's lean in different directions by a quarter pixel
+- D5-xxx | The 16 px A's counter is 3 px wide at its foot with its top at y 4.5, and the 24 px A's keeps today's size, both centered | A counter on the letter's axis needs two clear columns to read at 1x
+- D5-xxx | In the 24 px wordmark the bars stand at 40 to 59 and 150 to 169, I at 171 to 176 and N at 203 to 221, as the first sketch had them, and the first A at 21 | Tried one pixel either way by eye; these keep T to H and T to I at 2 px and the channel from A to T as today
+- D5-xxx | N's diagonal keeps today's weight across, 3.09 px and 5.17 px, and is symmetric about the letter's center | The stems moved; the diagonal's color should not
+- D5-xxx | C keeps today's curves and place in both small masters | The finding names O, T and H; moving C off x 88 or 128 would blur its left edge
+- D5-xxx | S1's small masters and L3's masthead master are cut again from the new wordmarks by today's own offsets | Line two moves left by 73 px and 106 px and down by 17 px and 26 px, as today's files do
+- D5-xxx | The lockup files hold the tagline as outlines in the file's own units, and the lockmark as a nested drawing | The tagline is the finding's "as outlines"; L3's print master already nests the lockmark
+- D5-xxx | The hairline in L4 and L7 reads a new hook, `--hair`, Stone by default | The hairline's token is Stone on Charcoal, where `--line` is Newsprint
+- D5-xxx | L6's file is one ink, `currentColor`, and draws no ground | L6 stands on Prussian in White alone, and a file with no ground follows forced colors
+- D5-xxx | L7's word is kerned by the font's own pair values, read from its GPOS table | The plate sets live type; the outlined words match the live words within 0.02 units
+- D5-xxx | IMPROVE is outlined from the guide's variable Inter at weight 600, joined with skia-pathops | The static file the first generator read is not here; the method redraws the master's two labels within 0.01 units
+- D5-xxx | The four 48 px fits are drawn from primitives set on whole pixels, sampled at 64 points to the pixel and cut at half coverage, with single pixels set by eye and listed in the script | A script a later chat can rerun, and each patch has its reason beside it
+- D5-xxx | Act's knuckles stand 3 px apart and its finger's edges 4 px | Whole-pixel gaps; the hand is 1 px narrower at the right and Act's ink is 23 by 31 px, where today's is 24 by 32
+- D5-xxx | Each fit is written in the 16 and 24 px fits' own file form, ink `#121212`, with the master's accent parts in `data-part="accent"` | `Sprites.symbol` reads that form and turns the ink to `currentColor`
+- D5-xxx | Each block of a proof sheet is cut from one unscrolled picture of its page | A scrolled element capture drew one file differently at two places
+- D5-xxx | C4's count of changed pixels comes from pages that hold one drawing at one place | The same file drawn at two places on one page differed in about 1,000 pixels; drawn twice at one place it differed in 0
+- D5-xxx | A 2x capture stands on the board at half its pixels, and a hard-pixel picture at its own | True size on a dense screen; the check counts a picture drawn larger than its size
+- D5-xxx | Today's plates on the board are drawn by the identity generator as it stood at the starting commit, in a scratch copy with today's masters | Ten of the thirteen specimens are byte for byte the tree's; `s-03-opener` and `s-12-watermark-correct` differ because stage 1 has since moved them, and `s-04-1-correct` by a re-encoded picture (D4-222)
+- D5-xxx | The phone masthead's proposed pictures swap the drawings in the built page | The phone masthead's markup is chapter 18's code set, which no build of mine regenerates
+- D5-xxx | The board asks T1 in the editor's words, "Who wrote the contract?" | The editor owns the words; the difference from the main session's line is under Requests
+- D5-xxx | The brief's "page 20 strip" is shown from page 19 | The built brief draws L6 on page 19; page 20 is the back cover
+
 ## Measures
 
-No file under `work/build/guide/` is written by me in stage 1.
+No file under `work/build/guide/` or `work/build/` outside `scripts/apply/` is written by me in stage 1, so `measure.sh` has nothing of mine to weigh. The board is 152,851 bytes and its `img/` folder holds 232 lossless WebP pictures of mine, 3.7 MB with the data lead's six.
+
+For stage 2's estimate, each file as it would land (the proposal sentence out of its title), in bytes, beside the file it replaces: the smooth display lockmark 1331 and the smooth small 1322 (today's Outline masters are 1,303 and 1,136, and the fifth edition's display drawing 1,336); the 16 px wordmark 3266 (today 3112) and the 24 px wordmark 3366 (today 3195); ampersand B's display master 1038 (today 935); the hinge diagram's display master 11908 (today 11110), since IMPROVE has seven letters; the four 48 px fits from 1823 to 2363 bytes each in the Black edition. The lockup files of C3 run from about 5,300 to 22,000 bytes. Each figure counts the file's title, which a page leaves out when it sets a master inline. The lockup files are assets beside the guide and enter no page unless a plate places them.
+
+## Moved exports
+
+None. I built no export in the repository. In scratch, with the candidates placed, the kit built A06, A29, A33, A38 and A44 with 0 faults. Against the starting commit's exports the changed regions were: the X card's foot (265, 1077 to 1014, 1284: the wordmark's B and the sign-off); the email's masthead picture (the wordmark) and footer lockmark; the home page at 1440 px (the masthead's lockup, and the footer's lockmark, which that scratch state drew smooth on a 1x capture and which stage 2 keeps as today); the two end frames (a strip of 40 by 4 px at B's inner edge); and in the brief the cover's lockup, the eight right-hand running heads, page 19's closing strip and page 20's B. Nine of the brief's twenty proofs were the same pixels.
 
 ## Not made
 
 | Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
 |---|---|---|---|---|---|---|
+| A3-IDN-1 | IDN, drawing C2 | The 16 px and 24 px wordmark masters, the letter C | C's stroke is 3.67 px at 16 px and 5.33 px at 24 px, so its inner edge falls between pixels and draws a gray column at 1x | Redraw C's counter so its stroke is 3 px or 4 px at 16 and 5 px at 24, and show it beside today's | FE2-04 names O, T and H, and no answer names C | Open |
+| A3-IDN-2 | IDN, drawing C2 | The 16 px wordmark master, C to T | The gap is 2.33 px, where today's is 1.60, the loosest joint in ACTION | A 12 px N and T one pixel left would close it (T at 103 to 114, I at 117, O at 123, N at 139 to 151); it moves four letters by up to 1.9 px | The finding's own figures put T at 104 to 115, and Dustin saw that sketch | Open |
+| A3-IDN-3 | IDN, C4's survey | The condensed wordmark set and the narrow ampersand B (`wordmark-condensed/`, `Amp-B-Narrow-*`, the condensed lockups and hinge diagrams) | They carry the same two curves, and the condensed hinge diagrams say IMPACT | Leave them, or retire the files | A Gate 2 proposal that is not in use; no answer names it | Open |
+| A3-IDN-4 | IDN, building C6 | `s-04-3-failure` | Its H3 headline has a red B, which C6's floor forbids on Newsprint | A section-style headline, or a new fault for the plate | No answer names the plate; under Requests | Open |
+| A3-IDN-5 | IDN, B35 | Chapter 09's plates with the fits in the sprite | Not built: the sprite's pillar family takes 16 and 24 px alone today | Engineer I's contracts C2 and C3 give the steps | Stage 2's work, after the answer | Open |
+| A3-IDN-6 | IDN, B30 | The wordmark's display master at 16 px tall on screens of 1.25 and 1.5 | C to T is under one device pixel | The display master from 2x at 16 px tall | The main session rules; under Requests | Open |
 
 ## Tested
 
+- Each candidate's figures by script, from its own outline. `candidate-masters/measures/`: `20261215_C1-Measures.json` to `C5`, `B35`, `Proof-Measures` and `Places-Measures`.
+- C4: each of the 13 files the script writes differs from its master in the one run of path text and in its title, by a character comparison.
+- C2: 20 of 20 stem and bar edges on whole pixels in each master (0 of 20 today); the twins by their outlines.
+- C5: the outlining method against the master's two labels, 0.01 units and 0.05 percent of area.
+- C3: L7's outlined words against the live words in Chromium.
+- B35: CL-032 goes from 162 to 143 ink pixels and CL-039 from 169 to 157, the finding's figures; each 48 px fit's ink box, count and ground regions.
+- The proof sheets in Chromium at 1x and 2x on Newsprint and Charcoal, 157 pictures, and the wordmark sheet at 1.25, 1.5 and 2.
+- Pixel measures on those captures, listed on each of the board's cards.
+- The browser's own noise for C4's count: the original drawn twice at one place, 0 pixels.
+- Forced colors on 26 candidates, light and dark: no pixel off the line from the ground to the text color, none red, 21 to 1.
+- The landing tool in scratch mode on a scratch copy: 90 files written; and its check that the map and the folder agree, 58 and 58.
+- The identity generator in two scratch copies, one with today's masters and one with the candidates: 73 specimens each.
+- The kit's build of A06, A29, A33, A38 and A44 in scratch with the candidates: 0 faults each.
+- The home link's displayed drawings with a dense drawing added, at 390 and 360 px on 1x and 2x, at 1440 px on 2x, and in print: 1 each.
+- The board: its text check with no fault, and its browser check at 1440, 390 and 360 px in both themes: axe 0, no sideways scroll, 13 links and none broken, 145 pictures all loaded and none drawn larger than its size.
+- `git status` on `work/build/assets/`: no change.
+- By eye: every sheet's captures as I made them, the four fits enlarged, the 41 symbols at 2x enlarged twice, and the board's first screen and first card.
+
 ## Not tested
+
+- Nothing was printed and no press file was opened.
+- Safari, Firefox, a real phone.
+- The lockmark at 1.25 and 1.5 device pixels to the CSS pixel.
+- The guide's whole page with a candidate in it, and the guide's own check on any candidate.
+- Chapter 09's plates and the sprite with the 48 px fits; the line through `--oa-icon-line`, which Engineer I tried in scratch and I did not.
+- The opener's phone form for C6 at 390 px; the kit's cards with the floor.
+- The light contrast theme on a candidate in a web page (R14's second proof).
+- A screen reader on the masthead; my count is of displayed named images.
+- Rule 08.2's feed test in the guide's own form (`promotion_c_identity.py feed`).
+- The studio's likeness test on the four fits, and the fits beside their 24 px versions.
+- The board's pictures on its page by eye beyond the first card: my look at the built page was taken before its lazy pictures loaded, so I rely on the browser check for the rest.
+- The landing tool's `--mode land`. It was read and never run.
+- Two slips in the room's rule 8: the generator run named in Status, and twice the gate was read in one call with a command that opened no browser.

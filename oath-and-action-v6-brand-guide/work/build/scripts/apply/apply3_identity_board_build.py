@@ -90,7 +90,11 @@ def figure(fig):
     info = S.get(f) or {}
     scale = info.get('device_scale', 1)
     hard = 'Hard-Pixels' in f or 'Eight-Times' in f or '24-Times' in f
-    if scale == 2 and not hard:
+    if info.get('reduce'):
+        w, h = round(pw / info['reduce']), round(ph / info['reduce'])
+        bit = f'Reduced here to half its size. Press it to see it at its own pixels, {n(pw)} px wide.'
+        cls = ''
+    elif scale == 2 and not hard:
         w, h = round(pw / 2), round(ph / 2)
         bit = f'A capture at two device pixels to the CSS pixel, shown at true size, {n(w)} px wide. Press it to see its own pixels, {n(pw)} px wide.'
         cls = ''
@@ -126,7 +130,7 @@ def view(v):
             with Image.open(p) as im:
                 sc = (S.get(x['file']) or {}).get('device_scale', 1)
                 hard = any(k in x['file'] for k in ('Hard-Pixels', 'Eight-Times', '24-Times'))
-                widths.append(im.size[0] // (2 if (sc == 2 and not hard) else 1))
+                widths.append(im.size[0] // (2 if ((sc == 2 and not hard) or (S.get(x['file']) or {}).get('reduce')) else 1))
     stacked = v.get('stack') or (widths and sum(widths) + 32 * (len(widths) - 1) > COLW)
     return head + f'<div class="cmp{" col" if stacked else ""}">' + ''.join(figure(x) for x in figs) + '</div>'
 

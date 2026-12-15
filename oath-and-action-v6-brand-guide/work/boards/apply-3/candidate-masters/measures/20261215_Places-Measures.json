@@ -164,6 +164,15 @@
    1053
   ]
  },
+ "B30 avatar tile": {
+  "export": "20261128_Avatar-Ampersand-B-Charcoal-Tile-1080x1080.png",
+  "box_of_changed_pixels": [
+   255,
+   205,
+   825,
+   853
+  ]
+ },
  "R11, the home link's drawings": {
   "home-1440-b30-2x": {
    "named_drawings_in_the_home_link": 4,

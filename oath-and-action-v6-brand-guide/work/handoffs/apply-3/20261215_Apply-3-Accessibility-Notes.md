@@ -12,6 +12,7 @@ The text I quote: W3C, WCAG 2.2 (https://www.w3.org/TR/WCAG22/) and its Understa
 - R1 to R3, the three that block others (EV's footer heads, EV and ED's script, EI's reset), written and measured, 21:11 UTC.
 - R4 to R14 written: the reader's strip (EP), print (EP and ED), identity (IDN, EI, EV), 21:11 UTC.
 - Rulings done for this turn. I wait for the main session to resume me for the check of the built work. Two questions for the main session are under "Requests", 21:11 UTC.
+- Second turn, the check of stage 1 as built, started 22:46 UTC, on `S/look1/guide.html` (the strict build of 22:45 UTC) and the exports in `work/build/exports/phase-4/`. "The check, stage 1" lands under its own heading after "Rulings".
 
 ## Rulings
 
