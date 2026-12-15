@@ -74,6 +74,7 @@ const STANDS = [];
 const NOTES = [];
 const TABLE = { html: '' };   // layout faults a provisional build reports and places (content file "provisional": true)
 const ONE_LINE = [];   // chat 15c (CR-S14): blocks that must set on one line, read in the slide as drawn: { view, sel, what }
+let ASK = null;        // Apply 3 (L5): the ask slide's words and place in the deck, for the build's second drawing of it
 const MAX_LINES = [];  // Apply 3 (B28): blocks that may set so many lines and no more, read the same way: { view, sel, max, what }
 function wd(o, key, where) {
   const v = key.split('.').reduce((x, k) => (x == null ? x : x[k]), o);
@@ -192,7 +193,12 @@ function section(s, deck, where) {
 // lines at most, its Illustrative label the 36 px chip glued to the word it labels; under the card one line in Caption on
 // 984; the footer. The day and the date lines read once, as the full date (one picture named by it, as the report's page 16
 // tags its own); the step is the slide's title. The card, the band and its rule are drawing
-function ask(s, deck, where) {
+// The fix turn (the design director's L5 and L6): where the step takes two lines, every block inside the card sits 48 px
+// lower (the day on 552, the date lines on 456 and 552, the step on 696 and 792), so the card's words stand centred in it;
+// with three lines Spec 12's places stand. The slide is drawn for three lines first, the build counts the step's lines in
+// the browser and draws it again where it counts two. The line under the card is body text, 48 on 72, one line
+function ask(s, deck, where, lines = 3) {
+  const dy = lines === 2 ? 48 : 0;
   let h = head(s, deck, where, 'kicker');
   deck.push({ kind: 'rect', x: 120, y: 216, w: 1680, h: 696, line: 'ink', line_w: 2, key: 'card' },
     { kind: 'rect', x: 122, y: 218, w: 1676, h: 22, fill: 'red', key: 'band' }, { kind: 'rect', x: 122, y: 240, w: 1676, h: 2, fill: 'ink', key: 'band-rule' });
@@ -201,11 +207,11 @@ function ask(s, deck, where) {
   const day = plain(wd(s, 'day', where)), my = String(dl[1] || '').match(/^(\S+)\s+(\d{4})$/);
   const full = s.date || (my ? `${dl[0]}, ${my[1]} ${day}, ${my[2]}` : `${dl.join(' ')} ${day}`);
   h += `<div class="sd-grp" role="img" aria-label="${esc(full)}" data-part="date-block">`
-    + T(deck, 'figure', 168 - 4.5, 504, 400, day, { role: 'day', attrs: 'aria-hidden="true" data-part="day"' })
-    + T(deck, 'title', 576, 408, 1176, dl, { tag: 'p', lines: true, role: 'date', attrs: 'aria-hidden="true" data-part="date"' }) + `</div>`;
-  h += T(deck, 'title', 168, 648, 1584, wd(s, 'step', where), { tag: 'h1', role: 'title', attrs: 'data-part="step"' });
+    + T(deck, 'figure', 168 - 4.5, 504 + dy, 400, day, { role: 'day', attrs: 'aria-hidden="true" data-part="day"' })
+    + T(deck, 'title', 576, 408 + dy, 1176, dl, { tag: 'p', lines: true, role: 'date', attrs: 'aria-hidden="true" data-part="date"' }) + `</div>`;
+  h += T(deck, 'title', 168, 648 + dy, 1584, wd(s, 'step', where), { tag: 'h1', role: 'title', attrs: 'data-part="step"' });
   MAX_LINES.push({ view: 'ask', sel: '[data-part="step"]', max: 3, what: 'the step' }, { view: 'ask', sel: '[data-part="date"]', max: 2, what: 'the date lines' });
-  h += T(deck, 'caption', 120, 984, SPAN(12), wd(s, 'foot_line', where), { role: 'body', attrs: 'data-part="foot-line"' });
+  h += T(deck, 'body', 120, 984, SPAN(12), wd(s, 'foot_line', where), { role: 'body', attrs: 'data-part="foot-line"' });
   ONE_LINE.push({ view: 'ask', sel: '[data-part="foot-line"]', what: 'the line under the card' });
   h += T(deck, 'footer', 1800 - SPAN(4), 1032, SPAN(4), wd(s, 'foot', where), { role: 'footer', align: 'right' });
   return { html: h, ground: 'newsprint' };
@@ -270,6 +276,7 @@ export async function render(spec) {
   NOTES.length = 0;
   ONE_LINE.length = 0;
   MAX_LINES.length = 0;
+  ASK = null;
   TABLE.html = '';
   OWN = /^A9\d$/.test(String(spec.id)) && spec.words ? { spec, dir: spec.__dir || process.cwd() } : null;
   let all = {};
@@ -301,6 +308,7 @@ export async function render(spec) {
       const cid = String(spec.chart || 's04').toLowerCase(), own_sp = OWN ? path.join(OWN.dir, `${cid}.json`) : null;
       TABLE.html = own_sp && fs.existsSync(own_sp) ? await own_table(own_sp, OWN.dir) : await kit_table(cid);
     }
+    if (kind === 'ask') ASK = { s, where, i, key, id: spec.id };
     decks.push({ key, ground: out.ground, title: plain(Array.isArray(s.title) ? s.title.join(' ') : s.title || `⟦${where}.title⟧`), notes: (s.speaker_notes || []).map(plain), shapes: deck, name: s.name || key });
     // 15c-GC-2 (chat 15d): Rule 25.5's plate sets the cover and the content slide two to a row, about 122 px each at a 360 px
     // window, so their overlay keys are sized to that width (min_draw); a data slide drawn alone keeps ROW_MIN
@@ -311,13 +319,42 @@ export async function render(spec) {
       layers: [{ x: 120, y: 96, w: 1680, h: 888, label: ((s.legends || {})[key] || [])[0] || (STANDS.push(`⟦${where}.legends.${key}.0⟧`), `⟦${where}.legends.${key}.0⟧`) }] });
   }
   return { id: spec.id, type, css: css(), kit_css, place_kit_css: false, views, faults, html, decks, W: Wd, stands: [...new Set(STANDS)],
-    one_line: [...ONE_LINE, ...MAX_LINES],
+    one_line: [...ONE_LINE, ...MAX_LINES], ask: ASK,
     words_records: OWN ? [] : [{ generator: GEN25, id: spec.id }], words_from: OWN ? `${spec.id}'s content file` : GEN25, plate: { head: spec.plate_head, line: spec.plate_line }, switch_words: Wd.switch || (Wd.deck && Wd.deck.switch) || (STANDS.push(`⟦${spec.id}.switch⟧`), `⟦${spec.id}.switch⟧`) };
 }
 
 // ------------------------------------------------------------------------------------------------- build
 export async function build(args) {
   const { r, spec, o, browser, dir, manifest, stem, facts, tokens } = args;
+  // L5 (Apply 3, the fix turn): the ask slide's step is counted as the browser sets it, with the slide's own faces, before
+  // any view is captured; at two lines the slide is drawn again with its card's blocks 48 px lower, and the step is then held
+  // to the count the drawing took
+  if (r.ask) {
+    const mf = path.join(dir, 'measure-ask.html');
+    fs.writeFileSync(mf, `<!doctype html><html lang="en-US"><head><meta charset="utf-8"><style>${args.fonts || ''}</style><style>${tokens}</style><style>${r.kit_css}</style><style>html,body{margin:0;padding:0}${r.css}</style></head><body>${r.html[r.ask.key]}</body></html>`);
+    const mp = await browser.newPage({ viewport: { width: W, height: H } });
+    await mp.goto('file://' + mf, { waitUntil: 'load' });
+    await mp.evaluate(() => document.fonts.ready);
+    const n = await mp.evaluate(() => {
+      const el = document.querySelector('[data-part="step"]'), tops = [], tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      for (let t = tw.nextNode(); t; t = tw.nextNode()) {
+        if (t.parentElement.closest('.sd-chip')) continue;
+        for (let i = 0; i < t.length; i++) { if (!t.data[i].trim()) continue; const rr = document.createRange(); rr.setStart(t, i); rr.setEnd(t, i + 1); const b = rr.getBoundingClientRect(); if (b.width && !tops.some((q) => Math.abs(q - b.top) < 4)) tops.push(b.top); }
+      }
+      return tops.length;
+    });
+    await mp.close();
+    if (n === 2) {
+      const deck = [], keep = [ONE_LINE.length, MAX_LINES.length];
+      const again = ask(r.ask.s, deck, r.ask.where, 2);
+      ONE_LINE.length = keep[0]; MAX_LINES.length = keep[1];
+      r.html[r.ask.key] = `<div class="sd" data-oa-application="${esc(r.ask.id)}" data-oa-view="${r.ask.key}">${again.html}</div>`;
+      r.views[r.ask.i].html = r.html[r.ask.key];
+      r.decks[r.ask.i].shapes = deck;
+    }
+    r.one_line.push({ view: r.ask.key, sel: '[data-part="step"]', max: n === 2 ? 2 : 3, exact: n === 2 ? 2 : null, what: 'the step, as the card was drawn for it' });
+    console.log(`  ${spec.id} ask: the step sets ${n} line(s); the card's blocks ${n === 2 ? 'sit 48 px lower (L5)' : 'keep Spec 12\u2019s places'}`);
+  }
   const out = await build_views(args);
   const faults = [...out.faults];
   // DR-416 (chat 15b): a second dark panel or red past 5 percent fails the piece; its Newsprint share is reported only
@@ -355,6 +392,7 @@ export async function build(args) {
     await p.close();
     facts[`one_line_${c.view}_${c.what}`] = got;
     if (!got) faults.push(`${c.view}: ${c.what} is missing`);
+    else if (c.exact && got.lines !== c.exact) faults.push(`${c.view}: ${c.what} sets ${got.lines} lines, not the ${c.exact} it was drawn for (L5)`);
     else if (c.max && got.lines > c.max) faults.push(`${c.view}: ${c.what} sets ${got.lines} lines, over ${c.max} (B28)`);
     else if (c.max) console.log(`  ${spec.id} ${c.view}: ${c.what} in ${got.lines} line(s) of ${c.max} at most, its words ending at ${got.right} px (the live area to 1800)`);
     else if (got.lines > 1) faults.push(`${c.view}: ${c.what} sets ${got.lines} lines, not one (CR-S14)`);

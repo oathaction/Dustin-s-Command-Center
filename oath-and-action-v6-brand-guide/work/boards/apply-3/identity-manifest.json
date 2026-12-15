@@ -1,7 +1,7 @@
 {
  "title": "The locked identity, each original beside its proposal",
  "intro": "On December 10 you approved six refinements of the locked identity, C1 to C6, and the icons at their sizes, B35, each original staying in force until its drawing was built and shown to you. This board shows each drawing beside the one it would replace, at actual sizes, and built in a real place. Nothing has landed. Every proposal here is a candidate file, and the guide, the kit and the assets hold today’s masters.",
- "decide_lede": "Nine things in the locked identity need your word by name: C1 to C6, a second question that came out of C6, the four new pixel fits of B35, and one choice between two forms, on the wordmark at 16 px tall (B30). Three smaller things follow them, each a place your answers did not name. Each ask is one sentence, with what a yes lands. One reply line at the end of this panel answers them all.",
+ "decide_lede": "Nine things in the locked identity need your word by name: C1 to C6, a second question that came out of C6, the four new pixel fits of B35, and one choice between two forms, on the wordmark at 16 px tall (B30). Three smaller things follow them, each a place your answers did not name. Each ask is one sentence, with what a yes lands. One reply line at the end of this panel answers them all. Our creative director looked at each drawing at its own pixels and would sign each as built.",
  "asks": [
   {
    "id": "C1",
@@ -114,12 +114,12 @@
    {
     "id": "T5",
     "title": "Two rows give the masters’ ranges with no word on the screen",
-    "ask": "Rules 03.4 and 04.1 now say the pixel masters serve a 1x screen and the display master serves denser screens and print. Rule 04.3’s “Master” row and Rule 04.6’s “Size” row give ranges with no word on the screen. Each takes the words below: yes or no?",
+    "ask": "Rules 03.4 and 04.1 now say the pixel masters serve a 1x screen and the display master serves denser screens and print. Rule 04.3’s “Master” row and Rule 04.6’s “Size” row give ranges with no word on the screen. Each takes the words below: yes or no? Rule 04.3’s row gives the 1x sizes and leaves every other screen to Rule 04.1, so it reads true whichever form of the 16 px choice you take.",
     "rows": [
      [
       "Rule 04.3, row “Master”",
       "16 px master for capitals 16 to 23 px tall, 24 px master from 24 to 47 px, display master from 48 px",
-      "On a 1x screen, the 16 px master for capitals 16 to 23 px tall, the 24 px master from 24 to 47 px and the display master from 48 px; on a denser screen and in print, the display master at every size (Rule 04.1)"
+      "On a 1x screen, the 16 px master for capitals 16 to 23 px tall, the 24 px master from 24 to 47 px and the display master from 48 px; on every other screen and in print, the master Rule 04.1 sets"
      ],
      [
       "Rule 04.6, row “Size”, a clause at its end",
@@ -637,7 +637,7 @@
    ],
    "follows": [
     "Twelve files land as new names beside today’s.",
-    "The guide’s masthead, the site and the email draw the new masters. Chapters 05 and 06 keep today’s 16 px drawing in their plates until stage 3, when their chain next runs."
+    "The guide’s masthead and the site’s draw the new masters on a 1x screen. Chapters 05 and 06 keep today’s 16 px drawing in their plates until stage 3, when their chain next runs."
    ],
    "departs": [
     "FE2-04 names no figure for A, and the first sketch made the second A a copy of the first. The board draws both A’s as one symmetric drawing on whole pixels. No point moves more than a quarter pixel at 16 px or 0.6 px at 24 px from today’s first A.",
@@ -1189,8 +1189,8 @@
    ],
    "follows": [
     "Rule 04.3’s keyline row and plate, the opener’s phone form, and each plate that draws an H3 hinge headline on Newsprint.",
-    "The kit’s cards take the floor: a headline in a style under the section style on a Newsprint card draws B in the headline’s ink.",
-    "One plate needs a new drawing. Rule 04.3’s failure plate teaches one red mark to a view with an H3 headline whose B is red; under the floor that B is never red, so the plate needs a larger headline or a new fault."
+    "Rule 04.3’s failure plate, which teaches one red mark to a view, sets its headline in the section style, where B is still red, so it still teaches its one fault.",
+    "No card in the kit changes. Each card that sets a hinge headline sets it at 80 px or 110 px in the title style. A later card that sets one under the section style on Newsprint draws B in the headline’s ink."
    ],
    "departs": [
     "FE2-06 set the floor at a height, B 32 px or taller. You approved it by type style, which a producer can follow without measuring."
@@ -1644,11 +1644,12 @@
     "id": "B30c",
     "title": "B30: ampersand B raised 2 percent on the avatar tile",
     "text": [
-     "B’s ink sits low in its box, so the tile raises it 2 percent of its side, 22 px on the 1,080 px tile. Our engineer built it in this stage."
+     "B’s weight sits low, since its lower bowl is the larger, so the tile raises it 2 percent of its side, 22 px on the 1,080 px tile. Our engineer built it in this stage."
     ],
     "views": [
      {
-      "label": "The avatar tile, 1,080 px, reduced to half",
+      "label": "The avatar tile, 1,080 px, at its own pixels",
+      "stack": true,
       "figs": [
        {
         "file": "20261215_B30-Avatar-Tile-1080-Today.webp",
@@ -1697,27 +1698,32 @@
   ]
  },
  "tested": [
-  "Each candidate’s figures, by script, from its own outline: `work/boards/apply-3/candidate-masters/measures/`.",
-  "Each proof sheet captured in Chromium at one and at two device pixels to the CSS pixel, on Newsprint and Charcoal, each block cut from one unscrolled picture of its page.",
+  "Each candidate’s figures, by script, from its own outline: `work/boards/apply-3/candidate-masters/measures/`. All 58 candidates carry the proposal sentence in a title, a description or a comment.",
+  "Each proof sheet captured in Chromium at one and at two device pixels to the CSS pixel, on Newsprint and Charcoal, each block cut from one unscrolled picture of its page. The wordmark at 16, 20 and 24 px tall and the lockmark at 24 and 48 px were also captured at 1.25 and 1.5.",
   "Pixel counts on those captures: links in device pixels, full-color shares, ink boxes, B’s red and Charcoal pixels at 26 px, and the pixels C4 moves, with the original drawn twice as the measure of the browser’s own noise, which was 0.",
   "The twin letters of the two small wordmarks, from their outlines.",
-  "The kit’s own build of the X card, the email, the home page, the video frames and Research brief 01 in a scratch copy with the candidates placed: 0 faults in each, the card’s feed test among them.",
+  "The kit’s own build of the X card, the email, the home page, the video frames and Research brief 01 in a scratch copy with the candidates placed: 0 faults in each, the card’s feed check among them.",
   "The guide’s own identity generator in a scratch copy with the candidates placed: 73 specimens built, and its reader of the lockmark’s parts for chapter 17 read the smooth master.",
   "The method that outlines IMPROVE, against the two labels in today’s master.",
   "Forced colors on a sheet of 26 candidates, light and dark.",
   "The home link’s drawings in the built page with a third, dense drawing added: one displayed at each width, each density and in print.",
-  "A look by eye at every picture on this board."
+  "A look by eye at every capture as it was made, enlarged where it was small.",
+  "A look at every card of this page as built, at 1440 and at 390 px, on whole-page pictures reduced to a third and to a half. At that reduction I read each card’s order, that every picture drew, that pairs stand side by side at 1440 px and that wide pictures scroll in their boxes at 390 px. I did not read single pixels on those pictures. Two pictures changed after that look, the Red-Black enlargement and the avatar tile at its own pixels; I looked at the first as a file and measured both on the page.",
+  "On the final page, by script: no picture is drawn at any size but its own at 1440 or at 390 px; 3 pictures stand in a scrolling box at 1440 px, the forced-color sheets, and 151 at 390 px; the page does not scroll sideways at either width."
  ],
  "not_tested": [
   "Nothing was printed, and no press file was opened. Print sizes are drawn on screen at 96 px to the inch.",
   "Safari, Firefox and a real phone. Every capture is Chromium’s.",
-  "The guide’s whole page with the candidates in it. The plates here come from the identity generator’s own preview, and chapters 05, 06, 09, 16, 17, 20 to 25 were not rebuilt with the candidates.",
+  "The wordmark between 1x and 2x at any size but 16, 20 and 24 px tall, and at any density but 1.25, 1.5 and 2.",
+  "The guide’s whole page with the candidates in it. The plates here come from the identity generator’s own preview, and chapters 05, 06, 09, 16, 17 and 20 to 25 were not rebuilt with the candidates.",
   "The pillar fits in the sprite and in chapter 09’s own plates. The row here places the fit files as the sprite would draw them.",
+  "The email’s masthead picture in the kit’s own build. The proposed picture is drawn on a proof sheet in the picture’s box.",
   "The studio’s likeness test on the four fits.",
   "Rule 08.2’s feed test in the guide’s own form. The kit’s feed check passed on the scratch card.",
   "A screen reader on the masthead’s third drawing. The count is of displayed named images in the page.",
   "The light contrast theme on a candidate in a web page.",
-  "The opener’s phone form for C6, and the kit’s cards with the floor."
+  "The opener’s phone form for C6, and Rule 04.3’s failure plate with its headline in the section style.",
+  "The poster’s built picture, which the main session takes again after the design director’s fix."
  ],
  "reply_line": "Identity board: by name, C1, C2, C3, C4, C5 and C6: yes; C6’s second question: yes; B35’s four fits: yes; B30 at 16 px: option a; T1, T5 and T9: yes.",
  "reply_note": "This line takes the studio’s recommendation on every ask. Change any yes to no, or option a to option b, and that original stays in force. Nothing lands in the masters until your answer is logged."

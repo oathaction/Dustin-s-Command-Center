@@ -38,7 +38,8 @@ M = {
     "decide_lede": ("Nine things in the locked identity need your word by name: C1 to C6, a second question that came out of C6, "
                     "the four new pixel fits of B35, and one choice between two forms, on the wordmark at 16 px tall (B30). Three "
                     "smaller things follow them, each a place your answers did not name. Each ask is one sentence, with what a yes "
-                    "lands. One reply line at the end of this panel answers them all."),
+                    "lands. One reply line at the end of this panel answers them all. Our creative director looked at each drawing at its "
+                    "own pixels and would sign each as built."),
     "asks": [
         {"id": "C1", "card": "C1", "card_name": "C1, the lockmark", "title": "C1. The lockmark gains two smooth masters",
          "ask": ("The lockmark takes two smooth drawings, a small one and a display one, on the proportions of the 24 px and 48 px "
@@ -118,9 +119,10 @@ M = {
             {"id": "T5", "title": "Two rows give the masters’ ranges with no word on the screen",
              "ask": ("Rules 03.4 and 04.1 now say the pixel masters serve a 1x screen and the display master serves denser screens and "
                      "print. Rule 04.3’s “Master” row and Rule 04.6’s “Size” row give ranges with no word on the screen. Each takes the "
-                     "words below: yes or no?"),
+                     "words below: yes or no? Rule 04.3’s row gives the 1x sizes and leaves every other screen to Rule 04.1, so it reads "
+                     "true whichever form of the 16 px choice you take."),
              "rows": [["Rule 04.3, row “Master”", "16 px master for capitals 16 to 23 px tall, 24 px master from 24 to 47 px, display master from 48 px",
-                       "On a 1x screen, the 16 px master for capitals 16 to 23 px tall, the 24 px master from 24 to 47 px and the display master from 48 px; on a denser screen and in print, the display master at every size (Rule 04.1)"],
+                       "On a 1x screen, the 16 px master for capitals 16 to 23 px tall, the 24 px master from 24 to 47 px and the display master from 48 px; on every other screen and in print, the master Rule 04.1 sets"],
                       ["Rule 04.6, row “Size”, a clause at its end", "... In body text that puts B under its 16 px minimum, the end mark’s exception (Rule 03.4)",
                        "... In body text that puts B under its 16 px minimum, the end mark’s exception (Rule 03.4). The end mark keeps these drawings on every screen, apart from Rule 04.1’s choice of master by screen"]],
              "yes": "The two rows, in the editor’s words. No drawing changes."},
@@ -382,7 +384,7 @@ M = {
              "views": [{"label": "The home page’s masthead at 390 px on a 2x screen", "figs": [f("B30-Phone-Masthead-390-2x-Today", "Today", "The phone masthead, the 24 px master at twice its size"), f("B30-Phone-Masthead-390-2x-Proposed", "Built", "The phone masthead with the display master at 24 px tall")]},
                        {"label": "At 360 px on a 2x screen", "figs": [f("B30-Phone-Masthead-360-2x-Today", "Today", "The masthead at 360 px, the 16 px master at twice its size"), f("B30-Phone-Masthead-360-2x-Proposed", "Built", "The masthead at 360 px with the display master at 16 px tall")]}]},
             {"id": "B30c", "title": "B30: ampersand B raised 2 percent on the avatar tile",
-             "text": ["B’s ink sits low in its box, so the tile raises it 2 percent of its side, 22 px on the 1,080 px tile. Our engineer built it in this stage."],
+             "text": ["B’s weight sits low, since its lower bowl is the larger, so the tile raises it 2 percent of its side, 22 px on the 1,080 px tile. Our engineer built it in this stage."],
              "views": [{"label": "The avatar tile, 1,080 px, at its own pixels", "stack": True, "figs": [f("B30-Avatar-Tile-1080-Today", "Today", "The Charcoal avatar tile with B centered by its box"), f("B30-Avatar-Tile-1080-Built", "Built", "The tile with B raised 22 px")]}]},
             {"id": "R14", "title": "Every candidate under forced colors",
              "text": ["Each candidate draws its ink in the page’s text color and its red through the hooks the renderers set today, so a page can turn both to the system’s color. Under forced colors, light and dark, every pixel of the 26 drawings lies between the system’s ground and its text color, at 21 to 1, and none stays red."],
@@ -403,8 +405,8 @@ M = {
         "Forced colors on a sheet of 26 candidates, light and dark.",
         "The home link’s drawings in the built page with a third, dense drawing added: one displayed at each width, each density and in print.",
         "A look by eye at every capture as it was made, enlarged where it was small.",
-        "A look at every card of this page as built, at 1440 and at 390 px, on whole-page pictures reduced to a third and to a half. At that reduction I read each card’s order, that every picture drew, that pairs stand side by side at 1440 px and that wide pictures scroll in their boxes at 390 px. I did not read single pixels on those pictures.",
-        "On the built page, by script: no picture is drawn at any size but its own at 1440 or at 390 px; 5 pictures stand in a scrolling box at 1440 px and 151 at 390 px; the page does not scroll sideways at either width.",
+        "A look at every card of this page as built, at 1440 and at 390 px, on whole-page pictures reduced to a third and to a half. At that reduction I read each card’s order, that every picture drew, that pairs stand side by side at 1440 px and that wide pictures scroll in their boxes at 390 px. I did not read single pixels on those pictures. Two pictures changed after that look, the Red-Black enlargement and the avatar tile at its own pixels; I looked at the first as a file and measured both on the page.",
+        "On the final page, by script: no picture is drawn at any size but its own at 1440 or at 390 px; 3 pictures stand in a scrolling box at 1440 px, the forced-color sheets, and 151 at 390 px; the page does not scroll sideways at either width.",
     ],
     "not_tested": [
         "Nothing was printed, and no press file was opened. Print sizes are drawn on screen at 96 px to the inch.",

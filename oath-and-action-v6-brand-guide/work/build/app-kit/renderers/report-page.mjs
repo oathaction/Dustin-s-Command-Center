@@ -211,6 +211,8 @@ function soft_hyphens(html) {
 // Read in the text between tags only
 const APOS = -0.10, APOS_L = -0.02;
 const apos = (html) => html.split(/(<[^>]*>)/).map((p, i) => (i % 2 ? p : p.replace(/(?<=\p{L})\u2019(?=\p{L})/gu, '<span class="rp-apos">\u2019</span>'))).join('');
+// S4 (Apply 3, the fix turn): the space a typed number takes after it for a reader of the tags, drawn in a box of no width
+const NUMSP = '<span class="rp-z">\u00a0</span>';
 // one text block placed by its first baseline: x and w in pt, bl the baseline in pt; k names the block for the line check
 function T(st, x, bl, w, html, o = {}) {
   const tag = o.tag || 'p';
@@ -500,7 +502,11 @@ TEMPLATES.cover = async (n, P, ctx) => {
     // its meaning follows it after a colon, in the caption style and its own case, on two lines from unit 6 (99 and 112.75).
     // One paragraph, so a reader hears the label with its meaning, and it is read straight after the title, before any
     // fact of the brief; on the page it stands where the kicker stands, over the title
-    h += title + T('label', x, U(6), LIVE_W, glue_chip(tx(wd(n, 'kicker')), lw) + `<span class="rp-meaning" data-part="label-meaning">${tx(': ' + lm)}</span>`, { k: 'first_label', cls: 'rp-kicker', attrs: 'data-part="kicker"' });
+    // The fix turn (the accessibility lead's S1, the design director's L9): the kicker is one paragraph and the first label
+    // the next, both set as one run of two lines (each paragraph inline in the block), so the tags read the label alone;
+    // the colon stands in one unbreakable run with the boxed word, and the meaning follows after a space
+    h += title + T('label', x, U(6), LIVE_W, `<p class="rp-inl">${tx(wd(n, 'kicker'))}</p><p class="rp-inl"><span class="rp-glue">${chip(lw)}<span class="rp-meaning">:</span></span>`
+      + `<span class="rp-meaning" data-part="label-meaning">${tx(' ' + lm)}</span></p>`, { tag: 'div', k: 'first_label', cls: 'rp-kicker rp-first', attrs: 'data-part="kicker"' });
     if (CTX.pass > 1 && LN('first_label', 2) > 2) ctx.faults.push(`page ${n}: the kicker with the first label's meaning sets in ${LN('first_label', 2)} lines, over 2 (B11)`);
   } else h += T('label', x, U(7), LIVE_W, lw ? glue_chip(tx(wd(n, 'kicker')), lw) : tx(wd(n, 'kicker')), { cls: 'rp-kicker', attrs: 'data-part="kicker"' }) + title;
   h += T('intro', x, U(17), SPAN(8), tx(wd(n, 'dek')), { k: 'dek', attrs: 'data-part="dek"' });
@@ -895,7 +901,9 @@ TEMPLATES['reading-key'] = async (n, P, ctx) => {
     // tabular, on the part's baseline), so a reader of the tags hears each number once, before its entry; the callouts group
     // keeps the circle and the leader alone, as decoration
     const cx = CX(n, 9) + SPAN(1) / 2, cy = bl - 3.5;
-    const num = `<span class="rp-t rp-railhead rp-callnum" data-bl="${r3(bl)}"${i === 5 && wide && bar6 != null ? ' data-over-marks' : ''} style="left:${r3(cx - 7 - RAIL_X(n))}pt;top:0;width:14pt">${i + 1}</span>`;
+    // The fix turn (the accessibility lead's S4): a no-break space after the numeral, inside its span, in a box of no width,
+    // so the tags read "1 Evidence line" and no pixel moves
+    const num = `<span class="rp-t rp-railhead rp-callnum" data-bl="${r3(bl)}"${i === 5 && wide && bar6 != null ? ' data-over-marks' : ''} style="left:${r3(cx - 7 - RAIL_X(n))}pt;top:0;width:14pt">${i + 1}${NUMSP}</span>`;
     rh += T('caption', RAIL_X(n), bl, RAIL_W, `${num}<b class="rp-runin">${tx(pt.name || '')}</b> ${tx(pt.explain || '')}${more}`, { k: `parts.${i}`, cls: 'rp-railtext' });
     // page 9's own rule (hand-over 3, run-in heads): no entry meets the next, so the next stands one caption line and 5.5 pt
     // under this one's last line (callouts 33 pt apart hold two-line entries), not the rail's empty unit of hand-over 2.1
@@ -1071,7 +1079,7 @@ TEMPLATES.timeline = async (n, P, ctx) => {
       const cx = x + (i < per ? 0 : 172), bl = l0 + (i % per) * pitch, ll = LN(`timeline.${i}`, 2);
       if (ll > 3 && CTX.pass > 1) ctx.faults.push(`page ${n}: the list's row ${i + 1} sets in ${ll} lines, over 3 (B24)`);
       list_end = Math.max(list_end, bl + (ll - 1) * 13.75);
-      return `<li>` + T('railhead', cx, bl, 12, String(i + 1), { tag: 'span', cls: 'rp-tab' })
+      return `<li>` + T('railhead', cx, bl, 12, String(i + 1) + NUMSP, { tag: 'span', cls: 'rp-tab' })
         + T('caption', cx + 14, bl, 146, `<b class="rp-tdate">${tx(date)}</b> ${tx(r[enc.label || 'short'])}`, { tag: 'span', k: `timeline.${i}` }) + `</li>`;
     }).join('') + `</ol>`;
   }
@@ -1288,7 +1296,13 @@ TEMPLATES['notes-colophon'] = TEMPLATES.about = async (n, P, ctx) => {
   if (n_head && n_text) {
     const sb2 = snap(hung + 33), nl = LN('next_text', 2);
     if (CTX.pass > 1 && nl > 3) ctx.faults.push(`page ${n}: next_text sets in ${nl} lines, over 3`);
-    h += `<div class="rp-grp" data-part="next">` + T('h4', x, sb2, MAIN_W, tx(n_head), { tag: 'h3' }) + T('body', x, sb2 + SYS.b, MAIN_W, tx(n_text), { k: 'next_text' }) + `</div>`;
+    // The fix turn (the accessibility lead's S3): the block's date is invented, so its heading carries the page's one-word
+    // label beside it, on the heading's own line: the heading and the label are two elements set inline in one block, so the
+    // heading keeps its own words in the tags and the bookmarks and the label is read directly after it
+    const n_lab = opt(n, 'label');
+    const n_h = n_lab ? T('h4', x, sb2, MAIN_W, `<h3 class="rp-inl">${tx(n_head)}</h3><p class="rp-inl">${chip(n_lab)}</p>`, { tag: 'div', k: 'next_head', cls: 'rp-inlw' }) : T('h4', x, sb2, MAIN_W, tx(n_head), { tag: 'h3' });
+    if (CTX.pass > 1 && n_lab && LN('next_head', 1) > 1) ctx.faults.push(`page ${n}: next_head with its label sets in ${LN('next_head', 1)} lines; it holds one`);
+    h += `<div class="rp-grp" data-part="next">` + n_h + T('body', x, sb2 + SYS.b, MAIN_W, tx(n_text), { k: 'next_text' }) + `</div>`;
     hung = sb2 + SYS.b + (nl - 1) * SYS.b; hung_what = 'next_text\u2019s last line';
   }
   const col = wd(n, 'colophon', 'list') || [];
@@ -1356,6 +1370,8 @@ ${style_css()}
 .rp-lock{position:absolute;width:18pt;height:18pt;color:var(--oa-color-text-primary-on-newsprint);--link:var(--oa-color-palette-stone);--lever:var(--oa-color-identity-signature-on-newsprint)}
 .rp-glue{white-space:nowrap}
 .rp-meaning{font-weight:400;letter-spacing:0;text-transform:none}
+.rp-inl{display:inline;margin:0;font:inherit;letter-spacing:inherit}
+.rp-z{display:inline-block;width:0}
 .rp-chip{display:inline-block;box-sizing:content-box;margin-left:6pt;padding:2pt 4.5pt 1pt;border:0.75pt solid var(--oa-color-border-strong-on-newsprint);font-family:var(--oa-type-label-font-family);font-style:normal;font-weight:700;font-size:10pt;line-height:7.25pt;letter-spacing:0.06em;text-transform:uppercase;color:var(--oa-color-text-primary-on-newsprint);vertical-align:baseline;white-space:nowrap}
 .rp-dark .rp-chip{border-width:1pt;padding:1.75pt 4.25pt 0.75pt;border-color:var(--oa-color-text-primary-on-charcoal);color:var(--oa-color-text-primary-on-charcoal)}
 .rp-prussian .rp-chip{border-color:var(--oa-color-palette-white);color:var(--oa-color-palette-white)}
@@ -1397,7 +1413,7 @@ ${style_css()}
 .rp-system .rp-sys-safe{fill:none;stroke:var(--oa-color-border-strong-on-newsprint);stroke-width:2;stroke-dasharray:12 8}
 .rp-system .rp-sys-trim{fill:none;stroke:var(--oa-color-border-strong-on-newsprint);stroke-width:3}
 .rp-cards{transform-origin:0 0}
-.rp .rp-cards .oac-h-cards>.oac-h-item{border:0;border-top:1.432pt solid var(--oa-color-border-strong-on-newsprint);padding:14px 0 0}
+.rp .rp-cards .oac-h-cards>.oac-h-item{border:0;border-top:1.432pt solid var(--oa-color-border-strong-on-newsprint);padding:14px 34px 0 0}
 .rp-cardbox{position:absolute;display:block;box-sizing:border-box;border:0.75pt solid var(--oa-color-border-strong-on-newsprint)}
 .rp-band{position:absolute;display:block;background:var(--oa-color-action-ask-fill-on-newsprint)}
 .rp-tab{font-variant-numeric:tabular-nums}
@@ -1730,6 +1746,19 @@ function words_block(base) {
     if (pic && pic !== el && !el.classList.contains('rp-chart')) { if (!said.has(pic)) { said.add(pic); out.push(`<p>${esc(pic.getAttribute('aria-label'))}</p>`); } continue; }
     if (el.classList.contains('rp-chartchip') && !el.textContent.trim()) continue;
     if (el.classList.contains('rp-callnum')) continue;   // FE8-13 (Apply 3): the numeral reads with its entry, never alone
+    // The fix turn (S1, L9): the cover's kicker is one paragraph and its first label the next; the label and its colon are
+    // one run that never breaks (the reader's style lets a span wrap, so the run carries its own rule), then the meaning
+    if (el.classList.contains('rp-first')) {
+      const ps = [...el.children].filter((c) => c.tagName === 'P'), ch = el.querySelector('.rp-chip'), mean = el.querySelector('[data-part="label-meaning"]');
+      if (ps[0]) out.push(`<p>${text(ps[0])}</p>`);
+      if (ch && mean) out.push(`<p><span style="white-space:nowrap"><span class="oa-spreads-label" style="margin-left:0">${esc(ch.textContent.trim())}</span>:</span> ${esc(mean.textContent.trim())}</p>`);
+      continue;
+    }
+    // The fix turn (S3): a heading with its one-word label beside it reads as the heading, then the label
+    if (el.classList.contains('rp-inlw')) {
+      for (const c of el.children) out.push(c.tagName === 'H3' ? `<h5 class="oa-spreads-wh2">${text(c)}</h5>` : `<p>${text(c)}</p>`);
+      continue;
+    }
     const tag = el.tagName;
     if (el.classList.contains('rp-tbl')) {
       const t = el.cloneNode(true);

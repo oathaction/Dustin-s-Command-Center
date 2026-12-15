@@ -67,6 +67,9 @@ function blo_of(size, lh, face) {
 
 // ------------------------------------------------------------------------------------------------- words
 const STANDS = [];
+// The fix turn (the accessibility lead's M1): a first label's word, in its own case, for the reading PDF's last step
+// (pdf_tags.py --actual). The box sets the word in capitals by a style; a reader of the tags hears "Illustrative"
+const ACTUAL = [];
 let WORDS = null;
 function words(id) {
   if (!WORDS) { try { WORDS = page_words(GEN25); } catch (e) { WORDS = {}; } }
@@ -227,6 +230,8 @@ ${SIGN_CHIPS.map(chip_sign).join('\n')}
 .pp-sources p+p{margin-top:0}
 .pp-sp{word-spacing:calc(6pt - 0.1825em)}
 .pp-meaning{font-weight:400;font-size:30pt;line-height:30pt;letter-spacing:0;text-transform:none}
+.pp-inl{display:inline;margin:0}
+.pp-phflow.pp-phsolid p+p{margin-top:0}
 .pp-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 `;
 }
@@ -313,7 +318,9 @@ async function p01_front(spec, W0, faults) {
     const first = !!(b.label_chip && b.label_meaning);
     h += T('label', x, U(13), SPAN(4), b.label_chip && !first ? runs([{ text: b.label, label: b.label_chip }]) : tx(b.label), { tag: 'h2', attrs: 'data-part="block-label"' });
     if (first) {
-      h += T('caption', x, U(14), SPAN(4), `<span class="pp-chip" style="margin-left:0">${esc(b.label_chip)}</span>${tx(': ' + b.label_meaning)}`, { attrs: 'data-part="label-meaning"' });
+      // the fix turn (L9, M1): the colon in one unbreakable run with the boxed word, the meaning after a space
+      h += T('caption', x, U(14), SPAN(4), `<span class="pp-glue"><span class="pp-chip" style="margin-left:0">${esc(b.label_chip)}</span>:</span>${tx(' ' + b.label_meaning)}`, { attrs: 'data-part="label-meaning"' });
+      ACTUAL.push(String(b.label_chip));
       CHECKS.push({ sel: '[data-part="label-meaning"]', last_max: U(14) + 13.75, what: 'the first label and its meaning (two lines)' });
     }
     h += T('body', x, first ? U(16) : U(14), SPAN(4), runs(b.text), { k: `blocks.${i}`, whole: true, attrs: 'data-part="block"' });
@@ -464,9 +471,10 @@ async function p02_sheet(spec, W, faults) {
   const ial = ia ? ia.lines.length : 0, sal = ia ? 181.5 + ial * 16.5 + 16.5 : 181.5, let_bl = sal + 33;
   if (ia) {
     if (ial > 4) faults.push(`the inside address holds ${ial} lines; the letter sets four at most (B28)`);
-    const last = ia.lines[ial - 1], m = String(last).match(/^([\s\S]*?)(\S+)$/);
-    const tail = ia.label ? (m ? `${tx(m[1])}<span class="pp-glue">${tx(m[2])}${chip(ia.label, 'pp-chip')}</span>` : tx(last) + chip(ia.label, 'pp-chip')) : tx(last);
-    h += T('body', 54, U(11), SPAN(9), [...ia.lines.slice(0, -1).map(tx), tail].join(' <br>'), { attrs: 'data-part="inside-address"' });
+    // The fix turn (the accessibility lead's M3): the address is one paragraph whose lines are bare text with a break between
+    // them and no element round a line, so the reading PDF's last step gives it a space at each line's end; its label is the
+    // next paragraph, set inline after the last line's last word
+    h += T('body', 54, U(11), SPAN(9), `<p class="pp-inl">${ia.lines.map(tx).join('<br>')}</p>` + (ia.label ? `<p class="pp-inl">${chip(ia.label, 'pp-chip')}</p>` : ''), { tag: 'div', attrs: 'data-part="inside-address"' });
     CHECKS.push({ sel: '[data-part="inside-address"]', last_max: 181.5 + (ial - 1) * 16.5, what: `the inside address (${ial} lines, one a unit)` });
   }
   h += T('body', 54, sal, SPAN(9), runs(wd(W, id, 'salutation')), { attrs: 'data-part="salutation"' });
@@ -524,11 +532,13 @@ function hinge(line, cap) {
   const b = mark(AMPB, { cls: 'pp-b', label: 'and', attrs: `style="width:${r3(93.29 * k)}pt;height:${r3(102.69 * k)}pt;vertical-align:${r3(-1.35 * k)}pt;color:var(--oa-color-text-primary-on-newsprint)"` });
   return line.split('&').map(tx).join(b);
 }
-function placeholder6(x, top, w, hgt, label, lines) {
+function placeholder6(x, top, w, hgt, label, lines, solid = false) {
   const m = (cx, cy, dx, dy) => `<i class="pp-crop" style="left:${r3(cx + (dx < 0 ? -36 : 12))}pt;top:${r3(cy - 1)}pt;width:24pt;height:2pt"></i><i class="pp-crop" style="left:${r3(cx - 1)}pt;top:${r3(cy + (dy < 0 ? -36 : 12))}pt;width:2pt;height:24pt"></i>`;
   const body = T('slabel', x + 48, top + 48 + 30, w - 96, tx(label), { tag: 'p', attrs: 'data-part="placeholder-label"' })
     // the art direction lines in one flow, 12 pt between them, so a line that wraps pushes the next down (inside the frame)
-    + `<div class="pp-t pp-sph pp-phflow" data-bl="${r3(top + 48 + 30 + 48)}" data-part="placeholder-lines" style="left:${r3(x + 48)}pt;top:${top_px('sph', top + 48 + 30 + 48)}px;width:${r3(w - 96)}pt">`
+    // the design director's L2 (the fix turn): a frame that asks for it sets its lines solid, 36 pt a line, with no 12 pt
+    // between them, so the poster's 408 pt frame holds its seven lines 66 pt over its foot
+    + `<div class="pp-t pp-sph pp-phflow${solid ? ' pp-phsolid' : ''}" data-bl="${r3(top + 48 + 30 + 48)}" data-part="placeholder-lines" style="left:${r3(x + 48)}pt;top:${top_px('sph', top + 48 + 30 + 48)}px;width:${r3(w - 96)}pt">`
     + lines.map((l) => `<p>${tx(l)}</p>`).join('') + `</div>`;
   // the frame and its crop marks are decoration (artifacts in the reading PDF); its words are the placeholder's content
   return `<div class="pp-ph" aria-hidden="true" data-artifact="layout" data-part="placeholder" style="left:${r3(x)}pt;top:${r3(top)}pt;width:${r3(w)}pt;height:${r3(hgt)}pt"></div>${body}`
@@ -557,8 +567,16 @@ async function p06_poster(spec, W, faults, form = spec.form === NO_PHOTO ? NO_PH
   // B11 (Apply 3; FE12-02, Spec 9): the first label keeps its box in the kicker's block on 240, and its meaning follows it in
   // the sign scale's text size (Inter 400, 30 pt, its own case, no tracking), on two lines, 240 and 288. One paragraph, so a
   // reader hears the label and its meaning together (the accessibility lead's R5)
-  const meaning = W.label_meaning ? `<span class="pp-meaning" data-part="label-meaning">${tx(': ' + W.label_meaning)}</span>` : '';
-  const kicker = T('skicker', 96, 240, PS6(12), runs(wd(W, id, 'kicker'), 'pp-chip-s') + meaning, { attrs: 'data-part="kicker"' });
+  // The fix turn (the accessibility lead's S1 and M1, the design director's L9): the kicker is one paragraph and the first
+  // label the next, both set as one run of two lines (each paragraph inline in the block), so the tags read the label
+  // alone; the colon stands in one unbreakable run with the boxed word, and the meaning follows after a space
+  const kw = wd(W, id, 'kicker'), krun = Array.isArray(kw) ? kw.map((r) => (typeof r === 'string' ? { text: r } : r)) : [{ text: String(kw) }];
+  const klab = (krun.find((r) => r.label) || {}).label, meaning = W.label_meaning && klab ? W.label_meaning : '';
+  const kicker = meaning
+    ? T('skicker', 96, 240, PS6(12), `<p class="pp-inl">${tx(krun.map((r) => r.text || '').join(''))}</p><p class="pp-inl"><span class="pp-glue">${chip(klab, 'pp-chip-s')}<span class="pp-meaning">:</span></span>`
+      + `<span class="pp-meaning" data-part="label-meaning">${tx(' ' + meaning)}</span></p>`, { tag: 'div', attrs: 'data-part="kicker"' })
+    : T('skicker', 96, 240, PS6(12), runs(kw, 'pp-chip-s'), { attrs: 'data-part="kicker"' });
+  if (meaning) ACTUAL.push(String(klab));
   if (meaning) CHECKS.push({ sel: '[data-part="kicker"]', last_max: 288, what: 'the kicker, the first label and its meaning (two lines)' });
   const hl = Array.isArray(W.headline) ? W.headline : [wd(W, id, 'headline')];
   // the photograph form's headline at 192 pt from 432. B13 (Apply 3; DR-466, Spec 9): the printed form's at 272 pt on the
@@ -580,7 +598,8 @@ async function p06_poster(spec, W, faults, form = spec.form === NO_PHOTO ? NO_PH
     // date takes two lines with its 64 pt label. Spec 9b (Apply 3): the frame from 960 to 1368 (1536 by 408 pt, 64:17), 48 pt
     // under the deck's last baseline and clear of the date's capitals, since the first label's second line, the deck's third
     // line and the access line take the height
-    h += placeholder6(96, 960, 1536, 408, ph.label || wd(W, id, 'photograph.label'), Array.isArray(ph.lines) ? ph.lines : [wd(W, id, 'photograph.lines')]);
+    h += placeholder6(96, 960, 1536, 408, ph.label || wd(W, id, 'photograph.label'), Array.isArray(ph.lines) ? ph.lines : [wd(W, id, 'photograph.lines')], true);
+    CHECKS.push({ sel: '[data-part="placeholder-lines"]', last_max: 960 + 342, view: 'photograph', what: 'the frame\u2019s art direction lines (seven lines, the last 66 pt over the frame\u2019s foot)' });
   }
   // chat 15c (AX-12, DD15a-4.4's date row): each Illustrative label one step under its item on the sign scale. The date and
   // its 64 pt label need 1,734 pt on one line against 1,536, so the date sets two lines, on 1584 and 1680: it breaks after
@@ -605,10 +624,10 @@ async function p06_poster(spec, W, faults, form = spec.form === NO_PHOTO ? NO_PH
   h += T('sinfo', 96, 1920 - up, PS6(8), tx(wd(W, id, 'room')), { attrs: 'data-part="room"' });
   // B13 (Apply 3; FE3-18, Specs 9 and 9b, the accessibility lead's R9): the access line straight after the date, time, place
   // and room, in the 40 pt reading style on 48, two lines across the twelve columns, its one-word label glued to its last
-  // word: on 1872 and 1920 on the printed form, and on 1920 and 1968 on the photograph form. "Bring a question" leaves both
+  // word, on 1920 and 1968 on both forms (the design director's L1). "Bring a question" leaves both
   // forms: its words close the deck (FE8-16), so no form reads `bring`
   if (W.access) {
-    const ab = printed ? 1872 : 1920;
+    const ab = 1920;   // the design director's L1 (the fix turn): one place on both forms, a line of air under the room
     // no `k`: the kit's line check reads a label set smaller than its line as a line of its own and calls it a widow; the
     // line set below holds the block to its two lines
     h += T('sbring', 96, ab, PS6(12), runs(W.access, 'pp-chip-s'), { attrs: 'data-part="access"' });
@@ -747,6 +766,7 @@ export async function render(spec) {
   const faults = [];
   HYPH = hyph_breaks(W.hyphenation);
   STANDS.length = 0;
+  ACTUAL.length = 0;
   const faces = spec.faces || Object.keys(P.faces);
   CHECKS.length = 0;
   GUTTERS.length = 0;
@@ -785,7 +805,7 @@ export async function render(spec) {
   }
   if (!W.switch) STANDS.push(`⟦${spec.id}.switch⟧`);
   const stands = [...new Set(STANDS)];
-  return { id: spec.id, type, css: css(), kit_css: KCSS.css, place_kit_css: false, views, faults, faces, html, W, stands, size: P.size, piece: P, checks: [...CHECKS], gutters: [...GUTTERS], chips: [...CHIPS], linesets: [...LINESETS],
+  return { id: spec.id, type, css: css(), kit_css: KCSS.css, place_kit_css: false, views, faults, faces, html, W, stands, size: P.size, piece: P, checks: [...CHECKS], gutters: [...GUTTERS], chips: [...CHIPS], linesets: [...LINESETS], actual: [...new Set(ACTUAL)],
     words_records: OWN ? [] : [{ generator: GEN25, id: spec.id }], words_from: OWN ? `${spec.id}'s content file` : GEN25,
     plate: { head: spec.plate_head, line: spec.plate_line }, switch_words: W.switch || '⟦legend switch⟧' };
 }
@@ -1102,7 +1122,7 @@ export async function build(args) {
       const dest = o.export ? path.join(o.exports, file) : path.join(dir, file);
       fs.copyFileSync(raw, dest);
       // AL15a-8: the PDF/UA-1 step (pdf_tags.py --ua); the foot zone is the band under the foot's hairline (726 pt), 74 pt
-      const ur = reading_pdf(dest, { title, w: Math.round(tw * PX), h: Math.round(th * PX), date, foot_zone: spec.foot_zone ?? r.piece.foot_zone ?? 0, outline: heads });
+      const ur = reading_pdf(dest, { title, w: Math.round(tw * PX), h: Math.round(th * PX), date, foot_zone: spec.foot_zone ?? r.piece.foot_zone ?? 0, outline: heads, actual: (r.actual || []).length ? r.actual : null });
       const tags = ur.report;
       faults.push(...ur.faults.map((x) => `reading PDF: ${x}`));
       const vp = verapdf(dest);

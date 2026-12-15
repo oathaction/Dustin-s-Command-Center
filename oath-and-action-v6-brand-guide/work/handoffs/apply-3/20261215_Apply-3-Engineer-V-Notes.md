@@ -14,6 +14,7 @@ Oath & Action Brand Guide, Edition 06. December 15, 2026. Stage 1. S is `/tmp/cl
 - **`oa-app.mjs`, `renderers/video-frame.mjs`, `check-dimensions.py`: done, EP's now for its own runs, 21:36 UTC.** No edit of mine followed 21:36. Both renderers are inputs of the plates A44 to A49, so chapters 24 and 25's orders (Engineer P's) clear the 27 warnings a strict page build prints today; each names a plate of A44 to A49 and none names a plate of chapters 16, 20, 21, 22 or 23 (`S/a3/EV/guide-build.log`, 22:07 UTC).
 - 22:02 to 22:32 UTC: the proofs: the export compare, the tile proof, the markup compare, the tree, the kit's checks, a strict page build to scratch and the read of twelve plates on the guide's page at 1440 and 390 px. **EV: stage 1 done, 22:32 UTC.** Open for others: Request 4 (the design director) and Request 5 (the main session).
 - **`renderers/web-site.mjs`, `site-parts.mjs`, `substack.mjs`, `social.mjs`, `favicon-set.mjs`, `tools/atlas_test.py`, `specs/a38-video-frames.json`, `README.md`, `phase4_ch23_build.py`, `phase4_ch16_build.py`: done, 21:36 UTC.** I hold none of them open.
+- 23:30 UTC: **the accessibility lead's S5 typed and proved in scratch**: the footer rule now reads `.ws-foot h2 .vh{text-transform:none;user-select:none}`, so a copy of a head gives its words once (section 2A). **`renderers/web-site.mjs`: done, 23:30 UTC.** The edit stales the plates of chapters 20 and 21 (and, as an input, those of chapters 22 and 23); I ran no order on the real tree, since the main session runs chapters 20 and 21's whole orders in stage 1's closing run.
 
 ## What is built
 
@@ -32,6 +33,16 @@ Oath & Action Brand Guide, Edition 06. December 15, 2026. Stage 1. S is `/tmp/cl
 - **The tree** (`S/a3/EV/tools/foot_tree.cjs`, Chromium's `Accessibility.getPartialAXTree` and `queryAXTree` on each `.ws-foot h2`, each `ul[aria-labelledby]` in the footer and the footer's `fieldset`; 22:08 UTC; `S/a3/EV/foot-tree.txt`): **40 of 40 pass**, the ten working pages (Home, Article, Act, About; the atlas's Home, Reform R-23, Register D04, Loop R18, Loop index and How to read) at 1440 and 390 px, light and dark. At 1440 px each page gives five headings named "Our work", "The atlas", "Oath & Action", "Help" and "Theme", each with one text child equal to its name, four lists with the first four names and one group named "Theme". At 390 px it gives the first four headings and lists and no group, since the theme group stands from 64em. No text under a head is all capitals. The same script on the start's ten pages passes 0 of 40: every name there is in capitals ("OUR WORK", "THEME"), so the script tells the two forms apart (`foot-tree-start.txt`).
 - **No picture moved.** `apply_export_compare.py`: every picture export of chapters 20 and 21 prints "same" but the three web app icons, which FE2-10 moved (section 4). That is 30 website page views and 20 atlas page views, each byte for byte the start's.
 - **Each page's markup moved in the heads alone** (`S/a3/EV/tools/html_moves.py`, a token compare of each working page with the start's; `html-moves-web.txt`, `html-moves-atlas.txt`): on each of the ten pages, 11 places and 360 characters arrived and nothing left: the one style rule, and for each of the five heads the opening span and the hidden copy.
+
+### 2A. The accessibility lead's S5: a copy of a head gives its words once (`renderers/web-site.mjs`, the one rule)
+
+- **The fault, measured first** on two working pages as they stood, the About page and the atlas's How to read (`S/a3/EV/tools/copy_probe.cjs`, which selects each `.ws-foot h2` and reads the selection's own text; `S/a3/EV/s5/copy-probe.txt`, 23:30 UTC): each head copied as both copies run together, "OUR WORKOur work", "THE ATLASThe atlas", "OATH & ACTIONOath & Action", "HELPHelp", "THEMETheme".
+- **The mend**, as S5 gives it: `.ws-foot h2 .vh{text-transform:none;user-select:none}`, typed where I typed the rule. Nothing else changed.
+- **Proved in a scratch build of two pages**, A50 (the About page) and A16 (the atlas's How to read), into scratch copies of the exports and plates (`S/a3/EV/s5/build.log`, 0 faults; the atlas test 1,408 PASS, 0 FAIL, self-test PASS, with A16's 96 lines from this build and the other nine plates' 1,312 kept, which is MS-A2-1's mend at work):
+  - **A copy gives the words once:** each head now copies as "OUR WORK", "THE ATLAS", "OATH & ACTION", "HELP", "THEME", and a selection across the lists reads "OUR WORK Explain Track Connect Act THE ATLAS ...". Chromium copies a head in the capitals it draws, as it did before the heads were retyped; the words stand once.
+  - **The tree is unchanged:** `foot_tree.cjs` on the two scratch pages, 8 of 8 pass (two widths, two themes), and its eight rows equal the same pages' rows of 22:08 UTC, field for field.
+  - **No pixel moved:** of the scratch exports folder, two files differ from the tree's, the two pages' HTML; every picture of A50 and A16 is byte for byte the tree's, and the manifest too. Both plates' frames equal the tree's.
+  - **The markup moved in the one rule:** one place and 17 characters arrived in each page (`;user-select:none`), nothing left.
 
 ### 3. DR-487: the voice says the docket number, and the cut runs 69 seconds
 
@@ -81,6 +92,7 @@ Oath & Action Brand Guide, Edition 06. December 15, 2026. Stage 1. S is `/tmp/cl
 - DR-487: the docket number spoken, 69 seconds (with V10 and T3): +350 bytes in 4 changed file(s) of 9 named (EV)
 - FE2-10 (B30): B raised 2 percent on the tile: +1,855 bytes in 12 changed file(s) of 25 named (EV)
 - MS-A2-1: the atlas test's record kept whole: +0 bytes in 0 changed file(s) of 1 named (EV)
+- AL's S5 (DR-490): `user-select:none` on the heads' second copies: +17 bytes in 1 changed file of 3 named (`plates/web-site.css`, 69,713 to 69,730; `a50.json` and `a16.json` keep their sizes). **Measured on the scratch build's plates, by hand: `measure.sh` reads the tree's files, and the tree's `web-site.css` moves when the main session's closing run rewrites it.** A row for the ledger can be taken then with `--paths work/build/app-kit/plates/web-site.css`.
 
 **The footer's row is the large one, and no estimate was set for it.** Each frame that draws the footer gains the five heads' second copies and their spans, and the plates of A05 to A08, A50 and A11 to A16 hold 44 such frames between them, about 311 bytes a frame (621 to 1,863 bytes a plate). A strict page build to scratch at 22:07 UTC weighed 15,615,724 bytes with Engineer P's work as it then stood, against 15,595,414 at the chat's start; the main session's own measure says what part is mine.
 
@@ -133,8 +145,11 @@ Plates and guide files my runs rewrote (none is an export): the plates of A04 to
 - A strict page build to scratch (22:07 UTC): 15,615,724 bytes, 27 warnings, every one a stale plate of A44 to A49 (Engineer P's chapters); none for chapters 16 and 20 to 23.
 - **The guide's page, at 1440 and 390 px (rule 20).** I read twelve plates' stages on the page built at the chat's start (`S/build0/guide.html`) and on my strict build of 22:07 UTC, each stage first brought onto a whole pixel so two builds compare pixel for pixel (`S/a3/EV/tools/page_read.cjs`; pictures and `compare.txt` in `S/a3/EV/shots3/`; 22:28 UTC). The footer's own plate (Rule 20.3, five frames) is the same picture at both widths. The atlas's whole pages (Rule 21.14) are the same at both widths. The home page's whole pages (Rule 20.6) are the same at 1440 px; at 390 px 90 pixels differ on four of the cards' pillar icons, far from the footer, and the heads do not cause it (Request 5). Rule 23.12's plate moved in the caption's two lines alone (x 292 to 479, y 433 to 465 at 1440 px). Rule 23.11's moved in the upright end frame's caption and its key. Rule 16.13's card moved in one figure, "1:05" to "1:09" (74 px at 1440 px). The plates of Rules 22.2, 23.1, 23.4, 23.15, 23.21 and 20.11 moved in their tiles alone, and I looked at each: B stands higher on every tile and avatar, at both widths, and nothing runs past its box.
 - The kit's hold on the length and the count, in scratch: four faults, as it should.
+- S5: the copy probe before and after on two pages; a scratch build of A50 and A16 with 0 faults; the tree 8 of 8 and equal to the earlier rows; every picture and the manifest the same as the tree's; one place and +17 characters in each page's markup.
 
 ## Not tested
+
+- S5 on the real tree and on the other eight working pages: the rule is one shared style, and I built two pages in scratch as asked; chapters 20 and 21's whole orders are the main session's. No real clipboard was read: the probe reads the selection's text, which is what a copy takes. Firefox and Safari were not tried.
 
 - Chapters 24 and 25's run orders. They are Engineer P's, and my edits to `oa-app.mjs` and `video-frame.mjs` staled their plates; I did not build them.
 - `closing_checks.cjs` and `guide_check.js`. I ran neither.

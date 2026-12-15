@@ -17,6 +17,12 @@ The locked identity stays in force. I write nothing under `work/build/assets/`. 
 - 22:43 UTC: **the identity board is built and its own check passes:** `work/boards/apply-3/20261215_Apply-3-Identity-Board.html`, 145 pictures, axe 0 at 1440, 390 and 360 px in both themes, no sideways scroll, 13 links, none broken. Two labeled gaps stand in it, both the poster's pictures, which Engineer P's build supplies. The reply line's slot is marked. `identity-manifest.json: done, the main session's now for "reply_line", 22:43 UTC`. The editor and the creative director can read it.
 - **Where I stopped.** Everything on my list is drawn, proved and on the board but these, each under "Not tested" or "Requests": the guide's own plates for chapter 09 with the fits in the sprite; the opener's phone form for C6; the light contrast theme on a candidate.
 - 23:11 UTC: resumed for the board's one fix turn, on the creative director's review (M2 to M10, S1, S3 to S6, S9, S10) and the main session's rulings from 22:50 to 23:11 UTC.
+- 23:30 UTC: **the fix turn is done and the board's check ran last:** axe 0 at 1440, 390 and 360 px in both themes, no sideways scroll, 14 links and none broken, 174 pictures, none scaled. `identity-manifest.json: the editor's now to read, 23:30 UTC`; the main session's reply line is kept. What changed, by the review's numbers:
+  - M9: the Search candidate's comment is a proposal's; all 58 candidates carry the sentence. The landing tool now leaves a full stop where it takes the sentence out of a description or a comment.
+  - M2: a ninth ask, id `B30`, with options a and b and "The studio's pick is (a)", and its own card among the cards, id `c-B30`. The sight card `B30b` is gone. No other ask's id changed.
+  - M3, M4, S10: no picture is scaled. Every picture stands in a box that scrolls sideways when it is wider than its column, with the one caption sentence. B30's pictures are cut by size (16, 20 and 24 px tall) at three times; B35's small fits at seven times; the Red-Black enlargement and the avatar tile at their own pixels; L6's pair and B30's trios are captured to one box.
+  - M5, M6, M7, M8, S1, S3, S4, S5, S6, S9 as the review gives them. S2, S7 and S8 are the editor's.
+  - M10: I looked at every card on the built page at 1440 and 390 px on reduced whole-page pictures, and wrote Tested and Not tested from that.
 
 ## Specs
 
@@ -310,6 +316,13 @@ Figures and a draft for the rows that wait on me. The words are yours.
 9. **The editor:** the board's words wait for your read. Each is in the manifest script named above.
 10. **The creative director:** the board is ready for your look. The proposed files are in `work/boards/apply-3/candidate-masters/`, and each card's "Where this leaves the finding's measure" lists what I changed.
 
+After the fix turn, 23:30 UTC. Requests 1 to 8 above are answered in the main session's notes (22:50 and 23:11 UTC). New:
+
+11. **The editor: J34's form (a) says "from 16 to 23 px tall".** The main session ruled the board names 16 to 19 px tall, the wordmark's own range, and the board's option a says so. J34 and J35 want that figure before they are typed.
+12. **The editor: the board's words changed in this turn.** The lede, nine yes lines, the new B30 ask and card, T9's title and sentences, C1's and C3's new views, C6's and C2's "what follows", and Tested and Not tested. All are in `apply3_identity_manifest.py`. The review's S2 (a line for the lede), S7 and S8 are yours and are not typed.
+13. **Main session: the creative director's sentence for C2's yes line names the email.** I wrote "The guide's masthead and the site's and the atlas's redraw on a 1x screen ... The email's masthead picture moves with C1", since your ruling of 23:11 UTC gives the email's picture L3's print lockup, which holds no pixel wordmark.
+14. **Main session: option a's second half at 1.25.** My captures support "from 20 px tall the display master serves every screen over 1x" at 1.5 and 2, and at 24 px tall on 1.25. At 20 px tall on a screen of 1.25 the gap from C to T is 0.92 device pixels, a faint seam. The ask says so in the studio's pick.
+
 ## Routine calls
 
 - D5-xxx | Each candidate that replaces a master lands under a new dated name, and today's file stays as the record | DR-181's form; the brief gives stage 2 "the masters' new file names"
@@ -339,6 +352,14 @@ Figures and a draft for the rows that wait on me. The words are yours.
 - D5-xxx | The phone masthead's proposed pictures swap the drawings in the built page | The phone masthead's markup is chapter 18's code set, which no build of mine regenerates
 - D5-xxx | The board asks T1 in the editor's words, "Who wrote the contract?" | The editor owns the words; the difference from the main session's line is under Requests
 - D5-xxx | The brief's "page 20 strip" is shown from page 19 | The built brief draws L6 on page 19; page 20 is the back cover
+- D5-xxx | The Search candidate's comment is written again as a proposal, and the landing tool keeps a full stop after a description's last sentence | The creative director's M9: the one candidate of 58 that still said "final" and "unchanged"
+- D5-xxx | Every picture on the board stands in a box that scrolls sideways, and none is scaled; the caption's sentence shows where a box scrolls | M3 and M4: a hard-pixel or 1x picture scaled to its column draws equal stems unequal
+- D5-xxx | B30's pictures are cut one to a size, each drawing in the same box, at 16, 20 and 24 px tall | M3 and S10; 20 px is where the 24 px master's range starts, so option a's second half is shown at its own edge
+- D5-xxx | The avatar tile stands at its own 1,080 px, one over the other | It is a 1x picture; the first turn reduced it to half
+- D5-xxx | The email's proposed masthead picture is drawn on a proof sheet in the picture's own 282 by 48 px box, at twice size | The kit's renderer changes in stage 2; the sheet draws what it will draw
+- D5-xxx | The board's masthead places today's 24 px wordmark master inline | S1: the board showed the locked wordmark under a typed name with a sans ampersand
+- D5-xxx | C2's card drops the email's masthead view, and C1's gains it | By the ruling of 23:11 UTC the email's picture holds no pixel wordmark
+- D5-xxx | C6's yes line says no kit card changes | Each card that sets a hinge headline sets it at 80 px or 110 px in the title style, read in the four renderers
 
 ## Measures
 
@@ -377,15 +398,18 @@ None. I built no export in the repository. In scratch, with the candidates place
 - The identity generator in two scratch copies, one with today's masters and one with the candidates: 73 specimens each.
 - The kit's build of A06, A29, A33, A38 and A44 in scratch with the candidates: 0 faults each.
 - The home link's displayed drawings with a dense drawing added, at 390 and 360 px on 1x and 2x, at 1440 px on 2x, and in print: 1 each.
-- The board: its text check with no fault, and its browser check at 1440, 390 and 360 px in both themes: axe 0, no sideways scroll, 13 links and none broken, 145 pictures all loaded and none drawn larger than its size.
+- The board, after the fix turn: its text check with no fault, and its browser check, run last at 23:30 UTC, at 1440, 390 and 360 px in both themes: axe 0, no sideways scroll, 14 links and none broken, 174 pictures all loaded and none drawn larger than its size. By my own script on the final page: no picture at any size but its own at 1440 or 390 px; 3 in a scrolling box at 1440 px and 151 at 390 px.
+- The wordmark at 16, 20 and 24 px tall and the lockmark at 24 and 48 px, at 1.25 and 1.5 device pixels to the CSS pixel, by capture and by eye.
+- A look at every card of the built board at 1440 and 390 px, on whole-page pictures reduced to a third and to a half, with every picture decoded: each card's order, that each picture drew, that pairs stand side by side at 1440 px and wide pictures scroll at 390 px. The Red-Black enlargement and the avatar tile changed after that look; I looked at the first as a file and measured both on the page.
 - `git status` on `work/build/assets/`: no change.
-- By eye: every sheet's captures as I made them, the four fits enlarged, the 41 symbols at 2x enlarged twice, and the board's first screen and first card.
+- By eye: every sheet's captures as I made them, the four fits enlarged, and the 41 symbols at 2x enlarged twice.
 
 ## Not tested
 
 - Nothing was printed and no press file was opened.
 - Safari, Firefox, a real phone.
-- The lockmark at 1.25 and 1.5 device pixels to the CSS pixel.
+- The wordmark between 1x and 2x at any size but 16, 20 and 24 px tall, or any density but 1.25, 1.5 and 2.
+- The email's masthead picture in the kit's own build with L3's print lockup; it is drawn on a proof sheet.
 - The guide's whole page with a candidate in it, and the guide's own check on any candidate.
 - Chapter 09's plates and the sprite with the 48 px fits; the line through `--oa-icon-line`, which Engineer I tried in scratch and I did not.
 - The opener's phone form for C6 at 390 px; the kit's cards with the floor.
@@ -393,6 +417,6 @@ None. I built no export in the repository. In scratch, with the candidates place
 - A screen reader on the masthead; my count is of displayed named images.
 - Rule 08.2's feed test in the guide's own form (`promotion_c_identity.py feed`).
 - The studio's likeness test on the four fits, and the fits beside their 24 px versions.
-- The board's pictures on its page by eye beyond the first card: my look at the built page was taken before its lazy pictures loaded, so I rely on the browser check for the rest.
+- Single pixels on the built board's page. My look at the page was on reduced pictures; the pixels were read on each capture as it was made.
 - The landing tool's `--mode land`. It was read and never run.
-- Two slips in the room's rule 8: the generator run named in Status, and twice the gate was read in one call with a command that opened no browser.
+- Slips in the room's rule 8: the generator run named in Status, and several times the gate was read in one call with a command that opened no browser. In the fix turn each browser run followed a gate read alone.
