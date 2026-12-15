@@ -729,6 +729,9 @@ _PAGES = {
                          # two lines of 308 pt; the no-break spaces keep three words on the last (the widow test)
                          'text': 'This part will say how to send us a correction and where\u00a0it\u00a0goes.'},
         'next_head': 'What comes next',
+        # Apply 3 (the accessibility lead's S3; the main session's ruling of 23:25 UTC): the one-word label beside
+        # the head, drawn only if Spec 4 holds it with no new line; the block's date is invented
+        'next_label': LABEL,
         'next_text': ('On January 12, 2027, we publish what the council decided and whether the step it named '
                       'happened, as page {after} sets out.'),
         # DR-102 and DR-308: the colophon names the editor as the contact and prints no address until the web

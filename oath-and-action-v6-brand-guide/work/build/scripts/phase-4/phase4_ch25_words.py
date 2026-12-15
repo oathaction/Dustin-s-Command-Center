@@ -497,7 +497,9 @@ PIECES = {
                 # (the design director's Spec 9b; the main session's ruling of 21:58 UTC): the frame as built is 1,536
                 # by 408 pt, 64:17, which the line gives as 15:4; Dustin is asked by name at the next stop
                 '15:4, cropped from a 3:2 original · Black and white · Shot list, row 4',
-                'Focal point: the witness and the microphone on the left third, the dais across the top third.',
+                # Apply 3 (the creative director's condition on the 15:4 frame): written for a shallow band, which
+                # has thirds across it and none down it; the same 93 characters, so the frame's lines hold
+                'Focal point: the witness and the microphone on the left third, the dais across the other two.',
                 'Light: available light, as the room has it.',
                 'Caption to write from the record: who, what, where and when, then the credit.',
             ],

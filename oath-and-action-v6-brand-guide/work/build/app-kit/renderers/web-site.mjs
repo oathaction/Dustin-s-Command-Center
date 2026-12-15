@@ -185,7 +185,7 @@ ${at(BP.wide, `.ws-foot-lists>nav{grid-column:1/9}
  .ws-foot .grp-theme{grid-column:9/13}
  .ws-foot .grp-theme .oa-theme-row{flex-wrap:nowrap}`)}
 .ws-foot h2{${type_css('label')};color:var(--oa-color-text-secondary);margin:0 0 8px}
-.ws-foot h2 .vh{text-transform:none}
+.ws-foot h2 .vh{text-transform:none;user-select:none}
 .ws-foot ul{list-style:none;padding:0}
 .ws-foot li a{display:flex;align-items:center;min-height:var(--oa-size-target-touch);${type_css('body-small')};color:var(--oa-color-text-primary);text-decoration:none}
 .ws-foot li a:hover{text-decoration:underline;text-decoration-thickness:1px}
@@ -652,7 +652,8 @@ function pillar_row(current) {
 // FE10-20: a group headed by the publication's name carries translate="no", so a browser's translator leaves the name
 // Apply 3 (DR-490, register row AL2-1; the accessibility lead's R1): each head holds its words twice, from one string
 // escaped once: drawn and hidden from the accessibility tree, then in the tree and hidden from sight (.ws .vh, with
-// .ws-foot h2 .vh{text-transform:none}, since the label style's capitals inherit). A screen reader then hears "Our work"
+// .ws-foot h2 .vh{text-transform:none;user-select:none}: the label style's capitals inherit, and a reader who copies a
+// head takes its words once, the accessibility lead's S5). A screen reader then hears "Our work"
 // where the capitals gave it "OUR WORK", and no drawn pixel moves. theme_switch() writes the fifth head the same way
 let LAST_SW = null;
 const NAME = 'Oath & Action';
