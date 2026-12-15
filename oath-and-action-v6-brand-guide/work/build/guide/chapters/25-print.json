@@ -9,7 +9,7 @@
   },
   "instruction": "Print each piece in the brand’s CMYK values on the shared scale, and set slides on their own grid.",
   "intro": [
-    "This chapter sets the pieces we print and present beside a report: a one-page explainer printed on both sides, a letterhead, three slide layouts, a poster for a workshop and a table tent. Each printed piece takes the report’s 10 pt floor and prints in four-color process through the GRACoL 2013 uncoated profile, with 0.125 in of bleed wherever its ground reaches an edge. The Letter pieces share the report’s print scale, the poster and the tent take sign sizes, and the slides take a grid of their own.",
+    "This chapter sets the pieces we print and present beside a report: a one-page explainer printed on both sides, a letterhead, five slide layouts, a poster for a workshop and a table tent. Each printed piece takes the report’s 10 pt floor and prints in four-color process through the GRACoL 2013 uncoated profile, with 0.125 in of bleed wherever its ground reaches an edge. The Letter pieces share the report’s print scale, the poster and the tent take sign sizes, and the slides take a grid of their own.",
     "These pieces set real records beside invented examples. A real count, such as our count of primary types from the Election Assistance Commission’s table, carries its full source, and each invented bill, date, place and web address carries the Illustrative label beside it. Every color value here is the profile’s prediction, to be proofed on press before a run."
   ],
   "groups": [
@@ -195,8 +195,16 @@
           "value": "Three numbered blocks, the tracker, the ask card and the footer"
         },
         {
+          "label": "Tracker",
+          "value": "Six steps on a pitch of 86 pt, two grid columns, so steps 1, 3 and 5 start on the three blocks’ left edges"
+        },
+        {
           "label": "Back",
           "value": "The chart in its anatomy, its values printed on the bars or in a table beside them"
+        },
+        {
+          "label": "Notes on the back",
+          "value": "Two columns of six grid columns each, 246 pt, about 50 characters a line"
         },
         {
           "label": "Red",
@@ -204,7 +212,7 @@
         },
         {
           "label": "Labels",
-          "value": "One at the head of a block or card whose every item is invented; elsewhere one beside each invented item, such as the bill, the check date and the web address"
+          "value": "One at the head of a block or card whose every item is invented; elsewhere one beside each invented item, such as the bill, the check date and the web address. The first label on the sheet says what the word means (Rule 13.8)"
         }
       ],
       "related": [
@@ -236,7 +244,7 @@
       },
       "correct": {
         "specimen": "s-25-4-correct",
-        "caption": "The letterhead with a letter set in its text area, at about nine-tenths of true size on a 1,440 px screen."
+        "caption": "The letterhead with a letter set in its text area, and the second sheet of a longer letter, which carries no wordmark and numbers its page in the footer."
       },
       "failure": {
         "specimen": "s-25-4-failure",
@@ -258,6 +266,14 @@
         {
           "label": "Contact",
           "value": "The editor, with the web address labeled Illustrative"
+        },
+        {
+          "label": "Inside address",
+          "value": "Under the date at the left margin, four lines at most. For a window envelope, match the envelope maker’s window and keep 1/8 in clear of each window edge however the sheet shifts, as the Postal Service’s Publication 25 asks"
+        },
+        {
+          "label": "Second sheet",
+          "value": "White stock with the lockmark and the page number in the footer and no wordmark; top margin 1 in, the other margins as the first sheet"
         }
       ],
       "related": [
@@ -276,7 +292,7 @@
       "id": "25.5",
       "title": "Set slides at 1920 by 1080 on the slide grid, with Prussian for covers alone.",
       "rule": [
-        "A slide is 1920 by 1080 px, and the .pptx file sets it at 13.333 by 7.5 in. Its margins are 120 px at the sides and 96 px at the top and foot, twelve columns of 118 px with 24 px gutters run across it, and its words sit on a 24 px baseline. Titles set at 72 px or more, body text at 48, chart words at 36 and the footer at 28. A cover slide may take Prussian, with every word and mark in White and no red; every other slide is Newsprint. Each slide has its own title, and the speaker notes, the text under each slide that the presenter reads and a screen reader reaches, carry what the slide has no room for."
+        "A deck draws from five layouts: a cover, a section opener, a content slide, a data slide and the ask, which closes the deck on one step with its date. A slide is 1920 by 1080 px, and the .pptx file sets it at 13.333 by 7.5 in. Its margins are 120 px at the sides and 96 px at the top and foot, twelve columns of 118 px with 24 px gutters run across it, and its words sit on a 24 px baseline. Titles set at 72 px or more, body text at 48, chart words at 36 and the footer at 28, and a section’s numeral and the ask’s day set as figures at 288 px. A cover slide may take Prussian, with every word and mark in White and no red; every other slide is Newsprint. Each slide has its own title, and the speaker notes, the text under each slide that the presenter reads and a screen reader reaches, carry what the slide has no room for."
       ],
       "tokens": [
         "oa.color.surface.prussian"
@@ -289,13 +305,17 @@
       },
       "correct": {
         "specimen": "s-25-5-correct",
-        "caption": "The cover slide on Prussian and the content slide on Newsprint, each at about a fifth of its 1,920 px width on a 1,440 px screen."
+        "caption": "The cover slide on Prussian, then the section opener, the content slide and the ask on Newsprint."
       },
       "failure": {
         "specimen": "s-25-5-failure",
         "caption": "<strong>Fails Rule 25.5.</strong> A red button sits on a Prussian cover slide."
       },
       "specs": [
+        {
+          "label": "Layouts",
+          "value": "Five: the cover, the section opener, the content slide, the data slide and the ask, which comes last"
+        },
         {
           "label": "Size",
           "value": "1920 by 1080 px; 13.333 by 7.5 in"
@@ -307,6 +327,18 @@
         {
           "label": "Floors",
           "value": "Titles 72 px, body 48, chart words 36, footer 28"
+        },
+        {
+          "label": "Figures",
+          "value": "288 px, twelve baseline units: a section’s numeral and the ask’s day"
+        },
+        {
+          "label": "Section opener",
+          "value": "The section’s numeral and its question, on Newsprint"
+        },
+        {
+          "label": "The ask",
+          "value": "The one ask card with its wordless red band, the day set large and one step, which is the slide’s title; on Newsprint"
         },
         {
           "label": "Prussian",
@@ -386,8 +418,8 @@
       "id": "25.7",
       "title": "Size a poster’s lines for the distance they are read from.",
       "rule": [
-        "A poster is 24 by 36 in, with 96 pt margins and a 48 pt baseline, and it prints with no photograph until one is commissioned. Each line takes a size from the sign scale by the distance it is read from: the headline, at 288 pt, from about 24 ft, the date from about 9 ft, the time and place from about 6 ft, and the agenda close up. The date, time and place set in Inter 700, tracked at +0.03 em, so their letters meet the ADA standards’ spacing as a benchmark; nothing on the poster prints under 30 pt.",
-        "The guide keeps the poster’s photograph form for a producer with a commissioned picture. A labeled frame of 1,536 by 576 pt, 8:3, holds the picture’s place across the twelve columns, below the line under the headline, and the headline sets at 192 pt, read from about 16 ft. The masthead, the kicker and every line from the date down keep their places in both forms."
+        "A poster is 24 by 36 in, with 96 pt margins and a 48 pt baseline, and it prints with no photograph until one is commissioned. Each line takes a size from the sign scale by the distance it is read from: the headline, at 272 pt, from about 23 ft, the date from about 9 ft, the time and place from about 6 ft, and the agenda close up. The date, time and place set in Inter 700, tracked at +0.03 em, so their letters meet the ADA standards’ spacing as a benchmark; nothing on the poster prints under 30 pt.",
+        "The guide keeps the poster’s photograph form for a producer with a commissioned picture. A labeled frame of 1,536 by 408 pt, about 15:4, holds the picture’s place across the twelve columns, below the line under the headline, and the headline sets at 192 pt, read from about 16 ft. The masthead, the kicker and every line from the date down keep their places in both forms."
       ],
       "tokens": [
         "oa.type.title"
@@ -400,7 +432,7 @@
       },
       "correct": {
         "specimen": "s-25-7-correct",
-        "caption": "First the printed poster, with no photograph and its headline at 288 pt, then its photograph form, whose labeled frame holds a commissioned picture’s place, both at one scale: about a seventh of true size on a 1,440 px screen and about an eighth on a 390 px phone. Under them, the distance table gives each line’s size and the distance it reads from."
+        "caption": "First the printed poster, with no photograph and its headline at 272 pt, then its photograph form, whose labeled frame holds a commissioned picture’s place, both at one scale: about a seventh of true size on a 1,440 px screen and about an eighth on a 390 px phone. Under them, the distance table gives each line’s size and the distance it reads from."
       },
       "failure": {
         "specimen": "s-25-7-failure",
@@ -417,15 +449,19 @@
         },
         {
           "label": "Headline",
-          "value": "Inter Tight 800: 288 pt on the printed poster, read from about 24 ft; 192 pt in the photograph form, from about 16 ft"
+          "value": "Inter Tight 800: 272 pt on the printed poster, read from about 23 ft; 192 pt in the photograph form, from about 16 ft"
         },
         {
           "label": "Photograph",
-          "value": "None on the printed poster until one is commissioned; in the photograph form, a labeled frame of 1,536 by 576 pt, 8:3, across the twelve columns"
+          "value": "None on the printed poster until one is commissioned; in the photograph form, a labeled frame of 1,536 by 408 pt, about 15:4, across the twelve columns"
         },
         {
           "label": "Date, time and place",
           "value": "Inter 700 at +0.03 em: the date 96 pt, read from about 9 ft; the time and place 64 pt, from about 6 ft. Each Illustrative label sets one step under its item on the sign scale, 64 pt on the 96 pt date, 48 pt on the 64 pt venue and 30 pt on the 48 pt kicker and web address, after its item on the same line. Where it does not fit, it moves to the next baseline with the item’s last words, so it never starts a line alone"
+        },
+        {
+          "label": "Access line",
+          "value": "Whether the room is step-free, and how to ask for an interpreter, with a date; 40 pt, under the room"
         },
         {
           "label": "Smallest",
@@ -540,7 +576,7 @@
         },
         {
           "label": "Ink",
-          "value": "Every ink by token with its CMYK value; total ink 280 percent at most; Charcoal type at K 100, overprinting; no RGB in the press file"
+          "value": "Every ink by token with its CMYK value; total ink 280 percent at most; Charcoal type at K 100, overprinting; no RGB in the press file. Every rule of 2 pt or less at K 100, a Stone hairline at 0.5 pt; on a ground of more than one ink, reversed type under 12 pt in Inter 600 or heavier. The 2 pt and 12 pt lines are our starting figures: ask the printer for its own specification before the proof, and follow it where the two differ"
         },
         {
           "label": "Reading file",

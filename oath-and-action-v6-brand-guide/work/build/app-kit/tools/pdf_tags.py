@@ -364,15 +364,23 @@ def outline_items(root):
 
 
 def outline_titles(root, own, rep):
-    """PR-S6 (chat 14b): each bookmark whose letters are one of own's takes own's words as its title."""
-    want = {_letters(x): x for x in own if _letters(x)}
+    """PR-S6 (chat 14b): each bookmark whose letters are one of own's takes own's words as its title.
+    Apply 3 (B25): two headings may share their letters and differ in a mark ("Who sets the hours?" on the cover and "Who
+    sets the hours" on page 5). Each bookmark then takes the next of own's titles with those letters, in the file's order,
+    and the last one serves any bookmark after it; before, the later title named both."""
+    want = {}
+    for x in own:
+        if _letters(x):
+            want.setdefault(_letters(x), []).append(x)
     done = []
     for it in outline_items(root):
         t = it.get("/Title")
         k = _letters(t) if t is not None else None
-        if k in want and str(t) != want[k]:
-            it[NameObject("/Title")] = TextStringObject(want[k])
-            done.append(want[k])
+        if k in want:
+            w = want[k].pop(0) if len(want[k]) > 1 else want[k][0]
+            if str(t) != w:
+                it[NameObject("/Title")] = TextStringObject(w)
+                done.append(w)
     rep["outline_titles"] = done
     return len(done)
 

@@ -1,5 +1,5 @@
 {
- "written": "2026-12-15T22:25:08.712Z",
+ "written": "2026-12-15T22:26:27.623Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "specs": "work/research/20261121_Platform-Specifications.json",
  "files": [
@@ -3725,6 +3725,21 @@
    "theme": "light",
    "size": "1,632 by 2,112 px",
    "view": "letter",
+   "device_scale": 2,
+   "expect": {
+    "width": 1632,
+    "height": 2112
+   },
+   "note": "the view at 2x (192 px to the inch), a proof of the printed piece"
+  },
+  {
+   "file": "20261215_Letterhead-Second-Sheet-Proof-1632x2112.png",
+   "spec": "A46",
+   "platform": null,
+   "format": "png",
+   "theme": "light",
+   "size": "1,632 by 2,112 px",
+   "view": "second_sheet",
    "device_scale": 2,
    "expect": {
     "width": 1632,

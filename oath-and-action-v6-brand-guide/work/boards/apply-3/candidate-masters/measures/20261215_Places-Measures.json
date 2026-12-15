@@ -1,0 +1,449 @@
+{
+ "C1-Card-Sign-Off": {
+  "export": "20261128_X-Post-Laws-By-Congress-1080x1350.png",
+  "region_shown": [
+   860,
+   1140,
+   1060,
+   1320
+  ],
+  "box_of_all_changed_pixels": [
+   265,
+   1077,
+   1014,
+   1284
+  ]
+ },
+ "C1-Card-Foot": {
+  "export": "20261128_X-Post-Laws-By-Congress-1080x1350.png",
+  "region_shown": [
+   0,
+   1040,
+   1080,
+   1350
+  ],
+  "box_of_all_changed_pixels": [
+   265,
+   1077,
+   1014,
+   1284
+  ]
+ },
+ "C1-Brief-Cover-Lockup": {
+  "export": "20261205_Research-Brief-01-Page-01-Proof-1632x2112.png",
+  "region_shown": [
+   80,
+   80,
+   760,
+   230
+  ],
+  "box_of_all_changed_pixels": [
+   295,
+   108,
+   679,
+   200
+  ]
+ },
+ "C1-Brief-Running-Head": {
+  "export": "20261205_Research-Brief-01-Page-05-Proof-1632x2112.png",
+  "region_shown": [
+   80,
+   70,
+   760,
+   180
+  ],
+  "box_of_all_changed_pixels": [
+   130,
+   100,
+   174,
+   144
+  ]
+ },
+ "C1-Brief-Page-20-Strip": {
+  "export": "20261205_Research-Brief-01-Page-20-Proof-1632x2112.png",
+  "region_shown": [
+   0,
+   100,
+   1632,
+   800
+  ],
+  "box_of_all_changed_pixels": [
+   327,
+   158,
+   1456,
+   750
+  ]
+ },
+ "C2-Email-Masthead": {
+  "export": "20261128_Email-Masthead-L3-564x96.png",
+  "region_shown": [
+   0,
+   0,
+   564,
+   96
+  ],
+  "box_of_all_changed_pixels": [
+   0,
+   26,
+   442,
+   70
+  ]
+ },
+ "C1-Email-Footer-Lockmark": {
+  "export": "20261128_Email-Footer-Lockmark-48x48.png",
+  "region_shown": [
+   0,
+   0,
+   48,
+   48
+  ],
+  "box_of_all_changed_pixels": [
+   2,
+   2,
+   46,
+   46
+  ]
+ },
+ "C2-Home-Masthead-1440": {
+  "export": "20261121_Web-Home-Page-1440-Light.png",
+  "region_shown": [
+   0,
+   0,
+   720,
+   100
+  ],
+  "box_of_all_changed_pixels": [
+   65,
+   29,
+   285,
+   3177
+  ]
+ },
+ "C2-Home-Masthead-1440-Lockup": {
+  "export": "20261121_Web-Home-Page-1440-Light.png",
+  "region_shown": [
+   56,
+   14,
+   356,
+   86
+  ],
+  "box_of_all_changed_pixels": [
+   65,
+   29,
+   285,
+   3177
+  ]
+ },
+ "C4-Upright-End-Frame-Lockup": {
+  "export": "20261210_Video-End-Frame-Clean-1080x1920.png",
+  "region_shown": [
+   0,
+   880,
+   1080,
+   1280
+  ],
+  "box_of_all_changed_pixels": [
+   315,
+   1049,
+   355,
+   1053
+  ]
+ },
+ "R11, the home link's drawings": {
+  "home-1440-b30-2x": {
+   "named_drawings_in_the_home_link": 4,
+   "displayed": 1,
+   "names_of_the_displayed": [
+    "Oath & Action, home"
+   ],
+   "classes_of_the_displayed": [
+    "ws-l3"
+   ],
+   "hidden_by_display_none": 3,
+   "link_text": ""
+  },
+  "home-360-b30-2x": {
+   "named_drawings_in_the_home_link": 4,
+   "displayed": 1,
+   "names_of_the_displayed": [
+    "Oath & Action, home"
+   ],
+   "classes_of_the_displayed": [
+    "oa-masthead-wm oa-masthead-wm--d"
+   ],
+   "hidden_by_display_none": 3,
+   "link_text": ""
+  },
+  "home-360-today-2x": {
+   "named_drawings_in_the_home_link": 3,
+   "displayed": 1,
+   "names_of_the_displayed": [
+    "Oath & Action, home"
+   ],
+   "classes_of_the_displayed": [
+    "oa-masthead-wm oa-masthead-wm--16"
+   ],
+   "hidden_by_display_none": 2,
+   "link_text": ""
+  },
+  "home-390-b30-1x": {
+   "named_drawings_in_the_home_link": 4,
+   "displayed": 1,
+   "names_of_the_displayed": [
+    "Oath & Action, home"
+   ],
+   "classes_of_the_displayed": [
+    "oa-masthead-wm oa-masthead-wm--24"
+   ],
+   "hidden_by_display_none": 3,
+   "link_text": ""
+  },
+  "home-390-b30-2x": {
+   "named_drawings_in_the_home_link": 4,
+   "displayed": 1,
+   "names_of_the_displayed": [
+    "Oath & Action, home"
+   ],
+   "classes_of_the_displayed": [
+    "oa-masthead-wm oa-masthead-wm--d"
+   ],
+   "hidden_by_display_none": 3,
+   "link_text": ""
+  },
+  "home-390-b30-print": {
+   "named_drawings_in_the_home_link": 4,
+   "displayed": 1,
+   "names_of_the_displayed": [
+    "Oath & Action, home"
+   ],
+   "classes_of_the_displayed": [
+    "oa-masthead-wm oa-masthead-wm--d"
+   ],
+   "hidden_by_display_none": 3,
+   "link_text": ""
+  },
+  "home-390-c2-1x": {
+   "named_drawings_in_the_home_link": 3,
+   "displayed": 1,
+   "names_of_the_displayed": [
+    "Oath & Action, home"
+   ],
+   "classes_of_the_displayed": [
+    "oa-masthead-wm oa-masthead-wm--24"
+   ],
+   "hidden_by_display_none": 2,
+   "link_text": ""
+  },
+  "home-390-today-1x": {
+   "named_drawings_in_the_home_link": 3,
+   "displayed": 1,
+   "names_of_the_displayed": [
+    "Oath & Action, home"
+   ],
+   "classes_of_the_displayed": [
+    "oa-masthead-wm oa-masthead-wm--24"
+   ],
+   "hidden_by_display_none": 2,
+   "link_text": ""
+  },
+  "home-390-today-2x": {
+   "named_drawings_in_the_home_link": 3,
+   "displayed": 1,
+   "names_of_the_displayed": [
+    "Oath & Action, home"
+   ],
+   "classes_of_the_displayed": [
+    "oa-masthead-wm oa-masthead-wm--24"
+   ],
+   "hidden_by_display_none": 2,
+   "link_text": ""
+  }
+ },
+ "plate s-08-opener at 1x": {
+  "size_today": [
+   1000,
+   392
+  ],
+  "size_proposed": [
+   1000,
+   392
+  ],
+  "box_of_changed_pixels": [
+   25,
+   50,
+   575,
+   317
+  ]
+ },
+ "plate s-08-1-correct at 1x": {
+  "size_today": [
+   1000,
+   778
+  ],
+  "size_proposed": [
+   1000,
+   778
+  ],
+  "box_of_changed_pixels": [
+   25,
+   70,
+   410,
+   714
+  ]
+ },
+ "plate s-08-2-correct at 1x": {
+  "size_today": [
+   1000,
+   807
+  ],
+  "size_proposed": [
+   1000,
+   807
+  ],
+  "box_of_changed_pixels": [
+   41,
+   68,
+   349,
+   715
+  ]
+ },
+ "plate s-03-6-correct at 1x": {
+  "size_today": [
+   1000,
+   360
+  ],
+  "size_proposed": [
+   1000,
+   360
+  ],
+  "box_of_changed_pixels": [
+   36,
+   29,
+   285,
+   296
+  ]
+ },
+ "plate s-03-opener at 1x": {
+  "size_today": [
+   1000,
+   457
+  ],
+  "size_proposed": [
+   1000,
+   457
+  ],
+  "box_of_changed_pixels": null
+ },
+ "plate s-03-1-correct at 1x": {
+  "size_today": [
+   1000,
+   225
+  ],
+  "size_proposed": [
+   1000,
+   225
+  ],
+  "box_of_changed_pixels": [
+   318,
+   129,
+   353,
+   132
+  ]
+ },
+ "plate s-03-lockups at 1x": {
+  "size_today": [
+   1000,
+   1021
+  ],
+  "size_proposed": [
+   1000,
+   1021
+  ],
+  "box_of_changed_pixels": [
+   40,
+   82,
+   738,
+   860
+  ]
+ },
+ "plate s-03-l6 at 1x": {
+  "size_today": [
+   1000,
+   287
+  ],
+  "size_proposed": [
+   1000,
+   287
+  ],
+  "box_of_changed_pixels": [
+   205,
+   74,
+   855,
+   164
+  ]
+ },
+ "plate s-04-1-correct at 1x": {
+  "size_today": [
+   1000,
+   404
+  ],
+  "size_proposed": [
+   1000,
+   404
+  ],
+  "box_of_changed_pixels": [
+   36,
+   116,
+   241,
+   164
+  ]
+ },
+ "plate s-04-5-correct at 1x": {
+  "size_today": [
+   1000,
+   401
+  ],
+  "size_proposed": [
+   1000,
+   401
+  ],
+  "box_of_changed_pixels": [
+   141,
+   102,
+   667,
+   309
+  ]
+ },
+ "plate s-04-3-correct at 1x": {
+  "size_today": [
+   1000,
+   431
+  ],
+  "size_proposed": [
+   1000,
+   431
+  ],
+  "box_of_changed_pixels": [
+   24,
+   357,
+   43,
+   379
+  ]
+ },
+ "plate s-04-opener at 1x": {
+  "size_today": [
+   1000,
+   241
+  ],
+  "size_proposed": [
+   1000,
+   241
+  ],
+  "box_of_changed_pixels": [
+   38,
+   120,
+   156,
+   133
+  ]
+ }
+}

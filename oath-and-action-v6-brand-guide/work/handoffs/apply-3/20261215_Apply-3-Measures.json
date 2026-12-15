@@ -9,12 +9,12 @@
   "work/build/guide/chapters/18-components.json": 117336,
   "work/build/app-kit/plates/a44.json": 412911,
   "work/build/app-kit/plates/report-page.css": 13307,
-  "work/build/app-kit/plates/a47.json": 38897,
-  "work/build/app-kit/plates/slide-deck.css": 3518,
-  "work/build/app-kit/plates/a46.json": 13162,
-  "work/build/app-kit/plates/a48.json": 27512,
+  "work/build/app-kit/plates/a47.json": 45391,
+  "work/build/app-kit/plates/slide-deck.css": 4108,
+  "work/build/app-kit/plates/a46.json": 17464,
+  "work/build/app-kit/plates/a48.json": 27222,
   "work/build/app-kit/plates/a49.json": 19729,
-  "work/build/app-kit/plates/print-piece.css": 11130,
+  "work/build/app-kit/plates/print-piece.css": 11306,
   "work/build/guide/chapters/03-identity.json": 27907,
   "work/build/guide/chapters/04-ampersand.json": 24895,
   "work/build/guide/chapters/08-lockmark.json": 16057,
@@ -116,7 +116,29 @@
   "work/build/guide/specimens/s-24-9-correct.html": 541,
   "work/build/guide/specimens/s-24-9-failure.html": 2017,
   "work/build/guide/specimens/s-24-opener.html": 1119,
-  "work/build/guide/specimens/manifest-reports.json": 13107
+  "work/build/guide/specimens/manifest-reports.json": 13107,
+  "work/build/app-kit/plates/a45.json": 66885,
+  "work/build/guide/chapters/25-print.json": 32317,
+  "work/build/guide/specimens/s-25-1-correct.html": 1404,
+  "work/build/guide/specimens/s-25-1-failure.html": 2002,
+  "work/build/guide/specimens/s-25-2-correct.html": 2946,
+  "work/build/guide/specimens/s-25-2-failure.html": 5415,
+  "work/build/guide/specimens/s-25-3-correct.html": 569,
+  "work/build/guide/specimens/s-25-3-failure.html": 2167,
+  "work/build/guide/specimens/s-25-4-correct.html": 1337,
+  "work/build/guide/specimens/s-25-4-failure.html": 1964,
+  "work/build/guide/specimens/s-25-5-correct.html": 1360,
+  "work/build/guide/specimens/s-25-5-failure.html": 1355,
+  "work/build/guide/specimens/s-25-6-correct.html": 1339,
+  "work/build/guide/specimens/s-25-6-failure.html": 1970,
+  "work/build/guide/specimens/s-25-7-correct.html": 6559,
+  "work/build/guide/specimens/s-25-7-failure.html": 1504,
+  "work/build/guide/specimens/s-25-8-correct.html": 572,
+  "work/build/guide/specimens/s-25-8-failure.html": 1947,
+  "work/build/guide/specimens/s-25-9-correct.html": 4363,
+  "work/build/guide/specimens/s-25-9-failure.html": 2145,
+  "work/build/guide/specimens/s-25-opener.html": 1863,
+  "work/build/guide/specimens/manifest-print.json": 9218
  },
  "rows": [
   {
@@ -532,6 +554,74 @@
      "path": "work/build/guide/specimens/manifest-reports.json",
      "before": 13118,
      "after": 13107
+    }
+   ]
+  },
+  {
+   "time": "2026-12-15T22:30:50Z",
+   "owner": "EP",
+   "label": "B11, B13, B28, FE8-15, FE12-18, FE8-12, FE8-17 and the editor's chapter 25 words: the plates of A45 to A49, the print and slide styles, chapter 25's file and specimens",
+   "bytes": 14917,
+   "files": [
+    {
+     "path": "work/build/app-kit/plates/a45.json",
+     "before": 66128,
+     "after": 66885
+    },
+    {
+     "path": "work/build/app-kit/plates/a46.json",
+     "before": 13162,
+     "after": 17464
+    },
+    {
+     "path": "work/build/app-kit/plates/a47.json",
+     "before": 38897,
+     "after": 45391
+    },
+    {
+     "path": "work/build/app-kit/plates/a48.json",
+     "before": 27512,
+     "after": 27222
+    },
+    {
+     "path": "work/build/app-kit/plates/print-piece.css",
+     "before": 11130,
+     "after": 11306
+    },
+    {
+     "path": "work/build/app-kit/plates/slide-deck.css",
+     "before": 3518,
+     "after": 4108
+    },
+    {
+     "path": "work/build/guide/chapters/25-print.json",
+     "before": 30026,
+     "after": 32317
+    },
+    {
+     "path": "work/build/guide/specimens/s-25-4-correct.html",
+     "before": 1324,
+     "after": 1337
+    },
+    {
+     "path": "work/build/guide/specimens/s-25-5-correct.html",
+     "before": 1348,
+     "after": 1360
+    },
+    {
+     "path": "work/build/guide/specimens/s-25-7-correct.html",
+     "before": 6328,
+     "after": 6559
+    },
+    {
+     "path": "work/build/guide/specimens/s-25-9-correct.html",
+     "before": 4361,
+     "after": 4363
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-print.json",
+     "before": 8879,
+     "after": 9218
     }
    ]
   }

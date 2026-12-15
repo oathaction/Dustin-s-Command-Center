@@ -72,7 +72,7 @@
   "chapter": "25",
   "rule": "25.4",
   "width_px": null,
-  "alt": "A Letter page with the wordmark at its head, a dated letter in its text area and a footer with the tagline and the editorial commitment.",
+  "alt": "Two Letter pages. The first has the wordmark at its head, a dated letter with the chair’s address under the date, and a footer with the tagline and the editorial commitment. The second has no wordmark: a letter’s last paragraph, its close and signature, and a footer with the lockmark and Page 2.",
   "illustrative": false,
   "notes": "Drawn by the application kit. It draws print at true points (1 pt as 1.333 px), so its type sits off the screen type scale by design (D2-254's print exemption, 15c-GC-1, chat 15d).",
   "check_exempt": [
@@ -96,7 +96,7 @@
   "chapter": "25",
   "rule": "25.5",
   "width_px": null,
-  "alt": "Two slides: a dark blue cover with a white title and the wordmark, and a light slide with a two-line title, a short paragraph and a source line.",
+  "alt": "Four slides: a dark blue cover with a white title and the wordmark; a light section opener with the numeral 02 over a question; a light slide with a two-line title, a short paragraph and a source line; and a light slide with a card under a red band, the day 14 set large beside its date, and one step.",
   "illustrative": false,
   "notes": "Drawn by the application kit. It draws print at true points (1 pt as 1.333 px), so its type sits off the screen type scale by design (D2-254's print exemption, 15c-GC-1, chat 15d).",
   "check_exempt": [
@@ -145,7 +145,7 @@
   "chapter": "25",
   "rule": "25.7",
   "width_px": null,
-  "alt": "Two tall posters at one scale. The printed poster comes first, with a two-line headline set large at the top, then the date, time and place in large type, a three-part agenda and a card under a red band. Its photograph form follows, with a smaller headline over a labeled placeholder for a photograph and the same date, agenda and card. A table of each line’s size and the distance it reads from comes last.",
+  "alt": "Two tall posters at one scale. The printed poster comes first, with a two-line headline set large at the top, then the date, time and place in large type, a line on access, a three-part agenda and a card under a red band. Its photograph form follows, with a smaller headline over a labeled placeholder for a photograph and the same date, agenda and card. A table of each line’s size and the distance it reads from comes last.",
   "illustrative": false,
   "notes": "Drawn by the application kit. It draws print at true points (1 pt as 1.333 px), so its type sits off the screen type scale by design (D2-254's print exemption, 15c-GC-1, chat 15d).",
   "check_exempt": [

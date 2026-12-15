@@ -4,7 +4,8 @@ Writes one HTML sheet for each decision into a scratch folder, original over pro
 Charcoal, and the capture jobs that apply3_identity_capture.cjs runs at device scale 1 and 2. Each sheet reads today's
 masters from work/build/assets/ and the candidates from work/boards/apply-3/candidate-masters/. Where the proposal
 differs by screen (C1, B35), the sheet carries both drawings and a media query shows the one the proposal names, as the
-guide's own switch does (min-resolution: 1.5dppx for the marks, 2dppx for the icons).
+guide's own switches do: the marks' pixel masters only where a CSS pixel is one device pixel (resolution: 1dppx, the end
+mark's switch, DR-180), the icons' fits under 2dppx (DR-179).
 
 "Today" for C3 and C6 comes from the guide's own functions (stage_a_identity_s03.l4 to l7, stage_a_identity_s04.headline),
 imported read-only with their masters set inline.
@@ -83,7 +84,7 @@ def page(title, body, extra_css=""):
             ".np{background:#DCD9D2;color:#121212}.ch{background:#121212;color:#DCD9D2}.wh{background:#FFFFFF;color:#121212;outline:1px solid #ccc}.pr{background:#1F2D5A;color:#fff}"
             ".r{display:flex;align-items:flex-end;gap:32px;margin:0 0 24px}.r:last-child{margin-bottom:0}.b{padding:24px;margin:0 0 12px;width:max-content}"
             ".c{line-height:0}.t{font:11px/1.2 Inter,Arial,sans-serif;margin:0 0 6px;opacity:.75}"
-            ".at2{display:none!important}@media (min-resolution:1.5dppx){.at1{display:none!important}.at2{display:block!important}}"
+            ".at2{display:none!important}@media not (resolution:1dppx){.at1{display:none!important}.at2{display:block!important}}"
             ".i2{display:none!important}@media (min-resolution:2dppx){.i1{display:none!important}.i2{display:block!important}}"
             f"{extra_css}</style></head><body>{body}</body></html>")
 
@@ -324,6 +325,23 @@ def b35():
     sheet("b35", "B35 icons", body, shots=[f"#b35-{n}-{k}-{x}" for n in ("row", "41", "small") for k in ("np", "ch") for x in "op"], width=1700)
 
 
+# --------------------------------------------------------------------------------------------------------------- B30
+def b30():
+    """The wordmark at 16 and 24 px tall on screens between 1x and 2x (the main session's ruling of 22:25 UTC: the pixel
+    masters draw only where a CSS pixel is one device pixel, and every denser screen takes the display master). Three
+    blocks on each ground: today's pixel masters, the redrawn pixel masters (C2), and the display master."""
+    body = ""
+    for key in ("np", "ch"):
+        for bid, f16, f24 in (("t", WMK[16], WMK[24]), ("c", WMC[16], WMC[24]), ("d", WMC["display"], WMC["display"])):
+            body += (f'<div class="g {key}" style="padding:0;background:none;outline:0"><div class="b {key}" id="b30-{key}-{bid}" style="{HOOKS[key]}">'
+                     + cells([inline(f16, h=16), inline(f24, h=24)]) + "</div></div>")
+    SHEETS["b30"] = page("B30 wordmark between 1x and 2x", body)
+    for k in (1.25, 1.5, 2):
+        JOBS.append({"html": str(OUT / "sheets" / "b30.html"), "width": 900, "height": 700, "scale": k,
+                     "shots": [{"out": str(OUT / "cap" / f"b30-{key}-{bid}-{str(k).replace('.', '')}x.png"), "selector": f"#b30-{key}-{bid}", "page_clip": True}
+                               for key in ("np", "ch") for bid in "tcd"]})
+
+
 # --------------------------------------------------------------------------------------------------------------- R14
 def r14():
     """Forced colors: each candidate inline as the kit places one, with the page's own rule that turns the hooks to the
@@ -350,7 +368,7 @@ def main():
         sys.exit("give the scratch folder")
     (OUT / "sheets").mkdir(parents=True, exist_ok=True)
     (OUT / "cap").mkdir(parents=True, exist_ok=True)
-    for fn in (c1, c2, c4, c4x, c5, c3, c6, b35, r14):
+    for fn in (c1, c2, c4, c4x, c5, c3, c6, b35, b30, r14):
         fn()
     for name, html in SHEETS.items():
         (OUT / "sheets" / f"{name}.html").write_text(html)

@@ -985,5 +985,572 @@
   "device_scale": 1,
   "source": "r14 sheet, no forced colors",
   "note": ""
+ },
+ "20261215_C1-Card-Sign-Off-Today.webp": {
+  "width": 200,
+  "height": 180,
+  "device_scale": 1,
+  "source": "20261128_X-Post-Laws-By-Congress-1080x1350.png, the box (860, 1140, 1060, 1320)",
+  "note": "the sign-off, 96 px, on the X card"
+ },
+ "20261215_C1-Card-Sign-Off-Hard-Pixels-Today.webp": {
+  "width": 600,
+  "height": 540,
+  "device_scale": 1,
+  "source": "20261128_X-Post-Laws-By-Congress-1080x1350.png, the box (860, 1140, 1060, 1320), each pixel 3 times",
+  "note": "the sign-off, 96 px, on the X card"
+ },
+ "20261215_C1-Card-Sign-Off-Proposed.webp": {
+  "width": 200,
+  "height": 180,
+  "device_scale": 1,
+  "source": "20261128_X-Post-Laws-By-Congress-1080x1350.png, the box (860, 1140, 1060, 1320)",
+  "note": "the sign-off, 96 px, on the X card"
+ },
+ "20261215_C1-Card-Sign-Off-Hard-Pixels-Proposed.webp": {
+  "width": 600,
+  "height": 540,
+  "device_scale": 1,
+  "source": "20261128_X-Post-Laws-By-Congress-1080x1350.png, the box (860, 1140, 1060, 1320), each pixel 3 times",
+  "note": "the sign-off, 96 px, on the X card"
+ },
+ "20261215_C1-Card-Foot-Today.webp": {
+  "width": 1080,
+  "height": 310,
+  "device_scale": 1,
+  "source": "20261128_X-Post-Laws-By-Congress-1080x1350.png, the box (0, 1040, 1080, 1350)",
+  "note": "the card's foot, with the wordmark and the sign-off"
+ },
+ "20261215_C1-Card-Foot-Proposed.webp": {
+  "width": 1080,
+  "height": 310,
+  "device_scale": 1,
+  "source": "20261128_X-Post-Laws-By-Congress-1080x1350.png, the box (0, 1040, 1080, 1350)",
+  "note": "the card's foot, with the wordmark and the sign-off"
+ },
+ "20261215_C1-Brief-Cover-Lockup-Today.webp": {
+  "width": 680,
+  "height": 150,
+  "device_scale": 2,
+  "source": "20261205_Research-Brief-01-Page-01-Proof-1632x2112.png, the box (80, 80, 760, 230)",
+  "note": "the cover's lockup, L3 from its print master"
+ },
+ "20261215_C1-Brief-Cover-Lockup-Proposed.webp": {
+  "width": 680,
+  "height": 150,
+  "device_scale": 2,
+  "source": "20261205_Research-Brief-01-Page-01-Proof-1632x2112.png, the box (80, 80, 760, 230)",
+  "note": "the cover's lockup, L3 from its print master"
+ },
+ "20261215_C1-Brief-Running-Head-Today.webp": {
+  "width": 680,
+  "height": 110,
+  "device_scale": 2,
+  "source": "20261205_Research-Brief-01-Page-05-Proof-1632x2112.png, the box (80, 70, 760, 180)",
+  "note": "a running head, with the lockmark at 18 pt"
+ },
+ "20261215_C1-Brief-Running-Head-Proposed.webp": {
+  "width": 680,
+  "height": 110,
+  "device_scale": 2,
+  "source": "20261205_Research-Brief-01-Page-05-Proof-1632x2112.png, the box (80, 70, 760, 180)",
+  "note": "a running head, with the lockmark at 18 pt"
+ },
+ "20261215_C1-Brief-Page-20-Strip-Today.webp": {
+  "width": 1632,
+  "height": 700,
+  "device_scale": 2,
+  "source": "20261205_Research-Brief-01-Page-20-Proof-1632x2112.png, the box (0, 100, 1632, 800)",
+  "note": "page 20's closing strip, L6"
+ },
+ "20261215_C1-Brief-Page-20-Strip-Proposed.webp": {
+  "width": 1632,
+  "height": 700,
+  "device_scale": 2,
+  "source": "20261205_Research-Brief-01-Page-20-Proof-1632x2112.png, the box (0, 100, 1632, 800)",
+  "note": "page 20's closing strip, L6"
+ },
+ "20261215_C2-Email-Masthead-Today.webp": {
+  "width": 564,
+  "height": 96,
+  "device_scale": 2,
+  "source": "20261128_Email-Masthead-L3-564x96.png, the box (0, 0, 564, 96)",
+  "note": "the email's masthead picture, 282 by 48 px at twice size"
+ },
+ "20261215_C2-Email-Masthead-Proposed.webp": {
+  "width": 564,
+  "height": 96,
+  "device_scale": 2,
+  "source": "20261128_Email-Masthead-L3-564x96.png, the box (0, 0, 564, 96)",
+  "note": "the email's masthead picture, 282 by 48 px at twice size"
+ },
+ "20261215_C1-Email-Footer-Lockmark-Today.webp": {
+  "width": 48,
+  "height": 48,
+  "device_scale": 2,
+  "source": "20261128_Email-Footer-Lockmark-48x48.png, the box (0, 0, 48, 48)",
+  "note": "the email footer's lockmark, 24 px at twice size"
+ },
+ "20261215_C1-Email-Footer-Lockmark-Hard-Pixels-Today.webp": {
+  "width": 288,
+  "height": 288,
+  "device_scale": 2,
+  "source": "20261128_Email-Footer-Lockmark-48x48.png, the box (0, 0, 48, 48), each pixel 6 times",
+  "note": "the email footer's lockmark, 24 px at twice size"
+ },
+ "20261215_C1-Email-Footer-Lockmark-Proposed.webp": {
+  "width": 48,
+  "height": 48,
+  "device_scale": 2,
+  "source": "20261128_Email-Footer-Lockmark-48x48.png, the box (0, 0, 48, 48)",
+  "note": "the email footer's lockmark, 24 px at twice size"
+ },
+ "20261215_C1-Email-Footer-Lockmark-Hard-Pixels-Proposed.webp": {
+  "width": 288,
+  "height": 288,
+  "device_scale": 2,
+  "source": "20261128_Email-Footer-Lockmark-48x48.png, the box (0, 0, 48, 48), each pixel 6 times",
+  "note": "the email footer's lockmark, 24 px at twice size"
+ },
+ "20261215_C2-Home-Masthead-1440-Today.webp": {
+  "width": 720,
+  "height": 100,
+  "device_scale": 1,
+  "source": "20261121_Web-Home-Page-1440-Light.png, the box (0, 0, 720, 100)",
+  "note": "the home page's masthead at 1440 px, its left half"
+ },
+ "20261215_C2-Home-Masthead-1440-Proposed.webp": {
+  "width": 720,
+  "height": 100,
+  "device_scale": 1,
+  "source": "20261121_Web-Home-Page-1440-Light.png, the box (0, 0, 720, 100)",
+  "note": "the home page's masthead at 1440 px, its left half"
+ },
+ "20261215_C2-Home-Masthead-1440-Lockup-Today.webp": {
+  "width": 300,
+  "height": 72,
+  "device_scale": 1,
+  "source": "20261121_Web-Home-Page-1440-Light.png, the box (56, 14, 356, 86)",
+  "note": "L3 in the masthead"
+ },
+ "20261215_C2-Home-Masthead-1440-Lockup-Hard-Pixels-Today.webp": {
+  "width": 1200,
+  "height": 288,
+  "device_scale": 1,
+  "source": "20261121_Web-Home-Page-1440-Light.png, the box (56, 14, 356, 86), each pixel 4 times",
+  "note": "L3 in the masthead"
+ },
+ "20261215_C2-Home-Masthead-1440-Lockup-Proposed.webp": {
+  "width": 300,
+  "height": 72,
+  "device_scale": 1,
+  "source": "20261121_Web-Home-Page-1440-Light.png, the box (56, 14, 356, 86)",
+  "note": "L3 in the masthead"
+ },
+ "20261215_C2-Home-Masthead-1440-Lockup-Hard-Pixels-Proposed.webp": {
+  "width": 1200,
+  "height": 288,
+  "device_scale": 1,
+  "source": "20261121_Web-Home-Page-1440-Light.png, the box (56, 14, 356, 86), each pixel 4 times",
+  "note": "L3 in the masthead"
+ },
+ "20261215_C4-Upright-End-Frame-Lockup-Today.webp": {
+  "width": 1080,
+  "height": 400,
+  "device_scale": 1,
+  "source": "20261210_Video-End-Frame-Clean-1080x1920.png, the box (0, 880, 1080, 1280)",
+  "note": "the upright end frame, the band that holds the marks"
+ },
+ "20261215_C4-Upright-End-Frame-Lockup-Proposed.webp": {
+  "width": 1080,
+  "height": 400,
+  "device_scale": 1,
+  "source": "20261210_Video-End-Frame-Clean-1080x1920.png, the box (0, 880, 1080, 1280)",
+  "note": "the upright end frame, the band that holds the marks"
+ },
+ "20261215_C2-Home-Masthead-390-1x-Today.webp": {
+  "width": 390,
+  "height": 64,
+  "device_scale": 1,
+  "source": "the scratch build's home page, 390-today-1x",
+  "note": "the home page at 390 px on a 1x screen"
+ },
+ "20261215_C2-Home-Masthead-390-1x-Proposed.webp": {
+  "width": 390,
+  "height": 64,
+  "device_scale": 1,
+  "source": "the scratch build's home page, 390-c2-1x",
+  "note": "the same, the 24 px wordmark swapped in the open page"
+ },
+ "20261215_B30-Phone-Masthead-390-2x-Today.webp": {
+  "width": 780,
+  "height": 128,
+  "device_scale": 2,
+  "source": "the scratch build's home page, 390-today-2x",
+  "note": "the home page at 390 px on a 2x screen"
+ },
+ "20261215_B30-Phone-Masthead-390-2x-Proposed.webp": {
+  "width": 780,
+  "height": 128,
+  "device_scale": 2,
+  "source": "the scratch build's home page, 390-b30-2x",
+  "note": "the same with the display master, added in the open page"
+ },
+ "20261215_B30-Phone-Masthead-360-2x-Today.webp": {
+  "width": 720,
+  "height": 128,
+  "device_scale": 2,
+  "source": "the scratch build's home page, 360-today-2x",
+  "note": "the home page at 360 px on a 2x screen"
+ },
+ "20261215_B30-Phone-Masthead-360-2x-Proposed.webp": {
+  "width": 720,
+  "height": 128,
+  "device_scale": 2,
+  "source": "the scratch build's home page, 360-b30-2x",
+  "note": "the same with the display master, added in the open page"
+ },
+ "20261215_C1-Guide-Plate-S-08-Opener-1x-Today.webp": {
+  "width": 1000,
+  "height": 392,
+  "device_scale": 1,
+  "source": "the identity chain's preview, plate s-08-opener, today's masters",
+  "note": ""
+ },
+ "20261215_C1-Guide-Plate-S-08-Opener-1x-Proposed.webp": {
+  "width": 1000,
+  "height": 392,
+  "device_scale": 1,
+  "source": "the identity chain's preview, plate s-08-opener, the candidates in a scratch copy",
+  "note": ""
+ },
+ "20261215_C1-Guide-Plate-S-08-Opener-2x-Today.webp": {
+  "width": 2000,
+  "height": 784,
+  "device_scale": 2,
+  "source": "the identity chain's preview, plate s-08-opener, today's masters",
+  "note": ""
+ },
+ "20261215_C1-Guide-Plate-S-08-Opener-2x-Proposed.webp": {
+  "width": 2000,
+  "height": 784,
+  "device_scale": 2,
+  "source": "the identity chain's preview, plate s-08-opener, the candidates in a scratch copy",
+  "note": ""
+ },
+ "20261215_C1-Guide-Plate-S-08-1-Correct-1x-Today.webp": {
+  "width": 1000,
+  "height": 778,
+  "device_scale": 1,
+  "source": "the identity chain's preview, plate s-08-1-correct, today's masters",
+  "note": ""
+ },
+ "20261215_C1-Guide-Plate-S-08-1-Correct-1x-Proposed.webp": {
+  "width": 1000,
+  "height": 778,
+  "device_scale": 1,
+  "source": "the identity chain's preview, plate s-08-1-correct, the candidates in a scratch copy",
+  "note": ""
+ },
+ "20261215_C1-Guide-Plate-S-08-1-Correct-2x-Today.webp": {
+  "width": 2000,
+  "height": 1556,
+  "device_scale": 2,
+  "source": "the identity chain's preview, plate s-08-1-correct, today's masters",
+  "note": ""
+ },
+ "20261215_C1-Guide-Plate-S-08-1-Correct-2x-Proposed.webp": {
+  "width": 2000,
+  "height": 1556,
+  "device_scale": 2,
+  "source": "the identity chain's preview, plate s-08-1-correct, the candidates in a scratch copy",
+  "note": ""
+ },
+ "20261215_C1-Guide-Plate-S-08-2-Correct-1x-Today.webp": {
+  "width": 1000,
+  "height": 807,
+  "device_scale": 1,
+  "source": "the identity chain's preview, plate s-08-2-correct, today's masters",
+  "note": ""
+ },
+ "20261215_C1-Guide-Plate-S-08-2-Correct-1x-Proposed.webp": {
+  "width": 1000,
+  "height": 807,
+  "device_scale": 1,
+  "source": "the identity chain's preview, plate s-08-2-correct, the candidates in a scratch copy",
+  "note": ""
+ },
+ "20261215_C1-Guide-Plate-S-08-2-Correct-2x-Today.webp": {
+  "width": 2000,
+  "height": 1614,
+  "device_scale": 2,
+  "source": "the identity chain's preview, plate s-08-2-correct, today's masters",
+  "note": ""
+ },
+ "20261215_C1-Guide-Plate-S-08-2-Correct-2x-Proposed.webp": {
+  "width": 2000,
+  "height": 1614,
+  "device_scale": 2,
+  "source": "the identity chain's preview, plate s-08-2-correct, the candidates in a scratch copy",
+  "note": ""
+ },
+ "20261215_C2-Guide-Plate-S-03-6-Correct-1x-Today.webp": {
+  "width": 1000,
+  "height": 360,
+  "device_scale": 1,
+  "source": "the identity chain's preview, plate s-03-6-correct, today's masters",
+  "note": ""
+ },
+ "20261215_C2-Guide-Plate-S-03-6-Correct-1x-Proposed.webp": {
+  "width": 1000,
+  "height": 360,
+  "device_scale": 1,
+  "source": "the identity chain's preview, plate s-03-6-correct, the candidates in a scratch copy",
+  "note": ""
+ },
+ "20261215_C2-Guide-Plate-S-03-6-Correct-2x-Today.webp": {
+  "width": 2000,
+  "height": 720,
+  "device_scale": 2,
+  "source": "the identity chain's preview, plate s-03-6-correct, today's masters",
+  "note": ""
+ },
+ "20261215_C2-Guide-Plate-S-03-6-Correct-2x-Proposed.webp": {
+  "width": 2000,
+  "height": 720,
+  "device_scale": 2,
+  "source": "the identity chain's preview, plate s-03-6-correct, the candidates in a scratch copy",
+  "note": ""
+ },
+ "20261215_C2-Guide-Plate-S-03-Opener-1x-Today.webp": {
+  "width": 1000,
+  "height": 457,
+  "device_scale": 1,
+  "source": "the identity chain's preview, plate s-03-opener, today's masters",
+  "note": ""
+ },
+ "20261215_C2-Guide-Plate-S-03-Opener-1x-Proposed.webp": {
+  "width": 1000,
+  "height": 457,
+  "device_scale": 1,
+  "source": "the identity chain's preview, plate s-03-opener, the candidates in a scratch copy",
+  "note": ""
+ },
+ "20261215_C2-Guide-Plate-S-03-Opener-2x-Today.webp": {
+  "width": 2000,
+  "height": 914,
+  "device_scale": 2,
+  "source": "the identity chain's preview, plate s-03-opener, today's masters",
+  "note": ""
+ },
+ "20261215_C2-Guide-Plate-S-03-Opener-2x-Proposed.webp": {
+  "width": 2000,
+  "height": 914,
+  "device_scale": 2,
+  "source": "the identity chain's preview, plate s-03-opener, the candidates in a scratch copy",
+  "note": ""
+ },
+ "20261215_C4-Guide-Plate-S-03-1-Correct-1x-Today.webp": {
+  "width": 1000,
+  "height": 225,
+  "device_scale": 1,
+  "source": "the identity chain's preview, plate s-03-1-correct, today's masters",
+  "note": ""
+ },
+ "20261215_C4-Guide-Plate-S-03-1-Correct-1x-Proposed.webp": {
+  "width": 1000,
+  "height": 225,
+  "device_scale": 1,
+  "source": "the identity chain's preview, plate s-03-1-correct, the candidates in a scratch copy",
+  "note": ""
+ },
+ "20261215_C4-Guide-Plate-S-03-1-Correct-2x-Today.webp": {
+  "width": 2000,
+  "height": 450,
+  "device_scale": 2,
+  "source": "the identity chain's preview, plate s-03-1-correct, today's masters",
+  "note": ""
+ },
+ "20261215_C4-Guide-Plate-S-03-1-Correct-2x-Proposed.webp": {
+  "width": 2000,
+  "height": 450,
+  "device_scale": 2,
+  "source": "the identity chain's preview, plate s-03-1-correct, the candidates in a scratch copy",
+  "note": ""
+ },
+ "20261215_C3-Guide-Plate-S-03-Lockups-1x-Today.webp": {
+  "width": 1000,
+  "height": 1021,
+  "device_scale": 1,
+  "source": "the identity chain's preview, plate s-03-lockups, today's masters",
+  "note": ""
+ },
+ "20261215_C3-Guide-Plate-S-03-Lockups-1x-Proposed.webp": {
+  "width": 1000,
+  "height": 1021,
+  "device_scale": 1,
+  "source": "the identity chain's preview, plate s-03-lockups, the candidates in a scratch copy",
+  "note": ""
+ },
+ "20261215_C3-Guide-Plate-S-03-Lockups-2x-Today.webp": {
+  "width": 2000,
+  "height": 2042,
+  "device_scale": 2,
+  "source": "the identity chain's preview, plate s-03-lockups, today's masters",
+  "note": ""
+ },
+ "20261215_C3-Guide-Plate-S-03-Lockups-2x-Proposed.webp": {
+  "width": 2000,
+  "height": 2042,
+  "device_scale": 2,
+  "source": "the identity chain's preview, plate s-03-lockups, the candidates in a scratch copy",
+  "note": ""
+ },
+ "20261215_C3-Guide-Plate-S-03-L6-1x-Today.webp": {
+  "width": 1000,
+  "height": 287,
+  "device_scale": 1,
+  "source": "the identity chain's preview, plate s-03-l6, today's masters",
+  "note": ""
+ },
+ "20261215_C3-Guide-Plate-S-03-L6-1x-Proposed.webp": {
+  "width": 1000,
+  "height": 287,
+  "device_scale": 1,
+  "source": "the identity chain's preview, plate s-03-l6, the candidates in a scratch copy",
+  "note": ""
+ },
+ "20261215_C3-Guide-Plate-S-03-L6-2x-Today.webp": {
+  "width": 2000,
+  "height": 574,
+  "device_scale": 2,
+  "source": "the identity chain's preview, plate s-03-l6, today's masters",
+  "note": ""
+ },
+ "20261215_C3-Guide-Plate-S-03-L6-2x-Proposed.webp": {
+  "width": 2000,
+  "height": 574,
+  "device_scale": 2,
+  "source": "the identity chain's preview, plate s-03-l6, the candidates in a scratch copy",
+  "note": ""
+ },
+ "20261215_C4-Guide-Plate-S-04-1-Correct-1x-Today.webp": {
+  "width": 1000,
+  "height": 404,
+  "device_scale": 1,
+  "source": "the identity chain's preview, plate s-04-1-correct, today's masters",
+  "note": ""
+ },
+ "20261215_C4-Guide-Plate-S-04-1-Correct-1x-Proposed.webp": {
+  "width": 1000,
+  "height": 404,
+  "device_scale": 1,
+  "source": "the identity chain's preview, plate s-04-1-correct, the candidates in a scratch copy",
+  "note": ""
+ },
+ "20261215_C4-Guide-Plate-S-04-1-Correct-2x-Today.webp": {
+  "width": 2000,
+  "height": 808,
+  "device_scale": 2,
+  "source": "the identity chain's preview, plate s-04-1-correct, today's masters",
+  "note": ""
+ },
+ "20261215_C4-Guide-Plate-S-04-1-Correct-2x-Proposed.webp": {
+  "width": 2000,
+  "height": 808,
+  "device_scale": 2,
+  "source": "the identity chain's preview, plate s-04-1-correct, the candidates in a scratch copy",
+  "note": ""
+ },
+ "20261215_C5-Guide-Plate-S-04-5-Correct-1x-Today.webp": {
+  "width": 1000,
+  "height": 401,
+  "device_scale": 1,
+  "source": "the identity chain's preview, plate s-04-5-correct, today's masters",
+  "note": ""
+ },
+ "20261215_C5-Guide-Plate-S-04-5-Correct-1x-Proposed.webp": {
+  "width": 1000,
+  "height": 401,
+  "device_scale": 1,
+  "source": "the identity chain's preview, plate s-04-5-correct, the candidates in a scratch copy",
+  "note": ""
+ },
+ "20261215_C5-Guide-Plate-S-04-5-Correct-2x-Today.webp": {
+  "width": 2000,
+  "height": 802,
+  "device_scale": 2,
+  "source": "the identity chain's preview, plate s-04-5-correct, today's masters",
+  "note": ""
+ },
+ "20261215_C5-Guide-Plate-S-04-5-Correct-2x-Proposed.webp": {
+  "width": 2000,
+  "height": 802,
+  "device_scale": 2,
+  "source": "the identity chain's preview, plate s-04-5-correct, the candidates in a scratch copy",
+  "note": ""
+ },
+ "20261215_C6-Guide-Plate-S-04-3-Correct-1x-Today.webp": {
+  "width": 1000,
+  "height": 431,
+  "device_scale": 1,
+  "source": "the identity chain's preview, plate s-04-3-correct, today's masters",
+  "note": ""
+ },
+ "20261215_C6-Guide-Plate-S-04-3-Correct-1x-Proposed.webp": {
+  "width": 1000,
+  "height": 431,
+  "device_scale": 1,
+  "source": "the identity chain's preview, plate s-04-3-correct, the candidates in a scratch copy",
+  "note": ""
+ },
+ "20261215_C6-Guide-Plate-S-04-3-Correct-2x-Today.webp": {
+  "width": 2000,
+  "height": 862,
+  "device_scale": 2,
+  "source": "the identity chain's preview, plate s-04-3-correct, today's masters",
+  "note": ""
+ },
+ "20261215_C6-Guide-Plate-S-04-3-Correct-2x-Proposed.webp": {
+  "width": 2000,
+  "height": 862,
+  "device_scale": 2,
+  "source": "the identity chain's preview, plate s-04-3-correct, the candidates in a scratch copy",
+  "note": ""
+ },
+ "20261215_C6-Guide-Plate-S-04-Opener-1x-Today.webp": {
+  "width": 1000,
+  "height": 241,
+  "device_scale": 1,
+  "source": "the identity chain's preview, plate s-04-opener, today's masters",
+  "note": ""
+ },
+ "20261215_C6-Guide-Plate-S-04-Opener-1x-Proposed.webp": {
+  "width": 1000,
+  "height": 241,
+  "device_scale": 1,
+  "source": "the identity chain's preview, plate s-04-opener, the candidates in a scratch copy",
+  "note": ""
+ },
+ "20261215_C6-Guide-Plate-S-04-Opener-2x-Today.webp": {
+  "width": 2000,
+  "height": 482,
+  "device_scale": 2,
+  "source": "the identity chain's preview, plate s-04-opener, today's masters",
+  "note": ""
+ },
+ "20261215_C6-Guide-Plate-S-04-Opener-2x-Proposed.webp": {
+  "width": 2000,
+  "height": 482,
+  "device_scale": 2,
+  "source": "the identity chain's preview, plate s-04-opener, the candidates in a scratch copy",
+  "note": ""
+ },
+ "20261215_T1-Rule-12-2-Mock-Page-Heading-2x-Today.webp": {
+  "width": 712,
+  "height": 250,
+  "device_scale": 2,
+  "source": "the identity chain's preview at the starting commit, plate s-12-watermark-correct, the mock report page's kicker and heading",
+  "note": ""
  }
 }

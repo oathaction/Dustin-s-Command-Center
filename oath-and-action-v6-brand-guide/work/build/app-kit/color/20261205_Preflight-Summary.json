@@ -133,22 +133,6 @@
       ]
      },
      {
-      "ink": "oa.color.palette.stone",
-      "cmyk": [
-       59,
-       43,
-       29,
-       36
-      ],
-      "total": 167,
-      "cmyk_in_file": [
-       59.0,
-       43.0,
-       29.0,
-       36.0
-      ]
-     },
-     {
       "ink": "oa.color.palette.white",
       "cmyk": [
        0,
@@ -163,6 +147,22 @@
        0.0,
        0.0
       ]
+     },
+     {
+      "ink": "oa.color.palette.stone",
+      "cmyk": [
+       59,
+       43,
+       29,
+       36
+      ],
+      "total": 167,
+      "cmyk_in_file": [
+       59.0,
+       43.0,
+       29.0,
+       36.0
+      ]
      }
     ],
     "count": 7,
@@ -172,7 +172,7 @@
     "tac_limit": 280,
     "passes": true,
     "tac_max_vector": 261,
-    "black_plate_overprinting": 154,
+    "black_plate_overprinting": 179,
     "black_plate_knocking_out": 0,
     "rgb": 0,
     "color_spaces": {},
@@ -325,32 +325,16 @@
        0.0,
        0.0
       ]
-     },
-     {
-      "ink": "oa.color.palette.stone",
-      "cmyk": [
-       59,
-       43,
-       29,
-       36
-      ],
-      "total": 167,
-      "cmyk_in_file": [
-       59.0,
-       43.0,
-       29.0,
-       36.0
-      ]
      }
     ],
-    "count": 6,
+    "count": 5,
     "tac_max": 261.2,
     "tac_max_page": 1,
     "tac_max_read": "separations, 150 dpi, overprint simulated",
     "tac_limit": 280,
     "passes": true,
     "tac_max_vector": 261,
-    "black_plate_overprinting": 24,
+    "black_plate_overprinting": 36,
     "black_plate_knocking_out": 0,
     "rgb": 0,
     "color_spaces": {},
@@ -384,10 +368,14 @@
     "title": "Who votes in the primary that decides the seat?",
     "lang": "en-US",
     "title_shown": true,
-    "bookmarks": 6,
+    "bookmarks": 10,
     "headings": [
      "H1",
      "H2",
+     "H2",
+     "H3",
+     "H2",
+     "H3",
      "H2",
      "H3",
      "H2",
@@ -397,7 +385,7 @@
      2,
      2
     ],
-    "pages": 7,
+    "pages": 11,
     "verapdf_ua1": true
    }
   ],
@@ -445,22 +433,6 @@
    {
     "inks": [
      {
-      "ink": "oa.color.palette.charcoal",
-      "cmyk": [
-       84,
-       58,
-       27,
-       92
-      ],
-      "total": 261,
-      "cmyk_in_file": [
-       84.0,
-       58.0,
-       27.0,
-       92.0
-      ]
-     },
-     {
       "ink": "oa.color.palette.pillarRed",
       "cmyk": [
        0,
@@ -493,6 +465,22 @@
       ]
      },
      {
+      "ink": "oa.color.palette.charcoal",
+      "cmyk": [
+       84,
+       58,
+       27,
+       92
+      ],
+      "total": 261,
+      "cmyk_in_file": [
+       84.0,
+       58.0,
+       27.0,
+       92.0
+      ]
+     },
+     {
       "ink": "oa.color.palette.newsprint",
       "cmyk": [
        14,
@@ -507,32 +495,16 @@
        14.0,
        0.0
       ]
-     },
-     {
-      "ink": "oa.color.palette.stone",
-      "cmyk": [
-       59,
-       43,
-       29,
-       36
-      ],
-      "total": 167,
-      "cmyk_in_file": [
-       59.0,
-       43.0,
-       29.0,
-       36.0
-      ]
      }
     ],
-    "count": 5,
-    "tac_max": 261.2,
+    "count": 4,
+    "tac_max": 276.1,
     "tac_max_page": 1,
     "tac_max_read": "separations, 150 dpi, overprint simulated",
     "tac_limit": 280,
     "passes": true,
     "tac_max_vector": 261,
-    "black_plate_overprinting": 33,
+    "black_plate_overprinting": 50,
     "black_plate_knocking_out": 0,
     "rgb": 0,
     "color_spaces": {},
@@ -544,17 +516,16 @@
     "title": "Event poster, 24 by 36 in",
     "lang": "en-US",
     "title_shown": true,
-    "bookmarks": 5,
+    "bookmarks": 4,
     "headings": [
      "H1",
-     "H2",
      "H2",
      "H2",
      "H2"
     ],
     "figures_with_alt": [
-     2,
-     2
+     1,
+     1
     ],
     "pages": 1,
     "verapdf_ua1": true
@@ -604,6 +575,22 @@
    {
     "inks": [
      {
+      "ink": "K100, the black plate alone",
+      "cmyk": [
+       0,
+       0,
+       0,
+       100
+      ],
+      "total": 100,
+      "cmyk_in_file": [
+       0.0,
+       0.0,
+       0.0,
+       100.0
+      ]
+     },
+     {
       "ink": "oa.color.palette.charcoal",
       "cmyk": [
        84,
@@ -636,38 +623,6 @@
       ]
      },
      {
-      "ink": "K100, the black plate alone",
-      "cmyk": [
-       0,
-       0,
-       0,
-       100
-      ],
-      "total": 100,
-      "cmyk_in_file": [
-       0.0,
-       0.0,
-       0.0,
-       100.0
-      ]
-     },
-     {
-      "ink": "oa.color.palette.stone",
-      "cmyk": [
-       59,
-       43,
-       29,
-       36
-      ],
-      "total": 167,
-      "cmyk_in_file": [
-       59.0,
-       43.0,
-       29.0,
-       36.0
-      ]
-     },
-     {
       "ink": "oa.color.palette.newsprint",
       "cmyk": [
        14,
@@ -684,14 +639,14 @@
       ]
      }
     ],
-    "count": 5,
+    "count": 4,
     "tac_max": 261.2,
     "tac_max_page": 1,
     "tac_max_read": "separations, 150 dpi, overprint simulated",
     "tac_limit": 280,
     "passes": true,
     "tac_max_vector": 261,
-    "black_plate_overprinting": 12,
+    "black_plate_overprinting": 24,
     "black_plate_knocking_out": 0,
     "rgb": 0,
     "color_spaces": {},
@@ -762,22 +717,6 @@
    {
     "inks": [
      {
-      "ink": "oa.color.palette.newsprint",
-      "cmyk": [
-       14,
-       11,
-       14,
-       0
-      ],
-      "total": 39,
-      "cmyk_in_file": [
-       14.0,
-       11.0,
-       14.0,
-       0.0
-      ]
-     },
-     {
       "ink": "K100, the black plate alone",
       "cmyk": [
        0,
@@ -810,19 +749,19 @@
       ]
      },
      {
-      "ink": "oa.color.palette.stone",
+      "ink": "oa.color.palette.newsprint",
       "cmyk": [
-       59,
-       43,
-       29,
-       36
+       14,
+       11,
+       14,
+       0
       ],
-      "total": 167,
+      "total": 39,
       "cmyk_in_file": [
-       59.0,
-       43.0,
-       29.0,
-       36.0
+       14.0,
+       11.0,
+       14.0,
+       0.0
       ]
      },
      {
@@ -920,6 +859,22 @@
        2.0,
        46.0
       ]
+     },
+     {
+      "ink": "oa.color.palette.stone",
+      "cmyk": [
+       59,
+       43,
+       29,
+       36
+      ],
+      "total": 167,
+      "cmyk_in_file": [
+       59.0,
+       43.0,
+       29.0,
+       36.0
+      ]
      }
     ],
     "count": 10,
@@ -929,7 +884,7 @@
     "tac_limit": 280,
     "passes": true,
     "tac_max_vector": 261,
-    "black_plate_overprinting": 707,
+    "black_plate_overprinting": 874,
     "black_plate_knocking_out": 0,
     "rgb": 0,
     "color_spaces": {},
@@ -938,10 +893,10 @@
    {
     "file": "20261205_Research-Brief-01-Reading-Letter.pdf",
     "tagged": true,
-    "title": "Research brief 01: The decision behind the service",
+    "title": "Research brief 01: Who sets the hours?",
     "lang": "en-US",
     "title_shown": true,
-    "bookmarks": 42,
+    "bookmarks": 45,
     "headings": [
      "H1",
      "H2",
@@ -963,6 +918,7 @@
      "H2",
      "H2",
      "H2",
+     "H2",
      "H3",
      "H2",
      "H2",
@@ -983,6 +939,8 @@
      "H3",
      "H3",
      "H2",
+     "H3",
+     "H3",
      "H3",
      "H3"
     ],
