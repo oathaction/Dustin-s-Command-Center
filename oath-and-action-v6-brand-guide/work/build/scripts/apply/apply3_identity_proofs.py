@@ -81,7 +81,7 @@ def page(title, body, extra_css=""):
             "html,body{margin:0;background:#fff}body{font:13px/1.4 Inter,Arial,sans-serif;color:#121212;padding:16px}"
             ".g{display:inline-block;padding:24px;margin:0 16px 16px 0;vertical-align:top}"
             ".np{background:#DCD9D2;color:#121212}.ch{background:#121212;color:#DCD9D2}.wh{background:#FFFFFF;color:#121212;outline:1px solid #ccc}.pr{background:#1F2D5A;color:#fff}"
-            ".r{display:flex;align-items:flex-end;gap:32px;margin:0 0 24px}.r:last-child{margin-bottom:0}"
+            ".r{display:flex;align-items:flex-end;gap:32px;margin:0 0 24px}.r:last-child{margin-bottom:0}.b{padding:24px;margin:0 0 12px;width:max-content}"
             ".c{line-height:0}.t{font:11px/1.2 Inter,Arial,sans-serif;margin:0 0 6px;opacity:.75}"
             ".at2{display:none!important}@media (min-resolution:1.5dppx){.at1{display:none!important}.at2{display:block!important}}"
             ".i2{display:none!important}@media (min-resolution:2dppx){.i1{display:none!important}.i2{display:block!important}}"
@@ -92,9 +92,16 @@ def ground(gid, key, inner, style=""):
     return f'<div class="g {key}" id="{gid}" style="{style}">{inner}</div>'
 
 
+def pair(gid, key, original, proposed, style=""):
+    """One ground holding the original and the proposal as two blocks, each captured alone (ids <gid>-o and <gid>-p)."""
+    st = HOOKS.get(key, "") + ";" + style
+    return (f'<div class="g {key}" style="padding:0;background:none;outline:0">'
+            f'<div class="b {key}" id="{gid}-o" style="{st}">{original}</div><div class="b {key}" id="{gid}-p" style="{st}">{proposed}</div></div>')
+
+
 SHEETS = {}
 JOBS = []
-CELLS = ("Object.fromEntries([...document.querySelectorAll('.g')].map((g) => [g.id, [...g.querySelectorAll('.c')].map((c) => { "
+CELLS = ("Object.fromEntries([...document.querySelectorAll('.g[id], .b[id]')].map((g) => [g.id, [...g.querySelectorAll('.c')].map((c) => { "
          "const r = c.getBoundingClientRect(), q = g.getBoundingClientRect(); return [r.left - q.left, r.top - q.top, r.width, r.height]; })]))")
 
 
@@ -116,11 +123,13 @@ def sheet(name, title, body, css="", shots=None, scales=(1, 2), width=1500, heig
 LK = {16: A / "identity/lockmark/20261028_Lockmark-16px-Master.svg", 24: A / "identity/lockmark/20261109_Lockmark-24px-Master-Outline.svg",
       48: A / "identity/lockmark/20261109_Lockmark-48px-Master-Outline.svg", "display": A / "identity/lockmark/20261107_Lockmark-Display-Master.svg",
       "smooth-small": cand("Lockmark-Smooth-Small"), "smooth-display": cand("Lockmark-Smooth-Display")}
+C1_SIZES = (16, 24, 48, 96, 240)
 
 
 def lock_today(size, sign_off=False):
+    """Today's rule (stage_a_identity_lib.lockmark and sign_off): one drawing at each size on every screen."""
     key = 16 if size < 24 else (24 if size < 48 else (48 if (size < 49 or sign_off) else "display"))
-    return inline(LK[key], h=size, crisp=key != "display" and key != 16)
+    return inline(LK[key], h=size, crisp=key in (24, 48))
 
 
 def lock_proposed(size):
@@ -128,30 +137,21 @@ def lock_proposed(size):
     today's 16 px master to 23 px, the smooth small master from 24 to 47 px, the smooth display master from 48 px."""
     one = 16 if size < 24 else (24 if size < 48 else (48 if size < 49 else "smooth-display"))
     two = 16 if size < 24 else ("smooth-small" if size < 48 else "smooth-display")
-    a = inline(LK[one], h=size, cls="at1", crisp=one in (24, 48))
-    b = inline(LK[two], h=size, cls="at2")
-    return a + b
+    return inline(LK[one], h=size, cls="at1", crisp=one in (24, 48)) + inline(LK[two], h=size, cls="at2")
+
+
+def cells(items):
+    return '<div class="r">' + "".join(f'<div class="c">{x}</div>' for x in items) + "</div>"
 
 
 def c1():
-    sizes = (16, 24, 48, 96, 240)
     body = ""
     for key in ("np", "ch"):
-        rows = ""
-        for label, fn in (("Original", lambda s: lock_today(s, sign_off=(s == 96))), ("Proposed", lock_proposed)):
-            cells = "".join(f'<div class="c" data-size="{s}">{fn(s)}</div>' for s in sizes)
-            rows += f'<p class="t">{label}: 16, 24, 48, 96 and 240 px</p><div class="r" style="{HOOKS[key]}">{cells}</div>'
-        body += ground(f"c1-{key}", key, rows)
-    # the print form: the two smooth masters at 0.25 in (24 px) and 0.50 in (48 px), and the display at 1 in, beside today's
-    rows = ""
-    for label, files in (("Original, as print draws it today: the 24 px master at 0.25 in, the 48 px master at 0.50 in, the display master at 1 in",
-                          (LK[24], LK[48], LK["display"])),
-                         ("Proposed for print: the smooth small master at 0.25 in, the smooth display master at 0.50 in and 1 in",
-                          (LK["smooth-small"], LK["smooth-display"], LK["smooth-display"]))):
-        cells = "".join(f'<div class="c">{inline(f, h=s)}</div>' for f, s in zip(files, (24, 48, 96)))
-        rows += f'<p class="t">{label}</p><div class="r" style="{HOOKS["np"]}">{cells}</div>'
-    body += ground("c1-print", "np", rows)
-    sheet("c1", "C1 lockmark", body, shots=["#c1-np", "#c1-ch", "#c1-print"])
+        body += pair(f"c1-{key}", key, cells(lock_today(s, sign_off=(s == 96)) for s in C1_SIZES), cells(lock_proposed(s) for s in C1_SIZES))
+    # print: 0.25 in is 24 px, 0.50 in is 48 px, 1 in is 96 px
+    body += pair("c1-print", "np", cells(inline(f, h=s) for f, s in ((LK[24], 24), (LK[48], 48), (LK["display"], 96))),
+                 cells(inline(f, h=s) for f, s in ((LK["smooth-small"], 24), (LK["smooth-display"], 48), (LK["smooth-display"], 96))))
+    sheet("c1", "C1 lockmark", body, shots=[f"#c1-{k}-{x}" for k in ("np", "ch", "print") for x in "op"])
 
 
 # --------------------------------------------------------------------------------------------------------------- C2, C4
@@ -162,103 +162,64 @@ WMC = {16: cand("Wordmark-16px"), 24: cand("Wordmark-24px"), "display": cand("Wo
 
 def c2():
     body = ""
-    for key in ("np", "ch"):
-        rows = ""
-        for label, files in (("Original", WMK), ("Proposed", WMC)):
-            cells = (f'<div class="c">{inline(files[16], h=16)}</div><div class="c">{inline(files[24], h=24)}</div>'
-                     f'<div class="c">{inline(files[24], h=32)}</div>')
-            rows += f'<p class="t">{label}: the 16 px master at 16 px, the 24 px master at 24 px and at 32 px</p><div class="r" style="{HOOKS[key]}">{cells}</div>'
-        body += ground(f"c2-{key}", key, rows)
-    for key in ("np", "ch"):
-        rows = ""
-        for label, files in (("Original", WMK), ("Proposed, with C4's edge", WMC)):
-            cells = "".join(f'<div class="c">{inline(files["display"], h=s)}</div>' for s in (48, 96))
-            rows += f'<p class="t">{label}: the display master at 48 and 96 px</p><div class="r" style="{HOOKS[key]}">{cells}</div>'
-        body += ground(f"c2d-{key}", key, rows)
-    # the files cut from the two masters: S1 at 16 and 24, the masthead
+    small = lambda f: cells([inline(f[16], h=16), inline(f[24], h=24), inline(f[24], h=32)])
+    disp = lambda f: cells([inline(f["display"], h=48), inline(f["display"], h=96)])
     S1T = {16: A / "identity/lockups/20261107_S1-Stacked-Master-16px.svg", 24: A / "identity/lockups/20261107_S1-Stacked-Master-24px.svg"}
     S1C = {16: cand("S1-Stacked-16px"), 24: cand("S1-Stacked-24px")}
     MT, MC = A / "identity/lockups/20261110_L3-Horizontal-Master.svg", cand("L3-Horizontal-Masthead")
+    cut = lambda s1, m: cells([inline(s1[16], h=33), inline(s1[24], h=50), inline(m, h=48)])
     for key in ("np", "ch"):
-        rows = ""
-        for label, s1, m in (("Original", S1T, MT), ("Proposed", S1C, MC)):
-            cells = (f'<div class="c">{inline(s1[16], h=33)}</div><div class="c">{inline(s1[24], h=50)}</div>'
-                     f'<div class="c">{inline(m, h=48)}</div>')
-            rows += f'<p class="t">{label}: S1 from its 16 px and 24 px masters, and L3 at the masthead, 282 by 48 px</p><div class="r" style="{HOOKS[key]}">{cells}</div>'
-        body += ground(f"c2cut-{key}", key, rows)
-    sheet("c2", "C2 wordmark", body, shots=[f"#c2-{k}" for k in ("np", "ch")] + [f"#c2d-{k}" for k in ("np", "ch")] + [f"#c2cut-{k}" for k in ("np", "ch")],
-          width=2400)
+        body += pair(f"c2-{key}", key, small(WMK), small(WMC))
+        body += pair(f"c2d-{key}", key, disp(WMK), disp(WMC))
+        body += pair(f"c2cut-{key}", key, cut(S1T, MT), cut(S1C, MC))
+    sheet("c2", "C2 wordmark", body, shots=[f"#{n}-{k}-{x}" for n in ("c2", "c2d", "c2cut") for k in ("np", "ch") for x in "op"], width=2400)
 
 
 def c4():
     AT, AC = A / "identity/ampersand/20261028_Amp-B-Display-Master.svg", cand("Amp-B-Display")
     body = ""
+    row = lambda f, sizes: cells(inline(f, h=s) for s in sizes)
     for key, ink in (("np", CH), ("ch", NP)):
-        rows = ""
-        for label, f in (("Original", AT), ("Proposed", AC)):
-            cells = "".join(f'<div class="c">{inline(f, h=s)}</div>' for s in (48, 96, 240, 480))
-            rows += f'<p class="t">{label}: ampersand B\'s display master at 48, 96, 240 and 480 px, in the ground\'s ink</p><div class="r" style="color:{ink}">{cells}</div>'
-        body += ground(f"c4-{key}", key, rows)
-    rows = ""
-    for label, f in (("Original", AT), ("Proposed", AC)):
-        cells = "".join(f'<div class="c">{inline(f, h=s)}</div>' for s in (48, 96, 240))
-        rows += f'<p class="t">{label}: in signature red at 48, 96 and 240 px</p><div class="r" style="color:{RED}">{cells}</div>'
-    body += ground("c4-red", "np", rows)
-    # the edge, enlarged 24 times, with each outline's points marked
-    def edge(path, pts):
+        body += pair(f"c4-{key}", key, row(AT, (48, 96, 240, 480)), row(AC, (48, 96, 240, 480)), style=f"color:{ink}")
+    body += pair("c4-red", "np", row(AT, (48, 96, 240)), row(AC, (48, 96, 240)), style=f"color:{RED}")
+
+    def edge(path, pts):     # the inner edge of the arm, 24 times, the outline's points marked
         d = L.d_list(path.read_text())[0][1]
         dots = "".join(f'<circle cx="{x}" cy="{y}" r="0.16" fill="{RED}"/>' for x, y in pts)
         return (f'<svg viewBox="66.5 55 9 14.5" width="216" height="348" style="display:block;background:{NP}">'
                 f'<path d="{d}" fill="{CH}"/>{dots}</svg>')
     old_pts = [(71, 58), (71.08, 61.55), (71, 67.29), (71, 59.74), (71.04, 60.71), (71.13, 62.92), (71.18, 63.92)]
-    new_pts = [(71, 58), (71, 67.29)]
-    body += ground("c4-edge", "wh", f'<p class="t">The inner edge of the arm, 24 times: original, then proposed. Red dots mark the outline\'s points</p>'
-                   f'<div class="r"><div class="c">{edge(AT, old_pts)}</div><div class="c">{edge(AC, new_pts)}</div></div>')
-    sheet("c4", "C4 ampersand B", body, shots=["#c4-np", "#c4-ch", "#c4-red", "#c4-edge"], width=1700)
+    body += pair("c4-edge", "wh", cells([edge(AT, old_pts)]), cells([edge(AC, [(71, 58), (71, 67.29)])]))
+    sheet("c4", "C4 ampersand B", body, shots=[f"#c4-{k}-{x}" for k in ("np", "ch", "red", "edge") for x in "op"], width=1700)
 
 
 def c5():
     HT, HC = A / "identity/hinge/20261028_Hinge-Diagram-V2-Display-Master.svg", cand("Hinge-Diagram-V2-Display")
     body = ""
     for key in ("np", "ch"):
-        rows = ""
-        for label, f in (("Original", HT), ("Proposed", HC)):
-            rows += f'<p class="t">{label}: the display master at 1,100 px wide</p><div class="r" style="{HOOKS[key]}"><div class="c">{inline(f, w=1100)}</div></div>'
-        body += ground(f"c5-{key}", key, rows)
-    rows = ""
-    for label, f in (("Original", HT), ("Proposed", HC)):
-        rows += f'<p class="t">{label}: at its minimum, 533 px wide</p><div class="r" style="{HOOKS["np"]}"><div class="c">{inline(f, w=533)}</div></div>'
-    body += ground("c5-min", "np", rows)
-    sheet("c5", "C5 hinge diagram", body, shots=["#c5-np", "#c5-ch", "#c5-min"], width=1300)
+        body += pair(f"c5-{key}", key, cells([inline(HT, w=1100)]), cells([inline(HC, w=1100)]))
+    body += pair("c5-min", "np", cells([inline(HT, w=533)]), cells([inline(HC, w=533)]))
+    sheet("c5", "C5 hinge diagram", body, shots=[f"#c5-{k}-{x}" for k in ("np", "ch", "min") for x in "op"], width=1300)
 
 
 # --------------------------------------------------------------------------------------------------------------- C3
 def c3():
-    def tok(html):
-        return html
     L7C = {w: cand(f"L7-Section-Masthead-{w.title()}") for w in ("EXPLAIN", "TRACK", "CONNECT", "ACT")}
+    vbw = lambda f: float(re.search(r'viewBox="0 0 ([\d.]+)', f.read_text()).group(1))
     body = ""
     for key in ("np", "ch"):
         s = {"np": "newsprint", "ch": "charcoal"}[key]
-        w7 = l7_width(17, "TRACK")
-        today = (f'<p class="t">Original, built by the guide\'s own functions: L4 at 304 px, L7 with TRACK at 17 px, L5 at 388 px</p>'
-                 f'<div class="r"><div class="c">{l4(304, s)}</div><div class="c">{l7(w7, "TRACK", s)}</div></div><div class="r"><div class="c">{l5(388, s)}</div></div>')
-        w7c = 17 / 82.8 * float(re.search(r'viewBox="0 0 ([\d.]+)', L7C["TRACK"].read_text()).group(1))
-        prop = (f'<p class="t">Proposed, each one file: L4 at 304 px, L7 Track with its word at 17 px, L5 at 388 px</p>'
-                f'<div class="r" style="{HOOKS[key]}"><div class="c">{inline(cand("L4-Monogram-And-Tagline"), w=304)}</div><div class="c">{inline(L7C["TRACK"], w=w7c)}</div></div>'
-                f'<div class="r" style="{HOOKS[key]}"><div class="c">{inline(cand("L5-Wordmark-And-Tagline"), w=388)}</div></div>')
-        body += ground(f"c3-{key}", key, today + prop)
-    # the four L7 files at 600 px tall enough for the display master on any screen, and at their smallest (word at 13 px)
-    rows = '<p class="t">Proposed: the four L7 files with the wordmark 44 px tall, then with each word at 13 px, the smallest text size</p>'
-    for wd, f in L7C.items():
-        vbw = float(re.search(r'viewBox="0 0 ([\d.]+)', f.read_text()).group(1))
-        rows += f'<div class="r" style="{HOOKS["np"]}"><div class="c">{inline(f, h=44)}</div><div class="c">{inline(f, w=13 / 82.8 * vbw)}</div></div>'
-    body += ground("c3-l7", "np", rows)
-    l6t = l6(884)
-    l6c = (f'<div style="width:884px;height:{884 * 300 / 1400:.1f}px;background:{PR};color:#fff">{inline(cand("L6-Editorial-Signature"), w=884)}</div>')
-    body += (f'<div class="g wh" id="c3-l6"><p class="t">Original: L6 at its minimum, 884 px, built by the guide\'s own function</p><div class="c" style="margin-bottom:20px">{l6t}</div>'
-             f'<p class="t">Proposed: L6 from one file, with the smooth display lockmark, on a Prussian strip of the file\'s own box</p><div class="c">{l6c}</div></div>')
-    sheet("c3", "C3 lockups", body, shots=["#c3-np", "#c3-ch", "#c3-l7", "#c3-l6"], width=1500,
+        today = cells([l4(304, s), l7(l7_width(17, "TRACK"), "TRACK", s)]) + cells([l5(388, s)])
+        prop = (cells([inline(cand("L4-Monogram-And-Tagline"), w=304), inline(L7C["TRACK"], w=17 / 82.8 * vbw(L7C["TRACK"]))])
+                + cells([inline(cand("L5-Wordmark-And-Tagline"), w=388)]))
+        body += pair(f"c3-{key}", key, today, prop)
+    # the four L7 files with the wordmark 44 px tall, and with each word at 13 px, the smallest text size
+    rows = "".join(cells([inline(f, h=44), inline(f, w=13 / 82.8 * vbw(f))]) for f in L7C.values())
+    body += f'<div class="g np" style="padding:0;background:none"><div class="b np" id="c3-l7-p" style="{HOOKS["np"]}">{rows}</div></div>'
+    l6c = f'<div style="width:884px;height:{884 * 300 / 1400:.1f}px;background:{PR};color:#fff">{inline(cand("L6-Editorial-Signature"), w=884)}</div>'
+    body += (f'<div class="g wh" style="padding:0;background:none;outline:0"><div class="b wh" id="c3-l6-o" style="padding:0">{l6(884)}</div>'
+             f'<div class="b wh" id="c3-l6-p" style="padding:0">{l6c}</div></div>')
+    sheet("c3", "C3 lockups", body, shots=["#c3-np-o", "#c3-np-p", "#c3-ch-o", "#c3-ch-p", "#c3-l7-p", "#c3-l6-o", "#c3-l6-p"], width=1500,
           evaljs="""(() => { const out = {}; for (const w of ['EXPLAIN','TRACK','CONNECT','ACT']) { const s = document.createElement('span');
             s.style.cssText = 'position:absolute;left:0;top:0;font:600 82.8px/1 Inter;letter-spacing:.08em;white-space:nowrap'; s.textContent = w; document.body.appendChild(s);
             const r = document.createRange(); const t = s.firstChild; const xs = []; for (let i = 0; i < w.length; i++) { r.setStart(t, i); r.setEnd(t, i + 1); xs.push(r.getBoundingClientRect().left); }
@@ -267,38 +228,33 @@ def c3():
 
 # --------------------------------------------------------------------------------------------------------------- C6
 def c6():
-    def hl(a, b, style, surface, **kw):
-        return headline(a, b, style, surface=surface, **kw)
     lab = lambda t: f'<p class="t" style="margin-top:6px;margin-bottom:22px">{t}</p>'
-    keep = (f'<div>{hl("The zoning code", "the rent.", "title", "newsprint", keyline=True)}{lab("Title style, 56 px: the red B and its keyline stay")}</div>'
-            f'<div>{hl("The filing deadline", "the ballot.", "section", "newsprint", keyline=True)}{lab("Section style, 44 px: the red B and its keyline stay")}</div>')
-    today = f'<div id="c6-h3-today" style="display:inline-block;padding-right:8px">{hl("The records law", "the answer.", "h3", "newsprint", keyline=True)}</div>{lab("Original: H3 style, 26 px, the red B with its 1 px keyline (DR-330)")}'
-    prop = f'<div id="c6-h3-prop" style="display:inline-block;padding-right:8px">{hl("The records law", "the answer.", "h3", "newsprint", red=False)}</div>{lab("Proposed: H3 style, 26 px, B in the headline\'s ink")}'
-    body = ground("c6-np", "np", f'<div style="width:560px">{keep}{today}{prop}</div>', style="padding:28px")
+    hl = lambda a, b, style, surface="newsprint", **kw: headline(a, b, style, surface=surface, **kw)
+    keep = (f'<div>{hl("The zoning code", "the rent.", "title", keyline=True)}{lab("Title style, 56 px")}</div>'
+            f'<div>{hl("The filing deadline", "the ballot.", "section", keyline=True)}{lab("Section style, 44 px")}</div>')
+    box = lambda i, inner: f'<div class="c" id="{i}" style="display:inline-block;line-height:normal;padding:0 8px 4px 0">{inner}</div>'
+    plate = lambda i, third: f'<div style="width:520px">{keep}{box(i, third)}{lab("H3 style, 26 px")}</div>'
+    body = pair("c6-np", "np", plate("c6-h3-o", hl("The records law", "the answer.", "h3", keyline=True)),
+                plate("c6-h3-p", hl("The records law", "the answer.", "h3", red=False)), style="padding:28px")
+    # H3 at its largest, 32 px, and H4 at 20 px
+    more = lambda kw: (box("", headline("The records law", "the answer.", "h3", board=1200, **kw)) + lab("H3 style at its largest, 32 px")
+                       + box("", headline("The records law", "the answer.", "h4", **kw)) + lab("H4 style, 20 px"))
+    body += pair("c6-more", "np", f'<div style="width:400px">{more(dict(keyline=True))}</div>', f'<div style="width:400px">{more(dict(red=False))}</div>', style="padding:28px")
     for key, s in (("wh", "white"), ("ch", "charcoal")):
-        ink = "color:var(--oa-color-text-primary-on-" + s + ")"
-        body += ground(f"c6-{key}", key, f'<div style="width:330px;{ink}"><div id="c6-h3-{key}" style="display:inline-block;padding-right:8px">{hl("The records law", "the answer.", "h3", s)}</div>'
-                       + lab(f"On {NAME[key]}, today and proposed: H3 style, 26 px, B stays red, with no keyline") + "</div>", style="padding:28px")
-    # the ceiling of H3 and the H4 style, where the floor also applies
-    more = (f'<div id="c6-h3-32-today" style="display:inline-block">{headline("The records law", "the answer.", "h3", board=1200, keyline=True)}</div>{lab("Original: H3 at its largest, 32 px")}'
-            f'<div id="c6-h3-32-prop" style="display:inline-block">{headline("The records law", "the answer.", "h3", board=1200, red=False)}</div>{lab("Proposed: H3 at 32 px")}'
-            f'<div id="c6-h4-today" style="display:inline-block">{headline("The records law", "the answer.", "h4", keyline=True)}</div>{lab("Original: H4 style, 20 px")}'
-            f'<div id="c6-h4-prop" style="display:inline-block">{headline("The records law", "the answer.", "h4", red=False)}</div>{lab("Proposed: H4 style, 20 px")}')
-    body += ground("c6-more", "np", f'<div style="width:420px">{more}</div>', style="padding:28px")
-    # the second ask: a B under large-scale size, shown at 17 px bold. No hinge style is this small today. Illustrative.
-    def small(surface, red):
+        ink = f"color:var(--oa-color-text-primary-on-{s})"
+        body += (f'<div class="g {key}" style="padding:0;background:none;outline:0"><div class="b {key}" id="c6-{key}-s" style="padding:28px;{ink}">'
+                 f'<div style="width:330px">{box(f"c6-h3-{key}", hl("The records law", "the answer.", "h3", s))}{lab("H3 style, 26 px, on " + NAME[key])}</div></div></div>')
+
+    def small(surface, red):     # the second ask: a hinge line under large-scale size, 17 px bold. Illustrative
         col = "var(--oa-color-palette-pillar-red)" if red else f"var(--oa-color-text-primary-on-{surface})"
         b = inline(A / "identity/ampersand/20261028_Amp-B-16px-Master.svg", h=17 * 0.727 * 16 / 14, style=f"display:inline-block;vertical-align:-0.88px;color:{col}")
         return (f'<p style="font:700 17px/1.3 \'Inter Tight\',Arial,sans-serif;color:var(--oa-color-text-primary-on-{surface});margin:0">The records law '
                 f'<span style="white-space:nowrap">{b} the answer.</span></p>')
     for key, s in (("wh", "white"), ("ch", "charcoal")):
-        body += ground(f"c6-small-{key}", key, f'<div style="width:300px"><div id="c6-s-{key}-red" style="display:inline-block">{small(s, True)}</div>'
-                       + lab(f"Illustrative: a hinge line at 17 px bold on {NAME[key]}, B in red. No hinge style is this small today") +
-                       f'<div id="c6-s-{key}-ink" style="display:inline-block">{small(s, False)}</div>' + lab("The second ask: B in the headline's ink under large-scale size") + "</div>", style="padding:28px")
-    shots = ["#c6-np", "#c6-wh", "#c6-ch", "#c6-more", "#c6-small-wh", "#c6-small-ch", "#c6-h3-today", "#c6-h3-prop", "#c6-h3-wh", "#c6-h3-ch",
-             "#c6-h3-32-today", "#c6-h3-32-prop", "#c6-h4-today", "#c6-h4-prop"]
-    sheet("c6", "C6 keyline floor", body, shots=shots, width=1500,
-          css=".oai-red{display:inline}p{margin:0}")
+        body += pair(f"c6-small-{key}", key, f'<div style="width:260px">{small(s, True)}</div>', f'<div style="width:260px">{small(s, False)}</div>', style="padding:20px")
+    shots = ["#c6-np-o", "#c6-np-p", "#c6-more-o", "#c6-more-p", "#c6-wh-s", "#c6-ch-s", "#c6-small-wh-o", "#c6-small-wh-p", "#c6-small-ch-o", "#c6-small-ch-p",
+             "#c6-h3-o", "#c6-h3-p", "#c6-h3-wh", "#c6-h3-ch"]
+    sheet("c6", "C6 keyline floor", body, shots=shots, width=1500, css=".oai-red{display:inline}p{margin:0}")
 
 
 # --------------------------------------------------------------------------------------------------------------- B35
@@ -332,36 +288,30 @@ def b35():
                 ic = master_svg(cid, 48)
             else:
                 ic = fit_svg(cand(f"Pillar-Icon-{cid}-{word}-48px-Fit-Black"), 48, cls="i1") + master_svg(cid, 48, line=5.33, cls="i2")
-            items.append(f'<span style="display:inline-flex;align-items:center;gap:12px">{ic}<b style="font:700 22px/1.2 Inter,Arial,sans-serif">{word}</b></span>')
+            items.append(f'<span style="display:inline-flex;align-items:center;gap:12px"><span class="c">{ic}</span><b style="font:700 22px/1.2 Inter,Arial,sans-serif">{word}</b></span>')
         arrow = '<span style="font:400 22px/1 Inter,Arial,sans-serif;opacity:.6;margin:0 14px">&rarr;</span>'
-        return f'<div class="r" style="align-items:center;gap:0" data-row="{kind}">{arrow.join(items)}</div>'
+        return f'<div class="r" style="align-items:center;gap:0">{arrow.join(items)}</div>'
     body = ""
     for key in ("np", "ch"):
-        body += ground(f"b35-row-{key}", key, f'<p class="t">Original: the 48 px row, each icon its master with the master\'s own line</p>{row("today")}'
-                       f'<p class="t">Proposed: on a 1x screen the 48 px pixel fit with a 2 px line; from 2x the master with its line at 5.33 units</p>{row("prop")}')
-    # the 41 symbols at 24 px from 2x: the line as filed, then at 4.3 units, Market Power on today's line
+        body += pair(f"b35-row-{key}", key, row("today"), row("prop"))
     ids = [c for c, _w in PILLARS] + sorted({re.search(r"Civic-Line-((?:CL|R)-\d+)", p.name).group(1) for p in (CLV / "fit-24").glob("*-Fit-Black.svg")})
+
     def sheet41(line):
-        cells = ""
+        out = ""
         for cid in ids:
             ln = None if (line is None or cid == "CL-051") else line
-            cells += f'<span style="display:inline-block;width:56px;text-align:center;margin:0 0 14px"><span style="display:inline-block">{master_svg(cid, 24, line=ln)}</span><span style="display:block;font:9px/1.2 Inter,Arial,sans-serif;opacity:.7;margin-top:3px">{cid}</span></span>'
-        return f'<div style="width:{56 * 14}px;line-height:0">{cells}</div>'
+            out += (f'<span style="display:inline-block;width:56px;text-align:center;margin:0 0 14px"><span class="c" style="display:inline-block">{master_svg(cid, 24, line=ln)}</span>'
+                    f'<span style="display:block;font:9px/1.2 Inter,Arial,sans-serif;opacity:.7;margin-top:3px">{cid}</span></span>')
+        return f'<div style="width:{56 * 14}px;line-height:0">{out}</div>'
     for key in ("np", "ch"):
-        body += ground(f"b35-41-{key}", key, f'<p class="t">Original, from 2x: all 41 at 24 px, each master with its own line (0.50 to 0.63 px)</p>{sheet41(None)}'
-                       f'<p class="t" style="margin-top:14px">Proposed, from 2x: each master with its line at 4.3 units (0.8 px); CL-051 Market Power keeps today\'s line</p>{sheet41(4.3)}')
-    # the two 24 px fits and Search, on a 1x screen
+        body += pair(f"b35-41-{key}", key, sheet41(None), sheet41(4.3))
     f24 = CLV / "fit-24"
-    pairs = [("CL-032 Local reporting", f24 / "20261111_Civic-Line-CL-032-Local-Reporting-24px-Fit-Black.svg", cand("Civic-Line-CL-032-Local-Reporting-24px-Fit")),
-             ("CL-039 Feed ranking", f24 / "20261111_Civic-Line-CL-039-Feed-Ranking-24px-Fit-Black.svg", cand("Civic-Line-CL-039-Feed-Ranking-24px-Fit"))]
-    cells = ""
-    for name, t, c in pairs:
-        cells += f'<div><p class="t">{name}: original, proposed</p><div class="r" style="gap:16px"><div class="c">{fit_svg(t, 24)}</div><div class="c">{fit_svg(c, 24)}</div></div></div>'
+    t32, c32 = f24 / "20261111_Civic-Line-CL-032-Local-Reporting-24px-Fit-Black.svg", cand("Civic-Line-CL-032-Local-Reporting-24px-Fit")
+    t39, c39 = f24 / "20261111_Civic-Line-CL-039-Feed-Ranking-24px-Fit-Black.svg", cand("Civic-Line-CL-039-Feed-Ranking-24px-Fit")
     st, sc = A / "utility/svg-24/20261110_Utility-Search-24px.svg", cand("Utility-Search-24px")
-    cells += f'<div><p class="t">Search: original, proposed</p><div class="r" style="gap:16px"><div class="c">{inline(st, h=24)}</div><div class="c">{inline(sc, h=24)}</div></div></div>'
     for key in ("np", "ch"):
-        body += ground(f"b35-small-{key}", key, f'<div style="display:flex;gap:40px">{cells}</div>')
-    sheet("b35", "B35 icons", body, shots=[f"#b35-{n}-{k}" for n in ("row", "41", "small") for k in ("np", "ch")], width=1700)
+        body += pair(f"b35-small-{key}", key, cells([fit_svg(t32, 24), fit_svg(t39, 24), inline(st, h=24)]), cells([fit_svg(c32, 24), fit_svg(c39, 24), inline(sc, h=24)]))
+    sheet("b35", "B35 icons", body, shots=[f"#b35-{n}-{k}-{x}" for n in ("row", "41", "small") for k in ("np", "ch") for x in "op"], width=1700)
 
 
 # --------------------------------------------------------------------------------------------------------------- R14

@@ -7,7 +7,9 @@
 //                                               file (the row's studio choice), PNG inside
 //   Apple touch icon    website.apple_touch_icon  the app icon: B on the Charcoal square (oa.component.appIcon.tile), B 58 percent
 //                                               of the tile from its display master, in its accent (signature red); full
-//                                               bleed, since iOS rounds the corners itself
+//                                               bleed, since iOS rounds the corners itself. Apply 3 (FE2-10, B30; Rule
+//                                               04.7's row "B's position"): B stands 2 percent of the tile's side higher,
+//                                               unrounded, since its ink sits low in its box
 //   Manifest icons      website.manifest_192, website.manifest_512 (maskable): as the Apple touch icon; at 512 px B's box
 //                                               stays inside the row's safe circle (radius 40 percent of the width)
 // Content keys: id, type "favicon-set", favicon_ink (a token, default --oa-color-identity-signature-on-white), export_stem
@@ -46,7 +48,7 @@ function app_icon(px) {
   const bh = +(B_SHARE * px).toFixed(2), bw = +(vw * bh / vh).toFixed(2);
   // each size its own class, so a plate holding all three tiles sizes each one right
   const css = `.fi-tile--${px}{width:${px}px;height:${px}px;display:flex;align-items:center;justify-content:center;background:var(--oa-component-app-icon-tile)}`
-    + `.fi-tile--${px} svg{display:block;color:var(--oa-component-app-icon-accent)}`;
+    + `.fi-tile--${px} svg{display:block;color:var(--oa-component-app-icon-accent);transform:translateY(-${px / 50}px)}`;
   const t = fs.readFileSync(path.join(ROOT, AMP_DISPLAY), 'utf8').replace(/<\?xml[^>]*>/, '').replace(/<title>[\s\S]*?<\/title>|<desc>[\s\S]*?<\/desc>/g, '');
   const svg = t.replace(/<svg\b/, `<svg width="${bw}" height="${bh}" aria-hidden="true" focusable="false" data-red="signature"`).replace(/\s*\n\s*/g, ' ');
   return { css, html: `<div class="fi-tile fi-tile--${px}">${svg}</div>`, b: [bw, bh] };

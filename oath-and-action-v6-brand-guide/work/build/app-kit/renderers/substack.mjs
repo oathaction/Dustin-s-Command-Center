@@ -28,11 +28,14 @@ const r2 = (x) => +(+x).toFixed(2);
 
 // ------------------------------------------------------------------------------------------------------------- parts
 // B on the Charcoal tile at px, 58 percent of its height (Rule 04.7), as favicon-set.mjs's app icon draws it; round: the
-// circle an app cuts
+// circle an app cuts. Apply 3 (FE2-10, B30; Rule 04.7's row "B's position"): B stays centered left to right by its box and
+// stands 2 percent of the tile's side higher, unrounded (B_RISE: 21.6 px on the 1,080 px file), since its ink sits low
+// in its box; favicon-set.mjs's app icon and social.mjs's avatar() draw the same rise
+const B_RISE = (px) => px / 50;
 function tile(px, { round = false, radius = 0 } = {}) {
   const bh = r2(0.58 * px), bw = r2(93.29 * bh / 102.69);
   return `<div class="sb-tile" style="width:${px}px;height:${px}px${round ? ';border-radius:50%' : radius ? `;border-radius:${radius}px` : ''}">`
-    + mark(AMP, { cls: 'sb-tile-b', width: bw, height: bh, red: 'signature' }) + `</div>`;
+    + mark(AMP, { cls: 'sb-tile-b', width: bw, height: bh, red: 'signature', style: `transform:translateY(-${B_RISE(px)}px)` }) + `</div>`;
 }
 // the wordmark file as Substack shows it h px tall: DD-3 2.2, 3,180 by 288 px, the 24 px master drawn 12 times (2,652 by
 // 288 at x 264), 264 px of Charcoal (1.0x) at each side
@@ -148,7 +151,7 @@ function logo(spec) {
   const v1080 = { key: '1080', w: 1080, h: 1080, theme: 'light', html: tile(1080), alt: pick(VA(W, '1080'), 'A22 1080 alt', `${String(W.alt).replace(/\.?$/, '.')} The file, 1,080 by 1,080 px.`),
     layers: [{ kind: 'circle', cx: 540, cy: 540, r: 540, sw, ls, x: 0, y: 0, w: 0, h: 0 },
       { kind: 'label', x: 0, y: 0, w: 0, h: 0, ls, lx: 24, ly: 24, label: pick(OV(W, 'A22', 'circle'), 'A22 overlay', 'The circle each app cuts') },
-      { kind: 'solid', x: r2(540 - 569.05 / 2), y: r2(540 - 626.4 / 2), w: 569.05, h: 626.4, sw, ls, label: pick(OV(W, 'A22', 'b'), 'A22 overlay', 'B, 58 percent of the tile'), lx: r2(540 - 569.05 / 2), ly: r2(540 + 626.4 / 2 + 8) }],
+      { kind: 'solid', x: r2(540 - 569.05 / 2), y: r2(540 - B_RISE(1080) - 626.4 / 2), w: 569.05, h: 626.4, sw, ls, label: pick(OV(W, 'A22', 'b'), 'A22 overlay', 'B, 58 percent of the tile'), lx: r2(540 - 569.05 / 2), ly: r2(540 - B_RISE(1080) + 626.4 / 2 + 8) }],
     export: { name: 'Avatar-Ampersand-B-Charcoal-Tile-1080x1080', platform: 'substack.logo', also: ['x.avatar', 'threads.avatar', 'instagram.avatar', 'youtube.watermark', 'tiktok.avatar'], carried_by: CARRIED_AVATAR } };
   const S = (a, b) => `${a} px: ${b}`;
   const MEA14 = 'measured December 1, 2026';

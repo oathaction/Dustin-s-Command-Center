@@ -1072,7 +1072,10 @@ def t15(pg):
     elif foot and sw:
         # Apply 2 (B02 with DR-480): the footer's lists are the groups inside its navigation; the fifth group, Theme,
         # stands outside the navigation and holds the site's theme switch, which chapter 20's checks read
-        heads = [text(h) for h in foot.select("nav h2")]
+        # Apply 3 (DR-490, register row AL2-1; the main session's ruling of December 15, 2026): a head holds its words
+        # twice, drawn and hidden from a screen reader, then for the reader and hidden from sight, so the check reads
+        # each head as a screen reader gives it, without any aria-hidden="true" part
+        heads = [text(BeautifulSoup(re.sub(r'<span aria-hidden="true">.*?</span>', "", str(h), flags=re.S), "lxml")) for h in foot.select("nav h2")]
         if heads != [g[0] for g in sw["footer"]["groups"]]:
             faults.append(f"the footer's lists read {heads}, the website's {[g[0] for g in sw['footer']['groups']]} (3.2.6)")
     # CR-21: on a working page every <use> draws a symbol the page holds
@@ -1310,6 +1313,8 @@ PLANTS = [
     ("T14", "register", "main", lambda el, q: setattr(q, "facts", {"words": [], "chips": [{"text": "Connection LT15", "box": 107.2, "inner": 99.2, "over": 7.4, "at": [64, 900]}]}),
      "a chip whose words run past its box (the data lead's item 1)"),
     ("T15", "loop", ".oa-masthead-part[aria-current]", lambda el, q: el.attrs.pop("aria-current"), "no current part in the site's masthead"),
+    ("T15", "home", "footer.ws-foot nav h2 .vh || footer.ws-foot nav h2", _text("Our works"),
+     "a footer head a screen reader hears in other words than the website's, its drawn copy left right (DR-490, AL2-1)"),
     ("T15", "reform", "main", lambda el, q: setattr(q, "title", "Reform R-01, " + RF["R-01"]["title"] + " | " + V["meta"]["title"] + " | Oath & Action"), "a reform page whose tab title names another record (PR-S9)"),
     ("T15", "home", "main", lambda el, q: (setattr(q, "kind", "frame"), setattr(q, "full", False), setattr(q, "theme", "light"), q.root.attrs.pop("data-oa-theme", None)),
      "a light frame whose page names no theme, so the guide's dark reaches it (PR-S8, CD-R5)"),

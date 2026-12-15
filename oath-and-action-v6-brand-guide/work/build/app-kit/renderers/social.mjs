@@ -65,10 +65,11 @@ export function blocks(h, { chart = true } = {}) {
 export const block_words = (h) => blocks(h).map((b) => (/[.?!]$/.test(b) ? b : b + '.')).join(' ');
 // AL13b-8 (the editor, chat 14b): an alt the kit builds ends with the sign-off in words unless it already names Oath & Action
 const signed = (t) => (/Oath & Action/.test(t) ? t : `${t} Signed at the lower right with the Oath & Action mark.`);
-// the avatar: B on the Charcoal tile, cut to a circle, at px (DD-1 section 0; DD-2 section 9)
+// the avatar: B on the Charcoal tile, cut to a circle, at px (DD-1 section 0; DD-2 section 9). Apply 3 (FE2-10, B30; Rule
+// 04.7's row "B's position"): B stands 2 percent of the tile's side higher, unrounded, as substack.mjs's tile() draws the file
 function avatar(px) {
   const bh = r2(0.58 * px), bw = r2(93.29 * bh / 102.69);
-  return `<span class="so-av" style="width:${px}px;height:${px}px">${mark(AMP, { cls: 'so-av-b', width: bw, height: bh, red: 'signature' })}</span>`;
+  return `<span class="so-av" style="width:${px}px;height:${px}px">${mark(AMP, { cls: 'so-av-b', width: bw, height: bh, red: 'signature', style: `transform:translateY(-${px / 50}px)` })}</span>`;
 }
 const illus = (F) => `<span class="so-illus">${esc(F.illustrative)}</span>`;
 // Apply 2 (B05, DR-466; the design director's Spec 3.1): our wordmark at 456 px, on Charcoal (a band) or on Newsprint (a
