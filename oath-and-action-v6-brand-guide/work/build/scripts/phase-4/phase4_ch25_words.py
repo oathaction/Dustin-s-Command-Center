@@ -307,9 +307,12 @@ PIECES = {
                  _run(', or the sources behind the explainer’s chart, write to the editor and we will send them.')],
             ],
             'page': 'Page 2',
-            'alt': ('The second sheet of a longer letter, on white with no wordmark: the letter’s last paragraph, the '
-                    'close With respect, and the signature of Dustin Cathcart, Founder and Editor, over a footer with '
-                    'the lockmark at the left and Page 2 at the right. The bill carries an Illustrative label.'),
+            # The alt holds the paragraph whole, either side of the bill's label, so the kit's list keeps no half of it
+            'alt': ('The second sheet of a longer letter, on white with no wordmark. Its last paragraph, on a bill '
+                    'labeled Illustrative, reads: If the committee would like more copies of either before the '
+                    'hearing on H.99011, or the sources behind the explainer’s chart, write to the editor and we will '
+                    'send them. Under it come the close With respect, the signature of Dustin Cathcart, Founder and '
+                    'Editor, and a footer with the lockmark at the left and Page 2 at the right.'),
         },
         # Rule 08.2's footer: the lockmark and the tagline at the left, the commitment at the right.
         'foot': {
@@ -460,7 +463,10 @@ PIECES = {
         'alt': _POSTER_ALT,
         'alts': {
             'poster': _POSTER_ALT,
-            'photograph': ('The poster’s photograph form on Newsprint, for the same free, Illustrative workshop: the '
+            # The alt names the first label's line whole, so the kit's list keeps no run of it (ED15c-2)
+            'photograph': ('The poster’s photograph form on Newsprint, for the same free workshop, under the same label, '
+                           'Illustrative: we invented this workshop to show how a poster works, so no event is on this '
+                           'date. It holds the '
                            'headline You get 90 seconds. and a line on what the workshop covers, a labeled '
                            'placeholder for a photograph of a resident at a hearing microphone with notes for the '
                            'photographer, then the date Thursday, November 5, 6:30 to 8 p.m. at Wrenfield Public '
@@ -834,10 +840,11 @@ R['25.4'] = {
               ('Second sheet', 'White stock with the lockmark and the page number in the footer and no wordmark; top '
                                'margin 1 in, the other margins as the first sheet')],
     'builders': ['Set the office app’s margins from the table before typing the first line.'],
-    # Apply 3, B28 (FE8-17): the plate shows the two sheets. The caption gives no scale until the plate is built
-    # with both and measured at 1,440 px (the editor's notes, register row A3-ED-11)
+    # Apply 3, B28 (FE8-17): the plate shows the two sheets, each 353 px wide of its 816 at 1,440 px (Engineer P's
+    # measure, 22:41 UTC)
     'correct_caption': ('The letterhead with a letter set in its text area, and the second sheet of a longer letter, '
-                        'which carries no wordmark and numbers its page in the footer.'),
+                        'which carries no wordmark and numbers its page in the footer, each at a little over '
+                        'two-fifths of true size on a 1,440 px screen.'),
     'correct_alt': ('Two Letter pages. The first has the wordmark at its head, a dated letter with the chair’s address '
                     'under the date, and a footer with the tagline and the editorial commitment. The second has no '
                     'wordmark: a letter’s last paragraph, its close and signature, and a footer with the lockmark and '
@@ -880,9 +887,9 @@ R['25.5'] = {
     'builders': ['Save the .pptx from PowerPoint with its fonts embedded, then open it in a second app before sending '
                  'it and check that its fonts and titles hold.'],
     # Apply 3, B28: the plate draws four of the five layouts, in the deck's order; Rule 25.6's plate holds the data
-    # slide. No scale until the plate is built with all four and measured (register row A3-ED-11)
+    # slide. Each slide draws 169 px wide of its 1,920 at 1,440 px (Engineer P's measure, 22:41 UTC)
     'correct_caption': ('The cover slide on Prussian, then the section opener, the content slide and the ask on '
-                        'Newsprint.'),
+                        'Newsprint, each at a little under a tenth of its 1,920 px width on a 1,440 px screen.'),
     'correct_alt': ('Four slides: a dark blue cover with a white title and the wordmark; a light section opener with '
                     'the numeral 02 over a question; a light slide with a two-line title, a short paragraph and a '
                     'source line; and a light slide with a card under a red band, the day 14 set large beside its '

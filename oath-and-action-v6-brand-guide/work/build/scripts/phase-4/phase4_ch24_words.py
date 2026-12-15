@@ -593,13 +593,12 @@ _PAGES = {
         'meeting': None,
         'rail': [
             {'kind': 'see', 'head': 'See page {route}', 'anchor': 'moves[0]', 'text': 'who decides'},
-            {'kind': 'see', 'head': 'See page {budget}', 'anchor': 'moves[1]', 'text': 'the budget’s figures'},
+            # Apply 3 (FE3-23, in a nearest form; the editor's read of stage 1): the rail has no room for a second
+            # definition beside move 2, so this pointer names the fiscal year, which page 11's rail gives
+            {'kind': 'see', 'head': 'See page {budget}', 'anchor': 'moves[1]', 'text': 'budget and fiscal year'},
             {'kind': 'definition', 'head': 'Visits per open hour', 'anchor': 'moves[1]',
              'text': 'How many people use the service in each hour it is open. The town’s counter log keeps the '
                      'count.'},
-            # Apply 3 (FE3-23; the research lead's F2, row 2.6)
-            {'kind': 'definition', 'head': 'Fiscal year', 'anchor': 'moves[1]',
-             'text': 'The 12 months a budget covers. This town’s fiscal 2026 runs from January to December 2026.'},
             {'kind': 'see', 'head': 'See page {meeting}', 'anchor': 'moves[2]', 'text': 'date, time and room'},
             {'kind': 'see', 'head': 'See page {after}', 'anchor': 'moves[3]', 'text': 'what we will check'},
         ],
@@ -1322,8 +1321,9 @@ R['24.5'] = {
     # Rule 24.5's plate holds two views, each named by its own alt (the same words as VIEW_ALTS below).
     'view_alts': {
         'p01-masthead': ('The top of the cover: the Oath & Action masthead, the issue number 01 at the '
-                         'right, the kicker Report · The Public Record with its Illustrative label and what the '
-                         'label means, and the title Who sets the hours?'),
+                         'right, the kicker Report · The Public Record with the label '
+                         'Illustrative: we invented everything in this brief, from the town to its figures, to show how a brief works., '
+                         'and the title Who sets the hours?'),
         'p01-crop': ('The cover in its crop-of-B form: the masthead, the title, a line on what the brief follows, the '
                      'three parts and the date, and a large Charcoal ampersand at the lower right, sunk through the '
                      'page’s foot with its beak inside the trim.'),
@@ -1809,8 +1809,9 @@ VIEW_ALTS = {
     # the kit adds after it ("Its words:"): a kicker with its Illustrative label, a two-line headline whole, a bar's
     # value with its unit.
     'p01-masthead': ('The top of the cover: the Oath & Action masthead, the issue number 01 at the right, '
-                     'the kicker Report · The Public Record with its Illustrative label and what the label means, and '
-                     'the title Who sets the hours?'),
+                     'the kicker Report · The Public Record with the label '
+                     'Illustrative: we invented everything in this brief, from the town to its figures, to show how a brief works., '
+                     'and the title Who sets the hours?'),
     'p01-crop': ('The cover in its crop-of-B form: the masthead, the title, a line on what the brief follows, the three '
                  'parts and the date, and a large Charcoal ampersand at the lower right, sunk through the page’s foot '
                  'with its beak inside the trim.'),
