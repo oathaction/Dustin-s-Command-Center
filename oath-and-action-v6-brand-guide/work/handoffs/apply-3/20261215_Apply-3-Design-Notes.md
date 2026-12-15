@@ -9,7 +9,7 @@ Design director (DD). December 15, 2026. Print specifications for Engineer P (EP
 - `Specs 9b to 17 (the photograph form, B11, B28, B27, the package A fits, the guide's plates, B26)`: done, EP's, EI's and ED's now, 21:47 UTC. The browser gate was shut from 21:33 to 21:50 UTC. Three builds ran after it opened, at 21:51 and 21:52 UTC, and two specs changed on them at 21:55 UTC: Spec 11's record note (it does not fit) and Spec 9b (confirmed). Each spec says what was built, and "Not tested" lists the rest.
 - Answers to EP's requests 2 and 3 are in Spec 11 (the tracker's names) and Spec 9b (the photograph form). Answers to ED's request 5 are in "Words and fits for ED".
 - 21:57 UTC: one more scratch build of A44, with ED's words and Spec 15's two rules, waited on the gate ("WAIT: load 4.65") and did not run.
-- DD waits for the built work. The looks and the closing board are later turns.
+- `The look, stage 1`: done, EP's, EI's and ED's now, 22:56 UTC. Twelve fixes (nine Must, three Should) and the rulings on every open item are under "The look, stage 1". The closing board is a later turn.
 
 ## How to read a spec
 
@@ -400,6 +400,78 @@ One value for every display line in print: a word space of +0.025 em, and the le
 
 The pixel proof for stage 3: on each export only display lines move, each inside its own block's box, and every other block stays where it is.
 
+## The look, stage 1
+
+Read on December 15 from 22:46 UTC. Exports: `work/build/exports/phase-4/` (E below). The guide's page: `S/look1/guide.html`, the strict build of 22:45 UTC. Plate pictures: Engineer P's captures of that page's twin in `S/a3/EP/plates/` (P below), and my own captures of `S/look1/guide.html` at 1440 px (1x) and 390 px (2x) in `S/a3/DD/look/cap/` (C below). Paired views I made of the exports are in `S/a3/DD/look/`.
+
+### Fixes, in one list
+
+| # | Where, and its picture | Must or Should | What is wrong | The fix, as measures | Owner |
+|---|---|---|---|---|---|
+| L1 | The poster, printed form. E `20261205_Poster-Hearing-Workshop-Poster-Proof-2304x3456.png`; P `fig-s-25-7-correct-1440.png`, left | Must | The access line stands on 1872 and 1920, its capitals 19 pt under "Meeting Room", and reads as the room's next line. The photograph form has it right | Both forms: baselines 1920 and 1968 (Spec 9's row and Spec 9b agree; this is EP's A3-EP-6). Nothing else on the poster moves | EP's files (`print-piece.mjs`, `p06_poster`) |
+| L2 | The poster's photograph form. P `fig-s-25-7-correct-1440.png`, right | Must | In the 408 pt frame the last art direction line sits on the keyline (A3-EP-5) | In `placeholder6`, for this frame, the art direction lines set solid: no 12 pt between paragraphs (`.pp-phflow p+p{margin-top:0}` for the poster's frame). The label stays on `top + 78` and the first line on `top + 126`; seven lines at 36 pt put the last baseline on `top + 342`, 66 pt over the frame's foot. No word leaves the frame | EP's files |
+| L3 | Brief, page 12. E `…Page-12-Proof…`; `S/a3/DD/look/p11_12.png` | Must | Row 3 of the left list breaks "never" from "held", which stands alone on a line. The style typed is the first form of Spec 5, `padding:14px 0 0` | `padding:14px 34px 0 0` on `.rp .rp-cards .oac-h-cards>.oac-h-item`, as Spec 5 has stood since 21:24 UTC. Each list keeps today's measure, so "never held" sets together | EP's files (`report-page.mjs`) |
+| L4 | Brief, page 15. E `…Page-15-Proof…`; `S/a3/DD/look/p15_16.png` | Must | The new "Fiscal year" entry stands third beside move 2 and pushes "See page 16" down beside move 4 and "See page 17" under it; both cross-references have left the moves they serve (A3-EP-4) | The "Fiscal year" entry goes last in the rail, after "See page 17" (`action.rail`: last in the list, anchored at `moves[3]`, so it falls to the first unit under "See page 17"), with ED's short text: "The 12 months a budget covers. Here, January to December 2026." "See page 16" and "See page 17" return to moves 3 and 4. By my reckoning the entry then ends near 680 pt, above 693; EP reads it as built. A gloss at the rail's foot is a fair price for two cross-references that point true | ED's words (the order and anchor), then EP's build |
+| L5 | The ask slide. E `20261215_Slides-Open-Primaries-Briefing-5-Ask-1920x1080.png`; `S/a3/DD/look/slides_new.png` | Must | The step sets two lines where Spec 12 reckoned three, so 168 px stand empty under it inside the card and the card reads bottom-heavy | Where the step takes two lines, every block inside the card sits 48 px lower: the day on 552, the date lines on 456 and 552, the step on 696 and 792. The card stays 216 to 912, with 102 px over the day's capitals and 101 px under the step. With three lines Spec 12's places stand | EP's files (`slide-deck.mjs`, `ask`) |
+| L6 | The ask slide's foot line (ED's question) | Must | It sets in Caption, 36 px, and Rule 25.5 gives body text a floor of 48 px. It is a sentence the room reads, so it is body text | `T(deck, 'body', 120, 984, SPAN(12), foot_line)`: Body 48/72, one line (about 1,445 px on 1,680), its capitals 37 px under the card. Rule 25.5's row keeps its words | EP's files |
+| L7 | Rule 25.4's plate. P `fig-s-25-4-correct-1440.png`, `-390.png` | Must | Two sheets to a row draw the letter 353 px wide at 1440 px and 139 px at 390 px; its words cannot be read, where the approved plate drew it at about nine-tenths of true size (A3-EP-7) | One sheet to a row at every width, each at the stage's full width: the letter first, the second sheet under it, 24 px between. The letter returns to the size it had | EP's files (`phase4_ch25_build.py`); ED's words if a second switch needs its name |
+| L8 | Rule 25.5's plate. P `fig-s-25-5-correct-1440.png`, `-390.png` | Must | Four slides to a row are 169 px wide at 1440 px and 62 px at 390 px (A3-EP-7) | Two slides to a row at every width, in the deck's order: cover and section, then content and the ask, 16 px between. Each is then about 355 px at 1440 px and 145 px at 390 px, the size the approved plate drew its two | EP's files; ED's words if a second switch needs its name |
+| L9 | The reader, "Page 1 as text", at 390 px. P `fig-s-24-opener-390.png`; `S/a3/DD/look/reader_text_390.png` | Must | The first label's colon opens a line: "Illustrative" ends one line and ": we invented everything…" starts the next | In `words_block`, the label and its colon are one unbreakable run: the colon goes inside a `white-space:nowrap` span with the label, and the meaning follows after a space. The same glue in the three drawings (the cover's kicker, the poster's kicker, the explainer's block 03), so the colon can open no line at any width | EP's files (`report-page.mjs`, `print-piece.mjs`) |
+| L10 | Chapter 03's opener at 1440 px. C `now-fig-s-03-opener-1440.png` | Should | Two rows hold two lockups whose baselines miss: L3's wordmark sits about 10 px over L1's, and L7's about 3 px under L4's monogram | In each row the two marks share one baseline: L3's wordmark on L1's baseline; L7's wordmark on L4's monogram's baseline. The labels under them stay level as they are | EI's files |
+| L11 | Chapter 03's opener at 1440 px, the same picture | Should | L5, a lockup for taglines, draws its wordmark about 400 px wide, larger than L1, the first lockup, at 296 px. The second group outweighs the first | L5 at the scale where its wordmark is L1's width, 296 px, its tagline scaled with it. If that takes the tagline under its own minimum, L5 keeps its size and L1 and S1 rise to L5's cap height; say which in the plate's notes | EI's files |
+| L12 | Rule 04.8's and Rule 12.2's correct plates at 390 px. C `now-fig-s-04-8-correct-390.png`, `now-fig-s-12-watermark-correct-390.png`; `S/a3/DD/look/id_390.png` | Should | On a phone the true-size frame's first view ends left of the beak on Rule 04.8's cover and left of the whole watermark on Rule 12.2's pages, so the plate's point is off screen until the reader scrolls sideways (EI's request 5) | These two frames open scrolled to their right end on a narrow screen (the frame's `scrollLeft` set to its full width once, at load), with the same "Scroll the frame sideways" line. No answer names the shell for this, so it is a register row unless the main session rules it in | EI's files (`guide-shell.js`), on the main session's word |
+
+### Rulings on the open items
+
+| Item | Ruling |
+|---|---|
+| EP, the access line's two places (A3-EP-6) | One place, 1920 and 1968, on both forms: L1 |
+| EP, the photograph frame's last line (A3-EP-5) | The lines set solid inside the frame: L2. No line leaves it |
+| EP, Rule 25.4's and Rule 25.5's plates (A3-EP-7) | Stack the letter's sheets; two slides to a row: L7 and L8 |
+| EP, page 15's rail (A3-EP-4) | The new entry goes to the rail's foot: L4 |
+| EP, the ask slide's step on two lines | The card's blocks sit 48 px lower: L5 |
+| EP, the ask slide's band inside the keyline (A3-EP-9) | Right as built, 218 to 242: it is the poster's card at the slide's scale, and the keyline should run round the band. Spec 12's 216 to 240 named the card's outer edge |
+| EP, page 10's lane names 8.25 pt under the guide | Accepted. It is Spec 1's own fallback, and the lane names' weight and the rule under them keep the head from reading as one clump |
+| EP, the explainer's press file at 269 percent of ink | Accepted: under the 280 limit, and the cause is Spec 14's own black-plate rule |
+| ED, the ask slide's foot line | Body text, 48 px: L6 |
+| EV, the caption zone's key "3" (EV3-3) | Right as built. The caption now fills its zone, and the kit set the numeral clear of every word, under the zone's left corner, where the eye meets it next. No `key_at` |
+| EI, chapter 03's opener (request 2) | The order is right and stays: Wordmark, Masthead, Stacked, Monogram; the hairline; the label; L4, L7, L5. Two Shoulds on baselines and on L5's size: L10 and L11 |
+| EI, Spec 16's 310 px block (request 3) | Keep 330, as built. My 310 reckoned a content box; the block is border-box, so its words already end on x 291. The clearance holds: B's ink starts on x 373 beside the words |
+| EI, Rule 12.4's B at 232 or 268 px (request 4) | Keep 232. At 268 B's top stands one text line under the paragraph (28 px against a 27.2 px line) and the cover loses the open band that lets B read as a sign and not as part of the text. At 232 it has 57 px |
+| EI, true-size plates on a phone (request 5) | L12, a Should that needs the main session's word |
+
+### Right as built
+
+- **The brief's cover** (E page 1): the title on two lines, the paragraph on three, the first label on two lines over it, B at 190 and 432 with its beak whole and 18 pt inside the trim, the contents list on units 25, 27 and 29 with 63 pt of air above it. It is the cover Dustin picked, with the air he asked for.
+- **Page 3**: the three-line headline and the three-line intro fit, the findings hang level, and the source line closes the band on 676.5.
+- **Pages 4 and 14**: three-line paragraphs, no widow, and the foot line in Inter 600.
+- **Page 5**: the question in four lines across twelve columns; everything under it rose three units.
+- **Pages 6 and 7**: two-line intros; "Maria T.’s" as the font kerns it.
+- **Page 9**: one numeral an entry, in its circle; "chart’s" closed up.
+- **Page 10**: the title level with page 11's headline, the guide on one line, the route whole.
+- **Page 11**: the one-line guide. The band over the evidence line is a line more open than before and holds.
+- **Page 12**, but for L3: the evidence line on 264 under the three-line intro, and the two lists under their head rules on the columns' edges.
+- **Page 13**: six discs on the axis and six rows in order under it, two or three lines a row, the notes and the rail under them.
+- **Page 16**: "November 2026" ends 12.4 pt inside the keyline; the comment runs eight lines to 693.
+- **Page 17**: the four-line text, the checks hanging 33 pt apart.
+- **Page 19**: the slot reads as a slot; the citation carries the new title.
+- **The explainer's front**: the deck on two lines of 504 pt; block 03's short first label; the tracker's stops on the blocks' left edges and its three names broken alike.
+- **The explainer's back**: two balanced columns of 13 lines, the last baseline on 698.4 by EP's measure, the Question 3 line carrying "is on record".
+- **The section slide**: the numeral in the secondary ink, the question low, two lines.
+- **The deck's numbers**: 1-Cover, 2-Section, 3-Content, 4-Data, 5-Ask.
+- **The letter**: the inside address under the date, the salutation one line under it; the second sheet with no wordmark, the lockmark and "Page 2" in its foot.
+- **Chapter 24's plates on the page**, at 1440 and 390 px: the opener's reader, Rule 24.5's cover, Rule 24.8's photograph form with the new question, Rule 24.9's page 11, Rule 24.12's strip. Each draws the built page. One fault, L9.
+- **Rule 25.7's plate**: two named pieces side by side at 1440 px, stacked at 390 px, with the distance table under them.
+- **Rule 04.8's correct plate** at 1440 px: B sunk through the foot at the right, its beak 24 px inside the trim.
+- **Rule 12.2's plates**: B at 240 px sunk through each page's foot, beak inside, clear of the words; the failure behind the heading.
+- **Rule 12.4's plate**: the Report 3 cover with B at 232 px, beak inside, whole at 390 px.
+- **Rule 04.7's plate**: B raised 2 percent reads centred on the circle and the square at 180, 64 and 32 px.
+- **Rule 10.9's new row**: Explain and Education, in the form of the rows above it.
+
+### One thing for ED to weigh
+
+The letter's first sheet carries three Illustrative labels in its first eight lines: after the address, after the salutation and after the bill's number. The address and the salutation label the same invented name two lines apart. It is ED's rule to read (H03); I ask for no change.
+
 ## Confirmed in scratch
 
 Built by the kit's own command in `S/a3/DD/proj/`, with the builder's patch and DD's trial switches, the outputs in scratch. The words were the findings' own, before ED's.
@@ -488,6 +560,23 @@ Answers to ED's request 5 and "Contracts". A room is style, measure, lines, and 
 - Ampersand B's ink shares: a raster of the display master's own path at 20 px a unit, even-odd fill. It gives 34.5 percent outside for today's cover, where the builder counted 34.6.
 - Line breaks by advance widths (Inter 400, Inter Tight 800, no kerning): the method reproduces the poster's built four-line deck and its built second headline line, 1,512.5 pt. Used for the photograph form's deck, the explainer's deck, page 3's and page 12's lines and the two slides.
 - No file in the repository changed but this one. `git status` showed no scratch output in the tree after the first scratch build.
+
+### The look, stage 1: tested
+
+- Read at reduced size, two to a picture: the brief's export pages 1, 3 to 7, 9 to 17 and 19; the poster's export; the explainer's two faces; the two new slides; the letter's two sheets; the upright end frame's safe areas beside the start's.
+- Read from Engineer P's captures of the built page at 1440 and 390 px: Rules 25.4, 25.5 and 25.7's plates, chapter 24's opener and Rules 24.5, 24.9 and 24.12's plates, and a reduced sheet of ten more of chapter 24's.
+- Captured myself from `S/look1/guide.html`, one browser and one tab after the gate's OK, at 1440 px (1x) and 390 px (2x): chapter 03's opener, Rules 04.7 and 04.8's correct plates, Rule 12.2's two plates, Rule 12.4's correct plate, Rule 10.9's correct plate, chapter 24's opener and Rule 24.5's plate.
+- Read in the code: page 12's card style and the poster's access line in EP's renderers, and `placeholder6`.
+- Measured by pixels on the built exports: the cover's beak ends on x 593.25 to 594 and B's ink starts on y 432; the list's hairlines stand on 387.75, 420.75 and 453.75; page 16's date ink ends on 551.62 against a keyline from 563.25 to 564; page 3's lowest ink over the foot is on 678.4, the source line on 676.5 with its descenders.
+
+### The look, stage 1: not tested
+
+- No pixel compare of my own against the start's exports or `S/build0/guide.html`. I read the built work against the specs and by eye.
+- Pages 2, 8, 18 and 20 of the brief, the slides' cover, content and data pictures, the table tent, the explainer's grid view, every PDF and the `.pptx`.
+- Chapter 25's plates for Rules 25.1 to 25.3, 25.6, 25.8 and 25.9 and every failure plate, beyond Rule 12.2's.
+- Rule 04.8's failure plate and Rule 10.9's plate at 390 px, which I captured and did not open.
+- The dark theme, a keyboard, a screen reader, and any width but 1440 and 390 px.
+- A slip to record: I ran one `git show` during this look to read a file at the starting commit. It failed on its path and changed nothing; the brief allows `git status` and `git diff` alone.
 
 ## Not tested
 
