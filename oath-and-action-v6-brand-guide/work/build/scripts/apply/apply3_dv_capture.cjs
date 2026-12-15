@@ -4,7 +4,7 @@
 // thumbnail button is pressed), and S106 on the explainer's back in Rule 25.3's plate.
 // Same depth in both builds (the main session's ruling of 22:39 UTC, after the 90 pixels on Rule 20.6's plate): before each
 // picture every chapter ahead of the plate's own is hidden, and a spacer at the head of the page then sets the frame's top
-// edge at one fixed depth, DEPTH px, on a whole pixel. Two builds whose frames hold the same markup then give the same
+// edge at one fixed depth, DEPTH px. Two builds whose frames hold the same markup then give the same
 // pixels, whatever the chapters ahead of them hold.
 // Run from work/build (playwright resolves there), after the browser gate says "OK to open one":
 //   node scripts/apply/apply3_dv_capture.cjs <page.html> <img folder> <Before|After> [widths, comma between] [index folder]
@@ -13,7 +13,10 @@
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const [, , PAGE, IMG, STATE, WL, IDXDIR] = process.argv;
-const DEPTH = 40000;   // px from the top of the document to the frame's top edge, in every picture
+// px from the top of the document to the frame's top edge, in every picture. The eighth of a pixel keeps the edge clear of
+// a device pixel's boundary at 2x: aimed at a whole pixel, the edge measured 39999.9995 in one build and 40000.0004 in the
+// other, and the two pictures came out one device row apart
+const DEPTH = 40000.125;
 const WIDTHS = (WL || '1440,390').split(',').map(Number);
 const TARGETS = [
   { name: 'S100-Page-10', fig: '#fig-s-24-opener', frame: '[data-oa-page-frame="A44 p10"]', thumb: 10 },
@@ -78,7 +81,7 @@ async function settle(page, sel, width) {
       let frac = 0, depth = 0;
       for (let k = 0; k < 4; k++) {
         depth = await page.evaluate((s) => { const r = document.querySelector(s).getBoundingClientRect(); return r.top + scrollY; }, sel);
-        if (Math.abs(depth - DEPTH) < 0.004) break;
+        if (Math.abs(depth - DEPTH) < 0.01) break;
         await page.evaluate((add) => { let sp = document.getElementById('dv-snap'); if (!sp) { sp = document.createElement('div'); sp.id = 'dv-snap'; sp.style.height = '0px'; document.body.insertBefore(sp, document.body.firstChild); }
           sp.style.height = Math.max(0, parseFloat(sp.style.height) + add) + 'px'; }, DEPTH - depth);
         await page.waitForTimeout(200);
@@ -86,7 +89,7 @@ async function settle(page, sel, width) {
       }
       depth = await page.evaluate((s) => { const r = document.querySelector(s).getBoundingClientRect(); return r.top + scrollY; }, sel);
       frac = depth - Math.floor(depth);
-      if (Math.abs(depth - DEPTH) > 0.01) { idx[`${t.name}-${width}`] = { fault: `the frame's top stands at ${depth}, not ${DEPTH}`, pressed, hidden }; fs.writeFileSync(idxPath, JSON.stringify(idx, null, 1)); continue; }
+      if (Math.abs(depth - DEPTH) > 0.03) { idx[`${t.name}-${width}`] = { fault: `the frame's top stands at ${depth}, not ${DEPTH}`, pressed, hidden }; fs.writeFileSync(idxPath, JSON.stringify(idx, null, 1)); continue; }
       const facts = await page.evaluate((s) => { const f = document.querySelector(s); const r = f.getBoundingClientRect();
         const charts = [...f.querySelectorAll('[data-part="chart"] svg')].map((v) => { const b = v.getBoundingClientRect(); return { vb: v.getAttribute('viewBox'), form: v.getAttribute('data-oa-form'), w: +b.width.toFixed(2), h: +b.height.toFixed(2), top: +(b.top - r.top).toFixed(2), left: +(b.left - r.left).toFixed(2) }; });
         return { sy: scrollY, left: r.left + scrollX, top: r.top + scrollY, w: r.width, h: r.height, native: [f.getAttribute('data-w'), f.getAttribute('data-h')], charts, doc: document.documentElement.scrollWidth, win: innerWidth }; }, sel);
