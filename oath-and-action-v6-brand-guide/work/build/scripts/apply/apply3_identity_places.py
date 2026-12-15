@@ -124,14 +124,26 @@ def cut():
         p = CAP / f"{f}.png"
         if p.exists():
             save(Image.open(p), name, k, f.replace("home-", "the scratch build's home page, "), what)
-    # B30: the wordmark at 16 and 24 px tall between 1x and 2x, each device pixel three times
-    for k, kn in (("125", "1-25"), ("15", "1-5")):
+    # B30: the wordmark at 16, 20 and 24 px tall between 1x and 2x: each size cut to its own box, each device pixel three
+    # times, so no picture is wider than the board's column and none is scaled (the creative director's M3)
+    cells = json.loads((CAP / "b30-cells.json").read_text())
+    for k, kn, sc in (("125", "1-25", 1.25), ("15", "1-5", 1.5), ("2", "2", 2.0)):
         for bid, word in (("t", "Pixel-Masters-Today"), ("c", "Pixel-Masters-Proposed"), ("d", "Display-Master")):
             p = CAP / f"b30-np-{bid}-{k}x.png"
-            if p.exists():
+            if not p.exists():
+                continue
+            im = Image.open(p).convert("RGB")
+            for (x, y, w, h), px in zip(cells[f"b30-np-{bid}"], (16, 20, 24)):
+                c = im.crop((round(x * sc), round(y * sc), round((x + w) * sc), round((y + h) * sc)))
+                save(c.resize((c.width * 3, c.height * 3), Image.NEAREST), f"B30-Wordmark-{px}px-At-{kn}-Hard-Pixels-{word}", sc,
+                     f"b30 sheet at {sc:g} device pixels to the CSS pixel, the {px} px cell, each device pixel three times")
+        # C1: the lockmark at 24 and 48 px between 1x and 2x, the pixel master beside the smooth one, each device pixel four times
+        for bid, word in (("px", "Pixel-Masters"), ("sm", "Smooth-Masters")):
+            p = CAP / f"c1x-np-{bid}-{k}x.png"
+            if p.exists() and k != "2":
                 im = Image.open(p).convert("RGB")
-                save(im.resize((im.width * 3, im.height * 3), Image.NEAREST), f"B30-Wordmark-16-And-24px-At-{kn}-Hard-Pixels-{word}", float(kn.replace("-", ".")),
-                     f"b30 sheet at {kn.replace('-', '.')} device pixels to the CSS pixel, each device pixel three times")
+                save(im.resize((im.width * 4, im.height * 4), Image.NEAREST), f"C1-Lockmark-24-And-48px-At-{kn}-Hard-Pixels-{word}", sc,
+                     f"b30 sheet at {sc:g} device pixels to the CSS pixel, the lockmark at 24 and 48 px, each device pixel four times")
     # B30: the avatar tile, today (the starting commit's export) beside built (the working tree's, by Engineer V in stage 1)
     av = "20261128_Avatar-Ampersand-B-Charcoal-Tile-1080x1080.png"
     built = ROOT / "work/build/exports/phase-4" / av

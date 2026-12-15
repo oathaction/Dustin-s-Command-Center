@@ -82,8 +82,8 @@ MAP.append(("B35", "Civic-Line-CL-039-Feed-Ranking-24px-Fit", A + "civic-line-v6
             A + "civic-line-v6/fit-24/20261111_Civic-Line-CL-039-Feed-Ranking-24px-Fit-Black.svg"))
 MAP.append(("B35", "Utility-Search-24px", A + "utility/svg-24/{D}_Utility-Search-24px.svg", A + "utility/svg-24/20261110_Utility-Search-24px.svg"))
 
-PROPOSAL = re.compile(r"\.? ?Candidate of December 15, 2026, a proposal\. Not a master: the approved (?:masters|drawings) stay in force until "
-                      r"Dustin Cathcart answers by name\.?")
+PROPOSAL = re.compile(r"(\.?) ?Candidate of December 15, 2026, a proposal\. Not a master: the approved (?:masters|drawings) stay in force until "
+                      r"Dustin Cathcart answers by name(\.?)")
 
 
 def rows(date=D0):
@@ -92,7 +92,8 @@ def rows(date=D0):
 
 def final(svg):
     """The candidate with the proposal sentence out of its title or description."""
-    out = PROPOSAL.sub("", svg)
+    # a title ends with no full stop, as today's titles do; a description or a comment keeps its last sentence's full stop
+    out = PROPOSAL.sub(lambda m: "." if (m.group(1) and m.group(2)) else "", svg)
     assert "a proposal" not in out
     return out
 

@@ -149,6 +149,9 @@ def c1():
         save(big(cell(im1, C[f"c1-np-{side}"][3], 1, pad=2), 4), f"C1-Lockmark-96px-1x-Hard-Pixels-{word}", 1, f"c1-np-{side} at 1x, the 96 px cell, each pixel four times")
         for k in (1, 2):
             save(cap("c1", f"c1-print-{side}", k), f"C1-Lockmark-Print-Sizes-{k}x-{word}", k, f"c1-print-{side}", "0.25 in, 0.50 in and 1 in at 96 px to the inch")
+        em = cap("c1", f"c1-email-{side}", 2)
+        save(em, f"C1-Email-Masthead-Picture-2x-{word}", 2, f"c1-email-{side} at 2x", "the email's masthead picture, 282 by 48 px made at twice size")
+        save(big(em, 2), f"C1-Email-Masthead-Picture-2x-Hard-Pixels-{word}", 2, f"c1-email-{side} at 2x, each pixel twice")
 
 
 # --------------------------------------------------------------------------------------------------------------- C2
@@ -228,6 +231,8 @@ def c3():
             for k in (1, 2):
                 save(cap("c3", f"c3-{g}-{side}", k), f"C3-L4-L7-L5-{gname}-{k}x-{word}", k, f"c3-{g}-{side}", "L4 at 304 px, L7 Track with its word at 17 px, L5 at 388 px")
     for k in (1, 2):
+        for side, word in (("o", "Original"), ("p", "Proposed")):
+            save(cap("c3", f"c3-l7x-{side}", k), f"C3-L7-Explain-Connect-Act-{k}x-{word}", k, f"c3-l7x-{side}", "L7 for Explain, Connect and Act with each word at 17 px")
         save(cap("c3", "c3-l7-p", k), f"C3-L7-Four-Files-{k}x-Proposed", k, "c3-l7-p", "each file with the wordmark 44 px tall, and with its word at 13 px")
         save(cap("c3", "c3-l6-o", k), f"C3-L6-884px-{k}x-Original", k, "c3-l6-o")
         save(cap("c3", "c3-l6-p", k), f"C3-L6-884px-{k}x-Proposed", k, "c3-l6-p")
@@ -353,7 +358,10 @@ def b35():
                     sheet.paste(ic, (i * 56, 0))
                 save(big(sheet, 6), f"B35-Pillar-Icons-48px-1x-Hard-Pixels-{word}", 1, f"b35-row-np-{side} at 1x, the four icons, each pixel six times")
                 sm = cap("b35", f"b35-small-np-{side}", 1)
-                save(big(sm, 8), f"B35-Two-Fits-And-Search-24px-1x-Hard-Pixels-{word}", 1, f"b35-small-np-{side} at 1x, each pixel eight times")
+                save(big(sm, 7), f"B35-Two-Fits-And-Search-24px-1x-Hard-Pixels-{word}", 1, f"b35-small-np-{side} at 1x, each pixel seven times")
+                rb = cap("b35", f"b35-rb-{side}", 1)
+                save(rb, f"B35-Pillar-Icons-48px-Red-Black-1x-{word}", 1, f"b35-rb-{side}", "the Red-Black edition at 48 px")
+                save(big(rb, 6), f"B35-Pillar-Icons-48px-Red-Black-1x-Hard-Pixels-{word}", 1, f"b35-rb-{side} at 1x, each pixel six times")
     # the 41 at 2x: ground regions closed in each drawing, line as filed and at 4.3 units
     for side in ("o", "p"):
         im = cap("b35", f"b35-41-np-{side}", 2)

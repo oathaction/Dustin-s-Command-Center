@@ -152,7 +152,10 @@ def c1():
     # print: 0.25 in is 24 px, 0.50 in is 48 px, 1 in is 96 px
     body += pair("c1-print", "np", cells(inline(f, h=s) for f, s in ((LK[24], 24), (LK[48], 48), (LK["display"], 96))),
                  cells(inline(f, h=s) for f, s in ((LK["smooth-small"], 24), (LK["smooth-display"], 48), (LK["smooth-display"], 96))))
-    sheet("c1", "C1 lockmark", body, shots=[f"#c1-{k}-{x}" for k in ("np", "ch", "print") for x in "op"])
+    # the email's masthead picture, 282 by 48 px made at twice size: today L3's masthead master, proposed L3's print lockup
+    box = "padding:0;width:282px;height:48px;overflow:hidden"
+    body += pair("c1-email", "np", inline(A / "identity/lockups/20261110_L3-Horizontal-Master.svg", h=48), inline(cand("L3-Horizontal-Print"), h=48), style=box)
+    sheet("c1", "C1 lockmark", body, shots=[f"#c1-{k}-{x}" for k in ("np", "ch", "print", "email") for x in "op"])
 
 
 # --------------------------------------------------------------------------------------------------------------- C2, C4
@@ -224,13 +227,18 @@ def c3():
         prop = (cells([inline(cand("L4-Monogram-And-Tagline"), w=304), inline(L7C["TRACK"], w=17 / 82.8 * vbw(L7C["TRACK"]))])
                 + cells([inline(cand("L5-Wordmark-And-Tagline"), w=388)]))
         body += pair(f"c3-{key}", key, today, prop)
+    # the other three L7s: the guide's assembly with the word at 17 px beside each file with its word at 17 px
+    others = ("EXPLAIN", "CONNECT", "ACT")
+    body += pair("c3-l7x", "np", "".join(cells([l7(l7_width(17, w), w, "newsprint")]) for w in others),
+                 "".join(cells([inline(L7C[w], w=17 / 82.8 * vbw(L7C[w]))]) for w in others))
     # the four L7 files with the wordmark 44 px tall, and with each word at 13 px, the smallest text size
     rows = "".join(cells([inline(f, h=44), inline(f, w=13 / 82.8 * vbw(f))]) for f in L7C.values())
     body += f'<div class="g np" style="padding:0;background:none"><div class="b np" id="c3-l7-p" style="{HOOKS["np"]}">{rows}</div></div>'
-    l6c = f'<div style="width:884px;height:{884 * 300 / 1400:.1f}px;background:{PR};color:#fff">{inline(cand("L6-Editorial-Signature"), w=884)}</div>'
-    body += (f'<div class="g wh" style="padding:0;background:none;outline:0"><div class="b wh" id="c3-l6-o" style="padding:0">{l6(884)}</div>'
-             f'<div class="b wh" id="c3-l6-p" style="padding:0">{l6c}</div></div>')
-    sheet("c3", "C3 lockups", body, shots=["#c3-np-o", "#c3-np-p", "#c3-ch-o", "#c3-ch-p", "#c3-l7-p", "#c3-l6-o", "#c3-l6-p"], width=1500,
+    # both in one box, 884 by 190 px on Prussian, so the two pictures are cut alike (the strip is 189.4 px tall)
+    box6 = f"padding:0;width:884px;height:190px;overflow:hidden;background:{PR};color:#fff"
+    body += (f'<div class="g wh" style="padding:0;background:none;outline:0"><div class="b wh" id="c3-l6-o" style="{box6}">{l6(884)}</div>'
+             f'<div class="b wh" id="c3-l6-p" style="{box6}">{inline(cand("L6-Editorial-Signature"), w=884)}</div></div>')
+    sheet("c3", "C3 lockups", body, shots=["#c3-np-o", "#c3-np-p", "#c3-ch-o", "#c3-ch-p", "#c3-l7x-o", "#c3-l7x-p", "#c3-l7-p", "#c3-l6-o", "#c3-l6-p"], width=1500,
           evaljs="""(() => { const out = {}; for (const w of ['EXPLAIN','TRACK','CONNECT','ACT']) { const s = document.createElement('span');
             s.style.cssText = 'position:absolute;left:0;top:0;font:600 82.8px/1 Inter;letter-spacing:.08em;white-space:nowrap'; s.textContent = w; document.body.appendChild(s);
             const r = document.createRange(); const t = s.firstChild; const xs = []; for (let i = 0; i < w.length; i++) { r.setStart(t, i); r.setEnd(t, i + 1); xs.push(r.getBoundingClientRect().left); }
@@ -322,24 +330,40 @@ def b35():
     st, sc = A / "utility/svg-24/20261110_Utility-Search-24px.svg", cand("Utility-Search-24px")
     for key in ("np", "ch"):
         body += pair(f"b35-small-{key}", key, cells([fit_svg(t32, 24), fit_svg(t39, 24), inline(st, h=24)]), cells([fit_svg(c32, 24), fit_svg(c39, 24), inline(sc, h=24)]))
-    sheet("b35", "B35 icons", body, shots=[f"#b35-{n}-{k}-{x}" for n in ("row", "41", "small") for k in ("np", "ch") for x in "op"], width=1700)
+    rb = lambda cid: inline(sorted((CLV / "red-black").glob(f"*-{cid}-*.svg"))[0], h=48)
+    body += pair("b35-rb", "np", cells(rb(c) for c, _w in PILLARS), cells(inline(cand(f"Pillar-Icon-{c}-{w}-48px-Fit-Red-Black"), h=48) for c, w in PILLARS))
+    sheet("b35", "B35 icons", body, shots=[f"#b35-{n}-{k}-{x}" for n in ("row", "41", "small") for k in ("np", "ch") for x in "op"] + ["#b35-rb-o", "#b35-rb-p"], width=1700)
 
 
 # --------------------------------------------------------------------------------------------------------------- B30
 def b30():
-    """The wordmark at 16 and 24 px tall on screens between 1x and 2x (the main session's ruling of 22:25 UTC: the pixel
-    masters draw only where a CSS pixel is one device pixel, and every denser screen takes the display master). Three
-    blocks on each ground: today's pixel masters, the redrawn pixel masters (C2), and the display master."""
+    """The wordmark at 16, 20 and 24 px tall on screens between 1x and 2x: today's pixel masters, the redrawn pixel masters
+    (C2) and the display master, each in the same box at a size (152, 185 and 221 px wide), so the three pictures of a
+    size are cut alike. At 20 px tall a 1x screen draws the 24 px master, whose range starts there (Rule 03.4)."""
+    BOX = ((16, 152), (20, 185), (24, 221))
+
+    def fixed(svg, w, h):
+        return f'<div class="c" style="width:{w}px;height:{h}px;overflow:hidden">{svg}</div>'
     body = ""
     for key in ("np", "ch"):
-        for bid, f16, f24 in (("t", WMK[16], WMK[24]), ("c", WMC[16], WMC[24]), ("d", WMC["display"], WMC["display"])):
+        for bid, files in (("t", (WMK[16], WMK[24], WMK[24])), ("c", (WMC[16], WMC[24], WMC[24])), ("d", (WMC["display"],) * 3)):
+            row = "".join(fixed(inline(fl, h=h), w, h) for fl, (h, w) in zip(files, BOX))
             body += (f'<div class="g {key}" style="padding:0;background:none;outline:0"><div class="b {key}" id="b30-{key}-{bid}" style="{HOOKS[key]}">'
-                     + cells([inline(f16, h=16), inline(f24, h=24)]) + "</div></div>")
-    SHEETS["b30"] = page("B30 wordmark between 1x and 2x", body)
+                     f'<div class="r" style="align-items:flex-start">{row}</div></div></div>')
+    # C1 between 1x and 2x: the 24 px and 48 px pixel masters beside the two smooth masters
+    for key in ("np", "ch"):
+        for bid, f24, f48, crisp in (("px", LK[24], LK[48], True), ("sm", LK["smooth-small"], LK["smooth-display"], False)):
+            body += (f'<div class="g {key}" style="padding:0;background:none;outline:0"><div class="b {key}" id="c1x-{key}-{bid}" style="{HOOKS[key]}">'
+                     + cells([inline(f24, h=24, crisp=crisp), inline(f48, h=48, crisp=crisp)]) + "</div></div>")
+    SHEETS["b30"] = page("The marks between 1x and 2x", body)
     for k in (1.25, 1.5, 2):
+        tag = str(k).replace(".", "")
         JOBS.append({"html": str(OUT / "sheets" / "b30.html"), "width": 900, "height": 700, "scale": k,
-                     "shots": [{"out": str(OUT / "cap" / f"b30-{key}-{bid}-{str(k).replace('.', '')}x.png"), "selector": f"#b30-{key}-{bid}", "page_clip": True}
-                               for key in ("np", "ch") for bid in "tcd"]})
+                     "shots": [{"out": str(OUT / "cap" / f"b30-{key}-{bid}-{tag}x.png"), "selector": f"#b30-{key}-{bid}", "page_clip": True}
+                               for key in ("np", "ch") for bid in "tcd"]
+                              + [{"out": str(OUT / "cap" / f"c1x-{key}-{bid}-{tag}x.png"), "selector": f"#c1x-{key}-{bid}", "page_clip": True}
+                                 for key in ("np", "ch") for bid in ("px", "sm")]})
+    JOBS.append({"html": str(OUT / "sheets" / "b30.html"), "width": 900, "height": 700, "scale": 1, "shots": [], "eval": CELLS, "eval_out": str(OUT / "cap" / "b30-cells.json")})
 
 
 # --------------------------------------------------------------------------------------------------------------- R14

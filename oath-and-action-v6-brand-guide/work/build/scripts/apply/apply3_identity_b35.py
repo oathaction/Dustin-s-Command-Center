@@ -338,12 +338,15 @@ def small_fits(show=False):
     out = re.sub(r"M\s*15\.5[ ,]15\.5", "M16 16", out)
     out = re.sub(r'x1="15\.5" y1="15\.5"', 'x1="16" y1="16"', out)
     res[f"{L.DATE}_Utility-Search-24px-Candidate.svg"] = {"replaces": "work/build/assets/" + sname, "today": src, "handle_points_found": n_handle}
-    note = (" B35 (finding FE2-25): the ring on whole pixels, radius 7.5 about 10.5, 10.5, and the handle from 16, 16. Candidate of "
-            "December 15, 2026, a proposal. Not a master: the approved drawings stay in force until Dustin Cathcart answers by name.")
-    if "<desc>" in out:
-        out = re.sub(r"(<desc>)([\s\S]*?)(</desc>)", lambda m: m.group(1) + m.group(2).rstrip() + note + m.group(3), out, count=1)
-    else:
-        out = re.sub(r"(<title>)([\s\S]*?)(</title>)", lambda m: m.group(1) + m.group(2).rstrip() + "." + note + m.group(3), out, count=1)
+    # the file's record is its comment (it has no title): written again, so the candidate is titled as a proposal and the
+    # landing tool, which takes the proposal sentence out, leaves a true one (the creative director's M9)
+    comment = ("<!-- Oath & Action utility icon: Search, 24 px. A magnifier with its handle to the lower right. 24-unit grid, 2 px line, "
+               "round caps and joins, currentColor, no red. Its ring stands on whole pixels, radius 7.5 about 10.5, 10.5, and its handle "
+               "starts at 16, 16 (B35, finding FE2-25): redrawn from option A, the drawing approved by name on November 10, 2026 "
+               "(DR-168), whose ring had a radius of 7 and whose handle started at 15.5, 15.5. Candidate of December 15, 2026, a "
+               "proposal. Not a master: the approved drawings stay in force until Dustin Cathcart answers by name. -->")
+    assert len(re.findall(r"<!--[\s\S]*?-->", out)) == 1
+    out = re.sub(r"<!--[\s\S]*?-->", lambda _m: comment, out, count=1)
     (L.OUT / f"{L.DATE}_Utility-Search-24px-Candidate.svg").write_text(out)
     res[f"{L.DATE}_Utility-Search-24px-Candidate.svg"]["candidate"] = out
     return res

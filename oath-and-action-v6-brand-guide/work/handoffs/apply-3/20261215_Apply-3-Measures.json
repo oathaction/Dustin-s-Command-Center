@@ -22,7 +22,7 @@
   "work/build/guide/specimens/s-10-9-correct.html": 15374,
   "work/build/guide/specimens/manifest-systems.json": 90936,
   "work/build/guide/shell/guide-shell.css": 96612,
-  "work/build/guide/specimens/s-03-opener.html": 8858,
+  "work/build/guide/specimens/s-03-opener.html": 8870,
   "work/build/guide/specimens/s-04-7-correct.html": 10336,
   "work/build/guide/specimens/s-04-7-failure.html": 4717,
   "work/build/guide/specimens/manifest-identity.json": 61456,
@@ -650,6 +650,19 @@
      "path": "work/build/guide/specimens/s-03-opener.html",
      "before": 8107,
      "after": 8858
+    }
+   ]
+  },
+  {
+   "time": "2026-12-15T23:14:03Z",
+   "owner": "EI",
+   "label": "B30 fix turn: the opener's margins set in 64ths of a pixel",
+   "bytes": 12,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-03-opener.html",
+     "before": 8858,
+     "after": 8870
     }
    ]
   }
