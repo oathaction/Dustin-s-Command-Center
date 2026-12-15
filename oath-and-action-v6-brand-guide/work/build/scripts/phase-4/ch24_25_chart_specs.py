@@ -196,7 +196,11 @@ specs.append(spec(
     labels={'main': 'main', 'lanes': [{'levels': [lv], 'label': lb, 'share': 1.02 if lv == 'clerk' else 1} for lv, lb in lanes], 'lane_min': 150,
             'lines': {str(i + 1): RUN_IN for i, st in enumerate(c['steps']) if st.get('public')},
             'limit_words': '{limit}',
-            'row_gap': 27},   # chat 15b, Engineer P (DD15b-1, CR-S13): 27 px between rows, so S100 stands 733 kit px at 641, by the design director's 735
+            # Apply 3 (FE8-01, the design director's Spec 1): 10 px between rows, so S100 stands 682 kit px at 641 (535.9 pt)
+            # and page 10 has room for the chart's own title and guide over it. Chat 15b set 27 (733 kit px). The design
+            # director asked for 6 first; at 6 the one-column drawing's arrowhead, 7 px tall, is taller than the gap, so 10
+            # is the least gap that leaves it a stem
+            'row_gap': 10},
     table={'caption': c['table_caption'], 'columns': [
         {'field': 'key', 'label': th[0], 'format': 'integer'},
         {'field': 'name', 'label': th[1], 'format': 'text', 'row_header': True},
@@ -442,13 +446,18 @@ if PATCHED:
         encode={'date': 'date', 'lane': 'kind', 'label': 'short', 'key': 'id'},
         labels={'lanes': [{'value': 'step', 'label': ''}], 'domain': ['2025-11-01', '2027-02-01'], 'axis_years': [2026, 2027],
                 'date_format': 'date', 'numbered': True, 'compact': True,   # chat 15, Engineer P (second look): the events numbered 1 to 6; no band room above, page 13's 264 pt
-                'dot_numbers': True},   # chat 15b, Engineer P (CD-S4): each event's number on its dot, so the axis reads 1 to 6 left to right
+                'dot_numbers': True,   # chat 15b, Engineer P (CD-S4): each event's number on its dot, so the axis reads 1 to 6 left to right
+                # Apply 3 (FE8-04, FE5-15): the page sets the six events as a numbered list in date order under the axis,
+                # so the drawing holds the axis, a tick at each January 1 and the six numbered discs, with no label and
+                # no leader. Page 13 prints each row's number, its date and its `short` words (the editor's list lines)
+                'listed': True},
         table={'caption': c['table_caption'], 'columns': [
             {'field': 'date', 'label': c['table_head'][0], 'format': 'date', 'row_header': True},
             {'field': 'owner', 'label': c['table_head'][1], 'format': 'text'},
             {'field': 'name', 'label': c['table_head'][2], 'format': 'text'}]},
         domain='D04', states=[],
-        notes_internal=['Chat 15, data lead: DV15-17, the creative director’s change 13. One axis from November 2025 to January 2027, six dated events labeled with their whole date and short words, each on a leader to its dot; the scheduled steps follow this brief’s date, as the measure line and the note say. 314 px, 246.7 pt at 641 px. Needs the timeline form’s labels.domain and labels.date_format (Request 1b).'],
+        notes_internal=['Chat 15, data lead: DV15-17, the creative director’s change 13. One axis from November 2025 to January 2027, six dated events labeled with their whole date and short words, each on a leader to its dot; the scheduled steps follow this brief’s date, as the measure line and the note say. 314 px, 246.7 pt at 641 px. Needs the timeline form’s labels.domain and labels.date_format (Request 1b).',
+                        'Apply 3, data visualization lead (FE8-04, FE5-15, FE4-01; DR-466’s B24 and B25): labels.listed. The wide drawing holds the axis, a tick at each January 1 and the six numbered discs, 50 px tall at every wide width (39.3 pt at 641 px); the six events print under it as a numbered list in date order, set by the page that places the drawing (Research brief 01, page 13) from each row’s date and its `short` words, which are the editor’s six list lines. The phone drawing is the dated list it was, with the same six lines.'],
     ))
 
 for s in specs:

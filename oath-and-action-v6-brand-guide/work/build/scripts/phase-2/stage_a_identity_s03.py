@@ -342,10 +342,17 @@ def s_03_l6():
 # L6, at 884 px, keeps its own plate. Two 340 px columns where the column holds 712 px, one otherwise. Every box takes a
 # whole-pixel width and height (each mark in a box of its height rounded up, each name on a 20 px line), so L3's
 # masthead master, drawn on the pixel grid, lands on whole pixels wherever the plate's stage does.
+#
+# Apply 3 (B30, FE2-08; DR-466): the opener leads with the four lockups a producer places most, each named by its job
+# with its code after it: Wordmark (L1), Masthead (L3), Stacked (S1), Monogram (L8). Under a hairline and the label
+# "For taglines and sections" stand L4 and L7, then L5 where the column holds it. Every lockup keeps the size it had:
+# the fresh-eyes builder found that L4 and L5 already stand at their minimums, so nothing is drawn smaller. The label
+# and its hairline take whole-pixel heights (28 + 1 + 19 + 20 + 16 px), so L3 still lands on whole pixels.
 OPENER_CSS = (".oai-op3-w{container-type:inline-size}"
               ".oai-op3{display:grid;grid-template-columns:minmax(0,1fr);gap:24px 32px;align-items:end}"
               ".oai-op3-c{display:flex;flex-direction:column;gap:10px;align-items:flex-start}"
               ".oai-op3-m{display:flex;align-items:flex-end}.oai-op3 .oai-tag{line-height:20px}"
+              ".oai .oai-op3-k{margin:28px 0 16px;padding-top:19px;border-top:1px solid var(--oa-color-border-hairline-on-newsprint);line-height:20px}"
               "@container (min-width:712px){.oai-op3{grid-template-columns:340px 340px;row-gap:28px}.oai-op3-c--wide{grid-column:1/-1}}"
               "@container (max-width:399.98px){.oai-op3-c--wide{display:none}}")
 
@@ -354,33 +361,39 @@ OPENER_CSS = (".oai-op3-w{container-type:inline-size}"
 def s_03_opener():
     LIB.REF[0] = "s-03-lockups"
     try:
-        cells = [("L1", "Wordmark", wordmark(32, decorative=True)),
-                 ("L8", "Monogram", mark(L8["today"], w=120, decorative=True)),
+        # the four to start with, then the three for taglines and sections; every call and size as before Apply 3
+        first = [("L1", "Wordmark", wordmark(32, decorative=True)),
+                 ("L3", "Masthead", l3_small(24)),
                  ("S1", "Stacked", s1(40, decorative=True)),
-                 ("L4", "Monogram and tagline", l4(304)),
-                 ("L3", "Horizontal with the lockmark", l3_small(24)),
-                 ("L7", "Section masthead", l7(l7_width(17, "TRACK"), "TRACK")),
-                 ("L5", "Wordmark and tagline", l5(400))]
+                 ("L8", "Monogram", mark(L8["today"], w=120, decorative=True))]
+        more = [("L4", "Monogram and tagline", l4(304)),
+                ("L7", "Section masthead", l7(l7_width(17, "TRACK"), "TRACK")),
+                ("L5", "Wordmark and tagline", l5(400))]
     finally:
         LIB.REF[0] = None
     # the plate's stage gives the opener its 24 px inset (16 px on a phone), so the grid takes the whole width
     def box(m):
         hs = [float(x) for x in re.findall(r'(?<![-\w])height(?:="|:)([\d.]+)', m)[:1]]     # the mark's own height, not a line-height
         return f'<div class="oai-op3-m" style="height:{math.ceil(hs[0]) if hs else 0}px">{m}</div>'
-    body = ('<div class="oai-op3-w"><div class="oai-op3">'
-            + "".join(f'<div class="oai-op3-c{" oai-op3-c--wide" if code == "L5" else ""}">{box(m)}<p class="oai-tag">{code} {E(name)}</p></div>'
-                      for code, name, m in cells)
-            + '</div></div>')
-    alt = ("The lockups at true size on Newsprint, each with its name, two to a row: L1, the wordmark, beside L8, the "
-           "monogram; S1, OATH & over ACTION on two flush-left lines, beside L4, the monogram, a hairline and the tagline; L3, "
-           "the wordmark with the lockmark at its right, beside L7, the wordmark, a hairline and the word TRACK. Where the "
-           "column is wide enough, L5 follows: the wordmark over the tagline.")
+    def grid(cells):
+        return ('<div class="oai-op3">'
+                + "".join(f'<div class="oai-op3-c{" oai-op3-c--wide" if code == "L5" else ""}">{box(m)}<p class="oai-tag">{E(name)} ({code})</p></div>'
+                          for code, name, m in cells)
+                + '</div>')
+    body = (f'<div class="oai-op3-w">{grid(first)}<p class="oai-tag oai-op3-k">For taglines and sections</p>{grid(more)}</div>')
+    alt = ("The lockups at true size on Newsprint, each with its name. First, the four to start with: the wordmark, L1; the "
+           "masthead, L3, the wordmark with the lockmark at its right; the stacked lockup, S1, OATH & over ACTION on two "
+           "flush-left lines; and the monogram, L8. Under a hairline and the label For taglines and sections: L4, the "
+           "monogram, a hairline and the tagline; L7, the wordmark, a hairline and the word TRACK; and, where the column is "
+           "wide enough, L5, the wordmark over the tagline.")
     return rec("s-03-opener", None, None, alt, body, css=OPENER_CSS,
                notes="Gate 2's fix pass, CD-S1: chapter 03's opener. Each mark is an <svg> holding one <use> of the master "
                      "s-03-lockups carries with an id (stage_a_identity_lib.SHARE and REF), at the size that plate sets, from "
                      "the same lockup functions, so the opener draws no master of its own. L5, 400 px wide here, shows where the "
                      "column holds it; L6 keeps its own plate, s-03-l6. Boxes take whole-pixel sizes, so L3's masthead master "
-                     "lands on whole pixels where the stage does.")
+                     "lands on whole pixels where the stage does. Apply 3 (B30, FE2-08): the four a producer places most "
+                     "lead, named by job with the code after, and L4, L7 and L5 follow under a hairline and the label For "
+                     "taglines and sections, each at the size it had.")
 
 
 # ------------------------------------------------------------------------------------------- 03.3

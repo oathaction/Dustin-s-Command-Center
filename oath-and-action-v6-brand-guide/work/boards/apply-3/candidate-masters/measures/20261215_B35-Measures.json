@@ -1,0 +1,74 @@
+{
+ "20261215_Pillar-Icon-CL-019-Explain-48px-Fit-Black-Candidate.svg": {
+  "adds": true,
+  "ink_box": [
+   4,
+   9,
+   44,
+   40
+  ],
+  "ink_width": 40,
+  "ink_height": 31,
+  "ink_pixels": 400,
+  "ground_regions": 5,
+  "symmetric": true
+ },
+ "20261215_Pillar-Icon-CL-020-Track-48px-Fit-Black-Candidate.svg": {
+  "adds": true,
+  "ink_box": [
+   4,
+   8,
+   45,
+   40
+  ],
+  "ink_width": 41,
+  "ink_height": 32,
+  "ink_pixels": 285,
+  "ground_regions": 4,
+  "symmetric": false
+ },
+ "20261215_Pillar-Icon-CL-021-Connect-48px-Fit-Black-Candidate.svg": {
+  "adds": true,
+  "ink_box": [
+   4,
+   12,
+   44,
+   36
+  ],
+  "ink_width": 40,
+  "ink_height": 24,
+  "ink_pixels": 264,
+  "ground_regions": 4,
+  "symmetric": true
+ },
+ "20261215_Pillar-Icon-CL-022-Act-48px-Fit-Black-Candidate.svg": {
+  "adds": true,
+  "ink_box": [
+   12,
+   8,
+   35,
+   39
+  ],
+  "ink_width": 23,
+  "ink_height": 31,
+  "ink_pixels": 245,
+  "ground_regions": 1,
+  "symmetric": false
+ },
+ "20261215_Civic-Line-CL-032-Local-Reporting-24px-Fit-Candidate.svg": {
+  "replaces": "work/build/assets/civic-line-v6/fit-24/20261111_Civic-Line-CL-032-Local-Reporting-24px-Fit-Black.svg",
+  "ink_pixels_today": 162,
+  "ink_pixels": 143
+ },
+ "20261215_Civic-Line-CL-039-Feed-Ranking-24px-Fit-Candidate.svg": {
+  "replaces": "work/build/assets/civic-line-v6/fit-24/20261111_Civic-Line-CL-039-Feed-Ranking-24px-Fit-Black.svg",
+  "ink_pixels_today": 169,
+  "ink_pixels": 157
+ },
+ "20261215_Utility-Search-24px-Candidate.svg": {
+  "replaces": "work/build/assets/utility/svg-24/20261110_Utility-Search-24px.svg",
+  "today": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\" data-icon=\"U-search\" data-icon-family=\"utility\" data-size=\"24\">\n  <!-- Oath & Action utility icon: Search, 24 px master, final. A magnifier with its handle to the lower right. 24-unit grid, 2 px line, round caps and joins, currentColor, no red. The final approved on the stage B drawings board: Dustin approved option A by name on November 10, 2026 (DR-168). Its drawing is the approved option file, 20261109_Utility-Search-Option-A-24px.svg, unchanged. -->\n  <circle cx=\"10.5\" cy=\"10.5\" r=\"7\"/>\n  <path d=\"M15.5 15.5 L20.5 20.5\"/>\n</svg>\n",
+  "handle_points_found": 2,
+  "candidate": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\" data-icon=\"U-search\" data-icon-family=\"utility\" data-size=\"24\">\n  <!-- Oath & Action utility icon: Search, 24 px master, final. A magnifier with its handle to the lower right. 24-unit grid, 2 px line, round caps and joins, currentColor, no red. The final approved on the stage B drawings board: Dustin approved option A by name on November 10, 2026 (DR-168). Its drawing is the approved option file, 20261109_Utility-Search-Option-A-24px.svg, unchanged. -->\n  <circle cx=\"10.5\" cy=\"10.5\" r=\"7.5\"/>\n  <path d=\"M16 16 L20.5 20.5\"/>\n</svg>\n"
+ }
+}

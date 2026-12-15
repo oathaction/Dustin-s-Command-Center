@@ -65,10 +65,12 @@ if len(_SHORT_MEASURE) > 90:
     raise SystemExit('The data slide’s short measure line runs past 90 characters (CR-S14)')
 
 # DR-424 (chat 15d): the printed poster's alt, for A48's one export view and for Rule 25.7's plate, where it stands first.
-_POSTER_ALT = ('A tall poster on Newsprint for a free, Illustrative workshop on testifying for the first time: the headline '
-               'The hearing & the vote. set large at the top and a line on what the workshop covers, then the date '
-               'Thursday, November 5, 6:30 to 8 p.m. at Wrenfield Public Library, a three-part agenda and a card under a '
-               'red band to save a seat.')
+# Apply 3, B13 and B11 (DR-466): the headline, the first label with its meaning and the access line
+_POSTER_ALT = ('A tall poster on Newsprint for a free workshop on speaking at a public hearing for the first time, under '
+               'the label Illustrative: we invented this workshop to show how a poster works, so no event is on this '
+               'date. The headline You get 90 seconds. is set large at the top over a line on what the workshop covers, '
+               'then the date Thursday, November 5, 6:30 to 8 p.m. at Wrenfield Public Library, a line on access, a '
+               'three-part agenda and a card under a red band to save a seat.')
 
 PIECES = {
     # ============================================================================== P01, the one-page explainer, two faces
@@ -83,12 +85,12 @@ PIECES = {
             # head with their labels, and the footer's labeled web address.
             'alt': ('The front of a one-page explainer on Newsprint: our Explain masthead, the headline Open primaries, '
                     'explained., and three numbered blocks headed 01 The rule now, 02 Which primary and 03 The bill, '
-                    'the last under an Illustrative label. A tracker for H.99011, an Illustrative bill, follows at Step '
+                    'the last under the label Illustrative: we invented this bill and its hearing. A tracker for H.99011, an Illustrative bill, follows at Step '
                     '2 of 6: Hearing, with six numbered steps: 1, filed, done on March 3, 2025; 2, hearing, now; 3, '
                     'committee vote; 4, first chamber; 5, second chamber; 6, governor, each not yet, as of December 1, '
-                    '2026, under an Illustrative label. A card under a red band, headed Your move with an Illustrative '
-                    'label, asks for written testimony by December 14, and a footer holds our tagline, the date and our '
-                    'web address with its Illustrative label.'),
+                    '2026, under an Illustrative label. A card under a red band, headed What you can do with an '
+                    'Illustrative label, asks for written testimony by email by Monday, December 14, and a footer holds '
+                    'our tagline, the date and our web address with its Illustrative label.'),
             'masthead_read_aloud': 'Oath & Action, Explain',
             # Rule 01.21 (addendum 7.2, ED15-1): the short line above the headline is the kicker; the date moves to the
             # foot. The sheet is dated December 5, 2026, the day its last source was read (Louisiana's page, ST-1),
@@ -96,8 +98,11 @@ PIECES = {
             'kicker': 'Explainer · Reform 101',
             'headline': 'Open primaries, explained.',
             # NB-1: the rule as a supporter of it would accept, with the step § 38 allows.
-            'standfirst': ('What the rule says, whom it affects and how to tell the committee what you think of a bill '
-                           'that would change it.'),
+            # Apply 3 (FE3-12; the research lead's F4, row 4.3): the deck says what a primary is. Three lines of 418 pt
+            # (static Inter 400, 14 pt, greedy wrap); the finding's own last clause, "that would change that", set four
+            'standfirst': ('A primary is the election that chooses each party’s candidate. This sheet says who may vote '
+                           'in one in Massachusetts and how to tell the committee what you think of a bill to change '
+                           'it.'),
             'blocks': [
                 {'label': '01 The rule now',
                  # ST-3, CE-10 and ST-4: "As of" before a status (Rule 13.10); the 15 is a real count, so it sits
@@ -125,9 +130,14 @@ PIECES = {
                 # Every item in block 03 is invented (the bill, its hearing, its deadline), so the block takes one
                 # Illustrative label at its head, on the block label's line, and each date keeps its day with a no-break space (the main
                 # session's ruling, 02:34 UTC, after DR-97 and DR-360); invented items elsewhere keep their own.
+                # Apply 3, B11 (FE12-02, in the short form DR-466 took): the sheet's first label says what the word
+                # means. The label, a colon and `label_meaning` print as one paragraph (the accessibility lead's R5).
+                # The label takes two more rows, so the text gives up one line: "primary ballot" is now "ballot",
+                # and the block sets eight lines of 160 pt (static Inter 400, 11 pt, greedy wrap).
                 {'label': '03 The bill', 'label_chip': LABEL,
+                 'label_meaning': 'we invented this bill and its hearing.',
                  'text': [_run('H.99011 would bring open primaries to Massachusetts, letting a voter enrolled in one '
-                               'party choose any party’s primary ballot. The committee hears it on '
+                               'party choose any party’s ballot. The committee hears it on '
                                'Tuesday, December\u00a015. Written testimony is due by Monday, December\u00a014.')]},
             ],
             'pointer': 'The back counts states by primary type and names each source.',
@@ -140,12 +150,15 @@ PIECES = {
             # ST-5: every item on the card is invented (the script's address and the deadline), so the card takes
             # one Illustrative label at its head, printed after "Your move" as block 03's is (D4-1159). CE-11: the
             # step names its place.
+            # Apply 3: the card's head is Rule 01.22's label (FE1-15); the step says how to send testimony and where
+            # the address is, and ends on its full stop (FE3-12, FE8-15). The step is one line of 480 pt at 14 pt, and
+            # the text two lines at 11 pt (static Inter, greedy wrap). The key keeps its name, `your_move`.
             'your_move': {
-                'label': 'Your move',
+                'label': 'What you can do',
                 'label_chip': LABEL,
-                'text': [_run('Our script at oathandaction.org/act/h99011 helps you tell the committee what you think, '
-                              'for or against, in 90 seconds of testimony.')],
-                'action': 'Send written testimony to the committee by December 14',
+                'text': [_run('The committee’s address is on its hearing notice and at oathandaction.org/act/h99011, '
+                              'where our script helps you say what you think, for or against, in 90 seconds.')],
+                'action': 'Email written testimony to the committee by Monday, December\u00a014.',
             },
             # Rule 08.2's footer: the lockmark, then the tagline as live text, and the address at the right.
             'foot': {
@@ -173,7 +186,9 @@ PIECES = {
                              'in the count.'),
             'reading_guide': ('The bars run from the most closed type to the most open, with primaries that put every '
                               'party on one ballot last. Massachusetts’s type is the dark bar. Open primaries, the type '
-                              'the bill would bring, are the largest group.'),
+                              # Apply 3, B19 (FE11-18; the research lead's F4, row 4.5): the comparison both ways
+                              'the bill would bring, hold 15 states, and closed and partially closed primaries hold '
+                              '18 between them.'),
             # The counts as of December 1, 2026, the day the research lead verified them (DV15a-15); the data lead's
             # derived file is their one source.
             'bars': [
@@ -214,6 +229,10 @@ PIECES = {
                                   'statistics, ballot questions, state election of November 3, 2026, Massachusetts. '
                                   'Retrieved December 5, 2026. Yes 1,036,345, no 1,613,458; the shares leave out blank '
                                   'ballots.'),
+            # Apply 3, B11 (the creative director's ruling on the explainer's first label): the front's short label
+            # leaves out what is real, so the back's notes say it, with the sources
+            'record_note': ('On the front, Massachusetts’s rule and the vote on Question 3 are on the public record. '
+                            'Bill H.99011 and its hearing are invented.'),
             'foot': None,   # as the front's
         },
         # The plate's one overlay layer and its switch (chapter 23's form).
@@ -234,7 +253,9 @@ PIECES = {
             # characters at 11 pt). The other samples keep the cut. CD15d-S2 (chat 15d, set by the main session after the
             # editor's run): the Headline's cut ended on the comma, "Open primaries,", just above H3's whole line, so it
             # takes the same words without the comma.
-            'samples': {'headline': 'Open primaries', 'h3': 'Open primaries, explained.', 'quote': 'What the rule says',
+            # Apply 3 (FE3-12): the Quote sample follows the deck's new words, 25 characters
+            'samples': {'headline': 'Open primaries', 'h3': 'Open primaries, explained.',
+                        'quote': 'A primary is the election',
                         'body': 'In Massachusetts, a party’s members vote only in its primary'},
         },
         # One line for each overlay layer, by view, in the order the renderer draws them.
@@ -249,14 +270,19 @@ PIECES = {
         'name': 'Letterhead',
         # ED15c-2 (chat 15d): the alt names our name beside the web address and each of the three Illustrative labels.
         'alt': ('A Letter page on white: the wordmark at its head, with our name and web address at the right; a letter '
-                'dated December 5, 2026 to a committee chair about the hearing on H.99011, signed by Dustin Cathcart, '
-                'Founder and Editor; and a footer with our tagline and our editorial commitment. The web address, the '
-                'chair and the bill carry Illustrative labels.'),
+                'dated December 5, 2026 to a committee chair, with the chair’s address under the date, about the hearing '
+                'on H.99011, signed by Dustin Cathcart, Founder and Editor; and a footer with our tagline and our '
+                'editorial commitment. The web address, the chair’s address, the chair and the bill carry Illustrative '
+                'labels.'),
         'switch': 'Show the live area',
         'legends': {'letter': ['Live area: every word sits 0.5 in or more inside the trim.']},
         'masthead': [[_run('Oath & Action')], [_run(ADDRESS, LABEL)]],
         'wordmark_read_aloud': WORDMARK_READ,
         'date': 'December 5, 2026',
+        # Apply 3, B28 (FE8-17): the inside address, under the date at the left margin, three lines of the four the
+        # rule allows; invented, so one Illustrative label follows its last line (the accessibility lead's R8)
+        'inside_address': {'lines': ['Chair Whitcomb', 'Committee on Election Rules', 'State House, Boston, Massachusetts'],
+                           'label': LABEL},
         'salutation': [_run('Dear Chair Whitcomb,', LABEL)],
         'paragraphs': [
             [_run('Thank you for scheduling the hearing on H.99011', LABEL),
@@ -310,7 +336,8 @@ PIECES = {
         'title': ['A voter enrolled in one party', 'can’t vote in another party’s primary.'],
         'body': ('In most districts the general election is easy to predict, so the contest that decides the seat is a '
                  'low-turnout primary. In Massachusetts, a party’s members vote only in its primary.'),
-        'source_line': 'Source: our systems atlas, “Whether voters can fire them”.',
+        # Apply 3 (FE8-20)
+        'source_line': 'Source: our systems atlas, “Whether voters can fire them.”',
         # The same form as slide 3's: the section, then the slide's place in the twelve-slide deck (15-MS-1).
         'foot': '02 Which primary · 4 of 12',
         'lockmark_read_aloud': LOCKMARK_READ,
@@ -372,10 +399,10 @@ PIECES = {
         'alts': {
             'poster': _POSTER_ALT,
             'photograph': ('The poster’s photograph form on Newsprint, for the same free, Illustrative workshop: the '
-                           'headline The hearing & the vote. and a line on what the workshop covers, a labeled '
+                           'headline You get 90 seconds. and a line on what the workshop covers, a labeled '
                            'placeholder for a photograph of a resident at a hearing microphone with notes for the '
                            'photographer, then the date Thursday, November 5, 6:30 to 8 p.m. at Wrenfield Public '
-                           'Library, a three-part agenda and a card under a red band to save a seat.'),
+                           'Library, a line on access, a three-part agenda and a card under a red band to save a seat.'),
         },
         'switch': 'Show the live area',
         'legends': {'poster': ['Live area: every word sits 0.5 in or more inside the trim.'],
@@ -383,10 +410,15 @@ PIECES = {
         # Rule 01.21 and Rule 01.22: an Act piece's kicker is its label alone; the workshop is invented, so the label
         # follows it, and "Free" moves to the time line.
         'kicker': [_run('Act · How to take part', LABEL)],
+        # Apply 3, B11 (FE12-02): the poster's first label says what the word means; one paragraph with the label
+        'label_meaning': 'we invented this workshop to show how a poster works, so no event is on this date.',
         'wordmark_read_aloud': WORDMARK_READ,
-        'headline': ['The hearing', '& the vote.'],
-        'standfirst': ('A workshop for anyone testifying for the first time: what to say, how long you get and where to '
-                       'sit.'),
+        # Apply 3, B13 (DR-466): chapter 02's own W12 rewrite as the headline, on two lines (FE4-02)
+        'headline': ['You get', '90 seconds.'],
+        # FE12-08's standfirst, with the question line as its last sentence (FE8-16): four lines of nine columns
+        # (1,146 pt; static Inter 400, 48 pt, greedy wrap)
+        'standfirst': ('A free workshop for anyone speaking at a public hearing for the first time: what to say, how '
+                       'long you get and where to sit. Bring a question about any rule you live with.'),
         'photograph': {
             'label': 'Placeholder',
             'lines': [
@@ -405,7 +437,12 @@ PIECES = {
         'time': '6:30 to 8\u00a0p.m. · Free',
         'place': [_run('Wrenfield Public Library', LABEL)],
         'room': 'Meeting Room',
+        # Apply 3, B13 (FE3-18; the accessibility lead's R9; the research lead's F3, row 3.2): the access line, read
+        # straight after the date, time and place, with its one-word label
+        'access': [_run('The room is step-free. To ask for an interpreter or captions, write to us by Thursday, '
+                        'October\u00a029, at oathandaction.org/workshop.', LABEL)],
         # RS-3: one line in the third column's 496 pt (403 pt, static Inter 400 at 40 pt), clear of "7:40 p.m.".
+        # Apply 3, B13 (FE8-16): the line now closes the deck. The key stays until the renderer stops reading it.
         'bring': {'label': 'Bring a question', 'line': 'Any rule you live with'},
         'agenda': [
             {'time': '6:30\u00a0p.m.', 'head': 'How a hearing works',
@@ -415,8 +452,9 @@ PIECES = {
              # column, as the old words set (Engineer P, 04:31 UTC); the last line 28 characters (static Inter 400,
              # 30 pt, greedy wrap: "You get 90 seconds. Name the / rule and say how it affects you, / then ask
              # the committee for what / you want. Practice in pairs.").
-             'text': ('You get 90 seconds. Name the rule and say how it affects you, then ask the committee for what '
-                      'you want. Practice in pairs.')},
+             # Apply 3, B13 (FE4-02): the headline says the first sentence now, so the agenda does not repeat it
+             'text': ('Name the rule and say how it affects you, then ask the committee for what you want. Practice '
+                      'in pairs.')},
             {'time': '7:40\u00a0p.m.', 'head': 'In the room',
              'text': 'Where witnesses sit and sign in, and how the committee hears each witness.'},
         ],
@@ -691,11 +729,16 @@ R['25.3'] = {
             'can turn the sheet and find its source.'),
     'basis': ('Rules 01.22, 11.1, 13.6 and 13.8; our founder and editor’s answer of December 1, 2026, on the '
               'explainer’s subject and its invented bill'),
+    # Apply 3, B28 (FE8-15, FE8-11) and B11: the tracker on the grid, the back's notes in two columns, the first label
     'specs': [('Front', 'Three numbered blocks, the tracker, the ask card and the footer'),
+              ('Tracker', 'Six steps on a pitch of 86 pt, two grid columns, so steps 1, 3 and 5 start on the three '
+                          'blocks’ left edges'),
               ('Back', 'The chart in its anatomy, its values printed on the bars or in a table beside them'),
+              ('Notes on the back', 'Two columns of six grid columns each, 246 pt, about 50 characters a line'),
               ('Red', 'One, on the front’s ask band; the chart takes none'),
               ('Labels', 'One at the head of a block or card whose every item is invented; elsewhere one beside each '
-                         'invented item, such as the bill, the check date and the web address')],
+                         'invented item, such as the bill, the check date and the web address. The first label on '
+                         'the sheet says what the word means (Rule 13.8)')],
     'builders': ['Write the chart’s title from its bars, and check that the title and the bars agree.'],
     'correct_caption': ('The explainer’s two faces, the front and the back, at a little over two-fifths of true size '
                         'on a 1,440 px screen.'),
@@ -720,7 +763,14 @@ R['25.4'] = {
     'specs': [('Stock', 'White uncoated, no flood and no bleed'),
               ('Margins in the app', 'Top 1.5 in, left and right 0.75 in, bottom 1.1 in'),
               ('Footer', 'The lockmark and the tagline at the left, the editorial commitment at the right'),
-              ('Contact', 'The editor, with the web address labeled Illustrative')],
+              ('Contact', 'The editor, with the web address labeled Illustrative'),
+              # Apply 3, B28 (FE8-17). The research lead found no published standard that places the address on the
+              # sheet, so the row cites the Postal Service's clearance and prints no sheet measure
+              ('Inside address', 'Under the date at the left margin, four lines at most. For a window envelope, '
+                                 'match the envelope maker’s window and keep 1/8 in clear of each window edge however '
+                                 'the sheet shifts, as the Postal Service’s Publication 25 asks'),
+              ('Second sheet', 'White stock with the lockmark and the page number in the footer and no wordmark; top '
+                               'margin 1 in, the other margins as the first sheet')],
     'builders': ['Set the office app’s margins from the table before typing the first line.'],
     'correct_caption': ('The letterhead with a letter set in its text area, at about nine-tenths of true size on a '
                         '1,440 px screen.'),
@@ -802,7 +852,7 @@ R['25.7'] = {
     # form sets them.
     'rule': ['A poster is 24 by 36 in, with 96 pt margins and a 48 pt baseline, and it prints with no photograph until '
              'one is commissioned. Each line takes a size from the sign scale by the distance it is read from: the '
-             'headline, at 288 pt, from about 24 ft, the date from about 9 ft, the time and place from about 6 ft, and '
+             'headline, at 272 pt, from about 23 ft, the date from about 9 ft, the time and place from about 6 ft, and '
              'the agenda close up. The date, time and place set in Inter 700, tracked at +0.03 em, so '
              'their letters meet the ADA standards’ spacing as a benchmark; nothing on the poster prints under 30 pt.',
              'The guide keeps the poster’s photograph form for a producer with a commissioned picture. A labeled frame '
@@ -818,7 +868,8 @@ R['25.7'] = {
               'the poster with no photograph'),
     'specs': [('Size', '24 by 36 in, 1728 by 2592 pt, with 9 pt of bleed'),
               ('Grid', 'Margins 96 pt; twelve columns of 106 pt with 24 pt gutters; a 48 pt baseline'),
-              ('Headline', 'Inter Tight 800: 288 pt on the printed poster, read from about 24 ft; 192 pt in the '
+              # Apply 3, B13 (DR-466): 272 pt, the size at which the second line clears the right margin
+              ('Headline', 'Inter Tight 800: 272 pt on the printed poster, read from about 23 ft; 192 pt in the '
                            'photograph form, from about 16 ft'),
               ('Photograph', 'None on the printed poster until one is commissioned; in the photograph form, a labeled '
                              'frame of 1,536 by 576 pt, 8:3, across the twelve columns'),
@@ -829,6 +880,9 @@ R['25.7'] = {
                                        'and 30 pt on the 48 pt kicker and web address, after its item on the same line. Where it '
                                        'does not fit, it moves to the next baseline with the item’s last words, so '
                                        'it never starts a line alone'),
+              # Apply 3, B13 (FE3-18)
+              ('Access line', 'Whether the room is step-free, and how to ask for an interpreter, with a date; 40 pt, '
+                              'under the room'),
               ('Smallest', '30 pt'),
               ('Ask', 'The one ask card, its band wordless, inside the 96 pt margin')],
     'builders': ['Print a corner of the poster at full size and read it from across the room.'],
@@ -836,13 +890,13 @@ R['25.7'] = {
     # then the distance table. ED15d-1 (the main session's measure on a built page, 01:19 UTC): each view draws at 0.152
     # of true size at 1,440 px, 0.117 at 1,024, 0.127 at 390 (one to a row under 35.5em) and 0.114 at 360. The caption
     # names the scale at 1,440 and 390 px, in the opener caption's words for its 0.153 and 0.125.
-    'correct_caption': ('First the printed poster, with no photograph and its headline at 288 pt, then its photograph '
+    'correct_caption': ('First the printed poster, with no photograph and its headline at 272 pt, then its photograph '
                         'form, whose labeled frame holds a commissioned picture’s place, both at one scale: about a '
                         'seventh of true size on a 1,440 px screen and about an eighth on a 390 px phone. Under them, '
                         'the distance table gives each line’s size and the distance it reads from.'),
     'correct_alt': ('Two tall posters at one scale. The printed poster comes first, with a two-line headline set large '
-                    'at the top, then the date, time and place in large type, a three-part agenda and a card under a '
-                    'red band. Its photograph form follows, with a smaller headline over a labeled placeholder for a '
+                    'at the top, then the date, time and place in large type, a line on access, a three-part agenda and a '
+                    'card under a red band. Its photograph form follows, with a smaller headline over a labeled placeholder for a '
                     'photograph and the same date, agenda and card. A table of each line’s size and the distance it '
                     'reads from comes last.'),
     'failure_caption': ('<strong>Fails Rule 25.7.</strong> The date above sets in the display face at −0.03 em, and '
@@ -859,7 +913,9 @@ R['25.7'] = {
     'scale_rows': {'sdisplayl': 'Headline, printed poster', 'sdisplay': 'Headline, photograph form', 'sinfol': 'Date',
                    'sinfo': 'Time, place and room', 'sinfos': 'The step',
                    'skicker': 'Kicker', 'sread': 'Line under the headline', 'sheads': 'Agenda heads',
-                   'stext': 'Agenda text', 'slabel': 'Small heads and pillars'},
+                   'stext': 'Agenda text', 'slabel': 'Small heads and pillars',
+                   # Apply 3, B13 (FE3-18): the 40 pt reading style the access line sets in
+                   'sbring': 'Access line'},
     # CD15c-M1 (chat 15c): one row for each Illustrative label size the poster sets, after the styles; the build reads
     # the sizes from the poster renderer and prints each one's cap height and distance. "Labels" above became "Small
     # heads and pillars", what that style sets (Placeholder, Bring a question and the pillars).
@@ -906,8 +962,13 @@ R['25.9'] = {
     'specs': [('Size and boxes', 'Trim and bleed boxes on every page'),
               ('Fonts', 'Every font embedded, TrueType or OpenType, never Type 3'),
               ('Images', '300 pixels per inch at printed size'),
+              # Apply 3, B27 (FE8-06). No printer's page the research lead read states the 2 pt or the 12 pt line, so
+              # each prints as our starting figure, and the printer's own specification governs
               ('Ink', 'Every ink by token with its CMYK value; total ink 280 percent at most; Charcoal type at K 100, '
-                      'overprinting; no RGB in the press file'),
+                      'overprinting; no RGB in the press file. Every rule of 2 pt or less at K 100, a Stone hairline '
+                      'at 0.5 pt; on a ground of more than one ink, reversed type under 12 pt in Inter 600 or heavier. '
+                      'The 2 pt and 12 pt lines are our starting figures: ask the printer for its own specification '
+                      'before the proof, and follow it where the two differ'),
               ('Reading file', 'Tagged, with its title, language, bookmarks and reading order')],
     'builders': ['Run the preflight script on both files and keep its output with the job.'],
     'correct_caption': 'The preflight table for each piece, with every line checked.',

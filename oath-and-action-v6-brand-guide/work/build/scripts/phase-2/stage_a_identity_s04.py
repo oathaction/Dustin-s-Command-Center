@@ -517,6 +517,9 @@ def s_04_6_failure():
 
 
 # ------------------------------------------------------------------------------------------- 04.7
+B_RISE = 0.02     # Rule 04.7, "B's position": raised 2 percent of the tile
+
+
 def _tile(size, shape="circle", surface="charcoal", keyline=False):
     b = 0.58 * size
     key = AMP["display"] if b >= 48 else (AMP[24] if b >= 24 else AMP[16])
@@ -530,8 +533,12 @@ def _tile(size, shape="circle", surface="charcoal", keyline=False):
         fill, mk = ground(surface), mark(key, h=b, surface=surface, decorative=True)
     rad = "50%" if shape == "circle" else f"{0.2237 * size:.1f}px"
     kl = f"box-shadow:inset 0 0 0 1px {pal('charcoal')};" if keyline else ""
+    # Apply 3 (B30, FE2-10): B stands centered left to right by its box and raised 2 percent of the tile, as Rule 04.7's
+    # row "B's position" now sets it. The tile keeps its size (.oai * is border-box), and a foot padding of 4 percent
+    # lifts the centered B by 2
+    rise = f"padding-bottom:{B_RISE * 2 * size:g}px;"
     return (f'<span style="display:inline-flex;align-items:center;justify-content:center;width:{size}px;height:{size}px;border-radius:{rad};'
-            f'background:{fill};{kl}flex:none">{mk}</span>')
+            f'background:{fill};{kl}{rise}flex:none">{mk}</span>')
 
 
 @spec
@@ -551,7 +558,9 @@ def s_04_7_correct():
            "Charcoal rounded square at 180 and 64; then a Newsprint circle with a thin Charcoal keyline, a Prussian circle with "
            "a White ampersand, a one-color circle, and the 16 pixel ampersand as a favicon on a light and a dark browser tab.")
     return rec("s-04-7-correct", "04.7", None, alt, body, css=MARKROW_CSS,
-               notes="A sheet that flows. B at 58 percent of the tile (V5's container proportion). The rounded square's corner is a "
+               notes="A sheet that flows. B at 58 percent of the tile (V5's container proportion), centered left to right by "
+                     "its box and raised 2 percent of the tile (Apply 3, FE2-10): 3.6 px at 180 px, 1.28 px at 64 px and 0.64 px "
+                     "at 32 px. The rounded square's corner is a "
                      "placeholder radius; iOS and Android cut their own mask from a full-bleed square upload.")
 
 

@@ -108,6 +108,17 @@ try:
     # chat 15b: a no-break space is the typesetter's (DD15a-1.7.5, "7\u00a0p.m."), not another word, so it reads as a space here
     nb = lambda x: str(x).replace('\u00a0', ' ')
     ok([tuple(nb(x) for x in (e['date'], e['who'], e['text'])) for e in ev] == [(fmt(r['date']), r['owner'], r['name']) for r in steps_tl], 'words, timeline: every event’s date, who and words equal the data file’s rows (no-break spaces read as spaces)')
+    # Apply 3 (FE8-04, FE4-01): the six steps S110 draws carry the editor's six list lines in `short`, in date order, and
+    # the page's own copy of the list (`timeline.list`) gives the same dates and the same lines, so page 13 may read either
+    s110 = json.loads((ROOT / 'work/build/chart-kit/specs/s110.json').read_text())
+    out = set(s110['where']['id']['not'])
+    drawn = [r for r in steps_tl if r['id'] not in out]
+    ok(len(drawn) == 6 and [r['short'] for r in drawn] == list(W('S110')['short']), 'words, timeline: the six drawn rows’ short words equal the editor’s six list lines, in date order')
+    pl = W24.page_words('timeline').get('list')
+    if pl is not None:
+        ok([(fmt(r['date']), r['short']) for r in drawn] == [(e['date'], e['text']) for e in pl], 'words, timeline: the page’s list gives each drawn row’s date and its short words')
+    ok(all(r['short'].endswith('.') for r in drawn), 'timeline: each of the six list lines closes with its own full stop, since the page adds none')
+    ok(s110['labels'].get('listed') is True and s110['encode']['label'] == 'short' and s110['encode']['date'] == 'date', 'S110: listed, with the list’s words in short and its dates in date')
     brief = [r for r in tl if r['kind'] == 'brief_date']
     ok(len(brief) == 1 and fmt(brief[0]['date']) in json.dumps(W('S110'), ensure_ascii=False), 'words, timeline: the editor’s words name this brief’s date')
     c9 = W('S109')
@@ -139,9 +150,23 @@ for sid in ('s99', 's100', 's101', 's102', 's103', 's104', 's105', 's108', 's109
     ok(s['dataset'] == 'illustrative-research-brief-01' and s.get('illustrative') == 'Illustrative data' and s['evidence'] == 'illustration',
        f'{sid.upper()}: reads the one file, labeled Illustrative data, evidence Illustration')
 
+# ---- Apply 3 (FE11-18): S106's reading guide gives the comparison both ways, and each count is the derived file's
+try:
+    cnt = {r['primary_type']: int(r['states']) for r in csv.DictReader(open(ROOT / 'work/build/data/eac-primary-types-2026-counts.csv', encoding='utf-8'))}
+    s106 = json.loads((ROOT / 'work/build/chart-kit/specs/s106.json').read_text())
+    g = s106['reading_guide']
+    W25 = load('phase4_ch25_words')
+    ok(g == W25.PIECES['P01']['back']['reading_guide'], 'S106: the spec’s reading guide is the explainer’s, word for word')
+    m = re.search(r'Open primaries, [^.]*?hold (\d+) states, and closed and partially closed primaries hold (\d+) between them', g)
+    ok(bool(m) and int(m.group(1)) == cnt['Open'] and int(m.group(2)) == cnt['Closed'] + cnt['Partially closed'],
+       f"S106: the guide’s two counts equal the derived file’s: open {cnt['Open']}; closed {cnt['Closed']} and partially closed {cnt['Partially closed']}, {cnt['Closed'] + cnt['Partially closed']} between them")
+    ok(sum(cnt.values()) == 50, 'S106: the six counts sum to 50 states')
+except Exception as ex:
+    faults.append(f'S106’s guide could not be read against its counts: {ex!r}')
+
 # Apply 3: the brief states the cost once the editor's sentence is in (page 7's intro); until then this prints as a note,
 # since the row can land before the words do. REQUIRE_COST turns it into a fault
-REQUIRE_COST = False
+REQUIRE_COST = True   # the editor's sentence landed by 21:28 UTC on December 15, 2026 (page 7's intro)
 if 'COST_SENTENCES' in dir() and COST_SENTENCES == 0:
     if REQUIRE_COST:
         faults.append('words: no sentence says what two hours cost her in units (FE4-10); the data file holds her paid hours for it')

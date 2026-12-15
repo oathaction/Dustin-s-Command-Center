@@ -126,8 +126,8 @@
    "work/build/data/census-cps-reported-voting.meta.json": "832f91efeb8ba5422e2ba11f5de41d22edfced1dce189e233b57d576d5583f75",
    "work/build/data/census-cps-voting-age-gap-moe.csv": "da8c5de6412b8bdb06052e2aa976082cd5e2bdf233a4ccf3d0f4c37921b05594",
    "work/build/data/census-cps-voting-age-gap-moe.meta.json": "a701ab98862c16393dea008c4b69ada789809f48c29a6a8bf649c0e0b4700101",
-   "work/build/app-kit/renderers/video-frame.mjs": "aac8f9b298d1c526155531b371a838f7c2eff729bb80f924c8603fbefe568d74",
-   "work/build/app-kit/specs/a38-video-frames.json": "4830a14149cc8168cb4377efb3cb978996dafc1ecee8fb6b1f69738f2aaeb75b"
+   "work/build/app-kit/renderers/video-frame.mjs": "bd5dc9a919c2e9ec36e2e2e07196130bf6cc1c1b06e3fd7b2433c6d36e620959",
+   "work/build/app-kit/specs/a38-video-frames.json": "374a723d24cf8f195b7725cb679c8d0f9d703baace0be8da2ee8cdff86067640"
   }
  },
  "s-23-14-correct": {

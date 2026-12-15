@@ -283,6 +283,10 @@ def fit_likeness():
             'files': [str(FITS_LIKE.relative_to(ROOT)), str(FITS37_LIKE.relative_to(ROOT))]}
 
 
+# When a pair measured after the first run joined Rule 10.9, by the pairs one run added
+ADDED_NOTE = {('CL-019|CL-068',): 'measured in Apply 3, December 15, 2026, when Explain and Education joined Rule 10.9 (FE2-22)'}
+
+
 def wanted_pairs():
     groups = [grp for grp, _ in LOOKALIKES] + [LOOKALIKE_24[0], LOOKALIKE_48[0]]
     return [[grp[a], grp[b]] for grp in groups for a in range(len(grp)) for b in range(a + 1, len(grp))]
@@ -1623,8 +1627,12 @@ def main():
             for p in lack:
                 like['pairs']['|'.join(sorted(p))] = fresh['pairs']['|'.join(sorted(p))]
             like['added'] = {'pairs': ['|'.join(sorted(p)) for p in lack], 'renderer': fresh['renderer'],
-                             'distribution': fresh['distribution'], 'note': 'measured in the round 3 fix pass; '
-                             'percentiles against that run\'s own distribution'}
+                             'distribution': fresh['distribution']}
+        # the record of pairs measured after the first run says when each joined (Apply 3: the round 3 note had stood
+        # for every later pair)
+        if like.get('added'):
+            like['added']['note'] = ADDED_NOTE.get(tuple(like['added']['pairs']), 'measured in the round 3 fix pass') \
+                + '; percentiles against that run\'s own distribution'
     else:
         with tempfile.TemporaryDirectory() as td:
             tmp = pathlib.Path(td)

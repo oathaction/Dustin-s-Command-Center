@@ -48,7 +48,7 @@ RB_COLS = {
     'change': ('integer', 'the household’s flow (part household): income and what is left over as levels, each cost as a negative change'),
     'kind': ('category', 'total for a level in the household’s flow, step for a change; in the timeline, step for a dated step and brief_date for this brief’s own date'),
     'date': ('date', 'the date of a step in the decision’s timeline (part timeline)'),
-    'short': ('text', 'a timeline step’s words as the drawing prints them on one line (part timeline)'),
+    'short': ('text', 'a timeline step’s short words (part timeline): for the six steps S110 draws, the line page 13 lists under the axis after the step’s number and date, which the phone drawing prints too'),
     'block': ('category', 'the two-hour block of a weekday a row marks, by its first hour on a 24-hour clock: 07 to 21 (part day)'),
     'state': ('category', 'yes where the row holds in that block: the service is open, or the household is free (part day); no block is both'),
 }
@@ -125,7 +125,25 @@ timeline = [   # (date, who, the editor's sentence, the drawing's short words (p
     ('2026-11-10', 'Council', 'The council meets at 7 p.m. Public comment opens the meeting, and the question is on the agenda.', 'The council meets; public comment at 7\u00a0p.m.', 'step'),
     ('2027-01-12', 'Oath & Action', 'We report what the council decided and what the counter log shows.', 'We report what the council decided', 'step'),
 ]
+# Apply 3 (FE4-01, FE8-04; DV15-4, every word a chart prints is the editor's): each dated step's sentence is the words
+# module's own (`timeline.events`, matched by date), and the six steps S110 draws take the editor's six list lines
+# (`CHARTS['S110']['short']`, in date order), which page 13 sets under the axis. The tuples above keep the dates, who acts
+# and the two rows no list prints (the brief's own step and its date line)
+import datetime, importlib.util  # noqa: E402
+_sp = importlib.util.spec_from_file_location('w24', ROOT / 'work/build/scripts/phase-4/phase4_ch24_words.py')
+W24 = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(W24)
+_ev = {e['date']: e for e in W24.page_words('timeline')['events']}
+_lines = list(W24.chart_words('S110')['short'])
+NOT_DRAWN = {5}   # timeline-5, "We publish this brief": S110's `where` leaves it out, since the brief's date line marks it
+_drawn = [i for i, t in enumerate(timeline, 1) if t[4] == 'step' and i not in NOT_DRAWN]
+assert len(_lines) == len(_drawn) == 6, (len(_lines), _drawn)
 for i, (d, who, words, short, kind) in enumerate(timeline, 1):
+    if kind == 'step':
+        e = _ev[datetime.date.fromisoformat(d).strftime('%B %-d, %Y')]
+        assert e['who'] == who, (d, e['who'], who)
+        words = e['text']
+        if i in _drawn:
+            short = _lines[_drawn.index(i)]
     rows.append(dict(id=f'timeline-{i}', part='timeline', key=i, name=words, short=short, date=d, owner=who, kind=kind))
 
 # a day in hours (DV15-10, taken by the editor; the creative director's note 9 ties the hours to the 40 units): the service
@@ -171,9 +189,6 @@ write_csv(RB, list(RB_COLS), rows)
 
 # the editor's source line for each page whose chart reads a part (DV15-4): the variants follow the words module, except
 # where a line leaves out a year its chart draws, which the kit fails (the timeline keeps mine until the editor's names them)
-import importlib.util  # noqa: E402
-_sp = importlib.util.spec_from_file_location('w24', ROOT / 'work/build/scripts/phase-4/phase4_ch24_words.py')
-W24 = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(W24)
 EDITOR_LINES = {}
 for part_, slug in (('route_now', 'route'), ('allocation', 'budget'), ('routes', 'revised_route'), ('day', 'day'), ('timeline', 'timeline'), ('household', 'household')):
     ln = W24.page_words(slug).get('source_line')

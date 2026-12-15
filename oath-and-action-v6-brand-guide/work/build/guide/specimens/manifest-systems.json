@@ -648,7 +648,7 @@
   "chapter": "10",
   "rule": "10.9",
   "width_px": null,
-  "alt": "Eight groups of drawings for close subjects in a list, each with the drawings’ words and IDs and what tells them apart.",
+  "alt": "Nine groups of drawings for close subjects in a list, each with the drawings’ words and IDs and what tells them apart.",
   "illustrative": false,
   "notes": "Likeness from the engineer's icon_likeness_check.js functions on the 125 drawings in use (flag 0.9091, watch 0.8672); the fits' figures from the icon designer's runs of the same check (work/build/assets/civic-line-24-fit/qa/20261110_Five-Look-Alikes-Fits-Likeness.json, work/build/assets/civic-line-24-fit/qa/20261110_Fits-Likeness.json). The five at 24 px take the switch, the fit on 1x screens and the master from 2x (DR-209); the three reform drawings join as D2-1237 sets.",
   "readable": true

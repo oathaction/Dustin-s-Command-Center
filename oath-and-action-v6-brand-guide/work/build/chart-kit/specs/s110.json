@@ -37,7 +37,7 @@
   ],
   "source_line": "Source: Town budget for fiscal 2026, adopted December 9, 2025; Town clerk, public comment procedure, section 3; Council agenda for November 10, 2026; our plan for the follow-up, January 2027.",
   "illustrative": "Illustrative data",
-  "alt": "A timeline of six dated steps from December 9, 2025 to January 12, 2027: the budget, the clerk’s revision of the route, the resident’s question, its place on the agenda, the council meeting of November 10, 2026 and our report.",
+  "alt": "A timeline from December 2025 to January 2027. Six events, numbered on the axis and listed in order under it.",
   "phone_note": "On a phone the events run down the page as a dated list.",
   "encode": {
     "date": "date",
@@ -63,7 +63,8 @@
     "date_format": "date",
     "numbered": true,
     "compact": true,
-    "dot_numbers": true
+    "dot_numbers": true,
+    "listed": true
   },
   "table": {
     "caption": "The decision, date by date",
@@ -89,6 +90,7 @@
   "domain": "D04",
   "states": [],
   "notes_internal": [
-    "Chat 15, data lead: DV15-17, the creative director’s change 13. One axis from November 2025 to January 2027, six dated events labeled with their whole date and short words, each on a leader to its dot; the scheduled steps follow this brief’s date, as the measure line and the note say. 314 px, 246.7 pt at 641 px. Needs the timeline form’s labels.domain and labels.date_format (Request 1b)."
+    "Chat 15, data lead: DV15-17, the creative director’s change 13. One axis from November 2025 to January 2027, six dated events labeled with their whole date and short words, each on a leader to its dot; the scheduled steps follow this brief’s date, as the measure line and the note say. 314 px, 246.7 pt at 641 px. Needs the timeline form’s labels.domain and labels.date_format (Request 1b).",
+    "Apply 3, data visualization lead (FE8-04, FE5-15, FE4-01; DR-466’s B24 and B25): labels.listed. The wide drawing holds the axis, a tick at each January 1 and the six numbered discs, 50 px tall at every wide width (39.3 pt at 641 px); the six events print under it as a numbered list in date order, set by the page that places the drawing (Research brief 01, page 13) from each row’s date and its `short` words, which are the editor’s six list lines. The phone drawing is the dated list it was, with the same six lines."
   ]
 }

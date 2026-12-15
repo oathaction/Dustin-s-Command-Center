@@ -91,7 +91,7 @@
   },
   "short": {
    "type": "text",
-   "description": "a timeline step’s words as the drawing prints them on one line (part timeline)"
+   "description": "a timeline step’s short words (part timeline): for the six steps S110 draws, the line page 13 lists under the axis after the step’s number and date, which the phone drawing prints too"
   },
   "block": {
    "type": "category",

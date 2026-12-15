@@ -805,7 +805,7 @@
       "id": "23.12",
       "title": "End on the step to take, in large words the voice reads aloud, clear of YouTube’s end screen.",
       "rule": [
-        "Close every video on an end frame that holds the step in one sentence, with its date, then the place to take it, and under them the tagline, “A country that answers to its people.”, word for word. Say every word on the frame aloud while it shows, but for a docket number, which the description and the transcript give, and hold the frame for three seconds, or a second for every three words if that is longer. Give the other ways to take the step in the description.",
+        "Close every video on an end frame that holds the step in one sentence, with its date, then the place to take it, and under them the tagline, “A country that answers to its people.”, word for word. Say every word on the frame aloud while it shows, a docket number included, and hold the frame for three seconds, or a second for every three words if that is longer. Give the other ways to take the step in the description.",
         "On a 1,920 by 1,080 px frame, leave the right part empty, x 1,152 to 1,824, for YouTube’s end screen, the up to four elements a creator places over a video’s last 5 to 20 seconds; YouTube lets a creator place them anywhere, so that part is our choice. Print no web address or handle of ours on the frame. The frame names the public body’s own place for the step in words a viewer can type, and the description gives the step’s link."
       ],
       "tokens": [
@@ -849,7 +849,7 @@
         },
         {
           "label": "Spoken",
-          "value": "Every word on the frame but a docket number"
+          "value": "Every word on the frame. Say a docket number so a listener can type it: each letter by its name, the year as a year and every other figure one at a time, with a pause at each hyphen"
         },
         {
           "label": "Address and handle",

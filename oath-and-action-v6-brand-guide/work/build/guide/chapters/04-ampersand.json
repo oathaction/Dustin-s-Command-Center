@@ -16,7 +16,7 @@
   {
    "id": "04.1",
    "title": "Draw the ampersand from B’s master for its size.",
-   "rule": "B has three masters: the 16 px master for 16 to 23 px tall, the 24 px master for 24 to 47 px, and the display master from 48 px. Place the one whose range holds your height.",
+   "rule": "B has three masters: the 16 px master for 16 to 23 px tall, the 24 px master for 24 to 47 px, and the display master from 48 px. Place the one whose range holds your height. The 16 px and 24 px masters are drawn for screens that give each CSS pixel one device pixel. On a denser screen, 1.5 device pixels to the CSS pixel or more, as most phones are, and in print, place the display master at every size from 16 px tall. The end mark keeps the drawings Rule 04.6 sets.",
    "tokens": [
     "oa.color.identity.signature.onNewsprint"
    ],
@@ -373,6 +373,10 @@
      "value": "58 percent of the tile"
     },
     {
+     "label": "B’s position",
+     "value": "Centered left to right by its box and raised 2 percent of the tile, because B’s ink sits low in its box"
+    },
+    {
      "label": "Default tile",
      "value": "Charcoal, for avatars and the app icon",
      "token": "oa.component.avatar.tile"
@@ -407,8 +411,8 @@
   },
   {
    "id": "04.8",
-   "title": "Crop a large B off the bottom-right corner only.",
-   "rule": "On a cover or a section opener, a large B may run off the bottom-right corner with 25 to 40 percent of its ink outside the frame. What stays inside reads as one letter, with no stroke cut off alone at the edge. It takes the surface’s ink, never red, and stays clear of the text and out of the top-left corner, where reading starts.",
+   "title": "Crop a large B through the bottom edge at the right, and keep its beak inside.",
+   "rule": "On a cover or a section opener, a large B may sink through the bottom edge at the right of the page, with 25 to 40 percent of its ink outside the frame and its beak inside. What stays inside reads as one letter, with no stroke cut off alone at the edge. It takes the surface’s ink, never red, and stays clear of the text and out of the top-left corner, where reading starts.",
    "tokens": [
     "oa.color.text.primary.onNewsprint"
    ],
@@ -436,6 +440,10 @@
     {
      "label": "Inside the frame",
      "value": "One piece: no stroke or fragment cut off from the letter at the trim"
+    },
+    {
+     "label": "The beak",
+     "value": "Inside the trim, whole. The trim may take the tail and the foot of the bowl"
     },
     {
      "label": "Color",

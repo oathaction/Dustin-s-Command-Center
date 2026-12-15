@@ -1,0 +1,350 @@
+[
+ {
+  "decision": "C1",
+  "candidate": "20261215_Lockmark-Smooth-Display-Candidate.svg",
+  "becomes": "work/build/assets/identity/lockmark/20261215_Lockmark-Smooth-Display-Master.svg",
+  "replaces_in_use": null
+ },
+ {
+  "decision": "C1",
+  "candidate": "20261215_Lockmark-Smooth-Display-Prussian-White-Candidate.svg",
+  "becomes": "work/build/assets/identity/prussian/20261215_Lockmark-Smooth-Display-Master-Prussian-White.svg",
+  "replaces_in_use": null
+ },
+ {
+  "decision": "C1",
+  "candidate": "20261215_Lockmark-Smooth-Small-Candidate.svg",
+  "becomes": "work/build/assets/identity/lockmark/20261215_Lockmark-Smooth-Small-Master.svg",
+  "replaces_in_use": null
+ },
+ {
+  "decision": "C1",
+  "candidate": "20261215_Lockmark-Smooth-Small-Prussian-White-Candidate.svg",
+  "becomes": "work/build/assets/identity/prussian/20261215_Lockmark-Smooth-Small-Master-Prussian-White.svg",
+  "replaces_in_use": null
+ },
+ {
+  "decision": "C1",
+  "candidate": "20261215_L3-Horizontal-Print-Candidate.svg",
+  "becomes": "work/build/assets/identity/lockups/20261215_L3-Horizontal-Print-Master.svg",
+  "replaces_in_use": "work/build/assets/identity/lockups/20261110_L3-Horizontal-Print-Master.svg"
+ },
+ {
+  "decision": "C1",
+  "candidate": "20261215_L3-Horizontal-Print-Prussian-White-Candidate.svg",
+  "becomes": "work/build/assets/identity/prussian/20261215_L3-Horizontal-Print-Master-Prussian-White.svg",
+  "replaces_in_use": "work/build/assets/identity/prussian/20261110_L3-Horizontal-Print-Master-Prussian-White.svg"
+ },
+ {
+  "decision": "C2",
+  "candidate": "20261215_Wordmark-16px-Candidate.svg",
+  "becomes": "work/build/assets/identity/wordmark/20261215_Wordmark-16px-Master.svg",
+  "replaces_in_use": "work/build/assets/identity/wordmark/20261028_Wordmark-16px-Master.svg"
+ },
+ {
+  "decision": "C2",
+  "candidate": "20261215_Wordmark-16px-Prussian-White-Candidate.svg",
+  "becomes": "work/build/assets/identity/prussian/20261215_Wordmark-16px-Master-Prussian-White.svg",
+  "replaces_in_use": "work/build/assets/identity/prussian/20261028_Wordmark-16px-Master-Prussian-White.svg"
+ },
+ {
+  "decision": "C2",
+  "candidate": "20261215_Wordmark-24px-Candidate.svg",
+  "becomes": "work/build/assets/identity/wordmark/20261215_Wordmark-24px-Master.svg",
+  "replaces_in_use": "work/build/assets/identity/wordmark/20261028_Wordmark-24px-Master.svg"
+ },
+ {
+  "decision": "C2",
+  "candidate": "20261215_Wordmark-24px-Prussian-White-Candidate.svg",
+  "becomes": "work/build/assets/identity/prussian/20261215_Wordmark-24px-Master-Prussian-White.svg",
+  "replaces_in_use": "work/build/assets/identity/prussian/20261028_Wordmark-24px-Master-Prussian-White.svg"
+ },
+ {
+  "decision": "C2",
+  "candidate": "20261215_S1-Stacked-16px-Candidate.svg",
+  "becomes": "work/build/assets/identity/lockups/20261215_S1-Stacked-Master-16px.svg",
+  "replaces_in_use": "work/build/assets/identity/lockups/20261107_S1-Stacked-Master-16px.svg"
+ },
+ {
+  "decision": "C2",
+  "candidate": "20261215_S1-Stacked-16px-Prussian-White-Candidate.svg",
+  "becomes": "work/build/assets/identity/prussian/20261215_S1-Stacked-Master-16px-Prussian-White.svg",
+  "replaces_in_use": "work/build/assets/identity/prussian/20261107_S1-Stacked-Master-16px-Prussian-White.svg"
+ },
+ {
+  "decision": "C2",
+  "candidate": "20261215_S1-Stacked-16px-Charcoal-Candidate.svg",
+  "becomes": "work/build/assets/identity/lockups/20261215_S1-Stacked-Master-16px-Charcoal.svg",
+  "replaces_in_use": "work/build/assets/identity/lockups/20261107_S1-Stacked-Master-16px-Charcoal.svg"
+ },
+ {
+  "decision": "C2",
+  "candidate": "20261215_S1-Stacked-24px-Candidate.svg",
+  "becomes": "work/build/assets/identity/lockups/20261215_S1-Stacked-Master-24px.svg",
+  "replaces_in_use": "work/build/assets/identity/lockups/20261107_S1-Stacked-Master-24px.svg"
+ },
+ {
+  "decision": "C2",
+  "candidate": "20261215_S1-Stacked-24px-Prussian-White-Candidate.svg",
+  "becomes": "work/build/assets/identity/prussian/20261215_S1-Stacked-Master-24px-Prussian-White.svg",
+  "replaces_in_use": "work/build/assets/identity/prussian/20261107_S1-Stacked-Master-24px-Prussian-White.svg"
+ },
+ {
+  "decision": "C2",
+  "candidate": "20261215_S1-Stacked-24px-Charcoal-Candidate.svg",
+  "becomes": "work/build/assets/identity/lockups/20261215_S1-Stacked-Master-24px-Charcoal.svg",
+  "replaces_in_use": "work/build/assets/identity/lockups/20261107_S1-Stacked-Master-24px-Charcoal.svg"
+ },
+ {
+  "decision": "C2",
+  "candidate": "20261215_L3-Horizontal-Masthead-Candidate.svg",
+  "becomes": "work/build/assets/identity/lockups/20261215_L3-Horizontal-Master.svg",
+  "replaces_in_use": "work/build/assets/identity/lockups/20261110_L3-Horizontal-Master.svg"
+ },
+ {
+  "decision": "C2",
+  "candidate": "20261215_L3-Horizontal-Masthead-Prussian-White-Candidate.svg",
+  "becomes": "work/build/assets/identity/prussian/20261215_L3-Horizontal-Master-Prussian-White.svg",
+  "replaces_in_use": "work/build/assets/identity/prussian/20261110_L3-Horizontal-Master-Prussian-White.svg"
+ },
+ {
+  "decision": "C3",
+  "candidate": "20261215_L4-Monogram-And-Tagline-Candidate.svg",
+  "becomes": "work/build/assets/identity/lockups/20261215_L4-Monogram-And-Tagline-Master.svg",
+  "replaces_in_use": null
+ },
+ {
+  "decision": "C3",
+  "candidate": "20261215_L4-Monogram-And-Tagline-Prussian-White-Candidate.svg",
+  "becomes": "work/build/assets/identity/prussian/20261215_L4-Monogram-And-Tagline-Master-Prussian-White.svg",
+  "replaces_in_use": null
+ },
+ {
+  "decision": "C3",
+  "candidate": "20261215_L5-Wordmark-And-Tagline-Candidate.svg",
+  "becomes": "work/build/assets/identity/lockups/20261215_L5-Wordmark-And-Tagline-Master.svg",
+  "replaces_in_use": null
+ },
+ {
+  "decision": "C3",
+  "candidate": "20261215_L5-Wordmark-And-Tagline-Prussian-White-Candidate.svg",
+  "becomes": "work/build/assets/identity/prussian/20261215_L5-Wordmark-And-Tagline-Master-Prussian-White.svg",
+  "replaces_in_use": null
+ },
+ {
+  "decision": "C3",
+  "candidate": "20261215_L6-Editorial-Signature-Candidate.svg",
+  "becomes": "work/build/assets/identity/lockups/20261215_L6-Editorial-Signature-Master.svg",
+  "replaces_in_use": null
+ },
+ {
+  "decision": "C3",
+  "candidate": "20261215_L6-Editorial-Signature-Prussian-White-Candidate.svg",
+  "becomes": "work/build/assets/identity/prussian/20261215_L6-Editorial-Signature-Master-Prussian-White.svg",
+  "replaces_in_use": null
+ },
+ {
+  "decision": "C3",
+  "candidate": "20261215_L7-Section-Masthead-Explain-Candidate.svg",
+  "becomes": "work/build/assets/identity/lockups/20261215_L7-Section-Masthead-Explain-Master.svg",
+  "replaces_in_use": null
+ },
+ {
+  "decision": "C3",
+  "candidate": "20261215_L7-Section-Masthead-Explain-Prussian-White-Candidate.svg",
+  "becomes": "work/build/assets/identity/prussian/20261215_L7-Section-Masthead-Explain-Master-Prussian-White.svg",
+  "replaces_in_use": null
+ },
+ {
+  "decision": "C3",
+  "candidate": "20261215_L7-Section-Masthead-Track-Candidate.svg",
+  "becomes": "work/build/assets/identity/lockups/20261215_L7-Section-Masthead-Track-Master.svg",
+  "replaces_in_use": null
+ },
+ {
+  "decision": "C3",
+  "candidate": "20261215_L7-Section-Masthead-Track-Prussian-White-Candidate.svg",
+  "becomes": "work/build/assets/identity/prussian/20261215_L7-Section-Masthead-Track-Master-Prussian-White.svg",
+  "replaces_in_use": null
+ },
+ {
+  "decision": "C3",
+  "candidate": "20261215_L7-Section-Masthead-Connect-Candidate.svg",
+  "becomes": "work/build/assets/identity/lockups/20261215_L7-Section-Masthead-Connect-Master.svg",
+  "replaces_in_use": null
+ },
+ {
+  "decision": "C3",
+  "candidate": "20261215_L7-Section-Masthead-Connect-Prussian-White-Candidate.svg",
+  "becomes": "work/build/assets/identity/prussian/20261215_L7-Section-Masthead-Connect-Master-Prussian-White.svg",
+  "replaces_in_use": null
+ },
+ {
+  "decision": "C3",
+  "candidate": "20261215_L7-Section-Masthead-Act-Candidate.svg",
+  "becomes": "work/build/assets/identity/lockups/20261215_L7-Section-Masthead-Act-Master.svg",
+  "replaces_in_use": null
+ },
+ {
+  "decision": "C3",
+  "candidate": "20261215_L7-Section-Masthead-Act-Prussian-White-Candidate.svg",
+  "becomes": "work/build/assets/identity/prussian/20261215_L7-Section-Masthead-Act-Master-Prussian-White.svg",
+  "replaces_in_use": null
+ },
+ {
+  "decision": "C4",
+  "candidate": "20261215_Amp-B-Display-Candidate.svg",
+  "becomes": "work/build/assets/identity/ampersand/20261215_Amp-B-Display-Master.svg",
+  "replaces_in_use": "work/build/assets/identity/ampersand/20261028_Amp-B-Display-Master.svg"
+ },
+ {
+  "decision": "C4",
+  "candidate": "20261215_Amp-B-Display-Prussian-White-Candidate.svg",
+  "becomes": "work/build/assets/identity/prussian/20261215_Amp-B-Display-Master-Prussian-White.svg",
+  "replaces_in_use": "work/build/assets/identity/prussian/20261028_Amp-B-Display-Master-Prussian-White.svg"
+ },
+ {
+  "decision": "C4",
+  "candidate": "20261215_Wordmark-Display-Candidate.svg",
+  "becomes": "work/build/assets/identity/wordmark/20261215_Wordmark-Display-Master.svg",
+  "replaces_in_use": "work/build/assets/identity/wordmark/20261028_Wordmark-Display-Master.svg"
+ },
+ {
+  "decision": "C4",
+  "candidate": "20261215_Wordmark-Display-Prussian-White-Candidate.svg",
+  "becomes": "work/build/assets/identity/prussian/20261215_Wordmark-Display-Master-Prussian-White.svg",
+  "replaces_in_use": "work/build/assets/identity/prussian/20261028_Wordmark-Display-Master-Prussian-White.svg"
+ },
+ {
+  "decision": "C4",
+  "candidate": "20261215_S1-Stacked-Display-Candidate.svg",
+  "becomes": "work/build/assets/identity/lockups/20261215_S1-Stacked-Master.svg",
+  "replaces_in_use": "work/build/assets/identity/lockups/20261107_S1-Stacked-Master.svg"
+ },
+ {
+  "decision": "C4",
+  "candidate": "20261215_S1-Stacked-Display-Prussian-White-Candidate.svg",
+  "becomes": "work/build/assets/identity/prussian/20261215_S1-Stacked-Master-Prussian-White.svg",
+  "replaces_in_use": "work/build/assets/identity/prussian/20261107_S1-Stacked-Master-Prussian-White.svg"
+ },
+ {
+  "decision": "C4",
+  "candidate": "20261215_S1-Stacked-Display-Charcoal-Candidate.svg",
+  "becomes": "work/build/assets/identity/lockups/20261215_S1-Stacked-Master-Charcoal.svg",
+  "replaces_in_use": "work/build/assets/identity/lockups/20261107_S1-Stacked-Master-Charcoal.svg"
+ },
+ {
+  "decision": "C4",
+  "candidate": "20261215_L8-Monogram-Candidate.svg",
+  "becomes": "work/build/assets/identity/lockups/20261215_L8-Monogram-Master.svg",
+  "replaces_in_use": "work/build/assets/identity/lockups/20261028_L8-Monogram-Master.svg"
+ },
+ {
+  "decision": "C4",
+  "candidate": "20261215_L8-Monogram-Prussian-White-Candidate.svg",
+  "becomes": "work/build/assets/identity/prussian/20261215_L8-Monogram-Master-Prussian-White.svg",
+  "replaces_in_use": "work/build/assets/identity/prussian/20261028_L8-Monogram-Master-Prussian-White.svg"
+ },
+ {
+  "decision": "C4",
+  "candidate": "20261215_Hinge-Badge-Display-Candidate.svg",
+  "becomes": "work/build/assets/identity/badge/20261215_Hinge-Badge-Display-Master.svg",
+  "replaces_in_use": "work/build/assets/identity/badge/20261028_Hinge-Badge-Display-Master.svg"
+ },
+ {
+  "decision": "C4",
+  "candidate": "20261215_Hinge-Badge-Display-Prussian-White-Candidate.svg",
+  "becomes": "work/build/assets/identity/prussian/20261215_Hinge-Badge-Display-Master-Prussian-White.svg",
+  "replaces_in_use": "work/build/assets/identity/prussian/20261028_Hinge-Badge-Display-Master-Prussian-White.svg"
+ },
+ {
+  "decision": "C4",
+  "candidate": "20261215_Hinge-Diagram-V2-Compact-Candidate.svg",
+  "becomes": "work/build/assets/identity/hinge/20261215_Hinge-Diagram-V2-Compact-Master.svg",
+  "replaces_in_use": "work/build/assets/identity/hinge/20261028_Hinge-Diagram-V2-Compact-Master.svg"
+ },
+ {
+  "decision": "C4",
+  "candidate": "20261215_Hinge-Diagram-V2-Compact-Prussian-White-Candidate.svg",
+  "becomes": "work/build/assets/identity/prussian/20261215_Hinge-Diagram-V2-Compact-Master-Prussian-White.svg",
+  "replaces_in_use": "work/build/assets/identity/prussian/20261028_Hinge-Diagram-V2-Compact-Master-Prussian-White.svg"
+ },
+ {
+  "decision": "C5",
+  "candidate": "20261215_Hinge-Diagram-V2-Display-Candidate.svg",
+  "becomes": "work/build/assets/identity/hinge/20261215_Hinge-Diagram-V2-Display-Master.svg",
+  "replaces_in_use": "work/build/assets/identity/hinge/20261028_Hinge-Diagram-V2-Display-Master.svg"
+ },
+ {
+  "decision": "C5",
+  "candidate": "20261215_Hinge-Diagram-V2-Display-Prussian-White-Candidate.svg",
+  "becomes": "work/build/assets/identity/prussian/20261215_Hinge-Diagram-V2-Display-Master-Prussian-White.svg",
+  "replaces_in_use": "work/build/assets/identity/prussian/20261028_Hinge-Diagram-V2-Display-Master-Prussian-White.svg"
+ },
+ {
+  "decision": "B35",
+  "candidate": "20261215_Pillar-Icon-CL-019-Explain-48px-Fit-Black-Candidate.svg",
+  "becomes": "work/build/assets/pillar-icons/svg/20261215_Pillar-Icon-CL-019-Explain-48px-Black.svg",
+  "replaces_in_use": null
+ },
+ {
+  "decision": "B35",
+  "candidate": "20261215_Pillar-Icon-CL-019-Explain-48px-Fit-Red-Black-Candidate.svg",
+  "becomes": "work/build/assets/pillar-icons/svg/20261215_Pillar-Icon-CL-019-Explain-48px-Red-Black.svg",
+  "replaces_in_use": null
+ },
+ {
+  "decision": "B35",
+  "candidate": "20261215_Pillar-Icon-CL-020-Track-48px-Fit-Black-Candidate.svg",
+  "becomes": "work/build/assets/pillar-icons/svg/20261215_Pillar-Icon-CL-020-Track-48px-Black.svg",
+  "replaces_in_use": null
+ },
+ {
+  "decision": "B35",
+  "candidate": "20261215_Pillar-Icon-CL-020-Track-48px-Fit-Red-Black-Candidate.svg",
+  "becomes": "work/build/assets/pillar-icons/svg/20261215_Pillar-Icon-CL-020-Track-48px-Red-Black.svg",
+  "replaces_in_use": null
+ },
+ {
+  "decision": "B35",
+  "candidate": "20261215_Pillar-Icon-CL-021-Connect-48px-Fit-Black-Candidate.svg",
+  "becomes": "work/build/assets/pillar-icons/svg/20261215_Pillar-Icon-CL-021-Connect-48px-Black.svg",
+  "replaces_in_use": null
+ },
+ {
+  "decision": "B35",
+  "candidate": "20261215_Pillar-Icon-CL-021-Connect-48px-Fit-Red-Black-Candidate.svg",
+  "becomes": "work/build/assets/pillar-icons/svg/20261215_Pillar-Icon-CL-021-Connect-48px-Red-Black.svg",
+  "replaces_in_use": null
+ },
+ {
+  "decision": "B35",
+  "candidate": "20261215_Pillar-Icon-CL-022-Act-48px-Fit-Black-Candidate.svg",
+  "becomes": "work/build/assets/pillar-icons/svg/20261215_Pillar-Icon-CL-022-Act-48px-Black.svg",
+  "replaces_in_use": null
+ },
+ {
+  "decision": "B35",
+  "candidate": "20261215_Pillar-Icon-CL-022-Act-48px-Fit-Red-Black-Candidate.svg",
+  "becomes": "work/build/assets/pillar-icons/svg/20261215_Pillar-Icon-CL-022-Act-48px-Red-Black.svg",
+  "replaces_in_use": null
+ },
+ {
+  "decision": "B35",
+  "candidate": "20261215_Civic-Line-CL-032-Local-Reporting-24px-Fit-Candidate.svg",
+  "becomes": "work/build/assets/civic-line-v6/fit-24/20261215_Civic-Line-CL-032-Local-Reporting-24px-Fit-Black.svg",
+  "replaces_in_use": "work/build/assets/civic-line-v6/fit-24/20261111_Civic-Line-CL-032-Local-Reporting-24px-Fit-Black.svg"
+ },
+ {
+  "decision": "B35",
+  "candidate": "20261215_Civic-Line-CL-039-Feed-Ranking-24px-Fit-Candidate.svg",
+  "becomes": "work/build/assets/civic-line-v6/fit-24/20261215_Civic-Line-CL-039-Feed-Ranking-24px-Fit-Black.svg",
+  "replaces_in_use": "work/build/assets/civic-line-v6/fit-24/20261111_Civic-Line-CL-039-Feed-Ranking-24px-Fit-Black.svg"
+ },
+ {
+  "decision": "B35",
+  "candidate": "20261215_Utility-Search-24px-Candidate.svg",
+  "becomes": "work/build/assets/utility/svg-24/20261215_Utility-Search-24px.svg",
+  "replaces_in_use": "work/build/assets/utility/svg-24/20261110_Utility-Search-24px.svg"
+ }
+]

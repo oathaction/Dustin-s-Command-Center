@@ -14,7 +14,14 @@
   "work/build/app-kit/plates/a46.json": 13162,
   "work/build/app-kit/plates/a48.json": 27512,
   "work/build/app-kit/plates/a49.json": 19729,
-  "work/build/app-kit/plates/print-piece.css": 11130
+  "work/build/app-kit/plates/print-piece.css": 11130,
+  "work/build/guide/chapters/03-identity.json": 27821,
+  "work/build/guide/chapters/04-ampersand.json": 24860,
+  "work/build/guide/chapters/08-lockmark.json": 16057,
+  "work/build/guide/chapters/10-symbols.json": 38459,
+  "work/build/guide/specimens/s-10-9-correct.html": 15374,
+  "work/build/guide/specimens/manifest-systems.json": 90936,
+  "work/build/guide/shell/guide-shell.css": 96612
  },
  "rows": [
   {
@@ -85,6 +92,65 @@
    "label": "print-piece.mjs moved (FE12-18, FE8-15): A46, A48, A49 redrawn, their records alone",
    "bytes": 0,
    "files": []
+  },
+  {
+   "time": "2026-12-15T21:27:28Z",
+   "owner": "EI",
+   "label": "B29 words (FE2-03: Rule 04.8's title, sentence and The beak row), B30 words (FE2-01, FE2-08's introduction, FE2-10's row, FE2-16)",
+   "bytes": 1411,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/03-identity.json",
+     "before": 27322,
+     "after": 27821
+    },
+    {
+     "path": "work/build/guide/chapters/04-ampersand.json",
+     "before": 24191,
+     "after": 24860
+    },
+    {
+     "path": "work/build/guide/chapters/08-lockmark.json",
+     "before": 15814,
+     "after": 16057
+    }
+   ]
+  },
+  {
+   "time": "2026-12-15T21:27:28Z",
+   "owner": "EI",
+   "label": "B35 words (FE2-22, FE2-23: Rule 10.9, s-10-9-correct)",
+   "bytes": 1674,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/10-symbols.json",
+     "before": 37705,
+     "after": 38459
+    },
+    {
+     "path": "work/build/guide/specimens/s-10-9-correct.html",
+     "before": 14453,
+     "after": 15374
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-systems.json",
+     "before": 90937,
+     "after": 90936
+    }
+   ]
+  },
+  {
+   "time": "2026-12-15T21:27:28Z",
+   "owner": "EI",
+   "label": "DR-490 (A2-EA-7), the shell's reset",
+   "bytes": 40,
+   "files": [
+    {
+     "path": "work/build/guide/shell/guide-shell.css",
+     "before": 96572,
+     "after": 96612
+    }
+   ]
   }
  ],
  "pages": []

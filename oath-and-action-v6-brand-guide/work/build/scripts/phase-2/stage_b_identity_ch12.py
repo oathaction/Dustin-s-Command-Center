@@ -424,8 +424,9 @@ def _rules():
                  SP_("On Newsprint and White", "Charcoal at 0.08, 1.17 to 1", "oa.opacity.watermarkOnLight"),
                  SP_("On Charcoal and Prussian", "Newsprint at 0.10, 1.24 to 1", "oa.opacity.watermarkOnDark"),
                  SP_("Size", "At least half the page's height; it may run off any edge"),
+                 # Apply 3 (B29, FE2-03): the beak stays inside, as Rule 04.8 now asks of a crop
                  SP_("Crop", "Where an edge cuts B, it cuts through strokes the eye can follow, with no piece of B left alone "
-                             "at the edge and no curve grazing it (Rule 04.8)"),
+                             "at the edge and no curve grazing it, and B's beak stays inside the page (Rule 04.8)"),
                  SP_("Place", "An open margin of a report page or a section opener"),
                  SP_("Never", "Behind words, a figure or a control; in red; beside a hinge headline or a crop of B")],
           files=[A + AMP["display"]],

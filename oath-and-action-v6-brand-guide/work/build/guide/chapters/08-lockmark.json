@@ -142,6 +142,10 @@
      "value": "When a masthead and a footer share one view, the footer keeps the lockmark and the masthead sets the wordmark alone"
     },
     {
+     "label": "Never a control",
+     "value": "The lockmark is never a link, a button or a menu icon. Many apps use nine dots for a menu, so give the lockmark no pointer and no hover state, and draw no control near it with dots"
+    },
+    {
      "label": "Favicon",
      "value": "Never the lockmark: favicons use ampersand B’s 16 px master (Rule 03.4)"
     }

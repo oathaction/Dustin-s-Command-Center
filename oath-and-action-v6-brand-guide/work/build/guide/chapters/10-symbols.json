@@ -525,11 +525,13 @@
         "Drawings for close subjects share parts: a house, a page, a chamber, a person at a desk. Before you set one, look at it beside the drawings for nearby subjects, at the size you will use, and pick the one whose word names your subject. The groups in this rule are the ones to check first.",
         "At 24 px, five drawings on the list of 41 draw as one shape, a page under a magnifier: Evidence, CL‑023; Oversight and enforcement, CL‑028; Disclose the original funders of political spending, R‑08; IRS enforcement of taxes already owed, R‑27; and Verifiable elections with paper records and audits, R‑45. Never set two of them in one view at that size.",
         "Three reform drawings draw as one shape too, two framed panels with a link between them: Hold local elections alongside November races, R‑06; Large power users pay their grid costs, R‑41; and Competition remedies for search and ad markets, R‑44. Never set two of them in one view at 48 px or smaller.",
+        "Explain and Education both draw an open book under rays. Explain has the rays alone, and Education sets a light bulb among them. In a view that holds the pillar row, set Education’s word alone.",
+        "In a list or a menu at 24 px, count the rows that would carry a page or a card. Where three or more would, set every row’s word alone.",
         "Bill and State house have no drawing. Set those words alone."
       ],
       "why": {
         "text": [
-          "A likeness test compares two drawings at 24 px, where only their outlines are left, and scores the pair from −1 to 1. Among the 7,750 pairs in the set, one pair in a hundred scores 0.91 or more. The six groups of neighbors all score under that, and their risk lies in the subjects, since a builder looking for a hearing can reach for Public meeting although the two drawings score −0.09. Of those, Doctrine favoring the appointing coalition and Local government come closest, at 0.84, closer than 88 pairs in a hundred.",
+          "A likeness test compares two drawings at 24 px, where only their outlines are left, and scores the pair from −1 to 1. Among the 7,750 pairs in the set, one pair in a hundred scores 0.91 or more. Six of the seven groups of neighbors score under that, and their risk lies in the subjects, since a builder looking for a hearing can reach for Public meeting although the two drawings score −0.09. Of those, Doctrine favoring the appointing coalition and Local government come closest, at 0.84, closer than 88 pairs in a hundred. Explain and Education score 0.92, so their risk lies in the drawings too.",
           "The five page-and-magnifier drawings score from 0.80 to 0.96 among themselves, and four of their 10 pairs score 0.91 or more, so the test agrees with what a reader sees at 24 px. Their pixel fits, which a screen under 2x draws, sit further apart, from 0.70 to 0.90, and the closest pair, Evidence with Oversight and enforcement, still scores 0.90, so the rule holds on every screen.",
           "Hold local elections alongside November races, R‑06, is the only one of the three reform drawings on the list of 41. Its pixel fit scores 0.92 against the masters of R‑41 and R‑44 alike, and the three masters score 0.89 to 0.96 among themselves, with R‑06 and R‑44 the closest pair in the set. At 48 px, the smallest size all three take, only the marks inside the panels tell them apart."
         ],
@@ -537,7 +539,7 @@
       },
       "correct": {
         "specimen": "s-10-9-correct",
-        "caption": "Six groups to check, each with what tells its drawings apart and their outline likeness at 24 px, then the five that draw as one shape at 24 px, and the three reform drawings that do at 48 px and under."
+        "caption": "Seven groups to check, each with what tells its drawings apart and their outline likeness at 24 px, then the five that draw as one shape at 24 px, and the three reform drawings that do at 48 px and under."
       },
       "failure": {
         "specimen": "s-10-9-failure",
@@ -555,6 +557,14 @@
         {
           "label": "One shape at 48 px and under",
           "value": "R‑06, R‑41 and R‑44: at most one of them in a view at 48 px or smaller"
+        },
+        {
+          "label": "Explain and Education",
+          "value": "In a view that holds the pillar row, set Education’s word alone"
+        },
+        {
+          "label": "A list at 24 px",
+          "value": "Where three or more rows would carry a page or a card, set every row’s word alone"
         },
         {
           "label": "No drawing",

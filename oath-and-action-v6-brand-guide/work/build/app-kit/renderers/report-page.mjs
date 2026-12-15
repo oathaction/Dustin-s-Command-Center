@@ -495,11 +495,15 @@ TEMPLATES.cover = async (n, P, ctx) => {
   h += T('cover', x, U(11), LIVE_W, lines_html(wd(n, 'title', 'lines')), { tag: 'h1', attrs: 'data-part="title"' });
   h += T('intro', x, U(17), SPAN(8), tx(wd(n, 'dek')), { k: 'dek', attrs: 'data-part="dek"' });
   if (P.form === 'photograph') return h + placeholder(x, U(24.636), LIVE_W, 336, wd(n, 'photograph.label'), wd(n, 'photograph.lines', 'lines'));
-  h += mk(AMPB, 320, 840 - 101.34 * 4.8, 93.29 * 4.8, 102.69 * 4.8, { cls: 'rp-bcrop', part: 'crop-of-b' });
+  // B29 (Apply 3; DR-466, FE2-03, Spec 7): B at today's scale, 4.8 pt to the unit, moved left and down, so its beak's right
+  // end falls on x 594, 18 pt inside the trim, and the bottom trim alone cuts its ink, 75 units under B's top. The box's
+  // left on 190 and its top on 432, where they stood on 320 and 353.57
+  h += mk(AMPB, 190, 432, 93.29 * 4.8, 102.69 * 4.8, { cls: 'rp-bcrop', part: 'crop-of-b' });
   // the acts, from the openers' own words: a 0.75 pt Charcoal hairline 24.75 pt over each line, the numeral in the label
-  // style (10 pt, Rule 06.2's floor), then the act's name in H4, on units 38, 40 and 42 (two acts: 40 and 42)
+  // style (10 pt, Rule 06.2's floor), then the act's name in H4. B29: the list stands above B, on units 25, 27 and 29 (two
+  // acts: 27 and 29), where it stood on 38, 40 and 42
   const acts = the_openers();
-  const start = 44 - 2 * acts.length;
+  const start = 31 - 2 * acts.length;
   h += `<div class="rp-grp" data-part="acts">` + acts.map((a, i) => {
     const bl = U(start + 2 * i);
     return RULE(x, bl - 24.75, SPAN(5), 0.75, '--oa-color-border-strong-on-newsprint')
@@ -677,7 +681,8 @@ TEMPLATES.narrative = async (n, P, ctx) => {
   const x = X0(n), mx = MAIN_X(n);
   let h = head(n, P);
   const ql = LN('quote', 5), qlast = U(7) + (ql - 1) * U(3);
-  h += T('quotexxl', x, U(7), SPAN(10), tx(wd(n, 'quote')), { tag: 'blockquote', k: 'quote', cls: 'rp-hang', attrs: 'data-part="quote"' });
+  // B25 (Apply 3; FE4-03, Spec 6): the quotation takes all twelve columns, so the resident's question sets in four lines
+  h += T('quotexxl', x, U(7), LIVE_W, tx(wd(n, 'quote')), { tag: 'blockquote', k: 'quote', cls: 'rp-hang', attrs: 'data-part="quote"' });
   const att = Math.ceil((qlast + 33) / SYS.b - 1e-6) * SYS.b;
   h += T('caption', x, att, SPAN(10), tx(wd(n, 'attribution')), { attrs: 'data-part="attribution"' });
   let y = att + U(3);
@@ -915,8 +920,21 @@ TEMPLATES['system-map'] = async (n, P, ctx) => {
   const x = X0(n);
   let h = head(n, P) + evidence(n, U(5), x, LIVE_W, chip(wd(n, 'chart_label'), 'rp-chip rp-chip-data'));
   const d = P.chart ? await kit_chart(P.chart, 641, ctx.faults) : null;
-  if (d && d.h * K_PRINT > U(41) - U(6) + 0.01) ctx.faults.push(`page ${n}: ${P.chart} stands ${r3(d.h * K_PRINT)} pt at 641 kit px, past the 577.5 pt from 99 to 676.5 (DD15b-1)`);
-  h += d ? place_chart(d, x, U(6), opt(n, 'chart_alt')) : chart_stand(P.chart, x, U(6), LIVE_W, U(41) - U(6), 'the route in its four lanes');
+  // B24 (Apply 3; FE8-01, the design director's Spec 1, the data lead's Contract 1): the drawing stands under its own title
+  // and reading guide, each read from the chart's spec at build, so the page types no word of them. The title in H3 on unit
+  // 7 (115.5, level with page 11's headline), the guide in the caption style on unit 8, each one line; the drawing from unit
+  // 9 (148.5) and ending by unit 41, 528 pt of room. A spec with no reading guide keeps the form of chat 15b, from unit 6
+  const titled = !!(d && d.spec.title && d.spec.reading_guide);
+  const ctop = titled ? U(9) : U(6);
+  if (titled) {
+    h += T('h3', x, U(7), LIVE_W, tx(d.spec.title), { tag: 'h2', k: 'chart_title', attrs: 'data-part="chart-title"' });
+    h += T('caption', x, U(8), LIVE_W, tx(d.spec.reading_guide), { k: 'reading_guide', attrs: 'data-part="reading-guide"' });
+    if (CTX.pass > 1) for (const [k, what] of [['chart_title', 'title'], ['reading_guide', 'reading guide']]) {
+      if (LN(k, 1) > 1) ctx.faults.push(`page ${n}: ${P.chart}'s ${what} sets in ${LN(k, 1)} lines on the live width; the page holds one (B24)`);
+    }
+  }
+  if (d && d.h * K_PRINT > U(41) - ctop + 0.01) ctx.faults.push(`page ${n}: ${P.chart} stands ${r3(d.h * K_PRINT)} pt at 641 kit px, past the ${r3(U(41) - ctop)} pt from ${ctop} to 676.5 (DD15b-1)`);
+  h += d ? place_chart(d, x, ctop, opt(n, 'chart_alt')) : chart_stand(P.chart, x, ctop, LIVE_W, U(41) - ctop, 'the route in its four lanes');
   h += T('caption', x, U(42), LIVE_W, tx(wd(n, 'source_line')), { cls: 'rp-source', attrs: 'data-part="source"' });
   return h + foot(n);
 };
@@ -1009,8 +1027,36 @@ TEMPLATES.timeline = async (n, P, ctx) => {
   h += evidence(n, cl, x, LIVE_W, chip(wd(n, 'chart_label'), 'rp-chip rp-chip-data'));
   const d = P.chart ? await kit_chart(P.chart, 641, ctx.faults) : null;
   h += d ? place_chart(d, x, cl + SYS.b, opt(n, 'chart_alt')) : chart_stand(P.chart, x, cl + SYS.b, LIVE_W, U(33) - cl - SYS.b, 'the decision in time');
-  // the notes on the first unit 33 pt or more under the drawing's foot (561 on S110 as built), the source line 49.5 pt under
-  const nb = Math.max(U(34), d ? snap(cl + SYS.b + d.h * K_PRINT + 33) : U(34));
+  // B24 (Apply 3; FE8-04, FE5-15, the design director's Spec 3, the data lead's Contract 2, the accessibility lead's R6): where
+  // the chart's spec says its events are listed (labels.listed), the page sets them under the axis as a numbered list in
+  // time order. Two columns of three across the eight text columns, column B 172 pt from column A; each row's number in a
+  // 12 pt box in the rail head's style, then from 14 pt in, 146 pt wide, its date in full in Inter 600 with a full stop and
+  // its words in the caption style, three lines at most. The rows, their order, their dates and their words are the chart's
+  // own: the data file's rows the spec's `where` selects, sorted as the spec sorts them, each row's number its place in that
+  // order (the form numbers the discs the same way) and its words the spec's label field, as stored. One list for a reader:
+  // the number typed once in each item, and the list's own numbers off
+  let list_end = 0;
+  if (d && d.spec.labels && d.spec.labels.listed === true) {
+    const wh = d.spec.where || {}, enc = d.spec.encode || {}, not = (wh.id && wh.id.not) || [];
+    const sorts = d.spec.sort || [{ field: 'key', order: 'asc' }];
+    const cmp = (a, b) => { for (const s_ of sorts) { const u = a[s_.field], v = b[s_.field]; const c = /^-?\d+(\.\d+)?$/.test(u) && /^-?\d+(\.\d+)?$/.test(v) ? +u - +v : String(u).localeCompare(String(v)); if (c) return s_.order === 'desc' ? -c : c; } return 0; };
+    const evs = data_rows(wh.part).filter((r) => (!wh.kind || r.kind === wh.kind) && !not.includes(r.id)).sort(cmp);
+    const l0 = snap(cl + SYS.b + d.h * K_PRINT + 22), pitch = U(3), per = Math.ceil(evs.length / 2);
+    if (evs.length !== 6) ctx.faults.push(`page ${n}: ${P.chart} lists ${evs.length} events; the page sets six, three to a column (B24)`);
+    h += `<ol class="rp-tlist" role="list" data-part="timeline-list">` + evs.map((r, i) => {
+      const m = String(r[enc.date || 'date']).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) ctx.faults.push(`page ${n}: the list's row ${i + 1} (${r.id}) holds no date the page can print`);
+      const date = m ? `${MONTHS[+m[2] - 1]} ${+m[3]}, ${m[1]}.` : '';
+      const cx = x + (i < per ? 0 : 172), bl = l0 + (i % per) * pitch, ll = LN(`timeline.${i}`, 2);
+      if (ll > 3 && CTX.pass > 1) ctx.faults.push(`page ${n}: the list's row ${i + 1} sets in ${ll} lines, over 3 (B24)`);
+      list_end = Math.max(list_end, bl + (ll - 1) * 13.75);
+      return `<li>` + T('railhead', cx, bl, 12, String(i + 1), { tag: 'span', cls: 'rp-tab' })
+        + T('caption', cx + 14, bl, 146, `<b class="rp-tdate">${tx(date)}</b> ${tx(r[enc.label || 'short'])}`, { tag: 'span', k: `timeline.${i}` }) + `</li>`;
+    }).join('') + `</ol>`;
+  }
+  // the notes on the first unit 33 pt or more under the drawing's foot (561 on S110 as built), the source line 49.5 pt under;
+  // under a list, on the first unit 33 pt or more under the list's lowest line
+  const nb = list_end ? snap(list_end + 33) : Math.max(U(34), d ? snap(cl + SYS.b + d.h * K_PRINT + 33) : U(34));
   if (nb > U(35) && CTX.pass > 1) ctx.faults.push(`page ${n}: the timeline ends at ${r3(cl + SYS.b + (d ? d.h * K_PRINT : 0))} pt, so the notes start on ${nb}, under the specs' 561 and crowding the foot`);
   h += T('caption', x, nb, MAIN_W, tx(wd(n, 'notes')), { k: 'notes', attrs: 'data-part="notes"' });
   h += T('caption', x, nb + U(3), MAIN_W, tx(wd(n, 'source_line')), { cls: 'rp-source', attrs: 'data-part="source"' });
@@ -1064,7 +1110,9 @@ TEMPLATES.ask = async (n, P, ctx) => {
     // by it, so the reading PDF tags it a Figure with that /Alt and the words block prints it once
     + `<div class="rp-grp" role="img" aria-label="${esc(full)}" data-part="date-block">`
     + (day ? T('figxxl', ix - SB * 198, U(27), rx - ix, tx(day), { cls: 'rp-fig', attrs: 'aria-hidden="true" data-part="day"' }) : '')
-    + T('headline', rx, U(19), x + LIVE_W - 12 - rx, lines_html(M.date_lines || [full]), { tag: 'p', cls: 'rp-tab', attrs: 'data-part="date"' }) + `</div>`
+    // B24 (Apply 3; FE8-19, Spec 5): the date lines at -0.032 em, so "November 2026" ends 12.4 pt inside the keyline's
+    // outer edge, the mirror of the step's text at the left. A date set as a figure, so it keeps out of any word spacing
+    + T('headline', rx, U(19), x + LIVE_W - 12 - rx, lines_html(M.date_lines || [full]), { tag: 'p', cls: 'rp-tab', style: 'letter-spacing:-0.032em', attrs: 'data-part="date"' }) + `</div>`
     + T('intro', rx, U(25), x + LIVE_W - 12 - rx, tx(M.place || wd(n, 'meeting.place')), { k: 'place', attrs: 'data-part="place"' })
     + T('h3', ix, U(29), iw, tx(M.step || wd(n, 'meeting.step')), { tag: 'p', k: 'step', attrs: 'data-part="step"' })
     + `</div>`;
@@ -1072,9 +1120,13 @@ TEMPLATES.ask = async (n, P, ctx) => {
   const bring = opt(n, 'bring') || {}, how = opt(n, 'comment') || opt(n, 'how') || {};
   h += `<div class="rp-grp" data-part="parts">`
     + T('h4', x, U(34), SPAN(6), tx(bring.head || wd(n, 'bring.head')), { tag: 'h3' })
-    + `<ul class="rp-t rp-body rp-list" data-bl="${U(35)}" style="left:${x}pt;top:${top_px('body', U(35))}px;width:${SPAN(6)}pt">${(bring.items || []).map((it) => `<li>${tx(it)}</li>`).join('')}</ul>`
+    + `<ul class="rp-t rp-body rp-list" data-k="bring" data-bl="${U(35)}" style="left:${x}pt;top:${top_px('body', U(35))}px;width:${SPAN(6)}pt">${(bring.items || []).map((it) => `<li>${tx(it)}</li>`).join('')}</ul>`
     + T('h4', CX(n, 7), U(34), SPAN(6), tx(how.head || wd(n, 'comment.head')), { tag: 'h3' })
     + T('body', CX(n, 7), U(35), SPAN(6), tx(how.text || wd(n, 'comment.text')), { k: 'how' }) + `</div>`;
+  // B25 (Apply 3; Spec 8): each of the two parts holds eight lines, the last on 693; a ninth stands in the foot zone
+  if (CTX.pass > 1) for (const [k, what] of [['bring', 'the list under the card'], ['how', 'the text beside it']]) {
+    if (LN(k, 1) > 8) ctx.faults.push(`page ${n}: ${what} sets in ${LN(k, 1)} lines, over 8 (its ninth falls in the foot zone)`);
+  }
   return h + foot(n);
 };
 
@@ -1111,13 +1163,20 @@ TEMPLATES['follow-through'] = async (n, P, ctx) => {
     + T('figxl', mx - SB * 99, U(27), SPAN(3) + SB * 99, tx(day), { cls: 'rp-fig', k: 'report_day', attrs: 'aria-hidden="true" data-part="day"' })
     + T('headline', ink_r + 24, U(27), mx + MAIN_W - (ink_r + 24), tx(month), { tag: 'p', cls: 'rp-tab', style: 'white-space:nowrap', attrs: 'aria-hidden="true" data-part="month"' }) + `</div>`
     + T('body', mx, U(29), MAIN_W, tx(rt), { k: 'report_text' }) + `</div>`;
-  if (LN('report_text', 2) > 2 && CTX.pass > 1) ctx.faults.push(`page ${n}: report_text sets in ${LN('report_text', 2)} lines, over 2 (the check head sits on 528)`);
+  // B25 (Apply 3; Spec 8): the text may take four lines; the check head hangs from it, two units under its last line and
+  // never over 528; each check starts two units under the last line of the one above (the fixed pitch of three units goes);
+  // no check's last line falls under 693
+  const rl = LN('report_text', 2);
+  if (rl > 4 && CTX.pass > 1) ctx.faults.push(`page ${n}: report_text sets in ${rl} lines, over 4`);
+  const chk = Math.max(U(32), U(29) + (rl - 1) * SYS.b + U(2));
   const items = opt(n, 'checks') || [];
   if (items.length < 2 || items.length > 3) ctx.faults.push(`page ${n}: the checks hold ${items.length} items; the template draws 2 or 3`);
-  h += `<div class="rp-grp" data-part="checklist">` + T('h4', mx, U(32), MAIN_W, tx(wd(n, 'check_head')), { tag: 'h3' })
+  let cbl = chk + U(2);
+  h += `<div class="rp-grp" data-part="checklist">` + T('h4', mx, chk, MAIN_W, tx(wd(n, 'check_head')), { tag: 'h3' })
     + `<ul class="rp-checks">` + items.slice(0, 3).map((it, i) => {
-      const bl = U(34 + 3 * i);
-      if (LN(`checks.${i}`, 1) > 2 && CTX.pass > 1) ctx.faults.push(`page ${n}: check ${i + 1} sets in ${LN(`checks.${i}`, 1)} lines, over 2`);
+      const bl = cbl, il = LN(`checks.${i}`, 1), last = bl + (il - 1) * SYS.b;
+      cbl = last + U(2);
+      if (last > U(42) + 0.01 && CTX.pass > 1) ctx.faults.push(`page ${n}: check ${i + 1} ends on ${r3(last)} pt, under 693`);
       return `<li>` + `<i class="rp-box" aria-hidden="true" style="left:${mx}pt;top:${r3(bl - 9)}pt"></i>` + T('body', mx + 21, bl, MAIN_W - 21, tx(it), { tag: 'span', k: `checks.${i}` }) + `</li>`;
     }).join('') + `</ul></div>`;
   h += rail(n, ctx, U(16), U(16));
@@ -1186,6 +1245,31 @@ TEMPLATES['notes-colophon'] = TEMPLATES.about = async (n, P, ctx) => {
   if (cl > 3 && CTX.pass > 1) ctx.faults.push(`page ${n}: the citation sets in ${cl} lines, over 3`);
   h += `<div class="rp-grp" data-part="made">` + T('h4', x, U(11), MAIN_W, tx(wd(n, 'made_head')), { tag: 'h3' }) + T('body', x, U(12), MAIN_W, tx(wd(n, 'made_text')), { k: 'made_text' }) + `</div>`;
   h += `<div class="rp-grp" data-part="cite">` + T('h4', x, ch, MAIN_W, tx(wd(n, 'cite_head')), { tag: 'h3' }) + T('body', x, ch + SYS.b, MAIN_W, tx(wd(n, 'citation')), { k: 'citation' }) + `</div>`;
+  // B24 (Apply 3; FE8-08, DR-489, the design director's Spec 4, the accessibility lead's R7): two more blocks hang from the
+  // citation on the upper mass's 33 pt spaces, each drawn only where the page's words hold it. The first is a labeled slot
+  // that makes no commitment (correct_head, correct_slot.label, correct_slot.text): its head, then a box with a 0.75 pt
+  // dashed Charcoal edge from 13.75 pt under the head's baseline to 13.75 pt under the sentence's last, and inside it, 12 pt
+  // in, the label on the second unit and the sentence from the third, two lines at most. The box is drawing; the label and
+  // the sentence are read. The second is a head and its text, three lines at most (next_head, next_text)
+  let hung = ch + SYS.b + (cl - 1) * SYS.b, hung_what = 'the citation\u2019s last';
+  const c_head = opt(n, 'correct_head'), c_slot = opt(n, 'correct_slot');
+  if (c_head && c_slot) {
+    const sb = snap(hung + 33), sl = LN('correct_slot', 2), foot_ = sb + U(3) + (sl - 1) * SYS.b + 13.75;
+    if (CTX.pass > 1 && sl > 2) ctx.faults.push(`page ${n}: the slot's sentence sets in ${sl} lines, over 2`);
+    if (CTX.pass > 1 && LN('correct_label', 1) > 1) ctx.faults.push(`page ${n}: the slot's label sets in ${LN('correct_label', 1)} lines; it holds one`);
+    h += `<div class="rp-grp" data-part="correct">` + T('h4', x, sb, MAIN_W, tx(c_head), { tag: 'h3' })
+      + `<i class="rp-slot" aria-hidden="true" style="left:${x}pt;top:${r3(sb + 13.75)}pt;width:${MAIN_W}pt;height:${r3(foot_ - sb - 13.75)}pt"></i>`
+      + T('label', x + 12, sb + U(2), MAIN_W - 24, tx(c_slot.label || `⟦A44.${n}.correct_slot.label⟧`), { k: 'correct_label', attrs: 'data-part="slot-label"' })
+      + T('body', x + 12, sb + U(3), MAIN_W - 24, tx(c_slot.text || `⟦A44.${n}.correct_slot.text⟧`), { k: 'correct_slot' }) + `</div>`;
+    hung = foot_; hung_what = 'the slot\u2019s foot';
+  }
+  const n_head = opt(n, 'next_head'), n_text = opt(n, 'next_text');
+  if (n_head && n_text) {
+    const sb2 = snap(hung + 33), nl = LN('next_text', 2);
+    if (CTX.pass > 1 && nl > 3) ctx.faults.push(`page ${n}: next_text sets in ${nl} lines, over 3`);
+    h += `<div class="rp-grp" data-part="next">` + T('h4', x, sb2, MAIN_W, tx(n_head), { tag: 'h3' }) + T('body', x, sb2 + SYS.b, MAIN_W, tx(n_text), { k: 'next_text' }) + `</div>`;
+    hung = sb2 + SYS.b + (nl - 1) * SYS.b; hung_what = 'next_text\u2019s last line';
+  }
   const col = wd(n, 'colophon', 'list') || [];
   // CR-S16 (chat 15b): the strip is placed by the lockmark's ink, not its box: the display master's ink runs from 7.95 to 116.5
   // of its 123.5 viewBox (the red dot reaches furthest), so in the composition's 93.45 px box from 6.016 to 88.153
@@ -1193,7 +1277,7 @@ TEMPLATES['notes-colophon'] = TEMPLATES.about = async (n, P, ctx) => {
   const s0 = (552 - 48) / (739.1 + LK_I1 - 50.5), ink_top = U(42) - (LK_I1 - LK_I0) * s0;
   const cn = LN('colophon', col.length || 1), c_last = ink_top - 33, c_first = Math.floor((c_last - (cn - 1) * 13.75) / SYS.b + 1e-6) * SYS.b;
   if (cn > 7 && CTX.pass > 1) ctx.faults.push(`page ${n}: the colophon sets in ${cn} lines, over 7`);
-  if (c_first < ch + SYS.b + (cl - 1) * SYS.b + 33 && CTX.pass > 1) ctx.faults.push(`page ${n}: the colophon's first line (${r3(c_first)}) comes within 33 pt of the citation's last`);
+  if (c_first < hung + 33 && CTX.pass > 1) ctx.faults.push(`page ${n}: the colophon's first line (${r3(c_first)}) comes within 33 pt of ${hung_what} (${r3(hung)})`);
   h += T('caption', x, c_first, MAIN_W, col.map(tx).join('<br>'), { k: 'colophon', attrs: 'data-part="colophon"' });
   // L6: s pt a minimum px, from the ink's span (wordmark left 50.5, the lockmark's ink right 739.1 + 88.153) onto x 48 to 552,
   // the lockmark's ink foot on 693
@@ -1271,6 +1355,7 @@ ${style_css()}
 .rp-bcrop{color:var(--oa-color-text-primary-on-newsprint)}
 .rp-num{text-align:right}
 .rp-chartchip{white-space:nowrap}
+.rp-pacing{color:var(--oa-color-text-primary)}
 .rp-pacing .rp-pc-lt{fill:var(--oa-color-surface-newsprint);stroke:var(--oa-color-border-strong-on-newsprint);stroke-width:1}
 .rp-pacing .rp-pc-dk{fill:var(--oa-color-surface-charcoal)}
 .rp-pacing .rp-pc-pr{fill:var(--oa-color-surface-prussian)}
@@ -1290,13 +1375,16 @@ ${style_css()}
 .rp-system .rp-sys-safe{fill:none;stroke:var(--oa-color-border-strong-on-newsprint);stroke-width:2;stroke-dasharray:12 8}
 .rp-system .rp-sys-trim{fill:none;stroke:var(--oa-color-border-strong-on-newsprint);stroke-width:3}
 .rp-cards{transform-origin:0 0}
+.rp .rp-cards .oac-h-cards>.oac-h-item{border:0;border-top:1.432pt solid var(--oa-color-border-strong-on-newsprint);padding:14px 0 0}
 .rp-cardbox{position:absolute;display:block;box-sizing:border-box;border:0.75pt solid var(--oa-color-border-strong-on-newsprint)}
 .rp-band{position:absolute;display:block;background:var(--oa-color-action-ask-fill-on-newsprint)}
 .rp-tab{font-variant-numeric:tabular-nums}
 .rp-list{list-style:none;padding:0}
 .rp-list li{position:relative;padding-left:12pt}
 .rp-list li::before{content:"";position:absolute;left:0;top:7.5pt;width:4pt;height:0.75pt;background:currentColor}
-.rp-checks{list-style:none;margin:0;padding:0}
+.rp-checks,.rp-tlist{list-style:none;margin:0;padding:0}
+.rp-tdate{font-weight:600}
+.rp-slot{position:absolute;display:block;box-sizing:border-box;border:0.75pt dashed var(--oa-color-border-strong-on-newsprint)}
 .rp-box{position:absolute;display:block;box-sizing:border-box;width:9pt;height:9pt;border:0.75pt solid var(--oa-color-border-strong-on-newsprint)}
 .rp-hinge{color:var(--oa-color-identity-hinge-divider-on-newsprint)}
 .rp-srctbl{position:absolute;margin:0;border:0;border-collapse:separate;border-spacing:0;table-layout:fixed}
@@ -1643,6 +1731,14 @@ function words_block(base) {
       if (att) said.add(att);
       out.push(`<figure class="oa-spreads-quote"><blockquote><p>${text(el)}</p></blockquote>${att ? `<figcaption>${text(att)}</figcaption>` : ''}</figure>`);
     } else if (said.has(el)) continue;
+    // B24 (Apply 3): page 13's numbered list as one ordered list, each row's date and words once; the list's own numbers
+    // stand for the numbers the page types, so no row is numbered twice
+    else if (el.closest('.rp-tlist')) {
+      const ol = el.closest('.rp-tlist');
+      if (said.has(ol)) continue;
+      said.add(ol);
+      out.push(`<ol>${[...ol.querySelectorAll('li')].map((li) => `<li>${text(li.querySelector('[data-k]'))}</li>`).join('')}</ol>`);
+    }
     else if (el.querySelector('li')) out.push(`<ul>${[...el.querySelectorAll('li')].map((li) => `<li>${text(li)}</li>`).join('')}</ul>`);
     // RS-1 (chat 15b): a rail note opens its div where its head is, and a run-in note (page 9's, no head of its own) opens
     // its own, so every closing tag has its opening one

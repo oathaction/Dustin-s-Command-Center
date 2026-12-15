@@ -8,6 +8,8 @@ The locked identity stays in force. I write nothing under `work/build/assets/`. 
 
 - Started 21:04 UTC. Read the brief whole, the role file, the findings for C1 to C6, B35 and B30, the creative director's rulings, DR-466, DR-467 and DR-330, and the identity builder's notes.
 - 21:05 UTC: "Specs" first written, from the findings and the files on disk. Rows marked "to confirm" are confirmed or corrected as each candidate is drawn.
+- 21:13 UTC: the main session's message read. The accessibility lead's rulings R11 to R14 read. The C6 card carries a second, separate ask by name (a B under large-scale size takes the headline's ink on every ground).
+- 21:27 UTC: every candidate drawn by script and measured: C4 (13 files), C1 (6), C2 (12), C5 (2), C3 (14), B35 (8 fits in two editions, 2 small fits, Search). 66 files in `work/boards/apply-3/candidate-masters/`, measures in its `measures/` folder. Next: the proofs at actual sizes, then the real places, the landing list and the board.
 
 ## Specs
 

@@ -272,6 +272,10 @@
    "R-41|R-44": {
     "likeness": 0.8913,
     "percentile": 97.9
+   },
+   "CL-019|CL-068": {
+    "likeness": 0.9233,
+    "percentile": 99.5
    }
   },
   "distribution": {
@@ -291,7 +295,21 @@
     "likeness": 0.8672
    }
   },
-  "method": "icon_likeness_check.js's own functions (inkMaps, corr), loaded without its command line: ink maps at 24 px on Newsprint, Gaussian blur sigma 1.2 px, Pearson correlation best over shifts up to 1 px, percentile among the 7750 pairs of the 125 drawings in use"
+  "method": "icon_likeness_check.js's own functions (inkMaps, corr), loaded without its command line: ink maps at 24 px on Newsprint, Gaussian blur sigma 1.2 px, Pearson correlation best over shifts up to 1 px, percentile among the 7750 pairs of the 125 drawings in use",
+  "added": {
+   "pairs": [
+    "CL-019|CL-068"
+   ],
+   "renderer": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.88 Safari/537.36",
+   "distribution": {
+    "pairs": 7750,
+    "p50": 0.7113,
+    "p95": 0.8672,
+    "p99": 0.9091,
+    "max": 0.9644
+   },
+   "note": "measured in Apply 3, December 15, 2026, when Explain and Education joined Rule 10.9 (FE2-22); percentiles against that run's own distribution"
+  }
  },
  "figures": {
   "construction line px": {
