@@ -10694,3 +10694,209 @@ The board went to Dustin at 00:44 UTC on December 16 (D5-593), with one card cha
 | DR-502 | By name, T5: Rule 04.3's Master row reads "On a 1x screen, the 16 px master for capitals 16 to 23 px tall, the 24 px master from 24 to 47 px and the display master from 48 px; on every other screen and in print, the master Rule 04.1 sets", and Rule 04.6's Size row gains "The end mark keeps these drawings on every screen, apart from Rule 04.1's choice of master by screen" | Dustin, December 16: "Yes I accept all, as recommended.", in reply to the identity board's reply line (D5-597) |
 | DR-503 | By name, T9: the poster's photograph form on the guide, Rule 25.7's correct plate, takes a frame of 1,536 by 384 pt, 4:1, where the approved plate drew 8:3. It is built (D5-594) and stays | Dustin, December 16: "Yes I accept all, as recommended.", in reply to the identity board's reply line (D5-597) |
 | DR-504 | The landing of the masters, B26 and the close go to a new chat, Apply 3b, from handoff V51 | Dustin, December 16: "Please give me the handoff prompt for the next chat." |
+
+### Owners
+
+Each owner's routine calls, in its own words and in the order its notes give them, from the section "Routine calls" of its notes in `work/handoffs/apply-3/`, numbered by the clerk from D5-599 on December 16. The blank lines that part an owner's turns are not kept. No cell held a `|`, so no word was changed.
+
+The research lead, from `work/handoffs/apply-3/20261215_Apply-3-Research-Notes.md`, "Routine calls":
+
+| # | Decision | Reason |
+|---|---|---|
+| D5-599 | The research lead: F1 | The voice says the docket letter by letter, the year as a year and the last group figure by figure, with no "dash": the kit's count already reads it so, and "dash" would pass DR-487's 183 words |
+| D5-600 | The research lead: F2, FE3-23 | The fiscal year definition follows the brief's own record, January to December 2026, over the finding's July to June |
+| D5-601 | The research lead: F2, FE3-14 | "such as a library" leaves page 3, since FE4-09's service counter governs under B25 |
+| D5-602 | The research lead: F4, FE8-17 | Rule 25.4 prints the Postal Service's clearance and no sheet measure, since no published standard places the address on the sheet |
+| D5-603 | The research lead: F5 | Each press row's figure prints as the studio's own, under the printer's specification, since no printer's page states it |
+
+The accessibility lead, from `work/handoffs/apply-3/20261215_Apply-3-Accessibility-Notes.md`, "Routine calls":
+
+| # | Decision | Reason |
+|---|---|---|
+| D5-604 | The accessibility lead: R2: the docket's leading zero is said as "zero", and the hyphens are said only if the record's search needs them | A listener can hear "oh" as the letter O; RL's F1 decides whether the search needs the hyphens |
+| D5-605 | The accessibility lead: R13: ampersand B in a hinge headline is text under 1.4.3, not a logotype | It stands for a word of the headline |
+| D5-606 | The accessibility lead: R11: the wordmark's drawings keep one name each, with one displayed at a time | Today's proved form; a single name on a drawing that may be hidden would lose the name |
+
+The design director, from `work/handoffs/apply-3/20261215_Apply-3-Design-Notes.md`, "Routine calls":
+
+| # | Decision | Reason |
+|---|---|---|
+| D5-607 | The design director: Page 10's title sits on unit 7 and its guide on unit 8, with the drawing from unit 9 and S100's row gap at 6 kit px, where the sketch set 107.25, 123.75, 132 and a gap of 13 | The sketch's head read close by its builder's own note; a whole unit of air above the title and under the guide, every baseline on the grid, and the title level with page 11's headline |
+| D5-608 | The design director: Page 19's first block is a dashed box with a label and one sentence | DR-489 makes it a slot, and the About page draws a slot so (`.ws-slot`); the box is its print twin at the brief's keyline weight |
+| D5-609 | The design director: Page 12's wrapped label is not moved | Both chips' boxes start on x 60.0 pt on today's proof; boxes align by their edges |
+| D5-610 | The design director: Page 12's lists keep today's measure by a right padding of 34 kit px | With none, "held" stood alone on a line |
+| D5-611 | The design director: Page 16's date lines take −0.032 em of tracking | The scale holds no size between 32 and 20 pt, so the finding's other way is closed |
+| D5-612 | The design director: The cover's contents list stands on units 25, 27 and 29 | Dustin asked for more air than the sketch's 30 pt; this gives 63 pt under a three-line paragraph and keeps the list clear of B's bowl |
+| D5-613 | The design director: Page 17's checks hang 33 pt under each other in place of a fixed pitch | A four-line text needs the room, and equal spaces between the checks read better at any length |
+| D5-614 | The design director: The poster's access line stands on 1920 and 1968, one unit under the sketch's | At 1872 its capitals stood 19 pt under the room, closer than the place's own lines; now it has 67 pt above and below |
+| D5-615 | The design director: The poster's access line carries no line-check key | The check reads its glued label as a one-word last line; a line-set entry checks it, as the date's and the place's |
+| D5-616 | The design director: The poster's photograph form sets its headline one unit lower, its deck across twelve columns and its frame at 1,536 by 408 pt | The first label's second line, the longer deck and the access line need height the form does not have at 8:3 |
+| D5-617 | The design director: The explainer's deck stays two lines and may widen to twelve columns | The front has no free unit under the deck |
+| D5-618 | The design director: The back's record note is not seated as a paragraph | Built with it, the balanced block ran 29 lines and the kit stopped it; a column holds 13 |
+| D5-619 | The design director: The slides gain one style, Figure at 288 px, for the section's numeral and the ask's day | The slide scale's largest is 120 px, and a day "set large" needs more; 288 is twelve baseline units |
+| D5-620 | The design director: The ask slide's step sets in the Title style on three lines | It is the slide's title, and with its label chip it is 3,141 px long on a 1,584 px measure |
+| D5-621 | The design director: The apostrophe's span takes −0.10 em and a left margin of −0.02 em, and only between two letters | Tuned at 128 px; the span cut the font's kerning after a period on page 6 |
+| D5-622 | The design director: The watermark plates draw B at 240 px, sunk through the page's foot | A B that keeps its beak inside needs 84 of its 93 units of width in a 182 px margin |
+| D5-623 | The design director: `s-04-8-failure` is not re-placed | Its B already holds its beak inside; its one fault stays the one its caption names |
+| D5-624 | The design director: B26's word space leaves out dates set as figures | DR-425 holds the poster's date at its own spacing; page 16's date block then keeps Spec 5's measure |
+
+The identity designer, from `work/handoffs/apply-3/20261215_Apply-3-Identity-Notes.md`, "Routine calls":
+
+| # | Decision | Reason |
+|---|---|---|
+| D5-625 | The identity designer: Each candidate that replaces a master lands under a new dated name, and today's file stays as the record | DR-181's form; the brief gives stage 2 "the masters' new file names" |
+| D5-626 | The identity designer: A candidate that carries two decisions is drawn with both, and each script takes `--without-c4` or `--without-c1` | L3's print lockup, the hinge diagram and the lockup files each hold more than one change |
+| D5-627 | The identity designer: C4 lands in the nine masters in use and their eight twins; records and the condensed proposals keep the old edge | A record is the drawing as it was approved; the finding names the masters that carry "the same path" |
+| D5-628 | The identity designer: C4's change is made in each file's own text at the two curves alone | So no other character of a path moves, and a diff shows one run |
+| D5-629 | The identity designer: The smooth lockmarks draw each node and the lever as one outline of two arcs, in the 24 px and 48 px masters' form | Chapter 17's reader of the lockmark reads that form, and the brief asks for "the outline forms the kit reads" |
+| D5-630 | The identity designer: In L6 and in L3's print lockup the smooth lockmark keeps today's box | The box is the lockup's own proportion; the ink grows inside it, as it does in the masthead's pixel lockup |
+| D5-631 | The identity designer: Both A's of each small wordmark are one symmetric drawing with feet and apex on whole pixels | The finding asks for one drawing to a repeated letter and whole-pixel edges; today's two A's lean in different directions by a quarter pixel |
+| D5-632 | The identity designer: The 16 px A's counter is 3 px wide at its foot with its top at y 4.5, and the 24 px A's keeps today's size, both centered | A counter on the letter's axis needs two clear columns to read at 1x |
+| D5-633 | The identity designer: In the 24 px wordmark the bars stand at 40 to 59 and 150 to 169, I at 171 to 176 and N at 203 to 221, as the first sketch had them, and the first A at 21 | Tried one pixel either way by eye; these keep T to H and T to I at 2 px and the channel from A to T as today |
+| D5-634 | The identity designer: N's diagonal keeps today's weight across, 3.09 px and 5.17 px, and is symmetric about the letter's center | The stems moved; the diagonal's color should not |
+| D5-635 | The identity designer: C keeps today's curves and place in both small masters | The finding names O, T and H; moving C off x 88 or 128 would blur its left edge |
+| D5-636 | The identity designer: S1's small masters and L3's masthead master are cut again from the new wordmarks by today's own offsets | Line two moves left by 73 px and 106 px and down by 17 px and 26 px, as today's files do |
+| D5-637 | The identity designer: The lockup files hold the tagline as outlines in the file's own units, and the lockmark as a nested drawing | The tagline is the finding's "as outlines"; L3's print master already nests the lockmark |
+| D5-638 | The identity designer: The hairline in L4 and L7 reads a new hook, `--hair`, Stone by default | The hairline's token is Stone on Charcoal, where `--line` is Newsprint |
+| D5-639 | The identity designer: L6's file is one ink, `currentColor`, and draws no ground | L6 stands on Prussian in White alone, and a file with no ground follows forced colors |
+| D5-640 | The identity designer: L7's word is kerned by the font's own pair values, read from its GPOS table | The plate sets live type; the outlined words match the live words within 0.02 units |
+| D5-641 | The identity designer: IMPROVE is outlined from the guide's variable Inter at weight 600, joined with skia-pathops | The static file the first generator read is not here; the method redraws the master's two labels within 0.01 units |
+| D5-642 | The identity designer: The four 48 px fits are drawn from primitives set on whole pixels, sampled at 64 points to the pixel and cut at half coverage, with single pixels set by eye and listed in the script | A script a later chat can rerun, and each patch has its reason beside it |
+| D5-643 | The identity designer: Act's knuckles stand 3 px apart and its finger's edges 4 px | Whole-pixel gaps; the hand is 1 px narrower at the right and Act's ink is 23 by 31 px, where today's is 24 by 32 |
+| D5-644 | The identity designer: Each fit is written in the 16 and 24 px fits' own file form, ink `#121212`, with the master's accent parts in `data-part="accent"` | `Sprites.symbol` reads that form and turns the ink to `currentColor` |
+| D5-645 | The identity designer: Each block of a proof sheet is cut from one unscrolled picture of its page | A scrolled element capture drew one file differently at two places |
+| D5-646 | The identity designer: C4's count of changed pixels comes from pages that hold one drawing at one place | The same file drawn at two places on one page differed in about 1,000 pixels; drawn twice at one place it differed in 0 |
+| D5-647 | The identity designer: A 2x capture stands on the board at half its pixels, and a hard-pixel picture at its own | True size on a dense screen; the check counts a picture drawn larger than its size |
+| D5-648 | The identity designer: Today's plates on the board are drawn by the identity generator as it stood at the starting commit, in a scratch copy with today's masters | Ten of the thirteen specimens are byte for byte the tree's; `s-03-opener` and `s-12-watermark-correct` differ because stage 1 has since moved them, and `s-04-1-correct` by a re-encoded picture (D4-222) |
+| D5-649 | The identity designer: The phone masthead's proposed pictures swap the drawings in the built page | The phone masthead's markup is chapter 18's code set, which no build of mine regenerates |
+| D5-650 | The identity designer: The board asks T1 in the editor's words, "Who wrote the contract?" | The editor owns the words; the difference from the main session's line is under Requests |
+| D5-651 | The identity designer: The brief's "page 20 strip" is shown from page 19 | The built brief draws L6 on page 19; page 20 is the back cover |
+| D5-652 | The identity designer: The Search candidate's comment is written again as a proposal, and the landing tool keeps a full stop after a description's last sentence | The creative director's M9: the one candidate of 58 that still said "final" and "unchanged" |
+| D5-653 | The identity designer: Every picture on the board stands in a box that scrolls sideways, and none is scaled; the caption's sentence shows where a box scrolls | M3 and M4: a hard-pixel or 1x picture scaled to its column draws equal stems unequal |
+| D5-654 | The identity designer: B30's pictures are cut one to a size, each drawing in the same box, at 16, 20 and 24 px tall | M3 and S10; 20 px is where the 24 px master's range starts, so option a's second half is shown at its own edge |
+| D5-655 | The identity designer: The avatar tile stands at its own 1,080 px, one over the other | It is a 1x picture; the first turn reduced it to half |
+| D5-656 | The identity designer: The email's proposed masthead picture is drawn on a proof sheet in the picture's own 282 by 48 px box, at twice size | The kit's renderer changes in stage 2; the sheet draws what it will draw |
+| D5-657 | The identity designer: The board's masthead places today's 24 px wordmark master inline | S1: the board showed the locked wordmark under a typed name with a sans ampersand |
+| D5-658 | The identity designer: C2's card drops the email's masthead view, and C1's gains it | By the ruling of 23:11 UTC the email's picture holds no pixel wordmark |
+| D5-659 | The identity designer: C6's yes line says no kit card changes | Each card that sets a hinge headline sets it at 80 px or 110 px in the title style, read in the four renderers |
+
+The editor, from `work/handoffs/apply-3/20261215_Apply-3-Editor-Notes.md`, "Routine calls":
+
+| # | Decision | Reason |
+|---|---|---|
+| D5-660 | The editor: The docket cue is one cue of two lines in both cuts, 59.5 (59.6 upright) to 65.5, and the tagline keeps its 3.5 seconds | The number stays on screen for the whole time the voice spells it; 16 spoken words need 4.8 seconds and the cue runs 5.9 or more |
+| D5-661 | The editor: Rule 23.12's “Spoken” row says how to say a docket number | A producer needs the form: letters by name, the year as a year, the other figures one at a time |
+| D5-662 | The editor: Rule 04.8's title reads “Crop a large B through the bottom edge at the right, and keep its beak inside.” | The creative director's verdict: the crop runs through the bottom edge, and the old title said corner |
+| D5-663 | The editor: Rules 03.4 and 04.1's sentence gives the threshold, 1.5 device pixels to the CSS pixel, and Rule 03.4's says “the wordmark’s” masters | A builder needs the figure the media query holds, and the lockmark's masters follow Rule 08.1 |
+| D5-664 | The editor: Chapter 03's two new sentences close the introduction's first paragraph | Both terms are defined in the sentences before them (H02) |
+| D5-665 | The editor: Rule 10.9's new rows are named “Explain and Education” and “A list at 24 px” | The rule's other rows are named for what they limit |
+| D5-666 | The editor: The cover's paragraph is my trim of December 9, 136 characters | It sets three lines with no widow; FE4-09's own sets four and stops the kit |
+| D5-667 | The editor: Page 3's headline is typed on three lines | Its second half is 534 pt wide at 32 pt on a 418 pt measure |
+| D5-668 | The editor: Two no-break spaces hold page 14's last line, and two hold the slot's on page 19 | Each would end on a widow, where the kit's line check stops |
+| D5-669 | The editor: Page 19's slot keeps the About page's label and sentence, word for word | One voice for one kind of slot (DR-479, DR-489) |
+| D5-670 | The editor: The citation sets no comma after the title's question mark | A title that ends in its own mark takes no second one |
+| D5-671 | The editor: `timeline.list` is not in my module | Engineer P reads the list from the data file's `short`, so the words keep one home for the build |
+| D5-672 | The editor: Block 03 gives up the word “primary” in “primary ballot” | The smallest cut that sets eight lines; block 01 already says “one party’s ballot” |
+| D5-673 | The editor: The explainer's back says what is real and what is invented in two sentences | The creative director moved FE12-02's second sentence to the back; alone it would not say which items are invented |
+| D5-674 | The editor: The letter's inside address is three lines | The rule allows four; the chair, the committee and the State House are enough to show the place |
+| D5-675 | The editor: Rule 25.3 gains the rows “Tracker” and “Notes on the back”, and one sentence in “Labels” | B28's two measures and B11's first label, each where a producer of an explainer looks |
+| D5-676 | The editor: Rule 25.7's rule sentence and its “Headline” row say 272 pt, read from about 23 ft | The build's own arithmetic: a 2.75 in capital reads from 23.0 ft by the table it uses, where 288 pt gave 24.3 |
+| D5-677 | The editor: Rule 24.7's “Foot” row, Rule 24.13's “Fold” row and Rule 25.9's “Ink” row call each figure ours and send the reader to the printer | The main session's ruling of 21:14 UTC on the research lead's F5 |
+
+Engineer P, from `work/handoffs/apply-3/20261215_Apply-3-Engineer-P-Notes.md`, "Routine calls":
+
+| # | Decision | Reason |
+|---|---|---|
+| D5-678 | Engineer P: The letter's second sheet is one new export, its proof PNG, and the letter's reading and press PDFs stay the first sheet alone | Spec 13 leaves it to me. The sample letter closes and is signed on its first sheet, and the second sheet belongs to a longer letter, so one PDF holding both would read as a letter that closes twice. The accessibility lead's R8.3 tags for the second sheet then have no PDF to stand in; its alt carries the sheet on the guide's page |
+| D5-679 | Engineer P: FE8-14: the span's rule and value are the design director's Spec 15 from 21:50 UTC: only between two letters, −0.10 em after the mark and −0.02 em before it | Page 6's "T.’s" returns to today's pixels and leaves the moved exports; this replaces my earlier call on the value and the styles' reach stays every Inter Tight style |
+| D5-680 | Engineer P: Page 13's list is `<ol role="list">` with each number typed once in a span, the accessibility lead's second form in R6 | The page places the number and the words by baseline, and a browser's own marker cannot be placed that way; the reading PDF then gives each item an /LBody that holds its number and its words, and no /Lbl |
+| D5-681 | Engineer P: In the reader's words, page 13's list is an ordered list numbered by the browser, with no typed number | R6: each item shows its number once. The reader's style sheet holds no rule for `ol`, so it draws with the browser's own indent (Requests 4) |
+| D5-682 | Engineer P: The cover's and the poster's first label stand in one paragraph with the kicker and its meaning, and that paragraph follows the title (on the poster, the headline and the deck) in the markup | R5.1 asks for one paragraph and R5.2 for the label straight after the title; the drawing keeps the kicker, the box and the meaning on one run of two lines over the title, so the whole run moves in the reading order and the kicker is read after the title |
+| D5-683 | Engineer P: The poster's kicker block is held to two lines by its last baseline (288) and not by a line set | The line set groups letters by their tops, and the 30 pt meaning beside the 48 pt kicker reads as a third line |
+| D5-684 | Engineer P: Page 16's list takes `data-k="bring"` so the build can count its lines for Spec 8's check | The build counts lines for keyed blocks alone; a list is never rag-tested |
+| D5-685 | Engineer P: Page 17 loses the fault "check N sets in over 2 lines" and gains Spec 8's "no check ends under 693" | The fixed pitch that made two lines the limit is gone |
+| D5-686 | Engineer P: Page 10's drawing stands from 140.25 (Spec 1's fallback) and the tracker is drawn at 656 kit px | The data lead's Ruling 4 and its 21:30 UTC line: S100's row gap is 10, and at 657 "First chamber" sets on one line |
+| D5-687 | Engineer P: The ask slide's band sits inside the card's 2 px keyline, from 218 to 242, where Spec 12 says 216 to 240 | Spec 12 calls it the poster's card at the slide's scale, and the poster draws its band inside the keyline; the band's box in the `.pptx` is the same |
+| D5-688 | Engineer P: The slides' pictures are numbered by the deck's order, and the two approved pictures are renamed with their date kept (the main session's ruling, 21:58 UTC); a new slide's date comes from `new_exports` in A47's content file | My first form numbered the new pictures 4 and 5; the ruling replaced it before any file was written |
+| D5-689 | Engineer P: A check on a print piece may name its view (`view`) | The poster's two forms hold the deck and the access line to different lines and places, and the piece's checks ran on every view |
+| D5-690 | Engineer P: A2-EW-4: the bleed rectangle takes its hatch by its own `style`, and the rule `.rp-system .rp-sys-bleed{fill:url(#rp-sys-hatch)}` leaves the shared style | The guide's build renames every id in a specimen and the references in that specimen's markup; a rule in `plates/report-page.css` kept the bare id. The kit's other hatches already carry the reference on the element (`kit-frame.mjs`, `video-frame.mjs`) |
+| D5-691 | Engineer P: A2-EA-6: the space is written in the words builder alone (`words_block`), after an act's numeral | The page draws the numeral off its name by a margin, and the reading PDF already reads "01 The question" by position; a space in the page's markup would move the cover's pixels for no reader |
+| D5-692 | Engineer P: AL2-2: `fill:currentColor` on `.rp-pc-n` and `.rp-pc-cur`, the register's own fix | AL's ruling had not landed at 21:08 UTC; I read it when it does. On the light stage the computed fill is the ink token's value, so no pixel moves |
+| D5-693 | Engineer P: FE8-14: the kerning span goes on every style set in Inter Tight (title, cover, headline, the feature headline, H3, H4, the figures), at the finding's −0.08 em, until the design director's value lands | The finding names "display styles" and pages 9 and 11; page 11's apostrophe stands in an H4 at 14 pt, so a rule by size would miss a page the finding names. It also moves page 6's chart title ("Maria T.’s household", H3), which the finding does not list: see Moved exports |
+| D5-694 | Engineer P: FE8-14: in the report's page facts the mark and the letters after it join the run before them | The span cut each word's text in three, so a line's box became three boxes and the strip's thumbnails drew three bars for one line (140 bytes and a hairline gap). Joined, every run and every count in the build's log equals the start's |
+| D5-695 | Engineer P: FE12-18: the explainer's three blocks take a new option, `whole`, and no soft hyphen; the editor's hyphenation list is untouched | The finding asks for the ragged edge in those three blocks alone; the standfirst, the back and the other pieces keep the editor's breaks |
+| D5-696 | Engineer P: FE8-15: the piece asks the chart kit for the tracker at six pitches' width, 516 pt (656.727 kit px), where it asked for 641 kit px; `step-tracker.js` is untouched | The form draws a sixth of its width a step, so the pitch is set from the piece, as the brief hoped. The drawing's box ends at 570 pt; its last step's words end inside the live width |
+| D5-697 | Engineer P: A slip to record: at 21:15 UTC my loop built A46 while the gate read "WAIT: 2 browsers open" | The loop printed the gate's words and did not stop on them. It ran with 0 faults. Every later build waits on the gate's "OK" by script (`S/a3/EP/gate.sh`) |
+| D5-698 | Engineer P: S1, M3 and S3: two paragraphs that share a line are drawn as two inline paragraphs inside one placed block, each with `role="paragraph"` | Chromium tags an inline `p` as a `/P` only with the role (measured on a scratch page: without it the words join their parent); an inline `h3` is tagged without one |
+| D5-699 | Engineer P: S4 and M3: the space after a typed number, and at each line break of the inside address, is a real space in a zero-width inline box (`.rp-z`, `.pp-z`, `white-space:pre`) | The tags then read "1 Evidence line" and "Chair Whitcomb The committee hearing ..." with no change to `pdf_tags.py`'s line rule, which would reach every reading PDF |
+| D5-700 | Engineer P: M1: the label's own-case word goes to the reading file for the whole piece, so every "Illustrative" box on the explainer and the poster reads in its own case, not the first label alone | `pdf_tags.py --actual` matches a run by its letters; the letterhead's boxes stay in capitals, which the check did not name (register row A3-EP-13) |
+| D5-701 | Engineer P: M2: where two own-case entries share their letters, `heading_actual()` takes the one that equals the element's text once no-break spaces are spaces, and writes no `/ActualText` where the text already equals it | The accessibility lead's exact fix |
+| D5-702 | Engineer P: L5: the build counts the ask slide's step lines in the browser and redraws the card for two lines when it finds two; an `exact` check then holds the drawn count | The editor's words decide the count, and Spec 12's places stand again if the step grows to three lines |
+| D5-703 | Engineer P: L9: the glued colon is its own span, and in the page's facts its run joins the meaning after it | Without the join the reader's strip drew a 0.2-unit sliver for the colon on page 1; with it the cover's bar is the one stage 1 drew |
+| D5-704 | Engineer P: S3: page 19's label is drawn from the editor's `next_label`, and the build faults if the head with its label takes a second line | The editor's contract (fifth turn); the page's own head label stays where it was |
+| D5-705 | Engineer P: L7, L8: the two plates' rows wrap by a scoped style in `phase4_ch25_build.py` (`st1`: one view to a row, 24 px apart; `st2`: two to a row, 16 px apart) | The design director's measures; no second switch and no new word was needed |
+
+Engineer I, from `work/handoffs/apply-3/20261215_Apply-3-Engineer-I-Notes.md`, "Routine calls":
+
+| # | Decision | Reason |
+|---|---|---|
+| D5-706 | Engineer I: The reset takes the accessibility lead's form, `.code-stage :where(*)::before`, at weight (0,1,1) | R3 rules it; a set's own `box-sizing` still wins, since each plate's style comes later in the page |
+| D5-707 | Engineer I: The reset's "after" page is the starting build with the one rule exchanged, and my own strict build is checked by text to hold the same rule | Other owners' changes to a code set since the start would otherwise enter a proof of one selector |
+| D5-708 | Engineer I: Rule 10.9's why takes the editor's second form, with the pair's sentence last in the paragraph | The studio's test scores the pair over the flag; set after "Of those ...", so "those" still points at the six |
+| D5-709 | Engineer I: Chapter 10's generator picks that sentence from the figure and stops if an earlier group ever reaches the flag | The words cannot outlive the figures |
+| D5-710 | Engineer I: The likeness record of a pair measured after the first run says when it joined, from a table in the generator | The script wrote "measured in the round 3 fix pass" for any later pair, which was false for this one |
+| D5-711 | Engineer I: Rule 04.7's two plates raise B 2 percent of the tile, unrounded, by a foot padding of 4 percent on each tile | The editor's I19: a correct plate obeys its own row; the main session ruled the same form for the kit's tiles at 21:34 UTC |
+| D5-712 | Engineer I: Chapter 03's opener follows the fresh-eyes sketch's order at today's sizes | No spec names another; the editor's alt gives that order, and the builder found L4 and L5 at their minimums |
+| D5-713 | Engineer I: Rule 12.2's correct pages keep their 330 px text block, where Spec 16 gives 310 | The block is border-box, so the clearance the spec wants holds already and no word moves (Requests, item 3) |
+| D5-714 | Engineer I: Rule 12.4's plate keeps B at 232 px, and its generator now asks that the height in use passes the measure at the proportions in use | Spec 16 keeps every plate's size; at the new place the old test, "the largest that passes", gives 268 px |
+| D5-715 | Engineer I: The crop's measure ran through `rule_12_4()` alone, once, under the lock | The script's command line also writes November's comparison page again, a closed board's record |
+| D5-716 | Engineer I: Rule 03.4's builders line takes "on a 1x screen" twice, after "For the wordmark" and after "For ampersand B" | The ruling gives the three words and no place; both sentences give ranges the new sentences qualify, and the lockmark's ranges wait for C1 |
+| D5-717 | Engineer I: `s-04-8-failure` stays as it is | Spec 16: its B already stands with its beak inside, so its one fault is the one its caption names |
+| D5-718 | Engineer I: L11 takes its second course: L5 keeps 400 px and L1 and S1 rise to its cap height | At 296 px L5's tagline would set near 9.9 px, under Rule 03.4's 13 px floor |
+| D5-719 | Engineer I: Under 400 px the opener's L1 keeps its 32 px, from a second drawing shown by the container's width | A 400 px wordmark does not fit a phone's column, which is why L5 already leaves the plate there |
+| D5-720 | Engineer I: The opener's two columns become 400 px and the rest, 24 px apart, from 718 px, where they were 340 and 340, 32 apart, from 712 | L1 at 400 px and L7 at 294 px must both fit the 723 px the plate has at 1440 px |
+| D5-721 | Engineer I: Each baseline margin is set in 64ths of a pixel with a head margin that completes a whole pixel | The browser lays out in 64ths; at three decimals the pair summed to 11.984 px and L3's masthead master stood a 64th off the pixel grid |
+| D5-722 | Engineer I: Stage 2's line weight goes through a custom property in the sprite's symbols, and the display master enters the masthead as a third inline drawing | Each tried in scratch first; a rule on the `<use>` alone was measured to do nothing |
+
+Engineer V, from `work/handoffs/apply-3/20261215_Apply-3-Engineer-V-Notes.md`, "Routine calls":
+
+| # | Decision | Reason |
+|---|---|---|
+| D5-723 | Engineer V: A build of some atlas plates runs the atlas self-test on the plates' frames and keeps the other plates' lines, named under `kept` with their own times | The self-test needs a page of each view, and a part build's folder may hold one; a kept line must not read as run now |
+| D5-724 | Engineer V: DR-487's 69 seconds and 183 words are held by two optional keys under a content file's `pace`, `seconds` and `spoken_words`, read by the kit and by `check-dimensions.py` | The brief asks for the length checks at those figures, and no check held a length or a word count before; the pace check reads the cue list's own end |
+| D5-725 | Engineer V: "USBC-2026-0760" joins A38's `keep_whole` list | The accessibility lead's R2, item 3: the caption keeps the number unbroken, and the kit then checks it |
+| D5-726 | Engineer V: B's rise is typed as the tile's side divided by 50 on a `transform`, and A22's overlay box moves with it | Two percent unrounded, as the main session ruled; dividing by 50 prints exact figures where multiplying by 0.02 does not; an overlay that stayed would frame empty Charcoal |
+| D5-727 | Engineer V: Spec a22 is unchanged | The rise is Rule 04.7's own figure, as B's 58 percent is, and all three renderers hold it |
+| D5-728 | Engineer V: The new plant of T15 names a second place, the bare `h2`, for a run on plates that still hold the old heads | The self-test must pass before and after the footer is rebuilt |
+| D5-729 | Engineer V: The four orders after chapter 16 ran in the order 20, 21, 22, 23, so chapter 23's generator ran after chapter 22's kit build without a third run | The run orders ask for chapter 23's generator once more after chapter 22's kit build; this order gives that |
+| D5-730 | Engineer V: I stopped my first run of chapter 23's order while it waited at the gate | The answers of 21:34 UTC asked for that order again, and two runs would have held a browser slot twice |
+
+The data visualization lead, from `work/handoffs/apply-3/20261215_Apply-3-Dataviz-Notes.md`, "Routine calls":
+
+| # | Decision | Reason |
+|---|---|---|
+| D5-731 | The data visualization lead: Maria T.'s paid hours in the month are 200 | Two hours then cost exactly one unit, a whole number like every other figure in the invented record; 160 gives 1.25 and a rounding the page would have to defend |
+| D5-732 | The data visualization lead: The new row sits in a part of its own, `work` | Every chart reads the file with a `where` on `part`, so a row in `household` would join S104, S105 and S108 |
+| D5-733 | The data visualization lead: The row's name says her pay is by the hour and is her household's 100 units | The research lead's row 2.8: without both, two hours off do not cost one unit of the household's 100 |
+| D5-734 | The data visualization lead: `labels.listed` is a boolean and the page sets the list | The list takes the page's grid and caption style and a list's tags; the board's sketch of page 13 was drawn this way |
+| D5-735 | The data visualization lead: With `listed`, discs are numbered whether or not the spec sets `dot_numbers`, and the form warns and draws plain dots where two events stand too close | A list keyed by number needs its numbers on the axis |
+| D5-736 | The data visualization lead: `step-tracker.js` is not edited | The form's pitch is a sixth of the width it is asked to draw, so the piece sets 86 pt by asking for 656 kit px and placing the drawing 516 pt wide |
+| D5-737 | The data visualization lead: The tracker is drawn at 656 kit px, where 657 is the nearer whole number to 516 pt at the kit's scale | At 657 "First chamber" fits its measure exactly and stops breaking as its two neighbours do |
+| D5-738 | The data visualization lead: S100's row gap is 10, the design director's fallback, where Spec 1 asked for 6 | At 6 the kit's one-column drawing of the same spec sets a 7 px arrowhead in a 6 px gap |
+| D5-739 | The data visualization lead: S107's spec takes no edit for the names' break, and a check script guards the break at 656 kit px | The kit's wrap has no forced break, and at the piece's width the three names already break after their first word |
+| D5-740 | The data visualization lead: The data script reads the timeline's sentences and the six list lines from the editor's module | One home for the words (DV15-4); the script's own copies had drifted from the module in one line |
+| D5-741 | The data visualization lead: Both generators were run for S106 and its sidecar at 21:16 UTC, before the editor's guide landed | The sidecar's line had moved with my data run, and the kit failed S106 until the spec took the same line, which stopped Engineer P's build of the explainer |
+| D5-742 | The data visualization lead: The data check gains three lines for S106's guide and four for S110's list | Each new printed figure is read against its file by a script, as Rule 24.10 asks of the brief |
+| D5-743 | The data visualization lead: The twelve pictures are taken with the earlier chapters hidden and the frame's top 40,000.125 px down the page | The main session's ruling on depth; an eighth of a pixel keeps the edge off a device pixel's boundary at 2x, where two builds had come out a row apart |
+| D5-744 | The data visualization lead: Page 12 is sent back for one line break and S103's data is left as it is | The fix that holds "never held" together in the data file changes a chart this brief does not give me |
+| D5-745 | The data visualization lead: The before and after pictures show each chart's whole page as the guide's page places it, at 1440 and 390 px, 2x | The three changes are to the page round the drawing as much as to the drawing |
+
+The creative director, from `work/handoffs/apply-3/20261215_Apply-3-CD-Review.md`. The review holds no "Routine calls" section; its calls are the five rulings of its section 2 on the identity board's asks, logged as Apply 2's clerk logged that director's rulings: the ask and the ruling as the decision, the reason and the pictures as the reason. The bold marks are left out. The main session set ruling (a)'s range at 16 to 19 px tall, and the review's second turn holds the pick as the board words it (D5-586, DR-500).
+
+| # | Decision | Reason |
+|---|---|---|
+| D5-746 | The creative director: ruling (a). The wordmark at 16 px tall between 1x and 2x: The identity designer's pick. From 16 to 23 px tall the 16 px master also serves screens under 2x, and the display master takes over from 2x. From 24 px tall the display master serves every screen over 1x | `B30-Wordmark-16-And-24px-At-1-25-Hard-Pixels-Display-Master` beside `-Pixel-Masters-Proposed`, and the same pair at 1.5, each cut to its 16 px half at its own pixels. The display master closes C to T to a gray seam and crowds T, I, O and N. The 16 px master keeps its gaps with soft stems. A soft stem is the smaller fault in a name. The guide already switches its icons at 2x (DR-179), so no third figure enters |
+| D5-747 | The creative director: ruling (b). C2's two A's as one symmetric drawing: Accept | `C2-Wordmark-16px-1x-Hard-Pixels` and `C2-Wordmark-24px-1x-Hard-Pixels`. Today's two A's lean in different directions. The proposed A reads as one letter set twice, with its counter open at 16 px. The ask's words, "each repeated letter one drawing", cover it, and the card says it was drawn by eye |
+| D5-748 | The creative director: ruling (c). B35: Act 1 px narrower, Explain's cover line 1 px lower: Accept both as fits. Name both in the ask's yes line | My overlay, named above. A pixel fit moves an edge to the grid, and each move here is one pixel or less with every stroke kept. A yes that says "Act at today's size" must also say 23 by 31 px where today stands 24 by 32 |
+| D5-749 | The creative director: ruling (d). The poster's photograph form at about 15:4: Accept the 15:4 frame for the plate, on three conditions | `T9-Rule-25-7-Poster-Photograph-Form-Today` and `-Built`. The frame keeps its width and loses 168 pt of height, so the photograph loses 29 percent of its area. A hearing room's dais is a long shape and suits a band. Conditions: the last art direction line leaves the frame's foot, where the built picture shows it sitting (the design director's fix L2), and the picture is taken again; the focal point line is written for a band, since "the dais across the top third" describes a taller frame and a 15:4 crop keeps 40 percent of a 3:2 original's height; the ask says "shallower" where it now says "wider". A nine-column frame would leave three empty columns on a twelve-column sheet. I did not see that alternative drawn |
+| D5-750 | The creative director: ruling (e). Does the board show enough to answer each ask by name: Not yet. At 1,440 px it does for C2, C3, C4, C5 and C6 | C1's built plate prints today's figures beside the new drawing (M5). B35 asks for eight files and shows four (M6). B30's choice is not yet an ask and its pictures are resampled (M2, M3). At 390 px no ask is shown at actual sizes (M4) |
