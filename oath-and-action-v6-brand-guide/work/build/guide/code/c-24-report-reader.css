@@ -519,7 +519,8 @@
   margin-top: var(--oa-space-050);
   font: var(--oa-type-body-small);
 }
-.oa-spreads-words ul {
+.oa-spreads-words ul,
+.oa-spreads-words ol {
   padding-left: 1.25em;
 }
 

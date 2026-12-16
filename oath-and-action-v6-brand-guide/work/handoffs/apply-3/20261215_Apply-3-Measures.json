@@ -7,14 +7,14 @@
  "last_seen": {
   "work/build/guide/chapters/12-graphic-devices.json": 26025,
   "work/build/guide/chapters/18-components.json": 117336,
-  "work/build/app-kit/plates/a44.json": 412911,
-  "work/build/app-kit/plates/report-page.css": 13307,
-  "work/build/app-kit/plates/a47.json": 45391,
+  "work/build/app-kit/plates/a44.json": 414471,
+  "work/build/app-kit/plates/report-page.css": 13433,
+  "work/build/app-kit/plates/a47.json": 45388,
   "work/build/app-kit/plates/slide-deck.css": 4108,
-  "work/build/app-kit/plates/a46.json": 17464,
-  "work/build/app-kit/plates/a48.json": 27222,
+  "work/build/app-kit/plates/a46.json": 17523,
+  "work/build/app-kit/plates/a48.json": 27525,
   "work/build/app-kit/plates/a49.json": 19729,
-  "work/build/app-kit/plates/print-piece.css": 11306,
+  "work/build/app-kit/plates/print-piece.css": 11431,
   "work/build/guide/chapters/03-identity.json": 27869,
   "work/build/guide/chapters/04-ampersand.json": 24852,
   "work/build/guide/chapters/08-lockmark.json": 16057,
@@ -117,17 +117,17 @@
   "work/build/guide/specimens/s-24-9-failure.html": 2017,
   "work/build/guide/specimens/s-24-opener.html": 1119,
   "work/build/guide/specimens/manifest-reports.json": 13107,
-  "work/build/app-kit/plates/a45.json": 66885,
-  "work/build/guide/chapters/25-print.json": 32317,
+  "work/build/app-kit/plates/a45.json": 66916,
+  "work/build/guide/chapters/25-print.json": 32460,
   "work/build/guide/specimens/s-25-1-correct.html": 1404,
   "work/build/guide/specimens/s-25-1-failure.html": 2002,
   "work/build/guide/specimens/s-25-2-correct.html": 2946,
   "work/build/guide/specimens/s-25-2-failure.html": 5415,
   "work/build/guide/specimens/s-25-3-correct.html": 569,
   "work/build/guide/specimens/s-25-3-failure.html": 2167,
-  "work/build/guide/specimens/s-25-4-correct.html": 1337,
+  "work/build/guide/specimens/s-25-4-correct.html": 1473,
   "work/build/guide/specimens/s-25-4-failure.html": 1964,
-  "work/build/guide/specimens/s-25-5-correct.html": 1360,
+  "work/build/guide/specimens/s-25-5-correct.html": 1507,
   "work/build/guide/specimens/s-25-5-failure.html": 1355,
   "work/build/guide/specimens/s-25-6-correct.html": 1339,
   "work/build/guide/specimens/s-25-6-failure.html": 1970,
@@ -138,7 +138,8 @@
   "work/build/guide/specimens/s-25-9-correct.html": 4363,
   "work/build/guide/specimens/s-25-9-failure.html": 2145,
   "work/build/guide/specimens/s-25-opener.html": 1863,
-  "work/build/guide/specimens/manifest-print.json": 9218
+  "work/build/guide/specimens/manifest-print.json": 9218,
+  "work/build/guide/code/c-24-report-reader.css": 16905
  },
  "rows": [
   {
@@ -663,6 +664,77 @@
      "path": "work/build/guide/specimens/s-03-opener.html",
      "before": 8858,
      "after": 8870
+    }
+   ]
+  },
+  {
+   "time": "2026-12-16T00:02:07Z",
+   "owner": "EP",
+   "label": "The fix turn, chapter 24 (L3, L4's build, L9, S1 to S4, the editor's alts): A44's plate, the report style, the reader's code style, chapter 24's file",
+   "bytes": 1708,
+   "files": [
+    {
+     "path": "work/build/app-kit/plates/a44.json",
+     "before": 412911,
+     "after": 414471
+    },
+    {
+     "path": "work/build/app-kit/plates/report-page.css",
+     "before": 13307,
+     "after": 13433
+    },
+    {
+     "path": "work/build/guide/code/c-24-report-reader.css",
+     "before": 16883,
+     "after": 16905
+    }
+   ]
+  },
+  {
+   "time": "2026-12-16T00:02:07Z",
+   "owner": "EP",
+   "label": "The fix turn, chapter 25 (L1, L2, L5 to L9, M1, M3, S1, the editor's alts and plate head): the plates of A45 to A48, the print and slide styles, chapter 25's file and Rules 25.4 and 25.5's specimens",
+   "bytes": 941,
+   "files": [
+    {
+     "path": "work/build/app-kit/plates/a45.json",
+     "before": 66885,
+     "after": 66916
+    },
+    {
+     "path": "work/build/app-kit/plates/a46.json",
+     "before": 17464,
+     "after": 17523
+    },
+    {
+     "path": "work/build/app-kit/plates/a47.json",
+     "before": 45391,
+     "after": 45388
+    },
+    {
+     "path": "work/build/app-kit/plates/a48.json",
+     "before": 27222,
+     "after": 27525
+    },
+    {
+     "path": "work/build/app-kit/plates/print-piece.css",
+     "before": 11306,
+     "after": 11431
+    },
+    {
+     "path": "work/build/guide/chapters/25-print.json",
+     "before": 32317,
+     "after": 32460
+    },
+    {
+     "path": "work/build/guide/specimens/s-25-4-correct.html",
+     "before": 1337,
+     "after": 1473
+    },
+    {
+     "path": "work/build/guide/specimens/s-25-5-correct.html",
+     "before": 1360,
+     "after": 1507
     }
    ]
   }

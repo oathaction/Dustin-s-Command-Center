@@ -212,7 +212,7 @@ function soft_hyphens(html) {
 const APOS = -0.10, APOS_L = -0.02;
 const apos = (html) => html.split(/(<[^>]*>)/).map((p, i) => (i % 2 ? p : p.replace(/(?<=\p{L})\u2019(?=\p{L})/gu, '<span class="rp-apos">\u2019</span>'))).join('');
 // S4 (Apply 3, the fix turn): the space a typed number takes after it for a reader of the tags, drawn in a box of no width
-const NUMSP = '<span class="rp-z">\u00a0</span>';
+const NUMSP = '<span class="rp-z"> </span>';
 // one text block placed by its first baseline: x and w in pt, bl the baseline in pt; k names the block for the line check
 function T(st, x, bl, w, html, o = {}) {
   const tag = o.tag || 'p';
@@ -505,7 +505,7 @@ TEMPLATES.cover = async (n, P, ctx) => {
     // The fix turn (the accessibility lead's S1, the design director's L9): the kicker is one paragraph and the first label
     // the next, both set as one run of two lines (each paragraph inline in the block), so the tags read the label alone;
     // the colon stands in one unbreakable run with the boxed word, and the meaning follows after a space
-    h += title + T('label', x, U(6), LIVE_W, `<p class="rp-inl">${tx(wd(n, 'kicker'))}</p><p class="rp-inl"><span class="rp-glue">${chip(lw)}<span class="rp-meaning">:</span></span>`
+    h += title + T('label', x, U(6), LIVE_W, `<p class="rp-inl" role="paragraph">${tx(wd(n, 'kicker'))}</p><p class="rp-inl" role="paragraph"><span class="rp-glue">${chip(lw)}<span class="rp-meaning">:</span></span>`
       + `<span class="rp-meaning" data-part="label-meaning">${tx(' ' + lm)}</span></p>`, { tag: 'div', k: 'first_label', cls: 'rp-kicker rp-first', attrs: 'data-part="kicker"' });
     if (CTX.pass > 1 && LN('first_label', 2) > 2) ctx.faults.push(`page ${n}: the kicker with the first label's meaning sets in ${LN('first_label', 2)} lines, over 2 (B11)`);
   } else h += T('label', x, U(7), LIVE_W, lw ? glue_chip(tx(wd(n, 'kicker')), lw) : tx(wd(n, 'kicker')), { cls: 'rp-kicker', attrs: 'data-part="kicker"' }) + title;
@@ -1299,8 +1299,8 @@ TEMPLATES['notes-colophon'] = TEMPLATES.about = async (n, P, ctx) => {
     // The fix turn (the accessibility lead's S3): the block's date is invented, so its heading carries the page's one-word
     // label beside it, on the heading's own line: the heading and the label are two elements set inline in one block, so the
     // heading keeps its own words in the tags and the bookmarks and the label is read directly after it
-    const n_lab = opt(n, 'label');
-    const n_h = n_lab ? T('h4', x, sb2, MAIN_W, `<h3 class="rp-inl">${tx(n_head)}</h3><p class="rp-inl">${chip(n_lab)}</p>`, { tag: 'div', k: 'next_head', cls: 'rp-inlw' }) : T('h4', x, sb2, MAIN_W, tx(n_head), { tag: 'h3' });
+    const n_lab = opt(n, 'next_label');
+    const n_h = n_lab ? T('h4', x, sb2, MAIN_W, `<h3 class="rp-inl">${tx(n_head)}</h3><p class="rp-inl" role="paragraph">${chip(n_lab)}</p>`, { tag: 'div', k: 'next_head', cls: 'rp-inlw' }) : T('h4', x, sb2, MAIN_W, tx(n_head), { tag: 'h3' });
     if (CTX.pass > 1 && n_lab && LN('next_head', 1) > 1) ctx.faults.push(`page ${n}: next_head with its label sets in ${LN('next_head', 1)} lines; it holds one`);
     h += `<div class="rp-grp" data-part="next">` + n_h + T('body', x, sb2 + SYS.b, MAIN_W, tx(n_text), { k: 'next_text' }) + `</div>`;
     hung = sb2 + SYS.b + (nl - 1) * SYS.b; hung_what = 'next_text\u2019s last line';
@@ -1371,7 +1371,7 @@ ${style_css()}
 .rp-glue{white-space:nowrap}
 .rp-meaning{font-weight:400;letter-spacing:0;text-transform:none}
 .rp-inl{display:inline;margin:0;font:inherit;letter-spacing:inherit}
-.rp-z{display:inline-block;width:0}
+.rp-z{display:inline-block;width:0;white-space:pre}
 .rp-chip{display:inline-block;box-sizing:content-box;margin-left:6pt;padding:2pt 4.5pt 1pt;border:0.75pt solid var(--oa-color-border-strong-on-newsprint);font-family:var(--oa-type-label-font-family);font-style:normal;font-weight:700;font-size:10pt;line-height:7.25pt;letter-spacing:0.06em;text-transform:uppercase;color:var(--oa-color-text-primary-on-newsprint);vertical-align:baseline;white-space:nowrap}
 .rp-dark .rp-chip{border-width:1pt;padding:1.75pt 4.25pt 0.75pt;border-color:var(--oa-color-text-primary-on-charcoal);color:var(--oa-color-text-primary-on-charcoal)}
 .rp-prussian .rp-chip{border-color:var(--oa-color-palette-white);color:var(--oa-color-palette-white)}
@@ -1625,6 +1625,15 @@ function page_facts() {
     const last = out.words[out.words.length - 1];
     if (last && last.blk === (blk ? blk.__rpid : 0) && (el.classList.contains('rp-apos') || (n.previousSibling && n.previousSibling.nodeType === 1 && n.previousSibling.classList.contains('rp-apos') && /\S$/.test(n.previousSibling.textContent) && /^\S/.test(n.textContent)))) {
       last.text += t;
+      const lr = last.rects[last.rects.length - 1], f = rects[0];
+      if (Math.abs(lr[1] - f[1]) < 0.5) { lr[2] = f[0] + f[2] - lr[0]; rects.shift(); }
+      last.rects.push(...rects);
+      continue;
+    }
+    // L9 (Apply 3): the first label's colon is glued to its box in a span of its own; it joins the meaning after it, so the
+    // run is ": we invented ..." as it was before the glue
+    if (last && last.blk === (blk ? blk.__rpid : 0) && last.text === ':' && /\brp-meaning\b/.test(last.cls) && el.classList.contains('rp-meaning')) {
+      last.text += ' ' + t;
       const lr = last.rects[last.rects.length - 1], f = rects[0];
       if (Math.abs(lr[1] - f[1]) < 0.5) { lr[2] = f[0] + f[2] - lr[0]; rects.shift(); }
       last.rects.push(...rects);

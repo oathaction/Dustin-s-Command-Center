@@ -269,6 +269,18 @@ PHONE_STACK_257 = ('@media (max-width:35.49em){div[data-oa-app="A48"][data-oa-ap
                    'div[data-oa-app="A48"][data-oa-app]>*{min-width:100%}}')
 
 
+# Apply 3, the fix turn (the design director's L7 and L8). Rule 25.4's plate sets one sheet to a row at every width, the
+# letter first and its second sheet under it, 24 px between, each at the stage's full width up to its true size, so the
+# letter draws at the size it had alone. Rule 25.5's plate sets two slides to a row at every width, in the deck's order
+# (cover and section, then content and the ask), 16 px between. Each rule's wrapper carries a class of its own (`wrap`), so
+# the rule reaches its own rows alone; the rows are named by attribute, as PHONE_STACK_257 named them, and >* selects
+# their frames
+STACK_254 = ('.st1 div[data-oa-app="A46"][data-oa-app]{flex-wrap:wrap;gap:24px}'
+             '.st1 div[data-oa-app="A46"][data-oa-app]>*{min-width:100%}')
+PAIRS_255 = ('.st2 div[data-oa-app="A47"][data-oa-app]{flex-wrap:wrap;gap:16px}'
+             '.st2 div[data-oa-app="A47"][data-oa-app]>*{min-width:calc(50% - 8px)}')
+
+
 def css(extra=''):
     return f'<style>{BASE}{extra}</style>'
 
@@ -343,8 +355,8 @@ RULES = {
     '25.3': dict(apps=[('A45', ['front', 'back'])], switch='none', fail='wrong_title', related=(['13', '14'], ['13.2', '14.2'])),
     # Apply 3 (B28): Rule 25.4's plate takes the letter's second sheet beside the first (FE8-17), and Rule 25.5's the two
     # new layouts in the deck's order: cover, section, content, ask (FE8-12); the data slide stays on Rule 25.6's
-    '25.4': dict(apps=[('A46', ['letter', 'second_sheet'])], fail='address', related=(['03', '08'], ['03.2', '08.2'])),
-    '25.5': dict(apps=[('A47', ['cover', 'section', 'content', 'ask'])], fail='red_on_prussian', related=(['05'], ['05.3'])),
+    '25.4': dict(apps=[('A46', ['letter', 'second_sheet'])], fail='address', related=(['03', '08'], ['03.2', '08.2']), css=STACK_254, wrap='st1'),
+    '25.5': dict(apps=[('A47', ['cover', 'section', 'content', 'ask'])], fail='red_on_prussian', related=(['05'], ['05.3']), css=PAIRS_255, wrap='st2'),
     '25.6': dict(apps=[('A47', ['data'])], fail='red_blue', related=(['14'], ['14.7'])),
     # DR-424 (chat 15d): the printed form (no photograph) first, then the photograph form a commissioned picture fills
     # CD15d-S1 (chat 16): the two forms as two named pieces (pieces=True), in place of one row stacked by PHONE_STACK_257
@@ -609,7 +621,7 @@ def correct(rid):
     parts = [(pieces if r.get('pieces') else placed)(a, keys, r.get('switch')) for a, keys in r['apps']]
     if r.get('drawing'):
         parts.append(DRAWINGS[r['drawing']]())
-    html = css(SC + LG_CSS + r.get('css', '')) + '<div class="w">' + ''.join(parts) + '</div>'
+    html = css(SC + LG_CSS + r.get('css', '')) + f'<div class="w{" " + r["wrap"] if r.get("wrap") else ""}">' + ''.join(parts) + '</div>'
     return spec(f's-25-{rid.split(".")[1]}-correct', html, rid, w(f'R.{rid}.correct_alt'),
                 notes='Drawn by the application kit.' if r['apps'] else 'A table this generator writes from the files it names.')
 

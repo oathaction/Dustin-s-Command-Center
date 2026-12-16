@@ -231,6 +231,7 @@ ${SIGN_CHIPS.map(chip_sign).join('\n')}
 .pp-sp{word-spacing:calc(6pt - 0.1825em)}
 .pp-meaning{font-weight:400;font-size:30pt;line-height:30pt;letter-spacing:0;text-transform:none}
 .pp-inl{display:inline;margin:0}
+.pp-z{display:inline-block;width:0;white-space:pre}
 .pp-phflow.pp-phsolid p+p{margin-top:0}
 .pp-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 `;
@@ -474,7 +475,7 @@ async function p02_sheet(spec, W, faults) {
     // The fix turn (the accessibility lead's M3): the address is one paragraph whose lines are bare text with a break between
     // them and no element round a line, so the reading PDF's last step gives it a space at each line's end; its label is the
     // next paragraph, set inline after the last line's last word
-    h += T('body', 54, U(11), SPAN(9), `<p class="pp-inl">${ia.lines.map(tx).join('<br>')}</p>` + (ia.label ? `<p class="pp-inl">${chip(ia.label, 'pp-chip')}</p>` : ''), { tag: 'div', attrs: 'data-part="inside-address"' });
+    h += T('body', 54, U(11), SPAN(9), `<p class="pp-inl" role="paragraph">${ia.lines.map(tx).join('<span class="pp-z"> </span><br>')}</p>` + (ia.label ? `<p class="pp-inl" role="paragraph">${chip(ia.label, 'pp-chip')}</p>` : ''), { tag: 'div', attrs: 'data-part="inside-address"' });
     CHECKS.push({ sel: '[data-part="inside-address"]', last_max: 181.5 + (ial - 1) * 16.5, what: `the inside address (${ial} lines, one a unit)` });
   }
   h += T('body', 54, sal, SPAN(9), runs(wd(W, id, 'salutation')), { attrs: 'data-part="salutation"' });
@@ -573,7 +574,7 @@ async function p06_poster(spec, W, faults, form = spec.form === NO_PHOTO ? NO_PH
   const kw = wd(W, id, 'kicker'), krun = Array.isArray(kw) ? kw.map((r) => (typeof r === 'string' ? { text: r } : r)) : [{ text: String(kw) }];
   const klab = (krun.find((r) => r.label) || {}).label, meaning = W.label_meaning && klab ? W.label_meaning : '';
   const kicker = meaning
-    ? T('skicker', 96, 240, PS6(12), `<p class="pp-inl">${tx(krun.map((r) => r.text || '').join(''))}</p><p class="pp-inl"><span class="pp-glue">${chip(klab, 'pp-chip-s')}<span class="pp-meaning">:</span></span>`
+    ? T('skicker', 96, 240, PS6(12), `<p class="pp-inl" role="paragraph">${tx(krun.map((r) => r.text || '').join(''))}</p><p class="pp-inl" role="paragraph"><span class="pp-glue">${chip(klab, 'pp-chip-s')}<span class="pp-meaning">:</span></span>`
       + `<span class="pp-meaning" data-part="label-meaning">${tx(' ' + meaning)}</span></p>`, { tag: 'div', attrs: 'data-part="kicker"' })
     : T('skicker', 96, 240, PS6(12), runs(kw, 'pp-chip-s'), { attrs: 'data-part="kicker"' });
   if (meaning) ACTUAL.push(String(klab));

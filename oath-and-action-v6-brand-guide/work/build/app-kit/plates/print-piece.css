@@ -89,4 +89,7 @@
 .pp-sources p+p{margin-top:0}
 .pp-sp{word-spacing:calc(6pt - 0.1825em)}
 .pp-meaning{font-weight:400;font-size:30pt;line-height:30pt;letter-spacing:0;text-transform:none}
+.pp-inl{display:inline;margin:0}
+.pp-z{display:inline-block;width:0;white-space:pre}
+.pp-phflow.pp-phsolid p+p{margin-top:0}
 .pp-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

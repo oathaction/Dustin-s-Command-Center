@@ -629,8 +629,17 @@ def heading_actual(writer, own, rep):
     """AX-6, PR-6 (chat 15b): Chromium writes a heading broken over two lines as its lines' words with nothing between
     ("What youcan do"), and a heading a style sets in capitals in capitals. Each heading structure element (H, H1 to H6)
     whose letters are one of own's (the heading's own words, lines joined by a space) and whose text is not those words
-    takes them as its /ActualText, so a screen reader and extraction read whole words in their own case."""
-    want = {_letters(x): x for x in own if _letters(x)}
+    takes them as its /ActualText, so a screen reader and extraction read whole words in their own case.
+    Apply 3, the fix turn (the accessibility lead's M2): two headings may share their letters and differ in a mark ("Who
+    sets the hours?" on the cover, "Who sets the hours" on page 5). Among own's entries with the heading's letters, the
+    heading takes the one whose marks are its own (the two compared with their spaces taken out), and the first where none
+    matches; a heading whose text already equals an entry, a no-break space read as a space, takes none."""
+    want = {}
+    for x in own:
+        if _letters(x):
+            want.setdefault(_letters(x), []).append(x)
+    plain = lambda v: str(v).replace("\u00a0", " ")
+    sig = lambda v: re.sub(r"\s+", "", plain(v)).casefold()
     texts = {}
     for pg in writer.pages:
         ref = pg.indirect_reference
@@ -664,9 +673,10 @@ def heading_actual(writer, own, rep):
         if re.fullmatch(r"/H[1-6]?", s) and "/ActualText" not in el:
             t = kids_text(el, pg)
             k = _letters(t)
-            if k in want and t != want[k]:
-                el[NameObject("/ActualText")] = TextStringObject(want[k])
-                done.append(want[k])
+            if k in want and plain(t) not in [plain(c) for c in want[k]]:
+                pick = next((c for c in want[k] if sig(c) == sig(t)), want[k][0])
+                el[NameObject("/ActualText")] = TextStringObject(pick)
+                done.append(pick)
             return
         k = el.get("/K")
         k = k.get_object() if hasattr(k, "get_object") else k

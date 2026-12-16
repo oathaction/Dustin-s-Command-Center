@@ -3,7 +3,7 @@
  "type": "slide-deck",
  "title": null,
  "css": "slide-deck.css",
- "written": "2026-12-15T22:25:08.683Z",
+ "written": "2026-12-15T23:44:04.005Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the slide grid",
  "words": [
@@ -119,8 +119,8 @@
    "screens": [
     {
      "screen": "the whole view",
-     "newsprint": 89.2,
-     "dark": 7.7,
+     "newsprint": 88.9,
+     "dark": 7.9,
      "red": 1.78,
      "panels": 0
     }
@@ -131,7 +131,7 @@
      "words": "The slide grid’s margins: 120 px at the sides, 96 px at the top and foot."
     }
    ],
-   "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A47 ask\" data-oa-app-type=\"slide-deck\" data-w=\"1920\" data-h=\"1080\" data-feed-w=\"891\"><svg class=\"oa-app-scale\" viewBox=\"0 0 1920 1080\" role=\"img\" aria-label=\"A slide on Newsprint headed What you can do: a card under a red band with the day 14 set large beside Monday, December 2026, the step Send written testimony on H.99011, an Illustrative bill, to the committee by Monday, December 14., and under the card the line The committee hears the bill on Tuesday, December 15, 2026. Its words: “What you can do · 12 of 12”.\"><foreignObject x=\"0\" y=\"0\" width=\"1920\" height=\"1080\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art oa-surface-newsprint\" inert aria-hidden=\"true\" data-oa-picture style=\"width:1920px;height:1080px\"><div class=\"sd\" data-oa-application=\"A47\" data-oa-view=\"ask\"><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261109_Lockmark-48px-Master-Outline\" class=\"sd-mk\" data-part=\"lockmark\" style=\"left:120px;top:96px;width:48px;height:48px\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 48 48\"><use href=\"#oa-app-id-20261109-lockmark-48px-master-outline\" x=\"0\" y=\"0\" width=\"48\" height=\"48\"/></svg><p class=\"sd-t sd-label\" style=\"left:192px;top:95px;width:970px\">What you can do</p><div class=\"sd-card\" data-part=\"card\" style=\"left:120px;top:216px;width:1680px;height:696px\"><i class=\"sd-band\" aria-hidden=\"true\" data-red=\"working\" data-red-job=\"the step a reader can take\"></i></div><div class=\"sd-grp\" role=\"img\" aria-label=\"Monday, December 14, 2026\" data-part=\"date-block\"><p class=\"sd-t sd-figure\" aria-hidden=\"true\" data-part=\"day\" style=\"left:163.5px;top:255px;width:400px\">14</p><p class=\"sd-t sd-title\" aria-hidden=\"true\" data-part=\"date\" style=\"left:576px;top:331px;width:1176px\">Monday <br>December 2026</p></div><h1 class=\"sd-t sd-title\" data-part=\"step\" style=\"left:168px;top:571px;width:1584px\">Send written testimony on <span class=\"sd-glue\">H.99011<span class=\"sd-chip\">Illustrative</span></span> to the committee by Monday, December 14.</h1><p class=\"sd-t sd-caption\" data-part=\"foot-line\" style=\"left:120px;top:947px;width:1680px\">The committee hears the bill on Tuesday, December 15, 2026.</p><p class=\"sd-t sd-footer\" style=\"left:1256px;top:998px;width:544px;text-align:right\">What you can do · 12 of 12</p></div></div></foreignObject><g class=\"oa-app-safe\" aria-hidden=\"true\"><g class=\"oa-surface-newsprint\" data-oa-theme=\"light\" data-oa-keyed><rect class=\"edge\" x=\"119\" y=\"95\" width=\"1682\" height=\"890\" stroke-width=\"2\" stroke-dasharray=\"12 8\"/><rect x=\"119\" y=\"95\" width=\"1682\" height=\"890\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:2;stroke-dasharray:8 12;stroke-dashoffset:8\"/><rect class=\"chip\" x=\"1440\" y=\"148\" width=\"308\" height=\"333\"/><text x=\"1523.2\" y=\"380.96000000000004\" font-size=\"208\">1</text></g></g></svg></div>"
+   "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A47 ask\" data-oa-app-type=\"slide-deck\" data-w=\"1920\" data-h=\"1080\" data-feed-w=\"891\"><svg class=\"oa-app-scale\" viewBox=\"0 0 1920 1080\" role=\"img\" aria-label=\"A slide on Newsprint headed What you can do: a card under a red band with the day 14 set large beside Monday, December 2026, the step Send written testimony on H.99011, an Illustrative bill, to the committee by Monday, December 14., and under the card the line The committee hears the bill on Tuesday, December 15, 2026. Its words: “What you can do · 12 of 12”.\"><foreignObject x=\"0\" y=\"0\" width=\"1920\" height=\"1080\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art oa-surface-newsprint\" inert aria-hidden=\"true\" data-oa-picture style=\"width:1920px;height:1080px\"><div class=\"sd\" data-oa-application=\"A47\" data-oa-view=\"ask\"><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261109_Lockmark-48px-Master-Outline\" class=\"sd-mk\" data-part=\"lockmark\" style=\"left:120px;top:96px;width:48px;height:48px\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 48 48\"><use href=\"#oa-app-id-20261109-lockmark-48px-master-outline\" x=\"0\" y=\"0\" width=\"48\" height=\"48\"/></svg><p class=\"sd-t sd-label\" style=\"left:192px;top:95px;width:970px\">What you can do</p><div class=\"sd-card\" data-part=\"card\" style=\"left:120px;top:216px;width:1680px;height:696px\"><i class=\"sd-band\" aria-hidden=\"true\" data-red=\"working\" data-red-job=\"the step a reader can take\"></i></div><div class=\"sd-grp\" role=\"img\" aria-label=\"Monday, December 14, 2026\" data-part=\"date-block\"><p class=\"sd-t sd-figure\" aria-hidden=\"true\" data-part=\"day\" style=\"left:163.5px;top:303px;width:400px\">14</p><p class=\"sd-t sd-title\" aria-hidden=\"true\" data-part=\"date\" style=\"left:576px;top:379px;width:1176px\">Monday <br>December 2026</p></div><h1 class=\"sd-t sd-title\" data-part=\"step\" style=\"left:168px;top:619px;width:1584px\">Send written testimony on <span class=\"sd-glue\">H.99011<span class=\"sd-chip\">Illustrative</span></span> to the committee by Monday, December 14.</h1><p class=\"sd-t sd-body\" data-part=\"foot-line\" style=\"left:120px;top:931px;width:1680px\">The committee hears the bill on Tuesday, December 15, 2026.</p><p class=\"sd-t sd-footer\" style=\"left:1256px;top:998px;width:544px;text-align:right\">What you can do · 12 of 12</p></div></div></foreignObject><g class=\"oa-app-safe\" aria-hidden=\"true\"><g class=\"oa-surface-newsprint\" data-oa-theme=\"light\" data-oa-keyed><rect class=\"edge\" x=\"119\" y=\"95\" width=\"1682\" height=\"890\" stroke-width=\"2\" stroke-dasharray=\"12 8\"/><rect x=\"119\" y=\"95\" width=\"1682\" height=\"890\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:2;stroke-dasharray:8 12;stroke-dashoffset:8\"/><rect class=\"chip\" x=\"1440\" y=\"148\" width=\"308\" height=\"333\"/><text x=\"1523.2\" y=\"380.96000000000004\" font-size=\"208\">1</text></g></g></svg></div>"
   }
  ],
  "inputs": {
@@ -140,9 +140,9 @@
   "work/build/app-kit/renderers/kit-frame.mjs": "868c24d5080cc8d55a6481667177dadcf5187d5289d97ecdbe356cef4dcf275c",
   "work/build/app-kit/renderers/own-chart.mjs": "0f56ce8004021d41b4878139a58be0fd73af8ef2b3a8828434f9e2cd0be14c6f",
   "work/build/app-kit/renderers/print-parts.mjs": "134e42e3923aaf60aaca051120c70abb49fb90585e789b8112dd0c1f7319d822",
-  "work/build/app-kit/renderers/slide-deck.mjs": "18e636441dd3f0822b0ad4c071e3ae34835f15396b198c32cd9e6184a07773da",
+  "work/build/app-kit/renderers/slide-deck.mjs": "12e6a7f1baf062b43fabf3cf1f73f2996d2ac72c601928851579781b89cc5835",
   "work/build/app-kit/renderers/video-frame.mjs": "bd5dc9a919c2e9ec36e2e2e07196130bf6cc1c1b06e3fd7b2433c6d36e620959",
-  "work/build/app-kit/specs/a47-slides.json": "e5450a38dacbdf04c4e28cd56eb2ab63e8a03fef61d93c805f0fb9b2d6a13a4d",
+  "work/build/app-kit/specs/a47-slides.json": "38175089cd4fba18a161f0ee595543a3dcc7f452a75c3cbe98eab4093fc19be9",
   "work/build/assets/fonts/20261111_Font-Manifest.json": "a52c1f63e0beeace22c8e674b624de0184073b45434bbecb942aaedc191788df",
   "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin-Ext.woff2": "27877a44778f7b27708859516c9d9868325a2b185ae3e5bd0f3401861eb5e270",
   "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin.woff2": "6fcfaa593b7829d26d7cea22636372c7973b419a4bdd6b1e068a0cb1244f1f88",
