@@ -1,5 +1,7 @@
 # Apply 3: where things stand at stop 1 (the identity board)
 
+**Superseded on December 16 by handoff V51** (`work/handoffs/phase-5/20261216_Next-Session-Handoff_V51.md`): Dustin answered the board (DR-492 to DR-504), and the decision log now holds every call listed at the foot of this note (D5-575 to D5-751).
+
 Written by the main session at 00:44 UTC on December 16, 2026, so a new chat can go on from here if this one ends before Dustin answers. It is a working note; handoff V51 replaces it at the close.
 
 ## What is done
@@ -29,7 +31,7 @@ Each ask's words and what a yes lands are in `work/boards/apply-3/identity-manif
 
 ## The main session's calls, not yet in the decision log
 
-- Early quick check: started 21:24 UTC on the working tree's page built to S/qc1/guide.html after EP's "chapter 24 first run done, 21:15 UTC" (strict build wrote the page at 15,596,877 or so with stale-plate warnings from other owners' files mid-change; the check reads the page as drawn). Reason: D5-543, the page Dustin approves is the guide.
+- Early quick check: started 21:24 UTC on the working tree's page built to S/qc1/guide.html after EP's "chapter 24 first run done, 21:15 UTC" (the page was 15,596,917 bytes, with stale-plate warnings from other owners' files mid-change; the check reads the page as drawn). Reason: D5-543, the page Dustin approves is the guide.
 - AL's request 1 (name plate 0:03): register row AL3-1, not made. AL's R13 limit: second ask on C6 card. RL req 1 (FE8-20 title not in V7 model): period only, register row. RL req 2: B27 figures are studio's own; closing board says so.
 - 21:58 rulings on ED's and DD's requests (see Main-Session-Notes): photograph form 15:4 built, asked by name at stop 1; slides renumbered in deck order (two renames); S107 names DV; figures file EI; V10/T3/T8 made; T1/T5/R13 asks; inside address no invented committee; atlas_test T15 line EV; tile rise in tile()/avatar() stage 1; S106 generator line stands.
 - Stop 1 asks so far: C1-C6, B35 four fits, C6's R13 sentence, T1 (Rule 12.2 heading), T5 (Rule 04.3/04.6 rows "on a 1x screen"), photograph form's frame as built.

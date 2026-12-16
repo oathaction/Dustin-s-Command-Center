@@ -1,0 +1,5157 @@
+{
+ "old": "/tmp/claude-0/s/631483370166/scratchpad/build0/guide.html",
+ "new": "/tmp/claude-0/s/631483370166/scratchpad/close1/guide-l13.html",
+ "reads": "text nodes, alt, aria-label (with aria-description, aria-roledescription, aria-valuetext), title (with placeholder), the strings of JSON data islands, and a hash of each unit's other inline scripts",
+ "does_not_read": [
+  "a word a style sheet prints with content",
+  "a word a script makes when the page runs",
+  "a change of white space alone, which is listed under nbsp_only"
+ ],
+ "units": {
+  "old": 1610,
+  "new": 1610
+ },
+ "ids_twice": {
+  "old": [],
+  "new": []
+ },
+ "removed_ids": [],
+ "added_ids": [],
+ "moved_ids": [],
+ "changed": [
+  {
+   "id": "top",
+   "kind": "front",
+   "chapter": null,
+   "in": "page",
+   "kinds": {
+    "text": [
+     {
+      "before": "approval, built December",
+      "left": "15,",
+      "arrived": "16,"
+     }
+    ]
+   }
+  },
+  {
+   "id": "identity",
+   "kind": "chapter",
+   "chapter": "identity",
+   "in": "page",
+   "kinds": {
+    "text": [
+     {
+      "before": "chapter 08 explains.",
+      "left": "",
+      "arrived": "The wordmark and ampersand B carry the brand. Start with four lockups: the wordmark, the masthead, the stacked lockup and the monogram."
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-03-opener",
+   "kind": "figure",
+   "chapter": "identity",
+   "in": "identity",
+   "kinds": {
+    "text": [
+     {
+      "before": "all of it.",
+      "left": "L1",
+      "arrived": ""
+     },
+     {
+      "before": "it. L1 Wordmark",
+      "left": "L8",
+      "arrived": "(L1) Masthead (L3) Stacked (S1)"
+     },
+     {
+      "before": "Wordmark L8 Monogram",
+      "left": "S1 Stacked L4",
+      "arrived": "(L8) For taglines and sections"
+     },
+     {
+      "before": "Monogram and tagline",
+      "left": "L3 Horizontal with the lockmark",
+      "arrived": "(L4)"
+     },
+     {
+      "before": "the lockmark TRACK",
+      "left": "L7",
+      "arrived": ""
+     },
+     {
+      "before": "L7 Section masthead",
+      "left": "L5",
+      "arrived": "(L7)"
+     },
+     {
+      "before": "Wordmark and tagline",
+      "left": "The",
+      "arrived": "(L5) Four"
+     },
+     {
+      "before": "tagline The lockups",
+      "left": "",
+      "arrived": "to start with, then the three for taglines and sections, each"
+     },
+     {
+      "before": "lockups at true",
+      "left": "size, drawn",
+      "arrived": "size"
+     }
+    ],
+    "label": [
+     {
+      "was": "The lockups at true size on Newsprint, each with its name, two to a row: L1, the wordmark, beside L8, the monogram; S1, OATH & over ACTION on two flush-left lines, beside L4, the monogram, a hairline and the tagline; L3, the wordmark with the lockmark at its right, beside L7, the wordmark, a hairline and the word TRACK. Where the column is wide enough, L5 follows: the wordmark over the tagline.",
+      "is": null
+     },
+     {
+      "was": null,
+      "is": "The lockups at true size on Newsprint, each with its name. First, the four to start with: the wordmark, L1; the masthead, L3, the wordmark with the lockmark at its right; the stacked lockup, S1, OATH & over ACTION on two flush-left lines; and the monogram, L8. Under a hairline and the label For taglines and sections: L4, the monogram, a hairline and the tagline; L7, the wordmark, a hairline and the word TRACK; and, where the column is wide enough, L5, the wordmark over the tagline."
+     },
+     {
+      "was": null,
+      "is": "Oath & Action, L3 horizontal lockup"
+     },
+     {
+      "was": "Oath & Action, L3 horizontal lockup",
+      "is": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-03-4",
+   "kind": "rule",
+   "chapter": "identity",
+   "in": "identity",
+   "kinds": {
+    "text": [
+     {
+      "before": "own (Rule 04.6).",
+      "left": "",
+      "arrived": "The wordmark’s 16 px and 24 px masters are drawn for screens that give each CSS pixel one device pixel. On every denser screen, such as a phone, and in print, place the display master at every size from 16 px tall."
+     },
+     {
+      "before": "it. For the",
+      "left": "wordmark,",
+      "arrived": "wordmark on a 1x screen,"
+     },
+     {
+      "before": "px. For ampersand",
+      "left": "B,",
+      "arrived": "B on a 1x screen,"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-03-6",
+   "kind": "rule",
+   "chapter": "identity",
+   "in": "identity",
+   "kinds": {
+    "text": [
+     {
+      "before": "16 px master.",
+      "left": "",
+      "arrived": "On every denser screen each of those two widths draws the display master at the same height (Rule 03.4)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ampersand",
+   "kind": "chapter",
+   "chapter": "ampersand",
+   "in": "page",
+   "kinds": {
+    "text": [
+     {
+      "before": "a large B",
+      "left": "off",
+      "arrived": "through"
+     },
+     {
+      "before": "B off the",
+      "left": "bottom-right corner only.",
+      "arrived": "bottom edge at the right, and keep its beak inside."
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-04-1",
+   "kind": "rule",
+   "chapter": "ampersand",
+   "in": "ampersand",
+   "kinds": {
+    "text": [
+     {
+      "before": "holds your height.",
+      "left": "",
+      "arrived": "The 16 px and 24 px masters are drawn for screens that give each CSS pixel one device pixel. On every denser screen, such as a phone, and in print, place the display master at every size from 16 px tall. The end mark keeps the drawings Rule 04.6 sets."
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-04-7",
+   "kind": "rule",
+   "chapter": "ampersand",
+   "in": "ampersand",
+   "kinds": {
+    "text": [
+     {
+      "before": "of the tile",
+      "left": "",
+      "arrived": "B’s position Centered left to right by its box and raised 2 percent of the tile, because B’s ink sits low in its box"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-04-8",
+   "kind": "rule",
+   "chapter": "ampersand",
+   "in": "ampersand",
+   "kinds": {
+    "text": [
+     {
+      "before": "a large B",
+      "left": "off",
+      "arrived": "through"
+     },
+     {
+      "before": "B off the",
+      "left": "bottom-right corner only.",
+      "arrived": "bottom edge at the right, and keep its beak inside."
+     },
+     {
+      "before": "large B may",
+      "left": "run off",
+      "arrived": "sink through"
+     },
+     {
+      "before": "run off the",
+      "left": "bottom-right corner",
+      "arrived": "bottom edge at the right of the page,"
+     },
+     {
+      "before": "ink outside the",
+      "left": "frame.",
+      "arrived": "frame and its beak inside."
+     },
+     {
+      "before": "at the trim",
+      "left": "",
+      "arrived": "The beak Inside the trim, whole. The trim may take the tail and the foot of the bowl"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-04-8-correct",
+   "kind": "figure",
+   "chapter": "ampersand",
+   "in": "rule-04-8",
+   "kinds": {
+    "text": [
+     {
+      "before": "in, with B",
+      "left": "cropped off",
+      "arrived": "sunk through"
+     },
+     {
+      "before": "cropped off the",
+      "left": "bottom-right corner.",
+      "arrived": "bottom edge at the right and its beak inside the trim."
+     }
+    ],
+    "label": [
+     {
+      "was": "A half-letter report cover at true size, 5.5 by 8.5 inches, on Newsprint: the wordmark and the title How a county budget gets written at top left, and a very large Charcoal ampersand B running off the bottom-right corner. Illustrative.",
+      "is": "A half-letter report cover at true size, 5.5 by 8.5 inches, on Newsprint: the wordmark and the title How a county budget gets written at top left, and a very large Charcoal ampersand B at the bottom right, sunk through the cover’s bottom edge with its beak whole inside the trim. Illustrative.",
+      "runs": [
+       {
+        "before": "Charcoal ampersand B",
+        "left": "running off",
+        "arrived": "at"
+       },
+       {
+        "before": "running off the",
+        "left": "bottom-right corner.",
+        "arrived": "bottom right, sunk through the cover’s bottom edge with its beak whole inside the trim."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-08-2",
+   "kind": "rule",
+   "chapter": "lockmark",
+   "in": "lockmark",
+   "kinds": {
+    "text": [
+     {
+      "before": "the wordmark alone",
+      "left": "",
+      "arrived": "Never a control The lockmark is never a link, a button or a menu icon. Many apps use nine dots for a menu, so give the lockmark no pointer and no hover state, and draw no control near it with dots"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-10-9",
+   "kind": "rule",
+   "chapter": "symbols",
+   "in": "symbols",
+   "kinds": {
+    "text": [
+     {
+      "before": "px or smaller.",
+      "left": "",
+      "arrived": "Explain and Education both draw an open book under rays. Explain has the rays alone, and Education sets a light bulb among them. In a view that holds the pillar row, set Education’s word alone. In a list or a menu at 24 px, count the rows that would carry a page or a card. Where three or more would, set every row’s word alone."
+     },
+     {
+      "before": "0.91 or more.",
+      "left": "The six",
+      "arrived": "Six of the seven"
+     },
+     {
+      "before": "groups of neighbors",
+      "left": "all",
+      "arrived": ""
+     },
+     {
+      "before": "in a hundred.",
+      "left": "",
+      "arrived": "Explain and Education score 0.92, so their risk lies in the drawings too."
+     },
+     {
+      "before": "px or smaller",
+      "left": "",
+      "arrived": "Explain and Education In a view that holds the pillar row, set Education’s word alone A list at 24 px Where three or more rows would carry a page or a card, set every row’s word alone"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-10-9-correct",
+   "kind": "figure",
+   "chapter": "symbols",
+   "in": "rule-10-9",
+   "kinds": {
+    "text": [
+     {
+      "before": "all of it.",
+      "left": "Eight",
+      "arrived": "Nine"
+     },
+     {
+      "before": "and Evidence, 0.69",
+      "left": "",
+      "arrived": "ExplainCL-019 EducationCL-068 Both draw an open book under rays. Explain has the rays alone, and Education sets a light bulb among them. Outline likeness at 24 px: Explain and Education, 0.92"
+     },
+     {
+      "before": "and R-44 alike.",
+      "left": "Six",
+      "arrived": "Seven"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-12-2",
+   "kind": "rule",
+   "chapter": "graphic-devices",
+   "in": "graphic-devices",
+   "kinds": {
+    "text": [
+     {
+      "before": "no curve grazing",
+      "left": "it",
+      "arrived": "it, and B’s beak stays inside the page"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-12-watermark-correct",
+   "kind": "figure",
+   "chapter": "graphic-devices",
+   "in": "rule-12-2",
+   "kinds": {
+    "text": [
+     {
+      "before": "open right margin,",
+      "left": "running off",
+      "arrived": "sunk through"
+     },
+     {
+      "before": "running off the",
+      "left": "right edge, which cuts through B’s loop and crossing stroke.",
+      "arrived": "page’s foot with its beak inside."
+     }
+    ],
+    "label": [
+     {
+      "was": "Two Illustrative pages at true size. A report page on Newsprint headed Research brief, The decision behind the service., with a paragraph at left, and a very large ampersand B in Charcoal at 8 percent in the open right margin, running off the page’s right edge, which cuts through its loop and its crossing stroke. A section opener on Charcoal headed Track, Follow the decision and keep its record within reach., with the same B in Newsprint at 10 percent in its right margin. Neither watermark sits behind any words.",
+      "is": "Two Illustrative pages at true size. A report page on Newsprint headed Research brief, The decision behind the service., with a paragraph at left, and a very large ampersand B in Charcoal at 8 percent in the open right margin, sunk through the page’s foot with its beak whole inside the page. A section opener on Charcoal headed Track, Follow the decision and keep its record within reach., with the same B in Newsprint at 10 percent in its right margin. Neither watermark sits behind any words.",
+      "runs": [
+       {
+        "before": "open right margin,",
+        "left": "running off",
+        "arrived": "sunk through"
+       },
+       {
+        "before": "off the page’s",
+        "left": "right edge, which cuts through",
+        "arrived": "foot with"
+       },
+       {
+        "before": "cuts through its",
+        "left": "loop and its crossing stroke.",
+        "arrived": "beak whole inside the page."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-12-pattern-correct",
+   "kind": "figure",
+   "chapter": "graphic-devices",
+   "in": "rule-12-4",
+   "kinds": {
+    "text": [
+     {
+      "before": "large crop of",
+      "left": "B off",
+      "arrived": "B, sunk through"
+     },
+     {
+      "before": "B off its",
+      "left": "bottom-right corner,",
+      "arrived": "bottom edge at the right with the beak inside,"
+     }
+    ],
+    "label": [
+     {
+      "was": "An Illustrative report cover at true size on Newsprint, 360 by 466 pixels, with the kicker Report 3, the title How state committees record their votes and a short paragraph at the top. A large Charcoal ampersand B runs off the bottom right corner, cut by the cover’s right edge and its foot. What stays inside reads as one letter, clear of the words.",
+      "is": "An Illustrative report cover at true size on Newsprint, 360 by 466 pixels, with the kicker Report 3, the title How state committees record their votes and a short paragraph at the top. A large Charcoal ampersand B stands at the bottom right, sunk through the cover’s foot, with its beak whole inside the right edge. What stays inside reads as one letter, clear of the words.",
+      "runs": [
+       {
+        "before": "Charcoal ampersand B",
+        "left": "runs off",
+        "arrived": "stands at"
+       },
+       {
+        "before": "off the bottom",
+        "left": "right corner, cut by",
+        "arrived": "right, sunk through"
+       },
+       {
+        "before": "by the cover’s",
+        "left": "",
+        "arrived": "foot, with its beak whole inside the"
+       },
+       {
+        "before": "the cover’s right",
+        "left": "edge and its foot.",
+        "arrived": "edge."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-12-7",
+   "kind": "rule",
+   "chapter": "graphic-devices",
+   "in": "graphic-devices",
+   "kinds": {
+    "text": [
+     {
+      "before": "the view’s header;",
+      "left": "hidden on phones",
+      "arrived": ""
+     },
+     {
+      "before": "in the atlas,",
+      "left": "where",
+      "arrived": "at"
+     },
+     {
+      "before": "where the breadcrumb",
+      "left": "carries",
+      "arrived": "row’s right end, and under"
+     },
+     {
+      "before": "breadcrumb carries it",
+      "left": "",
+      "arrived": "on a phone (Rule 21.1)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-16-13-correct",
+   "kind": "figure",
+   "chapter": "photography",
+   "in": "rule-16-13",
+   "kinds": {
+    "text": [
+     {
+      "before": "title, the length",
+      "left": "1:05,",
+      "arrived": "1:09,"
+     },
+     {
+      "before": "in 2024? Illustrative",
+      "left": "1:05",
+      "arrived": "1:09"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-18-21",
+   "kind": "rule",
+   "chapter": "components",
+   "in": "components",
+   "kinds": {
+    "text": [
+     {
+      "before": "kept on the",
+      "left": "",
+      "arrived": "button; each"
+     },
+     {
+      "before": "on the button",
+      "left": "",
+      "arrived": "shows its page’s number under its thumbnail, and the button of a page in view carries a 3 px bar along its lower edge"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-20-3-correct",
+   "kind": "figure",
+   "chapter": "web",
+   "in": "rule-20-3",
+   "kinds": {
+    "text": [
+     {
+      "before": "px screen Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     },
+     {
+      "before": "us Site map",
+      "left": "Theme",
+      "arrived": "ThemeTheme"
+     },
+     {
+      "before": "px screen Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     },
+     {
+      "before": "us Site map",
+      "left": "Theme",
+      "arrived": "ThemeTheme"
+     },
+     {
+      "before": "px screen Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     },
+     {
+      "before": "us Site map",
+      "left": "Theme",
+      "arrived": "ThemeTheme"
+     },
+     {
+      "before": "px screen Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     },
+     {
+      "before": "people. oathandaction.orgIllustrative Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-20-about",
+   "kind": "figure",
+   "chapter": "web",
+   "in": "web",
+   "kinds": {
+    "text": [
+     {
+      "before": "passes. Subscribe Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     },
+     {
+      "before": "us Site map",
+      "left": "Theme",
+      "arrived": "ThemeTheme"
+     },
+     {
+      "before": "passes. Subscribe Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-20-6-correct",
+   "kind": "figure",
+   "chapter": "web",
+   "in": "rule-20-6",
+   "kinds": {
+    "text": [
+     {
+      "before": "everyday answer Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     },
+     {
+      "before": "us Site map",
+      "left": "Theme",
+      "arrived": "ThemeTheme"
+     },
+     {
+      "before": "everyday answer Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     },
+     {
+      "before": "us Site map",
+      "left": "Theme",
+      "arrived": "ThemeTheme"
+     },
+     {
+      "before": "everyday answer Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     },
+     {
+      "before": "everyday answer Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     },
+     {
+      "before": "everyday answer Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     },
+     {
+      "before": "everyday answer Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     },
+     {
+      "before": "us Site map",
+      "left": "Theme",
+      "arrived": "ThemeTheme"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-20-7-correct",
+   "kind": "figure",
+   "chapter": "web",
+   "in": "rule-20-7",
+   "kinds": {
+    "text": [
+     {
+      "before": "the chart’s. Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     },
+     {
+      "before": "us Site map",
+      "left": "Theme",
+      "arrived": "ThemeTheme"
+     },
+     {
+      "before": "the chart’s. Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     },
+     {
+      "before": "us Site map",
+      "left": "Theme",
+      "arrived": "ThemeTheme"
+     },
+     {
+      "before": "the chart’s. Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     },
+     {
+      "before": "the chart’s. Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     },
+     {
+      "before": "the chart’s. Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     },
+     {
+      "before": "the chart’s. Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     },
+     {
+      "before": "us Site map",
+      "left": "Theme",
+      "arrived": "ThemeTheme"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-20-8-correct",
+   "kind": "figure",
+   "chapter": "web",
+   "in": "rule-20-8",
+   "kinds": {
+    "text": [
+     {
+      "before": "(another site) Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     },
+     {
+      "before": "us Site map",
+      "left": "Theme",
+      "arrived": "ThemeTheme"
+     },
+     {
+      "before": "(another site) Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     },
+     {
+      "before": "us Site map",
+      "left": "Theme",
+      "arrived": "ThemeTheme"
+     },
+     {
+      "before": "(another site) Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     },
+     {
+      "before": "(another site) Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     },
+     {
+      "before": "(another site) Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     },
+     {
+      "before": "(another site) Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     },
+     {
+      "before": "us Site map",
+      "left": "Theme",
+      "arrived": "ThemeTheme"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-21-home",
+   "kind": "figure",
+   "chapter": "atlas",
+   "in": "atlas",
+   "kinds": {
+    "text": [
+     {
+      "before": "its arrow. Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     },
+     {
+      "before": "us Site map",
+      "left": "Theme",
+      "arrived": "ThemeTheme"
+     },
+     {
+      "before": "its arrow. Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     },
+     {
+      "before": "its arrow. Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     },
+     {
+      "before": "its arrow. Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     },
+     {
+      "before": "us Site map",
+      "left": "Theme",
+      "arrived": "ThemeTheme"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-21-reform",
+   "kind": "figure",
+   "chapter": "atlas",
+   "in": "rule-21-4",
+   "kinds": {
+    "text": [
+     {
+      "before": "this page Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     },
+     {
+      "before": "us Site map",
+      "left": "Theme",
+      "arrived": "ThemeTheme"
+     },
+     {
+      "before": "this page Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     },
+     {
+      "before": "this page Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     },
+     {
+      "before": "this page Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     },
+     {
+      "before": "us Site map",
+      "left": "Theme",
+      "arrived": "ThemeTheme"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-21-register",
+   "kind": "figure",
+   "chapter": "atlas",
+   "in": "rule-21-8",
+   "kinds": {
+    "text": [
+     {
+      "before": "courts Documented Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     },
+     {
+      "before": "us Site map",
+      "left": "Theme",
+      "arrived": "ThemeTheme"
+     },
+     {
+      "before": "courts Documented Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     },
+     {
+      "before": "courts Documented Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     },
+     {
+      "before": "courts Documented Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     },
+     {
+      "before": "us Site map",
+      "left": "Theme",
+      "arrived": "ThemeTheme"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-21-loop",
+   "kind": "figure",
+   "chapter": "atlas",
+   "in": "rule-21-12",
+   "kinds": {
+    "text": [
+     {
+      "before": "shadow docket Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     },
+     {
+      "before": "us Site map",
+      "left": "Theme",
+      "arrived": "ThemeTheme"
+     },
+     {
+      "before": "shadow docket Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     },
+     {
+      "before": "shadow docket Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     },
+     {
+      "before": "shadow docket Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     },
+     {
+      "before": "us Site map",
+      "left": "Theme",
+      "arrived": "ThemeTheme"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-21-14-correct",
+   "kind": "figure",
+   "chapter": "atlas",
+   "in": "rule-21-14",
+   "kinds": {
+    "text": [
+     {
+      "before": "Loop R11. Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     },
+     {
+      "before": "us Site map",
+      "left": "Theme",
+      "arrived": "ThemeTheme"
+     },
+     {
+      "before": "Loop R11. Our",
+      "left": "",
+      "arrived": "workOur"
+     },
+     {
+      "before": "Connect Act The",
+      "left": "",
+      "arrived": "atlasThe"
+     },
+     {
+      "before": "Answer To? Oath",
+      "left": "",
+      "arrived": "& ActionOath"
+     },
+     {
+      "before": "Our positions Subscribe",
+      "left": "Help",
+      "arrived": "HelpHelp"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-23-11-correct",
+   "kind": "figure",
+   "chapter": "social-and-video",
+   "in": "rule-23-11",
+   "kinds": {
+    "text": [
+     {
+      "before": "people. Go to",
+      "left": "Regulations.gov.",
+      "arrived": "Regulations.gov,docket USBC-2026-0760."
+     }
+    ],
+    "label": [
+     {
+      "was": "The video’s end frame at 1:00, an upright frame 1,080 by 1,920 px, on Newsprint: the step “Comment on the American Community Survey by January 4, 2027.” in large type, under it the place line “Go to Regulations.gov, docket USBC-2026-0760.” on two lines, and the tagline “A country that answers to its people.”; under them a Charcoal band with the Oath & Action wordmark and the app’s closed captions: “Go to Regulations.gov.”.",
+      "is": "The video’s end frame at 1:00, an upright frame 1,080 by 1,920 px, on Newsprint: the step “Comment on the American Community Survey by January 4, 2027.” in large type, under it the place line “Go to Regulations.gov, docket USBC-2026-0760.” on two lines, and the tagline “A country that answers to its people.”; under them a Charcoal band with the Oath & Action wordmark and the app’s closed captions: “Go to Regulations.gov, docket USBC-2026-0760.”.",
+      "runs": [
+       {
+        "before": "captions: “Go to",
+        "left": "Regulations.gov.”.",
+        "arrived": "Regulations.gov, docket USBC-2026-0760.”."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-23-12",
+   "kind": "rule",
+   "chapter": "social-and-video",
+   "in": "social-and-video",
+   "kinds": {
+    "text": [
+     {
+      "before": "while it shows,",
+      "left": "but for",
+      "arrived": ""
+     },
+     {
+      "before": "for a docket",
+      "left": "number, which the description and the transcript give,",
+      "arrived": "number included,"
+     },
+     {
+      "before": "word on the",
+      "left": "frame but",
+      "arrived": "frame. Say"
+     },
+     {
+      "before": "a docket number",
+      "left": "",
+      "arrived": "so a listener can type it: each letter by its name, the year as a year and every other figure one at a time, with a pause at each hyphen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-23-12-correct",
+   "kind": "figure",
+   "chapter": "social-and-video",
+   "in": "rule-23-12",
+   "kinds": {
+    "text": [
+     {
+      "before": "at the left,",
+      "left": "",
+      "arrived": "the place to take it and"
+     },
+     {
+      "before": "people. Go to",
+      "left": "Regulations.gov.",
+      "arrived": "Regulations.gov,docket USBC-2026-0760."
+     },
+     {
+      "before": "step with its",
+      "left": "date",
+      "arrived": "date, the place to take it"
+     }
+    ],
+    "label": [
+     {
+      "was": "The video’s end frame at 1:00, 1,920 by 1,080 px, on Newsprint: the L8 monogram at its top right; at the left the step “Comment on the American Community Survey by January 4, 2027.” in large type, under it the place line “Go to Regulations.gov, docket USBC-2026-0760.”, and under that the tagline “A country that answers to its people.”; on a Charcoal band at its foot, the player’s closed captions: “Go to Regulations.gov.”. The right part stays empty for YouTube’s end screen.",
+      "is": "The video’s end frame at 1:00, 1,920 by 1,080 px, on Newsprint: the L8 monogram at its top right; at the left the step “Comment on the American Community Survey by January 4, 2027.” in large type, under it the place line “Go to Regulations.gov, docket USBC-2026-0760.”, and under that the tagline “A country that answers to its people.”; on a Charcoal band at its foot, the player’s closed captions: “Go to Regulations.gov, docket USBC-2026-0760.”. The right part stays empty for YouTube’s end screen.",
+      "runs": [
+       {
+        "before": "captions: “Go to",
+        "left": "Regulations.gov.”.",
+        "arrived": "Regulations.gov, docket USBC-2026-0760.”."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-23-captions",
+   "kind": "figure",
+   "chapter": "social-and-video",
+   "in": "social-and-video",
+   "kinds": {
+    "text": [
+     {
+      "before": "4, 2027. 00:00:59.500",
+      "left": "00:01:01.500",
+      "arrived": "00:01:05.500"
+     },
+     {
+      "before": "00:01:01.500 Go to",
+      "left": "Regulations.gov. 00:01:01.500 00:01:05.000",
+      "arrived": "Regulations.gov, docket USBC-2026-0760. 00:01:05.500 00:01:09.000"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-24-opener",
+   "kind": "figure",
+   "chapter": "reports",
+   "in": "reports",
+   "kinds": {
+    "text": [
+     {
+      "before": "a time. 01",
+      "left": "",
+      "arrived": "Who sets the hours?"
+     },
+     {
+      "before": "· The Public",
+      "left": "RecordIllustrative The decision behind",
+      "arrived": "Record Illustrative: we invented everything in this brief, from"
+     },
+     {
+      "before": "decision behind the",
+      "left": "service.",
+      "arrived": "town to its figures, to show how a brief works."
+     },
+     {
+      "before": "town’s budget for",
+      "left": "a public",
+      "arrived": "its"
+     },
+     {
+      "before": "a public service",
+      "left": "",
+      "arrived": "counter"
+     },
+     {
+      "before": "office that sets",
+      "left": "its",
+      "arrived": "the"
+     },
+     {
+      "before": "01 Key findingsIllustrative",
+      "left": "A useful question has a clear address.",
+      "arrived": "The council sets the hours and hears the public on November 10."
+     },
+     {
+      "before": "address. A town",
+      "left": "sets aside",
+      "arrived": "funds a service counter, where residents pay bills and file permits. We count its budget as"
+     },
+     {
+      "before": "sets aside 100",
+      "left": "units for one public service,",
+      "arrived": "units, so"
+     },
+     {
+      "before": "public service, each",
+      "left": "",
+      "arrived": "unit is"
+     },
+     {
+      "before": "one percent of",
+      "left": "its budget.",
+      "arrived": "it."
+     },
+     {
+      "before": "A resident asks",
+      "left": "about",
+      "arrived": "who set"
+     },
+     {
+      "before": "them Illustrative data",
+      "left": "Open",
+      "arrived": "The service closes at 5 p.m. on weekdays 0 hours open each week"
+     },
+     {
+      "before": "T. is free",
+      "left": "0 hours a week",
+      "arrived": ""
+     },
+     {
+      "before": "sets the hours",
+      "left": "a public",
+      "arrived": "at her town’s"
+     },
+     {
+      "before": "a public service",
+      "left": "keeps.",
+      "arrived": "counter."
+     },
+     {
+      "before": "A resident’s questionIllustrative",
+      "left": "“I finally understood why the council meeting mattered while there was still time to speak.”",
+      "arrived": "“The doors close at 5 p.m., and I am not free until 7. Who set those hours, and what did they look at?”"
+     },
+     {
+      "before": "after the bills?",
+      "left": "Each month",
+      "arrived": "Maria T.’s household brings in"
+     },
+     {
+      "before": "month 100 units",
+      "left": "flow into Maria T.’s household,",
+      "arrived": "a month,"
+     },
+     {
+      "before": "T.’s household, and",
+      "left": "what it saves adds to her savings,",
+      "arrived": "20 are left. Income is a flow, and savings build up as"
+     },
+     {
+      "before": "free hours begin.",
+      "left": "When the service is open only while she works,",
+      "arrived": "A visit takes"
+     },
+     {
+      "before": "works, unpaid time",
+      "left": "off to use it comes out",
+      "arrived": "off. Two hours cost her one"
+     },
+     {
+      "before": "comes out of",
+      "left": "what is left over.",
+      "arrived": "the 20 units she keeps each month."
+     },
+     {
+      "before": "record can show.",
+      "left": "Every",
+      "arrived": "Each"
+     },
+     {
+      "before": "chart that follows",
+      "left": "has",
+      "arrived": "is built from"
+     },
+     {
+      "before": "follows has these",
+      "left": "parts in this order.",
+      "arrived": "parts."
+     },
+     {
+      "before": "table 4. 1",
+      "left": "2 3 4 5 6 7 8 1",
+      "arrived": ""
+     },
+     {
+      "before": "2026 Illustrative data",
+      "left": "",
+      "arrived": "Every step belongs to someone. Read the four steps in number order; each names who acts. You can take part at steps 2 and 3."
+     },
+     {
+      "before": "town sets aside.",
+      "left": "The lanes name who acts at each step, and you can take part at steps 2 and 3.",
+      "arrived": ""
+     },
+     {
+      "before": "still to check.",
+      "left": "The town revised its route in",
+      "arrived": "Until"
+     },
+     {
+      "before": "route in March",
+      "left": "2026, and",
+      "arrived": "2026"
+     },
+     {
+      "before": "and a question",
+      "left": "now takes",
+      "arrived": "went to a committee that held no hearing on it. Now it goes on the council’s agenda in"
+     },
+     {
+      "before": "takes four recorded",
+      "left": "steps, one fewer than before.",
+      "arrived": "steps."
+     },
+     {
+      "before": "meeting. A timeline",
+      "left": "of six dated steps",
+      "arrived": ""
+     },
+     {
+      "before": "steps from December",
+      "left": "9,",
+      "arrived": ""
+     },
+     {
+      "before": "2025 to January",
+      "left": "12, 2027: the budget, the clerk’s revision of the route, the resident’s question, its place",
+      "arrived": "2027. Six events, numbered"
+     },
+     {
+      "before": "place on the",
+      "left": "agenda, the council meeting of November 10, 2026",
+      "arrived": "axis"
+     },
+     {
+      "before": "10, 2026 and",
+      "left": "our report. 3 September 15, 2026 The residentsends herquestion 4 October 13, 2026 The clerk puts it onthe agenda 5 November 10, 2026 The councilmeets; publiccomment at 7 p.m. 6 January 12, 2027 We report what thecouncil decided 2 March 3, 2026 The clerk revises theroute, five steps to four 1 December 9, 2025 The council adoptsthe fiscal 2026budget",
+      "arrived": "listed in order under it."
+     },
+     {
+      "before": "4 5 6",
+      "left": "",
+      "arrived": "1 December 9, 2025. The council adopts the budget for fiscal 2026. 2 March 3, 2026. The clerk revises the route from five steps to four. 3 September 15, 2026. Maria T. sends the clerk her question. 4 October 13, 2026. The clerk puts it on the agenda. 5 November 10, 2026. The council meets at 7 p.m., with public comment first. 6 January 12, 2027. We report what the council decided."
+     },
+     {
+      "before": "you take part?",
+      "left": "Four",
+      "arrived": "Maria T.’s question is on the council’s agenda for November 10, and four"
+     },
+     {
+      "before": "part? Four moves",
+      "left": "and one dated meeting turn",
+      "arrived": "put yours on"
+     },
+     {
+      "before": "meeting turn the",
+      "left": "record into steps you can take before the council decides.",
+      "arrived": "same route."
+     },
+     {
+      "before": "we will check",
+      "left": "",
+      "arrived": "Fiscal year The 12 months a budget covers. Here, January to December 2026."
+     },
+     {
+      "before": "the meeting’s record.",
+      "left": "",
+      "arrived": "Maria T. is not free until 7 p.m., too late to sign in. Her question, sent on September 15, is on this agenda."
+     },
+     {
+      "before": "has not come.",
+      "left": "",
+      "arrived": "We also count again the hours a week the service is open while Maria T. is free, which page 7 puts at zero."
+     },
+     {
+      "before": "Oath & Action,",
+      "left": "“The decision behind",
+      "arrived": "“Who sets"
+     },
+     {
+      "before": "decision behind the",
+      "left": "service,”",
+      "arrived": "hours?”"
+     },
+     {
+      "before": "Record, October 2026.",
+      "left": "",
+      "arrived": "How to correct it Waiting for our editor’s words This part will say how to send us a correction and where it goes. What comes next Illustrative On January 12, 2027, we publish what the council decided and whether the step it named happened, as page 17 sets out."
+     },
+     {
+      "before": "1 as text",
+      "left": "",
+      "arrived": "Who sets the hours?"
+     },
+     {
+      "before": "The Public Record",
+      "left": "Illustrative The decision behind",
+      "arrived": "Illustrative: we invented everything in this brief, from"
+     },
+     {
+      "before": "decision behind the",
+      "left": "service.",
+      "arrived": "town to its figures, to show how a brief works."
+     },
+     {
+      "before": "town’s budget for",
+      "left": "a public",
+      "arrived": "its"
+     },
+     {
+      "before": "a public service",
+      "left": "",
+      "arrived": "counter"
+     },
+     {
+      "before": "office that sets",
+      "left": "its",
+      "arrived": "the"
+     },
+     {
+      "before": "ask about them.",
+      "left": "01The",
+      "arrived": "01 The"
+     },
+     {
+      "before": "them. 01The question",
+      "left": "02The",
+      "arrived": "02 The"
+     },
+     {
+      "before": "question 02The record",
+      "left": "03What",
+      "arrived": "03 What"
+     },
+     {
+      "before": "Key findings Illustrative",
+      "left": "A useful question has a clear address.",
+      "arrived": "The council sets the hours and hears the public on November 10."
+     },
+     {
+      "before": "address. A town",
+      "left": "sets aside",
+      "arrived": "funds a service counter, where residents pay bills and file permits. We count its budget as"
+     },
+     {
+      "before": "sets aside 100",
+      "left": "units for one public service,",
+      "arrived": "units, so"
+     },
+     {
+      "before": "public service, each",
+      "left": "",
+      "arrived": "unit is"
+     },
+     {
+      "before": "one percent of",
+      "left": "its budget.",
+      "arrived": "it."
+     },
+     {
+      "before": "A resident asks",
+      "left": "about",
+      "arrived": "who set"
+     },
+     {
+      "before": "them Illustrative data",
+      "left": "Open",
+      "arrived": "The service closes at 5 p.m. on weekdays 0 hours open each week"
+     },
+     {
+      "before": "T. is free",
+      "left": "0 hours a week",
+      "arrived": ""
+     },
+     {
+      "before": "sets the hours",
+      "left": "a public",
+      "arrived": "at her town’s"
+     },
+     {
+      "before": "a public service",
+      "left": "keeps.",
+      "arrived": "counter."
+     },
+     {
+      "before": "resident’s question Illustrative",
+      "left": "“I finally understood why the council meeting mattered while there was still time to speak.”",
+      "arrived": "“The doors close at 5 p.m., and I am not free until 7. Who set those hours, and what did they look at?”"
+     },
+     {
+      "before": "after the bills?",
+      "left": "Each month",
+      "arrived": "Maria T.’s household brings in"
+     },
+     {
+      "before": "month 100 units",
+      "left": "flow into Maria T.’s household,",
+      "arrived": "a month,"
+     },
+     {
+      "before": "T.’s household, and",
+      "left": "what it saves adds to her savings,",
+      "arrived": "20 are left. Income is a flow, and savings build up as"
+     },
+     {
+      "before": "free hours begin.",
+      "left": "When the service is open only while she works,",
+      "arrived": "A visit takes"
+     },
+     {
+      "before": "works, unpaid time",
+      "left": "off to use it comes out",
+      "arrived": "off. Two hours cost her one"
+     },
+     {
+      "before": "comes out of",
+      "left": "what is left over.",
+      "arrived": "the 20 units she keeps each month."
+     },
+     {
+      "before": "record can show.",
+      "left": "Every",
+      "arrived": "Each"
+     },
+     {
+      "before": "chart that follows",
+      "left": "has",
+      "arrived": "is built from"
+     },
+     {
+      "before": "follows has these",
+      "left": "parts in this order.",
+      "arrived": "parts."
+     },
+     {
+      "before": "2026 Illustrative data",
+      "left": "",
+      "arrived": "Every step belongs to someone. Read the four steps in number order; each names who acts. You can take part at steps 2 and 3."
+     },
+     {
+      "before": "town sets aside.",
+      "left": "The lanes name who acts at each step, and you can take part at steps 2 and 3.",
+      "arrived": ""
+     },
+     {
+      "before": "still to check.",
+      "left": "The town revised its route in",
+      "arrived": "Until"
+     },
+     {
+      "before": "route in March",
+      "left": "2026, and",
+      "arrived": "2026"
+     },
+     {
+      "before": "and a question",
+      "left": "now takes",
+      "arrived": "went to a committee that held no hearing on it. Now it goes on the council’s agenda in"
+     },
+     {
+      "before": "takes four recorded",
+      "left": "steps, one fewer than before.",
+      "arrived": "steps."
+     },
+     {
+      "before": "data A timeline",
+      "left": "of six dated steps",
+      "arrived": ""
+     },
+     {
+      "before": "steps from December",
+      "left": "9,",
+      "arrived": ""
+     },
+     {
+      "before": "2025 to January",
+      "left": "12, 2027: the budget, the clerk’s revision of the route, the resident’s question, its place",
+      "arrived": "2027. Six events, numbered"
+     },
+     {
+      "before": "place on the",
+      "left": "agenda,",
+      "arrived": "axis and listed in order under it. December 9, 2025. The council adopts the budget for fiscal 2026. March 3, 2026. The clerk revises the route from five steps to four. September 15, 2026. Maria T. sends the clerk her question. October 13, 2026. The clerk puts it on the agenda. November 10, 2026. The council meets at 7 p.m., with public comment first. January 12, 2027. We report what"
+     },
+     {
+      "before": "agenda, the council",
+      "left": "meeting of November 10, 2026 and our report.",
+      "arrived": "decided."
+     },
+     {
+      "before": "you take part?",
+      "left": "Four",
+      "arrived": "Maria T.’s question is on the council’s agenda for November 10, and four"
+     },
+     {
+      "before": "part? Four moves",
+      "left": "and one dated meeting turn",
+      "arrived": "put yours on"
+     },
+     {
+      "before": "meeting turn the",
+      "left": "record into steps you can take before the council decides.",
+      "arrived": "same route."
+     },
+     {
+      "before": "we will check",
+      "left": "",
+      "arrived": "Fiscal year The 12 months a budget covers. Here, January to December 2026."
+     },
+     {
+      "before": "the meeting’s record.",
+      "left": "",
+      "arrived": "Maria T. is not free until 7 p.m., too late to sign in. Her question, sent on September 15, is on this agenda."
+     },
+     {
+      "before": "has not come.",
+      "left": "",
+      "arrived": "We also count again the hours a week the service is open while Maria T. is free, which page 7 puts at zero."
+     },
+     {
+      "before": "Oath & Action,",
+      "left": "“The decision behind",
+      "arrived": "“Who sets"
+     },
+     {
+      "before": "decision behind the",
+      "left": "service,”",
+      "arrived": "hours?”"
+     },
+     {
+      "before": "Record, October 2026.",
+      "left": "",
+      "arrived": "How to correct it Waiting for our editor’s words This part will say how to send us a correction and where it goes. What comes next Illustrative On January 12, 2027, we publish what the council decided and whether the step it named happened, as page 17 sets out."
+     },
+     {
+      "before": "true size (PNG,",
+      "left": "229",
+      "arrived": "234"
+     },
+     {
+      "before": "true size (PNG,",
+      "left": "334",
+      "arrived": "375"
+     },
+     {
+      "before": "true size (PNG,",
+      "left": "195",
+      "arrived": "198"
+     },
+     {
+      "before": "true size (PNG,",
+      "left": "288",
+      "arrived": "292"
+     },
+     {
+      "before": "true size (PNG,",
+      "left": "324",
+      "arrived": "321"
+     },
+     {
+      "before": "true size (PNG,",
+      "left": "395",
+      "arrived": "390"
+     },
+     {
+      "before": "true size (PNG,",
+      "left": "253",
+      "arrived": "284"
+     },
+     {
+      "before": "true size (PNG,",
+      "left": "300",
+      "arrived": "283"
+     },
+     {
+      "before": "true size (PNG,",
+      "left": "308",
+      "arrived": "316"
+     },
+     {
+      "before": "true size (PNG,",
+      "left": "383",
+      "arrived": "344"
+     },
+     {
+      "before": "true size (PNG,",
+      "left": "187",
+      "arrived": "193"
+     },
+     {
+      "before": "true size (PNG,",
+      "left": "339",
+      "arrived": "358"
+     },
+     {
+      "before": "true size (PNG,",
+      "left": "310",
+      "arrived": "331"
+     },
+     {
+      "before": "true size (PNG,",
+      "left": "317",
+      "arrived": "340"
+     },
+     {
+      "before": "true size (PNG,",
+      "left": "243",
+      "arrived": "309"
+     }
+    ],
+    "label": [
+     {
+      "was": "Page 1 of Research brief 01, the cover on Newsprint: our masthead with the issue number 01, the series line, the headline The decision behind the service., a line on what the brief follows, its three parts and its date, and a large ampersand running off the lower right corner. Every figure, place and person in the brief is Illustrative, and the page’s words follow below.",
+      "is": "Page 1 of Research brief 01, the cover on Newsprint: our masthead with the issue number 01, the series line, the title Who sets the hours? over a line on what the brief follows, its three parts and its date, and a large ampersand at the lower right, sunk through the page’s foot with its beak inside the trim. Every figure, place and person in the brief is Illustrative, and the page’s words follow below.",
+      "runs": [
+       {
+        "before": "series line, the",
+        "left": "headline The decision behind",
+        "arrived": "title Who sets"
+       },
+       {
+        "before": "decision behind the",
+        "left": "service.,",
+        "arrived": "hours? over"
+       },
+       {
+        "before": "a large ampersand",
+        "left": "running off",
+        "arrived": "at"
+       },
+       {
+        "before": "off the lower",
+        "left": "right corner.",
+        "arrived": "right, sunk through the page’s foot with its beak inside the trim."
+       }
+      ]
+     },
+     {
+      "was": "Page 5 of Research brief 01, a narrative page on Newsprint: a resident’s words set large as the page’s head, her name under them, three short sections headed Who sets the hours, Where to take part and After the decision, and notes in the margin. The quote and the resident are Illustrative, and the page’s words follow below.",
+      "is": "Page 5 of Research brief 01, a narrative page on Newsprint: a resident’s question set large as the page’s head, her name under it, three short sections headed Who sets the hours, Where to take part and After the decision, and notes in the margin. The question and the resident are Illustrative, and the page’s words follow below.",
+      "runs": [
+       {
+        "before": "Newsprint: a resident’s",
+        "left": "words",
+        "arrived": "question"
+       },
+       {
+        "before": "her name under",
+        "left": "them,",
+        "arrived": "it,"
+       },
+       {
+        "before": "the margin. The",
+        "left": "quote",
+        "arrived": "question"
+       }
+      ]
+     },
+     {
+      "was": "Page 10 of Research brief 01, the route to an answer on Newsprint, the left half of the center spread: four numbered steps across the whole page in four lanes, for the resident, the town clerk, the council and the council office, joined by arrows, with notes at steps 2 and 3 where the public can take part. Every item is Illustrative, and the page’s words follow below.",
+      "is": "Page 10 of Research brief 01, the route to an answer on Newsprint, the left half of the center spread: the drawing’s title, Every step belongs to someone., and its reading guide, over four numbered steps across the whole page in four lanes, for the resident, the town clerk, the council and the council office, joined by arrows, with notes at steps 2 and 3 where the public can take part. Every item is Illustrative, and the page’s words follow below.",
+      "runs": [
+       {
+        "before": "the center spread:",
+        "left": "",
+        "arrived": "the drawing’s title, Every step belongs to someone., and its reading guide, over"
+       }
+      ]
+     },
+     {
+      "was": "Page 13 of Research brief 01, the decision date by date on Newsprint: six dated steps from December 2025 to January 2027, each with who acts, the council meeting of November 10, 2026 among them, a note that dates after this brief’s date of October 26, 2026 are scheduled, and the clerk’s reason for the March change in the margin. Every date is Illustrative, and the page’s words follow below.",
+      "is": "Page 13 of Research brief 01, the decision date by date on Newsprint: one axis from December 2025 to January 2027 with six numbered events, the same six as a numbered list in date order under it, the council meeting of November 10, 2026 among them, a note that dates after this brief’s date of October 26, 2026 are scheduled, and the clerk’s reason for the March change in the margin. Every date is Illustrative, and the page’s words follow below.",
+      "runs": [
+       {
+        "before": "date on Newsprint:",
+        "left": "six dated steps",
+        "arrived": "one axis"
+       },
+       {
+        "before": "2025 to January",
+        "left": "2027, each",
+        "arrived": "2027"
+       },
+       {
+        "before": "2027, each with",
+        "left": "who acts,",
+        "arrived": "six numbered events, the same six as a numbered list in date order under it,"
+       }
+      ]
+     },
+     {
+      "was": "A timeline of six dated steps from December 9, 2025 to January 12, 2027: the budget, the clerk’s revision of the route, the resident’s question, its place on the agenda, the council meeting of November 10, 2026 and our report.",
+      "is": "A timeline from December 2025 to January 2027. Six events, numbered on the axis and listed in order under it.",
+      "runs": [
+       {
+        "before": "A timeline",
+        "left": "of six dated steps",
+        "arrived": ""
+       },
+       {
+        "before": "steps from December",
+        "left": "9,",
+        "arrived": ""
+       },
+       {
+        "before": "2025 to January",
+        "left": "12, 2027: the budget, the clerk’s revision of the route, the resident’s question, its place",
+        "arrived": "2027. Six events, numbered"
+       },
+       {
+        "before": "place on the",
+        "left": "agenda, the council meeting of November 10, 2026",
+        "arrived": "axis"
+       },
+       {
+        "before": "10, 2026 and",
+        "left": "our report.",
+        "arrived": "listed in order under it."
+       }
+      ]
+     },
+     {
+      "was": "Page 19 of Research brief 01, about this brief on Newsprint: how we made it, how to cite it, the colophon, and our editorial signature across the foot. The brief is Illustrative, and the page’s words follow below.",
+      "is": "Page 19 of Research brief 01, about this brief on Newsprint: how we made it, how to cite it, a slot for how to correct it that waits for our editor’s words, what comes next, the colophon, and our editorial signature across the foot. The brief is Illustrative, and the page’s words follow below.",
+      "runs": [
+       {
+        "before": "to cite it,",
+        "left": "",
+        "arrived": "a slot for how to correct it that waits for our editor’s words, what comes next,"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "code-c-24-report-reader",
+   "kind": "figure",
+   "chapter": "reports",
+   "in": "rule-24-3",
+   "kinds": {
+    "text": [
+     {
+      "before": "var(--oa-type-body-small); } .oa-spreads-words",
+      "left": "ul",
+      "arrived": "ul, .oa-spreads-words ol"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-24-5",
+   "kind": "rule",
+   "chapter": "reports",
+   "in": "reports",
+   "kinds": {
+    "text": [
+     {
+      "before": "of ampersand B,",
+      "left": "running off",
+      "arrived": "sunk through the foot of the page at"
+     },
+     {
+      "before": "off the lower",
+      "left": "right corner,",
+      "arrived": "right,"
+     },
+     {
+      "before": "ink outside the",
+      "left": "",
+      "arrived": "trim. The bottom edge takes the cut, and the beak stays whole, 18 pt or more inside the"
+     },
+     {
+      "before": "outside the trim",
+      "left": "",
+      "arrived": "(Rule 04.8)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-24-5-correct",
+   "kind": "figure",
+   "chapter": "reports",
+   "in": "rule-24-5",
+   "kinds": {
+    "text": [
+     {
+      "before": "a large ampersand",
+      "left": "",
+      "arrived": "at the lower right,"
+     },
+     {
+      "before": "ampersand cut by",
+      "left": "",
+      "arrived": "the page’s foot,"
+     },
+     {
+      "before": "cut by its",
+      "left": "lower right corner.",
+      "arrived": "beak inside the trim."
+     },
+     {
+      "before": "right corner. 01",
+      "left": "",
+      "arrived": "Who sets the hours?"
+     },
+     {
+      "before": "· The Public",
+      "left": "RecordIllustrative The decision behind",
+      "arrived": "Record Illustrative: we invented everything in this brief, from"
+     },
+     {
+      "before": "decision behind the",
+      "left": "service.",
+      "arrived": "town to its figures, to show how a brief works."
+     },
+     {
+      "before": "the service. 01",
+      "left": "",
+      "arrived": "Who sets the hours?"
+     },
+     {
+      "before": "· The Public",
+      "left": "RecordIllustrative The decision behind",
+      "arrived": "Record Illustrative: we invented everything in this brief, from"
+     },
+     {
+      "before": "decision behind the",
+      "left": "service.",
+      "arrived": "town to its figures, to show how a brief works."
+     },
+     {
+      "before": "town’s budget for",
+      "left": "a public",
+      "arrived": "its"
+     },
+     {
+      "before": "a public service",
+      "left": "",
+      "arrived": "counter"
+     },
+     {
+      "before": "office that sets",
+      "left": "its",
+      "arrived": "the"
+     }
+    ],
+    "label": [
+     {
+      "was": "The top of the cover: the Oath & Action masthead, the issue number 01 at the right, the kicker Report · The Public Record with its Illustrative label, and the title The decision behind the service.",
+      "is": "The top of the cover: the Oath & Action masthead, the issue number 01 at the right, the kicker Report · The Public Record with the label Illustrative: we invented everything in this brief, from the town to its figures, to show how a brief works., and the title Who sets the hours?",
+      "runs": [
+       {
+        "before": "Public Record with",
+        "left": "",
+        "arrived": "the label Illustrative: we invented everything in this brief, from the town to"
+       },
+       {
+        "before": "Record with its",
+        "left": "Illustrative label,",
+        "arrived": "figures, to show how a brief works.,"
+       },
+       {
+        "before": "and the title",
+        "left": "The decision behind",
+        "arrived": "Who sets"
+       },
+       {
+        "before": "decision behind the",
+        "left": "service.",
+        "arrived": "hours?"
+       }
+      ]
+     },
+     {
+      "was": "Page 1 of Research brief 01, the cover on Newsprint: our masthead with the issue number 01, the series line, the headline The decision behind the service., a line on what the brief follows, its three parts and its date, and a large ampersand running off the lower right corner. Every figure, place and person in the brief is Illustrative, and the page’s words follow below.",
+      "is": "Page 1 of Research brief 01, the cover on Newsprint: our masthead with the issue number 01, the series line, the title Who sets the hours? over a line on what the brief follows, its three parts and its date, and a large ampersand at the lower right, sunk through the page’s foot with its beak inside the trim. Every figure, place and person in the brief is Illustrative, and the page’s words follow below.",
+      "runs": [
+       {
+        "before": "series line, the",
+        "left": "headline The decision behind",
+        "arrived": "title Who sets"
+       },
+       {
+        "before": "decision behind the",
+        "left": "service.,",
+        "arrived": "hours? over"
+       },
+       {
+        "before": "a large ampersand",
+        "left": "running off",
+        "arrived": "at"
+       },
+       {
+        "before": "off the lower",
+        "left": "right corner.",
+        "arrived": "right, sunk through the page’s foot with its beak inside the trim."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-24-6-correct",
+   "kind": "figure",
+   "chapter": "reports",
+   "in": "rule-24-6",
+   "kinds": {
+    "text": [
+     {
+      "before": "the words “hours",
+      "left": "a week”, then the head “Open",
+      "arrived": "open each week"
+     },
+     {
+      "before": "Maria T. is",
+      "left": "free”",
+      "arrived": "free”, then the head “The service closes at 5 p.m. on weekdays”"
+     },
+     {
+      "before": "and two sentences.",
+      "left": "Open",
+      "arrived": "The service closes at 5 p.m. on weekdays 0 hours open each week"
+     },
+     {
+      "before": "T. is free",
+      "left": "0 hours a week",
+      "arrived": ""
+     }
+    ],
+    "label": [
+     {
+      "was": "Page 3’s first finding at true size: the figure 0 with its unit, hours a week, the head Open while Maria T. is free, two sentences and the line Part one, pages 4 to 7. Its words: “The service keeps its hours from 9 a.m. to 5 p.m. on weekdays, while Maria T. is at work. She is free from 7 to 9 p.m., after it closes.”.",
+      "is": "Page 3’s first finding at true size: the figure 0 with its unit, hours open each week while Maria T. is free, the head The service closes at 5 p.m. on weekdays, two sentences and the line Part one, pages 4 to 7. Its words: “The service keeps its hours from 9 a.m. to 5 p.m. on weekdays, while Maria T. is at work. She is free from 7 to 9 p.m., after it closes.”.",
+      "runs": [
+       {
+        "before": "its unit, hours",
+        "left": "a week, the head Open",
+        "arrived": "open each week"
+       },
+       {
+        "before": "T. is free,",
+        "left": "",
+        "arrived": "the head The service closes at 5 p.m. on weekdays,"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-24-7",
+   "kind": "rule",
+   "chapter": "reports",
+   "in": "reports",
+   "kinds": {
+    "text": [
+     {
+      "before": "the ground’s type",
+      "left": "ink; on Prussian,",
+      "arrived": "ink and"
+     },
+     {
+      "before": "Prussian, Inter 600",
+      "left": "",
+      "arrived": "on every dark page, since small reversed type can fill in at a regular weight; no reversed rule under 1 pt,"
+     },
+     {
+      "before": "and no hairline",
+      "left": "",
+      "arrived": "on Prussian"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-24-8-correct",
+   "kind": "figure",
+   "chapter": "reports",
+   "in": "rule-24-8",
+   "kinds": {
+    "text": [
+     {
+      "before": "a resident’s day.",
+      "left": "“I finally understood why the council meeting mattered while there was still time to speak.”",
+      "arrived": "“The doors close at 5 p.m., and I am not free until 7. Who set those hours, and what did they look at?”"
+     }
+    ],
+    "label": [
+     {
+      "was": "Page 5 in its photograph form: the kicker A resident’s question with its Illustrative label, the headline The hours a service keeps shape a resident’s day., the quote and the resident’s name, a 3:1 frame marked Placeholder with the shot written in it, three short columns of text, and the running foot Part one: The question. Its words: ““I finally understood why the council meeting mattered while there was still time to speak.””; “Maria T., a resident and home health aide”; “Photograph to commission”; “A kitchen table with bills and a laptop at night, in available light from the lamp, with the hands in frame and the faces out of it.”; “3:1 · Black and white · Shot list, row 5”; “Focal point: the hands on the left third, the laptop’s screen on the right third, the table’s edge on the bottom third.”; “Light: the lamp alone, as found.”; “Caption to write from the record: who, what, where and when, then the credit.”; “Who sets the hours”; “Her question asks who sets the hours and on what evidence, so an office can answer it. Page 10 names that office and the steps its procedure sets.”; “Where to take part”; “The town clerk’s procedure gives a resident two ways in: a question placed on the council’s agenda, and a turn to speak during public comment, which opens each meeting. The council office, the council’s staff, then publishes the answer with its reasons.”; “After the decision”; “Once the council decides, we go back to the record and report whether the step it named happened, as page 17 sets out.”.",
+      "is": "Page 5 in its photograph form: the kicker A resident’s question with its Illustrative label, the headline The hours a service keeps shape a resident’s day., the quote and the resident’s name, a 3:1 frame marked Placeholder with the shot written in it, three short columns of text, and the running foot Part one: The question. Its words: ““The doors close at 5 p.m., and I am not free until 7. Who set those hours, and what did they look at?””; “Maria T., a resident and home health aide”; “Photograph to commission”; “A kitchen table with bills and a laptop at night, in available light from the lamp, with the hands in frame and the faces out of it.”; “3:1 · Black and white · Shot list, row 5”; “Focal point: the hands on the left third, the laptop’s screen on the right third, the table’s edge on the bottom third.”; “Light: the lamp alone, as found.”; “Caption to write from the record: who, what, where and when, then the credit.”; “Who sets the hours”; “Her question asks who sets the hours and on what evidence, so an office can answer it. Page 10 names that office and the steps its procedure sets.”; “Where to take part”; “The town clerk’s procedure gives a resident two ways in: a question placed on the council’s agenda, and a turn to speak during public comment, which opens each meeting. The council office, the council’s staff, then publishes the answer with its reasons.”; “After the decision”; “Once the council decides, we go back to the record and report whether the step it named happened, as page 17 sets out.”.",
+      "runs": [
+       {
+        "before": "question. Its words:",
+        "left": "““I finally understood why the council meeting mattered while there was still time to speak.””;",
+        "arrived": "““The doors close at 5 p.m., and I am not free until 7. Who set those hours, and what did they look at?””;"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-24-9",
+   "kind": "rule",
+   "chapter": "reports",
+   "in": "reports",
+   "kinds": {
+    "text": [
+     {
+      "before": "the whole page,",
+      "left": "",
+      "arrived": "under"
+     },
+     {
+      "before": "whole page, its",
+      "left": "",
+      "arrived": "own title and reading guide; the spread’s"
+     },
+     {
+      "before": "page, its headline",
+      "left": "",
+      "arrived": "sits"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-24-9-correct",
+   "kind": "figure",
+   "chapter": "reports",
+   "in": "rule-24-9",
+   "kinds": {
+    "text": [
+     {
+      "before": "source line. The",
+      "left": "reading guide serves the whole spread, so it also names the lanes drawn on the facing page. The",
+      "arrived": ""
+     },
+     {
+      "before": "town sets aside.",
+      "left": "The lanes name who acts at each step, and you can take part at steps 2 and 3.",
+      "arrived": ""
+     },
+     {
+      "before": "the source line.",
+      "left": "The reading guide serves the whole spread, so it also names the lanes on page 10.",
+      "arrived": ""
+     }
+    ],
+    "label": [
+     {
+      "was": "Page 11 at true size from its kicker to its source line: the kicker The budget with its Illustrative label, the spread’s headline The council sets the hours that 40 of 100 units buy., the measure line and the reading guide, then the evidence label Illustration with its grade line and the Illustrative data label, three bars, public hours 40 units, the dark bar, facilities 35 units and access 25 units, the notes and the source line. The reading guide serves the whole spread, so it also names the lanes on page 10. Its words: “Units of the service’s budget, each one percent of the 100 units the town sets aside.”; “The lanes name who acts at each step, and you can take part at steps 2 and 3. Public hours is the dark bar.”; “From the town’s budget for fiscal 2026”; “How much a town sets aside for a service does not, by itself, show how good the service is.”; “Source: Town budget for fiscal 2026, table 4.”.",
+      "is": "Page 11 at true size from its kicker to its source line: the kicker The budget with its Illustrative label, the spread’s headline The council sets the hours that 40 of 100 units buy., the measure line and the reading guide, then the evidence label Illustration with its grade line and the Illustrative data label, three bars, public hours 40 units, the dark bar, facilities 35 units and access 25 units, the notes and the source line. Its words: “Units of the service’s budget, each one percent of the 100 units the town sets aside.”; “Public hours is the dark bar.”; “From the town’s budget for fiscal 2026”; “How much a town sets aside for a service does not, by itself, show how good the service is.”; “Source: Town budget for fiscal 2026, table 4.”.",
+      "runs": [
+       {
+        "before": "the source line.",
+        "left": "The reading guide serves the whole spread, so it also names the lanes on page 10.",
+        "arrived": ""
+       },
+       {
+        "before": "town sets aside.”;",
+        "left": "“The lanes name who acts at each step, and you can take part at steps 2 and 3. Public",
+        "arrived": "“Public"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-24-10",
+   "kind": "rule",
+   "chapter": "reports",
+   "in": "reports",
+   "kinds": {
+    "text": [
+     {
+      "before": "equals its row",
+      "left": "",
+      "arrived": "Quote The resident’s question or their account of the problem, in their own words"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-24-12",
+   "kind": "rule",
+   "chapter": "reports",
+   "in": "reports",
+   "kinds": {
+    "text": [
+     {
+      "before": "the brief was",
+      "left": "made and",
+      "arrived": "made,"
+     },
+     {
+      "before": "to cite it,",
+      "left": "",
+      "arrived": "how to correct it and what comes next,"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-24-12-correct",
+   "kind": "figure",
+   "chapter": "reports",
+   "in": "rule-24-12",
+   "kinds": {
+    "text": [
+     {
+      "before": "evidence line, the",
+      "left": "",
+      "arrived": "drawing’s own title and reading guide, the"
+     },
+     {
+      "before": "the source line;",
+      "left": "its",
+      "arrived": "the spread’s"
+     },
+     {
+      "before": "headline, an intro,",
+      "left": "",
+      "arrived": "one axis with its numbered events,"
+     },
+     {
+      "before": "an intro, the",
+      "left": "dated steps with who acts,",
+      "arrived": "events as a numbered list in date order,"
+     },
+     {
+      "before": "to cite it,",
+      "left": "",
+      "arrived": "how to correct it, what comes next,"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-24-13",
+   "kind": "rule",
+   "chapter": "reports",
+   "in": "reports",
+   "kinds": {
+    "text": [
+     {
+      "before": "aiming at PDF/UA-1",
+      "left": "",
+      "arrived": "Fold Where a dark page and a light page share one side of a sheet, the light ground crosses the fold by 4.5 pt onto the dark page, our starting figure. Ask the printer for its folding tolerance, and widen the lap to twice that figure if it is larger"
+     }
+    ]
+   }
+  },
+  {
+   "id": "print",
+   "kind": "chapter",
+   "chapter": "print",
+   "in": "page",
+   "kinds": {
+    "text": [
+     {
+      "before": "sides, a letterhead,",
+      "left": "three",
+      "arrived": "five"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-25-opener",
+   "kind": "figure",
+   "chapter": "print",
+   "in": "print",
+   "kinds": {
+    "text": [
+     {
+      "before": "Open primaries, explained.",
+      "left": "What",
+      "arrived": "A primary is"
+     },
+     {
+      "before": "explained. What the",
+      "left": "rule says, whom it affects",
+      "arrived": "elec­tion that chooses each party’s candidate. This sheet says who may vote in one"
+     },
+     {
+      "before": "committee what you",
+      "left": "think of a bill that would change it.",
+      "arrived": "think."
+     },
+     {
+      "before": "2026, voters rejected",
+      "left": "Ques­tion",
+      "arrived": "Question"
+     },
+     {
+      "before": "Where the general",
+      "left": "elec­tion",
+      "arrived": "election"
+     },
+     {
+      "before": "it. 03 The",
+      "left": "billIllustrative",
+      "arrived": "bill Illustrative: we invented this bill and its hearing."
+     },
+     {
+      "before": "would bring open",
+      "left": "prima­ries",
+      "arrived": "primaries"
+     },
+     {
+      "before": "choose any party’s",
+      "left": "primary",
+      "arrived": ""
+     },
+     {
+      "before": "December 15. Written",
+      "left": "testi­mony",
+      "arrived": "testimony"
+     },
+     {
+      "before": "December 1, 2026Illustrative",
+      "left": "Your moveIllustrative Our",
+      "arrived": "What you can doIllustrative The committee’s address is on its hearing notice and at oathandaction.org/act/h99011, where our"
+     },
+     {
+      "before": "moveIllustrative Our script",
+      "left": "at oathandaction.org/act/h99011",
+      "arrived": ""
+     },
+     {
+      "before": "oathandaction.org/act/h99011 helps you",
+      "left": "tell the committee",
+      "arrived": "say"
+     },
+     {
+      "before": "against, in 90",
+      "left": "seconds of testimony. Send",
+      "arrived": "seconds. Email"
+     },
+     {
+      "before": "the committee by",
+      "left": "",
+      "arrived": "Monday,"
+     },
+     {
+      "before": "committee by December",
+      "left": "14",
+      "arrived": "14."
+     },
+     {
+      "before": "December 5, 2026",
+      "left": "",
+      "arrived": "Chair Whitcomb The committee hearing H.99011 State House, Boston, Massachusetts Illustrative"
+     },
+     {
+      "before": "Connect → Act",
+      "left": "Act · How to take partIllustrative The hearing the vote.",
+      "arrived": "You get 90 seconds."
+     },
+     {
+      "before": "the vote. A",
+      "left": "",
+      "arrived": "free"
+     },
+     {
+      "before": "workshop for anyone",
+      "left": "testifying",
+      "arrived": "speaking at a public hearing"
+     },
+     {
+      "before": "where to sit.",
+      "left": "",
+      "arrived": "Bring a ques­tion about any rule you live with. Act · How to take part Illustrative: we invented this workshop to show how a poster works, so no event is on this date."
+     },
+     {
+      "before": "LibraryIllustrative Meeting Room",
+      "left": "Bring a question Any rule you live with",
+      "arrived": "The room is step-free. To ask for an interpreter or captions, write to us by Thursday, October 29, at oathandaction.org/workshop.Illustrative"
+     },
+     {
+      "before": "Your 90 seconds",
+      "left": "You get 90 seconds.",
+      "arrived": ""
+     }
+    ],
+    "label": [
+     {
+      "was": "The front of a one-page explainer on Newsprint: our Explain masthead, the headline Open primaries, explained., and three numbered blocks headed 01 The rule now, 02 Which primary and 03 The bill, the last under an Illustrative label. A tracker for H.99011, an Illustrative bill, follows at Step 2 of 6: Hearing, with six numbered steps: 1, filed, done on March 3, 2025; 2, hearing, now; 3, committee vote; 4, first chamber; 5, second chamber; 6, governor, each not yet, as of December 1, 2026, under an Illustrative label. A card under a red band, headed Your move with an Illustrative label, asks for written testimony by December 14, and a footer holds our tagline, the date and our web address with its Illustrative label. Its words: “Explainer · Reform 101”; “What the rule says, whom it affects and how to tell the committee what you think of a bill that would change it.”; “In Massachusetts, a party’s members vote only in its primary, and a voter in no party chooses one party’s ballot. On November 3, 2026, voters rejected Question 3, which would have put every candidate for Congress and state office on one primary ballot, 61 to 39 percent.”; “Where the general election is easy to predict, the primary decides the seat. A voter enrolled in another party can vote in that primary only by leaving their party 20 days or more before it.”; “H.99011 would bring open primaries to Massachusetts, letting a voter enrolled in one party choose any party’s primary ballot. The committee hears it on Tuesday, December 15. Written testimony is due by Monday, December 14.”; “The back counts states by primary type and names each source.”; “Our script at oathandaction.org/act/h99011 helps you tell the committee what you think, for or against, in 90 seconds of testimony.”; “Send written testimony to the committee by December 14”; “A country that answers to its people.”; “December 5, 2026”; “oathandaction.org”.",
+      "is": "The front of a one-page explainer on Newsprint: our Explain masthead, the headline Open primaries, explained., and three numbered blocks headed 01 The rule now, 02 Which primary and 03 The bill, the last under the label Illustrative: we invented this bill and its hearing. A tracker for H.99011, an Illustrative bill, follows at Step 2 of 6: Hearing, with six numbered steps: 1, filed, done on March 3, 2025; 2, hearing, now; 3, committee vote; 4, first chamber; 5, second chamber; 6, governor, each not yet, as of December 1, 2026, under an Illustrative label. A card under a red band, headed What you can do with an Illustrative label, asks for written testimony by email by Monday, December 14, and a footer holds our tagline, the date and our web address with its Illustrative label. Its words: “Explainer · Reform 101”; “A primary is the election that chooses each party’s candidate. This sheet says who may vote in one and how to tell the committee what you think.”; “In Massachusetts, a party’s members vote only in its primary, and a voter in no party chooses one party’s ballot. On November 3, 2026, voters rejected Question 3, which would have put every candidate for Congress and state office on one primary ballot, 61 to 39 percent.”; “Where the general election is easy to predict, the primary decides the seat. A voter enrolled in another party can vote in that primary only by leaving their party 20 days or more before it.”; “H.99011 would bring open primaries to Massachusetts, letting a voter enrolled in one party choose any party’s ballot. The committee hears it on Tuesday, December 15. Written testimony is due by Monday, December 14.”; “The back counts states by primary type and names each source.”; “The committee’s address is on its hearing notice and at oathandaction.org/act/h99011, where our script helps you say what you think, for or against, in 90 seconds.”; “Email written testimony to the committee by Monday, December 14.”; “A country that answers to its people.”; “December 5, 2026”; “oathandaction.org”.",
+      "runs": [
+       {
+        "before": "the last under",
+        "left": "an Illustrative label.",
+        "arrived": "the label Illustrative: we invented this bill and its hearing."
+       },
+       {
+        "before": "red band, headed",
+        "left": "Your move",
+        "arrived": "What you can do"
+       },
+       {
+        "before": "written testimony by",
+        "left": "",
+        "arrived": "email by Monday,"
+       },
+       {
+        "before": "· Reform 101”;",
+        "left": "“What",
+        "arrived": "“A primary is"
+       },
+       {
+        "before": "101”; “What the",
+        "left": "rule says, whom it affects",
+        "arrived": "election that chooses each party’s candidate. This sheet says who may vote in one"
+       },
+       {
+        "before": "committee what you",
+        "left": "think of a bill that would change it.”;",
+        "arrived": "think.”;"
+       },
+       {
+        "before": "choose any party’s",
+        "left": "primary",
+        "arrived": ""
+       },
+       {
+        "before": "names each source.”;",
+        "left": "“Our",
+        "arrived": "“The committee’s address is on its hearing notice and at oathandaction.org/act/h99011, where our"
+       },
+       {
+        "before": "source.”; “Our script",
+        "left": "at oathandaction.org/act/h99011",
+        "arrived": ""
+       },
+       {
+        "before": "oathandaction.org/act/h99011 helps you",
+        "left": "tell the committee",
+        "arrived": "say"
+       },
+       {
+        "before": "against, in 90",
+        "left": "seconds of testimony.”; “Send",
+        "arrived": "seconds.”; “Email"
+       },
+       {
+        "before": "the committee by",
+        "left": "",
+        "arrived": "Monday,"
+       },
+       {
+        "before": "committee by December",
+        "left": "14”;",
+        "arrived": "14.”;"
+       }
+      ]
+     },
+     {
+      "was": "A Letter page on white: the wordmark at its head, with our name and web address at the right; a letter dated December 5, 2026 to a committee chair about the hearing on H.99011, signed by Dustin Cathcart, Founder and Editor; and a footer with our tagline and our editorial commitment. The web address, the chair and the bill carry Illustrative labels. Its words: “Oath & Action”; “oathandaction.org”; “Dear Chair Whitcomb,”; “Thank you for scheduling the hearing on H.99011 for December 15. I enclose the one-page explainer we give residents and our 90-second testimony script. Both explain the current rule and what the bill would change, and they show residents how to testify for or against the bill.”; “With respect,”; “A country that answers to its people.”; “Clarity is our duty. Action is our promise.”.",
+      "is": "A Letter page on white: the wordmark at its head, with our name and web address at the right; a letter dated December 5, 2026 to a committee chair, with the chair’s address under the date, about the hearing on H.99011, signed by Dustin Cathcart, Founder and Editor; and a footer with our tagline and our editorial commitment. The web address, the chair’s address, the chair and the bill carry Illustrative labels. Its words: “Oath & Action”; “oathandaction.org”; “Chair Whitcomb”; “The committee hearing H.99011”; “State House, Boston, Massachusetts”; “Dear Chair Whitcomb,”; “Thank you for scheduling the hearing on H.99011 for December 15. I enclose the one-page explainer we give residents and our 90-second testimony script. Both explain the current rule and what the bill would change, and they show residents how to testify for or against the bill.”; “With respect,”; “A country that answers to its people.”; “Clarity is our duty. Action is our promise.”.",
+      "runs": [
+       {
+        "before": "to a committee",
+        "left": "chair",
+        "arrived": "chair, with the chair’s address under the date,"
+       },
+       {
+        "before": "web address, the",
+        "left": "",
+        "arrived": "chair’s address, the"
+       },
+       {
+        "before": "& Action”; “oathandaction.org”;",
+        "left": "",
+        "arrived": "“Chair Whitcomb”; “The committee hearing H.99011”; “State House, Boston, Massachusetts”;"
+       }
+      ]
+     },
+     {
+      "was": "A tall poster on Newsprint for a free, Illustrative workshop on testifying for the first time: the headline The hearing & the vote. set large at the top and a line on what the workshop covers, then the date Thursday, November 5, 6:30 to 8 p.m. at Wrenfield Public Library, a three-part agenda and a card under a red band to save a seat. Its words: “Explain, Track, Connect, Act”; “Act · How to take part”; “A workshop for anyone testifying for the first time: what to say, how long you get and where to sit.”; “6:30 to 8 p.m. · Free”; “Meeting Room”; “Bring a question”; “Any rule you live with”; “6:30 p.m.”; “How a hearing works”; “How a committee schedules a hearing, and who may speak.”; “7 p.m.”; “Your 90 seconds”; “You get 90 seconds. Name the rule and say how it affects you, then ask the committee for what you want. Practice in pairs.”; “7:40 p.m.”; “In the room”; “Where witnesses sit and sign in, and how the committee hears each witness.”; “Save a seat at oathandaction.org/workshop.”.",
+      "is": "A tall poster on Newsprint for a free workshop on speaking at a public hearing for the first time, under the label Illustrative: we invented this workshop to show how a poster works, so no event is on this date. The headline You get 90 seconds. is set large at the top over a line on what the workshop covers, then the date Thursday, November 5, 6:30 to 8 p.m. at Wrenfield Public Library, a line on access, a three-part agenda and a card under a red band to save a seat. Its words: “Explain, Track, Connect, Act”; “A free workshop for anyone speaking at a public hearing for the first time: what to say, how long you get and where to sit. Bring a question about any rule you live with.”; “Act · How to take part”; “6:30 to 8 p.m. · Free”; “Meeting Room”; “The room is step-free. To ask for an interpreter or captions, write to us by Thursday, October 29, at oathandaction.org/workshop.”; “6:30 p.m.”; “How a hearing works”; “How a committee schedules a hearing, and who may speak.”; “7 p.m.”; “Your 90 seconds”; “Name the rule and say how it affects you, then ask the committee for what you want. Practice in pairs.”; “7:40 p.m.”; “In the room”; “Where witnesses sit and sign in, and how the committee hears each witness.”; “Save a seat at oathandaction.org/workshop.”.",
+      "runs": [
+       {
+        "before": "Newsprint for a",
+        "left": "free, Illustrative",
+        "arrived": "free"
+       },
+       {
+        "before": "Illustrative workshop on",
+        "left": "testifying",
+        "arrived": "speaking at a public hearing"
+       },
+       {
+        "before": "for the first",
+        "left": "time:",
+        "arrived": "time, under"
+       },
+       {
+        "before": "first time: the",
+        "left": "",
+        "arrived": "label Illustrative: we invented this workshop to show how a poster works, so no event is on this date. The"
+       },
+       {
+        "before": "time: the headline",
+        "left": "The hearing & the vote.",
+        "arrived": "You get 90 seconds. is"
+       },
+       {
+        "before": "at the top",
+        "left": "and",
+        "arrived": "over"
+       },
+       {
+        "before": "Public Library, a",
+        "left": "",
+        "arrived": "line on access, a"
+       },
+       {
+        "before": "Track, Connect, Act”;",
+        "left": "“Act · How to take part”;",
+        "arrived": ""
+       },
+       {
+        "before": "take part”; “A",
+        "left": "",
+        "arrived": "free"
+       },
+       {
+        "before": "workshop for anyone",
+        "left": "testifying",
+        "arrived": "speaking at a public hearing"
+       },
+       {
+        "before": "and where to",
+        "left": "sit.”;",
+        "arrived": "sit. Bring a question about any rule you live with.”; “Act · How to take part”;"
+       },
+       {
+        "before": "Free”; “Meeting Room”;",
+        "left": "“Bring a question”; “Any rule you live with”;",
+        "arrived": "“The room is step-free. To ask for an interpreter or captions, write to us by Thursday, October 29, at oathandaction.org/workshop.”;"
+       },
+       {
+        "before": "“Your 90 seconds”;",
+        "left": "“You get 90 seconds. Name",
+        "arrived": "“Name"
+       }
+      ]
+     },
+     {
+      "was": "and",
+      "is": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-25-1-correct",
+   "kind": "figure",
+   "chapter": "print",
+   "in": "rule-25-1",
+   "kinds": {
+    "text": [
+     {
+      "before": "· 21/27.5 pt",
+      "left": "What",
+      "arrived": "A primary is"
+     },
+     {
+      "before": "pt What the",
+      "left": "rule says",
+      "arrived": "election"
+     },
+     {
+      "before": "· 14/22 pt",
+      "left": "What",
+      "arrived": "A primary is"
+     },
+     {
+      "before": "pt What the",
+      "left": "rule says, whom it affects",
+      "arrived": "election that chooses"
+     },
+     {
+      "before": "· 10/13.75 pt",
+      "left": "Your move",
+      "arrived": "What you can do"
+     }
+    ],
+    "label": [
+     {
+      "was": "A blank Letter sheet beside the print scale: twelve columns from x 54 to 558, the 16.5 pt baselines and a line 0.5 in inside the trim drawn over the sheet, and each type style named with its size and leading in points, its sample set in the explainer’s own words. Its words: “Display · 69/66 pt”; “Open”; “Headline · 32/33 pt”; “Open primaries”; “Subhead H3 · 20/22 pt”; “Open primaries, explained.”; “Quote · 21/27.5 pt”; “What the rule says”; “Intro · 14/22 pt”; “What the rule says, whom it affects”; “Subhead H4 · 14/16.5 pt”; “01 The rule now”; “Body · 11/16.5 pt”; “In Massachusetts, a party’s members vote only in its primary”; “Caption · 10/13.75 pt”; “The back counts states by primary type”; “Label · 10/13.75 pt”; “Your move”.",
+      "is": "A blank Letter sheet beside the print scale: twelve columns from x 54 to 558, the 16.5 pt baselines and a line 0.5 in inside the trim drawn over the sheet, and each type style named with its size and leading in points, its sample set in the explainer’s own words. Its words: “Display · 69/66 pt”; “Open”; “Headline · 32/33 pt”; “Open primaries”; “Subhead H3 · 20/22 pt”; “Open primaries, explained.”; “Quote · 21/27.5 pt”; “A primary is the election”; “Intro · 14/22 pt”; “A primary is the election that chooses”; “Subhead H4 · 14/16.5 pt”; “01 The rule now”; “Body · 11/16.5 pt”; “In Massachusetts, a party’s members vote only in its primary”; “Caption · 10/13.75 pt”; “The back counts states by primary type”; “Label · 10/13.75 pt”; “What you can do”.",
+      "runs": [
+       {
+        "before": "· 21/27.5 pt”;",
+        "left": "“What",
+        "arrived": "“A primary is"
+       },
+       {
+        "before": "pt”; “What the",
+        "left": "rule says”;",
+        "arrived": "election”;"
+       },
+       {
+        "before": "· 14/22 pt”;",
+        "left": "“What",
+        "arrived": "“A primary is"
+       },
+       {
+        "before": "pt”; “What the",
+        "left": "rule says, whom it affects”;",
+        "arrived": "election that chooses”;"
+       },
+       {
+        "before": "· 10/13.75 pt”;",
+        "left": "“Your move”.",
+        "arrived": "“What you can do”."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-25-3",
+   "kind": "rule",
+   "chapter": "print",
+   "in": "print",
+   "kinds": {
+    "text": [
+     {
+      "before": "and the footer",
+      "left": "",
+      "arrived": "Tracker Six steps on a pitch of 86 pt, two grid columns, so steps 1, 3 and 5 start on the three blocks’ left edges"
+     },
+     {
+      "before": "table beside them",
+      "left": "",
+      "arrived": "Notes on the back Two columns of six grid columns each, 246 pt, about 50 characters a line"
+     },
+     {
+      "before": "and the web",
+      "left": "address",
+      "arrived": "address. The first label on the sheet says what the word means (Rule 13.8)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-25-3-correct",
+   "kind": "figure",
+   "chapter": "print",
+   "in": "rule-25-3",
+   "kinds": {
+    "text": [
+     {
+      "before": "Open primaries, explained.",
+      "left": "What",
+      "arrived": "A primary is"
+     },
+     {
+      "before": "explained. What the",
+      "left": "rule says, whom it affects",
+      "arrived": "elec­tion that chooses each party’s candidate. This sheet says who may vote in one"
+     },
+     {
+      "before": "committee what you",
+      "left": "think of a bill that would change it.",
+      "arrived": "think."
+     },
+     {
+      "before": "2026, voters rejected",
+      "left": "Ques­tion",
+      "arrived": "Question"
+     },
+     {
+      "before": "Where the general",
+      "left": "elec­tion",
+      "arrived": "election"
+     },
+     {
+      "before": "it. 03 The",
+      "left": "billIllustrative",
+      "arrived": "bill Illustrative: we invented this bill and its hearing."
+     },
+     {
+      "before": "would bring open",
+      "left": "prima­ries",
+      "arrived": "primaries"
+     },
+     {
+      "before": "choose any party’s",
+      "left": "primary",
+      "arrived": ""
+     },
+     {
+      "before": "December 15. Written",
+      "left": "testi­mony",
+      "arrived": "testimony"
+     },
+     {
+      "before": "December 1, 2026Illustrative",
+      "left": "Your moveIllustrative Our",
+      "arrived": "What you can doIllustrative The committee’s address is on its hearing notice and at oathandaction.org/act/h99011, where our"
+     },
+     {
+      "before": "moveIllustrative Our script",
+      "left": "at oathandaction.org/act/h99011",
+      "arrived": ""
+     },
+     {
+      "before": "oathandaction.org/act/h99011 helps you",
+      "left": "tell the committee",
+      "arrived": "say"
+     },
+     {
+      "before": "against, in 90",
+      "left": "seconds of testimony. Send",
+      "arrived": "seconds. Email"
+     },
+     {
+      "before": "the committee by",
+      "left": "",
+      "arrived": "Monday,"
+     },
+     {
+      "before": "committee by December",
+      "left": "14",
+      "arrived": "14."
+     },
+     {
+      "before": "bill would bring,",
+      "left": "are the largest group.",
+      "arrived": "hold 15 states, and closed and partially closed prima­ries hold 18 between them."
+     },
+     {
+      "before": "3, on the",
+      "left": "front:",
+      "arrived": "front, is on record:"
+     }
+    ],
+    "label": [
+     {
+      "was": "The front of a one-page explainer on Newsprint: our Explain masthead, the headline Open primaries, explained., and three numbered blocks headed 01 The rule now, 02 Which primary and 03 The bill, the last under an Illustrative label. A tracker for H.99011, an Illustrative bill, follows at Step 2 of 6: Hearing, with six numbered steps: 1, filed, done on March 3, 2025; 2, hearing, now; 3, committee vote; 4, first chamber; 5, second chamber; 6, governor, each not yet, as of December 1, 2026, under an Illustrative label. A card under a red band, headed Your move with an Illustrative label, asks for written testimony by December 14, and a footer holds our tagline, the date and our web address with its Illustrative label. Its words: “Explainer · Reform 101”; “What the rule says, whom it affects and how to tell the committee what you think of a bill that would change it.”; “In Massachusetts, a party’s members vote only in its primary, and a voter in no party chooses one party’s ballot. On November 3, 2026, voters rejected Question 3, which would have put every candidate for Congress and state office on one primary ballot, 61 to 39 percent.”; “Where the general election is easy to predict, the primary decides the seat. A voter enrolled in another party can vote in that primary only by leaving their party 20 days or more before it.”; “H.99011 would bring open primaries to Massachusetts, letting a voter enrolled in one party choose any party’s primary ballot. The committee hears it on Tuesday, December 15. Written testimony is due by Monday, December 14.”; “The back counts states by primary type and names each source.”; “Our script at oathandaction.org/act/h99011 helps you tell the committee what you think, for or against, in 90 seconds of testimony.”; “Send written testimony to the committee by December 14”; “A country that answers to its people.”; “December 5, 2026”; “oathandaction.org”.",
+      "is": "The front of a one-page explainer on Newsprint: our Explain masthead, the headline Open primaries, explained., and three numbered blocks headed 01 The rule now, 02 Which primary and 03 The bill, the last under the label Illustrative: we invented this bill and its hearing. A tracker for H.99011, an Illustrative bill, follows at Step 2 of 6: Hearing, with six numbered steps: 1, filed, done on March 3, 2025; 2, hearing, now; 3, committee vote; 4, first chamber; 5, second chamber; 6, governor, each not yet, as of December 1, 2026, under an Illustrative label. A card under a red band, headed What you can do with an Illustrative label, asks for written testimony by email by Monday, December 14, and a footer holds our tagline, the date and our web address with its Illustrative label. Its words: “Explainer · Reform 101”; “A primary is the election that chooses each party’s candidate. This sheet says who may vote in one and how to tell the committee what you think.”; “In Massachusetts, a party’s members vote only in its primary, and a voter in no party chooses one party’s ballot. On November 3, 2026, voters rejected Question 3, which would have put every candidate for Congress and state office on one primary ballot, 61 to 39 percent.”; “Where the general election is easy to predict, the primary decides the seat. A voter enrolled in another party can vote in that primary only by leaving their party 20 days or more before it.”; “H.99011 would bring open primaries to Massachusetts, letting a voter enrolled in one party choose any party’s ballot. The committee hears it on Tuesday, December 15. Written testimony is due by Monday, December 14.”; “The back counts states by primary type and names each source.”; “The committee’s address is on its hearing notice and at oathandaction.org/act/h99011, where our script helps you say what you think, for or against, in 90 seconds.”; “Email written testimony to the committee by Monday, December 14.”; “A country that answers to its people.”; “December 5, 2026”; “oathandaction.org”.",
+      "runs": [
+       {
+        "before": "the last under",
+        "left": "an Illustrative label.",
+        "arrived": "the label Illustrative: we invented this bill and its hearing."
+       },
+       {
+        "before": "red band, headed",
+        "left": "Your move",
+        "arrived": "What you can do"
+       },
+       {
+        "before": "written testimony by",
+        "left": "",
+        "arrived": "email by Monday,"
+       },
+       {
+        "before": "· Reform 101”;",
+        "left": "“What",
+        "arrived": "“A primary is"
+       },
+       {
+        "before": "101”; “What the",
+        "left": "rule says, whom it affects",
+        "arrived": "election that chooses each party’s candidate. This sheet says who may vote in one"
+       },
+       {
+        "before": "committee what you",
+        "left": "think of a bill that would change it.”;",
+        "arrived": "think.”;"
+       },
+       {
+        "before": "choose any party’s",
+        "left": "primary",
+        "arrived": ""
+       },
+       {
+        "before": "names each source.”;",
+        "left": "“Our",
+        "arrived": "“The committee’s address is on its hearing notice and at oathandaction.org/act/h99011, where our"
+       },
+       {
+        "before": "source.”; “Our script",
+        "left": "at oathandaction.org/act/h99011",
+        "arrived": ""
+       },
+       {
+        "before": "oathandaction.org/act/h99011 helps you",
+        "left": "tell the committee",
+        "arrived": "say"
+       },
+       {
+        "before": "against, in 90",
+        "left": "seconds of testimony.”; “Send",
+        "arrived": "seconds.”; “Email"
+       },
+       {
+        "before": "the committee by",
+        "left": "",
+        "arrived": "Monday,"
+       },
+       {
+        "before": "committee by December",
+        "left": "14”;",
+        "arrived": "14.”;"
+       }
+      ]
+     },
+     {
+      "was": "The back of the explainer on Newsprint: a bar chart of the 50 states by primary type on December 1, 2026, closed 9, partially closed 9, partially open 4, open to unaffiliated voters 8, the dark bar for Massachusetts’s type, open 15 and multi-party 5, then what each type means, a note on Louisiana and the sources, and a footer with our tagline, the date and our web address with its Illustrative label. Its words: “Primary types by state”; “Finding”; “Documented: a federal table of state laws and two newer laws”; “On December 1, 2026, Massachusetts was one of eight states whose primaries were open to unaffiliated voters.”; “States by primary type, 50 states, as of December 1, 2026; the District of Columbia is not in the count.”; “The bars run from the most closed type to the most open, with primaries that put every party on one ballot last. Massachusetts’s type is the dark bar. Open primaries, the type the bill would bring, are the largest group.”; “Closed:”; “only a party’s members vote in its primary.”; “Partially closed:”; “each party decides whether unaffiliated voters may vote in it.”; “Partially open:”; “a voter may choose another party’s primary by declaring it, which may change their party.”; “Open to unaffiliated voters:”; “voters in no party choose one party’s primary.”; “Open:”; “any voter picks one party’s primary.”; “Multi-party:”; “one ballot lists all candidates; the top two or four advance, or the state sets its rules.”; “Louisiana, multi-party: from 2026, its primaries for the U.S. Senate, top court, utility regulator and state school board are party primaries, where voters in no party choose one.”; “Source: U.S. Election Assistance Commission, a secondary source, Primary Types and Laws by State, April 2024, 50 states. Retrieved December 1, 2026. New Mexico Legislature, Senate Bill 16 (2025), Laws 2025, chapter 54, in effect July 1, 2025, New Mexico. Retrieved December 1, 2026. Louisiana Legislature, Act 1 of the 2024 First Extraordinary Session and Act 7 of the 2026 Regular Session, as its Secretary of State describes them in Types of Elections, primaries from 2026, Louisiana. Retrieved December 5, 2026. Our count from the commission’s table, updated for New Mexico’s and Louisiana’s laws as of December 1, 2026; parties set some of these rules, and a state’s type can change between elections. Massachusetts’s rule is M.G.L. c. 53, §§ 37 and 38.”; “Question 3, on the front: Secretary of the Commonwealth of Massachusetts, election statistics, ballot questions, state election of November 3, 2026, Massachusetts. Retrieved December 5, 2026. Yes 1,036,345, no 1,613,458; the shares leave out blank ballots.”; “A country that answers to its people.”; “December 5, 2026”; “oathandaction.org”.",
+      "is": "The back of the explainer on Newsprint: a bar chart of the 50 states by primary type on December 1, 2026, closed 9, partially closed 9, partially open 4, open to unaffiliated voters 8, the dark bar for Massachusetts’s type, open 15 and multi-party 5, then what each type means, a note on Louisiana and the sources, and a footer with our tagline, the date and our web address with its Illustrative label. Its words: “Primary types by state”; “Finding”; “Documented: a federal table of state laws and two newer laws”; “On December 1, 2026, Massachusetts was one of eight states whose primaries were open to unaffiliated voters.”; “States by primary type, 50 states, as of December 1, 2026; the District of Columbia is not in the count.”; “The bars run from the most closed type to the most open, with primaries that put every party on one ballot last. Massachusetts’s type is the dark bar. Open primaries, the type the bill would bring, hold 15 states, and closed and partially closed primaries hold 18 between them.”; “Closed:”; “only a party’s members vote in its primary.”; “Partially closed:”; “each party decides whether unaffiliated voters may vote in it.”; “Partially open:”; “a voter may choose another party’s primary by declaring it, which may change their party.”; “Open to unaffiliated voters:”; “voters in no party choose one party’s primary.”; “Open:”; “any voter picks one party’s primary.”; “Multi-party:”; “one ballot lists all candidates; the top two or four advance, or the state sets its rules.”; “Louisiana, multi-party: from 2026, its primaries for the U.S. Senate, top court, utility regulator and state school board are party primaries, where voters in no party choose one.”; “Source: U.S. Election Assistance Commission, a secondary source, Primary Types and Laws by State, April 2024, 50 states. Retrieved December 1, 2026. New Mexico Legislature, Senate Bill 16 (2025), Laws 2025, chapter 54, in effect July 1, 2025, New Mexico. Retrieved December 1, 2026. Louisiana Legislature, Act 1 of the 2024 First Extraordinary Session and Act 7 of the 2026 Regular Session, as its Secretary of State describes them in Types of Elections, primaries from 2026, Louisiana. Retrieved December 5, 2026.”; “Our count from the commission’s table, updated for New Mexico’s and Louisiana’s laws as of December 1, 2026; parties set some of these rules, and a state’s type can change between elections. Massachusetts’s rule is M.G.L. c. 53, §§ 37 and 38.”; “Question 3, on the front, is on record: Secretary of the Commonwealth of Massachusetts, election statistics, ballot questions, state election of November 3, 2026, Massachusetts. Retrieved December 5, 2026. Yes 1,036,345, no 1,613,458; the shares leave out blank ballots.”; “A country that answers to its people.”; “December 5, 2026”; “oathandaction.org”.",
+      "runs": [
+       {
+        "before": "bill would bring,",
+        "left": "are the largest group.”;",
+        "arrived": "hold 15 states, and closed and partially closed primaries hold 18 between them.”;"
+       },
+       {
+        "before": "Retrieved December 5,",
+        "left": "2026. Our",
+        "arrived": "2026.”; “Our"
+       },
+       {
+        "before": "3, on the",
+        "left": "front:",
+        "arrived": "front, is on record:"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-25-4",
+   "kind": "rule",
+   "chapter": "print",
+   "in": "print",
+   "kinds": {
+    "text": [
+     {
+      "before": "address labeled Illustrative",
+      "left": "",
+      "arrived": "Inside address Under the date at the left margin, four lines at most. For a window envelope, match the envelope maker’s window and keep 1/8 in clear of each window edge however the sheet shifts, as the Postal Service’s Publication 25 asks Second sheet White stock with the lockmark and the page number in the footer and no wordmark; top margin 1 in, the other margins as the first sheet"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-25-4-correct",
+   "kind": "figure",
+   "chapter": "print",
+   "in": "rule-25-4",
+   "kinds": {
+    "text": [
+     {
+      "before": "all of it.",
+      "left": "A",
+      "arrived": "Two"
+     },
+     {
+      "before": "it. A Letter",
+      "left": "page with",
+      "arrived": "pages. The first has"
+     },
+     {
+      "before": "a dated letter",
+      "left": "in its text area",
+      "arrived": "with the chair’s address under the date,"
+     },
+     {
+      "before": "the editorial commitment.",
+      "left": "",
+      "arrived": "The second has no wordmark: a letter’s last paragraph, its close and signature, and a footer with the lockmark and Page 2."
+     },
+     {
+      "before": "December 5, 2026",
+      "left": "",
+      "arrived": "Chair Whitcomb The committee hearing H.99011 State House, Boston, Massachusetts Illustrative"
+     },
+     {
+      "before": "our promise. 1",
+      "left": "",
+      "arrived": "If the committee would like more copies of either before the hearing on H.99011Illustrative, or the sources behind the explainer’s chart, write to the editor and we will send them. With respect, Dustin Cathcart Founder and Editor Page 2 1"
+     },
+     {
+      "before": "its text area,",
+      "left": "",
+      "arrived": "and the second sheet of a longer letter, which carries no wordmark and numbers its page in the footer, each"
+     },
+     {
+      "before": "text area, at",
+      "left": "about",
+      "arrived": "a little under"
+     }
+    ],
+    "label": [
+     {
+      "was": "A Letter page on white: the wordmark at its head, with our name and web address at the right; a letter dated December 5, 2026 to a committee chair about the hearing on H.99011, signed by Dustin Cathcart, Founder and Editor; and a footer with our tagline and our editorial commitment. The web address, the chair and the bill carry Illustrative labels. Its words: “Oath & Action”; “oathandaction.org”; “Dear Chair Whitcomb,”; “Thank you for scheduling the hearing on H.99011 for December 15. I enclose the one-page explainer we give residents and our 90-second testimony script. Both explain the current rule and what the bill would change, and they show residents how to testify for or against the bill.”; “With respect,”; “A country that answers to its people.”; “Clarity is our duty. Action is our promise.”.",
+      "is": "A Letter page on white: the wordmark at its head, with our name and web address at the right; a letter dated December 5, 2026 to a committee chair, with the chair’s address under the date, about the hearing on H.99011, signed by Dustin Cathcart, Founder and Editor; and a footer with our tagline and our editorial commitment. The web address, the chair’s address, the chair and the bill carry Illustrative labels. Its words: “Oath & Action”; “oathandaction.org”; “Chair Whitcomb”; “The committee hearing H.99011”; “State House, Boston, Massachusetts”; “Dear Chair Whitcomb,”; “Thank you for scheduling the hearing on H.99011 for December 15. I enclose the one-page explainer we give residents and our 90-second testimony script. Both explain the current rule and what the bill would change, and they show residents how to testify for or against the bill.”; “With respect,”; “A country that answers to its people.”; “Clarity is our duty. Action is our promise.”.",
+      "runs": [
+       {
+        "before": "to a committee",
+        "left": "chair",
+        "arrived": "chair, with the chair’s address under the date,"
+       },
+       {
+        "before": "web address, the",
+        "left": "",
+        "arrived": "chair’s address, the"
+       },
+       {
+        "before": "& Action”; “oathandaction.org”;",
+        "left": "",
+        "arrived": "“Chair Whitcomb”; “The committee hearing H.99011”; “State House, Boston, Massachusetts”;"
+       }
+      ]
+     },
+     {
+      "was": null,
+      "is": "The second sheet of a longer letter, on white with no wordmark. Its last paragraph, on a bill labeled Illustrative, reads: If the committee would like more copies of either before the hearing on H.99011, or the sources behind the explainer’s chart, write to the editor and we will send them. Under it come the close With respect, the signature of Dustin Cathcart, Founder and Editor, and a footer with the lockmark at the left and Page 2 at the right."
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-25-5",
+   "kind": "rule",
+   "chapter": "print",
+   "in": "print",
+   "kinds": {
+    "text": [
+     {
+      "before": "for covers alone.",
+      "left": "",
+      "arrived": "A deck draws from five layouts: a cover, a section opener, a content slide, a data slide and the ask, which closes the deck on one step with its date."
+     },
+     {
+      "before": "the footer at",
+      "left": "28.",
+      "arrived": "28, and a section’s numeral and the ask’s day set as figures at 288 px."
+     },
+     {
+      "before": "the deck. Specifications",
+      "left": "",
+      "arrived": "Layouts Five: the cover, the section opener, the content slide, the data slide and the ask, which comes last"
+     },
+     {
+      "before": "36, footer 28",
+      "left": "",
+      "arrived": "Figures 288 px, twelve baseline units: a section’s numeral and the ask’s day Section opener The section’s numeral and its question, on Newsprint The ask The one ask card with its wordless red band, the day set large and one step, which is the slide’s title; on Newsprint"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-25-5-correct",
+   "kind": "figure",
+   "chapter": "print",
+   "in": "rule-25-5",
+   "kinds": {
+    "text": [
+     {
+      "before": "all of it.",
+      "left": "Two",
+      "arrived": "Four"
+     },
+     {
+      "before": "title and the",
+      "left": "wordmark, and",
+      "arrived": "wordmark; a light section opener with the numeral 02 over a question;"
+     },
+     {
+      "before": "and a source",
+      "left": "line.",
+      "arrived": "line; and a light slide with a card under a red band, the day 14 set large beside its date, and one step."
+     },
+     {
+      "before": "December 15, 2026",
+      "left": "",
+      "arrived": "1 Which primary 02 Which primary can you vote in? 02 Which primary · 3 of 12"
+     },
+     {
+      "before": "voters can fire",
+      "left": "them”.",
+      "arrived": "them.”"
+     },
+     {
+      "before": "primary · 4",
+      "left": "",
+      "arrived": "of 12 1 What you can do 14 Monday December 2026 Send written testimony on H.99011Illustrative to the committee by Monday, December 14. The committee hears the bill on Tuesday, December 15, 2026. What you can do · 12"
+     },
+     {
+      "before": "cover slide on",
+      "left": "Prussian and",
+      "arrived": "Prussian, then the section opener,"
+     },
+     {
+      "before": "the content slide",
+      "left": "",
+      "arrived": "and the ask"
+     },
+     {
+      "before": "Newsprint, each at",
+      "left": "about",
+      "arrived": "a little under"
+     }
+    ],
+    "label": [
+     {
+      "was": "A slide on Newsprint headed Which primary, with the section number 02, the title A voter enrolled in one party can’t vote in another party’s primary., a sentence on why the primary decides the seat in most districts and one on Massachusetts’s rule, and a source line. Its words: “In most districts the general election is easy to predict, so the contest that decides the seat is a low-turnout primary. In Massachusetts, a party’s members vote only in its primary.”; “Source: our systems atlas, “Whether voters can fire them”.”; “02 Which primary · 4 of 12”.",
+      "is": null
+     },
+     {
+      "was": null,
+      "is": "A slide on Newsprint that opens section 02, Which primary: the numeral 02 set large over the question Which primary can you vote in? Its words: “02 Which primary · 3 of 12”."
+     },
+     {
+      "was": null,
+      "is": "A slide on Newsprint headed Which primary, with the section number 02, the title A voter enrolled in one party can’t vote in another party’s primary., a sentence on why the primary decides the seat in most districts and one on Massachusetts’s rule, and a source line. Its words: “In most districts the general election is easy to predict, so the contest that decides the seat is a low-turnout primary. In Massachusetts, a party’s members vote only in its primary.”; “Source: our systems atlas, “Whether voters can fire them.””; “02 Which primary · 4 of 12”."
+     },
+     {
+      "was": null,
+      "is": "A slide on Newsprint headed What you can do: a card under a red band with the day 14 set large beside Monday, December 2026, the step Send written testimony on H.99011, an Illustrative bill, to the committee by Monday, December 14., and under the card the line The committee hears the bill on Tuesday, December 15, 2026. Its words: “What you can do · 12 of 12”."
+     },
+     {
+      "was": null,
+      "is": "Monday, December 14, 2026"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-25-7",
+   "kind": "rule",
+   "chapter": "print",
+   "in": "print",
+   "kinds": {
+    "text": [
+     {
+      "before": "the headline, at",
+      "left": "288",
+      "arrived": "272"
+     },
+     {
+      "before": "pt, from about",
+      "left": "24",
+      "arrived": "23"
+     },
+     {
+      "before": "of 1,536 by",
+      "left": "576",
+      "arrived": "384"
+     },
+     {
+      "before": "by 576 pt,",
+      "left": "8:3,",
+      "arrived": "4:1,"
+     },
+     {
+      "before": "Inter Tight 800:",
+      "left": "288",
+      "arrived": "272"
+     },
+     {
+      "before": "read from about",
+      "left": "24",
+      "arrived": "23"
+     },
+     {
+      "before": "of 1,536 by",
+      "left": "576",
+      "arrived": "384"
+     },
+     {
+      "before": "by 576 pt,",
+      "left": "8:3,",
+      "arrived": "4:1,"
+     },
+     {
+      "before": "a line alone",
+      "left": "",
+      "arrived": "Access line Whether the room is step-free, and how to ask for an interpreter, with a date; 40 pt, under the room"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-25-7-correct",
+   "kind": "figure",
+   "chapter": "print",
+   "in": "rule-25-7",
+   "kinds": {
+    "text": [
+     {
+      "before": "in large type,",
+      "left": "",
+      "arrived": "a line on access,"
+     },
+     {
+      "before": "Connect → Act",
+      "left": "Act · How to take partIllustrative The hearing the vote.",
+      "arrived": "You get 90 seconds."
+     },
+     {
+      "before": "the vote. A",
+      "left": "",
+      "arrived": "free"
+     },
+     {
+      "before": "workshop for anyone",
+      "left": "testifying",
+      "arrived": "speaking at a public hearing"
+     },
+     {
+      "before": "where to sit.",
+      "left": "",
+      "arrived": "Bring a ques­tion about any rule you live with. Act · How to take part Illustrative: we invented this workshop to show how a poster works, so no event is on this date."
+     },
+     {
+      "before": "LibraryIllustrative Meeting Room",
+      "left": "Bring a question Any rule you live with",
+      "arrived": "The room is step-free. To ask for an interpreter or captions, write to us by Thursday, October 29, at oathandaction.org/workshop.Illustrative"
+     },
+     {
+      "before": "Your 90 seconds",
+      "left": "You get 90 seconds.",
+      "arrived": ""
+     },
+     {
+      "before": "Connect → Act",
+      "left": "Act · How to take partIllustrative The hearing the vote.",
+      "arrived": "You get 90 seconds."
+     },
+     {
+      "before": "the vote. A",
+      "left": "",
+      "arrived": "free"
+     },
+     {
+      "before": "workshop for anyone",
+      "left": "testifying",
+      "arrived": "speaking at a public hearing"
+     },
+     {
+      "before": "where to sit.",
+      "left": "",
+      "arrived": "Bring a ques­tion about any rule you live with. Act · How to take part Illustrative: we invented this workshop to show how a poster works, so no event is on this date."
+     },
+     {
+      "before": "dais in frame.",
+      "left": "8:3,",
+      "arrived": "4:1,"
+     },
+     {
+      "before": "dais across the",
+      "left": "top third.",
+      "arrived": "other two."
+     },
+     {
+      "before": "LibraryIllustrative Meeting Room",
+      "left": "Bring a question Any rule you live with",
+      "arrived": "The room is step-free. To ask for an interpreter or captions, write to us by Thursday, October 29, at oathandaction.org/workshop.Illustrative"
+     },
+     {
+      "before": "Your 90 seconds",
+      "left": "You get 90 seconds.",
+      "arrived": ""
+     },
+     {
+      "before": "Headline, printed poster",
+      "left": "288/288 2.91",
+      "arrived": "272/288 2.75"
+     },
+     {
+      "before": "288/288 2.91 About",
+      "left": "24.3",
+      "arrived": "23.0"
+     },
+     {
+      "before": "6 ft benchmark",
+      "left": "",
+      "arrived": "Access line 40/48 0.40 Close, under the 6 ft benchmark"
+     },
+     {
+      "before": "label on the",
+      "left": "kicker",
+      "arrived": "kicker, the access line"
+     },
+     {
+      "before": "the kicker and",
+      "left": "",
+      "arrived": "the"
+     },
+     {
+      "before": "its headline at",
+      "left": "288",
+      "arrived": "272"
+     }
+    ],
+    "label": [
+     {
+      "was": "A tall poster on Newsprint for a free, Illustrative workshop on testifying for the first time: the headline The hearing & the vote. set large at the top and a line on what the workshop covers, then the date Thursday, November 5, 6:30 to 8 p.m. at Wrenfield Public Library, a three-part agenda and a card under a red band to save a seat. Its words: “Explain, Track, Connect, Act”; “Act · How to take part”; “A workshop for anyone testifying for the first time: what to say, how long you get and where to sit.”; “6:30 to 8 p.m. · Free”; “Meeting Room”; “Bring a question”; “Any rule you live with”; “6:30 p.m.”; “How a hearing works”; “How a committee schedules a hearing, and who may speak.”; “7 p.m.”; “Your 90 seconds”; “You get 90 seconds. Name the rule and say how it affects you, then ask the committee for what you want. Practice in pairs.”; “7:40 p.m.”; “In the room”; “Where witnesses sit and sign in, and how the committee hears each witness.”; “Save a seat at oathandaction.org/workshop.”.",
+      "is": "A tall poster on Newsprint for a free workshop on speaking at a public hearing for the first time, under the label Illustrative: we invented this workshop to show how a poster works, so no event is on this date. The headline You get 90 seconds. is set large at the top over a line on what the workshop covers, then the date Thursday, November 5, 6:30 to 8 p.m. at Wrenfield Public Library, a line on access, a three-part agenda and a card under a red band to save a seat. Its words: “Explain, Track, Connect, Act”; “A free workshop for anyone speaking at a public hearing for the first time: what to say, how long you get and where to sit. Bring a question about any rule you live with.”; “Act · How to take part”; “6:30 to 8 p.m. · Free”; “Meeting Room”; “The room is step-free. To ask for an interpreter or captions, write to us by Thursday, October 29, at oathandaction.org/workshop.”; “6:30 p.m.”; “How a hearing works”; “How a committee schedules a hearing, and who may speak.”; “7 p.m.”; “Your 90 seconds”; “Name the rule and say how it affects you, then ask the committee for what you want. Practice in pairs.”; “7:40 p.m.”; “In the room”; “Where witnesses sit and sign in, and how the committee hears each witness.”; “Save a seat at oathandaction.org/workshop.”.",
+      "runs": [
+       {
+        "before": "Newsprint for a",
+        "left": "free, Illustrative",
+        "arrived": "free"
+       },
+       {
+        "before": "Illustrative workshop on",
+        "left": "testifying",
+        "arrived": "speaking at a public hearing"
+       },
+       {
+        "before": "for the first",
+        "left": "time:",
+        "arrived": "time, under"
+       },
+       {
+        "before": "first time: the",
+        "left": "",
+        "arrived": "label Illustrative: we invented this workshop to show how a poster works, so no event is on this date. The"
+       },
+       {
+        "before": "time: the headline",
+        "left": "The hearing & the vote.",
+        "arrived": "You get 90 seconds. is"
+       },
+       {
+        "before": "at the top",
+        "left": "and",
+        "arrived": "over"
+       },
+       {
+        "before": "Public Library, a",
+        "left": "",
+        "arrived": "line on access, a"
+       },
+       {
+        "before": "Track, Connect, Act”;",
+        "left": "“Act · How to take part”;",
+        "arrived": ""
+       },
+       {
+        "before": "take part”; “A",
+        "left": "",
+        "arrived": "free"
+       },
+       {
+        "before": "workshop for anyone",
+        "left": "testifying",
+        "arrived": "speaking at a public hearing"
+       },
+       {
+        "before": "and where to",
+        "left": "sit.”;",
+        "arrived": "sit. Bring a question about any rule you live with.”; “Act · How to take part”;"
+       },
+       {
+        "before": "Free”; “Meeting Room”;",
+        "left": "“Bring a question”; “Any rule you live with”;",
+        "arrived": "“The room is step-free. To ask for an interpreter or captions, write to us by Thursday, October 29, at oathandaction.org/workshop.”;"
+       },
+       {
+        "before": "“Your 90 seconds”;",
+        "left": "“You get 90 seconds. Name",
+        "arrived": "“Name"
+       }
+      ]
+     },
+     {
+      "was": "and",
+      "is": null
+     },
+     {
+      "was": "The poster’s photograph form on Newsprint, for the same free, Illustrative workshop: the headline The hearing & the vote. and a line on what the workshop covers, a labeled placeholder for a photograph of a resident at a hearing microphone with notes for the photographer, then the date Thursday, November 5, 6:30 to 8 p.m. at Wrenfield Public Library, a three-part agenda and a card under a red band to save a seat. Its words: “Explain, Track, Connect, Act”; “Act · How to take part”; “A workshop for anyone testifying for the first time: what to say, how long you get and where to sit.”; “Photograph to commission”; “A resident testifying at a microphone in a state house hearing room, seen from the side at eye level, with the committee’s dais in frame.”; “8:3, cropped from a 3:2 original · Black and white · Shot list, row 4”; “Focal point: the witness and the microphone on the left third, the dais across the top third.”; “Light: available light, as the room has it.”; “Caption to write from the record: who, what, where and when, then the credit.”; “6:30 to 8 p.m. · Free”; “Meeting Room”; “Bring a question”; “Any rule you live with”; “6:30 p.m.”; “How a hearing works”; “How a committee schedules a hearing, and who may speak.”; “7 p.m.”; “Your 90 seconds”; “You get 90 seconds. Name the rule and say how it affects you, then ask the committee for what you want. Practice in pairs.”; “7:40 p.m.”; “In the room”; “Where witnesses sit and sign in, and how the committee hears each witness.”; “Save a seat at oathandaction.org/workshop.”.",
+      "is": null
+     },
+     {
+      "was": null,
+      "is": "The poster’s photograph form on Newsprint, for the same free workshop, under the same label, Illustrative: we invented this workshop to show how a poster works, so no event is on this date. It holds the headline You get 90 seconds. and a line on what the workshop covers, a labeled placeholder for a photograph of a resident at a hearing microphone with notes for the photographer, then the date Thursday, November 5, 6:30 to 8 p.m. at Wrenfield Public Library, a line on access, a three-part agenda and a card under a red band to save a seat. Its words: “Explain, Track, Connect, Act”; “A free workshop for anyone speaking at a public hearing for the first time: what to say, how long you get and where to sit. Bring a question about any rule you live with.”; “Act · How to take part”; “Photograph to commission”; “A resident testifying at a microphone in a state house hearing room, seen from the side at eye level, with the committee’s dais in frame.”; “4:1, cropped from a 3:2 original · Black and white · Shot list, row 4”; “Focal point: the witness and the microphone on the left third, the dais across the other two.”; “Light: available light, as the room has it.”; “Caption to write from the record: who, what, where and when, then the credit.”; “6:30 to 8 p.m. · Free”; “Meeting Room”; “The room is step-free. To ask for an interpreter or captions, write to us by Thursday, October 29, at oathandaction.org/workshop.”; “6:30 p.m.”; “How a hearing works”; “How a committee schedules a hearing, and who may speak.”; “7 p.m.”; “Your 90 seconds”; “Name the rule and say how it affects you, then ask the committee for what you want. Practice in pairs.”; “7:40 p.m.”; “In the room”; “Where witnesses sit and sign in, and how the committee hears each witness.”; “Save a seat at oathandaction.org/workshop.”."
+     },
+     {
+      "was": "and",
+      "is": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-25-9",
+   "kind": "rule",
+   "chapter": "print",
+   "in": "print",
+   "kinds": {
+    "text": [
+     {
+      "before": "in the press",
+      "left": "file",
+      "arrived": "file. Every rule of 2 pt or less at K 100, a Stone hairline at 0.5 pt; on a ground of more than one ink, reversed type under 12 pt in Inter 600 or heavier. The 2 pt and 12 pt lines are our starting figures: ask the printer for its own specification before the proof, and follow it where the two differ"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-25-9-correct",
+   "kind": "figure",
+   "chapter": "print",
+   "in": "rule-25-9",
+   "kinds": {
+    "text": [
+     {
+      "before": "0. Passes. Inks:",
+      "left": "6;",
+      "arrived": "5;"
+     },
+     {
+      "before": "file Tagged; pages:",
+      "left": "7;",
+      "arrived": "11;"
+     },
+     {
+      "before": "language en-US; bookmarks:",
+      "left": "6.",
+      "arrived": "10."
+     },
+     {
+      "before": "0. Passes. Inks:",
+      "left": "5;",
+      "arrived": "4;"
+     },
+     {
+      "before": "highest total ink:",
+      "left": "261.2",
+      "arrived": "276.1"
+     },
+     {
+      "before": "language en-US; bookmarks:",
+      "left": "5.",
+      "arrived": "4."
+     },
+     {
+      "before": "0. Passes. Inks:",
+      "left": "5;",
+      "arrived": "4;"
+     },
+     {
+      "before": "language en-US; bookmarks:",
+      "left": "42.",
+      "arrived": "45."
+     }
+    ]
+   }
+  },
+  {
+   "id": "colophon",
+   "kind": "front",
+   "chapter": null,
+   "in": "page",
+   "kinds": {
+    "text": [
+     {
+      "before": "approval, built December",
+      "left": "15,",
+      "arrived": "16,"
+     },
+     {
+      "before": "KB. Built December",
+      "left": "15,",
+      "arrived": "16,"
+     },
+     {
+      "before": "15, 2026 at",
+      "left": "20:52",
+      "arrived": "00:51"
+     }
+    ]
+   }
+  }
+ ],
+ "scripts_changed": [
+  "page"
+ ],
+ "nbsp_only": [],
+ "added": [],
+ "removed": [],
+ "counts": {
+  "units_compared": 1610,
+  "units_changed": 60,
+  "runs": 556,
+  "added": 0,
+  "removed": 0,
+  "moved": 0,
+  "scripts_changed": 1,
+  "nbsp_only": 0,
+  "patterns": 86,
+  "runs_in_patterns": 380
+ },
+ "changed_by_chapter": {
+  "(shell and front)": [
+   "top",
+   "colophon"
+  ],
+  "identity": [
+   "identity",
+   "fig-s-03-opener",
+   "rule-03-4",
+   "rule-03-6"
+  ],
+  "ampersand": [
+   "ampersand",
+   "rule-04-1",
+   "rule-04-7",
+   "rule-04-8",
+   "fig-s-04-8-correct"
+  ],
+  "lockmark": [
+   "rule-08-2"
+  ],
+  "symbols": [
+   "rule-10-9",
+   "fig-s-10-9-correct"
+  ],
+  "graphic-devices": [
+   "rule-12-2",
+   "fig-s-12-watermark-correct",
+   "fig-s-12-pattern-correct",
+   "rule-12-7"
+  ],
+  "photography": [
+   "fig-s-16-13-correct"
+  ],
+  "components": [
+   "rule-18-21"
+  ],
+  "web": [
+   "fig-s-20-3-correct",
+   "fig-s-20-about",
+   "fig-s-20-6-correct",
+   "fig-s-20-7-correct",
+   "fig-s-20-8-correct"
+  ],
+  "atlas": [
+   "fig-s-21-home",
+   "fig-s-21-reform",
+   "fig-s-21-register",
+   "fig-s-21-loop",
+   "fig-s-21-14-correct"
+  ],
+  "social-and-video": [
+   "fig-s-23-11-correct",
+   "rule-23-12",
+   "fig-s-23-12-correct",
+   "fig-s-23-captions"
+  ],
+  "reports": [
+   "fig-s-24-opener",
+   "code-c-24-report-reader",
+   "rule-24-5",
+   "fig-s-24-5-correct",
+   "fig-s-24-6-correct",
+   "rule-24-7",
+   "fig-s-24-8-correct",
+   "rule-24-9",
+   "fig-s-24-9-correct",
+   "rule-24-10",
+   "rule-24-12",
+   "fig-s-24-12-correct",
+   "rule-24-13"
+  ],
+  "print": [
+   "print",
+   "fig-s-25-opener",
+   "fig-s-25-1-correct",
+   "rule-25-3",
+   "fig-s-25-3-correct",
+   "rule-25-4",
+   "fig-s-25-4-correct",
+   "rule-25-5",
+   "fig-s-25-5-correct",
+   "rule-25-7",
+   "fig-s-25-7-correct",
+   "rule-25-9",
+   "fig-s-25-9-correct"
+  ]
+ },
+ "patterns": [
+  {
+   "kind": "text",
+   "left": "",
+   "arrived": "& ActionOath",
+   "count": 43,
+   "units": [
+    "fig-s-20-3-correct",
+    "fig-s-20-3-correct",
+    "fig-s-20-3-correct",
+    "fig-s-20-3-correct",
+    "fig-s-20-3-correct",
+    "fig-s-20-about",
+    "fig-s-20-about",
+    "fig-s-20-6-correct",
+    "fig-s-20-6-correct",
+    "fig-s-20-6-correct",
+    "fig-s-20-6-correct",
+    "fig-s-20-6-correct",
+    "fig-s-20-6-correct",
+    "fig-s-20-7-correct",
+    "fig-s-20-7-correct",
+    "fig-s-20-7-correct",
+    "fig-s-20-7-correct",
+    "fig-s-20-7-correct",
+    "fig-s-20-7-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-21-home",
+    "fig-s-21-home",
+    "fig-s-21-home",
+    "fig-s-21-home",
+    "fig-s-21-reform",
+    "fig-s-21-reform",
+    "fig-s-21-reform",
+    "fig-s-21-reform",
+    "fig-s-21-register",
+    "fig-s-21-register",
+    "fig-s-21-register",
+    "fig-s-21-register",
+    "fig-s-21-loop",
+    "fig-s-21-loop",
+    "fig-s-21-loop",
+    "fig-s-21-loop",
+    "fig-s-21-14-correct",
+    "fig-s-21-14-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "",
+   "arrived": "atlasThe",
+   "count": 43,
+   "units": [
+    "fig-s-20-3-correct",
+    "fig-s-20-3-correct",
+    "fig-s-20-3-correct",
+    "fig-s-20-3-correct",
+    "fig-s-20-3-correct",
+    "fig-s-20-about",
+    "fig-s-20-about",
+    "fig-s-20-6-correct",
+    "fig-s-20-6-correct",
+    "fig-s-20-6-correct",
+    "fig-s-20-6-correct",
+    "fig-s-20-6-correct",
+    "fig-s-20-6-correct",
+    "fig-s-20-7-correct",
+    "fig-s-20-7-correct",
+    "fig-s-20-7-correct",
+    "fig-s-20-7-correct",
+    "fig-s-20-7-correct",
+    "fig-s-20-7-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-21-home",
+    "fig-s-21-home",
+    "fig-s-21-home",
+    "fig-s-21-home",
+    "fig-s-21-reform",
+    "fig-s-21-reform",
+    "fig-s-21-reform",
+    "fig-s-21-reform",
+    "fig-s-21-register",
+    "fig-s-21-register",
+    "fig-s-21-register",
+    "fig-s-21-register",
+    "fig-s-21-loop",
+    "fig-s-21-loop",
+    "fig-s-21-loop",
+    "fig-s-21-loop",
+    "fig-s-21-14-correct",
+    "fig-s-21-14-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "",
+   "arrived": "workOur",
+   "count": 43,
+   "units": [
+    "fig-s-20-3-correct",
+    "fig-s-20-3-correct",
+    "fig-s-20-3-correct",
+    "fig-s-20-3-correct",
+    "fig-s-20-3-correct",
+    "fig-s-20-about",
+    "fig-s-20-about",
+    "fig-s-20-6-correct",
+    "fig-s-20-6-correct",
+    "fig-s-20-6-correct",
+    "fig-s-20-6-correct",
+    "fig-s-20-6-correct",
+    "fig-s-20-6-correct",
+    "fig-s-20-7-correct",
+    "fig-s-20-7-correct",
+    "fig-s-20-7-correct",
+    "fig-s-20-7-correct",
+    "fig-s-20-7-correct",
+    "fig-s-20-7-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-21-home",
+    "fig-s-21-home",
+    "fig-s-21-home",
+    "fig-s-21-home",
+    "fig-s-21-reform",
+    "fig-s-21-reform",
+    "fig-s-21-reform",
+    "fig-s-21-reform",
+    "fig-s-21-register",
+    "fig-s-21-register",
+    "fig-s-21-register",
+    "fig-s-21-register",
+    "fig-s-21-loop",
+    "fig-s-21-loop",
+    "fig-s-21-loop",
+    "fig-s-21-loop",
+    "fig-s-21-14-correct",
+    "fig-s-21-14-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "Help",
+   "arrived": "HelpHelp",
+   "count": 43,
+   "units": [
+    "fig-s-20-3-correct",
+    "fig-s-20-3-correct",
+    "fig-s-20-3-correct",
+    "fig-s-20-3-correct",
+    "fig-s-20-3-correct",
+    "fig-s-20-about",
+    "fig-s-20-about",
+    "fig-s-20-6-correct",
+    "fig-s-20-6-correct",
+    "fig-s-20-6-correct",
+    "fig-s-20-6-correct",
+    "fig-s-20-6-correct",
+    "fig-s-20-6-correct",
+    "fig-s-20-7-correct",
+    "fig-s-20-7-correct",
+    "fig-s-20-7-correct",
+    "fig-s-20-7-correct",
+    "fig-s-20-7-correct",
+    "fig-s-20-7-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-21-home",
+    "fig-s-21-home",
+    "fig-s-21-home",
+    "fig-s-21-home",
+    "fig-s-21-reform",
+    "fig-s-21-reform",
+    "fig-s-21-reform",
+    "fig-s-21-reform",
+    "fig-s-21-register",
+    "fig-s-21-register",
+    "fig-s-21-register",
+    "fig-s-21-register",
+    "fig-s-21-loop",
+    "fig-s-21-loop",
+    "fig-s-21-loop",
+    "fig-s-21-loop",
+    "fig-s-21-14-correct",
+    "fig-s-21-14-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "Theme",
+   "arrived": "ThemeTheme",
+   "count": 22,
+   "units": [
+    "fig-s-20-3-correct",
+    "fig-s-20-3-correct",
+    "fig-s-20-3-correct",
+    "fig-s-20-about",
+    "fig-s-20-6-correct",
+    "fig-s-20-6-correct",
+    "fig-s-20-6-correct",
+    "fig-s-20-7-correct",
+    "fig-s-20-7-correct",
+    "fig-s-20-7-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-21-home",
+    "fig-s-21-home",
+    "fig-s-21-reform",
+    "fig-s-21-reform",
+    "fig-s-21-register",
+    "fig-s-21-register",
+    "fig-s-21-loop",
+    "fig-s-21-loop",
+    "fig-s-21-14-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "",
+   "arrived": "Who sets the hours?",
+   "count": 4,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener",
+    "fig-s-24-5-correct",
+    "fig-s-24-5-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "What",
+   "arrived": "A primary is",
+   "count": 4,
+   "units": [
+    "fig-s-25-opener",
+    "fig-s-25-1-correct",
+    "fig-s-25-1-correct",
+    "fig-s-25-3-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "service.",
+   "arrived": "town to its figures, to show how a brief works.",
+   "count": 4,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener",
+    "fig-s-24-5-correct",
+    "fig-s-24-5-correct"
+   ]
+  },
+  {
+   "kind": "label",
+   "left": "and",
+   "arrived": "",
+   "count": 3,
+   "units": [
+    "fig-s-25-opener",
+    "fig-s-25-7-correct",
+    "fig-s-25-7-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "",
+   "arrived": "Bring a ques­tion about any rule you live with. Act · How to take part Illustrative: we invented this workshop to show how a poster works, so no event is on this date.",
+   "count": 3,
+   "units": [
+    "fig-s-25-opener",
+    "fig-s-25-7-correct",
+    "fig-s-25-7-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "",
+   "arrived": "counter",
+   "count": 3,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener",
+    "fig-s-24-5-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "",
+   "arrived": "free",
+   "count": 3,
+   "units": [
+    "fig-s-25-opener",
+    "fig-s-25-7-correct",
+    "fig-s-25-7-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "0 hours a week",
+   "arrived": "",
+   "count": 3,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener",
+    "fig-s-24-6-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "15,",
+   "arrived": "16,",
+   "count": 3,
+   "units": [
+    "top",
+    "colophon",
+    "colophon"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "288",
+   "arrived": "272",
+   "count": 3,
+   "units": [
+    "rule-25-7",
+    "rule-25-7",
+    "fig-s-25-7-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "8:3,",
+   "arrived": "4:1,",
+   "count": 3,
+   "units": [
+    "rule-25-7",
+    "rule-25-7",
+    "fig-s-25-7-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "Act · How to take partIllustrative The hearing the vote.",
+   "arrived": "You get 90 seconds.",
+   "count": 3,
+   "units": [
+    "fig-s-25-opener",
+    "fig-s-25-7-correct",
+    "fig-s-25-7-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "Bring a question Any rule you live with",
+   "arrived": "The room is step-free. To ask for an interpreter or captions, write to us by Thursday, October 29, at oathandaction.org/workshop.Illustrative",
+   "count": 3,
+   "units": [
+    "fig-s-25-opener",
+    "fig-s-25-7-correct",
+    "fig-s-25-7-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "Open",
+   "arrived": "The service closes at 5 p.m. on weekdays 0 hours open each week",
+   "count": 3,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener",
+    "fig-s-24-6-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "RecordIllustrative The decision behind",
+   "arrived": "Record Illustrative: we invented everything in this brief, from",
+   "count": 3,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-5-correct",
+    "fig-s-24-5-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "The lanes name who acts at each step, and you can take part at steps 2 and 3.",
+   "arrived": "",
+   "count": 3,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener",
+    "fig-s-24-9-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "You get 90 seconds.",
+   "arrived": "",
+   "count": 3,
+   "units": [
+    "fig-s-25-opener",
+    "fig-s-25-7-correct",
+    "fig-s-25-7-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "a public",
+   "arrived": "its",
+   "count": 3,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener",
+    "fig-s-24-5-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "its",
+   "arrived": "the",
+   "count": 3,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener",
+    "fig-s-24-5-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "testifying",
+   "arrived": "speaking at a public hearing",
+   "count": 3,
+   "units": [
+    "fig-s-25-opener",
+    "fig-s-25-7-correct",
+    "fig-s-25-7-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "“I finally understood why the council meeting mattered while there was still time to speak.”",
+   "arrived": "“The doors close at 5 p.m., and I am not free until 7. Who set those hours, and what did they look at?”",
+   "count": 3,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener",
+    "fig-s-24-8-correct"
+   ]
+  },
+  {
+   "kind": "label",
+   "left": "A Letter page on white: the wordmark at its head, with our name and web address at the right; a letter dated December 5, 2026 to a committee chair about the hearing on H.99011, signed by Dustin Cathcart, Founder and Editor; and a footer with our tagline and our editorial commitment. The web address, the chair and the bill carry Illustrative labels. Its words: “Oath & Action”; “oathandaction.org”; “Dear Chair Whitcomb,”; “Thank you for scheduling the hearing on H.99011 for December 15. I enclose the one-page explainer we give residents and our 90-second testimony script. Both explain the current rule and what the bill would change, and they show residents how to testify for or against the bill.”; “With respect,”; “A country that answers to its people.”; “Clarity is our duty. Action is our promise.”.",
+   "arrived": "A Letter page on white: the wordmark at its head, with our name and web address at the right; a letter dated December 5, 2026 to a committee chair, with the chair’s address under the date, about the hearing on H.99011, signed by Dustin Cathcart, Founder and Editor; and a footer with our tagline and our editorial commitment. The web address, the chair’s address, the chair and the bill carry Illustrative labels. Its words: “Oath & Action”; “oathandaction.org”; “Chair Whitcomb”; “The committee hearing H.99011”; “State House, Boston, Massachusetts”; “Dear Chair Whitcomb,”; “Thank you for scheduling the hearing on H.99011 for December 15. I enclose the one-page explainer we give residents and our 90-second testimony script. Both explain the current rule and what the bill would change, and they show residents how to testify for or against the bill.”; “With respect,”; “A country that answers to its people.”; “Clarity is our duty. Action is our promise.”.",
+   "count": 2,
+   "units": [
+    "fig-s-25-opener",
+    "fig-s-25-4-correct"
+   ]
+  },
+  {
+   "kind": "label",
+   "left": "A tall poster on Newsprint for a free, Illustrative workshop on testifying for the first time: the headline The hearing & the vote. set large at the top and a line on what the workshop covers, then the date Thursday, November 5, 6:30 to 8 p.m. at Wrenfield Public Library, a three-part agenda and a card under a red band to save a seat. Its words: “Explain, Track, Connect, Act”; “Act · How to take part”; “A workshop for anyone testifying for the first time: what to say, how long you get and where to sit.”; “6:30 to 8 p.m. · Free”; “Meeting Room”; “Bring a question”; “Any rule you live with”; “6:30 p.m.”; “How a hearing works”; “How a committee schedules a hearing, and who may speak.”; “7 p.m.”; “Your 90 seconds”; “You get 90 seconds. Name the rule and say how it affects you, then ask the committee for what you want. Practice in pairs.”; “7:40 p.m.”; “In the room”; “Where witnesses sit and sign in, and how the committee hears each witness.”; “Save a seat at oathandaction.org/workshop.”.",
+   "arrived": "A tall poster on Newsprint for a free workshop on speaking at a public hearing for the first time, under the label Illustrative: we invented this workshop to show how a poster works, so no event is on this date. The headline You get 90 seconds. is set large at the top over a line on what the workshop covers, then the date Thursday, November 5, 6:30 to 8 p.m. at Wrenfield Public Library, a line on access, a three-part agenda and a card under a red band to save a seat. Its words: “Explain, Track, Connect, Act”; “A free workshop for anyone speaking at a public hearing for the first time: what to say, how long you get and where to sit. Bring a question about any rule you live with.”; “Act · How to take part”; “6:30 to 8 p.m. · Free”; “Meeting Room”; “The room is step-free. To ask for an interpreter or captions, write to us by Thursday, October 29, at oathandaction.org/workshop.”; “6:30 p.m.”; “How a hearing works”; “How a committee schedules a hearing, and who may speak.”; “7 p.m.”; “Your 90 seconds”; “Name the rule and say how it affects you, then ask the committee for what you want. Practice in pairs.”; “7:40 p.m.”; “In the room”; “Where witnesses sit and sign in, and how the committee hears each witness.”; “Save a seat at oathandaction.org/workshop.”.",
+   "count": 2,
+   "units": [
+    "fig-s-25-opener",
+    "fig-s-25-7-correct"
+   ]
+  },
+  {
+   "kind": "label",
+   "left": "Page 1 of Research brief 01, the cover on Newsprint: our masthead with the issue number 01, the series line, the headline The decision behind the service., a line on what the brief follows, its three parts and its date, and a large ampersand running off the lower right corner. Every figure, place and person in the brief is Illustrative, and the page’s words follow below.",
+   "arrived": "Page 1 of Research brief 01, the cover on Newsprint: our masthead with the issue number 01, the series line, the title Who sets the hours? over a line on what the brief follows, its three parts and its date, and a large ampersand at the lower right, sunk through the page’s foot with its beak inside the trim. Every figure, place and person in the brief is Illustrative, and the page’s words follow below.",
+   "count": 2,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-5-correct"
+   ]
+  },
+  {
+   "kind": "label",
+   "left": "The front of a one-page explainer on Newsprint: our Explain masthead, the headline Open primaries, explained., and three numbered blocks headed 01 The rule now, 02 Which primary and 03 The bill, the last under an Illustrative label. A tracker for H.99011, an Illustrative bill, follows at Step 2 of 6: Hearing, with six numbered steps: 1, filed, done on March 3, 2025; 2, hearing, now; 3, committee vote; 4, first chamber; 5, second chamber; 6, governor, each not yet, as of December 1, 2026, under an Illustrative label. A card under a red band, headed Your move with an Illustrative label, asks for written testimony by December 14, and a footer holds our tagline, the date and our web address with its Illustrative label. Its words: “Explainer · Reform 101”; “What the rule says, whom it affects and how to tell the committee what you think of a bill that would change it.”; “In Massachusetts, a party’s members vote only in its primary, and a voter in no party chooses one party’s ballot. On November 3, 2026, voters rejected Question 3, which would have put every candidate for Congress and state office on one primary ballot, 61 to 39 percent.”; “Where the general election is easy to predict, the primary decides the seat. A voter enrolled in another party can vote in that primary only by leaving their party 20 days or more before it.”; “H.99011 would bring open primaries to Massachusetts, letting a voter enrolled in one party choose any party’s primary ballot. The committee hears it on Tuesday, December 15. Written testimony is due by Monday, December 14.”; “The back counts states by primary type and names each source.”; “Our script at oathandaction.org/act/h99011 helps you tell the committee what you think, for or against, in 90 seconds of testimony.”; “Send written testimony to the committee by December 14”; “A country that answers to its people.”; “December 5, 2026”; “oathandaction.org”.",
+   "arrived": "The front of a one-page explainer on Newsprint: our Explain masthead, the headline Open primaries, explained., and three numbered blocks headed 01 The rule now, 02 Which primary and 03 The bill, the last under the label Illustrative: we invented this bill and its hearing. A tracker for H.99011, an Illustrative bill, follows at Step 2 of 6: Hearing, with six numbered steps: 1, filed, done on March 3, 2025; 2, hearing, now; 3, committee vote; 4, first chamber; 5, second chamber; 6, governor, each not yet, as of December 1, 2026, under an Illustrative label. A card under a red band, headed What you can do with an Illustrative label, asks for written testimony by email by Monday, December 14, and a footer holds our tagline, the date and our web address with its Illustrative label. Its words: “Explainer · Reform 101”; “A primary is the election that chooses each party’s candidate. This sheet says who may vote in one and how to tell the committee what you think.”; “In Massachusetts, a party’s members vote only in its primary, and a voter in no party chooses one party’s ballot. On November 3, 2026, voters rejected Question 3, which would have put every candidate for Congress and state office on one primary ballot, 61 to 39 percent.”; “Where the general election is easy to predict, the primary decides the seat. A voter enrolled in another party can vote in that primary only by leaving their party 20 days or more before it.”; “H.99011 would bring open primaries to Massachusetts, letting a voter enrolled in one party choose any party’s ballot. The committee hears it on Tuesday, December 15. Written testimony is due by Monday, December 14.”; “The back counts states by primary type and names each source.”; “The committee’s address is on its hearing notice and at oathandaction.org/act/h99011, where our script helps you say what you think, for or against, in 90 seconds.”; “Email written testimony to the committee by Monday, December 14.”; “A country that answers to its people.”; “December 5, 2026”; “oathandaction.org”.",
+   "count": 2,
+   "units": [
+    "fig-s-25-opener",
+    "fig-s-25-3-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "",
+   "arrived": "Chair Whitcomb The committee hearing H.99011 State House, Boston, Massachusetts Illustrative",
+   "count": 2,
+   "units": [
+    "fig-s-25-opener",
+    "fig-s-25-4-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "",
+   "arrived": "Every step belongs to someone. Read the four steps in number order; each names who acts. You can take part at steps 2 and 3.",
+   "count": 2,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "",
+   "arrived": "Fiscal year The 12 months a budget covers. Here, January to December 2026.",
+   "count": 2,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "",
+   "arrived": "How to correct it Waiting for our editor’s words This part will say how to send us a correction and where it goes. What comes next Illustrative On January 12, 2027, we publish what the council decided and whether the step it named happened, as page 17 sets out.",
+   "count": 2,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "",
+   "arrived": "Maria T. is not free until 7 p.m., too late to sign in. Her question, sent on September 15, is on this agenda.",
+   "count": 2,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "",
+   "arrived": "Monday,",
+   "count": 2,
+   "units": [
+    "fig-s-25-opener",
+    "fig-s-25-3-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "",
+   "arrived": "We also count again the hours a week the service is open while Maria T. is free, which page 7 puts at zero.",
+   "count": 2,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "",
+   "arrived": "unit is",
+   "count": 2,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "12, 2027: the budget, the clerk’s revision of the route, the resident’s question, its place",
+   "arrived": "2027. Six events, numbered",
+   "count": 2,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "14",
+   "arrived": "14.",
+   "count": 2,
+   "units": [
+    "fig-s-25-opener",
+    "fig-s-25-3-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "2026, and",
+   "arrived": "2026",
+   "count": 2,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "24",
+   "arrived": "23",
+   "count": 2,
+   "units": [
+    "rule-25-7",
+    "rule-25-7"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "576",
+   "arrived": "384",
+   "count": 2,
+   "units": [
+    "rule-25-7",
+    "rule-25-7"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "5;",
+   "arrived": "4;",
+   "count": 2,
+   "units": [
+    "fig-s-25-9-correct",
+    "fig-s-25-9-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "9,",
+   "arrived": "",
+   "count": 2,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "A useful question has a clear address.",
+   "arrived": "The council sets the hours and hears the public on November 10.",
+   "count": 2,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "Each month",
+   "arrived": "Maria T.’s household brings in",
+   "count": 2,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "Every",
+   "arrived": "Each",
+   "count": 2,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "Four",
+   "arrived": "Maria T.’s question is on the council’s agenda for November 10, and four",
+   "count": 2,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "Ques­tion",
+   "arrived": "Question",
+   "count": 2,
+   "units": [
+    "fig-s-25-opener",
+    "fig-s-25-3-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "Regulations.gov.",
+   "arrived": "Regulations.gov,docket USBC-2026-0760.",
+   "count": 2,
+   "units": [
+    "fig-s-23-11-correct",
+    "fig-s-23-12-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "The town revised its route in",
+   "arrived": "Until",
+   "count": 2,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "When the service is open only while she works,",
+   "arrived": "A visit takes",
+   "count": 2,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "Your moveIllustrative Our",
+   "arrived": "What you can doIllustrative The committee’s address is on its hearing notice and at oathandaction.org/act/h99011, where our",
+   "count": 2,
+   "units": [
+    "fig-s-25-opener",
+    "fig-s-25-3-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "a public",
+   "arrived": "at her town’s",
+   "count": 2,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "about",
+   "arrived": "a little under",
+   "count": 2,
+   "units": [
+    "fig-s-25-4-correct",
+    "fig-s-25-5-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "about",
+   "arrived": "who set",
+   "count": 2,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "and one dated meeting turn",
+   "arrived": "put yours on",
+   "count": 2,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "at oathandaction.org/act/h99011",
+   "arrived": "",
+   "count": 2,
+   "units": [
+    "fig-s-25-opener",
+    "fig-s-25-3-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "billIllustrative",
+   "arrived": "bill Illustrative: we invented this bill and its hearing.",
+   "count": 2,
+   "units": [
+    "fig-s-25-opener",
+    "fig-s-25-3-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "bottom-right corner only.",
+   "arrived": "bottom edge at the right, and keep its beak inside.",
+   "count": 2,
+   "units": [
+    "ampersand",
+    "rule-04-8"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "elec­tion",
+   "arrived": "election",
+   "count": 2,
+   "units": [
+    "fig-s-25-opener",
+    "fig-s-25-3-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "flow into Maria T.’s household,",
+   "arrived": "a month,",
+   "count": 2,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "has",
+   "arrived": "is built from",
+   "count": 2,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "its budget.",
+   "arrived": "it.",
+   "count": 2,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "keeps.",
+   "arrived": "counter.",
+   "count": 2,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "now takes",
+   "arrived": "went to a committee that held no hearing on it. Now it goes on the council’s agenda in",
+   "count": 2,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "of six dated steps",
+   "arrived": "",
+   "count": 2,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "off",
+   "arrived": "through",
+   "count": 2,
+   "units": [
+    "ampersand",
+    "rule-04-8"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "off to use it comes out",
+   "arrived": "off. Two hours cost her one",
+   "count": 2,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "parts in this order.",
+   "arrived": "parts.",
+   "count": 2,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "primary",
+   "arrived": "",
+   "count": 2,
+   "units": [
+    "fig-s-25-opener",
+    "fig-s-25-3-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "prima­ries",
+   "arrived": "primaries",
+   "count": 2,
+   "units": [
+    "fig-s-25-opener",
+    "fig-s-25-3-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "record into steps you can take before the council decides.",
+   "arrived": "same route.",
+   "count": 2,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "rule says, whom it affects",
+   "arrived": "elec­tion that chooses each party’s candidate. This sheet says who may vote in one",
+   "count": 2,
+   "units": [
+    "fig-s-25-opener",
+    "fig-s-25-3-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "seconds of testimony. Send",
+   "arrived": "seconds. Email",
+   "count": 2,
+   "units": [
+    "fig-s-25-opener",
+    "fig-s-25-3-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "service,”",
+   "arrived": "hours?”",
+   "count": 2,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "sets aside",
+   "arrived": "funds a service counter, where residents pay bills and file permits. We count its budget as",
+   "count": 2,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "steps, one fewer than before.",
+   "arrived": "steps.",
+   "count": 2,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "tell the committee",
+   "arrived": "say",
+   "count": 2,
+   "units": [
+    "fig-s-25-opener",
+    "fig-s-25-3-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "testi­mony",
+   "arrived": "testimony",
+   "count": 2,
+   "units": [
+    "fig-s-25-opener",
+    "fig-s-25-3-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "think of a bill that would change it.",
+   "arrived": "think.",
+   "count": 2,
+   "units": [
+    "fig-s-25-opener",
+    "fig-s-25-3-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "units for one public service,",
+   "arrived": "units, so",
+   "count": 2,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "what is left over.",
+   "arrived": "the 20 units she keeps each month.",
+   "count": 2,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "what it saves adds to her savings,",
+   "arrived": "20 are left. Income is a flow, and savings build up as",
+   "count": 2,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "“The decision behind",
+   "arrived": "“Who sets",
+   "count": 2,
+   "units": [
+    "fig-s-24-opener",
+    "fig-s-24-opener"
+   ]
+  }
+ ]
+}

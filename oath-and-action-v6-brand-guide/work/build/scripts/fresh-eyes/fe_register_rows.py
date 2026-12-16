@@ -120,6 +120,37 @@ APPLY2 = {
 for k in ['FE1-04', 'FE1-13', 'FE3-06', 'FE3-13', 'FE3-16', 'FE4-08', 'FE4-11', 'FE4-19', 'FE6-06', 'FE6-11', 'FE6-12', 'FE6-20', 'FE6-21', 'FE7-15',
           'FE9-03', 'FE9-12', 'FE10-05', 'FE10-07', 'FE10-16', 'FE10-19', 'FE12-04', 'FE12-05', 'FE12-15']:
     APPLY2[k] = MADE2
+# Apply 3's first sitting and the identity board, December 15 and 16 (DR-486 to DR-504): a row named here takes this status over APPLY2's and APPLY1's
+MADE3 = 'Made in Apply 3, December 15 and 16'
+LAND3 = 'Approved by name on December 16 (DR-492 to DR-498); the masters land in Apply 3b'
+APPLY3 = {
+    # the named decisions
+    'FE-B07': 'Made in Apply 2, December 10; the end frame’s docket number is spoken and the cut runs 69 seconds (DR-487, A2-ED-8), made in Apply 3, December 15 and 16',
+    'FE-B10': 'Made in Apply 2, December 10, with the locator at every width (DR-478); Rule 12.7’s “Place” row takes the new words (DR-486, A2-DV-6), made in Apply 3, December 15 and 16',
+    'FE-B11': MADE3 + ': the first labels on the brief’s cover, the explainer’s front in the short form (DR-466) and the poster, each with its meaning; Rule 13.8’s row and H03’s sentence were made in Apply 1 (DR-470)',
+    'FE-B13': MADE3 + '; nearest form: the photograph form on Rule 25.7’s plate takes a frame of 1,536 by 384 pt, 4:1, where the approved plate drew 8:3, approved by name on December 16 (DR-503, D5-594). The date keeps its +0.03 em and the printed poster carries no code placeholder (DR-424, DR-425)',
+    'FE-B19': 'Made in part: Apply 1 made chart S27’s title and first note; Apply 2 made S10’s and S39’s titles in one form and S76’s note with the LinkedIn card (DR-481); Apply 3 made S106’s reading guide, December 15 and 16; S25’s title goes to chat 17, and S39’s length, S10’s alt, S76’s unit and S38’s title wait for chat 17’s title pass (A2-DV-1 to A2-DV-3, A2-DV-7)',
+    'FE-B24': MADE3 + '; nearest forms: page 13’s list rows and page 16’s sentence in the editor’s shorter words, and chart S100’s row gap at 10 where Spec 1 gave 6 (D5-581); page 19’s “How to correct it” is a labeled slot (DR-489)',
+    'FE-B25': MADE3 + '; nearest forms: one intro on page 3 for three aims with no “such as a library”, pages 6 and 7’s intros on two lines with no “about”, and page 15’s fiscal year entry in the design director’s short form, last in the rail (D5-577, D5-587)',
+    'FE-B26': 'Approved December 10; open, Apply 3b, last and alone (DR-504)',
+    'FE-B27': MADE3 + ': the three press rows print the studio’s own starting figures, which the printer’s specification replaces, with no source line (D5-577); the figures wait on a printer’s answer (MS-A3-1)',
+    'FE-B28': MADE3 + '; nearest forms: the explainer’s deck on two lines and the back’s record note folded into the Question 3 line (A3-ED-12, A3-ED-13); the ask slide’s kicker “What you can do”; the letter’s inside address “The committee hearing H.99011” (D5-578); the slides’ files numbered in the deck’s order (D5-580); the tracker’s names break alike by the piece’s width, and the key is chat 17’s (A3-DV-3)',
+    'FE-B29': MADE3 + ', but for the cover’s ampersand B master, which lands with C4 in Apply 3b (DR-495)',
+    'FE-B30': 'Made in Apply 3 in part, December 15 and 16: the rule rows that change no drawing, and B raised 2 percent on the tile (D5-579); the drawings were approved by name on December 16, with option a at 16 px (DR-500), and land in Apply 3b',
+    'FE-B35': 'Made in Apply 3 in part, December 15 and 16: the rule rows that change no drawing; the four 48 px fits and the other drawings B35 changes were approved by name on December 16 (DR-499) and land in Apply 3b',
+    **{f'FE-C{n}': LAND3 for n in range(1, 7)},
+    # the row Apply 2 passed on
+    'FE10-06': 'Made in Apply 2, December 10; the last broken reference, in the report page’s frames, is closed in Apply 3, December 15 and 16 (A2-EW-4)',
+    # package A inside the report and print exports
+    'FE3-12': MADE3 + '; nearest form: the explainer’s deck on two lines, without “in Massachusetts” and the bill, and the ask as one step with the committee’s address above it (A3-ED-12)',
+    'FE3-14': MADE3 + '; nearest form: one intro on page 3 for FE4-09, FE3-14 and FE12-06, with no “such as a library”',
+    'FE3-23': MADE3 + ' in the design director’s form (L4): the definition stands last in page 15’s rail, “The 12 months a budget covers. Here, January to December 2026.” (A3-ED-14, D5-587)',
+    'FE4-16': MADE3 + '; nearest form: page 6’s intro on two lines, “Maria T.’s household brings in 100 units a month, and 20 are left.”',
+    'FE8-20': MADE3 + ', as the finding gives it; the atlas title slide 2 quotes is not in the V7 model, open for chat 17’s data refresh (A3-RL-1)',
+    'FE12-06': MADE3 + '; nearest form: one intro on page 3 for three aims',
+}
+for k in ['FE1-15', 'FE4-07', 'FE8-13', 'FE8-14', 'FE12-18']:
+    APPLY3[k] = MADE3
 
 
 def cell(s, n=260):
@@ -150,7 +181,7 @@ def main():
             f0 = d['findings'][v['members'][0]]
             today, prop = cell(f0['meets'], 240), cell(f0['elevation'], 240)
         L.append(f'| FE-{b} | Fresh-eyes panel: {", ".join(v["members"])} | {cell(v["names"], 200)} | {cell(today)} | {cell(v["title"] + ". " + prop, 300)} | '
-                 f'{answered(b)[0]} | {APPLY2.get("FE-" + b, APPLY1.get("FE-" + b, answered(b)[1]))} |')
+                 f'{answered(b)[0]} | {APPLY3.get("FE-" + b, APPLY2.get("FE-" + b, APPLY1.get("FE-" + b, answered(b)[1])))} |')
     L += ['', '### The findings outside the named decisions', '', '| Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |', '|---|---|---|---|---|---|---|']
     for i in sorted(d['findings'], key=key):
         f = d['findings'][i]
@@ -160,7 +191,7 @@ def main():
         who = i.split('-')[0]
         why = WHY.get(o) or f['note']
         status = HOLD[f['bundle']] if o == 'H' else STATUS[o]
-        status = APPLY2.get(i, APPLY1.get(i, status))
+        status = APPLY3.get(i, APPLY2.get(i, APPLY1.get(i, status)))
         L.append(f'| {i} | Fresh-eyes panel, the {ROLE[who]} | {cell(f["where"], 150)} | {cell(f["meets"], 220)} | {cell(f["note"] or f["elevation"], 240)} | {cell(why, 240)} | {status} |')
     L += ['', '### The register analyst’s triage of the 381 rows that stood before this review', '',
           'FE13 gave each standing row one outcome, with its proof or reason and a decision number: 99 already fixed, 35 to elevate now (they feed FE13-01 to FE13-19 above), 142 for the finishing pass, 74 to decline and 31 that need Dustin’s word, 18 of them the relaunch checklist. '
