@@ -310,7 +310,8 @@
     "B30-Wordmark-16-And-24px-At-1-25-Hard-Pixels-Pixel-Masters-Proposed",
     "B30-Wordmark-16-And-24px-At-1-5-Hard-Pixels-Display-Master",
     "B30-Wordmark-16-And-24px-At-1-5-Hard-Pixels-Pixel-Masters-Proposed"
-   ]
+   ],
+   "after_the_fix_turn": "The board words option a as 16 to 19 px tall, the wordmark's own range, by the main session's ruling. I looked at the 20 px case at 1.25 and hold the pick at (a) as worded"
   },
   "b_c2_symmetric_a": {
    "ruling": "Accept",
@@ -338,24 +339,69 @@
   }
  },
  "board": {
-  "sign_as_built": false,
-  "scores": {
-   "craft": 3,
-   "clarity": 3,
-   "brand_fidelity": 4,
-   "usefulness": 4,
-   "evidence_honesty": 3,
-   "accessibility": 4
+  "first_look": {
+   "sign_as_built": false,
+   "scores": {
+    "craft": 3,
+    "clarity": 3,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 3,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "Eleven pictures scaled to the column with hard pixels; at 390 px, 126 of 147 pictures reduced; two pictures with white strips; a typed wordmark in the masthead",
+    "clarity": "The reply slot holds studio words, and B30's choice is not an ask",
+    "brand_fidelity": "Locked lines exact. The board's own masthead types the name with a sans ampersand",
+    "usefulness": "Each card says what was measured, what it replaces, what follows and where it departs",
+    "evidence_honesty": "Captions say 'at its own pixels' over reduced pictures; Rule 08.1's built plate prints today's figures beside the new drawing; one Tested line disagrees with the designer's notes; the Red-Black fits are unseen",
+    "accessibility": "From the designer's check, axe 0 at three widths in both themes, run before the board's last build. I did not run axe"
+   },
+   "musts": 10,
+   "shoulds": 10,
+   "looked_at_utc": "2026-12-15 22:50 to 23:09",
+   "board_built_utc": "2026-12-15 22:49:31"
   },
-  "reasons": {
-   "craft": "Eleven pictures scaled to the column with hard pixels; at 390 px, 126 of 147 pictures reduced; two pictures with white strips; a typed wordmark in the masthead",
-   "clarity": "The reply slot holds studio words, and B30's choice is not an ask",
-   "brand_fidelity": "Locked lines exact. The board's own masthead types the name with a sans ampersand",
-   "usefulness": "Each card says what was measured, what it replaces, what follows and where it departs",
-   "evidence_honesty": "Captions say 'at its own pixels' over reduced pictures; Rule 08.1's built plate prints today's figures beside the new drawing; one Tested line disagrees with the designer's notes; the Red-Black fits are unseen",
-   "accessibility": "From the designer's check, axe 0 at three widths in both themes, run before the board's last build. I did not run axe"
-  },
-  "musts": 10,
-  "shoulds": 10
+  "after_the_fix_turn": {
+   "looked_at_utc": "2026-12-16 00:36 to 00:39",
+   "board_built_utc": "2026-12-16 00:35:52",
+   "bytes": 201939,
+   "pictures": 174,
+   "sign_as_built": true,
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 5,
+    "usefulness": 5,
+    "evidence_honesty": 5,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "No picture is scaled at 1,440 or 390 px; enlargements stand at whole multiples; B30's pictures are cropped close to the letters",
+    "clarity": "Nine asks, three smaller ones and one reply line that answers each by name. C1's yes line runs to a paragraph",
+    "brand_fidelity": "Locked lines exact, and the masthead draws today's 24 px master with ampersand B",
+    "usefulness": "Each yes line names the exports and plates it moves, by piece",
+    "evidence_honesty": "Captions are true at both widths; Tested says what was read and at what reduction; the check line carries the last run",
+    "accessibility": "From the board's own check of 00:35 UTC: axe 0 at 1440, 390 and 360 px in both themes. I did not run axe"
+   },
+   "musts_met": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "M5": true,
+    "M6": true,
+    "M7": true,
+    "M8": true,
+    "M9": true,
+    "M10": true
+   },
+   "remaining_for_dustin": "Nothing he should not be shown",
+   "small_things": [
+    "A capital after a semicolon in Tested (ED)",
+    "Option a's first sentence could be plainer (ED)",
+    "The deck's last line and the date stand close to the photograph frame's ticks, as specified (DD's closing look)"
+   ]
+  }
  }
 }

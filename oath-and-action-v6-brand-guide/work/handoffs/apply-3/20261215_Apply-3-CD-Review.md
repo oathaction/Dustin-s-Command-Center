@@ -137,3 +137,54 @@ Scores as it stands: **Craft 3, Clarity 3, Brand fidelity 4, Usefulness 4, Evide
 6. Largest Musts: the reply line, B30 as an ask, pictures never scaled, captions true at 390 px, five yes lines that name what they move.
 7. One candidate file, the Search ring, still calls itself approved and unchanged.
 8. Files: this review and `20261215_Apply-3-CD-Scores.json`. I changed no other file in the repository.
+
+## After the fix turn
+
+December 16, 2026, 00:36 to 00:39 UTC. I looked at the board as built at 00:35:52 UTC (201,939 bytes, 174 pictures) and its words in `identity-manifest.json`.
+
+**Verdict: show it to Dustin.** All ten Musts are met. Nothing remains that he should not be shown.
+
+**The board, scored again: Craft 4, Clarity 4, Brand fidelity 5, Usefulness 5, Evidence honesty 5, Accessibility 4.** It stood at 3, 3, 4, 4, 3, 4.
+
+| # | Met | What I read |
+|---|---|---|
+| M1 | Yes | The reply box on the built page at 1,440 and 390 px: a line that answers C1 to C6, C6's second question, B35, B30 by option, and T1, T5 and T9, with a note that it takes the studio's recommendation |
+| M2 | Yes | The ask "B30. The wordmark at 16 px tall on screens between 1x and 2x" with options a and b and "The studio's pick is (a)"; the lede's "Nine things"; the card `c-B30` among the cards |
+| M3 | Yes | By script on the built page at 1,440 px: of 174 pictures, 100 stand at their own pixels and 74 two-pixel captures at half, none at any other size. `B30-Wordmark-16px-At-1-25-Hard-Pixels-Display-Master` and its eight companions at 1.25 stand at three times, stacked today, redrawn, display |
+| M4 | Yes | By script at 390 px: the same 100 and 74, none reduced; 151 pictures overflow their boxes and each caption carries "Scroll the picture sideways to see all of it." I read the C2 card, the B30 card and the Red-Black view at 390 px |
+| M5 | Yes | The look line over chapter 08's plates: "The plates' words and figures are still today's. On a yes they take the smooth master's: a field of 48 units, nodes 7 across, a lever 9 across, links 1." |
+| M6 | Yes | `B35-Pillar-Icons-48px-Red-Black-1x-Original` beside `-Proposed`, and the pair with each pixel six times. Red falls where each master's does: Explain's rays, Track's pin and handle, Connect's lens, Act's ring and rays |
+| M7 | Yes | The five yes lines in the manifest. C1 names the sign-offs, the print pieces and the email by piece. C2 names the mastheads and leaves the email to C1, which is right now that the email's picture takes L3's print lockup. C4 counts 28 applications. C6 names the failure plate and says no kit card changes. B35 gives 23 by 31 px and the cover line |
+| M8 | Yes | The ask's title and close say "shallower", with "the same width and 168 pt less height", and the look line says the ask is the frame alone. In `T9-Rule-25-7-Poster-Photograph-Form-Built` the placeholder's lines clear the frame's foot, and the focal point line reads "the dais across the other two" |
+| M9 | Yes | The comment in `20261215_Utility-Search-24px-Candidate.svg`: radius 7.5, the handle from 16, 16, "redrawn from option A", "Candidate of December 15, 2026, a proposal". All 58 candidates now hold the word |
+| M10 | Yes | Tested now says what was looked at and at what reduction, and "No single pixel was read on those pictures." The check line gives the run of 00:35 UTC, with no stale sentence |
+
+What I looked at beside the Musts:
+
+- **B30's ask and card.** Three drawings at each of 16, 20 and 24 px tall, at 1.25, 1.5 and 2. The main session set option a's range at 16 to 19 px tall, the wordmark's own, where my ruling said 16 to 23. I looked at the 20 px case that this adds, `B30-Wordmark-20px-At-1-25-Hard-Pixels-Display-Master`: the display master reads, with a faint seam from C to T that the ask names. I hold the pick at (a) as the board words it.
+- **C1 at 1.25 and 1.5.** `C1-Lockmark-24-And-48px-At-1-25-Hard-Pixels-Smooth-Masters` beside `-Pixel-Masters`: the smooth masters hold at both sizes, as my own capture showed.
+- **The masthead** now draws today's 24 px master, with ampersand B.
+- **The Shoulds.** S1 to S10 are made or answered. S6 became a ruling: the email's masthead picture takes L3's print lockup, and C1's card shows it.
+
+Three small things, none a reason to hold the board:
+
+- Tested has a capital after a semicolon: "at its own pixels; The first was looked at". Owner: ED.
+- Option a reads "The 16 px master also serves screens under 2x, where it draws, at 16 to 19 px tall". "At 16 to 19 px tall, the 16 px master also serves screens under 2x" says the same more plainly. Owner: ED.
+- On the built poster the deck's last line and the date stand close to the frame's corner ticks, as the design director specified. It is for that director's closing look.
+
+### Tested, in this turn
+
+- The manifest's asks, yes lines, reply line, B30's card, the two reworded sight cards and both test lists, read whole.
+- The board in Chromium at 1,440 and 390 px, light theme, one device pixel to a CSS pixel, every picture scrolled into view: 174 pictures loaded, no sideways scroll, each picture's drawn size against its own pixels, and each overflowing box's caption.
+- Read as built pages: at 1,440 px the asks B35 and B30, B30's card and Tested; at 390 px the first screen, B30's ask, the reply, and parts of the C2, B30 and B35 cards.
+- Opened as files at whole multiples: the 16 and 20 px wordmark pictures at 1.25, the lockmark pair at 1.25, the four Red-Black pictures, and the built poster's upper half.
+- Nine lines searched for in the built page: four that must stand and five that must be gone.
+- The Search candidate's comment, and the count of candidates that hold "proposal" (58 of 58). `git status` on `work/build/assets/`: no change.
+- The browser gate, read alone before my one run: "OK to open one". One tab at a time.
+
+### Not tested, in this turn
+
+- The dark theme, 360 px, and axe. I rely on the board's own check of 00:35 UTC.
+- The B30 pictures at 1.5 and at 2, the 24 px pictures at 1.25, the lockmark pair at 1.5, the email's masthead pictures, the new L7 pair and today's poster picture as files. I saw the 24 px row's top on the page.
+- Every screen of the page. I read three clips at 1,440 px and six at 390 px.
+- Whether the editor's two forms of Rules 03.4 and 04.1 now say 16 to 19 px.
