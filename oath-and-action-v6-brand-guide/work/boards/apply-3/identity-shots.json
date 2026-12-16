@@ -1624,18 +1624,18 @@
   "note": ""
  },
  "20261215_T9-Rule-25-7-Poster-Photograph-Form-Today.webp": {
-  "width": 1432,
-  "height": 2136,
+  "width": 1360,
+  "height": 2029,
   "device_scale": 2,
   "source": "the guide's page, plate s-25-7-correct, its second frame, at 1440 px, chapters before chapter 25 hidden in both builds; the page at ed4f1708",
-  "note": "the plate's frame at twice its size on the guide; captured at four device pixels to the CSS pixel by the main session"
+  "note": "the plate's frame at 1.9 times its size on the guide, so the pair stands side by side; captured at 3.8 device pixels to the CSS pixel by the main session"
  },
  "20261215_T9-Rule-25-7-Poster-Photograph-Form-Built.webp": {
-  "width": 1432,
-  "height": 2136,
+  "width": 1360,
+  "height": 2029,
   "device_scale": 2,
   "source": "the guide's page, plate s-25-7-correct, its second frame, at 1440 px, chapters before chapter 25 hidden in both builds; the strict build of 22:45 UTC on December 15",
-  "note": "the plate's frame at twice its size on the guide; captured at four device pixels to the CSS pixel by the main session"
+  "note": "the plate's frame at 1.9 times its size on the guide, so the pair stands side by side; captured at 3.8 device pixels to the CSS pixel by the main session"
  },
  "20261215_C1-Email-Masthead-Picture-2x-Original.webp": {
   "width": 564,

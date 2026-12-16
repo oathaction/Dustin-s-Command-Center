@@ -101,7 +101,7 @@ M = {
                      "One switch at 1x at every size: every screen over 1x draws the display master from 16 px tall, with a gray seam between C and T at 16 px tall on screens under 2x."],
          "pick_k": "The studio’s pick is (a).",
          "pick": ("A soft stem is the smaller fault in a name than a closed joint. The guide’s icons already switch at 2x, so no third "
-                  "figure enters. I captured 16, 20 and 24 px tall at 1.25, 1.5 and 2 device pixels to the CSS pixel. At 20 px tall "
+                  "figure enters. Our identity designer captured 16, 20 and 24 px tall at 1.25, 1.5 and 2 device pixels to the CSS pixel. At 20 px tall "
                   "on a screen of 1.25 the gap from C to T is 0.92 device pixels, a faint seam, which is the weakest case inside "
                   "(a); at 20 px tall on 1.5, and at 24 px tall on both, the gap is over one device pixel and clear.")},
     ],
@@ -131,8 +131,8 @@ M = {
                      "deck and the access line you approved, the frame that fits is 1,536 by 408 pt, about 15 to 4: the same width and "
                      "168 pt less height. Our design director also specified a nine-column frame that keeps 8 to 3 and does not "
                      "recommend it. The plate takes the shallower frame: yes or no?"),
-             "views": [{"label": "The plate’s poster, today beside built", "look": "The headline, the deck, the first label and the access line are the ones you approved on December 10. The ask is the frame alone.", "figs": [f("T9-Rule-25-7-Poster-Photograph-Form-Today", "Today", "Rule 25.7’s correct plate, the photograph form with its 8 to 3 frame"),
-                                                                                   f("T9-Rule-25-7-Poster-Photograph-Form-Built", "Built", "The same form with the frame at 1,536 by 408 pt")]}],
+             "views": [{"label": "The plate’s poster, today beside built", "look": "The headline, the deck, the first label and the access line are the ones you approved on December 10. The ask is the frame alone.", "figs": [f("T9-Rule-25-7-Poster-Photograph-Form-Today", "Today", "Rule 25.7’s correct plate, the photograph form with its 8 to 3 frame. The guide draws this poster 353 px wide; it stands here at 1.9 times that"),
+                                                                                   f("T9-Rule-25-7-Poster-Photograph-Form-Built", "Built", "The same form with the frame at 1,536 by 408 pt, at the same 1.9 times")]}],
              "yes": "Rule 25.7’s correct plate and any row of the rule that states 8 to 3. It is a plate on the guide and has no export."},
         ],
     },
@@ -190,7 +190,7 @@ M = {
         {"id": "C2", "title": "C2. The wordmark’s 16 px and 24 px masters, redrawn on whole pixels",
          "text": ["At 16 px on a 1x screen the name looks slightly soft today. The stems of T, H, I and N start between pixels, the second O is narrower than the first, and the two T’s and the two A’s are four different drawings.",
                   "The proposal sets every stem, bar, foot and apex on a whole pixel and makes each repeated letter one drawing. O and C keep today’s curves, and ampersand B is untouched. Both masters keep their boxes, 152 by 16 px and 221 by 24 px.",
-                  "By my own eye, where the finding gave no figure. Both A’s are one symmetric drawing with feet and apex on whole pixels, at 4 px and 4 px in the small master and 6 px and 8 px in the larger; today’s two A’s lean by a quarter pixel in different directions. In the 24 px master the T bars stand at x 40 to 59 and 150 to 169, I at 171 to 176 and N at 203 to 221, where the first sketch put them: I tried each one pixel either way, and these keep T to H and T to I at 2 px, the display master’s own balance. The first A moved half a pixel left to x 21, which keeps the channel between A and T as it is today."],
+                  "By our identity designer’s eye, where the finding gave no figure. Both A’s are one symmetric drawing with feet and apex on whole pixels, at 4 px and 4 px in the small master and 6 px and 8 px in the larger; today’s two A’s lean by a quarter pixel in different directions. In the 24 px master the T bars stand at x 40 to 59 and 150 to 169, I at 171 to 176 and N at 203 to 221, where the first sketch put them: I tried each one pixel either way, and these keep T to H and T to I at 2 px, the display master’s own balance. The first A moved half a pixel left to x 21, which keeps the channel between A and T as it is today."],
          "views": [
              {"label": "On a 1x screen: the 16 px master at 16 px, the 24 px master at 24 px and at 32 px, on Newsprint",
               "stack": True, "figs": op("C2-Wordmark-Small-Masters-Newsprint-1x", "The two small masters at their own sizes, and the 24 px master at 32 px")},
@@ -372,7 +372,7 @@ M = {
         "lede": "These ask nothing. You approved each on December 10, and they are drawn here so you see them before they land with the answers above.",
         "cards": [
             {"id": "B35b", "title": "B35, from 2x: all 41 symbols at 24 px with a heavier line",
-             "text": ["From 2x the 24 px symbols draw their masters, whose line is 0.50 to 0.63 px. The proposal sets it at 4.3 units, 0.8 px. I read all 41 on this sheet at twice its size. Every gap holds. The two tightest are the calendars of R-06 and the cards of CL-039, and both hold. Market Power, CL-051, keeps today’s line, as you approved, since its windows close at 4.3."],
+             "text": ["From 2x the 24 px symbols draw their masters, whose line is 0.50 to 0.63 px. The proposal sets it at 4.3 units, 0.8 px. Our identity designer read all 41 on this sheet at twice its size. Every gap holds. The two tightest are the calendars of R-06 and the cards of CL-039, and both hold. Market Power, CL-051, keeps today’s line, as you approved, since its windows close at 4.3."],
              "views": [{"label": "All 41 at 24 px on a 2x screen, on Newsprint", "stack": True, "figs": op("B35-Symbols-24px-All-41-Newsprint-2x", "The four pillar icons and the 37 topic and atlas symbols")},
                        {"label": "On Charcoal", "stack": True, "figs": op("B35-Symbols-24px-All-41-Charcoal-2x", "The 41 symbols on Charcoal")}]},
             {"id": "B35c", "title": "B35: two 24 px fits and the Search ring, on a 1x screen",
@@ -405,7 +405,8 @@ M = {
         "Forced colors on a sheet of 26 candidates, light and dark.",
         "The home link’s drawings in the built page with a third, dense drawing added: one displayed at each width, each density and in print.",
         "A look by eye at every capture as it was made, enlarged where it was small.",
-        "A look at every card of this page as built, at 1440 and at 390 px, on whole-page pictures reduced to a third and to a half. At that reduction I read each card’s order, that every picture drew, that pairs stand side by side at 1440 px and that wide pictures scroll in their boxes at 390 px. I did not read single pixels on those pictures. Two pictures changed after that look, the Red-Black enlargement and the avatar tile at its own pixels; I looked at the first as a file and measured both on the page.",
+        "The poster’s built picture, taken again by the main session from the page of stage 1’s closing run, after the design director’s fix, at the same depth on the page as today’s.",
+        "A look at every card of this page as built, at 1440 and at 390 px, on whole-page pictures reduced to a third and to a half. At that reduction the identity designer read each card’s order, that every picture drew, that pairs stand side by side at 1440 px and that wide pictures scroll in their boxes at 390 px. No single pixel was read on those pictures. Two pictures changed after that look, the Red-Black enlargement and the avatar tile at its own pixels; The first was looked at as a file, and both were measured on the page.",
         "On the final page, by script: no picture is drawn at any size but its own at 1440 or at 390 px; 3 pictures stand in a scrolling box at 1440 px, the forced-color sheets, and 151 at 390 px; the page does not scroll sideways at either width.",
     ],
     "not_tested": [
@@ -420,7 +421,6 @@ M = {
         "A screen reader on the masthead’s third drawing. The count is of displayed named images in the page.",
         "The light contrast theme on a candidate in a web page.",
         "The opener’s phone form for C6, and Rule 04.3’s failure plate with its headline in the section style.",
-        "The poster’s built picture, which the main session takes again after the design director’s fix.",
     ],
 }
 
