@@ -842,11 +842,11 @@ R['25.4'] = {
               ('Second sheet', 'White stock with the lockmark and the page number in the footer and no wordmark; top '
                                'margin 1 in, the other margins as the first sheet')],
     'builders': ['Set the office app’s margins from the table before typing the first line.'],
-    # Apply 3, B28 (FE8-17): the plate shows the two sheets, each 353 px wide of its 816 at 1,440 px (Engineer P's
-    # measure, 22:41 UTC)
+    # Apply 3, B28 (FE8-17): the plate shows the two sheets, each 720.7 px wide of its 816 at 1,440 px, stacked at
+    # full width (the design director's L7; Engineer P's measure, 00:14 UTC December 16; typed by the main session)
     'correct_caption': ('The letterhead with a letter set in its text area, and the second sheet of a longer letter, '
-                        'which carries no wordmark and numbers its page in the footer, each at a little over '
-                        'two-fifths of true size on a 1,440 px screen.'),
+                        'which carries no wordmark and numbers its page in the footer, each at a little under '
+                        'nine-tenths of true size on a 1,440 px screen.'),
     'correct_alt': ('Two Letter pages. The first has the wordmark at its head, a dated letter with the chair’s address '
                     'under the date, and a footer with the tagline and the editorial commitment. The second has no '
                     'wordmark: a letter’s last paragraph, its close and signature, and a footer with the lockmark and '
@@ -889,9 +889,10 @@ R['25.5'] = {
     'builders': ['Save the .pptx from PowerPoint with its fonts embedded, then open it in a second app before sending '
                  'it and check that its fonts and titles hold.'],
     # Apply 3, B28: the plate draws four of the five layouts, in the deck's order; Rule 25.6's plate holds the data
-    # slide. Each slide draws 169 px wide of its 1,920 at 1,440 px (Engineer P's measure, 22:41 UTC)
+    # slide. Each slide draws 351.3 px wide of its 1,920 at 1,440 px, two to a row (L8; Engineer P's measure, 00:14 UTC
+    # December 16; typed by the main session)
     'correct_caption': ('The cover slide on Prussian, then the section opener, the content slide and the ask on '
-                        'Newsprint, each at a little under a tenth of its 1,920 px width on a 1,440 px screen.'),
+                        'Newsprint, each at a little under a fifth of its 1,920 px width on a 1,440 px screen.'),
     'correct_alt': ('Four slides: a dark blue cover with a white title and the wordmark; a light section opener with '
                     'the numeral 02 over a question; a light slide with a two-line title, a short paragraph and a '
                     'source line; and a light slide with a card under a red band, the day 14 set large beside its '
