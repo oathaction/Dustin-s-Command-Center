@@ -429,6 +429,27 @@ def main():
     old = json.loads(OUT.read_text()) if OUT.exists() else {}
     M["reply_line"] = old.get("reply_line")
     M["reply_note"] = old.get("reply_note")
+    # The copy editor's rows on the board's words (a fresh read of December 16, placed by the main session): each is
+    # (the words as they stood, the replacement), kept in identity-editor-rows.json and applied here, so a rebuild keeps
+    # them. A row that matches nothing, or more than one string, is reported and never guessed at.
+    rows_file = OUT.with_name("identity-editor-rows.json")
+    if rows_file.exists():
+        rows = json.loads(rows_file.read_text(encoding="utf-8"))
+        text = json.dumps(M, indent=1, ensure_ascii=False)
+        missed = []
+        for old_words, new_words in rows:
+            a = json.dumps(old_words, ensure_ascii=False)[1:-1]
+            b = json.dumps(new_words, ensure_ascii=False)[1:-1]
+            n = text.count(a)
+            if n == 1 or (n > 1 and old_words.startswith("Twins outside")):
+                text = text.replace(a, b)
+            else:
+                missed.append((n, old_words[:70]))
+        for n, w in missed:
+            print(f"editor row not placed ({n} matches): {w}")
+        OUT.write_text(text)
+        print(f"editor rows: {len(rows) - len(missed)} of {len(rows)} placed")
+        return
     OUT.write_text(json.dumps(M, indent=1, ensure_ascii=False))
     print(f"{OUT.relative_to(ROOT)}: {len(M['asks'])} asks, {len(M['twins']['asks'])} twins, {len(M['cards'])} cards, {len(M['sight']['cards'])} cards for sight")
 

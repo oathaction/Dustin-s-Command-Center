@@ -1,0 +1,63 @@
+# Apply 3: where things stand at stop 1 (the identity board)
+
+Written by the main session at 00:44 UTC on December 16, 2026, so a new chat can go on from here if this one ends before Dustin answers. It is a working note; handoff V51 replaces it at the close.
+
+## What is done
+
+- **Stage 1 is built, checked and committed** at 9440cac8 (the built content is 2157c67b): the print build (B11's first labels, B13, B24, B25, B27, B28, B29's cover, S106's guide, eleven package A findings), DR-486, DR-487 with chapter 23, DR-490's three items, B29 and B30's rule rows in the guide, Rule 10.9's additions, the report renderer's three repairs and the kit's atlas record. The closing run's log is in scratch (`close1/log/run.log`); its figures are in `20261215_Apply-3-Main-Session-Notes.md`, last rows.
+- **The identity board is published privately:** https://claude.ai/artifact/Qe8cB1S6ntMD5JVXdtdNvf (slug bf716573-8f7b-4007-84be-bf7b67fdecec, version 1797381852-df3f). Its file is `work/boards/apply-3/20261215_Apply-3-Identity-Board.html`, built by `apply3_identity_manifest.py` (which applies `identity-editor-rows.json`) and `apply3_identity_board_build.py --check`. The creative director would sign every drawing and scores the board 4, 4, 5, 5, 5, 4.
+- **The 58 candidates** are in `work/boards/apply-3/candidate-masters/`. Nothing under `work/build/assets/` has changed.
+
+## What Dustin is asked, and the reply line
+
+"Identity board: by name, C1, C2, C3, C4, C5 and C6: yes; C6's second question: yes; B35's four fits: yes; B30 at 16 px: option a; T1, T5 and T9: yes."
+
+Each ask's words and what a yes lands are in `work/boards/apply-3/identity-manifest.json` (`asks`, `twins`).
+
+## What follows his answer
+
+1. Log each answer as a DR row (DR-492 on) and write "identity answer logged" in the main session's notes.
+2. **Stage 2, the landing.** Engineer I lands each asset from the identity designer's landing list (`20261215_Apply-3-Identity-Notes.md`, "Contracts"; `apply3_identity_land.py` and its map), then the rules and plates of chapters 03, 04, 08, 09, 10, 12 and 17, the sprite, the shell, the masthead's code set, the chart card's sign-off and the proofs' avatar plate, with the editor's stage 2 rows (J1 to J35 in `20261215_Apply-3-Editor-Notes.md`; I19b, "weight" for "ink" in Rule 04.7, is already ruled). Engineer P takes the masters' file names in the report and print renderers; Engineer V the kit's screens, the email's masthead picture and C6's floor. Then one closing run of every chapter's order (the script is copied to `work/build/scripts/apply/apply3_close_run.sh`), and a pixel proof of every moved export against stage 1's exports, each changed box read against the mark that moved. Stage 1's exports are the tree at commit 9440cac8.
+3. **Stage 3:** B26 last and alone (the design director's Spec 17; the editor's set 3), with chapters 05 to 07 through the systems chain and a pixel proof that only display lines moved.
+4. **The close:** the strict build; veraPDF; the closing checks with the guide; the quick check and the four-width check (`--no-captures`) on a clean copy; the design director's second look (Engineer P's fix turn, chapter 03's rebuilt opener, the poster's deck and date beside the frame's corner ticks); the creative director's rescore, B07's accessibility among it; chapter 19's results plate; one print of the whole page to PDF; the closing board; version 22; the clerk's ledgers, register rows and text diff map; the tracker; handoff V51.
+
+## Still owed from stage 1
+
+- The second quick check, started at 00:31 UTC on the clean copy of 9440cac8; its log goes to `20261216_Apply-3-Quick-Check-2-Log.txt`.
+- The design director's second look, above.
+- The decision log's rows for this chat's routine calls: the owners' "Routine calls" sections and the main session's own list below are not yet numbered (next number D5-575).
+
+## The main session's calls, not yet in the decision log
+
+- Early quick check: started 21:24 UTC on the working tree's page built to S/qc1/guide.html after EP's "chapter 24 first run done, 21:15 UTC" (strict build wrote the page at 15,596,877 or so with stale-plate warnings from other owners' files mid-change; the check reads the page as drawn). Reason: D5-543, the page Dustin approves is the guide.
+- AL's request 1 (name plate 0:03): register row AL3-1, not made. AL's R13 limit: second ask on C6 card. RL req 1 (FE8-20 title not in V7 model): period only, register row. RL req 2: B27 figures are studio's own; closing board says so.
+- 21:58 rulings on ED's and DD's requests (see Main-Session-Notes): photograph form 15:4 built, asked by name at stop 1; slides renumbered in deck order (two renames); S107 names DV; figures file EI; V10/T3/T8 made; T1/T5/R13 asks; inside address no invented committee; atlas_test T15 line EV; tile rise in tile()/avatar() stage 1; S106 generator line stands.
+- Stop 1 asks so far: C1-C6, B35 four fits, C6's R13 sentence, T1 (Rule 12.2 heading), T5 (Rule 04.3/04.6 rows "on a 1x screen"), photograph form's frame as built.
+- 22:01 S107: no forced break possible (K.wrap); names break alike at 656 kit px; guard apply3_dv_tracker_names.mjs must run at each close; A3-DV-3 chat 17
+- 22:06 for DD's look: ask slide's foot line sets at 36 px vs Rule 25.5 body floor 48 (ED item 9); captions of Rule 25.4/25.5 plates need scales from EP (A3-ED-11)
+- early quick check PASS: 21:26:21 to 22:21:38 UTC, page built from the working tree at about 21:25 (15,59x,xxx bytes; see ls), 2 widths, 466 rules, 948 specimens, 5,727 links, 0 failures; log copied to work/handoffs/apply-3/20261215_Apply-3-Quick-Check-Early-Log.txt. It read the page as it stood then: EP's first six items, EI's first rows; not the later print build.
+- 22:25 EI stage 1 done 22:22 (+5,209 bytes in 17 files; strict build 15,615,724 with 27 stale warnings from EP's plates). Rulings: proofs avatar twin made in stage 2 (EI); stage 2 writers social-data-card.js, c-18-masthead, ch01, s1 = EI; one threshold for the marks (DR-180's), not 1.5; ED to remove 1.5 from Rules 03.4/04.1 in read turn; DD look list: ch03 opener (no spec, built from sketch), Spec 16's 330 vs 310, Rule 12.4 B 232 vs 268, phone sideways scroll of true-size plates; ED read list: Rule 10.9 why, Rule 03.4 builders line.
+- 22:34 EV stage 1 done 22:32. Footer +13,764 bytes over 44 plate frames (no estimate); DR-487 +350; FE2-10 +1,855. 35 exports moved at 22:02 (28 EV named, 7 EP). EV breached rule 8 once at 21:13 (kit build on WAIT). New pace keys seconds/spoken_words in kit + check-dimensions. Probe agent PX a5390bafd1132202b for the 90 pixels.
+- DD look list adds: key "3" on upright end frame safe areas (EV3-3).
+- 22:39 pixel probe: position is the cause (0 px at same depth; 90 px reproduced by a 2,040 px spacer on the start page). Scripts copied to work/build/scripts/apply/apply3_px_*. V51 working note: compare plates at the same depth.
+- 22:50 EP stage 1 done 22:44: page 15,635,316 (strict 0 warnings after my gens run 22:45); veraPDF 6 of 7 (A43 = G4-07, chat 17); compare: EP's 56 files: 17 same, 32 moved, 5 new, 2 gone (renames). B27 moved press PDFs of A45, A46, A48, A49 too (press_pdf.py). EP slips: kit build on WAIT 21:15; one git show 22:07.
+- IDN stage 1 done ~22:58: 58 candidates, board 145 pictures -> 147 with T9 (main session captured T9 at same depth, DPR 4). IDN slips: a generator run opened a browser before reading the gate at 21:45 during the guide check.
+- Stop 1 asks now: C1..C6, C6b, B35 fits, B30 16px wordmark choice (new), T1, T5, T9.
+- looks running: DD, AL, DV, ED (resumed 22:47); CD look 1 at identity board.
+- TODO main: README line 325 (288 -> 272 pt) with ED's exact words; reader css ol beside ul (c-24-report-reader.css + twin c-18?) via fix engineer; README rotation log? 
+- 22:53 ED read done: 58 changed units all mapped; ED typed 4 fixes at 22:50 (kit must rerun ch24 order, ch25 A46 A48 + generator): page 15 rail entry out -> pointer (A3-ED-14, needs my ruling after DD's look: does page 11 define fiscal year? FE3-23's aim is a definition); three alts; two plate captions' scales. Words for EI I16b/I17b/I18b (1.5 out; BUT 16px choice to Dustin: ED to write both forms). A47 plate_head for EP. Shoulds: first labels read "ILLUSTRATIVE : we invented" as PDF text (EP, AL); total ink 276.1 vs 280.
+- README line 325 typed by main session (288 -> 272 pt), 23:1x UTC.
+- 22:57 DD look: 12 fixes (9 Must, 3 Should). L4 governs page 15. L12 register. ED+EI resumed for fix turns. EP fix turn waits for AL + DV. DD slip: one git show (failed).
+- 22:58 ED turn 4: L4 typed 22:58(?) clock per ED; J34/J35 two forms of the 16 px clause; NOTE for IDN fix turn: the wordmark's 16 px master runs 16 to 19 px (not 23, which is B's range): the board's B30 choice and clause say 16 to 19 px tall. Letter's 3 Illustrative labels: no change; one line for finishing pass (register).
+- 23:03 DV sign-off: pages 10, 13, explainer back+front signed; page 12 sent back -> L3 (EP). V51 note: reader pages' pixel proof from exports. 12 chart pictures in img/.
+- 23:11 CD look 1: signs all drawings (scores 4-5; C4 all 5); board Craft 3, Clarity 3, Fidelity 4, Usefulness 4, Evidence 3, Accessibility 4; 10 Musts. IDN fix turn started. Reply line set in manifest. After IDN: retake T9 built picture after EP's L2; ED reads board words; --check; main reads board; CD confirmation; publish; STOP 1.
+- 23:14 EI fix turn done 23:14: I16b-18b typed; L11 second course (L1 and S1 rise to L5's cap height; L1 400 px wide from 718 px); L10 baselines; EI3-8 register (L12). DD has not seen rebuilt opener: include in DD's second look.
+- 23:25 AL check done 23:25: 3 Musts (EP, reading PDFs), S1-S5. AL slip: one run on WAIT. Fix turns started: EP (all), ED (focal line, p19 label, words for IDN), EV (user-select). IDN fix turn running. After: stage-1 closing run by main (all orders by script, compare, strict, guard, checks) -> commit -> quick check 2 on clean copy; retake T9; DD second look (EP fixes + ch03 opener); board: ED words read, --check, main reads, CD confirm, publish, STOP 1.
+- 23:27 ED turn 5: focal line typed 23:27; notes.next_label key; Words for IDN (S7, S8, M8; J32 rewritten true under either form). I19b ink->weight: EI next turn (stage 2 first run or the stage-1 close if EI is resumed).
+- 23:32 closing run script S/close_run.sh <label>; fixed --out S/closeout (press PDF IDs follow working folder, A2-EW-8). Tell engineers in stage 2 to build with --out S/closeout or expect ID-only moves.
+- 00:14 main session typed two captions' scales in phase4_ch25_words.py (A3-EP-14): 'a little under nine-tenths of true size' (720.7/816 = 0.883), 'a little under a fifth of its 1,920 px width' (351.3/1920 = 0.183). Container restarted ~23:46 UTC Dec 15; scratch, repo, tools survived; EP resumed itself and finished 00:14 Dec 16. EP page 15,640,445 (23:56). EP: 30 faint px on press page 13 unexplained (not tested).
+- 00:32 Stage 1 close: commit 9440cac8 (built content 2157c67b). Strict 0 warnings 15,640,464 (net 240,311; 359,536 under 16 MB; stage 1 +45,050). All orders 0 faults; atlas 1,408 PASS; export_checks 169/169; check-dimensions 314/314; tracker guard pass; veraPDF 6 of 7 (A43 G4-07); closing_checks PASS 0 failures; compare vs start 158 same, 60 moved, 5 new, 2 gone of 225. Clean copy (git archive + extract + boards/phase-2 + boards/phase-3/round-0/palettes) builds the same page but the build time. Second worker restart at ~00:29 UTC (machine uptime 0); disk survived. Quick check 2 started 00:32 on clean copy. Stage-1 base saved S/stage1 (exports, plates, guide.html).
+- 00:36 identity board: main session retook T9 pair at DPR 3.8 (1.9x plate, side by side), voice fixes, Tested line for the poster; check 00:35 UTC: axe 0, 174 imgs, upscaled 0. CD confirmation running (resume af06272ba60fd2db3); a fresh copy editor (ae7fccc0aab599ba9, opus) reads the manifest's words -> rows I place by script. Then --check, publish_files (new artifact, private), STOP 1.
+- AFTER STOP 1 answer: log DR rows; "identity answer logged" in Main-Session-Notes; stage 2: EI lands (IDN landing list; apply3_identity_land.py), EP renderers, EV screens; closing run S/close_run.sh close2; proofs vs S/stage1; then B26 stage 3; close.
+- STILL OWED in stage 1: DD second look at EP's fixes + ch03 opener (do during the stop or at stage 2), I19b (EI), quick check 2 result (running since ~00:31), four-width check at close, closing board, v22, ledgers (clerk), register rows, tracker, V51.
+- 00:39 CD confirmation: ten Musts met; board Craft 4, Clarity 4, Fidelity 5, Usefulness 5, Evidence 5, Accessibility 4. Holds pick (a). For DD closing look: poster's deck and date close to the frame's corner ticks.

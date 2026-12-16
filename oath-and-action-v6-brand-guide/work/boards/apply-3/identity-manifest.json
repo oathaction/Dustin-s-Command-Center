@@ -1,7 +1,7 @@
 {
  "title": "The locked identity, each original beside its proposal",
  "intro": "On December 10 you approved six refinements of the locked identity, C1 to C6, and the icons at their sizes, B35, each original staying in force until its drawing was built and shown to you. This board shows each drawing beside the one it would replace, at actual sizes, and built in a real place. Nothing has landed. Every proposal here is a candidate file, and the guide, the kit and the assets hold today’s masters.",
- "decide_lede": "Nine things in the locked identity need your word by name: C1 to C6, a second question that came out of C6, the four new pixel fits of B35, and one choice between two forms, on the wordmark at 16 px tall (B30). Three smaller things follow them, each a place your answers did not name. Each ask is one sentence, with what a yes lands. One reply line at the end of this panel answers them all. Our creative director looked at each drawing at its own pixels and would sign each as built.",
+ "decide_lede": "Nine things in the locked identity need your word by name: C1 to C6, a second question that came out of C6, the four new pixel fits of B35, icons redrawn dot by dot on whole pixels, and one choice between two forms, on the wordmark at 16 px tall (B30). Three smaller things follow them, each a place your answers did not name. Each ask ends in one question, with what a yes lands. A CSS pixel is the unit a web page is laid out in, and a device pixel is one dot of the screen: a 1x screen gives each CSS pixel one device pixel, and a denser screen, such as a 2x phone, gives it more than one. One reply line at the end of this panel answers them all. Our creative director looked at each drawing at its own pixels and recommends each as built.",
  "asks": [
   {
    "id": "C1",
@@ -9,7 +9,7 @@
    "card_name": "C1, the lockmark",
    "title": "C1. The lockmark gains two smooth masters",
    "ask": "The lockmark takes two smooth drawings, a small one and a display one, on the proportions of the 24 px and 48 px masters you approved, for denser screens and print: yes or no?",
-   "yes": "Two masters with their White twins, and L3’s print lockup with the smooth lockmark in it. The fifth edition’s thin display drawing retires from use. Today’s 16 px master stays from 16 to 23 px on every screen, and the 24 px and 48 px pixel masters keep the screens that give each CSS pixel one device pixel. It also draws every size from 49 px on a 1x screen, so each social card’s 96 px sign-off redraws, with the brief’s cover, running heads and closing strip, the slides, the print pieces and the email’s footer. By the kit’s own record that is the share image, the Substack pieces, the profiles, cards, story and LinkedIn document of chapter 23, the slides and the table tent for the sign-off; the brief, the explainer, the letterhead and the poster in print; and the email, whose masthead picture takes L3’s print lockup because a picture made at twice size counts as a denser screen. On the guide, the plates of chapters 03, 08 and 17 that draw a lockmark from 49 px or a sign-off redraw."
+   "yes": "Two masters with their White twins, the same files in Prussian White for dark grounds, and L3’s print lockup with the smooth lockmark in it. The fifth edition’s thin display drawing retires from use. Today’s 16 px master stays from 16 to 23 px on every screen, and the 24 px and 48 px pixel masters keep the screens that give each CSS pixel one device pixel. The smooth display master also draws every size from 49 px on a 1x screen, so each social card’s 96 px sign-off, the lockmark at the card’s foot, redraws, with the brief’s cover, running heads and closing strip, the slides, the print pieces and the email’s footer. By the kit’s own record, the sign-off redraws on the share image, the Substack pieces, the profiles, cards, story and LinkedIn document of chapter 23, the slides and the table tent. In print, the brief, the explainer, the letterhead and the poster redraw. The email redraws its footer, and its masthead picture takes L3’s print lockup, because a picture made at twice size counts as a denser screen. On the guide, the plates of chapters 03, 08 and 17 redraw where they draw a sign-off or a lockmark of 49 px or more."
   },
   {
    "id": "C2",
@@ -17,7 +17,7 @@
    "card_name": "C2, the wordmark’s small masters",
    "title": "C2. The wordmark’s 16 px and 24 px masters, redrawn",
    "ask": "The wordmark’s 16 px and 24 px masters are redrawn on whole pixels, with each repeated letter one drawing: yes or no?",
-   "yes": "Two masters, and the ten files cut from them: S1’s two small masters in three editions each, L3’s masthead master and the White twins. Sizes, boxes and ranges stay as they are. The guide’s masthead and the site’s and the atlas’s redraw on a 1x screen, with the Substack pieces that draw the 24 px master, and the guide’s plates of chapters 03, 05, 06 and 17 that draw a small wordmark. The email’s masthead picture moves with C1."
+   "yes": "Two masters, and the ten files cut from them: S1’s two small masters in three editions each, one per ink, L3’s masthead master and the White twins. Sizes, boxes and ranges stay as they are. The guide’s masthead and the site’s and the atlas’s redraw on a 1x screen, with the Substack pieces that draw the 24 px master, and the guide’s plates of chapters 03 and 17 that draw a small wordmark; chapters 05 and 06 follow when their own build next runs, later in this chat. The email’s masthead picture moves with C1."
   },
   {
    "id": "C3",
@@ -25,7 +25,7 @@
    "card_name": "C3, the lockup files",
    "title": "C3. Master files for L4, L5, L6 and L7",
    "ask": "Lockups L4, L5 and L6, and L7 for each pillar, each get a master file, so nobody builds one by hand: yes or no?",
-   "yes": "Seven new files with their White twins, and Rule 03.2 lists them in place of “build each”. Rule 03.2’s plate places the seven files. L6 carries the lockmark C1 decides, and each file the edge C4 decides."
+   "yes": "Seven new files with their White twins, and Rule 03.2 lists them in place of “build each”. Rule 03.2’s plate places the seven files. L6 carries whichever lockmark your C1 answer sets, and each file carries whichever edge of B your C4 answer sets."
   },
   {
    "id": "C4",
@@ -41,7 +41,7 @@
    "card_name": "C5, the hinge diagram",
    "title": "C5. IMPROVE in the hinge diagram",
    "ask": "The hinge diagram’s second word reads IMPROVE in place of IMPACT, so it pairs the mission’s own verbs: yes or no?",
-   "yes": "The diagram’s display master and its White twin, and the words of Rule 04.5 and its plate."
+   "yes": "The diagram’s display master and its White twin, the words of Rule 04.5, its plate’s label and alt text, and every other line in the guide that says IMPACT."
   },
   {
    "id": "C6",
@@ -49,7 +49,7 @@
    "card_name": "C6, the keyline’s floor",
    "title": "C6. The keyline’s floor, by type style",
    "ask": "In a hinge headline on Newsprint, B keeps Pillar Red with its keyline in the title and section styles, and takes the headline’s ink in H3 and smaller styles; on White and Charcoal it stays red: yes or no?",
-   "yes": "No drawing. Rule 04.3’s row, its plate’s third headline and the chapter opener’s phone form. Rule 04.3’s failure plate sets its headline in the section style, so the plate still teaches its one fault. No card in the kit changes: each card that sets a hinge headline sets it at 80 px or 110 px, in the title style. This changes your decision of November 24 on the keyline (DR-330)."
+   "yes": "No drawing changes. Rule 04.3’s row, its plate’s third headline and the chapter opener’s phone form. Rule 04.3’s failure plate sets its headline in the section style, so the plate still teaches its one fault. No card in the kit changes: each card that sets a hinge headline sets it at 80 px or 110 px, in the title style. This changes your decision of November 24 on the keyline (DR-330)."
   },
   {
    "id": "C6b",
@@ -65,31 +65,31 @@
    "card": "B35",
    "card_name": "B35, the four pixel fits",
    "title": "B35. Four pixel fits for the 48 px pillar row",
-   "ask": "On a 1x screen the 48 px pillar row draws four new pixel fits with a 2 px line, Explain, Track, Connect and Act, each its approved shape: yes or no?",
-   "yes": "Four fits in two editions each, and the row’s switch between the fit and the master. From 2x the row draws each master with its line at 5.33 units, which you approved on December 10 with Act at today’s size. Act stands 23 by 31 px where today’s stands 24 by 32, and Explain’s cover line meets the spine 1 px lower, so every gap is a whole pixel. The guide’s pillar row redraws in chapters 01 and 09."
+   "ask": "On every screen under 2x the 48 px pillar row draws four new pixel fits with a 2 px line, Explain, Track, Connect and Act, each its approved shape: yes or no?",
+   "yes": "Four fits in two editions each, and the row’s switch between the fit and the master. From 2x the row draws each master with its line at 5.33 units, which you approved on December 10 with Act at today’s size. In its 1x fit, Act stands 23 by 31 px where today’s stands 24 by 32, and Explain’s cover line meets the spine 1 px lower, so every gap is a whole pixel. The guide’s pillar row redraws in chapters 01 and 09."
   },
   {
    "id": "B30",
    "card": "B30",
    "card_name": "B30, the wordmark between 1x and 2x",
    "title": "B30. The wordmark at 16 px tall on screens between 1x and 2x",
-   "ask": "On December 10 you approved that the pixel masters serve a screen with one device pixel to a CSS pixel and the display master serves denser screens. On screens between the two, at 1.25 and 1.5, the display master is tight at its smallest size. Which form do you choose?",
+   "ask": "On December 10 you approved that the pixel masters serve a screen with one device pixel to a CSS pixel and the display master serves denser screens. On screens between the two, at 1.25 and 1.5, the display master closes the gap from C to T to under one device pixel at 16 px tall. Which form do you choose, a or b?",
    "options": [
-    "The 16 px master also serves screens under 2x, where it draws, at 16 to 19 px tall, and the display master takes over from 2x. From 20 px tall the display master serves every screen over 1x.",
+    "At 16 to 19 px tall, the 16 px master also serves screens under 2x, and the display master takes over from 2x. From 20 px tall the display master serves every screen over 1x.",
     "One switch at 1x at every size: every screen over 1x draws the display master from 16 px tall, with a gray seam between C and T at 16 px tall on screens under 2x."
    ],
    "pick_k": "The studio’s pick is (a).",
-   "pick": "A soft stem is the smaller fault in a name than a closed joint. The guide’s icons already switch at 2x, so no third figure enters. Our identity designer captured 16, 20 and 24 px tall at 1.25, 1.5 and 2 device pixels to the CSS pixel. At 20 px tall on a screen of 1.25 the gap from C to T is 0.92 device pixels, a faint seam, which is the weakest case inside (a); at 20 px tall on 1.5, and at 24 px tall on both, the gap is over one device pixel and clear."
+   "pick": "In a name, a soft stem is a smaller fault than two letters that close up. The guide’s icons already switch at 2x, so option a adds no switch point the guide lacks today. Our identity designer captured 16, 20 and 24 px tall at 1.25, 1.5 and 2 device pixels to the CSS pixel. At 20 px tall on a screen of 1.25 the gap from C to T is 0.92 device pixels, a faint seam, which is the weakest case inside (a); at 20 px tall on 1.5, and at 24 px tall on both, the gap is over one device pixel and clear."
   }
  ],
  "twins": {
-  "title": "Twins outside your named places",
+  "title": "Three places your answers touch and did not name",
   "lede": "Three places hold words or a shape that your answers touch and did not name. Each stays as it is unless you say yes.",
   "asks": [
    {
     "id": "T1",
     "title": "Rule 12.2’s mock report page still carries the brief’s old title",
-    "ask": "Rule 12.2’s two plates head their mock report page “The decision behind the service.”, which was Research brief 01’s title until you chose “Who sets the hours?”. The page is a mock on a town’s trash contract, so the editor proposes that page’s own question. The heading and its alt change: yes or no?",
+    "ask": "Rule 12.2’s two plates head their mock report page “The decision behind the service.”, which was Research brief 01’s title until you chose “Who sets the hours?”. The page is a mock on a town’s trash contract, so the editor proposes that page’s own question. The heading becomes “Who wrote the contract?”, and the correct plate’s alt text, the description a screen reader speaks, changes with it: yes or no?",
     "rows": [
      [
       "The heading of the mock page, in both plates",
@@ -114,7 +114,7 @@
    {
     "id": "T5",
     "title": "Two rows give the masters’ ranges with no word on the screen",
-    "ask": "Rules 03.4 and 04.1 now say the pixel masters serve a 1x screen and the display master serves denser screens and print. Rule 04.3’s “Master” row and Rule 04.6’s “Size” row give ranges with no word on the screen. Each takes the words below: yes or no? Rule 04.3’s row gives the 1x sizes and leaves every other screen to Rule 04.1, so it reads true whichever form of the 16 px choice you take.",
+    "ask": "Rules 03.4 and 04.1 now say the pixel masters serve a 1x screen and the display master serves denser screens and print. Rule 04.3’s “Master” row and Rule 04.6’s “Size” row give ranges with no word on the screen. Rule 04.3’s row gives the 1x sizes and leaves every other screen to Rule 04.1, so it reads true whichever form of the 16 px choice you take. Each row takes the words below: yes or no?",
     "rows": [
      [
       "Rule 04.3, row “Master”",
@@ -370,7 +370,7 @@
     },
     {
      "label": "On screens between 1x and 2x: the lockmark at 24 and 48 px, each device pixel four times",
-     "look": "The marks keep one switch, so every screen that is not 1x draws the smooth masters. First at 1.25 device pixels to the CSS pixel, then at 1.5.",
+     "look": "The marks keep one switch, so from 24 px every screen that is not 1x draws the smooth masters. First at 1.25 device pixels to the CSS pixel, then at 1.5.",
      "figs": [
       {
        "file": "20261215_C1-Lockmark-24-And-48px-At-1-25-Hard-Pixels-Pixel-Masters.webp",
@@ -436,7 +436,7 @@
     "Smooth small master: a field of 24 units, centers at 3.5, 11.5 and 19.5, nodes 5 units, a lever 7 units, links 1 unit. The same ratio is 0.625, the 24 px master’s own.",
     "Links in device pixels, read on the captures, each at the link’s full color: 2.0 at 24 px and at 48 px on a 2x screen, 2.0 at 96 px and 5.0 at 240 px on a 1x screen. Today’s display drawing at 240 px on a 1x screen draws its link across two pixels at half strength each.",
     "At 16, 24 and 48 px on a 1x screen the proposal draws the same pixels as today: 119, 239 and 507 ink pixels in each.",
-    "The kit built the card, the email and the brief in scratch with 0 faults, the card’s feed test among them. Of the brief’s 20 proofs, 9 are the same pixels as today’s; the cover, the eight right-hand running heads and pages 19 and 20 moved."
+    "The kit built the card, the email and the brief in scratch with 0 faults, the card’s feed check among them. Of the brief’s 20 proofs, 9 are the same pixels as today’s; the cover, the eight right-hand running heads and pages 19 and 20 moved."
    ],
    "replaces": [
     "The fifth edition’s display drawing, `20261107_Lockmark-Display-Master.svg`, in every place it draws: any size from 49 px, the closing strip L6, and print.",
@@ -451,7 +451,7 @@
    ],
    "departs": [
     "FE2-02 gave the smooth small master to 16 px on denser screens. The board draws today’s 16 px master there, as our creative director ruled and you approved.",
-    "The marks keep one switch, the end mark’s: a pixel master draws only where a CSS pixel is one device pixel, and the smooth master on every other screen. The finding gave no figure.",
+    "The marks keep one switch, the end mark’s: the 24 px and 48 px pixel masters draw only where a CSS pixel is one device pixel, and the smooth masters on every other screen. The finding gave no figure.",
     "Each node and the lever is drawn as one outline, a true circle, in the form of the 24 px and 48 px masters, so the tools that read those masters read these.",
     "In L6 and in L3’s print lockup the lockmark keeps its box. Its ink fills more of that box than the fifth edition’s did, 141.8 of 148 units against 130.1 in L6."
    ],
@@ -471,7 +471,7 @@
    "text": [
     "At 16 px on a 1x screen the name looks slightly soft today. The stems of T, H, I and N start between pixels, the second O is narrower than the first, and the two T’s and the two A’s are four different drawings.",
     "The proposal sets every stem, bar, foot and apex on a whole pixel and makes each repeated letter one drawing. O and C keep today’s curves, and ampersand B is untouched. Both masters keep their boxes, 152 by 16 px and 221 by 24 px.",
-    "By our identity designer’s eye, where the finding gave no figure. Both A’s are one symmetric drawing with feet and apex on whole pixels, at 4 px and 4 px in the small master and 6 px and 8 px in the larger; today’s two A’s lean by a quarter pixel in different directions. In the 24 px master the T bars stand at x 40 to 59 and 150 to 169, I at 171 to 176 and N at 203 to 221, where the first sketch put them: I tried each one pixel either way, and these keep T to H and T to I at 2 px, the display master’s own balance. The first A moved half a pixel left to x 21, which keeps the channel between A and T as it is today."
+    "Our identity designer placed these by eye, since the finding gave no figure. Both A’s are one symmetric drawing with feet and apex on whole pixels, at 4 px and 4 px in the small master and 6 px and 8 px in the larger; today’s two A’s lean by a quarter pixel in different directions. In the 24 px master the T bars stand at x 40 to 59 and 150 to 169, I at 171 to 176 and N at 203 to 221, where the first sketch put them: our identity designer tried each one pixel either way, and these keep T to H and T to I at 2 px, the display master’s own balance. The first A moved half a pixel left to x 21, which keeps the channel between A and T as it is today."
    ],
    "views": [
     {
@@ -534,7 +534,7 @@
     },
     {
      "label": "On a 2x screen",
-     "look": "Shown for the record. On a denser screen the masthead would draw the display master (B30), so a reader with a dense screen would not meet these.",
+     "look": "Shown for the record. On a 2x screen the masthead draws the display master under either B30 option, so a reader on a 2x screen would not meet these.",
      "stack": true,
      "figs": [
       {
@@ -641,7 +641,7 @@
    ],
    "departs": [
     "FE2-04 names no figure for A, and the first sketch made the second A a copy of the first. The board draws both A’s as one symmetric drawing on whole pixels. No point moves more than a quarter pixel at 16 px or 0.6 px at 24 px from today’s first A.",
-    "In the 16 px master the gap from C to T is 2.33 px, where today’s is 1.60, because the second T’s bar becomes 11 px to match the first. That is the finding’s own figure. C keeps today’s curves and place, so its left edge stays sharp.",
+    "In the 16 px master the gap from C to T is 2.33 px, where today’s is 1.60, because the second T’s bar becomes 11 px to match the first. The 11 px bar is the finding’s own figure. C keeps today’s curves and place, so its left edge stays sharp.",
     "The email’s masthead picture is made at twice size, so it takes L3’s print lockup with C1 and no longer draws the 24 px master."
    ],
    "codes": [
@@ -657,7 +657,7 @@
    "title": "C3. Master files for L4, L5, L6 and each L7",
    "text": [
     "Rule 03.2 tells a producer that L4, L5 and L7 have no master file and to build each from parts. Two producers would build two versions. The proposal draws each lockup once, from the approved masters, on the layout the guide’s own plate draws today, with the tagline as outlines.",
-    "L7 has one file for each pillar, with the pillar’s word as outlines, set as the plate sets its live word. L6 is one ink throughout, for Prussian in White, and takes the smooth display lockmark of C1."
+    "L7 has one file for each pillar, with the pillar’s word as outlines, set as the plate sets its live word. L6 is drawn in White throughout, for the Prussian strip, and takes the smooth display lockmark of C1."
    ],
    "views": [
     {
@@ -1209,7 +1209,7 @@
    "title": "B35. Four pixel fits for the pillar row at 48 px",
    "text": [
     "Near the top of a page the four pillar icons stand at 48 px beside bold words. On a 1x screen each icon draws its master with a line of 1.26 px, which a screen spreads over two or three pixels of gray. The words look printed and the drawings look sketched.",
-    "The proposal draws each icon again on the 48 px grid, pixel by pixel, with a 2 px line, as the row already has at 16 and 24 px. No shape changes: each fit is its master’s drawing set on whole pixels, and Act keeps today’s size. From 2x the row draws the master with its line at 5.33 units, which is 2 px at 48 px."
+    "The proposal draws each icon again on the 48 px grid, pixel by pixel, with a 2 px line, as the row already has at 16 and 24 px. No shape changes: each fit is its master’s drawing set on whole pixels, and Act keeps today’s size within 1 px. From 2x the row draws the master with its line at 5.33 units, which is 2 px at 48 px."
    ],
    "views": [
     {
@@ -1331,7 +1331,7 @@
    "departs": [
     "Act’s knuckles stand 3 px apart, where the master’s are 3.46. That keeps each knuckle’s gap a whole pixel and makes the hand 1 px narrower at its right edge.",
     "Explain’s cover line meets the spine 1 px lower than the master’s, so one clear pixel stays between the page and the cover.",
-    "My count of full-color pixels for today’s row, 12 to 17 percent, is stricter than the finding’s 37 to 43, which allowed near matches. The fits measure 100 percent by either count."
+    "Our count of full-color pixels for today’s row, 12 to 17 percent, is stricter than the finding’s 37 to 43, which allowed near matches. The fits measure 100 percent by either count."
    ],
    "codes": [
     "B35",
@@ -1511,7 +1511,7 @@
     "Option b: the three rules stand as they print today, and every screen over 1x draws the display master from 16 px tall."
    ],
    "departs": [
-    "FE2-01 gave one switch at 1.5 for every size, citing the end mark, which switches at 1. Option b is that finding with the end mark’s true figure. Option a adds a second figure for one size range, the icons’ own 2."
+    "FE2-01 gave one switch at 1.5 for every size, citing the end mark, which switches above 1x. Option b is that finding with the end mark’s true figure. Option a adds a second figure for one size range, the icons’ own 2."
    ],
    "codes": [
     "B30",
@@ -1528,7 +1528,7 @@
   "cards": [
    {
     "id": "B35b",
-    "title": "B35, from 2x: all 41 symbols at 24 px with a heavier line",
+    "title": "B35, from 2x: the 41 symbols at 24 px, 40 of them with a heavier line",
     "text": [
      "From 2x the 24 px symbols draw their masters, whose line is 0.50 to 0.63 px. The proposal sets it at 4.3 units, 0.8 px. Our identity designer read all 41 on this sheet at twice its size. Every gap holds. The two tightest are the calendars of R-06 and the cards of CL-039, and both hold. Market Power, CL-051, keeps today’s line, as you approved, since its windows close at 4.3."
     ],
@@ -1605,7 +1605,7 @@
     "id": "B30a",
     "title": "B30: the phone masthead with the display master",
     "text": [
-     "On a dense screen the masthead draws the wordmark’s display master in place of a pixel master. The built picture adds a third drawing to the home link, in the form our accessibility lead ruled: each drawing is a named image, and one is displayed at a time. In the built page the link’s displayed drawings counted 1 at 390 and 360 px on 1x and 2x, at 1440 px, and under print media."
+     "On a dense screen the masthead draws the wordmark’s display master in place of a pixel master. The built picture adds a third drawing to the home link, in the form our accessibility lead ruled: each drawing is a named image, and one is displayed at a time. In the built page the link displayed one drawing at a time at 390 and 360 px on 1x and 2x screens, at 1440 px, and in print."
     ],
     "views": [
      {
@@ -1667,7 +1667,7 @@
    },
    {
     "id": "R14",
-    "title": "Every candidate under forced colors",
+    "title": "Twenty-six candidates under forced colors",
     "text": [
      "Each candidate draws its ink in the page’s text color and its red through the hooks the renderers set today, so a page can turn both to the system’s color. Under forced colors, light and dark, every pixel of the 26 drawings lies between the system’s ground and its text color, at 21 to 1, and none stays red."
     ],
@@ -1702,15 +1702,15 @@
   "Each proof sheet captured in Chromium at one and at two device pixels to the CSS pixel, on Newsprint and Charcoal, each block cut from one unscrolled picture of its page. The wordmark at 16, 20 and 24 px tall and the lockmark at 24 and 48 px were also captured at 1.25 and 1.5.",
   "Pixel counts on those captures: links in device pixels, full-color shares, ink boxes, B’s red and Charcoal pixels at 26 px, and the pixels C4 moves, with the original drawn twice as the measure of the browser’s own noise, which was 0.",
   "The twin letters of the two small wordmarks, from their outlines.",
-  "The kit’s own build of the X card, the email, the home page, the video frames and Research brief 01 in a scratch copy with the candidates placed: 0 faults in each, the card’s feed check among them.",
+  "The kit’s own build of the X card, the email with today’s masthead picture, the home page, the video frames and Research brief 01 in a scratch copy with the candidates placed: 0 faults in each, the card’s feed check among them.",
   "The guide’s own identity generator in a scratch copy with the candidates placed: 73 specimens built, and its reader of the lockmark’s parts for chapter 17 read the smooth master.",
   "The method that outlines IMPROVE, against the two labels in today’s master.",
   "Forced colors on a sheet of 26 candidates, light and dark.",
   "The home link’s drawings in the built page with a third, dense drawing added: one displayed at each width, each density and in print.",
   "A look by eye at every capture as it was made, enlarged where it was small.",
-  "The poster’s built picture, taken again by the main session from the page of stage 1’s closing run, after the design director’s fix, at the same depth on the page as today’s.",
-  "A look at every card of this page as built, at 1440 and at 390 px, on whole-page pictures reduced to a third and to a half. At that reduction the identity designer read each card’s order, that every picture drew, that pairs stand side by side at 1440 px and that wide pictures scroll in their boxes at 390 px. No single pixel was read on those pictures. Two pictures changed after that look, the Red-Black enlargement and the avatar tile at its own pixels; The first was looked at as a file, and both were measured on the page.",
-  "On the final page, by script: no picture is drawn at any size but its own at 1440 or at 390 px; 3 pictures stand in a scrolling box at 1440 px, the forced-color sheets, and 151 at 390 px; the page does not scroll sideways at either width."
+  "The poster’s built picture, taken again by us from the page of stage 1’s closing run, after the design director’s fix, at the same depth on the page as today’s.",
+  "A look at every card of this page as built, at 1440 and at 390 px, on whole-page pictures reduced to a third and to a half. At that reduction the identity designer read each card’s order, that every picture drew, that pairs stand side by side at 1440 px and that wide pictures scroll in their boxes at 390 px. No single pixel was read on those pictures. Two pictures changed after that look, the Red-Black enlargement and the avatar tile at its own pixels. The first was looked at as a file, and both were measured on the page.",
+  "On the final page, by script: no picture is drawn at any size but its own at 1440 or at 390 px; three pictures stand in a scrolling box at 1440 px, the forced-color sheets, and 151 at 390 px; the page does not scroll sideways at either width."
  ],
  "not_tested": [
   "Nothing was printed, and no press file was opened. Print sizes are drawn on screen at 96 px to the inch.",
@@ -1726,5 +1726,5 @@
   "The opener’s phone form for C6, and Rule 04.3’s failure plate with its headline in the section style."
  ],
  "reply_line": "Identity board: by name, C1, C2, C3, C4, C5 and C6: yes; C6’s second question: yes; B35’s four fits: yes; B30 at 16 px: option a; T1, T5 and T9: yes.",
- "reply_note": "This line takes the studio’s recommendation on every ask. Change any yes to no, or option a to option b, and that original stays in force. Nothing lands in the masters until your answer is logged."
+ "reply_note": "This line takes the studio’s recommendation on every ask. Change any yes to no and that original stays in force. Change option a to option b and the display master serves every screen over 1x from 16 px tall. Nothing lands in the masters until your answer is logged."
 }
