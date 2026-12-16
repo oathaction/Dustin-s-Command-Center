@@ -244,7 +244,7 @@
       },
       "correct": {
         "specimen": "s-25-4-correct",
-        "caption": "The letterhead with a letter set in its text area, and the second sheet of a longer letter, which carries no wordmark and numbers its page in the footer, each at a little over two-fifths of true size on a 1,440 px screen."
+        "caption": "The letterhead with a letter set in its text area, and the second sheet of a longer letter, which carries no wordmark and numbers its page in the footer, each at a little under nine-tenths of true size on a 1,440 px screen."
       },
       "failure": {
         "specimen": "s-25-4-failure",
@@ -305,7 +305,7 @@
       },
       "correct": {
         "specimen": "s-25-5-correct",
-        "caption": "The cover slide on Prussian, then the section opener, the content slide and the ask on Newsprint, each at a little under a tenth of its 1,920 px width on a 1,440 px screen."
+        "caption": "The cover slide on Prussian, then the section opener, the content slide and the ask on Newsprint, each at a little under a fifth of its 1,920 px width on a 1,440 px screen."
       },
       "failure": {
         "specimen": "s-25-5-failure",

@@ -3,7 +3,7 @@
  "type": "social",
  "title": null,
  "css": "social.css",
- "written": "2026-12-15T21:55:26.378Z",
+ "written": "2026-12-16T00:19:14.438Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": [
@@ -61,7 +61,7 @@
   "work/build/app-kit/renderers/social.mjs": "dc1eb26bd5e0ccd400ef58b695aa8d7993f58948ae4e9fb3891382b0f638493d",
   "work/build/app-kit/renderers/video-frame.mjs": "bd5dc9a919c2e9ec36e2e2e07196130bf6cc1c1b06e3fd7b2433c6d36e620959",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
-  "work/build/app-kit/renderers/web-site.mjs": "8346f78cdca23e2929aadce4e1890aa8289230174fa6c15d704b0d3b34fb206b",
+  "work/build/app-kit/renderers/web-site.mjs": "42a7290f054f8d3ea841a90e34bdddc7902a0d467c6709d54c7d2b1e3a9a03ff",
   "work/build/app-kit/specs/a36-instagram-story.json": "2a4c66f5a4bc18d84757dd6fde6021083d9091be492dd95e2ff204d97ed88f71",
   "work/build/assets/fonts/20261111_Font-Manifest.json": "a52c1f63e0beeace22c8e674b624de0184073b45434bbecb942aaedc191788df",
   "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin-Ext.woff2": "27877a44778f7b27708859516c9d9868325a2b185ae3e5bd0f3401861eb5e270",
