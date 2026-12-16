@@ -23,8 +23,8 @@ Each ask's words and what a yes lands are in `work/boards/apply-3/identity-manif
 
 ## Still owed from stage 1
 
-- The second quick check, started at 00:31 UTC on the clean copy of 9440cac8; its log goes to `20261216_Apply-3-Quick-Check-2-Log.txt`.
-- The design director's second look, above.
+- Done: the second quick check passed, 01:07:47 to 01:49:47 UTC on December 16, on a clean copy of 2f223153 (15,640,448 bytes): 1440 and 390 px, 466 rules, 948 specimens, 5,729 same-page links, 0 failures (`20261216_Apply-3-Quick-Check-2-Log.txt`). A first run on 9440cac8 was killed by a container restart at about 01:06 UTC and is not counted.
+- Done: the design director's second look (eleven fixes met; L13 made by the main session).
 - The decision log's rows for this chat's routine calls: the owners' "Routine calls" sections and the main session's own list below are not yet numbered (next number D5-575).
 
 ## The main session's calls, not yet in the decision log
