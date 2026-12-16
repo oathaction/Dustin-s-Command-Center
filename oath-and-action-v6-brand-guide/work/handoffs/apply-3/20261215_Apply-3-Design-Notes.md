@@ -10,6 +10,7 @@ Design director (DD). December 15, 2026. Print specifications for Engineer P (EP
 - Answers to EP's requests 2 and 3 are in Spec 11 (the tracker's names) and Spec 9b (the photograph form). Answers to ED's request 5 are in "Words and fits for ED".
 - 21:57 UTC: one more scratch build of A44, with ED's words and Spec 15's two rules, waited on the gate ("WAIT: load 4.65") and did not run.
 - `The look, stage 1`: done, EP's, EI's and ED's now, 22:56 UTC. Twelve fixes (nine Must, three Should) and the rulings on every open item are under "The look, stage 1". The closing board is a later turn.
+- `The second look, stage 1`: done, EP's and ED's now, 00:48 UTC on December 16. Eleven fixes met; one new Must, L13, the photograph frame's head.
 
 ## How to read a spec
 
@@ -471,6 +472,41 @@ Read on December 15 from 22:46 UTC. Exports: `work/build/exports/phase-4/` (E be
 ### One thing for ED to weigh
 
 The letter's first sheet carries three Illustrative labels in its first eight lines: after the address, after the salutation and after the bill's number. The address and the salutation label the same invented name two lines apart. It is ED's rule to read (H03); I ask for no change.
+
+## The second look, stage 1
+
+Read on December 16 from 00:45 UTC, after stage 1 closed at commit 9440cac8. Exports: `work/build/exports/phase-4/`. The page: `S/close1/guide.html`. My captures of that page at 1440 px (1x) and 390 px (2x) are in `S/a3/DD/look2/cap/`, and my crops of the exports in `S/a3/DD/look2/`.
+
+| Item | Met or not | The picture I read | What it shows |
+|---|---|---|---|
+| L1, the poster's access line | Met | `look2/poster_low.png`, cut from `20261205_Poster-Hearing-Workshop-Poster-Proof-2304x3456.png` | Two lines on their own under "Meeting Room", with a line of air above and over the agenda |
+| L2, the photograph frame's art lines | Met | `look2/photo_form.png`, cut from `cap/c1-fig-s-25-7-correct-1440.png` | Seven lines set solid, the last well inside the frame's foot |
+| L3, page 12's lists | Met | `look2/p12_lists.png`, cut from page 12's proof | Step 3 reads "Committee hearing, committee," then "never held" |
+| L4, page 15's rail | Met | `look2/p15_rail.png`, cut from page 15's proof | "See page 16" beside move 3, "See page 17" beside move 4, "Fiscal year" last with three lines of text |
+| L5, the ask slide's card | Met | `look2/ask.png`, from `20261215_Slides-Open-Primaries-Briefing-5-Ask-1920x1080.png` | The day, the date lines and the two-line step sit centred in the card, with equal air over the day and under the step |
+| L6, the ask slide's foot line | Met | The same picture | One line in Body under the card |
+| L7, Rule 25.4's plate | Met | `look2/pl_25_4_5.png`, from `cap/c1-fig-s-25-4-correct-1440.png` and `-390.png` | The letter over its second sheet, each at the stage's width. The caption's "a little under nine-tenths of true size" is true: about 722 px of 816 |
+| L8, Rule 25.5's plate | Met | The same picture, from `cap/c1-fig-s-25-5-correct-1440.png` and `-390.png` | Two rows of two in the deck's order. The caption's "a little under a fifth" is true: about 353 px of 1,920 |
+| L9, the first label's colon | Met in the reader | `look2/reader_text.png`, cut from `cap/c1-fig-s-24-opener-390.png` | The kicker stands on its own line, and "Illustrative: we invented everything in" starts the next with the label and its colon together. The glue in the three drawings I take from EP's notes; I did not measure it |
+| L10, the opener's baselines | Met | `look2/opener.png`, from `cap/c1-fig-s-03-opener-1440.png` and `-390.png` | L3's wordmark sits on L1's baseline and L7's on L4's monogram's |
+| L11, L5 against L1 | Met, by the second course | The same picture | L1 is 400 px wide, level with L5, and leads the plate. On a phone L1 keeps the column's width |
+| Page 19, "What comes next" with its own label | Right | `look2/p19_slots.png`, cut from page 19's proof | The Illustrative label follows the head on its baseline, as a page's head carries its own. The slot above it reads as a slot beside it |
+| The photograph form's ticks (the creative director's note) | The foot stands. The head does not: one new Must, below | `look2/photo_form.png` | See the next table |
+
+### One new Must
+
+| # | Where | What is wrong | The fix, as measures | Owner |
+|---|---|---|---|---|
+| L13 | The poster's photograph form, the frame's head (Spec 9b) | The frame's corner ticks run 36 pt out from each corner. At the head the left tick starts on 924, and the deck's last line stands on 912 with its first letter, a q, at the same left edge: the tick starts 2 pt under the letter's descender. The approved form kept 36 pt between that baseline and the tick (792 and 828) | `placeholder6(96, 984, 1536, 384, …)`: the frame's head on 984 and its height 384, so its foot stays on 1368. The head's ticks then run from 948 to 972, 36 pt under the deck's baseline, the approved form's own space. The frame is 1,536 by 384 pt, 4:1. The art lines' last baseline falls on 1326, 42 pt over the foot | EP's files (`print-piece.mjs`, `p06_poster`); ED's words: "15:4" becomes "4:1" in the art direction line and in any row of Rule 25.7 that states it |
+
+- The foot stands as built: the ticks end on 1404 and the date's capitals start on 1418, 14 pt under them. It is closer than the approved form's 38 pt, nothing touches, and the date cannot move without parting the two forms from the date down.
+- This was my spec's fault: Spec 9b set the frame 48 pt under the deck and did not count the ticks.
+- The frame's shape goes to Dustin by name, so the picture he is shown should be the 4:1 frame.
+
+### The second look: tested and not tested
+
+- Tested: the pictures named above, each read by eye. One browser, one tab, after the gate's OK, for ten captures of `S/close1/guide.html`. The tick's place is reckoned from `placeholder6`'s own numbers and Spec 9b's baselines.
+- Not tested: no pixel compare; no PDF or `.pptx`; the glue of L9 in the cover, the poster and the explainer; the dark theme; every plate and page not named above.
 
 ## Confirmed in scratch
 

@@ -3,7 +3,7 @@
  "type": "print-piece",
  "title": null,
  "css": "print-piece.css",
- "written": "2026-12-15T23:53:41.612Z",
+ "written": "2026-12-16T00:49:58.586Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the live area",
  "words": [
@@ -71,7 +71,7 @@
   "work/build/app-kit/renderers/kit-frame.mjs": "868c24d5080cc8d55a6481667177dadcf5187d5289d97ecdbe356cef4dcf275c",
   "work/build/app-kit/renderers/own-chart.mjs": "0f56ce8004021d41b4878139a58be0fd73af8ef2b3a8828434f9e2cd0be14c6f",
   "work/build/app-kit/renderers/print-parts.mjs": "134e42e3923aaf60aaca051120c70abb49fb90585e789b8112dd0c1f7319d822",
-  "work/build/app-kit/renderers/print-piece.mjs": "48d9899c2216ee275a99903b18a3b08b4e3e8f45c28f2431983cc029c30bcb32",
+  "work/build/app-kit/renderers/print-piece.mjs": "dcb683e76064fca45b2ab121002bd1c7ec9a6ba7a4de18addd2279fcda765f1d",
   "work/build/app-kit/renderers/report-page.mjs": "345ef26f50687f4cab2784e4a22401133e7f8a3f9a7278652c7be2b2a21743d3",
   "work/build/app-kit/renderers/video-frame.mjs": "bd5dc9a919c2e9ec36e2e2e07196130bf6cc1c1b06e3fd7b2433c6d36e620959",
   "work/build/app-kit/specs/a46-letterhead.json": "56bd4563302f951828ad2ef20d6b8f069802c2254d3f5a44d6f13444701ca5bb",

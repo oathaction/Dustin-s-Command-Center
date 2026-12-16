@@ -495,8 +495,9 @@ PIECES = {
                 'with the committee’s dais in frame.',
                 # AX-12 (chat 15c): Rule 16.8's words name the ratio and the treatment, and no file size. Apply 3
                 # (the design director's Spec 9b; the main session's ruling of 21:58 UTC): the frame as built is 1,536
-                # by 408 pt, 64:17, which the line gives as 15:4; Dustin is asked by name at the next stop
-                '15:4, cropped from a 3:2 original · Black and white · Shot list, row 4',
+                # by 408 pt, 64:17, which the line gave as 15:4; since the design director's L13 (December 16, typed by the main
+                # session) it is 1,536 by 384 pt, 4:1; Dustin is asked by name at the next stop
+                '4:1, cropped from a 3:2 original · Black and white · Shot list, row 4',
                 # Apply 3 (the creative director's condition on the 15:4 frame): written for a shallow band, which
                 # has thirds across it and none down it; the same 93 characters, so the frame's lines hold
                 'Focal point: the witness and the microphone on the left third, the dais across the other two.',
@@ -937,7 +938,7 @@ R['25.7'] = {
     'title': 'Size a poster’s lines for the distance they are read from.',
     # DR-424 (board 3, A3, chat 15d): the poster prints with no photograph until one is commissioned, its headline at the
     # sign scale's 288 pt (2.91 in capitals, about 24 ft by 703.5.5's table); the guide keeps the photograph form, whose
-    # labeled frame was 1,536 by 576 pt (8:3, AX-12) until Apply 3 and is 1,536 by 408 pt since (Spec 9b), with the headline at 192 pt (about 16 ft). DD15a-4.4's no-photograph
+    # labeled frame was 1,536 by 576 pt (8:3, AX-12) until Apply 3 and is 1,536 by 384 pt, 4:1, since (Spec 9b, then L13), with the headline at 192 pt (about 16 ft). DD15a-4.4's no-photograph
     # column (chat 15c, A3 sketch) keeps the masthead, the kicker and every line from the date down where the photograph
     # form sets them.
     'rule': ['A poster is 24 by 36 in, with 96 pt margins and a 48 pt baseline, and it prints with no photograph until '
@@ -946,7 +947,7 @@ R['25.7'] = {
              'the agenda close up. The date, time and place set in Inter 700, tracked at +0.03 em, so '
              'their letters meet the ADA standards’ spacing as a benchmark; nothing on the poster prints under 30 pt.',
              'The guide keeps the poster’s photograph form for a producer with a commissioned picture. A labeled frame '
-             'of 1,536 by 408 pt, about 15:4, holds the picture’s place across the twelve columns, below the line under the '
+             'of 1,536 by 384 pt, 4:1, holds the picture’s place across the twelve columns, below the line under the '
              'headline, and the headline sets at 192 pt, read from about 16 ft. The masthead, the kicker and every '
              'line from the date down keep their places in both forms.'],
     'why': ('A poster is read from across a room by someone deciding whether to stop, so its headline reaches farthest '
@@ -962,7 +963,7 @@ R['25.7'] = {
               ('Headline', 'Inter Tight 800: 272 pt on the printed poster, read from about 23 ft; 192 pt in the '
                            'photograph form, from about 16 ft'),
               ('Photograph', 'None on the printed poster until one is commissioned; in the photograph form, a labeled '
-                             'frame of 1,536 by 408 pt, about 15:4, across the twelve columns'),
+                             'frame of 1,536 by 384 pt, 4:1, across the twelve columns'),
               # CD15c-M1 (chat 15c): AX-12's step-under labels, so a producer who follows the row keeps them.
               ('Date, time and place', 'Inter 700 at +0.03 em: the date 96 pt, read from about 9 ft; the time and '
                                        'place 64 pt, from about 6 ft. Each Illustrative label sets one step under '

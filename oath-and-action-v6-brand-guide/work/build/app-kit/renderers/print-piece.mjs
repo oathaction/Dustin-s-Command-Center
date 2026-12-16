@@ -538,7 +538,7 @@ function placeholder6(x, top, w, hgt, label, lines, solid = false) {
   const body = T('slabel', x + 48, top + 48 + 30, w - 96, tx(label), { tag: 'p', attrs: 'data-part="placeholder-label"' })
     // the art direction lines in one flow, 12 pt between them, so a line that wraps pushes the next down (inside the frame)
     // the design director's L2 (the fix turn): a frame that asks for it sets its lines solid, 36 pt a line, with no 12 pt
-    // between them, so the poster's 408 pt frame holds its seven lines 66 pt over its foot
+    // between them, so the poster's 384 pt frame (L13; 408 pt before it) holds its seven lines 42 pt over its foot
     + `<div class="pp-t pp-sph pp-phflow${solid ? ' pp-phsolid' : ''}" data-bl="${r3(top + 48 + 30 + 48)}" data-part="placeholder-lines" style="left:${r3(x + 48)}pt;top:${top_px('sph', top + 48 + 30 + 48)}px;width:${r3(w - 96)}pt">`
     + lines.map((l) => `<p>${tx(l)}</p>`).join('') + `</div>`;
   // the frame and its crop marks are decoration (artifacts in the reading PDF); its words are the placeholder's content
@@ -598,9 +598,11 @@ async function p06_poster(spec, W, faults, form = spec.form === NO_PHOTO ? NO_PH
     // chat 15c (AX-12, DD15a-4.4's photograph row): the frame 96 pt shorter, 864 to 1440 (1536 by 576 pt, about 8:3), so the
     // date takes two lines with its 64 pt label. Spec 9b (Apply 3): the frame from 960 to 1368 (1536 by 408 pt, 64:17), 48 pt
     // under the deck's last baseline and clear of the date's capitals, since the first label's second line, the deck's third
-    // line and the access line take the height
-    h += placeholder6(96, 960, 1536, 408, ph.label || wd(W, id, 'photograph.label'), Array.isArray(ph.lines) ? ph.lines : [wd(W, id, 'photograph.lines')], true);
-    CHECKS.push({ sel: '[data-part="placeholder-lines"]', last_max: 960 + 342, view: 'photograph', what: 'the frame\u2019s art direction lines (seven lines, the last 66 pt over the frame\u2019s foot)' });
+    // line and the access line take the height. The design director's L13 (its second look, December 16; typed by the main
+    // session): the frame from 984 to 1368 (1536 by 384 pt, 4:1), so the head's corner ticks, which run 36 pt out, sit 36 pt
+    // under the deck's last baseline, the approved form's own space; at 960 the left tick started 2 pt under a descender
+    h += placeholder6(96, 984, 1536, 384, ph.label || wd(W, id, 'photograph.label'), Array.isArray(ph.lines) ? ph.lines : [wd(W, id, 'photograph.lines')], true);
+    CHECKS.push({ sel: '[data-part="placeholder-lines"]', last_max: 984 + 342, view: 'photograph', what: 'the frame\u2019s art direction lines (seven lines, the last 42 pt over the frame\u2019s foot)' });
   }
   // chat 15c (AX-12, DD15a-4.4's date row): each Illustrative label one step under its item on the sign scale. The date and
   // its 64 pt label need 1,734 pt on one line against 1,536, so the date sets two lines, on 1584 and 1680: it breaks after

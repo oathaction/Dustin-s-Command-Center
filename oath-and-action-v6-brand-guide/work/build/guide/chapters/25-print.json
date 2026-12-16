@@ -419,7 +419,7 @@
       "title": "Size a poster’s lines for the distance they are read from.",
       "rule": [
         "A poster is 24 by 36 in, with 96 pt margins and a 48 pt baseline, and it prints with no photograph until one is commissioned. Each line takes a size from the sign scale by the distance it is read from: the headline, at 272 pt, from about 23 ft, the date from about 9 ft, the time and place from about 6 ft, and the agenda close up. The date, time and place set in Inter 700, tracked at +0.03 em, so their letters meet the ADA standards’ spacing as a benchmark; nothing on the poster prints under 30 pt.",
-        "The guide keeps the poster’s photograph form for a producer with a commissioned picture. A labeled frame of 1,536 by 408 pt, about 15:4, holds the picture’s place across the twelve columns, below the line under the headline, and the headline sets at 192 pt, read from about 16 ft. The masthead, the kicker and every line from the date down keep their places in both forms."
+        "The guide keeps the poster’s photograph form for a producer with a commissioned picture. A labeled frame of 1,536 by 384 pt, 4:1, holds the picture’s place across the twelve columns, below the line under the headline, and the headline sets at 192 pt, read from about 16 ft. The masthead, the kicker and every line from the date down keep their places in both forms."
       ],
       "tokens": [
         "oa.type.title"
@@ -453,7 +453,7 @@
         },
         {
           "label": "Photograph",
-          "value": "None on the printed poster until one is commissioned; in the photograph form, a labeled frame of 1,536 by 408 pt, about 15:4, across the twelve columns"
+          "value": "None on the printed poster until one is commissioned; in the photograph form, a labeled frame of 1,536 by 384 pt, 4:1, across the twelve columns"
         },
         {
           "label": "Date, time and place",

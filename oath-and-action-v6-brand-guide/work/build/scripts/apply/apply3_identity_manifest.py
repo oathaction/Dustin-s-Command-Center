@@ -128,11 +128,11 @@ M = {
              "yes": "The two rows, in the editor’s words. No drawing changes."},
             {"id": "T9", "title": "The poster’s photograph form takes a shallower frame",
              "ask": ("On the guide, Rule 25.7’s correct plate draws the poster’s photograph form with a frame of 8 to 3. With the label, the "
-                     "deck and the access line you approved, the frame that fits is 1,536 by 408 pt, about 15 to 4: the same width and "
-                     "168 pt less height. Our design director also specified a nine-column frame that keeps 8 to 3 and does not "
+                     "deck and the access line you approved, the frame that fits is 1,536 by 384 pt, 4 to 1: the same width and "
+                     "192 pt less height. Our design director also specified a nine-column frame that keeps 8 to 3 and does not "
                      "recommend it. The plate takes the shallower frame: yes or no?"),
              "views": [{"label": "The plate’s poster, today beside built", "look": "The headline, the deck, the first label and the access line are the ones you approved on December 10. The ask is the frame alone.", "figs": [f("T9-Rule-25-7-Poster-Photograph-Form-Today", "Today", "Rule 25.7’s correct plate, the photograph form with its 8 to 3 frame. The guide draws this poster 353 px wide; it stands here at 1.9 times that"),
-                                                                                   f("T9-Rule-25-7-Poster-Photograph-Form-Built", "Built", "The same form with the frame at 1,536 by 408 pt, at the same 1.9 times")]}],
+                                                                                   f("T9-Rule-25-7-Poster-Photograph-Form-Built", "Built", "The same form with the frame at 1,536 by 384 pt, at the same 1.9 times")]}],
              "yes": "Rule 25.7’s correct plate and any row of the rule that states 8 to 3. It is a plate on the guide and has no export."},
         ],
     },
