@@ -1,0 +1,401 @@
+{
+ "rows": [
+  {
+   "old": "This board reports work that is built. Four things you approved on December 29 from a description stand here as pictures for the first time.",
+   "new": "Four things you approved on December 29 from a description are shown here for the first time.",
+   "why": "announcement; rows aren't pictures"
+  },
+  {
+   "old": "Each stated a master the landing changed, and each now states what is drawn (DR-508).",
+   "new": "The landing put their words out of date, and each now states what is drawn (DR-508).",
+   "why": "true of all sixteen"
+  },
+  {
+   "old": "today’s words beside the built words. One word takes it out.",
+   "new": "today’s words beside the built words.",
+   "why": "refrain; stated once above"
+  },
+  {
+   "old": "It draws the wordmark from the display master, where it enlarged the 24 px master 3.2 times (DR-509).",
+   "new": "It now draws the wordmark from the display master. Before, it enlarged the 24 px master 3.2 times (DR-509).",
+   "why": "unclear “where”"
+  },
+  {
+   "old": "See the welcome image. One word takes it out.",
+   "new": "See the welcome image.",
+   "why": "refrain"
+  },
+  {
+   "old": "now sets for that size (DR-510). See the icons at 1x and at 2x. One word takes it out.",
+   "new": "now sets for that size (DR-510). See the icons at 1x and at 2x.",
+   "why": "refrain"
+  },
+  {
+   "old": "(DR-512). See the sample at 1x and at 2x. One word takes it out.",
+   "new": "(DR-512). See the sample at 1x and at 2x.",
+   "why": "refrain"
+  },
+  {
+   "old": "The span the plan described broke balanced headlines and cut the font’s kerning at its edges, so the build wraps the r alone (Spec 17b).",
+   "new": "The code the plan described moved some headlines’ line breaks and cut the font’s kerning on both sides of the pair, so the build wraps the r alone (Spec 17b).",
+   "why": "plain words for “span”"
+  },
+  {
+   "old": "upright links soft on a 1x mail client.",
+   "new": "upright links soft at 1x.",
+   "why": "no mail app was tested"
+  },
+  {
+   "old": "Today in this part is 839c165a, the commit this sitting opened on. Built is stage 2’s base, commit a5d18f07.",
+   "new": "Today in this part is commit 839c165a, the saved copy of the files this sitting opened on. Built is stage 2’s base, commit a5d18f07.",
+   "why": "explains “commit”"
+  },
+  {
+   "old": "with White twins and a print lockup for L3.",
+   "new": "with White twins and a print master for L3, the lockup that sets the lockmark beside the wordmark.",
+   "why": "one name; explains L3"
+  },
+  {
+   "old": "the two pixel masters keep the screens that give each CSS pixel one device pixel.",
+   "new": "the two pixel masters still serve 1x screens, where one CSS pixel is one device pixel.",
+   "why": "explains 1x"
+  },
+  {
+   "old": "The export proof read 142 moved pictures and found every changed pixel inside a mark’s box.",
+   "new": "The export proof read the 142 pictures that changed and found every changed pixel inside a mark’s box.",
+   "why": "“moved” reads as relocated"
+  },
+  {
+   "old": "The feed test passed on the new sign-off on four grounds",
+   "new": "The new sign-off passed the feed test on four grounds",
+   "why": "repeated “on”"
+  },
+  {
+   "old": "Sizes, boxes and ranges stay.",
+   "new": "Their sizes and boxes stay, and so do the ranges they serve.",
+   "why": "clipped triplet"
+  },
+  {
+   "old": "Each holds the display master, and the sheets show L7",
+   "new": "Each L7 file holds the display master, and the sheets show L7",
+   "why": "“Each” pointed at plates"
+  },
+  {
+   "old": "so all thirteen phone forms stand below.",
+   "new": "so all thirteen plates stand below.",
+   "why": "two are 1440 px captures"
+  },
+  {
+   "old": "Engineer S compared the eight plates before and after",
+   "new": "Engineer S compared the eight plates of chapters 01 and 02 before and after",
+   "why": "says which eight"
+  },
+  {
+   "old": "draws four new pixel fits with a 2 px line:",
+   "new": "draws four new pixel fits, drawings set on whole pixels, with a 2 px line:",
+   "why": "explains “pixel fit”"
+  },
+  {
+   "old": "That is option a. From 20 px",
+   "new": "That is option a on the identity board. From 20 px",
+   "why": "says whose option"
+  },
+  {
+   "old": "a faint seam at 20 px tall on a screen at 1.25, was shown on the identity board.",
+   "new": "a faint seam at 20 px tall on a 1.25x screen, was shown on the identity board.",
+   "why": "plain; matches “1.5x” below"
+  },
+  {
+   "old": "One drawing shows in each case, and it is the right one.",
+   "new": "Each case shows the right drawing alone.",
+   "why": "payoff line"
+  },
+  {
+   "old": "the poster’s new headline, which is B13.",
+   "new": "the poster’s new headline (B13).",
+   "why": "bare code"
+  },
+  {
+   "old": "The studio ruled where that switch lives. The live marks carry two drawings with one shown:",
+   "new": "The studio ruled that the switch belongs in the live marks, which carry two drawings with one shown:",
+   "why": "setup and payoff"
+  },
+  {
+   "old": "hundreds of kilobytes that no answer names.",
+   "new": "hundreds of kilobytes that no answer of yours covers.",
+   "why": "unclear “names”"
+  },
+  {
+   "old": "On a mail client at 1x, the email masthead’s lockmark drew",
+   "new": "At 1x, the email masthead’s lockmark drew",
+   "why": "no mail app was tested"
+  },
+  {
+   "old": "and the studio left the master alone. One word reopens it.",
+   "new": "so the studio left the master alone. It reopens if you ask.",
+   "why": "refrain; joins the reason"
+  },
+  {
+   "old": "Today the bar drew the pixel master at twice its size. Built, it draws L3’s print lockup with the placement.",
+   "new": "Today’s bar draws the pixel master at twice its size. The built bar draws L3’s print master, moved 0.57 px to the right.",
+   "why": "tense; one name"
+  },
+  {
+   "old": "It made your answers on the Apply 2 board",
+   "new": "It carried out your answers on the Apply 2 board",
+   "why": "wrong verb"
+  },
+  {
+   "old": "The text diff of the built page maps the row to your answer.",
+   "new": "A comparison of the page’s text before and after ties the row to your answer.",
+   "why": "plain words"
+  },
+  {
+   "old": "By name, this changes the 65 seconds of DR-466 by four seconds.",
+   "new": "DR-466 named 65 seconds, and this adds four.",
+   "why": "hard to follow"
+  },
+  {
+   "old": "One thing beside it is found and not made.",
+   "new": "The studio found one more fault and has not fixed it.",
+   "why": "names who acts"
+  },
+  {
+   "old": "The accessibility lead reads the video’s accessibility at 4 because of it, the creative director scores it again at the close, and it is in the record.",
+   "new": "Because of it the accessibility lead scores the video’s accessibility at 4. The creative director scores it again at the close, and the record lists it.",
+   "why": "run of three clauses"
+  },
+  {
+   "old": "Three small changes to approved work, each proved alone",
+   "new": "Three small changes to approved work, each tested alone",
+   "why": "“proved” claims too much"
+  },
+  {
+   "old": "Each was proved alone, before the masters landed.",
+   "new": "The studio tested each one alone, before the masters landed.",
+   "why": "active; “proved” too strong"
+  },
+  {
+   "old": "Each page’s markup moved in the heads alone,",
+   "new": "Each page’s code changed in the heads alone,",
+   "why": "plain words"
+  },
+  {
+   "old": "The reset reaches a pseudo-element, proved by the code match test on every code set",
+   "new": "The reset reaches a pseudo-element, and the code match test passed on every code set",
+   "why": "“proved” claims too much"
+  },
+  {
+   "old": "The sitting held to it. Nothing under the assets folder",
+   "new": "Nothing under the assets folder",
+   "why": "summary beat"
+  },
+  {
+   "old": "“Bring a question” left its own block,",
+   "new": "“Bring a question” no longer has its own block,",
+   "why": "ambiguous “left”"
+  },
+  {
+   "old": "Between this decision, B24 and the package A findings, the brief moved on pages",
+   "new": "This decision, B24 and the package A findings together changed the brief on pages",
+   "why": "unclear “between”, “moved”"
+  },
+  {
+   "old": "It also shows the first label of B11 and the new place of ampersand B, which is B29.",
+   "new": "It also shows the first label (B11) and ampersand B’s new place (B29).",
+   "why": "bare codes"
+  },
+  {
+   "old": "Two things were made in a nearest form: the explainer’s deck and the back’s record note were trimmed to fit.",
+   "new": "The studio trimmed the explainer’s deck and the back’s record note to fit. Each is a nearest form, the closest the studio could come to what was asked.",
+   "why": "active; explains the term"
+  },
+  {
+   "old": "The guide’s plates were placed again with the beak inside.",
+   "new": "The studio placed the guide’s plates again with the beak inside.",
+   "why": "active voice"
+  },
+  {
+   "old": "The first reply approved this sitting’s plan (DR-505 to DR-507). The second took sixteen rule rows, the welcome image and the home page’s icons (DR-508 to DR-510). The third said again that no size limit holds back quality (DR-511). The fourth took Rule 10.1’s sample (DR-512).",
+   "new": "You approved this sitting’s plan first (DR-505 to DR-507), then sixteen rule rows, the welcome image and the home page’s icons (DR-508 to DR-510). After that you said again that no size limit holds back quality (DR-511), and your last reply approved Rule 10.1’s sample (DR-512).",
+   "why": "four sentences, one frame"
+  },
+  {
+   "old": "No owner edited one after that. The notes of Engineers M, S and K and of the editor each list no landing edit,",
+   "new": "The notes of Engineers M, S and K and of the editor list no landing edit after that,",
+   "why": "“owner” unexplained; repeats"
+  },
+  {
+   "old": "One proposal would have moved pixels in a landed master. It was not made, and it is on the card for L1.",
+   "new": "One proposal would have moved pixels in a landed master, so the studio did not make it. It is on the card for L1.",
+   "why": "active; joins the reason"
+  },
+  {
+   "old": "all sixteen landed as written. One word takes any row back.",
+   "new": "all sixteen landed as written. Any row goes back if you ask.",
+   "why": "refrain"
+  },
+  {
+   "old": "so the pillar sample stands heavier, which is true to the system.",
+   "new": "so the pillar sample looks heavier than they do.",
+   "why": "self-praise at close"
+  },
+  {
+   "old": "in the guide and the kit, the pair after r takes the font’s own space.",
+   "new": "in the guide and the kit, an r and the letter after it take the font’s own spacing.",
+   "why": "explains “pair after r”"
+  },
+  {
+   "old": "One thing is found and not made. Rule titles are set in H3,",
+   "new": "The studio left one case alone. Rule titles are set in H3,",
+   "why": "names who acts"
+  },
+  {
+   "old": "The bytes, the exports, each place the build left a finding, a candidate or a nearest form, and what moves on to chat 17.",
+   "new": "This part gives the page’s size and its exports, what the build left open, and what moves on to chat 17.",
+   "why": "full sentence, plain words"
+  },
+  {
+   "old": "158 are the same byte for byte, 60 moved, 5 are new and 2 are gone.",
+   "new": "158 are the same byte for byte, 60 changed, 5 are new and 2 are gone.",
+   "why": "“moved” reads as relocated"
+  },
+  {
+   "old": "55 are the same byte for byte and 168 moved.",
+   "new": "55 are the same byte for byte and 168 changed.",
+   "why": "“moved” reads as relocated"
+  },
+  {
+   "old": "The PDFs move on the pages that draw a mark, with their text the same.",
+   "new": "The PDFs change on the pages that draw a mark, and their text is the same.",
+   "why": "“move”; plain verb"
+  },
+  {
+   "old": "Its PDF does not yet pass the reading standard, the one reading PDF of seven that fails.",
+   "new": "Its PDF is the one reading PDF of seven that does not yet pass the standard.",
+   "why": "says it twice"
+  },
+  {
+   "old": "Two separate lists. Each line names a check that ran, or one that did not.",
+   "new": "Checks that ran come first, then those that did not.",
+   "why": "throat-clearing opener"
+  },
+  {
+   "old": "They found one fault, and it was real: chapter 03’s opener",
+   "new": "They found one fault: chapter 03’s opener",
+   "why": "filler"
+  },
+  {
+   "old": "Chromium alone. No Safari, no Firefox, no screen reader, no real phone and no mail app.",
+   "new": "Chromium alone. The studio did not test Safari, Firefox, a screen reader, a real phone or a mail app.",
+   "why": "run of negatives"
+  },
+  {
+   "old": "and the design director rasterized none.",
+   "new": "and the design director turned none into a picture to check.",
+   "why": "plain words"
+  }
+ ],
+ "flags": [
+  {
+   "where": "It made your answers on the Apply 2 board (DR-486 to DR-490)",
+   "what": "The board later says DR-488 moves on to chat 17 and gives it no card, so this range, and the opening's “every decision of the pass”, claim more than was done."
+  },
+  {
+   "where": "so all thirteen phone forms stand below.",
+   "what": "Only eleven phone captures follow, because Rule 04.3’s two plates are shown at a 1440 px window; a row changes the words, but confirm no phone captures are missing."
+  },
+  {
+   "where": "The 600 px email’s masthead as a 1x mail client draws it.",
+   "what": "The Not tested list says no mail app was tested, so this caption (repeated in three alts, which is why it is not a row) should say Chromium drew it at 1x."
+  },
+  {
+   "where": "found three faults in that form.",
+   "what": "The card names two faults, the lost balance and the cut kerning; the third is missing or the count is wrong."
+  },
+  {
+   "where": "It ran in two sittings:",
+   "what": "The opening says the display type ran on December 29, and the title says “as built”, while stage 3 is described below as still being built."
+  },
+  {
+   "where": "You approved each of these by name on December 16, from the identity board (DR-492 to DR-503).",
+   "what": "The part also holds two studio rulings, R-B and L1, which the board says no answer of yours names."
+  },
+  {
+   "where": "Every person, place, bill and date in these print pieces is invented,",
+   "what": "The explainer’s chart S106 counts real states, so “every place” is too strong unless the chart is excepted."
+  },
+  {
+   "where": "open primaries hold 15 states, and closed and partially closed primaries hold 18 between them.",
+   "what": "This public policy figure stands with no source, date or qualification beside it, which house rule H04 asks for."
+  },
+  {
+   "where": "stated a master that had changed, or gave a mark by one screen without saying which.",
+   "what": "Three of the sixteen rows (two in Rule 01.18, one in Rule 05.3) changed for the ampersand’s ink, which neither reason covers."
+  },
+  {
+   "where": "0 warnings, 466 rules, 890 specimens",
+   "what": "The quick check counts 948 specimens for the same 466 rules, and nothing explains the difference."
+  },
+  {
+   "where": "None needs an answer, unless you want one reopened.",
+   "what": "One row below says “A shorter name is proposed”, which reads as an ask to Dustin."
+  },
+  {
+   "where": "Open for chat 17’s data refresh",
+   "what": "“Chat 17” is never explained; its first use should say it is the next working session, if that is what it means."
+  },
+  {
+   "where": "The main session writes it at the close, with any ask above it.",
+   "what": "“The main session” is never explained, and the reply, both test lists and the bytes still hold placeholder text that must go before Dustin reads the page."
+  },
+  {
+   "where": "The 58 candidate drawings landed as masters on December 29.",
+   "what": "“Master”, “landed” and “stage 2” are used throughout and never explained, and the same work is called the landing, stage 2 and this sitting."
+  },
+  {
+   "where": "The edge moves 0.127 of B’s 100 units at most",
+   "what": "A reader cannot tell what the 100 units measure; say whether they are B’s height."
+  },
+  {
+   "where": "The fault it teaches is the red second phrase, and it now stands alone.",
+   "what": "“It” could be the fault, the phrase or the plate; say what stands alone."
+  },
+  {
+   "where": "each in two editions.",
+   "what": "The two editions of each icon are never named."
+  },
+  {
+   "where": "Explain’s fit beside Education at 0.931.",
+   "what": "The scale of the likeness score, and the level that flags a pair, are missing."
+  },
+  {
+   "where": "scores it again at the close, and it is in the record.",
+   "what": "The accessibility score of 4 has no scale beside it."
+  },
+  {
+   "where": "The reset did not reach a pseudo-element",
+   "what": "The shell, its reset and a pseudo-element are unexplained, so a reader cannot tell what changed for them."
+  },
+  {
+   "where": "The tracker’s names break alike by the piece’s width, with a guard",
+   "what": "I cannot follow this row or its answer, “A true key in the tracker’s form is chat 17’s”."
+  },
+  {
+   "where": "An L7 built from parts stands on an estimate of its word’s width",
+   "what": "I cannot tell what a reader would see, or why three plates would move."
+  },
+  {
+   "where": "veraPDF passes six of the seven reading PDFs.",
+   "what": "The line names the checking tool and never the standard the files pass."
+  },
+  {
+   "where": "- [sitting] p: Page 10.",
+   "what": "The captions “Page 10.”, “Page 13.”, “Page 5.” and “The cover.” do not say what the picture shows or which piece it is from; each repeats in its alts, so no row was possible."
+  },
+  {
+   "where": "Shown at its own pixels, 350 px wide. A proof holds 192 pixels",
+   "what": "“Scroll the picture sideways to see all of it” follows even 350 px pictures and reduced ones, where a wide window shows the whole picture."
+  }
+ ]
+}
