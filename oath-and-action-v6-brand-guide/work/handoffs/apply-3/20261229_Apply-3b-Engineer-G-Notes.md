@@ -11,6 +11,7 @@ Scratch: `/tmp/claude-0/s/430769914178/scratchpad/a3b/EG/`.
 - 21:57 UTC: **the prototype builds.** The helper is one pass, `pair_after_r()`, in the scratch copy's `guide_build.py`, called after `keep_ids_whole()`; the span's style is five lines in the scratch copy's `guide-shell.css`. First figures, before any browser: 81 spans on the guide's own lines, the page at 15,662,304 bytes, 2,491 over 15,659,813. With only the lines that name a style's letter-spacing token: 60 spans, 1,945 bytes. The text diff between the base page and the prototype page shows the build time and no other word. The self-test: 44 of 45 scenarios, one expectation reads a chapter title's markup. The strict build: 67 warnings, every one the kit's plates being older than `guide-shell.css`. Unit tests of R15's item 2: `a3b/EG/tools/unit.py`, 38 of 38. Half done: the browser probe (`a3b/EG/tools/probe.cjs`, not yet written), which waits for the gate. No browser opened.
 - 22:06 UTC: the span's style moved out of the scratch `guide-shell.css` and into the build (`KR_CSS`), after the strict build named 67 stale kit plates for the shell file. Now: strict build 0 warnings, the same 15,662,304 bytes; `--no-kr` gives 15,659,813, the base to the byte. The scratch shell file is the tree's again. The prototype is saved as `a3b/EG/patch/20261229_EG-Step-1-guide_build.patch` (a `diff -u` of the tree's `guide_build.py` against the scratch copy's; 460 lines), with the unit tests in `a3b/EG/tools/unit.py`. Contracts C1 to C3 are written. The gate has read "WAIT: 2 browsers open" on six calls since 22:00. Next, on "OK to open one": `a3b/EG/tools/probe.cjs` on `out0` and `out1` at 1440 and 390 px (the true reach by computed style, each line's wrap and box, R15's display, name, copy, find and text spacing rows). No browser opened yet.
 - 22:16 UTC: **the browser probe ran** (gate "OK to open one" at 22:08; one browser, closed at 22:13). Results are under "Reach and bytes" and "What breaks": the reach matches the computed truth (83 pairs in the three styles, 81 wrapped, 2 left out on purpose); two plates of Rule 04.8 wrap differently; no line leaves its box. Raw data: `a3b/EG/probe1/probe.json`, read by `a3b/EG/tools/analyze.py`. Still to run, each waiting for the gate: `a3b/EG/tools/ax2.cjs` (names and copied text, base beside prototype) and the guide check's clean demo in the scratch copy. If a restart ends the run here, step 1's report is whole but for those two.
+- 22:22 UTC: **step 1 is done and this report is whole.** The last two browser runs passed (the names and copied text on both pages, 36 of 36 the same; every guide check on the demo page with 7 spans). No browser of mine is open. Nothing in the tree changed but this file (`git status`). Scratch holds the copy, the patch, the tools and the data under `a3b/EG/`; the patch is also printed at the end of this file. **I wait for "stage 3 open"** and for rulings on Requests 1 to 3. Step 2's order of work is under "Step 2, as I will do it".
 
 ## Contracts
 
@@ -208,8 +209,499 @@ One line has no box to fill: `s-23-13-failure`'s "Which age groups reported voti
 
 ## Tested
 
-(being written)
+All in the scratch copy of 42d25494 (`a3b/EG/proj/`), every build under the lock, every browser run after the gate read "OK to open one". Nothing in the project tree changed but this file.
+
+- **The base.** The scratch copy's unchanged strict build: 0 warnings, 15,659,813 bytes. With the helper in and `--no-kr`: the same 15,659,813.
+- **The prototype's strict build:** exit 0, 0 warnings, 15,662,304 bytes, 81 spans, no fault from the pass. The narrower build (`--kr-tokens-only`): exit 0, 15,661,758 bytes, 60 spans.
+- **Unit tests of the helper, 38 of 38** (`a3b/EG/tools/unit.py`): a pair, a doubled r, two pairs in a word, r at a word's end, r before a digit or a mark, `&rsquo;`, `&larr;`, `&hearts;`, `&#8217;`, `&#x2019;`, `r&amp;d`, `&nbsp;` between words, a soft hyphen and `&shy;` after r, a capital R, an accented letter, a combining mark, an attribute that holds a pair, a tag and a `<wbr>` between the letters, a child with its own tracking, a child with none, text outside the line, an unclosed `p`, a kit frame, a code stage, `code` inside a line, SVG text, script text, the token in a style attribute, a written-out value with and without the style's family, the 48em form and a specimen's scope, another change with the width (a fault), specificity over order, a selector the pass cannot read (a fault).
+- **R15's markup and reference rows, on the built page** (`a3b/EG/tools/r15_file.py`): 81 spans, each with the one attribute and a text of `r+` and one letter; no reference cut by a tag; no span inside any of the 245 kit frames or the 58 code stages; the page with its spans taken out equals the base page byte for byte outside the shell's style block and the build time.
+- **The text diff** (`apply_text_diff.py`, base against prototype): 1,610 units, one changed run, the colophon's build time.
+- **In Chromium 159, at 1440 and 390 px, 1x, base beside prototype** (`a3b/EG/tools/probe.cjs`, data in `a3b/EG/probe1/probe.json`):
+  - the reach against computed styles: 83 pairs in runs of Inter Tight at −0.03 or −0.025 em outside kit frames, 81 wrapped, 2 left in Rule 06.4's failure plate; no span in a run of another style; no pair in live SVG text or a code stage in those styles;
+  - R15's display row: `inline` on 81 of 81, tracking 0 and a right margin equal to the line's tracking on every span that is on, and the 22 `kr-w` spans off at 390 px;
+  - R15's text spacing row: with `* { letter-spacing: 0.12em !important }`, 0.12 em on 81 of 81;
+  - every block's lines, character by character, and each line's right edge against its block and its plate: the results under "What breaks", 1 and 2;
+  - pictures of the tagline, a chapter title, a hinge headline and a chapter 23 line, before and after at both widths. I looked at the tagline's pair at 1440 px: the r and the y part.
+- **R15's name, copy and find rows, on the guide's own lines** (the plates are inert and hidden). `a3b/EG/tools/ax2.cjs`, both pages at 1440 px: all 35 headings in the section style and the tagline, 15 of them with a span. The accessibility tree's name, the copied text, the text and the static text joined are the same on both pages for 36 of 36. A heading's name is its words on 29 of 35; the other six are the part openers, whose label "Part" the label style sets in capitals in the name on both pages alike. `window.find()` on each word that holds a pair in those 15 lines (20 words): found in its line, with the selection the whole word, every time.
+- **Every guide check on a small page with spans.** `guide_check.js --self-test` in the scratch copy with no plant chosen (`OA_PLANTS` matching none), results in `a3b/EG/gc/clean-demo-proto.json`: the demo page, built by the prototype with 7 spans (the tagline's two, "Where to start", three chapter titles), passes every check at 1440 and 390 px.
+- **`guide_build.py --self-test`:** 44 of 45 scenarios, 475 of 476 expectations, twice; the one miss is the chapter title's markup ("What breaks", 3).
+- **The other place for the five rules:** typed into the scratch `guide-shell.css`, the page came out at the same 15,662,304 bytes and the strict build gave 67 warnings for 16 kit plates. The scratch file is the tree's again (`diff -q`).
+- Read, not run: `process_fragment`, `plate`, `picture_words`, `keep_ids_whole`, `weigh` and `build` in `guide_build.py`; `app_plates.py`; the shell's script for how it reads text (`textContent` throughout); `guide_check.js` for a check that reads tracking or a title's markup (the code plate's style comparison alone, which the pass does not enter); Engineer P's Contracts for its span's form.
 
 ## Not tested
 
-(being written)
+- The whole page under `guide_check.js`: the brief keeps that for the main session's quick check. The clean demo holds 7 spans in shell lines and no plate with one.
+- The page at 1024 and 360 px, at 2x or 3x, in print, in forced colors, at 200 percent zoom, and in any browser but this container's Chromium 159.
+- Any real screen reader. In the accessibility tree the tagline, the one line of the guide's own that is no heading and is open to a reader, is now five pieces of static text where it was one. The pieces join to the words. The accessibility lead's note that VoiceOver on an iPhone may stop at each piece of a line that is no heading applies to it; this container cannot show it.
+- K1 to K3: not typed, and the systems chain not run. Their bytes are an estimate.
+- The new guide check and its plants: step 2.
+- Pixel pictures of each plate before and after at the same depth (V51): step 2's proof. Step 1 measured boxes and lines and took four pictures for the eye.
+- The kit's spans inside the frames on the guide's page: Engineer P's build. The 233 pairs are my count of what stands in the frames today.
+- Whether the build's own balancing of `s-04-8`'s title is the same in Safari or Firefox.
+
+## Appendix: the prototype, in case scratch is lost
+
+`a3b/EG/patch/20261229_EG-Step-1-guide_build.patch`, a `diff -u` of the tree's `work/build/scripts/phase-2/guide_build.py` at 42d25494 against the scratch copy's. Step 2 takes out `--kr-tokens-only` and the `literal` switch that serves it.
+
+```diff
+--- /home/user/Dustin-s-Command-Center/oath-and-action-v6-brand-guide/work/build/scripts/phase-2/guide_build.py	2026-12-29 18:45:39.820295450 +0000
++++ proj/oath-and-action-v6-brand-guide/work/build/scripts/phase-2/guide_build.py	2026-12-29 22:02:42.782315831 +0000
+@@ -3760,6 +3760,416 @@
+     return "".join(out), n_ids
+ 
+ 
++# ---------------------------------------------------------------------------------------------------------------
++# Apply 3b, stage 3 (B26: DR-466, D5-757; the design director's Spec 17; the accessibility lead's ruling R15): the pair
++# after r. In every line the page sets in the title, section or figure style, each r that a letter follows goes with
++# that letter in one span, <span class="kr-t">ry</span>. The shell's style gives the span letter-spacing 0 and a right
++# margin equal to the style's tracking (.kr-t, .kr-s, .kr-f in guide-shell.css), so the pair keeps the font's own space
++# and kerning and the letter after it keeps the style's space to the next.
++#
++# One pass over the assembled page, last of the passes that add markup, so nothing that reads a specimen's words (the
++# picture's alt check, the Tab stops, the IDs held whole) meets a span inside a word. It finds a line by the page's own
++# CSS: a rule or a style attribute whose letter-spacing is the title, section or figure token, or the token's value in
++# em. A rule is read in the shell's style, in a chapter's plate_css and in a specimen's own style, each in its scope.
++# It reads text between tags only, never an attribute, and never:
++#   - the application kit's page frames ([data-oa-page-frame]), which the kit draws and wraps itself;
++#   - a live code stage (.code-root, DR-203), which holds the code a builder copies, element for element;
++#   - script, style, textarea, title, and code, kbd, samp and pre;
++#   - SVG text (counted in the record, R15 item 4; a margin does nothing on a tspan);
++#   - a character reference (&rsquo; and &larr; would be cut), a pair with a tag or a soft hyphen between its letters.
++# A line whose style holds only from 48em (the hinge headlines of chapters 01 and 02 set H3 on a phone) takes a second
++# class, kr-w, which the shell switches off under 48em. Any other line whose tracking changes with the width, and any
++# selector the pass cannot read that would decide a line, is a warning, so a strict build stops on it.
++# ---------------------------------------------------------------------------------------------------------------
++KR_CLASS = {"title": "kr-t", "section": "kr-s", "figure": "kr-f"}
++KR_WIDE = "kr-w"
++KR_WIDE_AT = "@media(min-width:48em)"          # the one condition the .kr-w rule answers
++# The span's style, written into the shell's style block by the build, so the classes, the tokens and the 48em switch have
++# one source beside the pass that writes them. The right margin is the style's own tracking token. No !important: a
++# reader's own text spacing wins (WCAG 1.4.12; ruling R15).
++KR_CSS = ("\n/* B26 (Rule 06.4, After r): the pair after r takes the font's own space; the margin gives the next letter the style's tracking */\n"
++          + ",".join("." + c for c in KR_CLASS.values()) + "{letter-spacing:0}\n"
++          + "".join(f".{c}{{margin-right:var(--oa-type-{k}-letter-spacing)}}\n" for k, c in KR_CLASS.items())
++          + f"@media (max-width:47.99em){{.{KR_WIDE}{{letter-spacing:inherit;margin-right:0}}}}\n")
++_KR_REF = re.compile(r"&(?:#\d+|#[xX][0-9A-Fa-f]+|[A-Za-z][A-Za-z0-9]*);")
++_KR_PAIR = re.compile(r"r+[^\W\d_](?![\u0300-\u036f])")
++_KR_DECL = re.compile(r"(?:^|[;{\s])letter-spacing\s*:\s*([^;}]+)", re.I)
++_KR_VAR = re.compile(r"^var\(\s*--oa-type-(title|section|figure)-letter-spacing\s*\)$")
++_KR_VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
++_KR_SKIP = {"code", "kbd", "samp", "pre", "template", "option", "select"}   # text the pass leaves as written
++_KR_ENDS_P = {"address", "article", "aside", "blockquote", "details", "div", "dl", "fieldset", "figcaption", "figure", "footer",
++              "form", "h1", "h2", "h3", "h4", "h5", "h6", "header", "hr", "main", "nav", "ol", "p", "pre", "section", "table", "ul"}
++_KR_INLINE = {"a", "abbr", "b", "bdi", "cite", "em", "i", "mark", "q", "s", "small", "span", "strong", "sub", "sup", "u", "wbr"}
++_KR_COMPOUND = re.compile(r"::?[A-Za-z-]+(?:\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))?|\[[^\]]*\]|[.#]-?[A-Za-z_][\w-]*|\*|[A-Za-z][\w-]*")
++
++
++_KR_FAMILY = re.compile(r"--oa-type-(title|section|figure)(?:-font-family)?\s*\)|--oa-font-family-display\s*\)")
++
++
++def kr_track(value, em, block="", literal=True):
++    """The style a letter-spacing value names (title, section or figure), or None: the style's own token, or the
++    token's value written out in em in a block that also sets the display family by a token (a plate drawn at a fixed
++    size). A written-out value beside another style's font, such as Rule 06.4's failure plate, an H3 at an early draft's
++    tracking, names no style. Returns (style, !important, written out and not counted)."""
++    v = value.strip()
++    imp = v.endswith("!important")
++    if imp:
++        v = v[:-10].strip()
++    m = _KR_VAR.match(v)
++    if m:
++        return m.group(1), imp, False
++    m = re.fullmatch(r"(-?(?:\d+\.?\d*|\.\d+))em", v)
++    if m:
++        hits = [n for n in ("title", "section", "figure") if abs(float(m.group(1)) - em[n]) < 1e-9]
++        if hits:
++            fam = _KR_FAMILY.search(block)
++            if literal and fam and "--oa-type-h" not in block:
++                return (fam.group(1) if fam.group(1) in hits else hits[0]), imp, False
++            return None, imp, True
++    return None, imp, False
++
++
++def kr_selector(sel):
++    """One complex selector as a list of (combinator, compound); a compound is a dict. None when it can never match text
++    the markup holds (a pseudo-element)."""
++    out, comb, i, s = [], " ", 0, sel.strip()
++    while i < len(s):
++        m = re.match(r"\s*([>+~])\s*|\s+", s[i:])
++        if m and m.end():
++            comb = m.group(1) or " "
++            i += m.end()
++            continue
++        c = {"tag": None, "cls": set(), "id": None, "attr": [], "scope": False, "fuzzy": False, "spec": [0, 0, 0]}
++        j = i
++        while j < len(s):
++            t = _KR_COMPOUND.match(s, j)
++            if not t:
++                break
++            tok = t.group(0)
++            if tok.startswith("::") or tok in (":before", ":after", ":first-line", ":first-letter"):
++                return None
++            if tok.startswith("."):
++                c["cls"].add(tok[1:]); c["spec"][1] += 1
++            elif tok.startswith("#"):
++                c["id"] = tok[1:]; c["spec"][0] += 1
++            elif tok.startswith("["):
++                a = re.fullmatch(r"\[\s*([\w:-]+)\s*(?:([~|^$*]?=)\s*[\"']?([^\"'\]]*)[\"']?\s*)?\]", tok)
++                c["attr"].append(a.groups() if a else None)
++                c["fuzzy"] = c["fuzzy"] or not a or a.group(2) not in (None, "=", "~=")
++                c["spec"][1] += 1
++            elif tok == ":scope":
++                c["scope"] = True; c["spec"][1] += 1
++            elif tok.startswith(":"):
++                c["fuzzy"] = True
++                c["spec"][1] += 0 if tok.startswith(":where(") else 1
++            elif tok != "*":
++                c["tag"] = tok.lower(); c["spec"][2] += 1
++            j = t.end()
++        if j == i:
++            return [(" ", {"tag": None, "cls": set(), "id": None, "attr": [], "scope": False, "fuzzy": True, "spec": [0, 0, 0], "bad": True})]
++        if comb in "+~":
++            c["fuzzy"] = True       # a sibling is not on the stack: taken as a match, and named if it decides a line
++            comb = " "
++        out.append((comb, c))
++        comb, i = " ", j
++    return out
++
++
++_KR_SEQ = [0]
++
++
++def kr_rules(css, rank, em, literal=True):
++    """Every style rule that sets letter-spacing, at any depth: dicts with the parsed selectors, the style the value
++    names, the conditions round it (@media, @container, @supports) and its place in the cascade."""
++    text = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
++    out, stack, i, start = [], [], 0, 0
++    while i < len(text):
++        ch = text[i]
++        if ch in "\"'":
++            j = text.find(ch, i + 1)
++            i = (j if j > 0 else len(text)) + 1
++            continue
++        if ch == "{":
++            prelude = text[start:i].strip().split(";")[-1].strip()
++            stack.append(prelude)
++            start = i + 1
++            if not prelude.startswith("@") and not any(x.startswith(("@keyframes", "@font-face", "@property", "@page")) for x in stack[:-1]):
++                end = text.find("}", i)
++                body = text[i + 1:end if end > 0 else len(text)]
++                d = _KR_DECL.findall(body) if "{" not in body else []
++                if d:
++                    _KR_SEQ[0] += 1
++                    n = _KR_SEQ[0]
++                    track, imp, lit = kr_track(d[-1], em, body, literal)
++                    cond = tuple(re.sub(r"\s+", "", x) for x in stack[:-1] if x.startswith("@") and not x.startswith(("@scope", "@layer")))
++                    for sel in split_selectors(prelude):
++                        parsed = kr_selector(sel)
++                        if parsed:
++                            spec = [sum(c["spec"][k] for _, c in parsed) for k in range(3)]
++                            out.append({"sel": sel, "parts": parsed, "track": track, "imp": imp, "cond": cond,
++                                        "key": (imp, spec[0], spec[1], spec[2], rank, n), "value": d[-1].strip(), "lit": lit,
++                                        "fuzzy": any(c["fuzzy"] for _, c in parsed)})
++        elif ch == "}":
++            if stack:
++                stack.pop()
++            start = i + 1
++        elif ch == ";":
++            start = i + 1
++        i += 1
++    return out
++
++
++def _kr_compound_hit(c, el):
++    if c["scope"]:
++        return el.get("root", False)
++    if c["tag"] and c["tag"] != el["name"]:
++        return False
++    if c["id"] and c["id"] != el["id"]:
++        return False
++    if c["cls"] and not c["cls"] <= el["cls"]:
++        return False
++    for a in c["attr"]:
++        if a and a[1] in (None, "=", "~="):
++            v = el["attrs"].get(a[0])
++            if v is None or (a[1] == "=" and v != a[2]) or (a[1] == "~=" and a[2] not in v.split()):
++                return False
++    return True
++
++
++def kr_match(rule, stack, floor):
++    """Does the rule's selector match the element on top of the stack? floor is the index of the scope's root (a scoped
++    selector's compounds match inside it; :scope matches the root), or 0 for the shell's rules."""
++    parts = rule["parts"]
++    if not _kr_compound_hit(parts[-1][1], stack[-1]) or (floor and len(stack) - 1 == floor and not parts[-1][1]["scope"]):
++        return False
++
++    def up(pi, si):
++        # parts[pi] must match an ancestor at or above stack index si, by the combinator that follows it
++        if pi < 0:
++            return True
++        comb = parts[pi + 1][0]
++        c = parts[pi][1]
++        lo = floor if c["scope"] else floor + (1 if floor else 0)
++        if comb == ">":
++            return si >= lo and _kr_compound_hit(c, stack[si]) and up(pi - 1, si - 1)
++        while si >= lo:
++            if _kr_compound_hit(c, stack[si]) and up(pi - 1, si - 1):
++                return True
++            si -= 1
++        return False
++
++    return up(len(parts) - 2, len(stack) - 2)
++
++
++def kr_wrap(text, cls):
++    """One run of text between two tags: each r, or run of r, with the letter after it in one span. A character
++    reference is stepped over whole, and no pair reaches across one."""
++    out, pos, n = [], 0, 0
++
++    def piece(t):
++        nonlocal n
++
++        def one(m):
++            nonlocal n
++            n += 1
++            return f'<span class="{cls}">{m.group(0)}</span>'
++        return _KR_PAIR.sub(one, t)
++
++    for m in _KR_REF.finditer(text):
++        out.append(piece(text[pos:m.start()]))
++        out.append(m.group(0))
++        pos = m.end()
++    out.append(piece(text[pos:]))
++    return "".join(out), n
++
++
++def pair_after_r(page, shell_css, em, wrap=True, literal=True):
++    """The page with the pair after r spanned in every title, section and figure line (see the note above), and the record:
++    spans by style, by section of the page and by specimen, what was left out and why, and what the pass was unsure of."""
++    rec = {"spans": 0, "by_style": {}, "by_section": {}, "by_specimen": {}, "wide_only": 0, "runs": 0,
++           "left_out": {"tag_between": 0, "soft_hyphen": 0, "reference_between": 0, "svg_text": 0, "svg_text_in": [], "code": 0, "kit_frames": 0},
++           "written_out": [], "faults": [], "bytes": 0}
++    def index(rules):
++        ix = {}
++        for r in rules:
++            c = r["parts"][-1][1]
++            ix.setdefault(sorted(c["cls"])[0] if c["cls"] else ("<" + c["tag"] if c["tag"] else ""), []).append(r)
++        return ix
++
++    shell_ix = index(kr_rules(shell_css, 0, em, literal))
++    # the scoped style blocks: a specimen's own (@scope ([data-specimen="id"])) and a chapter's plate_css (@scope (#id [data-specimen]))
++    by_spec, by_chapter, loose = {}, {}, []
++    for m in re.finditer(r"<style\b([^>]*)>(.*?)</style>", page, re.S | re.I):
++        attrs, css = m.group(1), m.group(2)
++        if "letter-spacing" not in css or re.search(r'\sid="oa-(?:tokens|guide-shell|fonts|photos)"|\sdata-oa-app-kit', attrs):
++            continue
++        s1 = re.match(r'\s*@scope\s*\(\s*\[data-specimen="([^"]+)"\]\s*\)\s*\{', css)
++        s2 = re.match(r"\s*@scope\s*\(\s*#([\w-]+)\s+\[data-specimen\]\s*\)\s*\{", css)
++        if s1:
++            by_spec.setdefault(s1.group(1), []).extend(kr_rules(css, 2, em, literal))
++        elif s2:
++            by_chapter.setdefault(s2.group(1), []).extend(kr_rules(css, 1, em, literal))
++        else:
++            loose.append((m.start(), kr_rules(css, 0.5, em, literal)))
++    for at, rules in loose:
++        for r in rules:
++            if r["track"]:
++                rec["faults"].append(f"a style block with no scope sets a title, section or figure tracking ({r['sel']}); the pass reads the "
++                                     "shell's style, a chapter's plate_css and a specimen's own style")
++    spec_ix = {k: index(v) for k, v in by_spec.items()}
++    chap_ix = {k: index(v) for k, v in by_chapter.items()}
++
++    out, pos = [], 0
++    stack = [{"name": "#root", "cls": set(), "id": None, "attrs": {}, "state": (None, False), "skip": None}]
++    sec, spec, spec_floor, chap = "head and shell", None, 0, None
++    pend_r = False    # the last tracked run ended with r, and only inline tags have come since
++
++    def state_of(el_stack, inline_ls):
++        """(style, wide only) for the element on top: the cascade's winner among the rules that set letter-spacing, read
++        once with every condition off and once with every condition on."""
++        el = el_stack[-1]
++        parent = el_stack[-2]["state"]
++        if inline_ls is not None:
++            t, _, lit = kr_track(inline_ls, em, el["attrs"].get("style", ""), literal)
++            if lit:
++                rec["written_out"].append(f"{spec or sec}: style attribute, {inline_ls.strip()}")
++            return (t, False)
++        keys = el["cls"] | {"", "<" + el["name"]}
++        cands = [r for k in keys for r in shell_ix.get(k, ()) if kr_match(r, el_stack, 0)]
++        if spec is not None:
++            for ix in (chap_ix.get(chap), spec_ix.get(spec)):
++                if ix:
++                    cands += [r for k in keys for r in ix.get(k, ()) if kr_match(r, el_stack, spec_floor)]
++        if not cands:
++            return parent
++        base = max((r for r in cands if not r["cond"]), key=lambda r: r["key"], default=None)
++        full = max(cands, key=lambda r: r["key"])
++        for r in (base, full):
++            if r and r["lit"]:
++                rec["written_out"].append(f"{spec or sec}: {r['sel']}, {r['value']}")
++        b = (base["track"], False) if base else parent
++        f = (full["track"], False)
++        for r in {id(x): x for x in (base, full) if x}.values():
++            if r["fuzzy"] and (r["track"] or parent[0]):
++                rec["faults"].append(f"{spec or sec}: the selector {r['sel']} decides a line and the pass cannot read all of it")
++        if b[0] == f[0]:
++            return b if base else (f if not full["cond"] else b)
++        if f[0] and not b[0] and full["cond"] == (KR_WIDE_AT,):
++            return (f[0], True)
++        rec["faults"].append(f"{spec or sec}: {full['sel']} changes a line's tracking under {' '.join(full['cond'])}; the pass knows one such form, "
++                             f"a title, section or figure style from 48em over another style ({KR_WIDE_AT})")
++        return (None, False)
++
++    while True:
++        m = _TAG.search(page, pos)
++        text = page[pos:m.start()] if m else page[pos:]
++        if text:
++            top = stack[-1]
++            style, wide = top["state"]
++            skip = top["skip"]
++            if style and text.strip():
++                if skip == "svg":
++                    k = len(_KR_PAIR.findall(_KR_REF.sub(" ", text)))
++                    if k:
++                        rec["left_out"]["svg_text"] += k
++                        if spec not in rec["left_out"]["svg_text_in"]:
++                            rec["left_out"]["svg_text_in"].append(spec)
++                elif skip == "code":
++                    rec["left_out"]["code"] += len(_KR_PAIR.findall(_KR_REF.sub(" ", text)))
++                elif skip == "kit":
++                    pass
++                elif skip is None:
++                    if pend_r and re.match(r"[^\W\d_]", text):
++                        rec["left_out"]["tag_between"] += 1
++                    rec["left_out"]["soft_hyphen"] += len(re.findall(r"r(?:\u00ad|&shy;|&#173;|&#[xX][aA][dD];)[^\W\d_]", text))
++                    # an r with a letter written as a character reference after it (r&eacute;): left as written
++                    rec["left_out"]["reference_between"] += sum(1 for x in re.findall(r"r(&(?:#\d+|#[xX][0-9A-Fa-f]+|[A-Za-z][A-Za-z0-9]*);)", text)
++                                                                if re.fullmatch(r"[^\W\d_]", html.unescape(x)))
++                    if wrap:
++                        cls = KR_CLASS[style] + (" " + KR_WIDE if wide else "")
++                        text, k = kr_wrap(text, cls)
++                    else:
++                        k = len(_KR_PAIR.findall(_KR_REF.sub(" ", text)))
++                    if k:
++                        rec["spans"] += k
++                        rec["wide_only"] += k if wide else 0
++                        rec["by_style"][style] = rec["by_style"].get(style, 0) + k
++                        rec["by_section"][sec] = rec["by_section"].get(sec, 0) + k
++                        if spec:
++                            rec["by_specimen"][spec] = rec["by_specimen"].get(spec, 0) + k
++                    rec["runs"] += 1
++                    pend_r = page[pos:m.start() if m else len(page)].endswith("r")
++            elif text.strip():
++                pend_r = False
++            out.append(text)
++        if not m:
++            break
++        tok = m.group(0)
++        out.append(tok)
++        pos = m.end()
++        if tok.startswith("<!--"):
++            continue
++        close, name, rest = m.group(1), m.group(2).lower(), m.group(3)
++        if name not in _KR_INLINE:
++            pend_r = False
++        if close:
++            for i in range(len(stack) - 1, 0, -1):
++                if stack[i]["name"] == name:
++                    if spec is not None and i <= spec_floor:
++                        spec, spec_floor = None, 0
++                    del stack[i:]
++                    break
++            continue
++        if name in _KR_ENDS_P and stack[-1]["name"] == "p":
++            stack.pop()
++        elif name in ("li", "dt", "dd", "tr", "td", "th") and stack[-1]["name"] in ({"dt", "dd"} if name in ("dt", "dd") else {"td", "th"} if name in ("td", "th") else {name}):
++            stack.pop()
++        attrs = {k.lower(): html.unescape(v1 if v1 is not None else v2 if v2 is not None else v3 or "")
++                 for k, v1, v2, v3 in re.findall(r"""([^\s"'=<>/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?""", rest)}
++        el = {"name": name, "cls": set(attrs.get("class", "").split()), "id": attrs.get("id"), "attrs": attrs, "skip": stack[-1]["skip"]}
++        if name == "section" and attrs.get("id") and re.match(r"(chapter|part|contents|appendix|cover|start)\b", attrs.get("class", "")):
++            kind = attrs["class"].split()[0]
++            sec = ("chapter " + attrs.get("data-chapter", attrs["id"])) if kind == "chapter" else ("appendix" if kind == "appendix" else "front matter and part openers")
++            chap = attrs["id"] if kind == "chapter" else None
++        elif name == "footer" and "colophon" in el["cls"]:
++            sec, chap = "head and shell", None
++        void = name in _KR_VOID or tok.endswith("/>")
++        if "data-specimen" in attrs and not void:
++            spec, spec_floor, el["root"] = attrs["data-specimen"], len(stack), True
++        if FRAME_ATTR_KR in attrs:
++            el["skip"] = "kit"
++            rec["left_out"]["kit_frames"] += 1
++        elif el["skip"] != "kit":
++            if "code-root" in el["cls"] or name in _KR_SKIP:
++                el["skip"] = "code"
++            elif name == "svg":
++                el["skip"] = "svg"
++            elif name == "foreignobject" and el["skip"] == "svg":
++                el["skip"] = None
++        stack.append(el)
++        if el["skip"] == "kit":
++            el["state"] = (None, False)
++        else:
++            ls = _KR_DECL.findall(attrs.get("style", ""))
++            own = ls[-1] if ls else (attrs.get("letter-spacing") if el["skip"] == "svg" and "letter-spacing" in attrs else None)
++            el["state"] = state_of(stack, own)
++        if void:
++            stack.pop()
++        elif name in _RAW:
++            end = re.compile(rf"</{name}\s*>", re.I).search(page, pos)
++            stop = end.start() if end else len(page)
++            out.append(page[pos:stop])
++            pos = stop
++    new = "".join(out)
++    rec["bytes"] = len(new.encode()) - len(page.encode())
++    rec["faults"] = sorted(set(rec["faults"]))
++    rec["written_out"] = sorted(set(rec["written_out"]))
++    return new, rec
++
++
++FRAME_ATTR_KR = "data-oa-page-frame"   # app_plates.FRAME_ATTR: the kit's page frames, drawn and wrapped by the kit
++
++
+ def place_photos(page):
+     """Chat 10 (P4-5, contract C1): one rule per photograph the page names, in <style id="oa-photos"> in the head, which draws
+     it through every <img data-oa-photo> that names it (CSS content replacement, no script). Each photograph's data must sit
+@@ -4105,6 +4515,8 @@
+             R.note(msg)
+ 
+     css = (SHELL / "guide-shell.css").read_text()
++    if not getattr(args, "no_kr", False):
++        css += KR_CSS   # Apply 3b, stage 3 (B26): the span's style, beside the shell's own
+     js = (SHELL / "guide-shell.js").read_text()
+     if not getattr(args, "no_weight_pass", False):
+         js = js_min(js)   # Apply 1: the script's comments stay in its file
+@@ -4309,6 +4721,13 @@
+         bi = page.find(">", page.find("<body")) + 1
+         page = page[:bi] + app_sprite + page[bi:]
+     page, n_whole = keep_ids_whole(page)   # D2-975
++    # Apply 3b, stage 3 (B26): the pair after r in every title, section and figure line, last of the passes that add markup
++    kr_em = {k: float(v) for k, v in re.findall(r"--oa-type-(title|section|figure)-letter-spacing:\s*(-?[\d.]+)em", tok_css)}
++    kr_record = None
++    if len(kr_em) == 3 and not getattr(args, "no_kr", False):
++        page, kr_record = pair_after_r(page, css, kr_em, literal=not getattr(args, "kr_tokens_only", False))
++        for f in kr_record["faults"]:
++            R.warn("pair after r", f)
+     if tokens.final:
+         unread = [n for n in unread if n not in sprites.parity(tokens)]
+         if unread:
+@@ -4389,6 +4808,8 @@
+         "skip_links": {"over": SKIP_SPEC_OVER, "skip_this_specimen": list(SKIP_SPEC), "skip_to_failure": [{"specimen": a, "to": b} for _, a, b in SKIP_TO]},
+         # chat 10 (P4-5): each photograph the page carries once, its uses and the plates that show it
+         "photographs": photo_rec,
++        # Apply 3b, stage 3 (B26): the pair after r, spans by style, by section and by specimen, and what the pass left out
++        "pair_after_r": kr_record,
+     }
+     rep_path = out_path.with_name(out_path.stem + "-Build-Report.json")
+     rep_path.write_text(json.dumps(report, indent=1, ensure_ascii=False))
+@@ -5701,6 +6122,8 @@
+     ap.add_argument("--no-c1", action="store_true", help="chat 13b (DR-331): build without C1's four steps (3a, 3b, 3c, 3d), the proof's "
+                                                          "other page (they change no pixel)")
+     ap.add_argument("--chart-method", choices=guide_charts.METHODS, help=f"Phase 3: how charts are drawn (default {guide_charts.DEFAULT_METHOD})")
++    ap.add_argument("--no-kr", action="store_true", help="Apply 3b (B26): build without the pair after r, the proof's other page")
++    ap.add_argument("--kr-tokens-only", action="store_true", help="scratch measure: only lines that name a style's letter-spacing token")
+     ap.add_argument("--app-plates", help="chat 11: the folder of the application kit's plates (default work/build/app-kit/plates)")
+     args = ap.parse_args()
+     if args.sprite_root:
+```
