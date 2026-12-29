@@ -3,7 +3,7 @@
  "type": "social",
  "title": null,
  "css": "social.css",
- "written": "2026-12-29T19:39:30.069Z",
+ "written": "2026-12-29T20:49:47.699Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": [
@@ -230,7 +230,7 @@
   "work/build/app-kit/renderers/social.mjs": "2f8c965544b46849b4a14f094331ade5a4278ef985695066f3f783b1353a5caf",
   "work/build/app-kit/renderers/video-frame.mjs": "5df9390718e938966d5a0a244beaca102b0f70001eb42414e7b16995d8bbb302",
   "work/build/app-kit/renderers/web-page.mjs": "378636c6678cc6a889d366718e1738998286943a27c60572a031e49f32a5cf6d",
-  "work/build/app-kit/renderers/web-site.mjs": "6c37d2e0b72a11ad5709b6d4f2f120e76a2d49c7746530d447b66819361d2ff8",
+  "work/build/app-kit/renderers/web-site.mjs": "c126e15c3732c1dd1216cb5753cbe3b1e40b11b6bba20ec281c8c1fd2fc5404d",
   "work/build/app-kit/specs/a38-video-frames.json": "374a723d24cf8f195b7725cb679c8d0f9d703baace0be8da2ee8cdff86067640",
   "work/build/app-kit/specs/a40-tiktok.json": "2f2fbd9ccaafa2b875a0266805afb85f901333e28e649bba4b0021a92f6d98f9",
   "work/build/assets/fonts/20261111_Font-Manifest.json": "a52c1f63e0beeace22c8e674b624de0184073b45434bbecb942aaedc191788df",

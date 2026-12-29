@@ -3,7 +3,7 @@
  "type": "web-site",
  "title": "About Oath & Action | Oath & Action",
  "css": "web-site.css",
- "written": "2026-12-29T19:34:11.121Z",
+ "written": "2026-12-29T20:43:02.717Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "words": {
   "generator": "work/build/scripts/phase-4/phase4_ch20_build.py",
@@ -180,7 +180,7 @@
   "work/build/app-kit/oa-app.mjs": "149a7ef4fd367c0f7190bd96f2b5e1985cde3d8a9cb4fe836b29dc668cc0801f",
   "work/build/app-kit/renderers/site-parts.mjs": "671c99188b9528edcd4ed3994598a0db206c0f7e46967ea6fd7818b9f85ad552",
   "work/build/app-kit/renderers/web-page.mjs": "378636c6678cc6a889d366718e1738998286943a27c60572a031e49f32a5cf6d",
-  "work/build/app-kit/renderers/web-site.mjs": "6c37d2e0b72a11ad5709b6d4f2f120e76a2d49c7746530d447b66819361d2ff8",
+  "work/build/app-kit/renderers/web-site.mjs": "c126e15c3732c1dd1216cb5753cbe3b1e40b11b6bba20ec281c8c1fd2fc5404d",
   "work/build/app-kit/specs/a50-web-about.json": "b78bc94e9da24438aea406cb33bab787acc680eac53ef70c5f71d941d27e5b43",
   "work/build/assets/fonts/20261111_Font-Manifest.json": "a52c1f63e0beeace22c8e674b624de0184073b45434bbecb942aaedc191788df",
   "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin-Ext.woff2": "27877a44778f7b27708859516c9d9868325a2b185ae3e5bd0f3401861eb5e270",

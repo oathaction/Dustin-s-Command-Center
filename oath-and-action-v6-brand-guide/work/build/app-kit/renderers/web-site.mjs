@@ -599,7 +599,10 @@ const PRINT_JS = `(function () {
 const use = (id, px, cls = '', extra = '') => `<svg viewBox="0 0 ${px} ${px}" width="${px}" height="${px}" aria-hidden="true" focusable="false"${cls ? ` class="${cls}"` : ''}${extra}><use href="#oa-sym-${id}"/></svg>`;
 // a Civic Line icon at 24 px: the fit at 1x, the master at 2x (the guide's pair)
 const cl24 = (id, cls = '') => `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"${cls ? ` class="${cls}"` : ''} data-icon="${id.toUpperCase()}"><use class="oa-at-1x" href="#oa-sym-${id}-24px"/><use class="oa-at-2x" href="#oa-sym-${id}"/></svg>`;
-const cl48 = (id, cls = '') => `<svg viewBox="0 0 128 128" width="48" height="48" aria-hidden="true" focusable="false"${cls ? ` class="${cls}"` : ''} data-icon="${id.toUpperCase()}"><use href="#oa-sym-${id}"/></svg>`;
+// Apply 3b (DR-510; B35, DR-499; Rule 09.3): a pillar icon at exactly 48 px is the 48 px switch, as the guide's own
+// glyph() writes it (stage_b_identity_ch09.py): the 48 px pixel fit under 2x and the master from 2x in one svg, which the
+// shell's two switch lines turn (res_switch_css()), the master's line then 5.33 units through --oa-icon-line
+const cl48 = (id, cls = '') => `<svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"${cls ? ` class="${cls}"` : ''} data-icon="${id.toUpperCase()}"><use class="oa-at-1x" href="#oa-sym-${id}-48px"/><use class="oa-at-2x" href="#oa-sym-${id}"/></svg>`;
 const out_mark = (w) => `<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" data-icon="U-another-site"><use href="#oa-sym-u-another-site-16px"/></svg><span class="vh"> ${esc(w)}</span>`;
 // an outside link (Rule 11.15): its last word held to the 16 px mark, "(another site)" for screen readers
 // CR-13 and CD-S11 (chat 12): a page's text breaks only where a reader would. A docket (FDA-2025-N-2699-0001), a report
@@ -1132,6 +1135,7 @@ export async function render(spec) {
   }
   const kit_css = Object.values(figs)[0] ? Object.values(figs)[0].css : '';
   const syms = [...UTILITY_SPRITE, 'oa-sym-u-arrow-16px', 'oa-sym-u-arrow-24px', ...PILLAR_SYMS.flatMap((x) => [`oa-sym-${x}`, `oa-sym-${x}-24px`]),
+    ...((pw.pillars || []).length ? PILLAR_SYMS.map((x) => `oa-sym-${x}-48px`) : []),   // the home page's four cells (cl48)
     ...(pw.symbol ? [`oa-sym-${pw.symbol}`, `oa-sym-${pw.symbol}-24px`] : []),
     ...((pw.pillars || []).some((p) => p.tracker) ? ['oa-sym-u-chevron-24px'] : []),   // the disclosure under a tracker
     ...(pw.calendar ? ['oa-sym-u-download-24px'] : []),

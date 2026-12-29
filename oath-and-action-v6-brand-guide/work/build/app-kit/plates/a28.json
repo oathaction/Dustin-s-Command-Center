@@ -3,7 +3,7 @@
  "type": "substack",
  "title": null,
  "css": "substack.css",
- "written": "2026-12-29T20:33:54.812Z",
+ "written": "2026-12-29T20:47:45.308Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": [
@@ -134,7 +134,7 @@
   "work/build/app-kit/renderers/substack.mjs": "0e967a3e9acf702458490cfd37fef2061d8747046dd0c218a05c228b2810ebf9",
   "work/build/app-kit/renderers/video-frame.mjs": "5df9390718e938966d5a0a244beaca102b0f70001eb42414e7b16995d8bbb302",
   "work/build/app-kit/renderers/web-page.mjs": "378636c6678cc6a889d366718e1738998286943a27c60572a031e49f32a5cf6d",
-  "work/build/app-kit/renderers/web-site.mjs": "6c37d2e0b72a11ad5709b6d4f2f120e76a2d49c7746530d447b66819361d2ff8",
+  "work/build/app-kit/renderers/web-site.mjs": "c126e15c3732c1dd1216cb5753cbe3b1e40b11b6bba20ec281c8c1fd2fc5404d",
   "work/build/app-kit/specs/a28-substack-welcome.json": "189abae70225f3ed0c79f50b294b2ce6ee8a6c788fac19b1eda973721b5601cb",
   "work/build/assets/fonts/20261111_Font-Manifest.json": "a52c1f63e0beeace22c8e674b624de0184073b45434bbecb942aaedc191788df",
   "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin-Ext.woff2": "27877a44778f7b27708859516c9d9868325a2b185ae3e5bd0f3401861eb5e270",

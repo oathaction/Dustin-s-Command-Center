@@ -1754,7 +1754,8 @@ def s20_5_failure():
     p = PAGES['A06']['pillars'][0]
     wm = master('work/build/assets/identity/wordmark/20261229_Wordmark-24px-Master.svg', 221, 24, INK_CHAR)
     pil = (f'<svg class="pil" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false" '
-           f'data-icon="CL-019" data-icon-family="pillar"><use href="#oa-sym-{p["icon"]}"/></svg>')
+           f'data-icon="CL-019" data-icon-family="pillar"><use class="oa-at-1x" href="#oa-sym-{p["icon"]}-48px"/>'
+           f'<use class="oa-at-2x" href="#oa-sym-{p["icon"]}"/></svg>')
     html = (css(FAIL_DARK) + f'<div class="w"><div class="ph dk"><div class="top">{wm}<span class="mn">{uicon("menu")}'
             f'<span>{SITE["menu"]["button"]}</span></span></div><div class="cell">{pil}<span class="wd">{p["word"]}</span></div>'
             f'<p class="kk">{p["kicker"][0]} <span class="sec">· {p["kicker"][1]}</span></p><p class="hl">{p["headline"]}</p>'
