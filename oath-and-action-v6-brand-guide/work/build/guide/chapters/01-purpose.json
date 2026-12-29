@@ -788,7 +788,7 @@
    },
    "correct": {
     "specimen": "s-01-18-correct",
-    "caption": "Both halves share Charcoal and ExtraBold, and ampersand B carries the red."
+    "caption": "Both halves share Charcoal and ExtraBold. Ampersand B carries the red at the section size, and on a phone, in H3 on Newsprint, it takes the headline’s ink (Rule 04.3)."
    },
    "failure": {
     "specimen": "s-01-18-failure",
@@ -874,7 +874,7 @@
    },
    "failure": {
     "specimen": "s-01-20-failure",
-    "caption": "<strong>Fails Rule 01.20.</strong> The red ampersand sits between two sides with no shared fact, so it marks the divide and reports nothing."
+    "caption": "<strong>Fails Rule 01.20.</strong> The ampersand sits between two sides with no shared fact, so it marks the divide and reports nothing."
    },
    "related": [
     "04",

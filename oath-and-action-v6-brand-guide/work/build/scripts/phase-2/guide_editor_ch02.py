@@ -752,7 +752,7 @@ def build(book):
         "why": {"text": ["A reader meets the rule they could change beside the result they already feel, which is the hinge between a commitment and the action that keeps it."],
                 "basis": "Editorial judgment"},
         "correct": {"specimen": A("s-02-27-correct", hh_ok, css=(BASE, HL, HH), rule="02.27",
-                                  alt="Four hinge headlines, each a rule and then its result: The zoning code and the rent. The filing deadline and the ballot. The coverage rule and the copay. The records law and the answer. Each ampersand is ampersand B in red."),
+                                  alt="Four hinge headlines, each a rule and then its result: The zoning code and the rent. The filing deadline and the ballot. The coverage rule and the copay. The records law and the answer. Each ampersand is ampersand B, red from 48em wide and Charcoal on a phone."),   # Apply 3b (C6; the editor's J53)
                     "caption": "Each headline names a rule first and what it produces second, and each works in any state."},
         "failure": {"specimen": A("s-02-27-failure", hh_bad, css=(BASE, HL, HH), rule="02.27",
                                   alt="Failure case: do not publish. Two failing hinge headlines. The hearing and the vote, from our fifth edition, names two events. The problem and the solution names no rule."),

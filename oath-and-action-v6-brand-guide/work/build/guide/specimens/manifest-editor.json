@@ -353,7 +353,7 @@
   "chapter": "01",
   "rule": "01.18",
   "width_px": null,
-  "alt": "A hinge headline: The overtime rule and the paycheck. Both halves in Charcoal Inter Tight ExtraBold; only ampersand B is red.",
+  "alt": "A hinge headline: The overtime rule and the paycheck. Both halves in Charcoal Inter Tight ExtraBold. Ampersand B is red from 48em wide and Charcoal on a phone.",
   "illustrative": false,
   "notes": ""
  },
@@ -361,7 +361,7 @@
   "chapter": "01",
   "rule": "01.18",
   "width_px": null,
-  "alt": "Failure case: do not publish. The same headline with the second half, the paycheck, also set in red.",
+  "alt": "Failure case: do not publish. The same headline with the second half, the paycheck, set in red.",
   "illustrative": false,
   "notes": "",
   "check_exempt": [
@@ -967,7 +967,7 @@
   "chapter": "02",
   "rule": "02.27",
   "width_px": null,
-  "alt": "Four hinge headlines, each a rule and then its result: The zoning code and the rent. The filing deadline and the ballot. The coverage rule and the copay. The records law and the answer. Each ampersand is ampersand B in red.",
+  "alt": "Four hinge headlines, each a rule and then its result: The zoning code and the rent. The filing deadline and the ballot. The coverage rule and the copay. The records law and the answer. Each ampersand is ampersand B, red from 48em wide and Charcoal on a phone.",
   "illustrative": false,
   "notes": ""
  },

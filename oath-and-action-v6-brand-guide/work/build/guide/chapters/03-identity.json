@@ -342,7 +342,7 @@
    },
    "correct": {
     "specimen": "s-03-6-correct",
-    "caption": "Three mastheads at true size: the site at 1440 px, the site on a 390 px phone and a 600 px email header, each from the master drawn for its height."
+    "caption": "Three mastheads at true size. The site’s two, at 1440 px and on a 390 px phone, draw the masters a 1x screen takes. The 600 px email header draws L3’s print master, because an email’s masthead is one picture made at twice size."
    },
    "failure": {
     "specimen": "s-03-6-failure",

@@ -1311,10 +1311,11 @@ def build(book):
         "why": {"text": ["When one half is red or heavier, the headline takes a side between a rule and its result. Equal halves leave the joining to the ampersand."],
                 "basis": "Design judgment"},
         "correct": {"specimen": A("s-01-18-correct", hh("The overtime rule", "the paycheck."), css=(BASE, HL), rule="01.18",
-                                  alt="A hinge headline: The overtime rule and the paycheck. Both halves in Charcoal Inter Tight ExtraBold; only ampersand B is red."),
-                    "caption": "Both halves share Charcoal and ExtraBold, and ampersand B carries the red."},
+                                  # Apply 3b (C6, DR-497; the editor's J51 and J50): on a phone, in H3 on Newsprint, B takes the headline's ink
+                                  alt="A hinge headline: The overtime rule and the paycheck. Both halves in Charcoal Inter Tight ExtraBold. Ampersand B is red from 48em wide and Charcoal on a phone."),
+                    "caption": "Both halves share Charcoal and ExtraBold. Ampersand B carries the red at the section size, and on a phone, in H3 on Newsprint, it takes the headline’s ink (Rule 04.3)."},
         "failure": {"specimen": A("s-01-18-failure", hh("The overtime rule", "the paycheck.", True), css=(BASE, HL), rule="01.18", exempt=["red", "contrast"],
-                                  alt=f"{FC}The same headline with the second half, the paycheck, also set in red."),
+                                  alt=f"{FC}The same headline with the second half, the paycheck, set in red."),   # Apply 3b (C6; the editor's J52)
                     "caption": "The red second half reads as the alarm and the first half as its cause, and the ampersand no longer stands out as the join."},
         "files": [AMP16, AMP24],
         "related": ["04", "02"],
@@ -1355,7 +1356,7 @@ def build(book):
                     "caption": "The headline joins both parties’ voters through the ban they agree on, and the deck gives the figures and their source."},
         "failure": {"specimen": A("s-01-20-failure", f'<div class="ed">{dnp()}<p class="hh">The left {amp_h()} the right.</p></div>', css=(BASE, HL), rule="01.20",
                                   alt=f"{FC}A hinge headline: The left and the right."),
-                    "caption": "The red ampersand sits between two sides with no shared fact, so it marks the divide and reports nothing."},
+                    "caption": "The ampersand sits between two sides with no shared fact, so it marks the divide and reports nothing."},   # Apply 3b (C6; the editor's J49)
         "related": ["04", "02"],
         "builders": "When a headline names the sides, link the deck’s source line to the vote, the sponsor list or the survey that shows the agreement.",
     })

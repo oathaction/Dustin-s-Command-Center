@@ -1283,9 +1283,14 @@ def chapter(rows, reads24, like, sheets, figs, icons):
                      'height="24" aria-hidden="true" focusable="false" data-icon="CL-048" data-icon-family="topic"&gt;'
                      '&lt;use class="oa-at-1x" href="#oa-sym-cl-048-24px"/&gt;&lt;use class="oa-at-2x" '
                      'href="#oa-sym-cl-048"/&gt;&lt;/svg&gt;</code>. Each fit’s file sits in <code>fit-24/</code> beside '
-                     'the editions, named for its ID. The guide’s stylesheet switches the two with two lines; copy them '
+                     'the editions, named for its ID. '
+                     # Apply 3b (B35, DR-466; the editor's J30c): the two lines as guide-shell.css writes them
+                     'The guide’s stylesheet switches the two, and sets the master’s line from 2x, with two lines; copy them '
                      'into yours: <code>.oa-at-2x { display: none } @media (min-resolution: 2dppx) { .oa-at-1x { display: '
-                     'none } .oa-at-2x { display: inline } }</code>.'],
+                     'none } .oa-at-2x { display: inline; --oa-icon-line: 4.3 } .oa-at-1x[href$="-48px"] + .oa-at-2x { '
+                     '--oa-icon-line: 5.33 } .oa-at-2x[href$="-cl-051"] { --oa-icon-line: initial } }</code>. Take the symbols '
+                     'from the guide’s sprite, where each stroke of a master reads <code>--oa-icon-line</code>; a master '
+                     'placed from its own file keeps its own line.'],
     })
 
     rules.append({

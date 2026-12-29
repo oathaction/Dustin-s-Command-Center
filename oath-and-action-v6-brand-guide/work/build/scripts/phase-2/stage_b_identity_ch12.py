@@ -109,7 +109,7 @@ def s_12_divider_failure():
 
 INDEX = [("Stone hairline", "Separates sections and modules", "12.1"),
          ("Hinge divider", "Marks the turn from how a decision is made to what a reader can do", "04.4"),
-         ("Hinge diagram", "Shows our idea whole: understand, then impact", "04.5"),
+         ("Hinge diagram", "Shows our idea whole: understand, then improve", "04.5"),
          ("End mark", "Closes an article", "04.6"),
          ("Large crop of B", "Frames a cover", "04.8"),
          ("Lockmark", "Signs four fixed places", "08.2"),

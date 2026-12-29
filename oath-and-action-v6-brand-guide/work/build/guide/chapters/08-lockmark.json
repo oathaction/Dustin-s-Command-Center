@@ -27,7 +27,7 @@
    },
    "correct": {
     "specimen": "s-08-1-correct",
-    "caption": "The lockmark’s construction at 240 px, then its four masters at true size: the display master at 120 px beside the 48 px master drawn at 96 px for a social card’s sign-off, then the 48, 24 and 16 px masters at their own sizes. Last, the 48 px master on Charcoal and on Prussian."
+    "caption": "The lockmark’s construction at 240 px, then its masters at true size. First the smooth display master, at 120 px and at 96 px, a social card’s sign-off. Then each pixel master beside the smooth master that serves its size on denser screens and in print: the 48 px master with the smooth display master, and the 24 px master with the smooth small master, then the 16 px master, which serves every screen. Last, the 48 px master on Charcoal and on Prussian."
    },
    "failure": {
     "specimen": "s-08-1-failure",

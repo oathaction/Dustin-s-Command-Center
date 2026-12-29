@@ -621,21 +621,29 @@ def s_03_6_correct():
             f'<div style="display:flex;gap:32px">{_nav(["Explain", "Track", "Connect", "Act", "About"])}</div></div>')
     phone = (f'<div class="oai-s-newsprint" style="width:390px;height:56px;display:flex;align-items:center;justify-content:space-between;'
              f'padding:0 8px 0 20px;border:1px solid {hair("newsprint")}">{wordmark(24, label="Oath & Action")}{_burger()}</div>')
+    # Apply 3b (the main session's ruling of 19:50 UTC; R-C, DR-492): an email's masthead is one picture made at twice
+    # size on every screen, so this view shows what the email shows: L3's print master at 48 px tall, 276.4 px wide,
+    # left in the 282 by 48 px box the masthead master filled, so nothing else in the plate moves
+    l3p = (f'<span class="oai-l3" role="img" aria-label="Oath &amp; Action" style="display:inline-flex;line-height:0;width:282px;height:48px">'
+           f'{mark(L3["print"], h=48, surface="white", decorative=True)}</span>')
     email = (f'<div class="oai-s-white" style="width:600px;height:96px;display:flex;align-items:center;padding:0 24px;'
-             f'border:1px solid {hair("white")}">{l3_small(24, surface="white", label="Oath & Action")}</div>')
+             f'border:1px solid {hair("white")}">{l3p}</div>')
     body = ('<div class="oai-stack" style="gap:24px">'
             f'<div class="oai-cell">{desk}<span class="oai-tag">Site from 48em, 768 px at the default text size; shown at 1440 px: L3 from its masthead master, the lockmark at 48 px</span></div>'
             f'<div class="oai-row top"><div class="oai-cell">{phone}<span class="oai-tag">Phone, 390 px: L1 from the 24 px master</span></div>'
-            f'<div class="oai-cell">{email}<span class="oai-tag">Email, 600 px: L3, sent as a PNG at twice size</span></div></div></div>')
+            f'<div class="oai-cell">{email}<span class="oai-tag">Email, 600 px: L3\'s print master, sent as a PNG at twice size</span></div></div></div>')
     alt = ("Three mastheads at true size: a 1440 pixel site bar with the wordmark and lockmark at left and five navigation words "
            "at right; a 390 pixel phone bar with the wordmark and a menu button; and a 600 pixel white email header with the "
            "wordmark and lockmark.")
     return rec("s-03-6-correct", "03.6", 1440, alt, body, fit_switch=True,
                notes="Navigation words are placeholders for chapter 20, drawn as div elements (AX-S8). The email header is drawn live here; in email it ships as a PNG. "
-                     "Both L3s from the masthead master in use since December 29, 2026, lockups/20261229_L3-Horizontal-Master.svg, "
+                     "The site's L3 from the masthead master in use since December 29, 2026, lockups/20261229_L3-Horizontal-Master.svg, "
                      "which carries the 24 px wordmark redrawn on whole pixels (C2, DR-493) and the 48 px lockmark master as "
-                     "before; the phone bar draws the redrawn 24 px master alone. A plate keeps one drawing, chosen as for a 1x "
-                     "screen.")
+                     "before; the phone bar draws the redrawn 24 px master alone. The site's two views keep one drawing each, "
+                     "chosen as for a 1x screen. The email header draws L3's print master, "
+                     "lockups/20261229_L3-Horizontal-Print-Master.svg, at 48 px tall, 276.4 px wide, left in the 282 by 48 px "
+                     "box the masthead master filled: an email's masthead is one picture made at twice size on every screen, "
+                     "so it takes the master a denser screen takes (R-C, DR-492).")
 
 
 @spec

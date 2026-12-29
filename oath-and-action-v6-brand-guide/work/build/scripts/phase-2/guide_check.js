@@ -1277,7 +1277,9 @@ async function fitSwitch(page, dpr) {
       if (!drawn(svg)) continue;
       const w = Math.round(svg.getBoundingClientRect().width * 2) / 2;
       const at24 = Math.abs(w - 24) < 0.5;
-      if (!at24 && !ones.length && !twos.length) continue;   // a master of the 41 at 48 px and up
+      // Apply 3b: a pillar icon's 48 px fit with no switch is read at any size it draws; 2x screens would draw it too
+      const fit48 = uses.find((x) => x.k && x.k.fit && x.k.size === 48 && on41(x.k));
+      if (!at24 && !ones.length && !twos.length && !fit48) continue;   // a master of the 41 at 48 px and up
       out.glyphs++;
       const loc = { where: where(svg), w, uses: uses.map((x) => x.sid + (x.one ? ' (1x)' : x.two ? ' (2x)' : '')).join(', ') };
       if (svg.getAttribute('data-oa-res') === 'fixed') { out.fixed++; continue; }
@@ -1305,7 +1307,7 @@ async function fitSwitch(page, dpr) {
         const m = uses.find((x) => x.k && !x.k.fit && on41(x.k));
         const f = uses.find((x) => x.k && x.k.fit && on41(x.k));
         if (m) out.problems.push({ ...loc, why: `${m.k.id} at 24 px draws its master on 1x screens; 1x screens take its fit (${['CL-019', 'CL-020', 'CL-021', 'CL-022'].includes(m.k.id) ? 'DR-179' : 'DR-209'})` });
-        else if (f) out.problems.push({ ...loc, why: `${f.k.id}'s 24 px fit stands alone, so 2x screens draw it too; pair it with its master` });
+        else if (f) out.problems.push({ ...loc, why: `${f.k.id}'s ${f.k.size} px fit stands alone, so 2x screens draw it too; pair it with its master` });
       }
     }
     return out;
@@ -2842,14 +2844,7 @@ async function checkPage(browser, file, widths, opts = {}) {
     // Apply 3b (R11): a mark with more than one drawing shows exactly one; at this run's scale, 1x, the pixel master
     a.oneDrawing = await oneDrawing(page, 1, false);
     if (a.oneDrawing.problems.length) failsSwitch.push({ key: 'oneDrawing', msg: `${width}: ${a.oneDrawing.problems.length} mark(s) that do not show exactly the one drawing this screen takes (R11, R-A), first: ${JSON.stringify(a.oneDrawing.problems[0])}` });
-    // and under print media, at 1440 and 390 px, where the 1x query must not match
-    if (width === 1440 || width === 390) {
-      await page.emulateMedia({ media: 'print' });
-      a.oneDrawingPrint = await oneDrawing(page, 1, true);
-      await page.emulateMedia({ media: null });
-      await page.waitForTimeout(50);
-      if (a.oneDrawingPrint.problems.length) failsSwitch.push({ key: 'oneDrawing', msg: `${width}, print media: ${a.oneDrawingPrint.problems.length} mark(s) that do not print exactly the one drawing print takes (R11, R-A), first: ${JSON.stringify(a.oneDrawingPrint.problems[0])}` });
-    }
+    // (the same marks under print media are read last in this width's run, just before its page closes)
     // round 2 (call 6, PP-M1, PP-M2): each chapter's For builders block offers tokens.css as the one route, says it holds no
     // themes, and holds no surface class or theme of its own, so no reader takes it for tokens.css
     if (width === widths[0]) {
@@ -2976,6 +2971,15 @@ async function checkPage(browser, file, widths, opts = {}) {
       const typed = await sbTyped(page);
       if (typed.small.length) report.failures.push({ key: 'iconTargets', msg: `${width}: ${typed.small.length} control(s) that show after typing, holding a glyph under 44 by 44 px (B-1, CA-M2), first: ${JSON.stringify(typed.small[0])}` });
       report.runs[report.runs.length - 1].typed = { fields: typed.fields, shown: typed.shown };
+    }
+    // Apply 3b (R11): last in this width's run, the same marks under print media, at 1440 and 390 px, where the pixel
+    // masters' query must not match. It is last so that no other test reads a page that was ever set to print.
+    if (width === 1440 || width === 390) {
+      await page.emulateMedia({ media: 'print' });
+      await page.waitForTimeout(50);
+      const odp = await oneDrawing(page, 1, true);
+      report.runs[report.runs.length - 1].oneDrawingPrint = odp;
+      if (odp.problems.length) report.failures.push({ key: 'oneDrawing', msg: `${width}, print media: ${odp.problems.length} mark(s) that do not print exactly the one drawing print takes (R11, R-A), first: ${JSON.stringify(odp.problems[0])}` });
     }
     await ctx.close();
   }

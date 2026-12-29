@@ -316,9 +316,11 @@ def s_09_3_correct():
            f'<div class="oai-cell">{e24}<span class="oai-tag">Track’s 24 px fit, enlarged four times</span></div></div>')
     body = f'<div class="oai-panel oai-s-newsprint"><div class="p9-lad">{head}{rows}</div>{enl}</div>'
     alt = ("The four pillar icons at true size at 16, 24, 48 and 96 pixels, one row per pillar with its word first: Explain, "
-           "Track, Connect and Act, every icon in one color. At 16 and 24 pixels each is a pixel fit, a 1 pixel line drawn on "
-           "whole pixels. Below, Track's 16 and 24 pixel fits as a standard screen draws them, enlarged four times, every "
-           "pixel full or empty.")
+           "Track, Connect and Act, every icon in one color. "
+           # Apply 3b (B35, DR-499; the editor's J30a)
+           "At 16, 24 and 48 pixels each is a pixel fit drawn on whole pixels, with a 1 pixel line at 16 and 24 and a 2 pixel "
+           "line at 48. At 96 pixels each is its master. Below, Track's 16 and 24 pixel fits as a standard screen draws them, "
+           "enlarged four times, every pixel full or empty.")
     return rec("s-09-3-correct", "09.3", 600, alt, body, css=LADDER_CSS,
                notes="DR-133, DR-179, D2-634, D2-808; B35, DR-499 (Apply 3b). From the sprite: the 16 px fit, the 24 px pattern (the fit "
                      "under 2x, the master from 2x with its line at 4.3 units), the 48 px pattern (the 48 px fit under 2x, the master from 2x "
@@ -423,9 +425,10 @@ def chapter():
         "instruction": "Mark which pillar a piece serves, always in the order Explain, Track, Connect, Act.",
         "intro": [
             "Our four pillars name the jobs our work does: Explain, Track, Connect and Act, in that order (chapter 01). Each pillar "
-            "has an icon from the Civic Line, the symbol set in chapter 10, and each icon stands beside its word. At 16 and 24 px "
-            "each icon also has a pixel fit, a copy redrawn on whole pixels with a 1 px line, so it stays sharp on a screen "
-            "that gives each CSS pixel one device pixel.",
+            "has an icon from the Civic Line, the symbol set in chapter 10, and each icon stands beside its word. "
+            # Apply 3b (B35, DR-499; the editor's N17, typed on the main session's word)
+            "At 16, 24 and 48 px each icon also has a pixel fit, a copy redrawn on whole pixels, with a 1 px line at 16 and 24 px "
+            "and a 2 px line at 48 px, so it stays sharp on a screen that gives each CSS pixel one device pixel.",
             "This chapter sets the row the four stand in, how a page marks the pillar it serves, the file to draw at each size, "
             "and the few places a pillar icon may appear.",
         ],
@@ -468,7 +471,7 @@ def chapter():
               builders="Build the row as an ordered list whose text is the four words, and draw each icon from the sprite beside its "
                        "word, hidden from screen readers with <code>aria-hidden=\"true\"</code>. Draw the arrows in CSS as content a "
                        "screen reader skips, <code>content: \"→\" / \"\"</code>. Pull each icon's box in to its ink with negative "
-                       "margins, whole pixels at 16 and 24 px. In the stacked column, place each arrow absolutely, centered under "
+                       "margins, whole pixels at 16, 24 and 48 px. In the stacked column, place each arrow absolutely, centered under "
                        "its icon's box in the gap before the next row."),
             R("09.2", "Underline the current pillar's word, and add its red only from 48 px.",
               "On a page or a section that serves one pillar, underline that pillar's word in the row and set it bold, at every "
@@ -531,12 +534,17 @@ def chapter():
                      SP_("Never", "A master under 48 px, except as a 24 px icon on a 2x screen; a fit at any size but its own")],
               files=_fits() + [A + "pillar-icons/20261110_Pillar-Icons-Manifest.json"],
               related=["10", "19"],
-              builders="Write a 24 px icon as one svg holding two uses: the fit with the class <code>oa-at-1x</code> and the master "
-                       "with <code>oa-at-2x</code>, as in <code>&lt;use class=\"oa-at-1x\" href=\"#oa-sym-cl-020-24px\"/&gt;&lt;use "
-                       "class=\"oa-at-2x\" href=\"#oa-sym-cl-020\"/&gt;</code>. The guide's stylesheet shows the master from 2 "
-                       "device pixels per CSS pixel with two lines; copy them into yours: <code>.oa-at-2x { display: none } "
-                       "@media (min-resolution: 2dppx) { .oa-at-1x { display: none } .oa-at-2x { display: inline } }</code>. "
-                       "A 16 px icon is one use of its fit. Give the svg whole-pixel coordinates, and "
+              # Apply 3b (B35, DR-466, DR-499; the editor's J30b): the two lines as guide-shell.css writes them
+              builders="Write a 24 px or 48 px icon as one svg holding two uses: the fit with the class <code>oa-at-1x</code> and the "
+                       "master with <code>oa-at-2x</code>, as in <code>&lt;use class=\"oa-at-1x\" href=\"#oa-sym-cl-020-24px\"/&gt;&lt;use "
+                       "class=\"oa-at-2x\" href=\"#oa-sym-cl-020\"/&gt;</code>; at 48 px the fit is <code>#oa-sym-cl-020-48px</code>. "
+                       "The guide's stylesheet shows the master from 2 device pixels per CSS pixel, and sets its line there, with "
+                       "two lines; copy them into yours: <code>.oa-at-2x { display: none } "
+                       "@media (min-resolution: 2dppx) { .oa-at-1x { display: none } .oa-at-2x { display: inline; "
+                       "--oa-icon-line: 4.3 } .oa-at-1x[href$=\"-48px\"] + .oa-at-2x { --oa-icon-line: 5.33 } "
+                       ".oa-at-2x[href$=\"-cl-051\"] { --oa-icon-line: initial } }</code>. Take the symbols from the guide's sprite, "
+                       "where each stroke of a master reads <code>--oa-icon-line</code>; a master placed from its own file keeps "
+                       "its own line. A 16 px icon is one use of its fit. Give the svg whole-pixel coordinates, and "
                        "set no accent under 48 px."),
             R("09.4", "Put pillar icons only in the pillar row, on section openers and on tiles.",
               "A pillar icon appears in three places: the pillar row; the opener of a section that serves one pillar, where it "

@@ -96,14 +96,15 @@ def s_08_1_correct():
             + f'<div class="oai-cell"><div class="oai-s-charcoal" style="padding:12px;line-height:0">{lockmark(48, surface="charcoal", label="Lockmark at 48 px on Charcoal")}</div><span class="oai-tag">On Charcoal</span></div>'
             + f'<div class="oai-cell"><div class="oai-s-prussian" style="padding:12px;line-height:0">{lockmark(48, surface="prussian", label="Lockmark at 48 px on Prussian, all White")}</div><span class="oai-tag">On Prussian, all White</span></div>'
             + '</div></div></div>')
-    # an engineer's plain description of the plate as built; the editor's alt (row J6) takes its place when it lands
+    # the editor's row J6b: the engineer's description of the plate as built, with one clause added in its fourth sentence
     alt = ("The lockmark: nine nodes on a three by three grid joined by links around the edge and through the center, with "
            "a larger red node, the lever, at bottom right. Its construction at 240 pixels from the smooth display master, "
            "with the node centers and radii on a field of 48 units. Then the smooth display master at true size, at 120 "
            "pixels, labeled for every size from 49 pixels on a 1x screen, and at 96 pixels, a social card's sign-off. Below, "
-           "each weight's two masters side by side at their own sizes: the 48 pixel master for a 1x screen beside the smooth "
-           "display master at 48 pixels for denser screens and print, then the 24 pixel master beside the smooth small "
-           "master at 24 pixels, and the 16 pixel master, for every screen. Each has the same nine nodes, links and lever. "
+           "each weight's two masters side by side at their own sizes, the first drawn on whole pixels and the second with true "
+           "circles: the 48 pixel master for a 1x screen beside the smooth display master at 48 pixels for denser screens "
+           "and print, then the 24 pixel master beside the smooth small master at 24 pixels, and the 16 pixel master, for "
+           "every screen. Each has the same nine nodes, links and lever. "
            "Last, the 48 pixel master on Charcoal, in Newsprint with its red lever, and on Prussian, all in White.")
     return rec("s-08-1-correct", "08.1", 700, alt, body, fit_switch=True,
                notes="Since December 29, 2026 (C1, DR-492). Construction from the smooth display master, "
