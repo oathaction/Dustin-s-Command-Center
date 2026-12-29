@@ -188,6 +188,12 @@ def update_minimums():
                       "print": "0.50 in",
                       "below": "End an article with ampersand B alone (Rule 04.6). Never an avatar or favicon",
                       "status_note": "From 48 px only, for back covers and events, since November 7, 2026 (DR-118)"})
+        if r["lockup"] == "L1 wordmark":
+            # Apply 3b (B30, DR-500's option a; the editor's N14, approved by name, DR-508): the ranges by screen. The
+            # condensed figure stays in the record, and the guide's table leaves it out (stage_a_identity_s03._no_condensed).
+            r["screen"] = ("16 px tall. On a 1x screen: 16 px master from 16 to 19 px tall (152 px wide; condensed 120 px), "
+                           "24 px master from 20 to 39 px, display master from 40 px. On every denser screen: display master, "
+                           "and under 2x the 16 px master from 16 to 19 px tall")
         if r["lockup"] == "Lockmark":
             # C1 (DR-492): one drawing at two weights, each with a pixel master for a 1x screen and a smooth master
             # for every denser screen and for print. The screen and print cells print in the guide's minimum sizes
@@ -217,6 +223,9 @@ def update_minimums():
                                 "(DR-211). The fifth edition's display drawing retired from use that day and stays in lockmark/ "
                                 "for the record (DR-492)")
         if r["lockup"] == "Ampersand B, freestanding":
+            # Apply 3b (B30; the editor's N16, approved by name, DR-508)
+            r["screen"] = ("On a 1x screen, 16 px master from 16 to 23 px tall, 24 px master from 24 to 47 px and display master "
+                           "from 48 px; on every denser screen, display master from 16 px tall")
             r["below"] = ("Nothing smaller, except the end mark, which stands at the text's cap height (Rule 04.6). "
                           "Favicon: the 16 px master at 16 px")
             r["end_mark"] = ("Only the end mark, ampersand B at the close of an article, may stand under 16 px, at the text's cap height, because it follows a word and "
@@ -228,8 +237,10 @@ def update_minimums():
                                    "prussian/" + Path(AMP_END[17][0]).stem + "-Prussian-White.svg",
                                    "prussian/" + Path(AMP_END[15][0]).stem + "-Prussian-White.svg"]
         if r["lockup"] == "L3 horizontal with lockmark":
+            # Apply 3b (C1; the editor's N15, approved by name, DR-508): the masthead by screen
             r["screen"] = ("196 px wide (condensed 164 px): wordmark 16 px master, lockmark 34 px from its 24 px master. "
-                           "In the masthead, 282 px wide from its masthead master: the wordmark's 24 px master, 13 px of space and the lockmark at 48 px from its 48 px master")
+                           "In the masthead on a 1x screen, 282 px wide from its masthead master: the wordmark's 24 px master, 13 px of space and the lockmark at 48 px from its 48 px master. "
+                           "On every denser screen, 276.4 px wide from its print master")
             r["files"] = [L3["masthead"], L3["print"]]
             r["prussian_files"] = ["prussian/" + Path(L3["masthead"]).stem + "-Prussian-White.svg",
                                    "prussian/" + Path(L3["print"]).stem + "-Prussian-White.svg"]

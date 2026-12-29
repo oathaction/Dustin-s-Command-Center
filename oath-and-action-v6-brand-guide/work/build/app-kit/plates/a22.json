@@ -3,14 +3,14 @@
  "type": "substack",
  "title": null,
  "css": "substack.css",
- "written": "2026-12-29T19:37:34.833Z",
+ "written": "2026-12-29T20:22:13.746Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": [
   {
    "generator": "work/build/scripts/phase-4/phase4_ch22_build.py",
    "id": "A22",
-   "sha256": "07c986f87d0d3d1cc67831ddc844509f2c1cf9a0d1564d891cc69004a346cf95"
+   "sha256": "cb15983b4d284178878b5bfb6539695f5a4f076acda3892fde71d88ed9c06c14"
   },
   {
    "generator": "work/build/scripts/phase-4/phase4_ch23_build.py",

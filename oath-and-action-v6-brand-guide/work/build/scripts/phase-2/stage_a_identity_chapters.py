@@ -228,7 +228,8 @@ CH03 = {
           "The same tile with the full wordmark squeezed in at 100 px wide. Its capitals drop to 10 px, under the 14 px floor, and the white around the ampersand fills in.",
           specs=[S("L1 Wordmark", "Most uses: page heads, documents, slides and signs. Minimum 16 px tall, 152 px wide; 1.20 in"),
                  S("S1 Stacked", "OATH & over ACTION, flush left, for square formats and posters. Minimum 79 px wide; 0.65 in"),
-                 S("L3 Horizontal with the lockmark", "The site and email masthead, where it is 282 px wide with the lockmark at 48 px. Minimum 196 px wide; 1.55 in"),
+                 # Apply 3b (C1; the editor's N2, approved by name, DR-508)
+                 S("L3 Horizontal with the lockmark", "The site and email masthead, with the lockmark at 48 px: 282 px wide from its masthead master and 276.4 px from its print master. Minimum 196 px wide; 1.55 in"),
                  S("L4 Monogram and tagline", "Document footers and small print. Minimum 304 px wide; 2.30 in"),
                  S("L5 Wordmark and tagline", "Covers, banners and partner placements where the tagline travels with the mark. Minimum 388 px wide; 2.90 in"),
                  S("L6 Editorial signature", "The strip that closes a report or a long page: the wordmark over the tagline, centered on the strip's height, and the lockmark at right. Minimum 884 px wide; 6.60 in. A narrower page closes with the footer place (Rule 08.2)"),
@@ -242,9 +243,10 @@ CH03 = {
           builders=["Every lockup: check its minimum before you place it, and under that minimum switch to the lockup Rule 03.4's table names.",
                     "L1: place the wordmark master drawn for its height (Rule 03.1).",
                     "S1: place its master for the size. Its files come in a Charcoal edition with its colors written in, for light grounds, and a White edition in <code>prussian/</code>. S1 replaced the stacked L2 in November 2026, so retire L2 from your templates.",
-                    "L3 in the masthead: place L3's masthead master, which serves the 282 px masthead on screen.",
-                    "L3 elsewhere on screen, with the wordmark under 40 px tall: build it from the masters drawn on the pixel grid, the wordmark's 16 or 24 px master beside the lockmark's master for its size, as the 196 px minimum does.",
-                    "L3 in print, and on screen with the wordmark 40 px tall or more: place L3's print master, which sets the lockmark at 2.18 cap heights, the masthead's proportion.",
+                    # Apply 3b (C1, B30; the editor's N1, approved by name, DR-508)
+                    "L3 in the masthead: on a 1x screen place L3's masthead master, which serves the 282 px masthead, and on every denser screen L3's print master at the same height (Rule 03.6).",
+                    "L3 elsewhere, where Rule 03.4 gives the wordmark its 16 or 24 px master: build it from that master beside the lockmark's master for its size and screen (Rule 08.1), as the 196 px minimum does.",
+                    "L3 in print, and on screen where Rule 03.4 gives the wordmark its display master: place L3's print master, which sets the lockmark at 2.18 cap heights, the masthead's proportion.",
                     # Apply 3b (J16, J17, J43; C3): two lines left, on building L4 to L7 from parts, and these two stand in
                     "L4, L5, L6 and L7: place the master file for each, in the colors Rule 03.5 sets. L6's file draws the marks alone, in one ink, so set it in White on a Prussian strip of its own proportion, 1400 by 300 units.",
                     "L7's files: each holds the wordmark's display master, so place one where Rule 03.4 gives the wordmark that master. On a 1x screen that is from 40 px tall, which is 575 px wide for the longest, Connect. Anywhere else, build L7 from the wordmark's 24 px or 16 px master, a hairline and the pillar's name.",

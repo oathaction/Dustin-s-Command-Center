@@ -1162,7 +1162,9 @@ def build(ctx):
                     {'label': 'An icon that stands alone', 'value': R053[2]},
                     {'label': 'Icons in a row or a menu', 'value': R053[3]},
                     {'label': 'The hinge diagram', 'value': R053[1]},
-                    {'label': 'A hinge headline', 'value': R053[6]},
+                    # Apply 3b (C6, DR-497; the editor's N13, approved by name, DR-508): the approved sentence, word for
+                    # word, and the floor Rule 04.3 now sets. RULE_053 itself stays as tokens.json quotes it.
+                    {'label': 'A hinge headline', 'value': R053[6].rstrip('.') + '; in H3 and smaller on Newsprint it takes the headline’s ink (Rule 04.3).'},
                     {'label': 'Hinge divider ampersand', 'value': R053[7], 'token': 'oa.color.identity.hingeDivider.onNewsprint'},
                     # DR-305 (ED10-3): the keyline's exceptions point to Rule 05.5
                     {'label': 'Keyline on a red mark on Newsprint', 'value': f'Charcoal, 1 px, {ch_n} to 1, except the marks Rule 05.5 names', 'token': 'oa.component.button.ask.keyline.onNewsprint'},

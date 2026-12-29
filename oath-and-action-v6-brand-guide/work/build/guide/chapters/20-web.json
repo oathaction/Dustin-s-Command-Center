@@ -65,7 +65,7 @@
       "specs": [
         {
           "label": "Bar, from 64em",
-          "value": "80 px tall: L3 from its masthead master, 282 by 48 px on whole pixels, at the left margin; the seven parts at the right, each a 44 px box in the interface style, 32 px apart from 90em and 16 px apart below it"
+          "value": "80 px tall: L3 at the left margin, from its masthead master, 282 by 48 px on whole pixels, on a 1x screen and from its print master, 48 px tall, on every denser screen; the seven parts at the right, each a 44 px box in the interface style, 32 px apart from 90em and 16 px apart below it"
         },
         {
           "label": "Theme switch",
@@ -77,7 +77,7 @@
         },
         {
           "label": "Under 48em",
-          "value": "A 56 px bar: L1 from the 24 px master, 221 by 24 px, and Menu; under 24.375em, L1 from the 16 px master, 152 by 16 px"
+          "value": "A 56 px bar: L1, 24 px tall, and Menu, from the 24 px master, 221 by 24 px, on a 1x screen and from the display master on every denser screen; under 24.375em, L1 from the 16 px master, 152 by 16 px, on every screen under 2x and from the display master, 16 px tall, from 2x"
         },
         {
           "label": "Measured",
@@ -277,7 +277,7 @@
         },
         {
           "label": "Lockmark row",
-          "value": "In the strip: the lockmark’s 24 px master, a 12 px gap, then the tagline, on one line at the left"
+          "value": "In the strip: the lockmark at 24 px, from its 24 px master on a 1x screen and its smooth small master on every denser screen, a 12 px gap, then the tagline, on one line at the left"
         },
         {
           "label": "Web address",
@@ -860,7 +860,7 @@
         },
         {
           "label": "Foot",
-          "value": "Charcoal, full width, 186 px tall: the wordmark’s display master, 44 px tall, at the left; the lockmark’s 48 px master at twice its size, bottom right inside the margin"
+          "value": "Charcoal, full width, 186 px tall: the wordmark’s display master, 44 px tall, at the left; the lockmark’s smooth display master at 96 px, bottom right inside the margin"
         },
         {
           "label": "Feed test",

@@ -6000,7 +6000,7 @@
    },
    "tokens": [],
    "related": [],
-   "builders": "Form social-data-card around the form encode.of names: node work/build/chart-kit/oa-chart.mjs build s95; card.crops sets the crops, card.post the words to post, labels.card_source the card’s source line and labels.card_inner what the inner form reads (dot-plot: label named, ranks across); the form signs off each crop with the 48 px lockmark master drawn at 96 px.",
+   "builders": "Form social-data-card around the form encode.of names: node work/build/chart-kit/oa-chart.mjs build s95; card.crops sets the crops, card.post the words to post, labels.card_source the card’s source line and labels.card_inner what the inner form reads (dot-plot: label named, ranks across); the form signs off each crop with the lockmark’s smooth display master at 96 px.",
    "related_rules": [
     "14.18",
     "14.85"

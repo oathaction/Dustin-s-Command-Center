@@ -619,7 +619,8 @@ SPECS01 = {
               {"label": "Definitions", "value": "The atlas glossary’s wording, where it has an entry"},
               {"label": "Arguments", "value": "Only in a piece labeled “Our position”, Rule 01.23"}],
     "01.18": [{"label": "Both halves", "value": "One ink and one size, in Inter Tight 800", "token": "oa.font.family.display"},
-              {"label": "Ampersand", "value": "B from its master for the size, in the view’s working red", "token": "oa.color.palette.pillarRed"},
+              # Apply 3b (C6, DR-497; the editor's N12, approved by name, DR-508)
+              {"label": "Ampersand", "value": "B from its master for the size, in the view’s working red; in H3 and smaller on Newsprint, in the headline’s ink (Rule 04.3)", "token": "oa.color.palette.pillarRed"},
               {"label": "When the red is spent", "value": "The ampersand takes the headline’s ink, as Rule 04.3 sets"}],
     "01.19": [{"label": "Join", "value": "A rule or a place both groups share, named in the headline"},
               {"label": "Order", "value": "Swapped from one piece to the next, and logged"}],
@@ -1306,7 +1307,9 @@ def build(book):
     rules.append({
         "id": "01.18", "title": "Set both halves of a hinge headline in one color and weight.",
         "rule": ["Set both noun phrases of a hinge headline in the same ink, face and weight. The ampersand takes the view’s working red, unless "
-                 "an error or a step on the same view already holds it; then the ampersand takes the headline’s ink, as Rule 04.3 sets out."],
+                 # Apply 3b (C6, DR-497; the editor's N11, approved by name, DR-508)
+                 "an error or a step on the same view already holds it, or the headline sets in H3 or smaller on Newsprint; then the "
+                 "ampersand takes the headline’s ink, as Rule 04.3 sets out."],
         "tokens": ["oa.font.family.display", "oa.color.palette.pillarRed"],
         "why": {"text": ["When one half is red or heavier, the headline takes a side between a rule and its result. Equal halves leave the joining to the ampersand."],
                 "basis": "Design judgment"},

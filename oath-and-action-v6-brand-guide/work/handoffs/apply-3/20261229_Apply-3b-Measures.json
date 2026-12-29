@@ -137,7 +137,7 @@
   "work/build/app-kit/plates/a20.json": 14570,
   "work/build/app-kit/plates/a21.json": 65424,
   "work/build/app-kit/plates/a22.json": 32404,
-  "work/build/app-kit/plates/a23.json": 15525,
+  "work/build/app-kit/plates/a23.json": 15526,
   "work/build/app-kit/plates/a25.json": 15658,
   "work/build/app-kit/plates/a26.json": 61693,
   "work/build/app-kit/plates/a27.json": 17061,
@@ -177,7 +177,10 @@
   "work/build/app-kit/plates/video-frame.css": 3750,
   "work/build/app-kit/plates/web-site.css": 71385,
   "work/build/guide/specimens/manifest-editor.json": 68282,
-  "work/build/guide/specimens/s-12-index.html": 5914
+  "work/build/guide/specimens/s-12-index.html": 5914,
+  "work/build/guide/chapters/20-web.json": 49754,
+  "work/build/guide/chapters/22-newsletter-and-email.json": 42395,
+  "work/build/guide/specimens/s-22-2-correct.html": 3696
  },
  "rows": [
   {
@@ -846,6 +849,41 @@
      "after": 64726
     }
    ]
+  },
+  {
+   "time": "2026-12-29T20:21:51Z",
+   "owner": "EK",
+   "label": "DR-508, the editor's rows N3 to N9",
+   "bytes": 302,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/20-web.json",
+     "before": 49440,
+     "after": 49754
+    },
+    {
+     "path": "work/build/guide/chapters/22-newsletter-and-email.json",
+     "before": 42409,
+     "after": 42395
+    },
+    {
+     "path": "work/build/guide/specimens/s-22-2-correct.html",
+     "before": 3695,
+     "after": 3696
+    },
+    {
+     "path": "work/build/app-kit/plates/a23.json",
+     "before": 15525,
+     "after": 15526
+    }
+   ]
+  },
+  {
+   "time": "2026-12-29T20:23:36Z",
+   "owner": "EK",
+   "label": "DR-508, the editor's rows N3 to N9: chapter 22's other plates and chapter 23's manifest",
+   "bytes": 0,
+   "files": []
   }
  ],
  "pages": []

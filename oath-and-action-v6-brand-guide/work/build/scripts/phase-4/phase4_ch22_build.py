@@ -263,7 +263,7 @@ FRAME = {
                 'tiktok_circle': 'The circle TikTok cuts on a profile, 172 px at a 1440 px window',
                 'tiktok_ads': ('The smaller circle TikTok’s ads template asks a brand’s mark to stay inside, 66/98 of '
                                'the width. It binds ads; a profile shows the full circle, where B stays whole.')},
-        'A23': {'capitals': 'Capitals, 264 px', 'sides': 'Clear space, 1.0x, at each side'},
+        'A23': {'capitals': 'Capitals, 264 px', 'sides': 'Clear space, 1.13x, at each side'},
         'A25': {'clear': 'Clear space, 1.0x', 'minimum': 'L3’s 196 px minimum, as a 343 px column draws the banner'},
         'A26': {'column': 'Substack’s column, {col} px', 'square': 'Substack’s 1:1 limit: no taller than wide'},
         'A27': {'landscape': 'Landscape crop, 16:9', 'square': 'Square crop, 630 by 630, for Top Posts',
@@ -712,12 +712,13 @@ R['22.2'] = {
     'specs': [('Logo', '1,080 by 1,080 px: B on the Charcoal tile, 58 percent of its height. Substack asks for 256 px or '
                        'larger and draws it 40 px with 8 px corners in a desktop header and 32 px on a phone'),
               # PR-S3 (board 2, C1; DR-390): a clause naming Substack's 21:4 and the upload test (RL13b2-4)
-              ('Wordmark', '3,180 by 288 px on Charcoal: the 24 px master filling the file’s height, with Charcoal at '
-                           'each side as wide as the capitals are tall; Substack asks for 1,344 by 256 px or larger, a '
-                           '21:4 shape, so a test upload to our publication decides whether this wider file stands'),
+              ('Wordmark', '3,180 by 288 px on Charcoal: the display master, centered, its capitals 264 px tall, with '
+                           'Charcoal at each side 1.13 times as wide as the capitals are tall; Substack asks for '
+                           '1,344 by 256 px or larger, a 21:4 shape, so a test upload to our publication decides '
+                           'whether this wider file stands'),
               ('Wordmark size', '24 px, and at most 29, since a taller one leaves a desktop bar less than 1.0x of clear '
                                 'space. Substack draws it 24 px tall on a desktop, capitals 22 px, and caps it at 20 px on '
-                                'a phone, capitals 18.3 px, inside the 24 px master’s range'),
+                                'a phone, capitals 18.3 px'),
               ('Email banner', '1,100 by 220 px PNG on Charcoal; L3 from its print master at 660 px, 1.0x clear space '
                                'above and below, so a 343 px phone column draws it at 206 px, over its 196 px minimum'),
               ('Grounds', 'Opaque, in the color the picture sits on'),

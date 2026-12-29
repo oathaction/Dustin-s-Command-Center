@@ -3,14 +3,14 @@
  "type": "substack",
  "title": null,
  "css": "substack.css",
- "written": "2026-12-29T19:37:37.149Z",
+ "written": "2026-12-29T20:20:55.303Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": [
   {
    "generator": "work/build/scripts/phase-4/phase4_ch22_build.py",
    "id": "A23",
-   "sha256": "671c69a5f08c8081bbee5c2e61ff05dfe6412db16b1d92d360b9c7317df213e0"
+   "sha256": "5568c30eece551ce9858d91d3207ccfa2ae7c87e7c0ab25cd2fa1f8383f62908"
   }
  ],
  "symbols": {
@@ -39,7 +39,7 @@
     },
     {
      "n": 2,
-     "words": "Clear space, 1.0x, at each side"
+     "words": "Clear space, 1.13x, at each side"
     }
    ],
    "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A23 3180\" data-oa-app-type=\"substack\" data-w=\"3180\" data-h=\"288\"><svg class=\"oa-app-scale\" viewBox=\"0 0 3180 288\" role=\"img\" aria-label=\"The wordmark file, 3,180 by 288 px: the Oath &amp; Action wordmark in Newsprint letters with a red ampersand, filling the file’s height on Charcoal, with Charcoal at each side.\"><foreignObject x=\"0\" y=\"0\" width=\"3180\" height=\"288\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art oa-surface-newsprint\" inert aria-hidden=\"true\" data-oa-picture style=\"width:3180px;height:288px\"><div class=\"sb\" style=\"width:3180px;height:288px\"><div class=\"sb-wmi\" style=\"width:3180px;height:288px\"><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261229_Wordmark-Display-Master\" class=\"sb-on-ch\" width=\"2582.74\" height=\"285.12\" style=\"position:absolute;left:298.63px;top:1.44px\" data-red=\"signature\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 978.31 108\"><use href=\"#oa-app-id-20261229-wordmark-display-master\" x=\"0\" y=\"0\" width=\"978.31\" height=\"108\"/></svg></div></div></div></foreignObject><g class=\"oa-app-safe\" aria-hidden=\"true\"><g class=\"oa-surface-newsprint\" data-oa-theme=\"light\" data-oa-keyed><rect class=\"solid\" x=\"296.42\" y=\"9.79\" width=\"2587.16\" height=\"268.42\" stroke-width=\"4.42\"/><rect x=\"292\" y=\"5.37\" width=\"2596\" height=\"277.26\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:4.42\"/><rect class=\"edge\" x=\"2.21\" y=\"2.21\" width=\"298.63\" height=\"283.58\" stroke-width=\"4.42\" stroke-dasharray=\"26.52 17.68\"/><rect x=\"2.21\" y=\"2.21\" width=\"298.63\" height=\"283.58\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:4.42;stroke-dasharray:17.68 26.52;stroke-dashoffset:17.68\"/><rect class=\"edge\" x=\"2879.16\" y=\"2.21\" width=\"298.63\" height=\"283.58\" stroke-width=\"4.42\" stroke-dasharray=\"26.52 17.68\"/><rect x=\"2879.16\" y=\"2.21\" width=\"298.63\" height=\"283.58\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:4.42;stroke-dasharray:17.68 26.52;stroke-dashoffset:17.68\"/><rect class=\"chip\" x=\"20.63\" y=\"12\" width=\"238\" height=\"258\"/><text x=\"85.03\" y=\"192.32000000000002\" font-size=\"161\">1</text><rect class=\"chip\" x=\"338.63\" y=\"0\" width=\"238\" height=\"258\"/><text x=\"403.03\" y=\"180.32000000000002\" font-size=\"161\">2</text></g></g></svg></div>"

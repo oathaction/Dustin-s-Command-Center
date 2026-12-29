@@ -726,14 +726,17 @@ R['20.1'] = {
            'room.',
     'basis': 'Rules 03.6, 08.2 and 18.6; the parts approved by our founder and editor on November 21, 2026; design '
              'judgment for the breakpoints, from measured word widths',
-    'specs': [('Bar, from 64em', '80 px tall: L3 from its masthead master, 282 by 48 px on whole pixels, at the left '
-                                 'margin; the seven parts at the right, each a 44 px box in the interface style, 32 px '
-                                 'apart from 90em and 16 px apart below it'),
+    'specs': [('Bar, from 64em', '80 px tall: L3 at the left margin, from its masthead master, 282 by 48 px on whole '
+                                 'pixels, on a 1x screen and from its print master, 48 px tall, on every denser screen; '
+                                 'the seven parts at the right, each a 44 px box in the interface style, 32 px apart '
+                                 'from 90em and 16 px apart below it'),
               ('Theme switch', 'From 64em in the footer’s fifth group (Rule 20.3); under 64em at the top of the menu '
                                '(Rule 20.2)'),
               ('48em to 64em', 'An 80 px bar with L3 and Menu'),
-              ('Under 48em', 'A 56 px bar: L1 from the 24 px master, 221 by 24 px, and Menu; under 24.375em, L1 from '
-                             'the 16 px master, 152 by 16 px'),
+              ('Under 48em', 'A 56 px bar: L1, 24 px tall, and Menu, from the 24 px master, 221 by 24 px, on a 1x '
+                             'screen and from the display master on every denser screen; under 24.375em, L1 from '
+                             'the 16 px master, 152 by 16 px, on every screen under 2x and from the display master, '
+                             '16 px tall, from 2x'),
               ('Measured', 'The seven parts take 484 px in the interface style, 580 px with their gaps at 1024 px; with '
                            'L3 and 32 px of space they fill 894 of the 944 px inside the margins'),
               ('Divider', 'A 1 px hairline, 20 px tall, in the gap before Who Do They Answer To?, so the four pillars '
@@ -827,8 +830,9 @@ R['20.3'] = {
               ('Help', 'The fourth group, with Contact us its first link, on every page, and the Site map link after it'),
               ('Theme', 'The fifth group, from 64em: the theme switch under its legend, which is drawn as the other '
                         'groups’ headings (Rule 18.4); under 64em the menu holds the switch'),
-              ('Lockmark row', 'In the strip: the lockmark’s 24 px master, a 12 px gap, then the tagline, on one line at '
-                               'the left'),
+              ('Lockmark row', 'In the strip: the lockmark at 24 px, from its 24 px master on a 1x screen and its '
+                               'smooth small master on every denser screen, a 12 px gap, then the tagline, on one '
+                               'line at the left'),
               ('Web address', 'At the row’s right end from 48em, and on its own line under the row on phones, in the '
                               'caption style, with the Illustrative label until our address is settled'),
               ('Navigation name', '“Footer”, which differs from the masthead’s'),      # W47 (R2)
@@ -1137,7 +1141,7 @@ R['20.10'] = {
               ('Kicker', 'The H3 style at 32 px: the label in Charcoal, the topic in Deep Stone'),
               ('Headline', 'The title style at 110 px, two lines at most, balanced'),
               ('Foot', 'Charcoal, full width, 186 px tall: the wordmark’s display master, 44 px tall, at the left; the '
-                       'lockmark’s 48 px master at twice its size, bottom right inside the margin'),
+                       'lockmark’s smooth display master at 96 px, bottom right inside the margin'),
               ('Feed test', 'Rule 08.2’s test for a dark card, at 500 and 360 px wide'),
               ('Tags', 'og:image with its width, height and alt; twitter:card summary_large_image with its alt')],
     'builders': ['Write the headline for the card first: if it runs to three lines at 110 px, the editor shortens it for '

@@ -774,7 +774,7 @@
    "id": "01.18",
    "title": "Set both halves of a hinge headline in one color and weight.",
    "rule": [
-    "Set both noun phrases of a hinge headline in the same ink, face and weight. The ampersand takes the view’s working red, unless an error or a step on the same view already holds it; then the ampersand takes the headline’s ink, as Rule 04.3 sets out."
+    "Set both noun phrases of a hinge headline in the same ink, face and weight. The ampersand takes the view’s working red, unless an error or a step on the same view already holds it, or the headline sets in H3 or smaller on Newsprint; then the ampersand takes the headline’s ink, as Rule 04.3 sets out."
    ],
    "tokens": [
     "oa.font.family.display",
@@ -811,7 +811,7 @@
     },
     {
      "label": "Ampersand",
-     "value": "B from its master for the size, in the view’s working red",
+     "value": "B from its master for the size, in the view’s working red; in H3 and smaller on Newsprint, in the headline’s ink (Rule 04.3)",
      "token": "oa.color.palette.pillarRed"
     },
     {

@@ -3,14 +3,14 @@
  "type": "email",
  "title": null,
  "css": "email.css",
- "written": "2026-12-29T19:38:02.919Z",
+ "written": "2026-12-29T20:22:46.127Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": [
   {
    "generator": "work/build/scripts/phase-4/phase4_ch22_build.py",
    "id": "A29",
-   "sha256": "35cd3aad9f003fbf617cb3cfd4b6fa7504425a516f61b6b82d4bc73c60ee701f"
+   "sha256": "358804bdafb4d36a1bdb792ffea2e843d752ef19c8138550cdad497e60a2c135"
   }
  ],
  "symbols": {

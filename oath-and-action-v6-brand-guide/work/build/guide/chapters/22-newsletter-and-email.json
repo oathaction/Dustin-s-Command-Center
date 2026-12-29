@@ -149,11 +149,11 @@
         },
         {
           "label": "Wordmark",
-          "value": "3,180 by 288 px on Charcoal: the 24 px master filling the file’s height, with Charcoal at each side as wide as the capitals are tall; Substack asks for 1,344 by 256 px or larger, a 21:4 shape, so a test upload to our publication decides whether this wider file stands"
+          "value": "3,180 by 288 px on Charcoal: the display master, centered, its capitals 264 px tall, with Charcoal at each side 1.13 times as wide as the capitals are tall; Substack asks for 1,344 by 256 px or larger, a 21:4 shape, so a test upload to our publication decides whether this wider file stands"
         },
         {
           "label": "Wordmark size",
-          "value": "24 px, and at most 29, since a taller one leaves a desktop bar less than 1.0x of clear space. Substack draws it 24 px tall on a desktop, capitals 22 px, and caps it at 20 px on a phone, capitals 18.3 px, inside the 24 px master’s range"
+          "value": "24 px, and at most 29, since a taller one leaves a desktop bar less than 1.0x of clear space. Substack draws it 24 px tall on a desktop, capitals 22 px, and caps it at 20 px on a phone, capitals 18.3 px"
         },
         {
           "label": "Email banner",
