@@ -119,3 +119,38 @@ A file not listed has no writer: ask under "Requests". Words for a file you do n
 ### 2.3 What every owner returns
 
 Your notes file, with these sections where they apply: Status (hand-over lines with clock times), Rulings or Specs, Contracts, Words for <owner>, Landing edits, Requests, Routine calls, Measures, Moved exports (file, decision, region), Not made (in the register's columns: Code | Source | Where | What is wrong | Suggested fix | Why not made | Status), Tested, Not tested. End your run with a summary of ten lines or fewer.
+
+## Part 3. Stage 3: B26, last and alone (added 21:31 UTC on December 29)
+
+Stage 2 closed at commit 42d25494 (the status note, `20261229_Apply-3b-Status.md`, has the figures). Stage 3 makes one decision, B26 (DR-466, DR-505; D5-757 for its reach), and nothing else. Two fresh engineers make it, in two steps each: **step 1, a scratch prototype and a report; step 2, the tree, only when the main session resumes you with the words "stage 3 open".**
+
+### 3.1 What B26 is
+
+1. **In print, a word space of +0.025 em in every display line at 32 pt and above.** The design director's Spec 17 (`20261215_Apply-3-Design-Notes.md`, "Spec 17") lists the styles in `report-page.mjs`, `print-piece.mjs` and `slide-deck.mjs`, what stays out (H3 and H4, every Inter and Lora style, every date set as a figure, by DR-425's precedent), and the "pages to watch", each line against its box.
+2. **In the title, section and figure styles, in the guide and the kit, the pair after r takes the font's own space:** each r that a letter follows is wrapped with that letter in one span with `letter-spacing:0` and a right margin equal to the style's tracking (Spec 17, "The pair after r"). Findings FE2-05 and FE8-02 print whole with `fe_find.py`. The fresh-eyes builder's measures are in `work/handoffs/fresh-eyes/20261210_Sketch-Print.patch` (its `ws` and `rr`) and `20261209_Board-Builder-Print-Notes.md`; a sketch is read for its measures and written afresh.
+3. **The accessibility lead's ruling R15 governs the span** (`20261229_Apply-3b-Accessibility-Notes.md`, "R15", whole): what the span may carry, where the helper must not reach (character references, tag boundaries, soft hyphens, any value that becomes an alt, a label, a title, an id, a manifest line or a page's words as text), the order with the apostrophe's helper, live SVG text, the reading PDFs' `/ActualText`, and the tests, which are yours to run.
+4. **The words:** the editor's K1, K2 and K3 for Rule 06.4 and Rule 24.2's two rows (`20261229_Apply-3b-Editor-Notes.md`, "Words for stage 3"). K2's clause follows the helper as built: tell the editor if yours carries the tracking another way.
+
+### 3.2 Who
+
+| Code | Role | Files | Notes file |
+|---|---|---|---|
+| EG | Engineer G: B26 in the guide | `work/build/scripts/phase-2/guide_build.py`, `guide_check.js`, `work/build/guide/shell/guide-shell.css`, `stage_a_systems_ch06.py` (K1 to K3, through the systems chain, V46), and any phase 2 or phase 3 generator whose own text function sets a title, section or figure line, for the helper's call alone | `20261229_Apply-3b-Engineer-G-Notes.md` |
+| EP | Engineer P: B26 in the kit | Everything under `work/build/app-kit/` (the three print renderers for Spec 17, the kit's text functions for the pair, `tools/pdf_tags.py` for R15's item 5, the report reader's "Page N as text"), and the phase 4 generators outside their word fields | `20261229_Apply-3b-Engineer-P-Notes.md` |
+| ED | The editor types Rule 24.2's two rows in `phase4_ch24_words.py` on the main session's word | | |
+
+Both read first: this brief whole (its section 1.4 and the 20 rules it points to); the role file `.claude/agents/oa-engineer.md`; DR-466, DR-483, DR-505 and D5-757 in the decision log; and the notes of the engineer who held your files in stage 2 (EG: `20261229_Apply-3b-Engineer-S-Notes.md`; EP: `20261229_Apply-3b-Engineer-K-Notes.md`), for the chains, the run orders, the proofs and the traps.
+
+### 3.3 Step 1: the prototype, in scratch, and the report
+
+Work in a scratch copy (`git archive 42d25494 ... | tar -x` into `S/a3b/<code>/proj`, with the atlas extract copied in, `work/build/node_modules` linked, and `work/boards/phase-2/` and `work/boards/phase-3/round-0/palettes/` beside it, D5-592; every kit build there with `--out`, `--exports` and `--plates` pointed into your scratch, V43). Change nothing in the tree. Report, in your notes:
+- **Contracts:** the helper as you will write it; exactly which styles and which lines it reaches (by class or style name) and which it leaves out; how it meets each line of R15.
+- **Reach and bytes, measured:** the count of spans, and the bytes they add. EG: on the guide's page, by chapter, against 15,659,813 (the page is 340,187 under 16 MB; nothing approved is cut for size, DR-483, but the main session must know the figure before it lands). EP: the exports that move, by count and kind.
+- **What breaks:** every line that no longer fits its box (Spec 17's "pages to watch" and any other), every check that fails, with the measure.
+Then end your run; the main session resumes you with "stage 3 open" and any ruling your report needs.
+
+### 3.4 Step 2: the tree, and the proof
+
+- EG: the helper and its calls; K1 to K3 through the systems chain; `guide_build.py --self-test`; a strict build; a new guide check for R15's markup, references and display rows, with plants; a text diff of the built page against stage 2's page that shows Rule 06.4's and Rule 24.2's words and no other (`apply_text_diff.py`; the spans must not change a word). **Proof:** plates photographed at the same depth before and after (V51: hide the chapters before the plate in both builds) show only display lines moved.
+- EP: Spec 17 and the pair; R15's tests on the HTML exports and the reading PDFs; every chapter's order once (the main session then runs the closing run). **Proof:** against stage 2's exports (the tree at 42d25494 or the commit the main session names), each moved export moves only inside its display lines' boxes, every other block stays where it is, and every export with no title, section or figure line that holds a pair, and no print display line, is byte for byte the same.
+- Both: one writer per file; the build lock; the browser gate; `--out /tmp/claude-0/s/430769914178/scratchpad/closeout` for kit builds in the tree, each press PDF alone; measures by `measure.sh`; Tested and Not tested.
