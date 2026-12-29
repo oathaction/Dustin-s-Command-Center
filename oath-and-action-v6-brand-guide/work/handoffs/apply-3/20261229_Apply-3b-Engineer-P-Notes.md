@@ -217,3 +217,7 @@ Every line is a check I ran in this run, in scratch.
 - The press files on a press. The `.pptx` opened in PowerPoint or Keynote.
 - `guide_check.js` and `closing_checks.cjs`: the main session's.
 - A control build of the unchanged scratch copy: I compared with the committed exports at 42d25494 and with stage 2's logs and working folders instead.
+
+## Status, step 2 (stage 3 open)
+
+- 23:08 UTC. The main session's "stage 3 open" read, with its five rulings and section 3.5 of the brief (Spec 17b, "the r alone"). The span is now one letter with `letter-spacing` alone, no margin; T, V and W before a wrapped r are wrapped too; dates take neither the word space nor a span; the base is a5d18f07. First: `work/build/app-kit/kern-after-r.json` from the font file, since Engineer G waits for it. Then section 3.5's three proofs in scratch, then the tree.
