@@ -189,10 +189,16 @@ def text(el):
     return re.sub(r"\s+", " ", el.get_text(" ") if isinstance(el, Tag) else str(el)).strip()
 
 
+# B26 (Apply 3b; Spec 17b, the accessibility lead's R15): an r that a letter follows stands alone in a span inside its
+# word, for the drawing alone (lib.mjs, pair_r). text() puts a space at every tag boundary, so a page is read with those spans taken out
+# and each word whole, as a screen reader, a copy and a search get it
+PAIR_SPAN = re.compile(r'<span style="letter-spacing:(?:0|-?[\d.]+em)">([^<])</span>')
+
+
 class Page:
     def __init__(self, app, key, html, kind, facts=None, title=None, full=True):
         self.app, self.key, self.kind, self.facts, self.full = app, key, kind, facts, full
-        self.soup = BeautifulSoup(html, "lxml")
+        self.soup = BeautifulSoup(PAIR_SPAN.sub(r"\1", html), "lxml")
         self.root = self.soup.select_one("[data-atlas-view]")
         self.view = self.root.get("data-atlas-view") if self.root else None
         self.record = self.root.get("data-atlas-record") if self.root else None

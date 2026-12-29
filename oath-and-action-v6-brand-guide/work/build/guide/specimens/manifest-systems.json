@@ -263,7 +263,10 @@
   "width_px": null,
   "alt": "Failure case: do not publish. The heading Tighten tracking only as headings grow. in Inter Tight 800 at 32 px with minus 3 percent tracking. A line below it reads: word space 5.0 px, 4 of 28 letter pairs touch.",
   "illustrative": false,
-  "notes": "Set at 32 px, the H3 ceiling. Word space and touching pairs measured in Chromium with the Google Fonts files the page loads, at this tracking."
+  "notes": "Set at 32 px, the H3 ceiling. Word space and touching pairs measured in Chromium with the Google Fonts files the page loads, at this tracking.",
+  "check_exempt": [
+   "after-r"
+  ]
  },
  "s-06-5-correct": {
   "chapter": "06",

@@ -10,7 +10,7 @@
 // Content keys: id, type "share-image", platform (default website.share_preview), band (the foot band's height, default
 // 200), export_name, plate_head, plate_line; words (kicker [lead, tail], headline [lines], alt) from the chapter generator's
 // key for this id (DD-3), or from the content file itself.
-import { esc, mark, platform, type_css } from '../lib.mjs';
+import { esc, mark, pair_r, platform, type_css } from '../lib.mjs';   // B26 (Apply 3b; Spec 17b, R15): pair_r() sets the r alone in each title, section and figure line this renderer draws
 import { words } from './web-site.mjs';
 import { keyline } from './hinge-keyline.mjs';
 
@@ -51,7 +51,7 @@ export function render(spec) {
 `;
   const html = `<div class="sh" data-oa-application="${esc(spec.id)}">`
     + `<p class="sh-k">${esc(w.kicker[0])}${w.kicker[1] ? `<span class="t"> · ${esc(String(w.kicker[1]).replace(/^\s*·\s*/, ''))}</span>` : ''}</p>`
-    + `<p class="sh-hl">${w.headline.map(line).join('')}</p>`
+    + `<p class="sh-hl">${pair_r(w.headline.map(line).join(''), 'title')}</p>`
     + `<div class="sh-band oa-surface-charcoal"></div>`
     + wm + sign + `</div>`;
   const layers = [{ x: M, y: M, w: W - 2 * M, h: H - 2 * M, label: 'Margin, 72 px', lx: M, ly: 24 }];
@@ -99,7 +99,7 @@ export function substack_card(w, { id = 'ss', hinge_job = 'the one point the hea
 `;
   const html = `<div class="ss" data-oa-application="${esc(id)}">`
     + `<p class="ss-k">${esc(w.kicker[0])}${w.kicker[1] ? `<span class="t"> · ${esc(String(w.kicker[1]).replace(/^\s*·\s*/, ''))}</span>` : ''}</p>`
-    + `<p class="ss-hl">${w.headline.map(line).join('')}</p>`
+    + `<p class="ss-hl">${pair_r(w.headline.map(line).join(''), 'section')}</p>`
     + `<div class="ss-band oa-surface-charcoal"></div>`
     + wm + sign + `</div>`;
   // Substack's crops on a 1,200 by 630 card, centered on the focal point (DD-1 section 2.6, the row substack.social_preview)

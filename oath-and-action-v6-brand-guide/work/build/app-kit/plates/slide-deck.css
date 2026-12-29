@@ -4,13 +4,14 @@
 .sd>*{position:absolute;margin:0}
 .sd p,.sd h1,.sd h2{margin:0}
 .sd-t{position:absolute;margin:0;white-space:normal;text-wrap:pretty;hyphens:manual}
-.sd-display{font-family:var(--oa-type-title-font-family);font-style:normal;font-weight:800;font-size:120px;line-height:120px;letter-spacing:-0.03em;}
-.sd-title{font-family:var(--oa-type-title-font-family);font-style:normal;font-weight:800;font-size:80px;line-height:96px;letter-spacing:-0.025em;}
-.sd-figure{font-family:var(--oa-type-title-font-family);font-style:normal;font-weight:800;font-size:288px;line-height:288px;letter-spacing:-0.03em;}
+.sd-display{font-family:var(--oa-type-title-font-family);font-style:normal;font-weight:800;font-size:120px;line-height:120px;letter-spacing:-0.03em;word-spacing:0.025em;}
+.sd-title{font-family:var(--oa-type-title-font-family);font-style:normal;font-weight:800;font-size:80px;line-height:96px;letter-spacing:-0.025em;word-spacing:0.025em;}
+.sd-figure{font-family:var(--oa-type-title-font-family);font-style:normal;font-weight:800;font-size:288px;line-height:288px;letter-spacing:-0.03em;word-spacing:0.025em;}
 .sd-body{font-family:var(--oa-type-body-font-family);font-style:normal;font-weight:400;font-size:48px;line-height:72px;letter-spacing:0em;}
 .sd-caption{font-family:var(--oa-type-body-font-family);font-style:normal;font-weight:400;font-size:36px;line-height:48px;letter-spacing:0em;}
 .sd-label{font-family:var(--oa-type-body-font-family);font-style:normal;font-weight:700;font-size:36px;line-height:48px;letter-spacing:0.06em;text-transform:uppercase;}
 .sd-footer{font-family:var(--oa-type-body-font-family);font-style:normal;font-weight:400;font-size:28px;line-height:48px;letter-spacing:0em;}
+.sd-date{word-spacing:0}
 .sd-glue{white-space:nowrap}
 .sd-apos{letter-spacing:-0.1em;margin-left:-0.02em}
 .sd-secondary{color:var(--oa-color-text-secondary-on-newsprint)}

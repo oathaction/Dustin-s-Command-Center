@@ -2,7 +2,7 @@
 // source line and Rule 08.2's 96 px sign-off. Layout from work/handoffs/phase-4/20261121_Kit-Sample-Specs.md, section 1;
 // sizes from the platform row the content file names (instagram.portrait for the studio sample: 1080 by 1350 px).
 // render(spec) returns the application at true size as static markup with its CSS, its overlay layers and its exports.
-import { esc, mark, platform, safe_boxes, type_css } from '../lib.mjs';
+import { esc, mark, pair_r, platform, safe_boxes, type_css } from '../lib.mjs';   // B26 (Apply 3b; Spec 17b, R15): pair_r() sets the r alone in each title, section and figure line this renderer draws
 import { keyline } from './hinge-keyline.mjs';
 
 export const type = 'social-post';
@@ -33,7 +33,7 @@ export const FIG_MAX = 240, FIG_MIN = 106;
 // its tracking, -0.055em in place of the style's -0.03em, closes the pair to the 10 or 11 px the other figures keep
 // A content file may hold its figure under the fit's size (figure_max, px), where the card's Newsprint share needs it;
 // the size written here is the figure's ceiling, and the fit pass sets the size under it
-export const fig_html = (t) => esc(t).replace(/1(?=[.,]\d)/g, '<span class="sp-fig-1">1</span>');
+export const fig_html = (t) => pair_r(esc(t).replace(/1(?=[.,]\d)/g, '<span class="sp-fig-1">1</span>'), 'figure');
 
 export function render(spec) {
   const row = platform(spec.platform);
@@ -76,9 +76,9 @@ export function render(spec) {
     // CE1 (chat 14b): a content file that says b_where "braces" sets B only where a line holds {B}, so a plain headline draws
     // with no B; without it (A01, chat 10's sample, approved) B joins the two lines as before
     + (spec.b_where === 'braces'
-      ? `<p class="sp-hl">${spec.headline.map((l) => `<span class="ln">${/\{B\}/.test(l) ? esc(l).replace(/ /g, '&nbsp;').replace('{B}', B) : esc(l)}</span>`).join('')}</p>`
-      : `<p class="sp-hl"><span class="ln">${esc(spec.headline[0])}</span><span class="ln">${B}&nbsp;${esc(spec.headline[1]).replace(/ /g, '&nbsp;')}</span></p>`)
-    + (fit ? `<p class="sp-fig sp-fig--fit" data-fit="fig" style="font-size:${Math.min(FIG_MAX, +spec.figure_max || FIG_MAX)}px">${fig_html(spec.figure)}</p>` : `<p class="sp-fig">${esc(spec.figure)}</p>`)
+      ? `<p class="sp-hl">${pair_r(spec.headline.map((l) => `<span class="ln">${/\{B\}/.test(l) ? esc(l).replace(/ /g, '&nbsp;').replace('{B}', B) : esc(l)}</span>`).join(''), 'title')}</p>`
+      : `<p class="sp-hl">${pair_r(`<span class="ln">${esc(spec.headline[0])}</span><span class="ln">${B}&nbsp;${esc(spec.headline[1]).replace(/ /g, '&nbsp;')}</span>`, 'title')}</p>`)
+    + (fit ? `<p class="sp-fig sp-fig--fit" data-fit="fig" style="font-size:${Math.min(FIG_MAX, +spec.figure_max || FIG_MAX)}px">${fig_html(spec.figure)}</p>` : `<p class="sp-fig">${pair_r(esc(spec.figure), 'figure')}</p>`)
     + `<p class="sp-what">${esc(spec.counts)}</p>`
     + `<p class="sp-ctx">${esc(spec.context)}</p>`
     + `</div>`

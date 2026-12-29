@@ -234,6 +234,95 @@ export function type_css(name, { size = null, lh = null, weight = null } = {}) {
     + `text-transform:${v('text-transform')};font-variant-numeric:${v('font-variant-numeric')}`;
 }
 
+// B26 (Apply 3b; DR-466, DR-505, D5-757; Spec 17b, "the r alone"; the accessibility lead's R15): the pair after r.
+// In the title, section and figure styles each r that a letter follows stands alone in a span with no tracking after it,
+// so the arm of the r clears the next letter: <span style="letter-spacing:{k}em">r</span>. A span is its own shaping run,
+// so the font's kerning is lost at its two edges, and the span's letter-spacing writes it back: {k} is the font's own
+// kerning of r and the letter after it (kern-after-r.json, read from the font file by tools/kern_after_r.py; 0 for most
+// letters). Where the character before the r kerns with it (T, W, Y, F), that character is wrapped too, with the style's
+// tracking plus that kerning, so it keeps the tuck it has today. A doubled r is two spans. The span holds one letter and
+// one style attribute with letter-spacing alone: no margin (a margin on an inline box stops text-wrap: balance for its
+// block), no class, role, aria-*, lang or !important (a reader's own text spacing wins).
+// One function for every renderer: pair_r(markup, the style's name or its tracking in em). It reads the text between
+// tags and outside character references, so it never cuts "&rsquo;" or reaches across a tag, and an r before anything
+// but a letter stays as it is. A label's box inside the line (its own type style) is skipped. A word stays unwrapped,
+// and is listed by pair_held(), where a letter kerns before the T, W, Y or F the build would have to wrap. A mark that
+// kerns before the r (an apostrophe, a closing quote) is no letter and takes no span: the r is wrapped and loses that
+// kerning, and pair_cost() lists the word.
+// Call it last, on the markup being drawn, after the apostrophe's helper; never on a value that becomes an alt, a label,
+// a title, an id, a manifest line, a .pptx run or a page's words as text.
+export const PAIR_TRACK = { title: -0.03, section: -0.025, figure: -0.03 };
+export const KERN_FILE = path.join(KIT, 'kern-after-r.json');
+let KERN = null;
+// The table, and the kit's check on it at every build: the font file is the one the table was read from. A changed font
+// file fails here; tools/kern_after_r.py --check reads the font's own values against the table's
+export function kern_table() {
+  if (KERN) return KERN;
+  const t = JSON.parse(fs.readFileSync(KERN_FILE, 'utf8'));
+  const sum = crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, t.font.file))).digest('hex');
+  if (sum !== t.font.sha256) throw new Error(`kern-after-r.json was read from another ${t.font.family} file than ${t.font.file} holds now: run python3 -I work/build/app-kit/tools/kern_after_r.py --check, then --write, and prove the exports again (B26, Spec 17b)`);
+  KERN = t.weights[String(t.font.weight)];
+  return KERN;
+}
+const HELD = [], COST = [];
+export const pair_held = () => [...new Set(HELD)];
+// the words where a mark that kerns before the r (0.021 em for an apostrophe or a closing quote) stands right before a
+// wrapped r: the mark is no letter and takes no span (R15), so the r stands that much further from it
+export const pair_cost = () => [...new Set(COST)];
+const em4 = (v) => { const n = Math.round(v * 10000) / 10000; return n ? `${n}em` : '0'; };
+const k_span = (v, ch) => `<span style="letter-spacing:${em4(v)}">${ch}</span>`;
+// an element inside the line that sets a type style of its own (a label's box: sd-chip, rp-chip, pp-chip-s, so-illus) is
+// no part of the display line: its words stay as they are
+const PAIR_SKIP = /^<(\w+)\b[^>]*\bclass="[^"]*(?:chip|illus)[^"]*"/;
+function pair_word(word, track, K) {
+  const cs = [...word];
+  const out = cs.slice();
+  let any = false;
+  for (let i = 0; i < cs.length - 1; i += 1) {
+    if (cs[i] !== 'r' || !/^\p{L}$/u.test(cs[i + 1])) continue;
+    const before = i ? cs[i - 1] : null;
+    if (before !== null && before !== 'r' && K.before_r[before] !== undefined) {
+      // the character before kerns with the r: it is wrapped with it, unless it is no letter (R15: a span holds a letter)
+      // or something kerns before it in turn
+      const prior = i > 1 ? cs[i - 2] : null;
+      if (!/^\p{L}$/u.test(before)) COST.push(word);   // a mark (an apostrophe, a closing quote): no span; the r loses that kerning
+      else if (prior !== null && (K.before_that[before] || {})[prior] !== undefined) { HELD.push(word); return word; }
+      else out[i - 1] = k_span(track + K.before_r[before], before);
+    }
+    out[i] = k_span(K.after_r[cs[i + 1]] || 0, 'r');
+    any = true;
+  }
+  return any ? out.join('') : word;
+}
+export function pair_r(html, style) {
+  const track = typeof style === 'number' ? style : PAIR_TRACK[style];
+  if (!track) return html;
+  const K = kern_table();
+  let skip = null, depth = 0;
+  return String(html).split(/(<[^>]*>|&[#\w]+;)/).map((p, i) => {
+    if (i % 2) {
+      if (p[0] !== '<') return p;
+      if (skip) { if (new RegExp(`^<${skip}\\b`).test(p) && !/\/>$/.test(p)) depth += 1; else if (p === `</${skip}>`) { depth -= 1; if (!depth) skip = null; } return p; }
+      const m = p.match(PAIR_SKIP);
+      if (m && !/\/>$/.test(p)) { skip = m[1]; depth = 1; }
+      return p;
+    }
+    return skip || !/r\p{L}/u.test(p) ? p : p.split(/(\s+)/).map((w, j) => (j % 2 ? w : pair_word(w, track, K))).join('');
+  }).join('');
+}
+// the markup with every span of B26 taken out again (a test's inverse, and any reader of words as text)
+export const pair_unwrap = (html) => String(html).replace(/<span style="letter-spacing:(?:0|-?[\d.]+em)">([^<])<\/span>/gu, '$1');
+// a block's source words as a reader gets them, for a reading PDF's /ActualText (R15, item 5): tags out, a break as a space,
+// a mark that stands for a word as that word, a label's box set off by a space, character references read, soft hyphens
+// out, white space collapsed
+export const plain_words = (html) => String(html).replace(/<svg\b[^>]*\baria-label="([^"]*)"[^>]*>[\s\S]*?<\/svg>/g, ' $1 ').replace(/<svg\b[\s\S]*?<\/svg>/g, '').replace(/<br\b[^>]*>/g, ' ')
+  .replace(/<(\w+)\b[^>]*\bclass="[^"]*(?:chip|illus)[^"]*"[^>]*>([^<]*)<\/\1>/g, ' $2 ')
+  .replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').replace(/&shy;|\u00ad/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/[\s\u00a0]+/g, ' ').trim();
+// For a reader in the page: B26's span is a span whose one attribute is a style with letter-spacing alone, holding one
+// letter (KERN_TEST, the source of that test, is set into each walker, since a walker runs in the page and closes over
+// nothing). A kerning span cuts its word's text into pieces for the drawing, never for a reader
+export const KERN_STYLE = /^letter-spacing:(?:0|-?[\d.]+em)$/;
+
 // An identity master inlined from its file, so currentColor and its paint variables (--amp, --link, --lever) take tokens.
 // opts: cls, width, height (px), label (role="img" with that name; else aria-hidden), style, red ("signature" or "working")
 export function mark(rel, { cls = '', width = null, height = null, label = null, style = '', red = null, attrs = '' } = {}) {

@@ -61,6 +61,7 @@ export function reading_pdf(file, o = {}) {
   if (o.actual) args.push('--actual', JSON.stringify(o.actual));
   if (o.outline) args.push('--outline', JSON.stringify(o.outline));
   if (o.links) args.push('--links', JSON.stringify(o.links));
+  if (o.kern && o.kern.length) args.push('--kern', JSON.stringify(o.kern));   // B26 (R15, item 5): the blocks that hold a kerning span
   if (o.halo !== false) args.push('--halo-paths');   // a chart label's halo copy (Type 3) drawn as paths (CR-11)
   const r = spawnSync('python3', args, { encoding: 'utf8', maxBuffer: 64 << 20 });
   return json_of(r, 'pdf_tags.py');

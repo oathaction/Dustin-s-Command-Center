@@ -81,7 +81,25 @@ function page_facts() {
   const out = { words: [], marks: [], reds: [], doc_h: document.documentElement.scrollHeight, doc_w: document.documentElement.scrollWidth };
   const bg = (el) => { for (let e = el; e; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor; if (c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') return c; } return 'rgb(255, 255, 255)'; };
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  // B26 (Apply 3b; R15): the pair's span (lib.mjs, pair_r) cuts its word's text into pieces for the
+  // drawing, never for a reader. kjoin() joins a piece to the run before it when only kerning spans stand between the two
+  // text nodes, with a space only where the pieces' own text holds one, and takes the piece's boxes into the run's (the
+  // space that ends a line after a span among them), so every run and its boxes read as they did before the span
+  const isK = (e) => !!e && e.nodeType === 1 && (e.tagName === 'SPAN' && e.attributes.length === 1 && /^letter-spacing:(?:0|-?[\d.]+em)$/.test(e.getAttribute('style') || ''));
+  let kln = null;   // the text node the last run ends on
+  const kjoin = (n, t) => {
+    const last = out.words[out.words.length - 1];
+    let kb = n.previousSibling; if (!kb && isK(n.parentNode)) kb = n.parentNode.previousSibling; while (kb && isK(kb)) kb = kb.lastChild;
+    if (!(last && kb && kb === kln && (isK(n.parentNode) || isK(n.previousSibling)))) return false;
+    const kr = document.createRange(); kr.selectNodeContents(n);
+    const rects = [...kr.getClientRects()].filter((x) => x.width > 0.5 && x.height > 0.5).map((x) => [x.left + scrollX, x.top + scrollY, x.width, x.height]);
+    if (t) last.text = (last.text + (/\s$/.test(kb.data) || /^\s/.test(n.data) ? ' ' : '') + t).slice(0, 60);
+    if (rects.length) { const lr = last.rects[last.rects.length - 1], f = rects[0]; if (Math.abs(lr[1] - f[1]) < 0.5) { const x0 = Math.min(lr[0], f[0]), x1 = Math.max(lr[0] + lr[2], f[0] + f[2]); lr[0] = x0; lr[2] = x1 - x0; rects.shift(); } last.rects.push(...rects); }
+    kln = n;
+    return true;
+  };
   for (let n = w.nextNode(); n; n = w.nextNode()) {
+    if (kjoin(n, n.textContent.trim())) continue;
     if (!n.textContent.trim()) continue;
     const el = n.parentElement;
     const cs = getComputedStyle(el);
@@ -93,6 +111,7 @@ function page_facts() {
     const r = document.createRange(); r.selectNodeContents(n);
     const rects = [...r.getClientRects()].filter((x) => x.width > 0.5 && x.height > 0.5).map((x) => [x.left + scrollX, x.top + scrollY, x.width, x.height]);
     if (!rects.length) continue;
+    kln = n;
     out.words.push({ text: n.textContent.trim().slice(0, 60), size: parseFloat(cs.fontSize), weight: cs.fontWeight, color: cs.color, bg: bg(el), rects, tag: el.tagName.toLowerCase(), cls: String(el.className || '').slice(0, 40) });
   }
   document.querySelectorAll('svg').forEach((s) => {
@@ -163,9 +182,17 @@ async function web_checks(p, url, vw, vh) {
   r.tab_order = order;
   if (!(await p.evaluate(() => !!document.querySelector('.wa-h1')))) return r;
   r.headline_lines = await p.evaluate(() => { const h = document.querySelector('.wa-h1'); const rg = document.createRange(); rg.selectNodeContents(h); const ys = new Set([...rg.getClientRects()].map((x) => Math.round(x.top))); return { lines: ys.size, text: h.textContent }; });
-  r.headline_breaks = await p.evaluate(() => { const t = document.querySelector('.wa-h1').firstChild;
-    const rg = document.createRange(); const words = t.textContent.split(' '); let pos = 0; const out = [];
-    for (const w of words) { rg.setStart(t, pos); rg.setEnd(t, pos + w.length); const y = Math.round(rg.getBoundingClientRect().top); if (!out.length || out[out.length - 1].y !== y) out.push({ y, words: [w] }); else out[out.length - 1].words.push(w); pos += w.length + 1; }
+  // B26 (Apply 3b): the headline's words are read across its text nodes, since a kerning span (the pair after r) cuts a
+  // word's text into pieces; a word stands on the line its first letter stands on
+  r.headline_breaks = await p.evaluate(() => { const h = document.querySelector('.wa-h1'), tw = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
+    const rg = document.createRange(), out = []; let word = null;
+    const close = () => { if (!word) return; if (!out.length || out[out.length - 1].y !== word.y) out.push({ y: word.y, words: [word.t] }); else out[out.length - 1].words.push(word.t); word = null; };
+    for (let t = tw.nextNode(); t; t = tw.nextNode()) for (let i = 0; i < t.length; i++) {
+      if (t.data[i] === ' ') { close(); continue; }
+      if (!word) { rg.setStart(t, i); rg.setEnd(t, i + 1); word = { y: Math.round(rg.getBoundingClientRect().top), t: '' }; }
+      word.t += t.data[i];
+    }
+    close();
     return out.map((l) => l.words.join(' ')); });
   return r;
 }

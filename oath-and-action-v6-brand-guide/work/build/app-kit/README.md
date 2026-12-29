@@ -43,6 +43,8 @@ drawings of its masthead's mark and of its footer's lockmark and shows one of ea
 is one device pixel, the smooth or display drawing on every other screen and in print. The guide's frame of a page keeps
 the pixel drawing alone.
 
+**The word space in print and the r in a display line** (Rules 06.4 and 24.2). In print, every display line of 32 pt and above takes a word space of +0.025 em: `report-page.mjs`, `print-piece.mjs` and `slide-deck.mjs` set it on their Inter Tight styles from that size up. A date set as a figure keeps its own spacing. In every piece, an r that a letter follows in the title, section and figure styles stands alone in a span with no tracking after it, so its arm clears the next letter: `lib.mjs`'s `pair_r()` writes `<span style="letter-spacing:…">r</span>`, and each renderer calls it once on a line it draws. The span carries the font's own kerning for that pair, and a T, W, Y or F right before the r is wrapped too so it keeps its tuck. The values are in `kern-after-r.json`, which `tools/kern_after_r.py --write` reads from the font file; nobody types them. If the font file changes, every build stops until the table is written again (`tools/kern_after_r.py --check` says which values moved), and `node tools/pair_test.mjs` tests the helper. A reader gets each word whole: the span holds one letter and names nothing, and a reading PDF's heading takes its own words (`tools/pdf_tags.py --kern`).
+
 ## How a build runs
 
 ```sh

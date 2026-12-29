@@ -19,7 +19,7 @@
 import fs from 'fs';
 import path from 'path';
 import { spawnSync } from 'child_process';
-import { ROOT, esc, fluid_cqi, mark, touch, type_css } from '../lib.mjs';
+import { ROOT, esc, fluid_cqi, mark, pair_r, touch, type_css } from '../lib.mjs';   // B26 (Apply 3b; Spec 17b, R15): pair_r() sets the r alone in each title, section and figure line this renderer draws
 import { chart_figure, res_switch_css, sprite } from './web-page.mjs';
 import { UTILITY_SPRITE, close_on_widen_js, copy_button, copy_js, copy_status, download_row, masthead, masthead_css, masthead_js, set_icon, set_rules, switch_css, switch_head_js, switch_js, theme_switch } from './site-parts.mjs';
 
@@ -795,7 +795,7 @@ function home_main(A, figs, pid, cols, marks, w) {
   const held = (q) => { const t = esc(q); const m = t.match(/(\S+)$/); return t.slice(0, m.index) + `<span class="ws-nb">${m[1]}${use('u-arrow-16px', 16)}</span>`; };
   const qs = at_.questions.map(([q, href]) => `<li><a href="${esc(href)}">${held(q)}</a></li>`).join('');
   const atlas = `<section class="ws-atlas" data-oa-section="Atlas" aria-labelledby="${pid}-atlas"><div class="ws-abar oa-surface-charcoal ws-panel"><p class="lab">${esc(at_.label)}</p>`
-    + `<h2 id="${pid}-atlas">${esc(at_.heading)}</h2></div><div class="ws-g"><p class="intro">${esc(at_.intro)}</p></div>`
+    + `<h2 id="${pid}-atlas">${pair_r(esc(at_.heading), 'section')}</h2></div><div class="ws-g"><p class="intro">${esc(at_.intro)}</p></div>`
     + `<div class="pair"><div class="ws-qs"><p class="lab">${esc(at_.panel_label)}</p><ul>${qs}</ul>`
     + `<a class="open" href="${esc(at_.open[1])}">${esc(at_.open[0])}</a></div>${figure(figs[at_.chart], pid, cols ? cols.atlas : null)}</div></section>`;
   // Apply 2 (B01; R5): the promise first in main, then the step line; neither is a heading. The disc is the take-part disc
@@ -809,10 +809,10 @@ function home_main(A, figs, pid, cols, marks, w) {
 
 function article_main(A, figs, pid, cols) {
   const by = `<p class="ws-by"><span class="nm">${esc(A.byline[0])}</span><time datetime="${esc(A.byline[2])}">${esc(A.byline[1])}</time></p>`;
-  const count = `<div class="ws-count oa-surface-charcoal ws-panel"><p class="fig">${esc(A.count.figure)}</p><p class="l1">${esc(A.count.line1)}</p>`
+  const count = `<div class="ws-count oa-surface-charcoal ws-panel"><p class="fig">${pair_r(esc(A.count.figure), 'figure')}</p><p class="l1">${esc(A.count.line1)}</p>`
     + `<p class="l2">${esc(A.count.line2)}</p><p class="src">${esc(A.count.source)}</p></div>`;
   const head = `<div class="ws-g ws-head"><div class="ws-prow-w">${pillar_row(A.current)}</div><div class="ws-kick-w">${kicker(A.kicker, A.symbol)}</div>`
-    + `<div class="ws-h1-w" style="margin-top:24px"><h1 class="ws-h1">${esc(A.headline)}</h1></div>`
+    + `<div class="ws-h1-w" style="margin-top:24px"><h1 class="ws-h1">${pair_r(esc(A.headline), 'title')}</h1></div>`
     + `<div class="ws-lead" style="margin-top:32px"><p class="ws-intro">${esc(A.intro)}</p></div>${count}`
     + `<div class="ws-lead ws-lead2" style="margin-top:32px">${by}</div></div>`;
   // DD-4, 10.3: the Count section's fact box, its one dark panel, after its first paragraph (beside it from 64em)
@@ -822,7 +822,7 @@ function article_main(A, figs, pid, cols) {
   // "under it" withdrawn)
   // Under 48em the source stands under the box on Newsprint, as 11.1 had it: inside, its six phone lines took the Count
   // screen to 55.9 percent Newsprint at 390 px, under Rule 05.1's 60 (the design director to confirm)
-  const fact = cf ? `<div class="ws-fact-w"><div class="ws-fact oa-surface-charcoal ws-panel"><p class="fig">${esc(cf.figure)}</p><p class="l1">${esc(cf.line1)}</p><p class="l2">${esc(cf.line2)}</p><p class="src ws-src-in">${esc(cf.source)}</p></div><p class="ws-fact-src ws-src-out">${esc(cf.source)}</p></div>` : '';
+  const fact = cf ? `<div class="ws-fact-w"><div class="ws-fact oa-surface-charcoal ws-panel"><p class="fig">${pair_r(esc(cf.figure), 'figure')}</p><p class="l1">${esc(cf.line1)}</p><p class="l2">${esc(cf.line2)}</p><p class="src ws-src-in">${esc(cf.source)}</p></div><p class="ws-fact-src ws-src-out">${esc(cf.source)}</p></div>` : '';
   const secs = A.sections.map((s, i) => `<section class="ws-g${s.key === 'Count' && fact ? ' ws-has-fact' : ''}" data-oa-section="${esc(s.key)}" aria-labelledby="${pid}-s${i}">`
     // the section's heading opens the body block of its first paragraphs, so the text sits directly under its heading
     // whatever stands beside it (Rule 07.4; found 21:14: the fact box's height had pushed the paragraph 160 px down)
@@ -848,7 +848,7 @@ function about_main(A, pid, keep) {
   // Spec 5.9: a band is the article's step box; band 1 holds the mission alone, and the voice line follows on the page
   const band = (inner) => `<div class="ws-body ws-stepbox-w"><div class="ws-stepbox oa-surface-charcoal ws-panel">${inner}</div></div>`;
   const head = `<div class="ws-g ws-head"><div class="ws-kick-w">${kicker(A.kicker)}</div>`
-    + `<div class="ws-h1-w" style="margin-top:24px"><h1 class="ws-h1">${A.headline.map(name).join(' ')}</h1></div>`
+    + `<div class="ws-h1-w" style="margin-top:24px"><h1 class="ws-h1">${pair_r(A.headline.map(name).join(' '), 'title')}</h1></div>`
     + `<div class="ws-lead" style="margin-top:32px"><p class="ws-intro">${esc(A.intro)}</p></div>`
     + band(`<p class="ws-line">${esc(A.opening[0])}</p>`)
     + `<div class="ws-body ws-opening">${A.opening.slice(1).map((t) => `<p class="ws-p">${esc(t)}</p>`).join('')}</div></div>`;
@@ -923,7 +923,7 @@ function act_main(A, figs, pid, cols, marks) {
   // place and the link to the steps follows it (Spec 6.2)
   const short = A.short ? `<p class="ws-p ws-short"><b>${esc(A.short.label)}:</b> ${esc(A.short.text)}</p>` : '';
   const phone_link = A.short && A.short.link ? `<p class="ws-tosteps"><a class="go" href="#${cid}">${esc(A.short.link)}</a></p>` : '';
-  const head = `<div class="ws-g ws-head"><div class="ws-op ws-open-col${short ? ' ws-has-short' : ''}">${pillar_row(A.current)}${kicker(A.kicker)}<h1 class="ws-h1">${join_last(A.headline)}</h1>`
+  const head = `<div class="ws-g ws-head"><div class="ws-op ws-open-col${short ? ' ws-has-short' : ''}">${pillar_row(A.current)}${kicker(A.kicker)}<h1 class="ws-h1">${pair_r(join_last(A.headline), 'section')}</h1>`
     + `${short}<p class="ws-intro">${esc(A.intro)}</p>${phone_link}</div>${status}<div class="ws-op ws-open-col ws-op2"><p class="ws-checked">${esc(A.checked)}</p>${by}</div></div>`;
   const P = A.proposal;
   // specs 13.2 (chat 12, CR-14): a paragraph that opens on a short sentence of its own ("The request.") sets it as a run-in

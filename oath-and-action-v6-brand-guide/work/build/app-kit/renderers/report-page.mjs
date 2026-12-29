@@ -28,7 +28,7 @@ import fs from 'fs';
 import { createRequire } from 'module';
 import path from 'path';
 import { spawnSync } from 'child_process';
-import { ROOT, esc, frame, identity_sprite, mark, plate, symbolize } from '../lib.mjs';
+import { ROOT, esc, frame, identity_sprite, mark, pair_r, plain_words, plate, symbolize } from '../lib.mjs';
 import { chart_still, self_close } from './kit-frame.mjs';
 import { alt_misses, whole_runs } from './video-frame.mjs';
 import { heading_words, print_font_css, press_pdf, reading_pdf, verapdf } from './print-parts.mjs';
@@ -96,8 +96,17 @@ const top_px = (st, bl) => r3(bl * PX - blo(st));
 
 function style_css() {
   return Object.entries(STYLES).map(([k, s]) => `.rp-${k}{font-family:var(--oa-type-${s.tok}-font-family);font-style:${s.italic ? 'italic' : 'normal'};font-weight:${s.w};`
-    + `font-size:${s.size}pt;line-height:${s.lh}pt;letter-spacing:${s.track}em;${s.caps ? 'text-transform:uppercase;' : ''}${s.tab ? 'font-variant-numeric:tabular-nums;' : ''}}`).join('\n');
+    + `font-size:${s.size}pt;line-height:${s.lh}pt;letter-spacing:${s.track}em;${word_space(s)}${s.caps ? 'text-transform:uppercase;' : ''}${s.tab ? 'font-variant-numeric:tabular-nums;' : ''}}`).join('\n');
 }
+// B26 (Apply 3b; DR-466, DR-505; the design director's Spec 17): in print every display line of 32 pt and above takes a
+// word space of +0.025 em: each Inter Tight style of the scale from 32 pt up (the four headline styles and the five figure
+// styles), never H3 or H4, an Inter or a Lora style. A date set as a figure keeps its own spacing (.rp-tab below, DR-425's
+// precedent). print-piece.mjs sets the same rule on the styles it takes from this table and on its sign scale
+export const WORD_SPACE = 0.025;
+export const takes_word_space = (face, size) => face === 'it' && size >= 32;
+const word_space = (s) => (takes_word_space(s.face, s.size) ? `word-spacing:${WORD_SPACE}em;` : '');
+// B26: the styles whose lines take the pair after r (lib.mjs, pair_r): the title, section and figure styles, by token
+export const takes_pair = (s) => !!s && ['title', 'section', 'figure'].includes(s.tok);
 
 // ------------------------------------------------------------------------------------------------- words
 // The generator's A44 entry, or {} until it prints one; stand() records each key a page prints as a stand-in
@@ -212,6 +221,8 @@ function soft_hyphens(html) {
 // Read in the text between tags only
 const APOS = -0.10, APOS_L = -0.02;
 const apos = (html) => html.split(/(<[^>]*>)/).map((p, i) => (i % 2 ? p : p.replace(/(?<=\p{L})\u2019(?=\p{L})/gu, '<span class="rp-apos">\u2019</span>'))).join('');
+// B26 (Apply 3b; R15, item 5): the source words of every block drawn with a kerning span, for pdf_tags.py --kern
+export const KERN = new Set();
 // S4 (Apply 3, the fix turn): the space a typed number takes after it for a reader of the tags, drawn in a box of no width
 const NUMSP = '<span class="rp-z"> </span>';
 // one text block placed by its first baseline: x and w in pt, bl the baseline in pt; k names the block for the line check
@@ -219,7 +230,12 @@ function T(st, x, bl, w, html, o = {}) {
   const tag = o.tag || 'p';
   const at_ = (o.k ? ` data-k="${esc(o.k)}"` : '') + (o.attrs ? ' ' + o.attrs : '');
   const hy = o.k && CTX.hyph.has(o.k) ? soft_hyphens(html) : html;
-  const body = STYLES[st] && STYLES[st].face === 'it' ? apos(hy) : hy;
+  const body0 = STYLES[st] && STYLES[st].face === 'it' ? apos(hy) : hy;
+  // B26 (Spec 17b): the r alone in its span, last, on the markup being drawn, after the apostrophe's span (R15, item 2)
+  // (a date set as a figure, .rp-tab, takes neither the word space nor a span: DR-425's precedent, Spec 17b)
+  const body = takes_pair(STYLES[st]) && !/\brp-tab\b/.test(o.cls || '') ? pair_r(body0, STYLES[st].track) : body0;
+  // R15, item 5: a block a reader of the tags meets that holds a kerning span, by its own source words, for the reading PDF
+  if (body !== hy && !/aria-hidden="true"/.test(o.attrs || '')) KERN.add(plain_words(hy));
   if (o.k && CTX.blocks) CTX.blocks[o.k] = bl;
   // a block's part names a slot a rail entry may anchor to (data-part="source" is the slot source_line, and so on)
   const part = (o.attrs || '').match(/data-part="([^"]+)"/);
@@ -1420,6 +1436,7 @@ ${style_css()}
 .rp-cardbox{position:absolute;display:block;box-sizing:border-box;border:0.75pt solid var(--oa-color-border-strong-on-newsprint)}
 .rp-band{position:absolute;display:block;background:var(--oa-color-action-ask-fill-on-newsprint)}
 .rp-tab{font-variant-numeric:tabular-nums}
+.rp-t.rp-tab{word-spacing:0}
 .rp-list{list-style:none;padding:0}
 .rp-list li{position:relative;padding-left:12pt}
 .rp-list li::before{content:"";position:absolute;left:0;top:7.5pt;width:4pt;height:0.75pt;background:currentColor}
@@ -1509,6 +1526,7 @@ export async function render(spec) {
   if (spec.id === 'A44' || OWN) whole_runs();
   const { report, pages } = order(spec);
   STANDS.length = 0;
+  KERN.clear();
   const html = [], all = [];
   for (const P of pages) {
     const ctx = { faults: [], report };
@@ -1604,8 +1622,26 @@ function page_facts() {
   });
   const bg = (el) => { for (let e = el; e; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor; if (c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') return c; } return 'rgb(255, 255, 255)'; };
   const w = document.createTreeWalker(page, NodeFilter.SHOW_TEXT);
+  // FE8-14 (Apply 3), B26 (Apply 3b; R15): a kerning span (the pair after r, a display apostrophe's) cuts its word's text into pieces for the
+  // drawing, never for a reader. kjoin() joins a piece to the run before it when only kerning spans stand between the two
+  // text nodes, with a space only where the pieces' own text holds one, and takes the piece's boxes into the run's (the
+  // space that ends a line after a span among them), so every run and its boxes read as they did before the span
+  const isK = (e) => !!e && e.nodeType === 1 && ((e.tagName === 'SPAN' && e.attributes.length === 1 && /^letter-spacing:(?:0|-?[\d.]+em)$/.test(e.getAttribute('style') || '')) || e.matches('.rp-apos, .sd-apos'));
+  let kln = null;   // the text node the last run ends on
+  const kjoin = (n, t) => {
+    const last = out.words[out.words.length - 1];
+    let kb = n.previousSibling; if (!kb && isK(n.parentNode)) kb = n.parentNode.previousSibling; while (kb && isK(kb)) kb = kb.lastChild;
+    if (!(last && kb && kb === kln && (isK(n.parentNode) || isK(n.previousSibling)))) return false;
+    const kr = document.createRange(); kr.selectNodeContents(n);
+    const rects = [...kr.getClientRects()].filter((x) => x.width > 0.5 && x.height > 0.5).map((x) => [x.left - o.left, x.top - o.top, x.width, x.height]);
+    if (t) last.text = (last.text + (/\s$/.test(kb.data) || /^\s/.test(n.data) ? ' ' : '') + t);
+    if (rects.length) { const lr = last.rects[last.rects.length - 1], f = rects[0]; if (Math.abs(lr[1] - f[1]) < 0.5) { const x0 = Math.min(lr[0], f[0]), x1 = Math.max(lr[0] + lr[2], f[0] + f[2]); lr[0] = x0; lr[2] = x1 - x0; rects.shift(); } last.rects.push(...rects); }
+    kln = n;
+    return true;
+  };
   for (let n = w.nextNode(); n; n = w.nextNode()) {
     const t = n.textContent.replace(/\s+/g, ' ').trim();
+    if (kjoin(n, t)) continue;
     if (!t) continue;
     const el = n.parentElement;
     if (el.closest('title, desc, defs, style, script')) continue;
@@ -1622,17 +1658,7 @@ function page_facts() {
     if (el.closest('.rp-hang') && rects.length) { const hang = 0.39 * size; rects[0] = [rects[0][0] + hang, rects[0][1], rects[0][2] - hang, rects[0][3]]; }
     const blk = el.closest('[data-bl], .rp-chart, .rp-ph, .rp-chartstand, .rp-tbl, .rp-srctbl, .rp-map, .rp-l6, svg');
     if (blk && !blk.__rpid) blk.__rpid = ++out.nblk;
-    // FE8-14 (Apply 3): a display apostrophe's kerning span cuts its word's text in three for the page, never for a reader.
-    // The mark and the letters after it join the run before them, so a run, its boxes and the checks that read them stay
-    // whole words ("a chart's record can show." is one run, as it was before the span)
     const last = out.words[out.words.length - 1];
-    if (last && last.blk === (blk ? blk.__rpid : 0) && (el.classList.contains('rp-apos') || (n.previousSibling && n.previousSibling.nodeType === 1 && n.previousSibling.classList.contains('rp-apos') && /\S$/.test(n.previousSibling.textContent) && /^\S/.test(n.textContent)))) {
-      last.text += t;
-      const lr = last.rects[last.rects.length - 1], f = rects[0];
-      if (Math.abs(lr[1] - f[1]) < 0.5) { lr[2] = f[0] + f[2] - lr[0]; rects.shift(); }
-      last.rects.push(...rects);
-      continue;
-    }
     // L9 (Apply 3): the first label's colon is glued to its box in a span of its own; it joins the meaning after it, so the
     // run is ": we invented ..." as it was before the glue
     if (last && last.blk === (blk ? blk.__rpid : 0) && last.text === ':' && /\brp-meaning\b/.test(last.cls) && el.classList.contains('rp-meaning')) {
@@ -1640,8 +1666,10 @@ function page_facts() {
       const lr = last.rects[last.rects.length - 1], f = rects[0];
       if (Math.abs(lr[1] - f[1]) < 0.5) { lr[2] = f[0] + f[2] - lr[0]; rects.shift(); }
       last.rects.push(...rects);
+      kln = n;
       continue;
     }
+    kln = n;
     out.words.push({ blk: blk ? blk.__rpid : 0, over: !!el.closest('[data-over-marks]'), foot: !!el.closest('[data-artifact="pagination"]'), text: t, size: Math.round(size * 100) / 100, weight: cs.fontWeight, color: svg ? cs.fill : cs.color, bg: bg(el), svg: !!svg, cls: String(el.getAttribute('class') || ''), rects });
   }
   page.querySelectorAll('svg').forEach((s) => {
@@ -1744,7 +1772,8 @@ function words_block(base) {
     // A2-EA-6 (Apply 3): an act's numeral stands off its name by a margin on the page; as text it takes a space ("01 The question")
     c.querySelectorAll('.rp-actnum, .rp-callnum').forEach((s) => s.after(' '));
     // FE8-14 (Apply 3): the kerning span round a display apostrophe is the drawing's alone; the words as text go without it
-    c.querySelectorAll('.rp-apos').forEach((s) => s.replaceWith(s.textContent));
+    // B26 (Apply 3b; R15, item 3): B26's spans go the same way, before normalize()
+    [...c.querySelectorAll('span')].filter((e) => e.matches('.rp-apos') || (e.attributes.length === 1 && /^letter-spacing:(?:0|-?[\d.]+em)$/.test(e.getAttribute('style') || ''))).forEach((s) => s.replaceWith(s.textContent));
     c.normalize();
     return c.innerHTML.replace(/­|&shy;/g, '').replace(/<(?!\/?span\b)[^>]+>/g, '').replace(/\s+/g, ' ').replace(/&nbsp;/g, ' ').trim();
   };
@@ -2097,7 +2126,7 @@ print(json.dumps({'newsprint': round(c['newsprint'] * 100, 1), 'charcoal': round
     // Engineer P's last step (print-parts.mjs reading_pdf: pdf_tags.py --write --ua): content outside the tags becomes an
     // artifact (the running foot and folio, which the page hides with aria-hidden, as pagination in the 74 pt band under the foot's hairline at 726, Engineer P's contract),
     // the XMP says PDF/UA-1, links get their words; then veraPDF's PDF/UA-1 checks
-    const rp = reading_pdf(dest, { title, w: W_PX, h: H_PX, date: spec.export_date, actual: own.length ? own : null, outline: outline.length ? outline : null, foot_zone: 74 });
+    const rp = reading_pdf(dest, { title, w: W_PX, h: H_PX, date: spec.export_date, actual: own.length ? own : null, outline: outline.length ? outline : null, foot_zone: 74, kern: [...KERN] });
     if (!rp.ok) faults.push(...rp.faults.map((x) => 'reading PDF, pdf_tags.py: ' + x));
     const tags = rp.report;
     const vr = verapdf(dest);
@@ -2226,7 +2255,9 @@ print(json.dumps({'newsprint': round(c['newsprint'] * 100, 1), 'charcoal': round
       const o = document.querySelector('.rp-spreadrow').getBoundingClientRect();
       let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
       const SKIP = new Set(['rp-grp', 'rp-l6', 'rp-spreadrow', 'rp']);
-      const take = (e) => { if (!e.closest('svg') && String(e.getAttribute('class') || '').split(/\s+/).some((c) => SKIP.has(c))) return; const b = e.getBoundingClientRect(); if (b.width && b.height) { x0 = Math.min(x0, b.left - o.left); y0 = Math.min(y0, b.top - o.top); x1 = Math.max(x1, b.right - o.left); y1 = Math.max(y1, b.bottom - o.top); } };
+      // B26 (Apply 3b): a span of B26 is a piece of its block's line, never a box of its own (an inline box stands taller
+      // than its line where the leading is tight, so it would move the crop's edge)
+      const take = (e) => { if ((e.tagName === 'SPAN' && e.attributes.length === 1 && /^letter-spacing:(?:0|-?[\d.]+em)$/.test(e.getAttribute('style') || ''))) return; if (!e.closest('svg') && String(e.getAttribute('class') || '').split(/\s+/).some((c) => SKIP.has(c))) return; const b = e.getBoundingClientRect(); if (b.width && b.height) { x0 = Math.min(x0, b.left - o.left); y0 = Math.min(y0, b.top - o.top); x1 = Math.max(x1, b.right - o.left); y1 = Math.max(y1, b.bottom - o.top); } };
       document.querySelectorAll('.rp > *').forEach((e) => { take(e); e.querySelectorAll('*').forEach((c) => { if (!c.closest('svg') || c.tagName.toLowerCase() === 'svg') take(c); }); });
       let found = true;
       if (until) { const u = document.querySelector(until); if (u) y1 = u.getBoundingClientRect().bottom - o.top; else found = false; }
@@ -2247,12 +2278,29 @@ print(json.dumps({'newsprint': round(c['newsprint'] * 100, 1), 'charcoal': round
     const runs = await p.evaluate(([cx0, cy0, cx1, cy1]) => {
       const o = document.querySelector('.rp-spreadrow').getBoundingClientRect(), out = [], texts = new Map();
       const tw = document.createTreeWalker(document.querySelector('.rp-spreadrow'), NodeFilter.SHOW_TEXT);
+      // B26 (Apply 3b; R15): a piece a kerning span cuts from its word joins the run before it (the pair after r; a display
+      // apostrophe's pieces stay as FE8-14 left them here, joined by the whole-run rule), so an alt takes whole words
+      const isK = (e) => !!e && e.nodeType === 1 && (e.tagName === 'SPAN' && e.attributes.length === 1 && /^letter-spacing:(?:0|-?[\d.]+em)$/.test(e.getAttribute('style') || ''));
+      let kln = null;   // the text node the last run ends on
+      const kjoin = (n, t) => {
+        const last = out[out.length - 1];
+        let kb = n.previousSibling; if (!kb && isK(n.parentNode)) kb = n.parentNode.previousSibling; while (kb && isK(kb)) kb = kb.lastChild;
+        if (!(last && kb && kb === kln && (isK(n.parentNode) || isK(n.previousSibling)))) return false;
+        const kr = document.createRange(); kr.selectNodeContents(n);
+        const rects = [...kr.getClientRects()].filter((x) => x.width > 0.5 && x.height > 0.5).map((q) => [q.left - o.left, q.top - o.top, q.width, q.height].map((v) => Math.round(v * 100) / 100));
+        if (t) last.text = (last.text + (/\s$/.test(kb.data) || /^\s/.test(n.data) ? ' ' : '') + t);
+        if (rects.length) { const lr = last.rects[last.rects.length - 1], f = rects[0]; if (Math.abs(lr[1] - f[1]) < 0.5) { const x0 = Math.min(lr[0], f[0]), x1 = Math.max(lr[0] + lr[2], f[0] + f[2]); lr[0] = x0; lr[2] = x1 - x0; rects.shift(); } last.rects.push(...rects); }
+        kln = n;
+        return true;
+      };
       for (let t = tw.nextNode(); t; t = tw.nextNode()) {
         const text = t.data.replace(/\u00ad/g, '').replace(/\s+/g, ' ').trim();
+        if (kjoin(t, text)) continue;
         if (!text || t.parentElement.closest('.rp-sep, defs, symbol, title, desc')) continue;
         const r = document.createRange(); r.selectNodeContents(t);
         const qs = [...r.getClientRects()].filter((q) => q.width > 0.5 && q.height > 0.5);
         if (!qs.some((q) => q.left - o.left < cx1 && q.right - o.left > cx0 && q.top - o.top < cy1 && q.bottom - o.top > cy0)) continue;
+        kln = t;
         const cs = getComputedStyle(t.parentElement), te = t.parentElement.closest('svg text');
         if (te && !texts.has(te)) texts.set(te, `text-${texts.size}`);
         out.push({ text, size: Math.round(parseFloat(cs.fontSize) * 100) / 100, weight: cs.fontWeight, color: cs.color, part: te ? texts.get(te) : null,

@@ -52,7 +52,7 @@ import fs from 'fs';
 import path from 'path';
 import { createRequire } from 'module';
 import { spawnSync } from 'child_process';
-import { ROOT, esc, mark, platform, safe_boxes, symbolize } from '../lib.mjs';
+import { ROOT, esc, mark, pair_r, platform, safe_boxes, symbolize } from '../lib.mjs';   // B26 (Apply 3b; Spec 17b, R15): pair_r() sets the r alone in each title, section and figure line this renderer draws
 
 export const type = 'video-frame';
 const require = createRequire(import.meta.url);
@@ -193,7 +193,7 @@ function said21(W, key) {
 // Apply 2, B32 (FE7-06): the video's question on a wide chart frame, one line in the title style's face; Q is the view's
 // question {x, top, px, style, lh}, each in exported px, and q turns exported px into the layout page's
 function chart_question(Q, text, q) {
-  return `<p class="vf38-q ${Q.style || 'title'}" data-vf21-part="chart-question" style="left:${q(Q.x)}px;top:${q(Q.top)}px;font-size:${q(Q.px)}px;white-space:nowrap${Q.lh ? `;line-height:${Q.lh}` : ''}">${esc(text)}</p>`;
+  return `<p class="vf38-q ${Q.style || 'title'}" data-vf21-part="chart-question" style="left:${q(Q.x)}px;top:${q(Q.top)}px;font-size:${q(Q.px)}px;white-space:nowrap${Q.lh ? `;line-height:${Q.lh}` : ''}">${pair_r(esc(text), Q.style || 'title')}</p>`;
 }
 
 export async function render(spec) {
@@ -373,8 +373,26 @@ function frame_facts() {
   const bg = (el) => { for (let e = el; e; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor; if (c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') return c; } return 'rgb(255, 255, 255)'; };
   const root = document.querySelector('.vf21');
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  // B26 (Apply 3b; R15): the pair's span (lib.mjs, pair_r) cuts its word's text into pieces for the
+  // drawing, never for a reader. kjoin() joins a piece to the run before it when only kerning spans stand between the two
+  // text nodes, with a space only where the pieces' own text holds one, and takes the piece's boxes into the run's (the
+  // space that ends a line after a span among them), so every run and its boxes read as they did before the span
+  const isK = (e) => !!e && e.nodeType === 1 && (e.tagName === 'SPAN' && e.attributes.length === 1 && /^letter-spacing:(?:0|-?[\d.]+em)$/.test(e.getAttribute('style') || ''));
+  let kln = null;   // the text node the last run ends on
+  const kjoin = (n, t) => {
+    const last = out.words[out.words.length - 1];
+    let kb = n.previousSibling; if (!kb && isK(n.parentNode)) kb = n.parentNode.previousSibling; while (kb && isK(kb)) kb = kb.lastChild;
+    if (!(last && kb && kb === kln && (isK(n.parentNode) || isK(n.previousSibling)))) return false;
+    const kr = document.createRange(); kr.selectNodeContents(n);
+    const rects = [...kr.getClientRects()].filter((x) => x.width > 0.5 && x.height > 0.5).map((x) => [x.left, x.top, x.width, x.height]);
+    if (t) last.text = (last.text + (/\s$/.test(kb.data) || /^\s/.test(n.data) ? ' ' : '') + t);
+    if (rects.length) { const lr = last.rects[last.rects.length - 1], f = rects[0]; if (Math.abs(lr[1] - f[1]) < 0.5) { const x0 = Math.min(lr[0], f[0]), x1 = Math.max(lr[0] + lr[2], f[0] + f[2]); lr[0] = x0; lr[2] = x1 - x0; rects.shift(); } last.rects.push(...rects); }
+    kln = n;
+    return true;
+  };
   for (let n = w.nextNode(); n; n = w.nextNode()) {
     const t = n.textContent.replace(/\s+/g, ' ').trim();
+    if (kjoin(n, t)) continue;
     if (!t) continue;
     const el = n.parentElement;
     if (el.closest('title, desc, defs, style, script')) continue;
@@ -383,6 +401,7 @@ function frame_facts() {
     const r = document.createRange(); r.selectNodeContents(n);
     const rects = [...r.getClientRects()].filter((x) => x.width > 0.5 && x.height > 0.5).map((x) => [x.left, x.top, x.width, x.height]);
     if (!rects.length) continue;
+    kln = n;
     const svg = el.closest('svg');
     let size = parseFloat(cs.fontSize);
     if (svg && svg.viewBox && svg.viewBox.baseVal && svg.viewBox.baseVal.width) size *= svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
@@ -1068,12 +1087,12 @@ async function render_dd4(spec) {
       const Q = v.kind === 'title' ? v.question : v.step, text = v.kind === 'title' ? question : step;
       const pos = v.kind === 'title' ? `bottom:${r2(h - q(Q.foot))}px` : `top:${q(Q.top)}px`;
       anchor = v.kind === 'title' ? { part: 'question', el: 'question', edge: 'bottom', at: Q.foot } : { part: 'step', el: 'end-words', edge: 'top', at: Q.top };
-      if (v.kind === 'title') parts.push(`<p class="vf38-q ${Q.style}" data-vf21-part="question" style="left:${q(Q.x)}px;${pos};width:${q(Q.w)}px;font-size:${Q.size}px${Q.lh ? `;line-height:${Q.lh}` : ''}">${esc(text)}</p>`);
+      if (v.kind === 'title') parts.push(`<p class="vf38-q ${Q.style}" data-vf21-part="question" style="left:${q(Q.x)}px;${pos};width:${q(Q.w)}px;font-size:${Q.size}px${Q.lh ? `;line-height:${Q.lh}` : ''}">${pair_r(esc(text), Q.style)}</p>`);
       else {
         const T = v.tagline, P = v.place;
         if (P && !place) throw new Error(`A38 ${v.key}: the view sets a place line under the step, and the words give no place`);
         parts.push(`<div data-vf21-part="end-words" style="position:absolute;left:${q(Q.x)}px;${pos};width:${q(Q.w)}px">`
-          + `<p class="vf38-q ${Q.style}" data-vf21-part="step" style="position:static;font-size:${Q.size}px">${esc(text)}</p>`
+          + `<p class="vf38-q ${Q.style}" data-vf21-part="step" style="position:static;font-size:${Q.size}px">${pair_r(esc(text), Q.style)}</p>`
           + (P ? `<p class="vf38-pl" data-vf21-part="place" style="margin-top:${q(P.gap)}px;font-size:${q(P.px)}px;line-height:${q(P.lh)}px">${place.map((x) => `<span class="nb">${esc(x)}</span>`).join(' ')}</p>` : '')
           + `<p class="vf38-tag" data-vf21-part="tagline" style="margin-top:${q(T.gap)}px;font-size:${T.size}px"><span class="ln">${esc(tag_lines[0])}</span> <span class="ln">${esc(tag_lines[1])}</span></p></div>`);
       }

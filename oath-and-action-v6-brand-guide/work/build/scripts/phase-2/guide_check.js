@@ -119,6 +119,16 @@
 //                      DR-466: on a high-density screen each shown master carries the line the shell's 2x rule sets,
 //                      --oa-icon-line 4.3 at 24 px and 5.33 at 48 px, Market Power (CL-051) none, and its symbol in
 //                      the sprite reads that property on every stroke, or the rule would set nothing
+//   afterR             B26 (Spec 17b, ruling R15): the space after r. In a line of the title, section or figure style
+//                      (Inter Tight at the style's tracking, read from computed styles) each r that a letter follows
+//                      stands alone in a span whose one style is letter-spacing, the font's own kerning for the pair
+//                      from work/build/app-kit/kern-after-r.json; a letter that kerns with r stands in its span before
+//                      it, at the line's tracking plus that kerning. Each span: one letter, one attribute, display
+//                      inline, no margin, no !important (a reader's own text spacing wins), neutral in a line of
+//                      another style. No character reference is cut. The kit's spans inside its page frames are read
+//                      for their markup and display. On the guide's own lines a heading's name, the copied text and
+//                      a search give the words whole. A plate with data-check-exempt="after-r" and a run that is a
+//                      date take no span
 //   oneDrawing         R11 with R-A and DR-500's option a: a mark that carries more than one drawing shows exactly one.
 //                      The masthead's home link holds three named drawings of the wordmark, the colophon's sign-off two
 //                      of the lockmark, and each live stage of the copyable masthead three; at this run's width and
@@ -1312,6 +1322,169 @@ async function fitSwitch(page, dpr) {
     }
     return out;
   }, { READS_AT_24, PILLAR_IDS, ICON_LINE, OWN_LINE, dpr });
+}
+
+// Apply 3b, stage 3 (B26: DR-466, D5-757; the main session's Spec 17b; the accessibility lead's ruling R15): the space
+// after r. The build's pass (pair_after_r in guide_build.py) finds a line by the page's CSS; this test reads the page as
+// drawn, by computed style, so the two are independent. readers true adds R15's name, copy and find rows on the guide's
+// own lines (a plate is inert and hidden, so only its markup and display are read).
+const KERN_TABLE = path.join(ROOT, 'work/build/app-kit/kern-after-r.json');
+async function afterR(page, readers) {
+  const tab = JSON.parse(fs.readFileSync(KERN_TABLE, 'utf8')).weights['800'];
+  const out = await page.evaluate(({ tab }) => {
+    const out = { spans: 0, capitals: 0, off: 0, kit: 0, lines: 0, exempt: [], left: [], problems: [], readers: [] };
+    const root = getComputedStyle(document.documentElement);
+    const TR = ['title', 'section', 'figure'].map((s) => parseFloat(root.getPropertyValue(`--oa-type-${s}-letter-spacing`))).filter((x) => !Number.isNaN(x));
+    const KR = /^(?:k[rw]\d+|kw?c-[tsf]\d+)$/;
+    const DATE = /^(?:(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day,?\s+)?(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2}(?:,\s+\d{4})?\.?$/;
+    const TOL = 0.02;
+    const letter = (c) => !!c && /^\p{L}$/u.test(c);
+    const where = (el) => { const st = el.closest('[data-specimen]'); const sec = el.closest('section[id]'); return st ? st.getAttribute('data-specimen') : sec ? '#' + sec.id : el.tagName.toLowerCase(); };
+    const info = new Map();
+    const inf = (el) => { let v = info.get(el); if (!v) { const cs = getComputedStyle(el); const f = parseFloat(cs.fontSize); const ls = cs.letterSpacing === 'normal' ? 0 : parseFloat(cs.letterSpacing);
+      v = { fs: f, ls, ratio: f ? ls / f : 0, fam: cs.fontFamily.split(',')[0].replace(/["']/g, '').trim(), disp: cs.display, ml: parseFloat(cs.marginLeft) || 0, mr: parseFloat(cs.marginRight) || 0,
+        pad: (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0) }; info.set(el, v); } return v; };
+    // the style's tracking, in em, where the element sets Inter Tight at one of the three styles' values; else null
+    const inStyle = (el) => { const i = inf(el); if (!/^Inter Tight/i.test(i.fam)) return null; const t = TR.find((x) => Math.abs(i.ratio - x) < 0.0007); return t === undefined ? null : t; };
+    const out_of_reach = (el) => !!el.closest('[data-oa-page-frame], .code-root, code, kbd, samp, pre, svg, script, style, template');
+    const add = (el, why, more) => out.problems.push({ where: where(el), why, ...(more || {}) });
+    // the characters on either side of a span, in its line
+    const before = (sp) => { for (let n = sp.previousSibling; n; n = n.previousSibling) { const t = n.textContent; if (t) return { ch: [...t].pop(), node: n, text: t }; } return { ch: null, node: null, text: '' }; };
+    const after = (sp) => { for (let n = sp.nextSibling; n; n = n.nextSibling) { const t = n.textContent; if (t) return { ch: [...t][0], node: n, text: t }; } return { ch: null, node: null, text: '' }; };
+    // 1. the guide's spans
+    const guide = [...document.querySelectorAll('span[class^="kr"], span[class^="kw"], span[class^="kc-"]')].filter((sp) => !sp.closest('[data-oa-page-frame]'));
+    for (const sp of guide) {
+      const cls = sp.getAttribute('class'); const cap = /c-/.test(cls); const wide = /^kw/.test(cls); const text = sp.textContent; const line = sp.parentElement; const si = inf(sp); const li = inf(line);
+      if (cap) out.capitals++; else out.spans++;
+      if (!KR.test(cls) || sp.attributes.length !== 1) { add(sp, `a span after r carries more than its one class (${[...sp.attributes].map((a) => a.name + '="' + a.value + '"').join(' ')}); it takes no role, aria-*, lang, title, tabindex, id or style (R15)`); continue; }
+      if ([...text].length !== 1 || sp.childElementCount) { add(sp, `a span after r holds "${text}", not one letter (Spec 17b: the r alone, or the letter before it)`); continue; }
+      if (out_of_reach(sp)) { add(sp, 'a span after r stands in code, in SVG text or in a live code stage, which the build leaves as written (DR-203, R15)'); continue; }
+      if (si.disp !== 'inline') add(sp, `a span after r is display: ${si.disp}; inline-block can put a space inside the word's name (R15)`);
+      if (Math.abs(si.ml) > 0.005 || Math.abs(si.mr) > 0.005 || si.pad > 0.005) add(sp, 'a span after r carries a margin or padding; its style holds letter-spacing alone, and a margin stops a balanced block from balancing (Spec 17b)');
+      const b = before(sp), a = after(sp);
+      if (b.node && b.node.nodeType === 3 && a.node && a.node.nodeType === 3 && /&#?[A-Za-z0-9]*$/.test(b.text) && /^[A-Za-z0-9]*;/.test(a.text)) add(sp, `a character reference is cut by a span ("${b.text.slice(-8)}" then "${a.text.slice(0, 8)}") (R15)`);
+      const t = inStyle(line);
+      if (t === null) {
+        // a line of another style: only a 48em span may stand in it, and no rule may name it there
+        if (!wide) { add(sp, `a span after r in a line that is not in the title, section or figure style (${li.fam} at ${li.fs} px, ${(li.ratio).toFixed(4)} em)`); continue; }
+        if (Math.abs(si.ls - li.ls) > TOL) add(sp, `a 48em span is not neutral in a line of another style: its letter-spacing is ${si.ls} px where the line's is ${li.ls} px`);
+        out.off++; continue;
+      }
+      if (cap) {
+        const k = tab.before_r[text];
+        const nx = sp.nextElementSibling;
+        if (k === undefined || !letter(text)) { add(sp, `"${text}" stands in a capital's span and is no letter that kerns with r in the font's table`); continue; }
+        if (!nx || sp.nextSibling !== nx || !/^k[rw]\d+$/.test(nx.getAttribute('class') || '')) add(sp, `"${text}" is wrapped with no wrapped r right after it`);
+        if (Math.abs(si.ls - (t + k) * li.fs) > TOL) add(sp, `the letter before r, "${text}", takes ${si.ls} px where the line's tracking plus the font's kerning is ${((t + k) * li.fs).toFixed(3)} px (Spec 17b)`);
+        if (b.ch && (tab.before_that[text] || {})[b.ch] !== undefined) add(sp, `"${b.ch}" kerns with the wrapped "${text}" after it, and the span cuts that kerning; the word stays as written (Spec 17b)`);
+      } else {
+        if (text !== 'r') { add(sp, `a span after r holds "${text}", not r`); continue; }
+        if (!letter(a.ch)) { add(sp, 'an r is wrapped with no letter after it'); continue; }
+        const k = tab.after_r[a.ch] || 0;
+        if (Math.abs(si.ls - k * li.fs) > TOL) add(sp, `the r before "${a.ch}" takes ${si.ls} px where the font's own kerning for the pair is ${(k * li.fs).toFixed(3)} px (${k} em, kern-after-r.json)`);
+        const prev = sp.previousSibling;
+        if (b.ch && tab.before_r[b.ch] !== undefined && !(prev && prev.nodeType === 1 && /^kw?c-/.test(prev.getAttribute('class') || ''))) add(sp, `"${b.ch}" kerns with the r after it, and the r's span cuts that kerning: the letter is wrapped too, or the r stays as written (Spec 17b)`);
+      }
+    }
+    // 2. the kit's spans inside its page frames: markup and display (the kit's own tests read the rest)
+    for (const sp of document.querySelectorAll('[data-oa-page-frame] span[style^="letter-spacing:"]')) {
+      if (!/^letter-spacing:[^;]+;?$/.test(sp.getAttribute('style') || '')) continue;   // another span that sets more than letter-spacing
+      out.kit++;
+      if (sp.attributes.length !== 1) add(sp, `a kit span after r carries more than its style (${[...sp.attributes].map((a) => a.name).join(', ')}) (R15)`);
+      else if ([...sp.textContent].length !== 1 || sp.childElementCount || !letter(sp.textContent)) add(sp, `a kit span after r holds "${sp.textContent.slice(0, 12)}", not one letter (Spec 17b)`);
+      else if (/!important/.test(sp.getAttribute('style'))) add(sp, 'a kit span after r sets its spacing !important, so a reader\'s own text spacing cannot win (R15)');
+      else if (inf(sp).disp !== 'inline') add(sp, `a kit span after r is display: ${inf(sp).disp} (R15)`);
+    }
+    // 3. no r before a letter left bare in a line of one of the three styles
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: (n) => {
+      const p = n.parentElement; return !p || !/r/.test(n.nodeValue) || out_of_reach(p) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
+    const lines = new Set();
+    for (let n = w.nextNode(); n; n = w.nextNode()) {
+      const p = n.parentElement;
+      if (KR.test(p.getAttribute('class') || '') && p.tagName === 'SPAN') continue;
+      if (inStyle(p) === null) continue;
+      lines.add(p);
+      const s = n.nodeValue; const cs = [...s];
+      const st = p.closest('[data-check-exempt~="after-r"]');
+      const hits = [];
+      for (let i = 0; i < cs.length - 1; i++) {
+        if (cs[i] !== 'r' || !letter(cs[i + 1]) || /[\u0300-\u036f]/.test(cs[i + 2] || '')) continue;
+        const left = i ? cs[i - 1] : before({ previousSibling: n.previousSibling }).ch;
+        // left as written by rule: a mark or a letter that kerns with r stands before it and could not take a span
+        if (left && tab.before_r[left] !== undefined) {
+          const far = i > 1 ? cs[i - 2] : null;
+          if (!letter(left) || !i || (far && (tab.before_that[left] || {})[far] !== undefined)) { out.left.push({ where: where(p), word: (s.slice(0, i).match(/\S*$/) || [''])[0] + (s.slice(i).match(/^\S*/) || [''])[0] }); continue; }
+        }
+        hits.push(cs[i] + cs[i + 1]);
+      }
+      if (!hits.length) continue;
+      if (st) { out.exempt.push({ where: where(p), why: 'data-check-exempt="after-r"', pairs: hits.length }); continue; }
+      if (DATE.test(s.replace(/\u00a0/g, ' ').trim())) { out.exempt.push({ where: where(p), why: 'a date', pairs: hits.length }); continue; }
+      add(p, `${hits.length} r before a letter with no span in a line of the title, section or figure style (${hits.slice(0, 4).join(', ')} in "${s.trim().slice(0, 40)}") (B26, D5-757)`);
+    }
+    out.lines = lines.size;
+    // 4. no !important on a span's spacing: a reader's own text spacing wins (WCAG 1.4.12)
+    const probe = document.createElement('style'); probe.textContent = '* { letter-spacing: 0.12em !important }'; document.head.appendChild(probe);
+    let lost = 0, first = null;
+    for (const sp of guide) { const cs = getComputedStyle(sp); if (Math.abs(parseFloat(cs.letterSpacing) - 0.12 * parseFloat(cs.fontSize)) > 0.01) { lost++; first = first || sp; } }
+    probe.remove();
+    if (lost) add(first, `${lost} span(s) after r keep their own spacing when a reader sets letter-spacing 0.12 em: a rule sets it !important (R15, WCAG 1.4.12)`);
+    // the guide's own lines that hold a span and are open to a reader, for the reader rows
+    const own = [...new Set(guide.filter((sp) => !sp.closest('[data-specimen]')).map((sp) => sp.closest('h1, h2, h3, h4, h5, h6, p, li, dt, dd, div')))].filter(Boolean);
+    window.__afterR = own;
+    for (const el of own) if (el.hasAttribute('aria-label') || el.hasAttribute('aria-labelledby')) add(el, 'a line that holds a span after r takes its name from an aria-label; the name comes from its own text (R15)');
+    out.readers = own.map((el, i) => {
+      const norm = (x) => x.replace(/[\s\u00a0]+/g, ' ').trim();
+      const sel = getSelection(); sel.removeAllRanges(); const rg = document.createRange(); rg.selectNodeContents(el); sel.addRange(rg); const copy = norm(sel.toString()); sel.removeAllRanges();
+      const text = el.textContent; const words = new Set();
+      for (const sp of el.querySelectorAll('span[class^="kr"], span[class^="kw"]')) {
+        const pre = document.createRange(); pre.setStart(el, 0); pre.setEnd(sp, 0); let a = pre.toString().length, z = a + 1;
+        while (a > 0 && /[\p{L}\p{N}’'-]/u.test(text[a - 1])) a--; while (z < text.length && /[\p{L}\p{N}’'-]/u.test(text[z])) z++;
+        words.add(text.slice(a, z));
+      }
+      return { i, tag: el.tagName.toLowerCase(), where: where(el), text: norm(text), copy, words: [...words] };
+    });
+    return out;
+  }, { tab });
+  if (readers && out.readers.length) {
+    // R15's reader rows. The name: Chromium's accessibility tree (textContent cannot see a space a name gains). A label set
+    // in capitals by its style reads in capitals in the name and the copy, so the comparison ignores case.
+    const same = (a, b) => String(a || '').replace(/[\s\u00a0]+/g, ' ').trim().toLowerCase() === String(b || '').replace(/[\s\u00a0]+/g, ' ').trim().toLowerCase();
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Accessibility.enable');
+    const y = await page.evaluate(() => window.scrollY);
+    for (const r of out.readers) {
+      const ro = await cdp.send('Runtime.evaluate', { expression: `window.__afterR[${r.i}]` });
+      const ax = await cdp.send('Accessibility.getPartialAXTree', { objectId: ro.result.objectId, fetchRelatives: false }).catch(() => ({ nodes: [] }));
+      const node = ax.nodes && ax.nodes[0];
+      r.role = node && node.role ? node.role.value : null;
+      if (r.role === 'heading') {
+        r.name = node.name ? node.name.value : '';
+        if (!same(r.name, r.text)) out.problems.push({ where: r.where, why: `a heading that holds a span after r is named "${String(r.name).slice(0, 60)}", not its words "${r.text.slice(0, 60)}" (R15)` });
+      } else {
+        const st = await cdp.send('Accessibility.queryAXTree', { objectId: ro.result.objectId, role: 'StaticText' }).catch(() => ({ nodes: [] }));
+        r.name = (st.nodes || []).map((x) => (x.name ? x.name.value : '')).join('');
+        if (!same(r.name, r.text)) out.problems.push({ where: r.where, why: `the text pieces of a line that holds a span after r join to "${String(r.name).slice(0, 60)}", not its words "${r.text.slice(0, 60)}" (R15)` });
+      }
+      if (!same(r.copy, r.text)) out.problems.push({ where: r.where, why: `the copied text of a line that holds a span after r is "${r.copy.slice(0, 60)}", not its words "${r.text.slice(0, 60)}" (R15)` });
+      r.found = await page.evaluate(({ i, words }) => {
+        const el = window.__afterR[i]; const res = {};
+        for (const wd of words) {
+          const s = getSelection(); s.removeAllRanges(); s.collapse(document.body, 0);
+          let ok = false, n = 0;
+          while (n++ < 4000 && window.find(wd, true, false, false, false, false, false)) { const a = getSelection().anchorNode; if (a && el.contains(a)) { ok = getSelection().toString() === wd; break; } }
+          res[wd] = ok;
+        }
+        getSelection().removeAllRanges(); return res;
+      }, { i: r.i, words: r.words });
+      for (const [wd, ok] of Object.entries(r.found)) if (!ok) out.problems.push({ where: r.where, why: `a search for "${wd}" does not find the word whole in its line (R15)` });
+    }
+    await page.evaluate((y) => { getSelection().removeAllRanges(); window.scrollTo(0, y); }, y);
+    await cdp.detach().catch(() => {});
+    out.read = true;
+  }
+  await page.evaluate(() => { delete window.__afterR; });
+  return out;
 }
 
 // Apply 3b (B30, C1; the accessibility lead's R11, rulings R-A and R-B, DR-500's option a). A live mark that carries more
@@ -2845,6 +3018,9 @@ async function checkPage(browser, file, widths, opts = {}) {
     a.oneDrawing = await oneDrawing(page, 1, false);
     if (a.oneDrawing.problems.length) failsSwitch.push({ key: 'oneDrawing', msg: `${width}: ${a.oneDrawing.problems.length} mark(s) that do not show exactly the one drawing this screen takes (R11, R-A), first: ${JSON.stringify(a.oneDrawing.problems[0])}` });
     // (the same marks under print media are read last in this width's run, just before its page closes)
+    // Apply 3b, stage 3 (B26, Spec 17b, R15): the space after r; the reader rows on the first width
+    a.afterR = await afterR(page, width === widths[0]);
+    if (a.afterR.problems.length) failsSwitch.push({ key: 'afterR', msg: `${width}: ${a.afterR.problems.length} fault(s) in the space after r (B26, Spec 17b, R15), first: ${JSON.stringify(a.afterR.problems[0])}` });
     // round 2 (call 6, PP-M1, PP-M2): each chapter's For builders block offers tokens.css as the one route, says it holds no
     // themes, and holds no surface class or theme of its own, so no reader takes it for tokens.css
     if (width === widths[0]) {
@@ -3694,6 +3870,35 @@ const PLANTS = [
     verify: (r) => r.runs[0].oneDrawing.problems.length === 0 && r.hiDpi[0].oneDrawing.problems.length === 1 },
   { key: 'oneDrawing', fault: 'the masthead and the colophon as the shell draws them, at 360 px on a 1x screen and a 1.5x screen, where the 16 px master serves both (allowed: must not be flagged)', expect: false, widths: [360], hiDpi: [[360, 1.5], [1440, 1.5]], js: () => {},
     verify: (r) => r.runs[0].oneDrawing.shown[0].shown === '16' && r.hiDpi[0].oneDrawing.shown[0].shown === '16' && r.hiDpi[1].oneDrawing.shown[0].shown === 'd' && r.hiDpi[1].oneDrawing.shown[1].shown === 's' },
+  // Apply 3b, stage 3 (B26, Spec 17b, R15): the space after r. The demo's tagline holds two r spans, and its headings more
+  { key: 'afterR', fault: 'a span after r that holds two letters, Spec 17\'s pair', js: () => { const s = document.querySelector('.tagline span[class^="kr"]'); s.textContent = 'ry'; } },
+  { key: 'afterR', fault: 'a span after r with a title attribute', js: () => { document.querySelector('.tagline span[class^="kr"]').setAttribute('title', 'r'); } },
+  { key: 'afterR', fault: 'a span after r hidden from a screen reader with aria-hidden', js: () => { document.querySelector('.ch-title span[class^="kr"]').setAttribute('aria-hidden', 'true'); } },
+  { key: 'afterR', fault: 'a span after r set inline-block by a rule', js: () => { const st = document.createElement('style'); st.textContent = 'span[class^="kr"]{display:inline-block}'; document.head.appendChild(st); } },
+  { key: 'afterR', fault: 'a span after r with a right margin, Spec 17\'s form, which stops a balanced block from balancing', js: () => { const st = document.createElement('style'); st.textContent = 'span[class^="kr"]{margin-right:-.03em}'; document.head.appendChild(st); } },
+  { key: 'afterR', fault: 'a rule that sets a span\'s spacing !important, so a reader\'s own text spacing loses', js: () => { const st = document.createElement('style'); const c = document.querySelector('.tagline span[class^="kr"]').className; const v = getComputedStyle(document.querySelector('.tagline span[class^="kr"]')).letterSpacing; st.textContent = `.${c}{letter-spacing:${v} !important}`; document.head.appendChild(st); } },
+  { key: 'afterR', fault: 'the tagline with its spans taken out, so two r stand bare before a letter in a title line', js: () => { const t = document.querySelector('.tagline'); t.textContent = t.textContent; } },
+  { key: 'afterR', fault: 'an r wrapped in an H3 line, which is outside the three styles', js: () => { document.querySelector('.rule .why').insertAdjacentHTML('beforeend', '<p style="margin:0;font:var(--oa-type-h3);letter-spacing:var(--oa-type-h3-letter-spacing)">The bus <span class="kr0">r</span>ider</p>'); } },
+  { key: 'afterR', fault: 'a span whose class gives the r another pair\'s kerning', js: () => { const s = [...document.querySelectorAll('.tagline span[class^="kr"]')].find((x) => x.nextSibling && x.nextSibling.textContent[0] === 'y'); s.className = 'kr0'; } },
+  { key: 'afterR', fault: 'a character reference cut by a span', js: () => { document.querySelector('.tagline').innerHTML = 'A cha&amp;<span class="kr0">r</span>squo;s people.'; } },
+  { key: 'afterR', fault: 'a T left unwrapped before a wrapped r, so the span cuts its kerning', js: () => { const c = document.querySelector('.tagline span[class^="kr"]').className.replace(/\d+$/, ''); const st = document.createElement('style'); st.textContent = `.${c}99{letter-spacing:-0.0205em}`; document.head.appendChild(st); document.querySelector('.tagline').innerHTML = `T<span class="${c}99">r</span>acker`; } },
+  { key: 'afterR', fault: 'a line that holds a span and takes its name from an aria-label', js: () => { const h = document.querySelector('.ch-title span[class^="kr"]').closest('h2'); h.setAttribute('aria-label', h.textContent); } },
+  { key: 'afterR', fault: 'a title line with bare pairs in a plate that carries no exemption', js: () => {
+    document.querySelector('.rule .why').insertAdjacentHTML('beforeend', '<div data-specimen="s-demo-kr"><p style="margin:0;font-family:var(--oa-type-title-font-family);font-weight:800;font-size:32px;letter-spacing:-0.03em">Tighten tracking</p></div>'); } },
+  { key: 'afterR', expect: false, fault: 'the same line in a plate marked data-check-exempt="after-r", Rule 06.4\'s failure plate (allowed: must not be flagged)', js: () => {
+    document.querySelector('.rule .why').insertAdjacentHTML('beforeend', '<div data-specimen="s-demo-kr" data-check-exempt="after-r"><p style="margin:0;font-family:var(--oa-type-title-font-family);font-weight:800;font-size:32px;letter-spacing:-0.03em">Tighten tracking</p></div>'); },
+    verify: (r) => r.runs[0].afterR.exempt.some((x) => x.where === 's-demo-kr' && x.pairs === 1) },
+  { key: 'afterR', expect: false, fault: 'a date set in the title style with no span (allowed: must not be flagged)', js: () => { document.querySelector('.tagline').textContent = 'Thursday, November 5'; },
+    verify: (r) => r.runs[0].afterR.exempt.some((x) => x.why === 'a date') },
+  { key: 'afterR', expect: false, fault: 'an r after an apostrophe left as written, since a mark takes no span (allowed: must not be flagged)', js: () => { const c = [...document.querySelectorAll('span[class^="kr"]')].find((x) => x.nextSibling && x.nextSibling.textContent[0] === 'e').outerHTML; document.querySelector('.tagline').innerHTML = 'we\u2019re he' + c + 'e'; },
+    verify: (r) => r.runs[0].afterR.left.some((x) => x.word === 'we\u2019re') },
+  { key: 'afterR', expect: false, fault: 'a 48em span with no rule naming it, in an H3 line: the hinge headline on a phone (allowed: must not be flagged)', js: () => { document.querySelector('.rule .why').insertAdjacentHTML('beforeend', '<p style="margin:0;font:var(--oa-type-h3);letter-spacing:var(--oa-type-h3-letter-spacing)">The bus <span class="kw0">r</span>ider</p>'); },
+    verify: (r) => r.runs[0].afterR.off === 1 },
+  { key: 'afterR', fault: 'a 48em span that a rule outside its query still names, in an H3 line', js: () => { const st = document.createElement('style'); st.textContent = '.kw0{letter-spacing:0}'; document.head.appendChild(st); document.querySelector('.rule .why').insertAdjacentHTML('beforeend', '<p style="margin:0;font:var(--oa-type-h3);letter-spacing:var(--oa-type-h3-letter-spacing)">The bus <span class="kw0">r</span>ider</p>'); } },
+  { key: 'afterR', fault: 'a kit span after r, inside a page frame, that holds two letters', js: frameKernPlant('<span style="letter-spacing:0">rs</span>') },
+  { key: 'afterR', fault: 'a kit span after r, inside a page frame, with a class beside its style', js: frameKernPlant('<span style="letter-spacing:0" class="k">r</span>s') },
+  { key: 'afterR', expect: false, fault: 'a kit span after r as the kit writes it, inside a page frame (allowed: must not be flagged)', js: frameKernPlant('<span style="letter-spacing:0">r</span>s'),
+    verify: (r) => r.runs[0].afterR.kit === 1 },
   { key: 'iconSizes', fault: 'CL-075 Housing at 24 px, off the list of 41 (DR-136, DR-207, B-3)', js: () => {
     document.querySelector('.rule .why').insertAdjacentHTML('beforeend', '<p><svg viewBox="0 0 128 128" width="24" height="24" aria-hidden="true" focusable="false" data-icon="CL-075" data-icon-family="topic"><use href="#oa-sym-cl-075"/></svg> Housing</p>'); } },
   { key: 'iconSizes', fault: 'CL-075 Housing at 48 px (allowed: must not be flagged)', expect: false, js: () => {
@@ -3978,6 +4183,15 @@ function frameTrackerPlant(alt) {
     + `<div style="background:var(--oa-color-surface);color:var(--oa-color-text-primary)"><p style="font-size:17px;margin:0">A bill.</p>${tracker}</div></div></foreignObject></svg></div></div></div>`;
   return new Function(`document.querySelector('.rule .why').insertAdjacentHTML('beforeend', ${JSON.stringify(html)});`);
 }
+// Apply 3b, stage 3 (B26): a page frame (A94) whose page sets one line in the title style, with the kit's span after r as given
+function frameKernPlant(span) {
+  const html = '<div class="plate-stage oa-surface-newsprint" data-specimen="s-demo-kern" role="group" aria-label="A page frame with a headline, a fixture, specimen">'
+    + '<div class="oa-app-row" data-oa-app="A94"><div class="oa-app-frame" style="flex:1024 1 0;max-width:1024px" data-oa-page-frame="A94 1024-light" data-oa-app-type="web-page" data-w="1024" data-h="300">'
+    + '<svg class="oa-app-scale" viewBox="0 0 1024 300" role="img" aria-label="A fixture page whose headline reads Open hours." style="display:block;width:100%;height:auto">'
+    + '<foreignObject x="0" y="0" width="1024" height="300"><div xmlns="http://www.w3.org/1999/xhtml" class="oa-app-art" inert aria-hidden="true" data-oa-picture style="width:1024px;height:300px">'
+    + `<div style="background:var(--oa-color-surface);color:var(--oa-color-text-primary)"><p style="margin:0;font:800 56px/1 var(--oa-type-title-font-family);letter-spacing:-0.03em">Open hou${span}.</p></div></div></foreignObject></svg></div></div></div>`;
+  return new Function(`document.querySelector('.rule .why').insertAdjacentHTML('beforeend', ${JSON.stringify(html)});`);
+}
 // chat 14b (PR-S2, DQ-6): a live tracker of one done and two never-happened marks; said() reads an aside between commas
 function asidePlant(both) {
   const words = both ? 'Step 1, the bill filed, done. Steps 2 and 3, the hearing and the committee vote, never happened.' : 'Step 1, the bill filed, done. Step 2, the hearing, never happened.';
@@ -4079,6 +4293,9 @@ async function selfTest() {
     + `${report.hiDpi.map((h) => `${h.width} at ${h.dpr}x ${h.pairs} switches (${h.pairs48} at 48 px), master shown in ${h.masterShown}, lines ${Object.entries(h.lines || {}).map(([k, n]) => `${k} in ${n}`).join(', ') || 'none read'}`).join('; ')}`);
   console.log(`  oneDrawing: ${report.runs.map((r) => `${r.width} at 1x ${r.oneDrawing.shown.map((x) => x.shown).join(' | ')}${r.oneDrawingPrint ? ' (print: ' + r.oneDrawingPrint.shown.map((x) => x.shown).join(' | ') + ')' : ''}`).join('; ')}; `
     + `${report.hiDpi.map((h) => `${h.width} at ${h.dpr}x ${h.oneDrawing.shown.map((x) => x.shown).join(' | ')}`).join('; ')}`);
+  console.log(`  afterR: ${report.runs.map((r) => `${r.width} px ${r.afterR.spans} r spans and ${r.afterR.capitals} before r in ${r.afterR.lines} text runs of the three styles`
+    + `${r.afterR.off ? ', ' + r.afterR.off + ' neutral at this width' : ''}, ${r.afterR.kit} kit spans in frames, ${r.afterR.exempt.length} exempt run(s), ${r.afterR.left.length} word(s) left for a kerning`
+    + `${r.afterR.read ? ', ' + r.afterR.readers.length + ' own lines read for name, copy and find' : ''}`).join('; ')}`);
   if (report.keys) console.log(`  keyPath: ${report.keys.withKeys} of ${report.keys.sets} code sets and ${report.keys.specimens || 0} specimen stages with keys files, ${report.keys.paths} paths, ${report.keys.walks} walks and ${report.keys.steps} steps at ${report.keys.widths.join(' and ')} px`
     + (report.keys.missing.length ? `; no keys file: ${report.keys.missing.join(', ')}` : ''));
   if (report.motion) console.log(`  motion: ${report.motion.players} moving specimen(s), ${report.motion.reduced.filter((x) => x.finalAtOnce).length} showing the final frame at once under reduced motion; ${report.motion.failurePlates} on failure plates left alone`);

@@ -20,7 +20,7 @@
 import fs from 'fs';
 import path from 'path';
 import { spawnSync } from 'child_process';
-import { ROOT, esc, type_css } from '../lib.mjs';
+import { ROOT, esc, pair_r, type_css } from '../lib.mjs';   // B26 (Apply 3b; Spec 17b, R15): pair_r() sets the r alone in each title, section and figure line this renderer draws
 import { GEN23, ROW_MIN, build_views, chart_still, chip, composed, page_words, pick } from './kit-frame.mjs';
 // the pages key their overlay for ROW_MIN, the 262 px a page draws alone in its row at a 360 px window (the four-width check)
 import { sign_off, hinge_b, kicker, sized, word_overlaps, phrases_faults, block_words, name_mark } from './social.mjs';
@@ -135,7 +135,7 @@ async function pages_of(spec) {
     // CE1 (chat 14b): the headline as the editor writes it, B only where a line holds {B} (none today); PR-S6: the lines
     // part by a no-break space and a <br> (a plain space before a forced break collapses, and the bookmark read
     // "Household incomeby fifth, 2025."), so the PDF's bookmark and its H1 read the words with their spaces
-    + `<h1 class="so-hl" style="margin-top:40px;font-size:110px;white-space:nowrap">${head.map((l) => (/\{B\}/.test(l) ? esc(l).replace(/ /g, '&nbsp;').replace('{B}', hinge_b(110, 'a43-b')) : esc(l))).join('&nbsp;<br>')}</h1>`
+    + `<h1 class="so-hl" style="margin-top:40px;font-size:110px;white-space:nowrap">${pair_r(head.map((l) => (/\{B\}/.test(l) ? esc(l).replace(/ /g, '&nbsp;').replace('{B}', hinge_b(110, 'a43-b')) : esc(l))).join('&nbsp;<br>'), 'title')}</h1>`
     + `<p class="dc-ev" style="margin-top:64px"><b>${esc(s.evidence_label)}</b> · ${esc(s.grade_line)}</p>`
     + `<p class="dc-body" style="margin-top:${px(8)}px">${esc(s.title)}</p>` + rec(32));
   // page 2: a one-line heading, S18 drawn by the chart kit at 338 layout px, nothing redrawn, a figure with S18's alt; the record line

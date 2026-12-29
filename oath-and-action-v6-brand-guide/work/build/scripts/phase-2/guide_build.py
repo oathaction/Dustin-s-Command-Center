@@ -1066,7 +1066,9 @@ OPENER_FROM = "01"
 OPENER_MAX_PX = 328
 OPENER_MAX_BYTES = 16 * 1024
 # Round 1: "literal" lets a labeled failure plate draw a color no token holds, such as a rejected or a typed value
-EXEMPT_KINDS = ("contrast", "size", "red", "locked", "scale", "literal")
+# Apply 3b, stage 3 (B26): "after-r" marks a failure plate whose subject is letters that touch (Rule 06.4's, an H3 at an
+# early draft's tracking), so the guide check's afterR test asks it for no span
+EXEMPT_KINDS = ("contrast", "size", "red", "locked", "scale", "literal", "after-r")
 # DR-255 (board 2, November 13, 2026) records DR-64's one exception. DR-64 keeps red and blue off every election graphic;
 # the one exception is sketch 14.124's misleading half, which draws a plain news red and blue that are none of the
 # guide's inks, at sketch size, under its do-not-publish bar, so the form the entry warns against shows as it misleads.
@@ -1256,6 +1258,8 @@ def plate(kind, spec_id, caption, specs, ctx, where, label=None, rule_id=None, f
         R.warn(where, f"{spec_id}: check_exempt {unknown} not known; the shell reads {', '.join(EXEMPT_KINDS)}")
     if kind != "failure" and set(exempt) & {"contrast", "red", "locked", "literal"}:
         R.warn(where, f"{spec_id}: check_exempt {exempt}: contrast, red, locked and literal exemptions are for failure cases only")
+    if kind != "failure" and "after-r" in exempt:
+        R.warn(where, f"{spec_id}: check_exempt \"after-r\" is for a failure case whose subject is letters that touch (B26)")
     if "size" in exempt and kind != "failure" and not re.search(r"true size|minimum size|actual size", str(caption or ""), re.I):
         R.warn(where, f"{spec_id}: exempt from the 13 px floor, so its caption must say it shows a mark or a minimum size at true size")
     if "scale" in exempt:
@@ -3760,6 +3764,532 @@ def keep_ids_whole(page, wrap=True, mark=""):
     return "".join(out), n_ids
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# Apply 3b, stage 3 (B26: DR-466, D5-757; the main session's Spec 17b, "the r alone"; the accessibility lead's ruling
+# R15): the space after r. In every line the page sets in the title, section or figure style, each r that a letter
+# follows stands alone in one span, cou<span class="kr4">r</span>y, whose one style is letter-spacing: the font's own
+# kerning for that pair (0 before most letters), with none of the style's tracking. So the gap after the r is the
+# font's own, and the letter after it keeps the style's tracking and its own kerning. A span is its own shaping run, so
+# the font's kerning is lost at its edges: the gap after the r gets it back from the span's value, and where a
+# letter that kerns with r stands before it (T, Y, W, F), that letter is wrapped too, with the style's tracking plus
+# its kerning, so it stands as it does today. Where a mark that kerns with r stands before it (a closing quote), or a
+# character that kerns with that letter stands before it, the r is left as written and counted, so no gap moves. The kerning comes from one table the kit writes from the font
+# file (work/build/app-kit/kern-after-r.json, tools/kern_after_r.py), which the kit's renderers read too.
+#
+# One pass over the assembled page, last of the passes that add markup, so nothing that reads a specimen's words (the
+# picture's alt check, the Tab stops, the IDs held whole) meets a span inside a word. It finds a line by the page's own
+# CSS: a rule or a style attribute whose letter-spacing is the title, section or figure token, or the token's value in
+# em beside the style's family token. A rule is read in the shell's style, in a chapter's plate_css and in a specimen's
+# own style, each in its scope. It reads text between tags only, never an attribute, and never:
+#   - the application kit's page frames ([data-oa-page-frame]), which the kit draws and wraps itself;
+#   - a live code stage (.code-root, DR-203), which holds the code a builder copies, element for element;
+#   - script, style, textarea, title, and code, kbd, samp and pre;
+#   - SVG text (counted in the record, R15 item 4);
+#   - a character reference (&rsquo; and &larr; would be cut), or an r with a tag or a soft hyphen before its letter;
+#   - a run that is a date and nothing else (DR-425's precedent; Spec 17b).
+# The build writes the spans' rules at the end of the shell's style block, one for each class the page uses. A line
+# whose style holds only from 48em (the hinge headlines of chapters 01 and 02 set H3 on a phone) takes the kw classes,
+# whose rules stand inside @media (min-width:48em): under 48em no rule names the span, so it inherits its line's
+# tracking and is drawn with the line as if it were not there. Any other line whose tracking changes with the width,
+# and any selector the pass cannot read that would decide a line, is a warning, so a strict build stops on it.
+# ---------------------------------------------------------------------------------------------------------------
+KR_TABLE = ROOT / "work/build/app-kit/kern-after-r.json"
+KR_WEIGHT = "800"                               # the title, section and figure styles all set Inter Tight 800
+KR_STYLE_KEY = {"title": "t", "section": "s", "figure": "f"}
+KR_WIDE_AT = "@media(min-width:48em)"          # the one condition a line's style may hold under
+KR_WIDE_CSS = "@media (min-width:48em)"
+_KR_DATE = re.compile(r"(?:(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day,?\s+)?(?:January|February|March|April|May|June|July|August|September|October|"
+                      r"November|December)\s+\d{1,2}(?:,\s+\d{4})?\.?")
+
+
+class KernTable:
+    """The font's kerning round r, from the kit's table: after[x] for r then x, before[x] for x then r, and
+    before_that[x], the characters that kern before x. Each distinct value has a number, which names its class."""
+
+    def __init__(self, path=None):
+        path = path or KR_TABLE
+        d = json.loads(Path(path).read_text())
+        w = d["weights"][KR_WEIGHT]
+        self.after, self.before, self.before_that = w["after_r"], w["before_r"], w.get("before_that", {})
+        self.font = d.get("font", {})
+        self.after_no = {v: i + 1 for i, v in enumerate(sorted({v for v in self.after.values() if v}))}
+        self.before_no = {v: i + 1 for i, v in enumerate(sorted({v for v in self.before.values() if v}))}
+        self.after_no[0] = 0
+
+    def stale(self):
+        """Why the table no longer describes the font file it names, or None."""
+        f = ROOT / str(self.font.get("file", ""))
+        if not f.is_file():
+            return f"the font file it names is missing ({self.font.get('file')})"
+        if hashlib.sha256(f.read_bytes()).hexdigest() != self.font.get("sha256"):
+            return "the font file has changed since the table was written; run work/build/app-kit/tools/kern_after_r.py --write"
+        return None
+
+    def r_class(self, nxt, wide):
+        return ("kw" if wide else "kr") + str(self.after_no[self.after.get(nxt, 0)])
+
+    def cap_class(self, ch, style, wide):
+        return ("kwc-" if wide else "kc-") + KR_STYLE_KEY[style] + str(self.before_no[self.before[ch]])
+
+    def css(self, used):
+        """The rule for each class in used, the plain ones first, then the 48em ones inside their query."""
+        em = lambda v: (f"{v:.4f}".rstrip("0").rstrip(".") + "em") if v else "0"
+        val = {}
+        for v, n in self.after_no.items():
+            val["kr" + str(n)] = val["kw" + str(n)] = em(v)
+        for v, n in self.before_no.items():
+            for st, k in KR_STYLE_KEY.items():
+                val[f"kc-{k}{n}"] = val[f"kwc-{k}{n}"] = f"calc(var(--oa-type-{st}-letter-spacing) + {em(v)})"
+        plain = "".join(f".{c}{{letter-spacing:{val[c]}}}\n" for c in sorted(used) if not c.startswith("kw"))
+        wide = "".join(f".{c}{{letter-spacing:{val[c]}}}" for c in sorted(used) if c.startswith("kw"))
+        if not (plain or wide):
+            return ""
+        return ("\n/* B26 (Rule 06.4, After r): each r before a letter takes the font's own kerning and none of the style's tracking */\n"
+                + plain + (f"{KR_WIDE_CSS}{{{wide}}}\n" if wide else ""))
+
+
+_KR_REF = re.compile(r"&(?:#\d+|#[xX][0-9A-Fa-f]+|[A-Za-z][A-Za-z0-9]*);")
+_KR_PAIR = re.compile(r"r(?=[^\W\d_](?![\u0300-\u036f]))")   # an r that a letter follows
+_KR_DECL = re.compile(r"(?:^|[;{\s])letter-spacing\s*:\s*([^;}]+)", re.I)
+_KR_VAR = re.compile(r"^var\(\s*--oa-type-(title|section|figure)-letter-spacing\s*\)$")
+_KR_VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
+_KR_SKIP = {"code", "kbd", "samp", "pre", "template", "option", "select"}   # text the pass leaves as written
+_KR_ENDS_P = {"address", "article", "aside", "blockquote", "details", "div", "dl", "fieldset", "figcaption", "figure", "footer",
+              "form", "h1", "h2", "h3", "h4", "h5", "h6", "header", "hr", "main", "nav", "ol", "p", "pre", "section", "table", "ul"}
+_KR_INLINE = {"a", "abbr", "b", "bdi", "cite", "em", "i", "mark", "q", "s", "small", "span", "strong", "sub", "sup", "u", "wbr"}
+_KR_COMPOUND = re.compile(r"::?[A-Za-z-]+(?:\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))?|\[[^\]]*\]|[.#]-?[A-Za-z_][\w-]*|\*|[A-Za-z][\w-]*")
+
+
+_KR_FAMILY = re.compile(r"--oa-type-(title|section|figure)(?:-font-family)?\s*\)|--oa-font-family-display\s*\)")
+
+
+def kr_track(value, em, block=""):
+    """The style a letter-spacing value names (title, section or figure), or None: the style's own token, or the
+    token's value written out in em in a block that also sets the display family by a token (a plate drawn at a fixed
+    size). A written-out value beside another style's font, such as Rule 06.4's failure plate, an H3 at an early draft's
+    tracking, names no style. Returns (style, !important, written out and not counted)."""
+    v = value.strip()
+    imp = v.endswith("!important")
+    if imp:
+        v = v[:-10].strip()
+    m = _KR_VAR.match(v)
+    if m:
+        return m.group(1), imp, False
+    m = re.fullmatch(r"(-?(?:\d+\.?\d*|\.\d+))em", v)
+    if m:
+        hits = [n for n in ("title", "section", "figure") if abs(float(m.group(1)) - em[n]) < 1e-9]
+        if hits:
+            fam = _KR_FAMILY.search(block)
+            if fam and "--oa-type-h" not in block:
+                return (fam.group(1) if fam.group(1) in hits else hits[0]), imp, False
+            return None, imp, True
+    return None, imp, False
+
+
+def kr_selector(sel):
+    """One complex selector as a list of (combinator, compound); a compound is a dict. None when it can never match text
+    the markup holds (a pseudo-element)."""
+    out, comb, i, s = [], " ", 0, sel.strip()
+    while i < len(s):
+        m = re.match(r"\s*([>+~])\s*|\s+", s[i:])
+        if m and m.end():
+            comb = m.group(1) or " "
+            i += m.end()
+            continue
+        c = {"tag": None, "cls": set(), "id": None, "attr": [], "scope": False, "fuzzy": False, "spec": [0, 0, 0]}
+        j = i
+        while j < len(s):
+            t = _KR_COMPOUND.match(s, j)
+            if not t:
+                break
+            tok = t.group(0)
+            if tok.startswith("::") or tok in (":before", ":after", ":first-line", ":first-letter"):
+                return None
+            if tok.startswith("."):
+                c["cls"].add(tok[1:]); c["spec"][1] += 1
+            elif tok.startswith("#"):
+                c["id"] = tok[1:]; c["spec"][0] += 1
+            elif tok.startswith("["):
+                a = re.fullmatch(r"\[\s*([\w:-]+)\s*(?:([~|^$*]?=)\s*[\"']?([^\"'\]]*)[\"']?\s*)?\]", tok)
+                c["attr"].append(a.groups() if a else None)
+                c["fuzzy"] = c["fuzzy"] or not a or a.group(2) not in (None, "=", "~=")
+                c["spec"][1] += 1
+            elif tok == ":scope":
+                c["scope"] = True; c["spec"][1] += 1
+            elif tok.startswith(":"):
+                c["fuzzy"] = True
+                c["spec"][1] += 0 if tok.startswith(":where(") else 1
+            elif tok != "*":
+                c["tag"] = tok.lower(); c["spec"][2] += 1
+            j = t.end()
+        if j == i:
+            return [(" ", {"tag": None, "cls": set(), "id": None, "attr": [], "scope": False, "fuzzy": True, "spec": [0, 0, 0], "bad": True})]
+        if comb in "+~":
+            c["fuzzy"] = True       # a sibling is not on the stack: taken as a match, and named if it decides a line
+            comb = " "
+        out.append((comb, c))
+        comb, i = " ", j
+    return out
+
+
+_KR_SEQ = [0]
+
+
+def kr_rules(css, rank, em):
+    """Every style rule that sets letter-spacing, at any depth: dicts with the parsed selectors, the style the value
+    names, the conditions round it (@media, @container, @supports) and its place in the cascade."""
+    text = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    out, stack, i, start = [], [], 0, 0
+    while i < len(text):
+        ch = text[i]
+        if ch in "\"'":
+            j = text.find(ch, i + 1)
+            i = (j if j > 0 else len(text)) + 1
+            continue
+        if ch == "{":
+            prelude = text[start:i].strip().split(";")[-1].strip()
+            stack.append(prelude)
+            start = i + 1
+            if not prelude.startswith("@") and not any(x.startswith(("@keyframes", "@font-face", "@property", "@page")) for x in stack[:-1]):
+                end = text.find("}", i)
+                body = text[i + 1:end if end > 0 else len(text)]
+                d = _KR_DECL.findall(body) if "{" not in body else []
+                if d:
+                    _KR_SEQ[0] += 1
+                    n = _KR_SEQ[0]
+                    track, imp, lit = kr_track(d[-1], em, body)
+                    cond = tuple(re.sub(r"\s+", "", x) for x in stack[:-1] if x.startswith("@") and not x.startswith(("@scope", "@layer")))
+                    for sel in split_selectors(prelude):
+                        parsed = kr_selector(sel)
+                        if parsed:
+                            spec = [sum(c["spec"][k] for _, c in parsed) for k in range(3)]
+                            out.append({"sel": sel, "parts": parsed, "track": track, "imp": imp, "cond": cond,
+                                        "key": (imp, spec[0], spec[1], spec[2], rank, n), "value": d[-1].strip(), "lit": lit,
+                                        "fuzzy": any(c["fuzzy"] for _, c in parsed)})
+        elif ch == "}":
+            if stack:
+                stack.pop()
+            start = i + 1
+        elif ch == ";":
+            start = i + 1
+        i += 1
+    return out
+
+
+def _kr_compound_hit(c, el):
+    if c["scope"]:
+        return el.get("root", False)
+    if c["tag"] and c["tag"] != el["name"]:
+        return False
+    if c["id"] and c["id"] != el["id"]:
+        return False
+    if c["cls"] and not c["cls"] <= el["cls"]:
+        return False
+    for a in c["attr"]:
+        if a and a[1] in (None, "=", "~="):
+            v = el["attrs"].get(a[0])
+            if v is None or (a[1] == "=" and v != a[2]) or (a[1] == "~=" and a[2] not in v.split()):
+                return False
+    return True
+
+
+def kr_match(rule, stack, floor):
+    """Does the rule's selector match the element on top of the stack? floor is the index of the scope's root (a scoped
+    selector's compounds match inside it; :scope matches the root), or 0 for the shell's rules."""
+    parts = rule["parts"]
+    if not _kr_compound_hit(parts[-1][1], stack[-1]) or (floor and len(stack) - 1 == floor and not parts[-1][1]["scope"]):
+        return False
+
+    def up(pi, si):
+        # parts[pi] must match an ancestor at or above stack index si, by the combinator that follows it
+        if pi < 0:
+            return True
+        comb = parts[pi + 1][0]
+        c = parts[pi][1]
+        lo = floor if c["scope"] else floor + (1 if floor else 0)
+        if comb == ">":
+            return si >= lo and _kr_compound_hit(c, stack[si]) and up(pi - 1, si - 1)
+        while si >= lo:
+            if _kr_compound_hit(c, stack[si]) and up(pi - 1, si - 1):
+                return True
+            si -= 1
+        return False
+
+    return up(len(parts) - 2, len(stack) - 2)
+
+
+def kr_wrap(text, style, wide, tab, before=None, wrap=True):
+    """One run of text between two tags, in a line of the given style: each r that a letter follows alone in one span,
+    and the character before it too where it kerns with r. A character reference is stepped over whole. before is the
+    character that stands before the run in the same line, if any. Returns the new text, the count of r spans, the
+    count of capitals wrapped, the words left as written for a kerning the spans would lose, the classes used, and the
+    run's last character."""
+    out, n, caps, left_out, used = [], 0, 0, [], set()
+    letter = lambda c: bool(c) and re.fullmatch(r"[^\W\d_]", c) is not None
+    span = lambda cls, ch: (f'<span class="{cls}">{ch}</span>' if wrap else ch)
+    prev = before                       # the character before the piece being read; None where nothing or a block starts it
+    pieces, pos = [], 0
+    for m in _KR_REF.finditer(text):
+        pieces.append((text[pos:m.start()], None))
+        pieces.append((m.group(0), html.unescape(m.group(0))))
+        pos = m.end()
+    pieces.append((text[pos:], None))
+    for t, ref in pieces:
+        if ref is not None:             # a reference passes whole; its character still stands before what follows
+            out.append(t)
+            prev = ref[-1:] or prev
+            continue
+        i, L = 0, len(t)
+        buf = []
+        while i < L:
+            ch = t[i]
+            if ch == "r" and i + 1 < L and letter(t[i + 1]) and not (i + 2 < L and "\u0300" <= t[i + 2] <= "\u036f"):
+                left = t[i - 1] if i else prev
+                word = lambda: re.search(r"[^\s\u00a0]*$", t[:i]).group(0) + re.match(r"[^\s\u00a0]*", t[i:]).group(0)
+                if left in tab.before:
+                    # the character before the r kerns with it: it is wrapped too, unless it is no letter (a span holds a
+                    # letter, ruling R15), is out of reach (in another element or a reference) or has a character that
+                    # kerns with it before it. Then the r stays as written, so no gap differs from today's.
+                    far = (t[i - 2] if i > 1 else prev) if i else None
+                    if not letter(left) or not i or not buf or buf[-1] != left or far in tab.before_that.get(left, {}):
+                        left_out.append(word())
+                        buf.append(ch)
+                        i += 1
+                        continue
+                    c = tab.cap_class(left, style, wide)
+                    buf[-1] = span(c, left)
+                    used.add(c)
+                    caps += 1
+                c = tab.r_class(t[i + 1], wide)
+                buf.append(span(c, "r"))
+                used.add(c)
+                n += 1
+            else:
+                buf.append(ch)
+            i += 1
+        out.append("".join(buf))
+        if t:
+            prev = t[-1]
+    return "".join(out), n, caps, left_out, used, prev
+
+
+def pair_after_r(page, shell_css, em, wrap=True, tab=None):
+    """The page with each r before a letter spanned in every title, section and figure line (see the note above), and
+    the record: spans by style, by section of the page and by specimen, what was left out and why, the classes used
+    with their rules, and what the pass was unsure of."""
+    tab = tab or KernTable()
+    rec = {"spans": 0, "capitals": 0, "by_style": {}, "by_section": {}, "by_specimen": {}, "by_class": {}, "wide_only": 0, "runs": 0,
+           "left_out": {"tag_between": 0, "soft_hyphen": 0, "reference_between": 0, "svg_text": 0, "svg_text_in": [], "code": 0, "kit_frames": 0,
+                        "dates": 0, "dates_in": [], "kerned_before": []},
+           "written_out": [], "faults": [], "css": "", "bytes": 0}
+    used = set()
+    prev_char = None   # the last character of the line so far, while only inline tags have come since
+    def index(rules):
+        ix = {}
+        for r in rules:
+            c = r["parts"][-1][1]
+            ix.setdefault(sorted(c["cls"])[0] if c["cls"] else ("<" + c["tag"] if c["tag"] else ""), []).append(r)
+        return ix
+
+    shell_ix = index(kr_rules(shell_css, 0, em))
+    # the scoped style blocks: a specimen's own (@scope ([data-specimen="id"])) and a chapter's plate_css (@scope (#id [data-specimen]))
+    by_spec, by_chapter, loose = {}, {}, []
+    for m in re.finditer(r"<style\b([^>]*)>(.*?)</style>", page, re.S | re.I):
+        attrs, css = m.group(1), m.group(2)
+        if "letter-spacing" not in css or re.search(r'\sid="oa-(?:tokens|guide-shell|fonts|photos)"|\sdata-oa-app-kit', attrs):
+            continue
+        s1 = re.match(r'\s*@scope\s*\(\s*\[data-specimen="([^"]+)"\]\s*\)\s*\{', css)
+        s2 = re.match(r"\s*@scope\s*\(\s*#([\w-]+)\s+\[data-specimen\]\s*\)\s*\{", css)
+        if s1:
+            by_spec.setdefault(s1.group(1), []).extend(kr_rules(css, 2, em))
+        elif s2:
+            by_chapter.setdefault(s2.group(1), []).extend(kr_rules(css, 1, em))
+        else:
+            loose.append((m.start(), kr_rules(css, 0.5, em)))
+    for at, rules in loose:
+        for r in rules:
+            if r["track"]:
+                rec["faults"].append(f"a style block with no scope sets a title, section or figure tracking ({r['sel']}); the pass reads the "
+                                     "shell's style, a chapter's plate_css and a specimen's own style")
+    spec_ix = {k: index(v) for k, v in by_spec.items()}
+    chap_ix = {k: index(v) for k, v in by_chapter.items()}
+
+    out, pos = [], 0
+    stack = [{"name": "#root", "cls": set(), "id": None, "attrs": {}, "state": (None, False), "skip": None}]
+    sec, spec, spec_floor, chap = "head and shell", None, 0, None
+    pend_r = False    # the last tracked run ended with r, and only inline tags have come since
+
+    def state_of(el_stack, inline_ls):
+        """(style, wide only) for the element on top: the cascade's winner among the rules that set letter-spacing, read
+        once with every condition off and once with every condition on."""
+        el = el_stack[-1]
+        parent = el_stack[-2]["state"]
+        if inline_ls is not None:
+            t, _, lit = kr_track(inline_ls, em, el["attrs"].get("style", ""))
+            if lit:
+                rec["written_out"].append(f"{spec or sec}: style attribute, {inline_ls.strip()}")
+            return (t, False)
+        keys = el["cls"] | {"", "<" + el["name"]}
+        cands = [r for k in keys for r in shell_ix.get(k, ()) if kr_match(r, el_stack, 0)]
+        if spec is not None:
+            for ix in (chap_ix.get(chap), spec_ix.get(spec)):
+                if ix:
+                    cands += [r for k in keys for r in ix.get(k, ()) if kr_match(r, el_stack, spec_floor)]
+        if not cands:
+            return parent
+        base = max((r for r in cands if not r["cond"]), key=lambda r: r["key"], default=None)
+        full = max(cands, key=lambda r: r["key"])
+        for r in (base, full):
+            if r and r["lit"]:
+                rec["written_out"].append(f"{spec or sec}: {r['sel']}, {r['value']}")
+        b = (base["track"], False) if base else parent
+        f = (full["track"], False)
+        unsure = False
+        for r in {id(x): x for x in (base, full) if x}.values():
+            if r["fuzzy"] and (r["track"] or parent[0]):
+                rec["faults"].append(f"{spec or sec}: the selector {r['sel']} decides a line and the pass cannot read all of it")
+                unsure = True
+        if unsure:
+            return (None, False)   # the line stays as written, and the warning stops a strict build
+        if b[0] == f[0]:
+            return b if base else (f if not full["cond"] else b)
+        if f[0] and not b[0] and full["cond"] == (KR_WIDE_AT,):
+            return (f[0], True)
+        rec["faults"].append(f"{spec or sec}: {full['sel']} changes a line's tracking under {' '.join(full['cond'])}; the pass knows one such form, "
+                             f"a title, section or figure style from 48em over another style ({KR_WIDE_AT})")
+        return (None, False)
+
+    while True:
+        m = _TAG.search(page, pos)
+        text = page[pos:m.start()] if m else page[pos:]
+        if text:
+            top = stack[-1]
+            style, wide = top["state"]
+            skip = top["skip"]
+            if style and text.strip():
+                if skip == "svg":
+                    k = len(_KR_PAIR.findall(_KR_REF.sub(" ", text)))
+                    if k:
+                        rec["left_out"]["svg_text"] += k
+                        if spec not in rec["left_out"]["svg_text_in"]:
+                            rec["left_out"]["svg_text_in"].append(spec)
+                elif skip == "code":
+                    rec["left_out"]["code"] += len(_KR_PAIR.findall(_KR_REF.sub(" ", text)))
+                elif skip == "kit":
+                    pass
+                elif skip is None:
+                    if pend_r and re.match(r"[^\W\d_]", text):
+                        rec["left_out"]["tag_between"] += 1
+                    rec["left_out"]["soft_hyphen"] += len(re.findall(r"r(?:\u00ad|&shy;|&#173;|&#[xX][aA][dD];)[^\W\d_]", text))
+                    # an r with a letter written as a character reference after it (r&eacute;): left as written
+                    rec["left_out"]["reference_between"] += sum(1 for x in re.findall(r"r(&(?:#\d+|#[xX][0-9A-Fa-f]+|[A-Za-z][A-Za-z0-9]*);)", text)
+                                                                if re.fullmatch(r"[^\W\d_]", html.unescape(x)))
+                    if _KR_DATE.fullmatch(html.unescape(text).replace("\u00a0", " ").strip()):
+                        # a date set as a figure takes no span (DR-425's precedent; Spec 17b)
+                        k = len(_KR_PAIR.findall(_KR_REF.sub(" ", text)))
+                        rec["left_out"]["dates"] += k
+                        if k and spec not in rec["left_out"]["dates_in"]:
+                            rec["left_out"]["dates_in"].append(spec)
+                        prev_char, k = text[-1], 0
+                    else:
+                        text, k, caps, lost, cls_used, prev_char = kr_wrap(text, style, wide, tab, before=prev_char, wrap=wrap)
+                        used |= cls_used
+                        rec["capitals"] += caps
+                        rec["left_out"]["kerned_before"] += [f"{spec or sec}: {w}" for w in lost]
+                        for c in cls_used:
+                            rec["by_class"][c] = rec["by_class"].get(c, 0) + text.count(f'<span class="{c}">')
+                    if k:
+                        rec["spans"] += k
+                        rec["wide_only"] += k if wide else 0
+                        rec["by_style"][style] = rec["by_style"].get(style, 0) + k
+                        rec["by_section"][sec] = rec["by_section"].get(sec, 0) + k
+                        if spec:
+                            rec["by_specimen"][spec] = rec["by_specimen"].get(spec, 0) + k
+                    rec["runs"] += 1
+                    pend_r = page[pos:m.start() if m else len(page)].endswith("r")
+            elif text.strip():
+                pend_r = False
+                prev_char = None
+            out.append(text)
+        if not m:
+            break
+        tok = m.group(0)
+        out.append(tok)
+        pos = m.end()
+        if tok.startswith("<!--"):
+            continue
+        close, name, rest = m.group(1), m.group(2).lower(), m.group(3)
+        if name not in _KR_INLINE or name == "wbr":
+            prev_char = None
+        if name not in _KR_INLINE:
+            pend_r = False
+        if close:
+            for i in range(len(stack) - 1, 0, -1):
+                if stack[i]["name"] == name:
+                    if spec is not None and i <= spec_floor:
+                        spec, spec_floor = None, 0
+                    del stack[i:]
+                    break
+            continue
+        if name in _KR_ENDS_P and stack[-1]["name"] == "p":
+            stack.pop()
+        elif name in ("li", "dt", "dd", "tr", "td", "th") and stack[-1]["name"] in ({"dt", "dd"} if name in ("dt", "dd") else {"td", "th"} if name in ("td", "th") else {name}):
+            stack.pop()
+        attrs = {k.lower(): html.unescape(v1 if v1 is not None else v2 if v2 is not None else v3 or "")
+                 for k, v1, v2, v3 in re.findall(r"""([^\s"'=<>/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?""", rest)}
+        el = {"name": name, "cls": set(attrs.get("class", "").split()), "id": attrs.get("id"), "attrs": attrs, "skip": stack[-1]["skip"]}
+        if name == "section" and attrs.get("id") and re.match(r"(chapter|part|contents|appendix|cover|start)\b", attrs.get("class", "")):
+            kind = attrs["class"].split()[0]
+            sec = ("chapter " + attrs.get("data-chapter", attrs["id"])) if kind == "chapter" else ("appendix" if kind == "appendix" else "front matter and part openers")
+            chap = attrs["id"] if kind == "chapter" else None
+        elif name == "footer" and "colophon" in el["cls"]:
+            sec, chap = "head and shell", None
+        void = name in _KR_VOID or tok.endswith("/>")
+        if "data-specimen" in attrs and not void:
+            spec, spec_floor, el["root"] = attrs["data-specimen"], len(stack), True
+        if FRAME_ATTR_KR in attrs:
+            el["skip"] = "kit"
+            rec["left_out"]["kit_frames"] += 1
+        elif el["skip"] != "kit":
+            if "code-root" in el["cls"] or name in _KR_SKIP:
+                el["skip"] = "code"
+            elif name == "svg":
+                el["skip"] = "svg"
+            elif name == "foreignobject" and el["skip"] == "svg":
+                el["skip"] = None
+        stack.append(el)
+        if el["skip"] == "kit":
+            el["state"] = (None, False)
+        else:
+            ls = _KR_DECL.findall(attrs.get("style", ""))
+            own = ls[-1] if ls else (attrs.get("letter-spacing") if el["skip"] == "svg" and "letter-spacing" in attrs else None)
+            el["state"] = state_of(stack, own)
+        if void:
+            stack.pop()
+        elif name in _RAW:
+            end = re.compile(rf"</{name}\s*>", re.I).search(page, pos)
+            stop = end.start() if end else len(page)
+            out.append(page[pos:stop])
+            pos = stop
+    new = "".join(out)
+    # the rules for the classes the page uses, at the end of the shell's style block
+    rec["css"] = tab.css(used) if wrap else ""
+    if rec["css"]:
+        at = new.find("</style>", new.find('<style id="oa-guide-shell">'))
+        if new.find('<style id="oa-guide-shell">') < 0 or at < 0:
+            rec["faults"].append("the page has no shell style block to take the spans' rules")
+        else:
+            new = new[:at] + rec["css"] + new[at:]
+    rec["classes"] = sorted(used)
+    rec["bytes"] = len(new.encode()) - len(page.encode())
+    rec["faults"] = sorted(set(rec["faults"]))
+    rec["written_out"] = sorted(set(rec["written_out"]))
+    return new, rec
+
+
+FRAME_ATTR_KR = "data-oa-page-frame"   # app_plates.FRAME_ATTR: the kit's page frames, drawn and wrapped by the kit
+
+
 def place_photos(page):
     """Chat 10 (P4-5, contract C1): one rule per photograph the page names, in <style id="oa-photos"> in the head, which draws
     it through every <img data-oa-photo> that names it (CSS content replacement, no script). Each photograph's data must sit
@@ -4309,6 +4839,25 @@ def build(args):
         bi = page.find(">", page.find("<body")) + 1
         page = page[:bi] + app_sprite + page[bi:]
     page, n_whole = keep_ids_whole(page)   # D2-975
+    # Apply 3b, stage 3 (B26): the pair after r in every title, section and figure line, last of the passes that add markup
+    kr_em = {k: float(v) for k, v in re.findall(r"--oa-type-(title|section|figure)-letter-spacing:\s*(-?[\d.]+)em", tok_css)}
+    kr_record = None
+    if len(kr_em) == 3 and not getattr(args, "no_kr", False):
+        try:
+            kr_tab = KernTable()
+        except Exception as ex:
+            kr_tab = None
+            R.warn("space after r", f"the kerning table work/build/app-kit/kern-after-r.json could not be read ({type(ex).__name__}: {ex}); "
+                                    "the page is built without the spans")
+        if kr_tab:
+            why = kr_tab.stale()
+            if why:
+                R.warn("space after r", f"kern-after-r.json: {why}")
+            page, kr_record = pair_after_r(page, css, kr_em, tab=kr_tab)
+            for f in kr_record["faults"]:
+                R.warn("space after r", f)
+            for w in kr_record["left_out"]["kerned_before"]:
+                R.note(f"space after r: left as written, since a span would lose a kerning before it: {w}")
     if tokens.final:
         unread = [n for n in unread if n not in sprites.parity(tokens)]
         if unread:
@@ -4389,6 +4938,8 @@ def build(args):
         "skip_links": {"over": SKIP_SPEC_OVER, "skip_this_specimen": list(SKIP_SPEC), "skip_to_failure": [{"specimen": a, "to": b} for _, a, b in SKIP_TO]},
         # chat 10 (P4-5): each photograph the page carries once, its uses and the plates that show it
         "photographs": photo_rec,
+        # Apply 3b, stage 3 (B26): the pair after r, spans by style, by section and by specimen, and what the pass left out
+        "pair_after_r": kr_record,
     }
     rep_path = out_path.with_name(out_path.stem + "-Build-Report.json")
     rep_path.write_text(json.dumps(report, indent=1, ensure_ascii=False))
@@ -4648,7 +5199,8 @@ def _self_test():
           "html": ['<section class="chapter" id="lockmark"', '<span id="grid" class="alias"']}),
         ("both file names: the new one wins and the old one is a warning", {"08-lockmark.json": new08, "08-signal-grid.json": old08}, {},
          {"warn": ["the chapter's old file name" if legacy_on else "expected the file name 08-lockmark.json"],
-          "html": ['<span class="t">The lockmark</span></h2>']}),
+          # Apply 3b (B26): a chapter title is a section line, so its r before a letter stands in its span
+          "html": ['<span class="t">The lockma<span class="kr0">r</span>k</span></h2>']}),
         ("cross-references: ranges, links, specimens, alt text and the condensed drawing",
          {"01-purpose.json": xref01, "08-lockmark.json": gap08}, {"specimens": specs, "manifest": manifest},
          {"warn": ["cites Rule 08.2, which chapter 08", "cites Rule 08.7, which chapter 08", "cites Rule 08.5, which chapter 08",
@@ -5413,6 +5965,56 @@ def _self_test():
                      re.search(r'<span class="tok-v"><span class="tok-sw" style="background:var\(--oa-color-text-primary-on-newsprint\)" aria-hidden="true"></span>#[0-9A-F]{6}</span></li>', pg) is not None),
                     ("a value with no swatch keeps its own span", lambda pg: '</code><span class="tok-val">1.5rem</span></li>' in pg)]}),
     ]
+    # Apply 3b, stage 3 (B26, Spec 17b, ruling R15): the space after r. One plate with every case the pass must take or leave, and
+    # one with the two faults that stop a strict build.
+    krt = KernTable()
+    krs = lambda nxt, wide=False: f'<span class="{krt.r_class(nxt, wide)}">r</span>'
+    kr_css = (".kh{font-family:var(--oa-type-title-font-family);letter-spacing:var(--oa-type-title-letter-spacing)}"
+              ".kl{letter-spacing:var(--oa-type-label-letter-spacing)}"
+              ".kq{font-family:var(--oa-type-section-font-family);letter-spacing:-0.025em}"
+              ".k3{font:var(--oa-type-h3);letter-spacing:-0.03em}"
+              ".hh{letter-spacing:var(--oa-type-h3-letter-spacing)}@media (min-width:48em){.hh{letter-spacing:var(--oa-type-section-letter-spacing)}}")
+    kr_specs = {"s-10-kr.html": f"<style>{kr_css}</style>"
+                                '<p class="kh" title="hours" data-x="rent">Tracker hours <span class="kl">Part</span> chart&larr;s ove<b>r</b>time '
+                                'we&#8217;re ATrium inter\u00adnal <code>error</code> carry</p><p class="kq">Reports</p><p class="k3">hours</p>'
+                                '<p class="hh">The bus rider</p><p class="kh">Thursday, November 5</p><div class="code-root"><p class="kh">hours</p></div>'
+                                '<svg width="10" height="10" aria-hidden="true"><text class="kh">hours</text></svg>',
+                "s-10-kr2.html": "<style>.kx{letter-spacing:var(--oa-type-section-letter-spacing)}@media (max-width:30em){.kx{letter-spacing:0}}"
+                                 ".ky:nth-child(2){letter-spacing:var(--oa-type-title-letter-spacing)}</style><p class=\"kx\">hours</p><p class=\"ky\">hours</p>"}
+    kr10, kr10m = plates("10", "symbols", "Topic and atlas symbols", ["s-10-kr", "s-10-kr2"])
+    kr_shell = lambda pg: pg[pg.find('<style id="oa-guide-shell">'):pg.find("</style>", pg.find('<style id="oa-guide-shell">'))]
+    kr_plate = lambda pg: pg[pg.find('data-specimen="s-10-kr"'):pg.find('data-specimen="s-10-kr2"')]
+    KR_SPAN = r'k(?:r|w|c-[tsf]|wc-[tsf])\d+'
+    scenarios += [
+        ("Apply 3b (B26): the space after r, what the pass takes and what it leaves (Spec 17b, ruling R15)",
+         {"10-symbols.json": kr10}, {"specimens": kr_specs, "manifest": kr10m},
+         {"warn": ["[space after r] s-10-kr2: .kx changes a line's tracking under @media(max-width:30em)",
+                   "[space after r] s-10-kr2: the selector .ky:nth-child(2) decides a line and the pass cannot read all of it"],
+          "absent": ["kern-after-r.json"],
+          "note": ["space after r: left as written, since a span would lose a kerning before it: s-10-kr: re",
+                   "space after r: left as written, since a span would lose a kerning before it: s-10-kr: ATrium"],
+          "tests": [("the r alone, the capital before it with the style's tracking and its kerning, and no attribute read", lambda pg:
+                     f'<p class="kh" title="hours" data-x="rent"><span class="{krt.cap_class("T", "title", False)}">T</span>{krs("a")}acker hou{krs("s")}s ' in pg),
+                    ("a child with its own tracking stays, a reference is not cut, a tag between r and its letter stays", lambda pg:
+                     f'<span class="kl">Part</span> cha{krs("t")}t&larr;s ove<b>r</b>time ' in pg),
+                    ("a reference before r and a kerning before the capital: both words stay; a soft hyphen after r stays; code stays; a doubled r is two spans", lambda pg:
+                     f'we&#8217;re ATrium inter\u00adnal <code>error</code> ca{krs("r")}{krs("y")}y</p>' in pg),
+                    ("a value written out beside the style's family is in; beside the H3 font it is out", lambda pg:
+                     f'<p class="kq">Repo{krs("t")}ts</p><p class="k3">hours</p>' in pg),
+                    ("a style that holds from 48em takes the kw class, whose rule stands inside the query alone", lambda pg:
+                     f'<p class="hh">The bus {krs("i", True)}ider</p>' in pg and "@media (min-width:48em){.kw0{letter-spacing:0}}" in kr_shell(pg)
+                     and kr_shell(pg).count(".kw0{") == 1),
+                    ("a date, a code stage and SVG text take no span", lambda pg:
+                     '<p class="kh">Thursday, November 5</p><div class="code-root"><p class="kh">hours</p></div>' in pg and '<text class="kh">hours</text>' in pg),
+                    ("a line whose tracking changes another way, or that a selector the pass cannot read decides, stays as written", lambda pg:
+                     '<p class="kx">hours</p><p class="ky">hours</p>' in pg),
+                    ("the shell's style holds one rule for each class the page uses, letter-spacing alone, and none for a class it does not use", lambda pg:
+                     set(re.findall(r"\.(" + KR_SPAN + r")\{", kr_shell(pg))) == set(re.findall(r'<span class="(' + KR_SPAN + ')">', pg))
+                     and all(re.fullmatch(r"letter-spacing:[^;{}]+", d) for d in re.findall(r"\.(?:" + KR_SPAN + r")\{([^{}]*)\}", kr_shell(pg)))),
+                    ("every span holds one letter and one attribute, its class; the plate holds seven r spans, one for each r before a letter it may take", lambda pg:
+                     all(re.fullmatch(r'<span class="' + KR_SPAN + '">[^<]</span>', x) for x in re.findall(r'<span class="k(?:r|w|c-|wc-)[^>]*>.*?</span>', pg))
+                     and len(re.findall(r'<span class="k[rw]\d+">r</span>', kr_plate(pg))) == 7)]}),
+    ]
     results, ok_all = [], True
     with tempfile.TemporaryDirectory(prefix="oa-guide-build-") as tmp:
         roots = {k: Path(tmp) / f"families-{k}" for k in ("full", "faulty", "fits")}
@@ -5701,6 +6303,7 @@ def main():
     ap.add_argument("--no-c1", action="store_true", help="chat 13b (DR-331): build without C1's four steps (3a, 3b, 3c, 3d), the proof's "
                                                          "other page (they change no pixel)")
     ap.add_argument("--chart-method", choices=guide_charts.METHODS, help=f"Phase 3: how charts are drawn (default {guide_charts.DEFAULT_METHOD})")
+    ap.add_argument("--no-kr", action="store_true", help="Apply 3b (B26): build without the spans after r, the proof's other page")
     ap.add_argument("--app-plates", help="chat 11: the folder of the application kit's plates (default work/build/app-kit/plates)")
     args = ap.parse_args()
     if args.sprite_root:

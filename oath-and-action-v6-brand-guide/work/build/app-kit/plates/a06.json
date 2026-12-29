@@ -3,7 +3,7 @@
  "type": "web-site",
  "title": "Oath & Action | A country that answers to its people.",
  "css": "web-site.css",
- "written": "2026-12-29T22:50:19.679Z",
+ "written": "2026-12-29T23:23:23.045Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "words": {
   "generator": "work/build/scripts/phase-4/phase4_ch20_build.py",
@@ -670,11 +670,12 @@
   }
  ],
  "inputs": {
-  "work/build/app-kit/lib.mjs": "d6e693d99e845d36c362cff1fa2e987c7524254340c20ff7226bc292966a15dd",
-  "work/build/app-kit/oa-app.mjs": "149a7ef4fd367c0f7190bd96f2b5e1985cde3d8a9cb4fe836b29dc668cc0801f",
+  "work/build/app-kit/kern-after-r.json": "99d9bf497c7ce5429fccf25648af730e36ad7c48b6680ba22e986671fa0b8a7a",
+  "work/build/app-kit/lib.mjs": "9c24b3fc0eeff48eda02f2bf2fb947c0ca6faef107d02ca837ef1bfbb47ff62a",
+  "work/build/app-kit/oa-app.mjs": "f05babd51193d0bfb33b11f428cafde115cd7384bf6b7a2bfcf96c7eaba3e87e",
   "work/build/app-kit/renderers/site-parts.mjs": "671c99188b9528edcd4ed3994598a0db206c0f7e46967ea6fd7818b9f85ad552",
-  "work/build/app-kit/renderers/web-page.mjs": "378636c6678cc6a889d366718e1738998286943a27c60572a031e49f32a5cf6d",
-  "work/build/app-kit/renderers/web-site.mjs": "39733ff36ad979912ba3eb6c8e51103c713e8f19ff2ca4290f38b6eb7a74a7ba",
+  "work/build/app-kit/renderers/web-page.mjs": "60d4031aab6c2e6b7f995396cff299ca8ea0329d0a741a2615444018ac35dd61",
+  "work/build/app-kit/renderers/web-site.mjs": "27986c4aa6a13c9abf9b9ab8bb18e3f9d2f4ea94b63c606a890ec475b2a6e874",
   "work/build/app-kit/specs/a06-web-home.json": "c38d9f5ab9e578f757b533b544a730354678b068685e7e07f94314a207371a49",
   "work/build/assets/fonts/20261111_Font-Manifest.json": "a52c1f63e0beeace22c8e674b624de0184073b45434bbecb942aaedc191788df",
   "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin-Ext.woff2": "27877a44778f7b27708859516c9d9868325a2b185ae3e5bd0f3401861eb5e270",

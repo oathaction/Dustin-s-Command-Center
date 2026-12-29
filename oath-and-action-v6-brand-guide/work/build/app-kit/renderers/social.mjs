@@ -15,7 +15,7 @@
 import fs from 'fs';
 import path from 'path';
 import { spawnSync } from 'child_process';
-import { ROOT, esc, mark, platform, safe_boxes, type_css } from '../lib.mjs';
+import { ROOT, esc, mark, pair_r, platform, safe_boxes, type_css } from '../lib.mjs';   // B26 (Apply 3b; Spec 17b, R15): pair_r() sets the r alone in each title, section and figure line this renderer draws
 import { FIG_MAX, FIG_MIN, WM, WORDMARK, render as post_render, wordmark } from './social-post.mjs';
 import { render as share_render } from './share-image.mjs';
 import { keyline } from './hinge-keyline.mjs';
@@ -48,7 +48,7 @@ export function hinge_b(size, id) {
 }
 // CE1 (chat 14b): a headline's lines as the editor writes them, B only where a line holds {B} (A35's slide 1 and A36's
 // story are plain today)
-const hinge = (lines, size, id) => `<p class="so-hl" style="font-size:${size}px">${lines.map((l) => `<span class="ln">${/\{B\}/.test(l) ? esc(l).replace(/ /g, '&nbsp;').replace('{B}', hinge_b(size, id)) : esc(l)}</span>`).join('')}</p>`;
+const hinge = (lines, size, id) => `<p class="so-hl" style="font-size:${size}px">${pair_r(lines.map((l) => `<span class="ln">${/\{B\}/.test(l) ? esc(l).replace(/ /g, '&nbsp;').replace('{B}', hinge_b(size, id)) : esc(l)}</span>`).join(''), 'title')}</p>`;
 const said_hl = (lines) => lines.join(' ').replace(/\{B\}/g, 'and').replace(/\s+/g, ' ').trim();
 // BB13b-2, CD-M5 and CR-4 (the design director's R-2, chat 14b): a law's number kept on one line ("Public Law 119-12"), its
 // hyphen ASCII (D2-975), so slide 5 and square 4 break before "Public Law"
@@ -287,7 +287,7 @@ function slide(n, S, s62) {
     // place and date, 32 px, its sentence at 48 px on 60, 952 px wide and balanced; the tracker leaves the top and stands as
     // the slide's exhibit across the width, its foot 80 px above the band (each state as signed off, DQ-6)
     // Apply 2 (FE4-12): the head says what happened, and the step's name stands in the line under it
-    top = `<p class="so-hl" style="font-size:110px;text-wrap:balance">${esc(st.head || st.name)}</p>`
+    top = `<p class="so-hl" style="font-size:110px;text-wrap:balance">${pair_r(esc(st.head || st.name), 'title')}</p>`
       + `<p class="so-t b" style="margin-top:16px">${esc(step_line(W, st, STEP_N[st.name] || n))}</p>`
       + `<p class="so-t" style="margin-top:32px;font-size:48px;line-height:60px;width:952px;text-wrap:balance">${law_whole(st.what)}</p>`;
     exhibit = `<div style="position:absolute;left:${M}px;top:${r2(H - band_h - 80 - 32 * ROW_K)}px;width:${1080 - 2 * M}px">${trow}</div>`;
@@ -298,7 +298,7 @@ function slide(n, S, s62) {
       + `<p class="so-t sb" style="margin-top:32px;font-size:48px;line-height:1.25">${esc(W.finding)}</p>`
       + (W.step ? `<div class="so-hinge" style="margin-top:56px" aria-hidden="true">${mark(AMP, { width: r2(93.29 * 56 / 102.69), height: 56 })}</div>`
         + `<p class="so-do" style="margin-top:40px">${esc(W.do_label)}</p>`
-        + `<p class="so-step" style="margin-top:20px">${law_whole(W.step)}</p>` : '');
+        + `<p class="so-step" style="margin-top:20px">${pair_r(law_whole(W.step), 'section')}</p>` : '');
   }
   const place = fmt(S.place, n, 6);
   // the record line alone at the band's lower left; on the last slide the short source line, 824 px wide, beside the sign-off
@@ -389,8 +389,8 @@ async function app_a36() {
       // review asked about 160 px, which sits on no size of the scale); the spaces over the line and over the source close
       // to 40 and 36 px to hold them
       ? `<p class="so-t" style="margin-top:40px">${esc(W.counts)}</p><div style="margin-top:24px;display:grid;grid-template-columns:459px 459px;column-gap:32px">`
-        + figs.map(([f, w]) => `<div><p class="so-fig" style="font-size:155px;white-space:nowrap">${esc(f)}</p><p class="so-t b" style="margin-top:8px;font-size:56px;line-height:67px">${esc(w)}</p></div>`).join('') + `</div>`
-      : figs.map(([f, w], i) => `<p class="so-fig" style="margin-top:${i ? 32 : 64}px">${esc(f)}</p><p class="so-t" style="margin-top:8px">${esc(w)}</p>`).join(''))
+        + figs.map(([f, w]) => `<div><p class="so-fig" style="font-size:155px;white-space:nowrap">${pair_r(esc(f), 'figure')}</p><p class="so-t b" style="margin-top:8px;font-size:56px;line-height:67px">${esc(w)}</p></div>`).join('') + `</div>`
+      : figs.map(([f, w], i) => `<p class="so-fig" style="margin-top:${i ? 32 : 64}px">${pair_r(esc(f), 'figure')}</p><p class="so-t" style="margin-top:8px">${esc(w)}</p>`).join(''))
     + `</div><p class="so-t" style="position:absolute;left:65px;bottom:${1920 - 1127}px;width:950px">${esc(source)}</p>`
     + name_mark(65, 1175, 'newsprint') + sign_off(919, 1152, 'newsprint') + `<div class="so-band" style="top:1380px;height:540px"></div></div>`;
   const { ls, sw } = chip(1080);
@@ -411,7 +411,7 @@ async function app_a36() {
 // joined (the spans are blocks, so the space draws nothing)
 function x_header(W, F) {
   const t = W.tagline;
-  return `<div class="so" style="width:1500px;height:500px"><p class="so-hl" style="position:absolute;right:64px;top:168px;text-align:right;${type_css('section', { size: '80px', lh: '1.03' })};color:var(--oa-color-text-primary-on-newsprint)"><span class="ln">${esc(t[0])}</span> <span class="ln">${esc(t[1])}</span></p>`
+  return `<div class="so" style="width:1500px;height:500px"><p class="so-hl" style="position:absolute;right:64px;top:168px;text-align:right;${type_css('section', { size: '80px', lh: '1.03' })};color:var(--oa-color-text-primary-on-newsprint)"><span class="ln">${pair_r(esc(t[0]), 'section')}</span> <span class="ln">${pair_r(esc(t[1]), 'section')}</span></p>`
     + `<div class="so-band" style="top:440px;height:60px"></div></div>`;
 }
 function app_a30() {
@@ -593,7 +593,7 @@ async function fit_a40(args) {
 // Apply 2 (B23, FE9-08; Spec 3.8): each fitted figure laid out once at FIG_MAX on one line, in a page like the export's,
 // and its size written into every view that draws it: the largest whole px from FIG_MIN to FIG_MAX at which it holds one
 // line of the card's 952 px live box. A figure that would need less than FIG_MIN stops the card
-const FIT_RE = /(<p class="sp-fig sp-fig--fit" data-fit="fig" style="font-size:)(\d+)(px">)((?:[^<]|<span class="sp-fig-1">1<\/span>)*)(<\/p>)/g;
+const FIT_RE = /(<p class="sp-fig sp-fig--fit" data-fit="fig" style="font-size:)(\d+)(px">)((?:[^<]|<span class="sp-fig-1">1<\/span>|<span style="letter-spacing:(?:0|-?[\d.]+em)">[^<]<\/span>)*)(<\/p>)/g;
 const fig_said = (f) => f.replace(/<[^>]+>/g, '');
 async function fit_figures(args) {
   const { browser, fonts, tokens, dir, r } = args;
@@ -715,7 +715,7 @@ const QUESTION = () => PW23('A38').question || composed('A39 the video’s quest
 const PLAT = (F, key, fallback) => (F[key] != null ? F[key] : composed(`FRAME['${key}']`, fallback));
 function channel_header(w, h, tag, size, right, strip, center = null) {
   const top = r2((center != null ? center : strip[0] / 2) - 1.03 * size);
-  return `<div class="so" style="width:${w}px;height:${h}px"><p class="so-hl" style="position:absolute;right:${r2(w - right)}px;top:${top}px;text-align:right;${type_css('section', { size: `${size}px`, lh: '1.03' })};color:var(--oa-color-text-primary-on-newsprint)"><span class="ln">${esc(tag[0])}</span> <span class="ln">${esc(tag[1])}</span></p>`
+  return `<div class="so" style="width:${w}px;height:${h}px"><p class="so-hl" style="position:absolute;right:${r2(w - right)}px;top:${top}px;text-align:right;${type_css('section', { size: `${size}px`, lh: '1.03' })};color:var(--oa-color-text-primary-on-newsprint)"><span class="ln">${pair_r(esc(tag[0]), 'section')}</span> <span class="ln">${pair_r(esc(tag[1]), 'section')}</span></p>`
     + `<div class="so-band" style="top:${strip[0]}px;height:${strip[1]}px"></div></div>`;
 }
 // a picture of one of our files inside a platform's page (DQ-3: kit-frame marks .so-pic data-oa-image)
@@ -726,7 +726,7 @@ const pic = (html, fw, fh, w, { top = 0, left = 0, h = null, radius = 0, outline
 // a platform's own typed words, at sizes we estimate where none is measured (DQ-1: marked as the platform's)
 const typed = (t, size, lh, { cls = '', style = '' } = {}) => `<p class="so-ui${cls ? ' ' + cls : ''}" data-oa-type="platform" style="font-size:${size}px;line-height:${lh}px${style ? ';' + style : ''}">${t}</p>`;
 // a still's words: the question laid out in the section style, balanced
-const q_html = (q, { left, width, bottom, size }) => `<p class="so-q" style="position:absolute;left:${left}px;bottom:${bottom}px;width:${width}px;${type_css('section', { size: `${size}px`, lh: '1.03' })};text-wrap:balance;color:var(--oa-color-text-primary-on-newsprint)">${esc(q)}</p>`;
+const q_html = (q, { left, width, bottom, size }) => `<p class="so-q" style="position:absolute;left:${left}px;bottom:${bottom}px;width:${width}px;${type_css('section', { size: `${size}px`, lh: '1.03' })};text-wrap:balance;color:var(--oa-color-text-primary-on-newsprint)">${pair_r(esc(q), 'section')}</p>`;
 
 // ------------------------------------------------------------------------------------------------------------- A39
 // A wide frame alone in its row keys its overlay for ROW_MIN (kit-frame.mjs: the plate's narrowest draw, at a 360 px window),
@@ -925,7 +925,7 @@ async function a40_photos(own = null) {
   const t_top = 240 + 47 + 24, t_lh = r2(k40(26) * 1.08), above = Math.floor((840 - t_top) / t_lh) * t_lh;
   const H34 = W.heads || {};
   // the head sits 16 px down, so the title style's line box (taller than its 0.95 leading) stays inside the words box
-  const head_of = (k) => (H34[k] ? `<p class="so-hl" data-fit="head" style="margin-top:16px;font-size:110px;width:840px;text-wrap:balance">${esc(H34[k])}</p>` : '');
+  const head_of = (k) => (H34[k] ? `<p class="so-hl" data-fit="head" style="margin-top:16px;font-size:110px;width:840px;text-wrap:balance">${pair_r(esc(H34[k]), 'title')}</p>` : '');
   // the design director's turn 3 (R-8 amended): under the 110 px head, the note sets at the 36.56 px floor on 47 px
   // Apply 2 (Spec 3.7): photo 3's body sets at the photo's middle size, 41.86 px on 56 px (mid), and steps to the floor
   // in the fit pass if its record line would pass y 1,071
@@ -938,7 +938,7 @@ async function a40_photos(own = null) {
       // 840 px wide and balanced (it steps to 96, then 88, past three lines; the fit pass in build()), 32 px, S20's title in
       // the reading style, 660 px wide, 24 px, the record line; without the headline, the old float layout
       + (W.headline
-        ? `<p class="so-hl" data-fit="hl" style="margin-top:24px;font-size:110px;width:840px;text-wrap:balance">${esc(W.headline)}</p>`
+        ? `<p class="so-hl" data-fit="hl" style="margin-top:24px;font-size:110px;width:840px;text-wrap:balance">${pair_r(esc(W.headline), 'title')}</p>`
           + T(esc(s.title), 13, 47, ';margin-top:32px;width:660px;text-wrap:pretty') + rec(24)
         : `<div style="margin-top:24px;width:840px"><span style="float:right;width:0;height:${r2(above)}px"></span><span style="float:right;clear:right;width:180px;height:1400px"></span>`
           + `<p class="so-h3" style="font-size:${k40(26)}px;text-wrap:pretty">${esc(s.title)}</p>` + rec(24) + `</div>`),
@@ -959,7 +959,7 @@ async function a40_photos(own = null) {
     // Apply 2 (B08, FE9-06; Spec 3.7): photo 5 leads with the step as its headline, then how to take it at the floor across
     // the safe width, then the source line in the secondary ink, 660 px wide; without a step_head, the old order
     W.step_head
-      ? `<p class="so-hl" data-fit="head" style="margin-top:16px;font-size:110px;width:840px;text-wrap:balance">${esc(W.step_head)}</p>`
+      ? `<p class="so-hl" data-fit="head" style="margin-top:16px;font-size:110px;width:840px;text-wrap:balance">${pair_r(esc(W.step_head), 'title')}</p>`
         + (W.step ? T(esc(W.step), 13, 47, ';margin-top:32px;width:840px') : '')
         + T(short.split(/(?<=[a-z0-9]\.)\s+(?=[A-Z])/).map((x) => `<span>${esc(x)}</span>`).join(' '), 13, 47, ';margin-top:32px;width:660px;color:var(--oa-color-text-secondary-on-newsprint)')
       : T(short.split(/(?<=[a-z0-9]\.)\s+(?=[A-Z])/).map((x) => `<span>${esc(x)}</span>`).join(' '), 15, 56, ';width:840px') + (W.step ? T(esc(W.step), 17, 64, ';margin-top:32px;width:660px') : ''),

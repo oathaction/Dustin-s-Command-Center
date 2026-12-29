@@ -23,7 +23,7 @@
 import fs from 'fs';
 import path from 'path';
 import { spawnSync } from 'child_process';
-import { ROOT, esc, mark } from '../lib.mjs';
+import { ROOT, esc, mark, pair_r, plain_words } from '../lib.mjs';
 import { build_views, chart_still, page_words } from './kit-frame.mjs';
 import { drop_measures, heading_words, share_faults, print_font_css, reading_pdf, verapdf } from './print-parts.mjs';
 import { own_chart_still, own_table } from './own-chart.mjs';
@@ -63,6 +63,11 @@ const STY = {
   footer: { face: 'inter', w: 400, size: 28, lh: 48, track: 0 },
 };
 const FAM = { it: 'var(--oa-type-title-font-family)', inter: 'var(--oa-type-body-font-family)' };
+// B26 (Apply 3b; DR-466, DR-505; Spec 17): the deck's three display styles (the title, section and figure styles at the
+// slide's sizes) take print's word space of +0.025 em and the pair after r, each with its own tracking. A date set as a
+// figure keeps its own spacing (.sd-date; DR-425's precedent)
+const WORD_SPACE = 0.025;
+const PAIR = { display: STY.display.track, title: STY.title.track, figure: STY.figure.track };
 const FACE = { it: [0.96875, 0.24121], inter: [0.96875, 0.24121] };
 function blo(st) {
   const s = STY[st], [a, d] = FACE[s.face], ra = Math.round(a * s.size), rd = Math.round(d * s.size);
@@ -72,6 +77,8 @@ const top_px = (st, bl) => r3(bl - blo(st));
 // a style's record for the .pptx (weight as "weight": "w" is a block's width)
 const SREC = (st) => { const s = STY[st]; return { face: s.face, weight: s.w, size: s.size, lh: s.lh, track: s.track, caps: !!s.caps }; };
 
+// B26 (Apply 3b; R15, item 5): the source words of every block drawn with a kerning span, for pdf_tags.py --kern
+const KERN = new Set();
 const STANDS = [];
 const NOTES = [];
 const TABLE = { html: '' };   // layout faults a provisional build reports and places (content file "provisional": true)
@@ -113,7 +120,12 @@ const apos = (html) => html.split(/(<[^>]*>)/).map((p, i) => (i % 2 ? p : p.repl
 function T(deck, st, x, bl, w, v, o = {}) {
   const lines = Array.isArray(v) && v.length && typeof v[0] === 'string' && o.lines ? v : null;
   const html0 = lines ? lines.map(tx).join(' <br>') : runs(v);   // PR-6 (chat 15b): a space before each break, so the tags read whole words
-  const html = STY[st] && STY[st].face === 'it' ? apos(html0) : html0;
+  const html1 = STY[st] && STY[st].face === 'it' ? apos(html0) : html0;
+  // B26 (Apply 3b; Spec 17b, R15): the r alone in its span in the display, title and figure styles, after the apostrophe's span; the
+  // .pptx keeps its runs whole (deck.push below takes the words, never this markup)
+  // (the ask slide's date lines, a date set as a figure, take neither the word space nor a span: Spec 17b)
+  const html = PAIR[st] && o.role !== 'date' ? pair_r(html1, PAIR[st]) : html1;
+  if (html !== html0 && !/aria-hidden="true"/.test(o.attrs || '')) KERN.add(plain_words(html0));
   deck.push({ kind: 'text', style: st, x, bl, top: top_px(st, bl), w, lines: lines || null, runs: lines ? null : runs_of(v), align: o.align || 'left',
     role: o.role || 'text', ink: o.ink || null, ...SREC(st) });
   const tag = o.tag || 'p';
@@ -131,7 +143,8 @@ export function css() {
 .sd>*{position:absolute;margin:0}
 .sd p,.sd h1,.sd h2{margin:0}
 .sd-t{position:absolute;margin:0;white-space:normal;text-wrap:pretty;hyphens:manual}
-${Object.entries(STY).map(([k, s]) => `.sd-${k}{font-family:${FAM[s.face]};font-style:normal;font-weight:${s.w};font-size:${s.size}px;line-height:${s.lh}px;letter-spacing:${s.track}em;${s.caps ? 'text-transform:uppercase;' : ''}}`).join('\n')}
+${Object.entries(STY).map(([k, s]) => `.sd-${k}{font-family:${FAM[s.face]};font-style:normal;font-weight:${s.w};font-size:${s.size}px;line-height:${s.lh}px;letter-spacing:${s.track}em;${PAIR[k] ? `word-spacing:${WORD_SPACE}em;` : ''}${s.caps ? 'text-transform:uppercase;' : ''}}`).join('\n')}
+.sd-date{word-spacing:0}
 .sd-glue{white-space:nowrap}
 .sd-apos{letter-spacing:${APOS}em;margin-left:${APOS_L}em}
 .sd-secondary{color:var(--oa-color-text-secondary-on-newsprint)}
@@ -210,7 +223,7 @@ function ask(s, deck, where, lines = 3) {
   const full = s.date || (my ? `${dl[0]}, ${my[1]} ${day}, ${my[2]}` : `${dl.join(' ')} ${day}`);
   h += `<div class="sd-grp" role="img" aria-label="${esc(full)}" data-part="date-block">`
     + T(deck, 'figure', 168 - 4.5, 504 + dy, 400, day, { role: 'day', attrs: 'aria-hidden="true" data-part="day"' })
-    + T(deck, 'title', 576, 408 + dy, 1176, dl, { tag: 'p', lines: true, role: 'date', attrs: 'aria-hidden="true" data-part="date"' }) + `</div>`;
+    + T(deck, 'title', 576, 408 + dy, 1176, dl, { tag: 'p', lines: true, role: 'date', cls: 'sd-date', attrs: 'aria-hidden="true" data-part="date"' }) + `</div>`;
   h += T(deck, 'title', 168, 648 + dy, 1584, wd(s, 'step', where), { tag: 'h1', role: 'title', attrs: 'data-part="step"' });
   MAX_LINES.push({ view: 'ask', sel: '[data-part="step"]', max: 3, what: 'the step' }, { view: 'ask', sel: '[data-part="date"]', max: 2, what: 'the date lines' });
   h += T(deck, 'body', 120, 984, SPAN(12), wd(s, 'foot_line', where), { role: 'body', attrs: 'data-part="foot-line"' });
@@ -276,6 +289,7 @@ export async function render(spec) {
   whole_runs();
   STANDS.length = 0;
   NOTES.length = 0;
+  KERN.clear();
   ONE_LINE.length = 0;
   MAX_LINES.length = 0;
   ASK = null;
@@ -489,7 +503,7 @@ export async function build(args) {
   // chat 15b: a slide's notes may run to a second page (the data slide's notes and its table); each slide still opens its own
   // page, then its notes, so the file holds at least two pages a slide
   if (npages < r.decks.length * 2) faults.push(`slide PDF: ${npages} pages; each slide and its notes page make ${r.decks.length * 2} at least`);
-  const ur = reading_pdf(dest, { title, w: W, h: H, date, foot_zone: 0, outline: heads });
+  const ur = reading_pdf(dest, { title, w: W, h: H, date, foot_zone: 0, outline: heads, kern: [...KERN] });
   faults.push(...ur.faults.map((x) => `slide PDF: ${x}`));
   const vp = verapdf(dest);
   if (!vp.ok) faults.push(...(vp.failed.length ? vp.failed.map((x) => `slide PDF, veraPDF ua1: ${x.rule} (${x.count}) ${x.description}`) : [`slide PDF, veraPDF: ${vp.error || 'no report'}`]));

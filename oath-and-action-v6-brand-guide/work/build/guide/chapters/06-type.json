@@ -279,6 +279,14 @@
           "token": "oa.type.label"
         },
         {
+          "label": "After r",
+          "value": "0 in the title, section and figure styles, so the arm of the r clears the next letter"
+        },
+        {
+          "label": "Word space in print",
+          "value": "+0.025 em in every display line at 32 pt and above (Rule 24.2)"
+        },
+        {
           "label": "Letter pairs that touch, tagline at 110 px",
           "value": "2 of 24 at −3 percent; 7 at −4.5 percent; 0 at the font’s own spacing"
         },

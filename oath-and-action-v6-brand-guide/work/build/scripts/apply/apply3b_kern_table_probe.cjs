@@ -1,4 +1,4 @@
-// WARNING (December 29, 23:15 UTC): this probe measures before the font face has loaded, so its kerning figures are a fallback font's and are wrong.
+// WARNING (December 29, 23:13 UTC): this probe measures before the font face has loaded, so its kerning figures are a fallback font's and are wrong.
 // It is kept as the record of the main session's first measure. Use the font's GPOS table, or wait for document.fonts.load() of the face.
 const { chromium } = require('playwright'); const fs = require('fs');
 const font = fs.readFileSync('/home/user/Dustin-s-Command-Center/oath-and-action-v6-brand-guide/work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin.woff2').toString('base64');

@@ -163,11 +163,11 @@
         },
         {
           "label": "Headlines",
-          "value": "Inter Tight 800, 32/33 pt on working pages and 44/49.5 pt on feature pages"
+          "value": "Inter Tight 800, 32/33 pt on working pages and 44/49.5 pt on feature pages, with a word space of +0.025 em"
         },
         {
           "label": "Display",
-          "value": "Inter Tight 800, 69/66 pt: an opener’s question and the back cover’s tagline"
+          "value": "Inter Tight 800, 69/66 pt, with a word space of +0.025 em: an opener’s question and the back cover’s tagline"
         },
         {
           "label": "Figures",

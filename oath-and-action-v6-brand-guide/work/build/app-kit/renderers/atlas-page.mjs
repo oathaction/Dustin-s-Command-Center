@@ -18,7 +18,7 @@
 import fs from 'fs';
 import path from 'path';
 import { spawnSync } from 'child_process';
-import { ROOT, CODE, component_css, esc, touch, type_css } from '../lib.mjs';
+import { ROOT, CODE, component_css, esc, pair_r, touch, type_css } from '../lib.mjs';   // B26 (Apply 3b; Spec 17b, R15): pair_r() sets the r alone in each title, section and figure line this renderer draws
 import { site_css, footer, site_head, dark, words as site_words } from './web-site.mjs';
 import { sprite, sprite_icons, res_switch_css } from './web-page.mjs';
 import { UTILITY_SPRITE, close_on_widen_js, masthead_css, masthead_js, switch_css, switch_head_js, switch_js } from './site-parts.mjs';
@@ -294,7 +294,7 @@ function view_loop({ pid, P, A, F, panels, spec }) {
     + (weak ? `<div><dt>${esc(P.facts.weakest)}</dt><dd>${sc(weak)} ${esc(weak.grade.word)}</dd></div>` : '')
     + `</dl></div>`;
   const head = `<div class="ws-g wa-head"><div class="wa-op"><p class="ws-kick">${chip('Loop', lp.id)}<span class="d" aria-hidden="true">·</span><span class="b">${esc(fill(P.kind, { kind: kind_word }))}</span></p>`
-    + `<h1 class="ws-h1 wa-t1" id="${pid}-h1">${quoted_title(lp.title)}</h1><p class="ws-intro wa-gl">${gl}</p>`
+    + `<h1 class="ws-h1 wa-t1" id="${pid}-h1">${pair_r(quoted_title(lp.title), 'section')}</h1><p class="ws-intro wa-gl">${gl}</p>`
     + `<p class="wa-cap wa-narrow48"><span class="lab wa-twl">${esc(P.facts.closure)}</span> <span class="wa-stored" data-atlas-field="closure">${stored(lp.closure, I)}</span></p></div>${facts}</div>`;
   // the read-aloud line (the data lead's R4): each variable's chip with its direction, each connection's chip with its
   // sign's word, in the order the loop runs; its marks name the directions for the atlas test (T4)
@@ -424,7 +424,7 @@ function view_reform({ pid, P, A, F, panels, spec }) {
     + `<p class="wa-cap wa-wide48">${esc(r.band_words || '')}</p>${gloss('wa-wide48')}</div>`
     + `<div class="wa-narrow48 wa-after"><p class="wa-small wa-stored" data-atlas-field="status">${stored(r.status.text, I)}</p><p class="wa-cap">${esc(r.band_words || '')}</p>${gloss('')}</div>`;
   const head = `<div class="ws-g wa-head"><div class="wa-op"><p class="ws-kick">${chip('Reform', r.id)}<span class="d" aria-hidden="true">·</span><span class="b">${esc(band)}</span></p>`
-    + `<h1 class="ws-h1 wa-t1" id="${pid}-h1">${esc(r.title)}</h1><p class="ws-intro wa-stored" data-atlas-field="summary">${stored(r.summary, I)}</p></div>${status}</div>`;
+    + `<h1 class="ws-h1 wa-t1" id="${pid}-h1">${pair_r(esc(r.title), 'section')}</h1><p class="ws-intro wa-stored" data-atlas-field="summary">${stored(r.summary, I)}</p></div>${status}</div>`;
   // where it acts: the figure step's drawing of the targets, red, with the other reforms' ink tags (Rules 12.5, 21.5)
   const tv = v.targets.filter((t) => 'part' in t);
   // CE1 and CR-5: the target named, a colon held to its name, then each other reform named, joined by commas and "and"
@@ -612,7 +612,7 @@ function view_loop_index({ pid, P, A, F, panels }) {
     return bsec(i === 0 ? 'Reinforcing' : 'Balancing', `${pid}-g${i}`, h2, `<p>${esc(wd(P, i === 0 ? 'reinforcing_lede' : 'balancing_lede', 'A15'))}</p>`,
       `<div class="ws-g"><div class="wa-col12 wa-tablewrap">${table('wa-lix', head, rows, ` aria-labelledby="${pid}-g${i}"`)}</div>` + (i === 1 ? `<p class="wa-cap wa-col8">${stored(wd(P, 'titles_note', 'A15'), I)}</p>` : '') + `</div>`);
   };
-  const top = `<div class="ws-g wa-head"><div class="wa-op"><h1 class="ws-h1 wa-t1" id="${pid}-h1">${esc(wd(P, 'h1', 'A15'))}</h1><p class="ws-intro">${esc(wd(P, 'intro', 'A15'))}</p></div></div>`;
+  const top = `<div class="ws-g wa-head"><div class="wa-op"><h1 class="ws-h1 wa-t1" id="${pid}-h1">${pair_r(esc(wd(P, 'h1', 'A15')), 'section')}</h1><p class="ws-intro">${esc(wd(P, 'intro', 'A15'))}</p></div></div>`;
   return top + v.groups.map(group).join('');
 }
 

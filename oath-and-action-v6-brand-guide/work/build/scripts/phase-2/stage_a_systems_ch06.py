@@ -310,7 +310,10 @@ def s_06_4(ctx):
                  f'tracking. A line below it reads: word space {sp:.1f} px, {pr["touching"]} of {pr["pairs"]} letter pairs '
                  f'{verb}.',
                  notes='Set at 32 px, the H3 ceiling. Word space and touching pairs measured in Chromium with the Google '
-                       'Fonts files the page loads, at this tracking.')
+                       'Fonts files the page loads, at this tracking.',
+                 # Apply 3b, stage 3 (B26): the failure plate's subject is letters that touch, an H3 at the title's value,
+                 # so the guide check's afterR test asks it for no span after r
+                 exempt=['after-r'] if which == 'draft' else None)
     return out
 
 
@@ -690,6 +693,9 @@ def build(ctx):
                     {'label': 'Quote', 'value': pct(trk['quote']), 'token': 'oa.type.quote'},
                     {'label': 'Reading styles', 'value': '0, the font’s own spacing', 'token': 'oa.type.body'},
                     {'label': 'Label', 'value': pct(trk['label']), 'token': 'oa.type.label'},
+                    # Apply 3b, stage 3 (B26): the editor's rows K1 (FE2-05, DR-466) and K3 (DR-505)
+                    {'label': 'After r', 'value': '0 in the title, section and figure styles, so the arm of the r clears the next letter', 'token': None},
+                    {'label': 'Word space in print', 'value': '+0.025 em in every display line at 32 pt and above (Rule 24.2)', 'token': None},
                     {'label': 'Letter pairs that touch, tagline at 110 px', 'value': f'{tg["token"].get("touching", 0)} of {tg["token"].get("pairs", 0)} at {pct(trk["title"])}; {tg["v5"].get("touching", 0)} at {pct(V5_TRACK)}; {tg["0"].get("touching", 0)} at the font’s own spacing', 'token': None},
                     {'label': 'Letter pairs that touch, rule titles at 32 px', 'value': f'{tt["token"].get("touching", 0)} of {tt["token"].get("pairs", 0)} at {pct(trk["h3"])}; {tt["draft"].get("touching", 0)} at {pct(DRAFT_H3)}; {tt["0"].get("touching", 0)} at the font’s own spacing', 'token': None},
                 ],

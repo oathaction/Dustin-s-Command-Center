@@ -115,8 +115,26 @@ function view_facts() {
   const out = { words: [], marks: [], reds: [], red_marks: [], dark: [] };
   const bg = (el) => { for (let e = el; e; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor; if (c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') return c; } return 'rgb(255, 255, 255)'; };
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  // B26 (Apply 3b; R15): the pair's span (lib.mjs, pair_r) cuts its word's text into pieces for the
+  // drawing, never for a reader. kjoin() joins a piece to the run before it when only kerning spans stand between the two
+  // text nodes, with a space only where the pieces' own text holds one, and takes the piece's boxes into the run's (the
+  // space that ends a line after a span among them), so every run and its boxes read as they did before the span
+  const isK = (e) => !!e && e.nodeType === 1 && (e.tagName === 'SPAN' && e.attributes.length === 1 && /^letter-spacing:(?:0|-?[\d.]+em)$/.test(e.getAttribute('style') || ''));
+  let kln = null;   // the text node the last run ends on
+  const kjoin = (n, t) => {
+    const last = out.words[out.words.length - 1];
+    let kb = n.previousSibling; if (!kb && isK(n.parentNode)) kb = n.parentNode.previousSibling; while (kb && isK(kb)) kb = kb.lastChild;
+    if (!(last && kb && kb === kln && (isK(n.parentNode) || isK(n.previousSibling)))) return false;
+    const kr = document.createRange(); kr.selectNodeContents(n);
+    const rects = [...kr.getClientRects()].filter((x) => x.width > 0.5 && x.height > 0.5).map((x) => [x.left, x.top, x.width, x.height]);
+    if (t) last.text = (last.text + (/\s$/.test(kb.data) || /^\s/.test(n.data) ? ' ' : '') + t);
+    if (rects.length) { const lr = last.rects[last.rects.length - 1], f = rects[0]; if (Math.abs(lr[1] - f[1]) < 0.5) { const x0 = Math.min(lr[0], f[0]), x1 = Math.max(lr[0] + lr[2], f[0] + f[2]); lr[0] = x0; lr[2] = x1 - x0; rects.shift(); } last.rects.push(...rects); }
+    kln = n;
+    return true;
+  };
   for (let n = w.nextNode(); n; n = w.nextNode()) {
     const t = n.textContent.replace(/\s+/g, ' ').trim();
+    if (kjoin(n, t)) continue;
     if (!t) continue;
     const el = n.parentElement;
     if (el.closest('title, desc, defs, style, script')) continue;
@@ -125,6 +143,7 @@ function view_facts() {
     const r = document.createRange(); r.selectNodeContents(n);
     const rects = [...r.getClientRects()].filter((x) => x.width > 0.5 && x.height > 0.5).map((x) => [x.left, x.top, x.width, x.height]);
     if (!rects.length) continue;
+    kln = n;
     const svg = el.closest('svg');
     let size = parseFloat(cs.fontSize);
     let scale = 1;

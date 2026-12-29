@@ -698,6 +698,86 @@ def heading_actual(writer, own, rep):
     return len(done)
 
 
+# a kerning span's own words (Spec 17b): one letter alone, the r or the capital that kerns before it, or an apostrophe alone
+KERN_PIECE = re.compile(r"[rFTWY\u00dd\u2019]")
+
+
+def kern_actual(writer, kern, rep):
+    """B26 (Apply 3b; the accessibility lead's R15, item 5), with --kern: Chromium writes a kerning span (the r alone of
+    Spec 17b, a display apostrophe's) as a structure element of its own, /NonStruct, so a heading or paragraph that holds
+    one is cut into pieces, and a line that wraps right after a span can lose its space; nothing
+    mended a /P. Each /H, /H1 to /H6 or /P that holds such a span (a structure kid whose whole text is one letter, the r or
+    the capital before it, or an apostrophe alone) and whose letters are one of kern's (the block's own
+    source words, whole, in their own case, a space at each line break, no soft hyphen) takes those words as its
+    /ActualText. Among entries with the element's letters it takes the one whose marks are its own, as heading_actual()
+    does. An element that already has /ActualText keeps it when it reads the same (white space collapsed) and is reported
+    when it does not. The spans' own elements take nothing."""
+    want = {}
+    for x in kern:
+        if _letters(x):
+            want.setdefault(_letters(x), []).append(x)
+    flat = lambda v: re.sub(r"\s+", " ", str(v).replace("\u00a0", " ").replace("\u00ad", "")).strip()
+    sig = lambda v: re.sub(r"\s+", "", flat(v)).casefold()
+    texts = {}
+    for pg in writer.pages:
+        ref = pg.indirect_reference
+        texts[ref.idnum if ref is not None else id(pg)] = _mcid_texts(pg)
+    done, differ, found = [], [], set()
+
+    def kids(el):
+        k = el.get("/K")
+        k = k.get_object() if hasattr(k, "get_object") else k
+        return [it.get_object() if hasattr(it, "get_object") else it for it in (k if isinstance(k, list) else [k])]
+
+    def kids_text(el, pg):
+        out = ""
+        for it in kids(el):
+            if isinstance(it, int) and not isinstance(it, bool):
+                out += texts.get(pg, {}).get(int(it), "")
+            elif isinstance(it, dict):
+                p2 = it.get("/Pg")
+                p2 = p2.idnum if hasattr(p2, "idnum") else pg
+                if it.get("/Type") == "/MCR" or "/MCID" in it and "/S" not in it:
+                    out += texts.get(p2, {}).get(int(it.get("/MCID")), "")
+                elif "/S" in it:
+                    out += str(it["/ActualText"]) if "/ActualText" in it else kids_text(it, p2)
+        return out
+
+    def visit(el, pg, depth=0):
+        if depth > 80 or not isinstance(el, dict):
+            return
+        p = el.get("/Pg")
+        pg = p.idnum if hasattr(p, "idnum") else pg
+        s = str(el.get("/S") or "")
+        if re.fullmatch(r"/H[1-6]?|/P", s):
+            if any(isinstance(it, dict) and "/S" in it and KERN_PIECE.fullmatch(kids_text(it, pg)) for it in kids(el)):
+                k = _letters(kids_text(el, pg))
+                if k in want:
+                    t = kids_text(el, pg)
+                    pick = next((c for c in want[k] if sig(c) == sig(t)), want[k][0])
+                    found.add(pick)
+                    if "/ActualText" not in el:
+                        el[NameObject("/ActualText")] = TextStringObject(flat(pick))
+                        done.append(flat(pick))
+                    elif flat(el["/ActualText"]) != flat(pick):
+                        differ.append([flat(el["/ActualText"]), flat(pick)])
+            if s != "/P":
+                return
+        for it in kids(el):
+            if isinstance(it, dict) and "/S" in it:
+                visit(it, pg, depth + 1)
+
+    st = writer._root_object.get("/StructTreeRoot")
+    if st is not None:
+        for it in kids(st.get_object()):
+            if isinstance(it, dict):
+                visit(it, None)
+    rep["kern_actual_text"] = done
+    rep["kern_actual_differ"] = differ
+    rep["kern_actual_missing"] = [x for x in kern if x not in found]
+    return len(done)
+
+
 def walk(node, out, depth=0):
     if depth > 80:
         return
@@ -997,7 +1077,7 @@ def report(path, title=None, manifest=None, size=None):
     return 1 if faults else 0
 
 
-def main(path, title, size=None, own=None, halo=False, write=False, date=None, outline=None, ua=False, foot_zone=0.0, links=None):
+def main(path, title, size=None, own=None, halo=False, write=False, date=None, outline=None, ua=False, foot_zone=0.0, links=None, kern=None):
     from pypdf.generic import RectangleObject
     rd = PdfReader(path)
     w = PdfWriter(clone_from=rd)
@@ -1038,6 +1118,9 @@ def main(path, title, size=None, own=None, halo=False, write=False, date=None, o
     # AX-6, PR-6 (chat 15b): with --outline, the headings' tags read the same own words (A43's file passes none: unchanged)
     if outline:
         heading_actual(w, list(outline), steps)
+    # B26 (R15, item 5): after the headings' own words, before the leaf elements' line breaks
+    if kern:
+        kern_actual(w, list(kern), steps)
     if ua:
         line_spaces(w, steps)
     root[NameObject("/ViewerPreferences")] = DictionaryObject({NameObject("/DisplayDocTitle"): BooleanObject(True)})
@@ -1074,6 +1157,7 @@ def main(path, title, size=None, own=None, halo=False, write=False, date=None, o
                 **({"outline_titles": steps.get("outline_titles", [])} if own or outline else {}),
                 **({"heading_actual_text": steps.get("heading_actual_text", [])} if outline else {}),
                 **({"line_spaces": steps.get("line_spaces", 0)} if ua else {}),
+                **({"kern_actual_text": steps.get("kern_actual_text", []), "kern_actual_differ": steps.get("kern_actual_differ", []), "kern_actual_missing": steps.get("kern_actual_missing", [])} if kern else {}),
                 **({"ua": dict(steps.get("ua", {}), pdfuaid_part=b"<pdfuaid:part>1</pdfuaid:part>" in rd.trailer["/Root"]["/Metadata"].get_object().get_data())} if ua else {})})
     print(json.dumps(rep, ensure_ascii=False))
     return 0
@@ -1082,7 +1166,7 @@ def main(path, title, size=None, own=None, halo=False, write=False, date=None, o
 def cli(argv):
     a = list(argv)
     opt = {}
-    for flag in ("--actual", "--manifest", "--date", "--outline", "--foot-zone", "--links"):
+    for flag in ("--actual", "--manifest", "--date", "--outline", "--foot-zone", "--links", "--kern"):
         if flag in a:
             k = a.index(flag)
             if k + 1 >= len(a):
@@ -1099,7 +1183,7 @@ def cli(argv):
     path, title = a[0], (a[1] if len(a) > 1 else None)
     size = (float(a[2]), float(a[3])) if len(a) == 4 else None
     if not flags["--write"]:
-        if opt.get("--actual") or flags["--halo-paths"] or opt.get("--date") or opt.get("--outline") or flags["--ua"]:
+        if opt.get("--actual") or flags["--halo-paths"] or opt.get("--date") or opt.get("--outline") or flags["--ua"] or opt.get("--kern"):
             print("--actual, --halo-paths, --date and --outline change the file, so they need --write", file=sys.stderr)
             return 2
         return report(path, title, opt.get("--manifest"), size)
@@ -1109,7 +1193,8 @@ def cli(argv):
     own = json.loads(opt["--actual"]) if opt.get("--actual") else None
     outline = json.loads(opt["--outline"]) if opt.get("--outline") else None
     return main(path, title, size, own, flags["--halo-paths"], True, opt.get("--date"), outline, flags["--ua"],
-                float(opt.get("--foot-zone") or 0), json.loads(opt["--links"]) if opt.get("--links") else None)
+                float(opt.get("--foot-zone") or 0), json.loads(opt["--links"]) if opt.get("--links") else None,
+                json.loads(opt["--kern"]) if opt.get("--kern") else None)
 
 
 if __name__ == "__main__":

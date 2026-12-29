@@ -7,7 +7,7 @@ import fs from 'fs';
 import path from 'path';
 import { createRequire } from 'module';
 import { spawnSync } from 'child_process';
-import { ROOT, CODE, esc, fluid_cqi, mark, type_css } from '../lib.mjs';
+import { ROOT, CODE, esc, fluid_cqi, mark, pair_r, type_css } from '../lib.mjs';   // B26 (Apply 3b; Spec 17b, R15): pair_r() sets the r alone in each title, section and figure line this renderer draws
 
 export const type = 'web-page';
 const require = createRequire(import.meta.url);
@@ -182,7 +182,7 @@ export function page_html(spec, fig, { pid = 'wa', theme = 'light', theme_for = 
     + mark(WORDMARKD, { cls: 'dn', width: 217.4, height: 24, red: 'signature' }) + mark(WORDMARK24, { cls: 'px', width: 221, height: 24, red: 'signature' }) + `</a></div>${theme_switch(theme, theme_for, group)}</header>`
     + `<main id="${pid}-main" class="wa-main" tabindex="-1"><article>`
     + `<div class="wa-g"><div class="wa-open"><p class="wa-kick"><span class="a">${words(spec.kicker[0])}</span><span class="d" aria-hidden="true">·</span>${sym}<span class="b">${words(spec.kicker[1])}</span></p>`
-    + `<h1 class="wa-h1">${words(spec.headline)}</h1></div>`
+    + `<h1 class="wa-h1">${pair_r(words(spec.headline), 'title')}</h1></div>`
     + `<div class="wa-lead"><p class="wa-intro">${words(spec.intro)}</p>`
     + `<p class="wa-by"><span class="nm">${words(spec.byline[0])}</span><time datetime="${spec.date_iso}">${words(spec.byline[1])}</time></p></div></div>`
     + `<section class="wa-g" aria-labelledby="${pid}-s1"><div class="wa-body"><h2 class="wa-h2" id="${pid}-s1">${words(spec.section)}</h2>`

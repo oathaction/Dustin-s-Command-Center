@@ -1,4 +1,4 @@
-// WARNING (December 29, 23:15 UTC): this probe measures before the font face has loaded, so its kerning figures are a fallback font's and are wrong.
+// WARNING (December 29, 23:13 UTC): this probe measures before the font face has loaded, so its kerning figures are a fallback font's and are wrong.
 // It is kept as the record of the main session's first measure. Use the font's GPOS table, or wait for document.fonts.load() of the face.
 // Form K against Spec 17's span: letter positions, and whether a balanced block still balances.
 const { chromium } = require('playwright'); const fs = require('fs');

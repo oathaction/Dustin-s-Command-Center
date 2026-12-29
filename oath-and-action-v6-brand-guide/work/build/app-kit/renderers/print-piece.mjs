@@ -25,9 +25,9 @@
 import fs from 'fs';
 import path from 'path';
 import { spawnSync } from 'child_process';
-import { ROOT, esc, mark } from '../lib.mjs';
+import { ROOT, esc, mark, pair_r, plain_words } from '../lib.mjs';
 import { build_views, chart_still, page_words } from './kit-frame.mjs';
-import { STYLES, blo } from './report-page.mjs';
+import { STYLES, WORD_SPACE, blo, takes_pair, takes_word_space } from './report-page.mjs';
 import { own_chart_still } from './own-chart.mjs';
 import { whole_runs } from './video-frame.mjs';
 import { drop_measures, heading_words, share_faults, print_font_css, press_pdf, reading_pdf, verapdf } from './print-parts.mjs';
@@ -62,6 +62,9 @@ const SIGN = {
   ttext: ['inter', 400, 24, 36, 0],
 };
 for (const [k, v] of Object.entries(SIGN)) ADHOC[k] = [v[2], v[3], v[0]];
+// B26 (Apply 3b; Spec 17): the sign scale's title and section styles, whose lines take the pair after r, each with its own
+// tracking. The agenda's heads (sheads) are set at H4's tracking, -0.005 em, and stay out, as H3 and H4 do
+const SIGN_PAIR = { sdisplay: SIGN.sdisplay[4], sdisplaym: SIGN.sdisplaym[4], tdisplay: SIGN.tdisplay[4] };
 function blo_of(size, lh, face) {
   const [a, d] = FACE[face], S = size * PX, L = lh * PX, ra = Math.round(a * S), rd = Math.round(d * S);
   return Math.floor((L - (ra + rd)) / 2) + ra;
@@ -72,6 +75,8 @@ const STANDS = [];
 // The fix turn (the accessibility lead's M1): a first label's word, in its own case, for the reading PDF's last step
 // (pdf_tags.py --actual). The box sets the word in capitals by a style; a reader of the tags hears "Illustrative"
 const ACTUAL = [];
+// B26 (Apply 3b; R15, item 5): the source words of every block drawn with a kerning span, for pdf_tags.py --kern
+const KERN = new Set();
 let WORDS = null;
 function words(id) {
   if (!WORDS) { try { WORDS = page_words(GEN25); } catch (e) { WORDS = {}; } }
@@ -117,7 +122,11 @@ function T(st, x, bl, w, html, o = {}) {
   const at_ = (o.k ? ` data-k="${esc(o.k)}"` : '') + (o.attrs ? ' ' + o.attrs : '');
   // CR-S9 (chat 15b): a running-text block takes the editor's breaks. FE12-18 (Apply 3): a block that says `whole` takes
   // none, so every word in it stays whole and its right edge runs ragged (the explainer's three blocks)
-  const body = o.k && !o.whole ? soft_hyphens(html) : html;
+  const body0 = o.k && !o.whole ? soft_hyphens(html) : html;
+  // B26 (Apply 3b; Spec 17b, R15): the r alone in its span in the title, section and figure styles, last, on the markup being drawn
+  const ptrack = STYLES[st] ? (takes_pair(STYLES[st]) ? STYLES[st].track : 0) : (SIGN_PAIR[st] || 0);
+  const body = ptrack ? pair_r(body0, ptrack) : body0;
+  if (body !== body0 && !/aria-hidden="true"/.test(o.attrs || '')) KERN.add(plain_words(body0));
   return `<${tag} class="pp-t pp-${st}${o.cls ? ' ' + o.cls : ''}" lang="en-US" data-bl="${r3(bl)}"${at_} style="left:${r3(x)}pt;top:${top_px(st, bl)}px;width:${r3(w)}pt${o.style ? ';' + o.style : ''}">${body}</${tag}>`;
 }
 // CR-S9, DD15-8 (chat 15b): a soft hyphen only at a break the editor's chapter 25 list allows (the generator's
@@ -164,10 +173,10 @@ function mk(rel, x, y, w, h, o = {}) {
 
 function style_css() {
   return Object.entries(STYLES).map(([k, s]) => `.pp-${k}{font-family:var(--oa-type-${s.tok}-font-family);font-style:${s.italic ? 'italic' : 'normal'};font-weight:${s.w};`
-    + `font-size:${s.size}pt;line-height:${s.lh}pt;letter-spacing:${s.track}em;${s.caps ? 'text-transform:uppercase;' : ''}${s.tab ? 'font-variant-numeric:tabular-nums;' : ''}}`).join('\n');
+    + `font-size:${s.size}pt;line-height:${s.lh}pt;letter-spacing:${s.track}em;${takes_word_space(s.face, s.size) ? `word-spacing:${WORD_SPACE}em;` : ''}${s.caps ? 'text-transform:uppercase;' : ''}${s.tab ? 'font-variant-numeric:tabular-nums;' : ''}}`).join('\n');
 }
 
-const sign_css = () => Object.entries(SIGN).map(([k, [f, w, size, lh, tr, caps, tab]]) => `.pp-${k}{font-family:var(--oa-type-${f === 'it' ? 'title' : 'body'}-font-family);font-style:normal;font-weight:${w};font-size:${size}pt;line-height:${lh}pt;letter-spacing:${tr}em;${caps ? 'text-transform:uppercase;' : ''}${tab ? 'font-variant-numeric:tabular-nums;' : ''}}`).join('\n');
+const sign_css = () => Object.entries(SIGN).map(([k, [f, w, size, lh, tr, caps, tab]]) => `.pp-${k}{font-family:var(--oa-type-${f === 'it' ? 'title' : 'body'}-font-family);font-style:normal;font-weight:${w};font-size:${size}pt;line-height:${lh}pt;letter-spacing:${tr}em;${takes_word_space(f, size) ? `word-spacing:${WORD_SPACE}em;` : ''}${caps ? 'text-transform:uppercase;' : ''}${tab ? 'font-variant-numeric:tabular-nums;' : ''}}`).join('\n');
 
 // chat 15c (AX-12): a sign label one step under its item on the sign scale (the design director's row "(chat 15b, AX-12)"):
 // the 30 pt chip (.pp-chip-s) with every measure scaled by size / 30, so its padding, keyline and space keep their proportion;
@@ -772,6 +781,7 @@ export async function render(spec) {
   HYPH = hyph_breaks(W.hyphenation);
   STANDS.length = 0;
   ACTUAL.length = 0;
+  KERN.clear();
   const faces = spec.faces || Object.keys(P.faces);
   CHECKS.length = 0;
   GUTTERS.length = 0;
@@ -1120,6 +1130,10 @@ export async function build(args) {
     const raw = path.join(dir, `chromium-${kind}.pdf`);
     await p.pdf({ path: raw, width: `${(pw + 2 * bleed) / 72}in`, height: `${(ph + 2 * bleed) / 72}in`, printBackground: true, tagged: kind === 'reading', outline: kind === 'reading', preferCSSPageSize: true });
     const heads = kind === 'reading' ? await heading_words(p) : null;   // AX-6 (chat 15b): the bookmarks' own words
+    // B26 (R15, item 5): the kerning list, kept to the blocks this file prints (the explainer's grid view draws others)
+    const letters_ = (t) => String(t).toLowerCase().replace(/[^0-9a-z]/g, '');
+    const printed_ = kind === 'reading' ? letters_(await p.evaluate(() => document.body.textContent)) : '';
+    const kern_here = [...KERN].filter((k) => printed_.includes(letters_(k)));
     await p.close();
     if (kind === 'reading') {
       const letter = tw === 612 && th === 792;
@@ -1127,7 +1141,7 @@ export async function build(args) {
       const dest = o.export ? path.join(o.exports, file) : path.join(dir, file);
       fs.copyFileSync(raw, dest);
       // AL15a-8: the PDF/UA-1 step (pdf_tags.py --ua); the foot zone is the band under the foot's hairline (726 pt), 74 pt
-      const ur = reading_pdf(dest, { title, w: Math.round(tw * PX), h: Math.round(th * PX), date, foot_zone: spec.foot_zone ?? r.piece.foot_zone ?? 0, outline: heads, actual: (r.actual || []).length ? r.actual : null });
+      const ur = reading_pdf(dest, { title, w: Math.round(tw * PX), h: Math.round(th * PX), date, foot_zone: spec.foot_zone ?? r.piece.foot_zone ?? 0, outline: heads, actual: (r.actual || []).length ? r.actual : null, kern: kern_here });
       const tags = ur.report;
       faults.push(...ur.faults.map((x) => `reading PDF: ${x}`));
       const vp = verapdf(dest);
