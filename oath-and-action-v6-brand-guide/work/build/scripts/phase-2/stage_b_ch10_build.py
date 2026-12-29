@@ -325,6 +325,11 @@ def sym(i, px, surface='newsprint', two=False, fam='topic', cls='sym', vb='0 0 1
     if px == 24 and i in READS24 and vb == '0 0 128 128':
         vb = '0 0 24 24'
         uses = f'<use class="oa-at-1x" href="#oa-sym-{i.lower()}-24px"/><use class="oa-at-2x" href="#oa-sym-{i.lower()}"/>'
+    if px == 48 and fam == 'pillar' and vb == '0 0 128 128':
+        # Apply 3b (the design director's row DD3b-2; Rule 09.3's 48 px row, DR-499): a pillar icon at exactly 48 px is
+        # the 48 px drawing, its pixel fit under 2x and the master from 2x, as chapter 09's glyph() writes it
+        vb = '0 0 48 48'
+        uses = f'<use class="oa-at-1x" href="#oa-sym-{i.lower()}-48px"/><use class="oa-at-2x" href="#oa-sym-{i.lower()}"/>'
     return (f'<svg class="{cls}" viewBox="{vb}" width="{px:g}" height="{px:g}" aria-hidden="true" focusable="false" '
             f'data-icon="{i}" data-icon-family="{fam}" style="{st}">{uses}</svg>')
 

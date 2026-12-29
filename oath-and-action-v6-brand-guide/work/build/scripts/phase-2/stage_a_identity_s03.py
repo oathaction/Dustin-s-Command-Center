@@ -628,7 +628,9 @@ def s_03_6_correct():
     # size on every screen, so this view shows what the email shows: L3's print master at 48 px tall, 276.4 px wide,
     # left in the 282 by 48 px box the masthead master filled, so nothing else in the plate moves
     l3p = (f'<span class="oai-l3" role="img" aria-label="Oath &amp; Action" style="display:inline-flex;line-height:0;width:282px;height:48px">'
-           f'{mark(L3["print"], h=48, surface="white", decorative=True)}</span>')
+           # the design director's L1 (Apply 3b): the email draws the lockup 0.57 px right, by a transform, so the
+           # lockmark's field starts on 229 px and its links land on whole pixels; the view shows the same
+           f'<span style="display:block;line-height:0;transform:translateX(0.57px)">{mark(L3["print"], h=48, surface="white", decorative=True)}</span></span>')
     email = (f'<div class="oai-s-white" style="width:600px;height:96px;display:flex;align-items:center;padding:0 24px;'
              f'border:1px solid {hair("white")}">{l3p}</div>')
     body = ('<div class="oai-stack" style="gap:24px">'

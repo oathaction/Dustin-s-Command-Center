@@ -37,6 +37,11 @@ const GEN = 'work/build/scripts/phase-4/phase4_ch20_build.py';
 const L3 = 'work/build/assets/identity/lockups/20261229_L3-Horizontal-Master.svg';
 const L3P = 'work/build/assets/identity/lockups/20261229_L3-Horizontal-Print-Master.svg';   // viewBox 0 -55.09 1256.49 218.18
 const L3P_W = +(1256.49 * 48 / 218.18).toFixed(2);
+// The design director's row DD3b-1 (Apply 3b), made where the lockup is placed and not in the master: with the lockup 48 px
+// tall the lockmark's field starts 228.43 px from the left, so on a 2x or 3x screen its vertical links fall across pixel
+// edges. The dense drawing is drawn 0.57 px to the right by a transform (a margin is set on a whole pixel), so the field
+// starts on 229 px and every link lands on whole pixels, as in the email's masthead picture (email.mjs, L1)
+const L3P_DX = +(229 - 1038.31 * 48 / 218.18).toFixed(2);
 const LOCK24 = 'work/build/assets/identity/lockmark/20261109_Lockmark-24px-Master-Outline.svg';
 const LOCKS = 'work/build/assets/identity/lockmark/20261229_Lockmark-Smooth-Small-Master.svg';
 const LOCKD = 'work/build/assets/identity/lockmark/20261229_Lockmark-Smooth-Display-Master.svg';   // for 49 px and up on a 1x screen, 48 px and up on a denser one
@@ -992,7 +997,7 @@ export function site_head({ pid, parts, site, sw, theme_for = null, home_page = 
   // its print lockup, 48 px tall, for every other screen and for print (Apply 3b)
   if (!/<svg class="oa-masthead-wm oa-masthead-wm--d"/.test(head)) throw new Error('the masthead code set holds no display drawing of the wordmark (oa-masthead-wm--d)');
   head = head.replace(/(<a class="oa-masthead-home"[^>]*>)/, (m) => m + mark(L3, { cls: 'ws-l3', width: 282, height: 48, label: site.home_name, red: 'signature' })
-    + mark(L3P, { cls: 'ws-l3 ws-l3--d', width: L3P_W, height: 48, label: site.home_name, red: 'signature' }));
+    + mark(L3P, { cls: 'ws-l3 ws-l3--d', width: L3P_W, height: 48, label: site.home_name, red: 'signature', style: `transform:translateX(${L3P_DX}px)` }));
   head = head.replace(/aria-label="Parts of the site"/, `aria-label="${esc(site.nav_label)}"`)
     .replace(/>Menu<\/span><\/button>/, `>${esc(site.menu.button)}</span></button>`)
     .replace(/(id="[^"]*-menu-name">)Menu</, `$1${esc(site.menu.title)}<`)
