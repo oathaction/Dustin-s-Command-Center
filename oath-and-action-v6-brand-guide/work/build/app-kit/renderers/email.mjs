@@ -23,6 +23,11 @@ export const type = 'email';
 // smooth small master, with no crisp edges. B's 24 px master in the hinge divider is unchanged
 const L3P = 'work/build/assets/identity/lockups/20261229_L3-Horizontal-Print-Master.svg';   // viewBox 0 -55.09 1256.49 218.18
 const L3P_W = +(1256.49 * 48 / 218.18).toFixed(2);
+// The design director's L1 (Apply 3b, the look at stage 2): the lockmark is nested at x 1038.31 of the lockup's units, so with
+// the lockup 48 px tall its field starts 228.43 px from the left and its vertical links fall across pixel edges; a 1x mail
+// client then draws each as two gray columns. The lockup is drawn 0.57 px to the right, so the field starts at x 229 of 282
+// and every link lands on whole pixels; by a transform, since the browser sets a margin of 0.57 px on a whole pixel. No master changes. It comes out again if the lockmark's place in the master moves (DD3b-1)
+const L3P_DX = +(229 - 1038.31 * 48 / 218.18).toFixed(2);
 const LOCKS = 'work/build/assets/identity/lockmark/20261229_Lockmark-Smooth-Small-Master.svg';   // 24 by 24
 const AMP24 = 'work/build/assets/identity/ampersand/20261028_Amp-B-24px-Master.svg';            // 21 by 24
 const FILE = 'Email-Working-Issue';
@@ -223,7 +228,7 @@ export async function render(spec) {
   const imgv = (key, w, h, scale, html, alt, name, ground = 'charcoal') => ({ key, w, h, scale, theme: 'light', frame: false, alt: alt || '',
     html: `<div class="em-pic oa-surface-${ground}" style="width:${w}px;height:${h}px">${html}</div>`, measure: h === 0, pad_bottom: 0,
     export: { name, platform: null, expect: null, note: 'an image of the working email; no row of the specifications table covers it yet (Request R-S1)' } });
-  const l3 = mark(L3P, { cls: 'em-mk', width: L3P_W, height: 48, red: 'signature' });
+  const l3 = mark(L3P, { cls: 'em-mk', width: L3P_W, height: 48, red: 'signature', style: `transform:translateX(${L3P_DX}px)` });
   const lk = mark(LOCKS, { cls: 'em-mk', width: 24, height: 24, red: 'signature' });
   const lkN = mark(LOCKS, { cls: 'em-mk-np', width: 24, height: 24, red: 'signature' });
   const bN = mark(AMP24, { cls: 'em-b', width: 21, height: 24, attrs: 'shape-rendering="crispEdges"' });
@@ -278,7 +283,7 @@ export async function build(args) {
   const pxw = (k) => im(k).px;
   // 2. the file and its plain-text part
   const images = {
-    masthead: { file: file_of('masthead'), w: 282, h: 48, draw: () => mark(L3P, { cls: 'em-mk', width: L3P_W, height: 48, red: 'signature' }) },
+    masthead: { file: file_of('masthead'), w: 282, h: 48, draw: () => mark(L3P, { cls: 'em-mk', width: L3P_W, height: 48, red: 'signature', style: `transform:translateX(${L3P_DX}px)` }) },
     lockmark: { file: file_of('lockmark'), w: 24, h: 24, draw: () => `<span class="oa-surface-newsprint" style="display:block;width:24px;height:24px">${mark(LOCKS, { cls: 'em-mk-np', width: 24, height: 24, red: 'signature' })}</span>` },
     lockmark_dark: { file: file_of('lockmark-dark'), w: 24, h: 24, draw: () => `<span class="oa-surface-charcoal" style="display:block;width:24px;height:24px">${mark(LOCKS, { cls: 'em-mk', width: 24, height: 24, red: 'signature' })}</span>` },
     divider: { file: file_of('divider'), w: 48, h: 24, draw: () => `<span class="oa-surface-newsprint" style="position:relative;display:block;width:48px;height:24px"><span style="position:absolute;left:13.5px;top:0">${mark(AMP24, { cls: 'em-b', width: 21, height: 24, attrs: 'shape-rendering="crispEdges"' })}</span></span>` },

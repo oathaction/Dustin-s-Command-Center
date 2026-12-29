@@ -32,7 +32,7 @@
   "notes": "Drawn by the application kit (A29, from the step to the footer’s last line).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a29.json": "7592a445c2faf2c746eac21b24a1572e09380519008d2e0d686a20bf897e3131"
+   "work/build/app-kit/plates/a29.json": "f8c3c7007b8b4b869ec56e03b85a948d8d532489450764ae349c4e1586bfedf7"
   }
  },
  "s-22-10-failure": {
@@ -53,7 +53,7 @@
   "notes": "Drawn by the application kit (A29, the plain-text part).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a29.json": "7592a445c2faf2c746eac21b24a1572e09380519008d2e0d686a20bf897e3131",
+   "work/build/app-kit/plates/a29.json": "f8c3c7007b8b4b869ec56e03b85a948d8d532489450764ae349c4e1586bfedf7",
    "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "75af452774135c447e43e8e7c0107dde9c9fcdd90f0c1019df5814a1c84df300"
   }
  },
@@ -226,7 +226,7 @@
   "notes": "Drawn by the application kit (A29, the whole email at both widths).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a29.json": "7592a445c2faf2c746eac21b24a1572e09380519008d2e0d686a20bf897e3131",
+   "work/build/app-kit/plates/a29.json": "f8c3c7007b8b4b869ec56e03b85a948d8d532489450764ae349c4e1586bfedf7",
    "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "75af452774135c447e43e8e7c0107dde9c9fcdd90f0c1019df5814a1c84df300"
   }
  },
@@ -251,7 +251,7 @@
   "notes": "Drawn by the application kit (A29, images off and the dark treatment).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a29.json": "7592a445c2faf2c746eac21b24a1572e09380519008d2e0d686a20bf897e3131",
+   "work/build/app-kit/plates/a29.json": "f8c3c7007b8b4b869ec56e03b85a948d8d532489450764ae349c4e1586bfedf7",
    "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "75af452774135c447e43e8e7c0107dde9c9fcdd90f0c1019df5814a1c84df300"
   }
  },
@@ -298,13 +298,13 @@
    "work/build/exports/phase-4/20261128_Email-Footer-Lockmark-Charcoal-48x48.png": "10fcddbcb75a0edebb3caa891edf7bc6b73268c742dd911f263e4cf11fb8fd98",
    "work/build/exports/phase-4/20261128_Email-Hinge-Divider-B-96x48.png": "13d6d60579694a062c772aed5d16b332cd6076e1cbb8874bf9f9d9a953eac00f",
    "work/build/exports/phase-4/20261128_Email-Hinge-Divider-B-Charcoal-96x48.png": "a8d308a26457aafae7b1f89961b732f11d7f6d295e34d697d41ef947d4a59776",
-   "work/build/exports/phase-4/20261128_Email-Masthead-L3-564x96.png": "ac784a6a9791d0eabdd768e01b617074da5c47faa041036a6d882b4897d685ac",
-   "work/build/exports/phase-4/20261128_Email-Working-Issue-375-Dark.png": "75dd781d4286ab56aaa9c5b310a0dd5d8230956b116ed23a03c22dbfb6405a72",
+   "work/build/exports/phase-4/20261128_Email-Masthead-L3-564x96.png": "0f33ec11281f865ffa95a79cd827ab1fcb9ae0a42b5ddb0dc6847a6f9383bf8c",
+   "work/build/exports/phase-4/20261128_Email-Working-Issue-375-Dark.png": "3838ffc9ed44e19bd9e96af1327b6ab6f1234acd4ef7852272e15307246f6745",
    "work/build/exports/phase-4/20261128_Email-Working-Issue-375-Images-Off.png": "6ec341ed953e8843d35bf42afd396264a67bf33752ddd4e66ac8a5e3e6ad6ff4",
-   "work/build/exports/phase-4/20261128_Email-Working-Issue-375-Light.png": "f810b302ceb91e5dea118a920da155377e3d205550345507d6431656fa11bfd8",
-   "work/build/exports/phase-4/20261128_Email-Working-Issue-600-Dark.png": "5ce94fb9b8e45591860ecb910314bfee756cfd8fc39a44bf214acfffd882056c",
+   "work/build/exports/phase-4/20261128_Email-Working-Issue-375-Light.png": "e636ea79c397eb8f3ae560a1c3e2da940ee26152dfb5685ab033f2a3bb3201d1",
+   "work/build/exports/phase-4/20261128_Email-Working-Issue-600-Dark.png": "4e3a822bff700d5b5a60819a1b103bd0f17e3aa39cdf255f29911c6af257f7a0",
    "work/build/exports/phase-4/20261128_Email-Working-Issue-600-Images-Off.png": "c6f1db08ffdf4b016af69c3831edf92c2528ae663183b38436c9b564ca66b050",
-   "work/build/exports/phase-4/20261128_Email-Working-Issue-600-Light.png": "c6107e1c919e02bcf8c9638d628292c9fd13c75669b0109623ba4dae849eea6b"
+   "work/build/exports/phase-4/20261128_Email-Working-Issue-600-Light.png": "d924d960ec84f7631afd60b1ff11c3cc714562c61df0a57bd3b6aeedb67b5e6f"
   }
  },
  "s-22-opener": {
@@ -317,7 +317,7 @@
   "readable": true,
   "kit_inputs": {
    "work/build/app-kit/plates/a26.json": "8c96b3fcb0a8bb1f2394771ae4c3257f001f54b6f5985d33b4276a4044bd20ea",
-   "work/build/app-kit/plates/a29.json": "7592a445c2faf2c746eac21b24a1572e09380519008d2e0d686a20bf897e3131"
+   "work/build/app-kit/plates/a29.json": "f8c3c7007b8b4b869ec56e03b85a948d8d532489450764ae349c4e1586bfedf7"
   }
  }
 }
