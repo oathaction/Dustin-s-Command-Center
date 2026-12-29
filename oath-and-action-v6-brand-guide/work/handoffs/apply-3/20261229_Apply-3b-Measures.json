@@ -61,7 +61,7 @@
   "work/build/guide/specimens/s-03-lockups.html": 60112,
   "work/build/guide/specimens/s-03-minimums.html": 8061,
   "work/build/guide/specimens/s-03-misuse.html": 6082,
-  "work/build/guide/specimens/s-03-opener.html": 7824,
+  "work/build/guide/specimens/s-03-opener.html": 7786,
   "work/build/guide/chapters/04-ampersand.json": 25906,
   "work/build/guide/specimens/s-04-1-correct.html": 8742,
   "work/build/guide/specimens/s-04-1-failure.html": 5175,
@@ -1074,6 +1074,19 @@
      "path": "work/build/guide/specimens/s-20-5-failure.html",
      "before": 4276,
      "after": 4343
+    }
+   ]
+  },
+  {
+   "time": "2026-12-29T21:27:44Z",
+   "owner": "MS",
+   "label": "the opener's wide L1 places the display master itself (the closing checks' one failure)",
+   "bytes": -38,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-03-opener.html",
+     "before": 7824,
+     "after": 7786
     }
    ]
   }

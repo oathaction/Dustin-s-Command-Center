@@ -423,10 +423,13 @@ OPENER_CSS = OPENER_CSS.replace("%LIFT1%", _op3_lift(OP3_LIFT1)).replace("%LIFT7
 
 @spec
 def s_03_opener():
+    # Apply 3b (C3, DR-494): s-03-lockups now places L5's file and carries no display wordmark of its own, so the
+    # opener's wide L1 places the display master itself; a <use> of that plate's copy would point at no element.
+    wide_l1 = wordmark(108 * OP3_K5, decorative=True)
     LIB.REF[0] = "s-03-lockups"
     try:
         # the four to start with, then the three for taglines and sections; every call and size as before Apply 3
-        first = [("L1", "Wordmark", (wordmark(108 * OP3_K5, decorative=True), wordmark(32, decorative=True))),
+        first = [("L1", "Wordmark", (wide_l1, wordmark(32, decorative=True))),
                  ("L3", "Masthead", l3_small(24)),
                  ("S1", "Stacked", s1(100 * OP3_K5, decorative=True)),
                  ("L8", "Monogram", mark(L8["today"], w=120, decorative=True))]

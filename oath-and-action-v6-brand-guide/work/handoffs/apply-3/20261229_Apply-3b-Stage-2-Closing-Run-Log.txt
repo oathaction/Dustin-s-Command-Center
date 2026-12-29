@@ -1,0 +1,55 @@
+start 21:03:14
+gen16-a exit 0 21:03:15
+kit-16 (A21) exit 0 21:03:19   A21 1920-light-chart: 800 by 450 px at 2.4 (1920 by 1080); ink to 600.31, band 0,848,1920,232, source 624 to 794.6999999999999 (4 lines), captions 864 to 956; Newsprint 73.8, dark 22.1, red 0.02, 1 panel(s); 0 fault(s)   A21 1920-light-ga
+gen16-b exit 0 21:03:20
+gen20-a exit 0 21:03:21
+kit-20 (A04 A05 A06 A07 A08 A09 A10 A50) exit 0 21:04:25 
+gen20-b exit 0 21:04:26
+gen21-a exit 0 21:04:26
+kit-21 (A11 A12 A13 A14 A15 A16 A17 A18 A19 A20) exit 0 21:07:45 atlas test: 1408 PASS, 0 FAIL; self-test PASS 
+gen21-b exit 0 21:07:46
+gen22-a exit 0 21:07:46
+kit-22 (A22 A23 A25 A26 A27 A28 A29) exit 0 21:08:15   A29 375-end: 375 by 584 px; words 13 to 26 px; Newsprint 84.9, dark 1.9, red 5.64, 0 panel(s) (not judged here); 0 fault(s)   A29 plain-text: 600 by 1896 px; words 15 to 15 px; Newsprint 0, dark 1.6, red 0, 0 panel(s) (not judged here); 0
+gen22-b exit 0 21:08:15
+gen23-a exit 0 21:08:18
+s95 placed exit 0
+s95 chart exit 0 21:08:20
+kit-23a (A30 A31 A32 A33 A34 A35 A36 A37) exit 0 21:08:48   A37 linkedin-card: 1006 by 627 px; words 10.4 to 50.6 px; Newsprint 22.1, dark 14.9, red 0.13, 2 panel(s) (not judged here); 2 legend line(s) for 3 note(s), the frame without them; 0 fault(s)   A37 share: 1200 by 630 px, no frame; 2026120
+kit-23b (A38 A39 A40 A41 A43) exit 0 21:09:59   A43 page-5: 1080 by 1350 px; words 36.56 to 42.19 px; Newsprint 80, dark 17.8, red 0.08, 1 panel(s); 0 fault(s)   A43 page-6: 1080 by 1350 px; words 36.56 to 73.13 px; Newsprint 74.8, dark 21.9, red 0.08, 1 panel(s); 0 fault(s) 
+gen23-b exit 0 21:10:01
+gen24-a exit 0 21:10:01
+kit-24a (A44) exit 0 21:10:51   A44 p20 (Back cover): 3 blocks on their baselines, all within 0.1 pt; 11 word runs; frame 2,202 bytes; 0 fault(s); craft clean; soft hyphens: none   A44 press PDF: 20261205_Research-Brief-01-Press-PDFX4.pdf, 3,863,540 bytes; 0 preflight f
+kit-24b (A03) exit 0 21:10:52   A03 p03 (Key findings): 21 blocks on their baselines, all within 0.1 pt; 27 word runs; frame 5,666 bytes; 0 fault(s); craft clean; soft hyphens: none 
+gen24-b exit 0 21:10:52
+gen25-a exit 0 21:10:53
+kit-25-A45 (A45) exit 0 21:11:06   A45 grid: 1456 by 1056 px; words 13.33 to 92 px; Newsprint 62.6, dark 1.3, red 0, 0 panel(s); 20261205_Explainer-Open-Primaries-Grid-Proof-1456x1056.png; 0 fault(s)   A45 press PDF: 20261205_Explainer-Open-Primaries-Press-PDFX4.pdf, 3,756
+kit-25-A46 (A46) exit 0 21:11:15   A46 second_sheet: 816 by 1056 px at 2 (1632 by 2112); words 26.66 to 29.34 px; Newsprint 0, dark 0.4, red 0, 0 panel(s) (not judged here); 20261215_Letterhead-Second-Sheet-Proof-1632x2112.png; 0 fault(s)   A46 press PDF: 20261205_Letterhe
+kit-25-A47 (A47) exit 0 21:11:28   A47 data: 1920 by 1080 px; words 28 to 80 px; Newsprint 93.4, dark 4.4, red 0, 0 panel(s) (not judged here); 20261205_Slides-Open-Primaries-Briefing-4-Data-1920x1080.png; 0 fault(s)   A47 ask: 1920 by 1080 px; words 28 to 288 px; Newsprin
+kit-25-A48 (A48) exit 0 21:11:50   A48 photograph: 2304 by 3456 px; words 40 to 256 px; Newsprint 89.1, dark 8, red 0.77, 0 panel(s) (not judged here); 0 fault(s)   A48 press PDF: 20261205_Poster-Hearing-Workshop-Press-PDFX4.pdf, 3,736,748 bytes; fonts CID TrueType, CID Tr
+kit-25-A49 (A49) exit 0 21:11:59   A49 standing: 2144 by 816 px; words 24 to 120 px; Newsprint 90.9, dark 5.9, red 0.05, 0 panel(s) (not judged here); 20261205_Table-Tent-Sign-In-Standing-Proof-2144x816.png; 0 fault(s)   A49 press PDF: 20261205_Table-Tent-Sign-In-Press-PDF
+kit-samples-A01 (A01) exit 0 21:12:00 
+kit-samples-A02 (A02) exit 0 21:12:08 
+preflight exit 0
+gen25-b exit 0 21:12:48
+gen22-c exit 0 21:12:49
+gen23-c exit 0 21:12:50
+gen20-c exit 0 21:12:51
+gen24-c exit 0 21:12:52
+gen25-c exit 0 21:12:52
+strict build exit 0 21:13:26
+page 15656567 warnings 0 rules 466 specimens 890
+export_checks exit 0 169 of 169 views pass
+check-dimensions exit 0   of them, 66 against a size the platform states (read, measured or a search result) and 248 against the studio's choice or a figure not found (82 of them on rows marked not-found); 1 with a waiver
+tracker guard exit 0 the two-word names break alike at 656 kit px
+verapdf 20261205_Explainer-Open-Primaries-Reading-Letter.pdf isCompliant="true"
+verapdf 20261205_Letterhead-Reading-Letter.pdf isCompliant="true"
+verapdf 20261205_Poster-Hearing-Workshop-Reading.pdf isCompliant="true"
+verapdf 20261205_Research-Brief-01-Reading-Letter.pdf isCompliant="true"
+verapdf 20261205_Table-Tent-Sign-In-Reading.pdf isCompliant="true"
+verapdf 20261205_Slides-Open-Primaries-Briefing.pdf isCompliant="true"
+verapdf 20261201_LinkedIn-Document-Household-Income-By-Fifth-2025.pdf isCompliant="false"
+compare vs start: 55 same, 168 moved, 0 new, 0 gone, of 223 files
+closing_checks exit 1 FAIL: 10 pages, the email, the transcript, the reader; 1 failure(s)   the guide, references: 1 reference(s) by id find no element: use href="#s-03-lockups--m-20261229-wordmark-display-master" 
+done 21:20:04
+--- after the run: the main session's fix of chapter 03's opener (its wide wordmark places the display master itself), the identity chain, a strict build of 15,659,813 bytes with 0 warnings, and the closing checks again on that page:
+PASS: 10 pages, the email, the transcript, the reader; 0 failure(s)
