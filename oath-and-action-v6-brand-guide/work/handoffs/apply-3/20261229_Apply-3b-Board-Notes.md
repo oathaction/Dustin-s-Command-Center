@@ -34,11 +34,16 @@ Kept current so a new run can go on from here. Times are UTC, read from the cloc
 - 23:44: stage 3's part is ready behind one switch. `STAGE3_OPEN` in the data file is False. Set it True and ten views of Spec 17's pages to watch stand in the B26 card, from the recipes in `PICS_STAGE3` (today is `S/stage2`, built is the tree). I tried the switch with stage 2's exports on both sides: 187 pictures, 0 gaps; then set it back and took the trial pictures out.
 - 23:45: the final `--check` passed on the build that stands (figures under Tested). After it I changed one sentence in Not tested and one number's form in the board's own Tested line; both sit in the Tested panel, which the check's record of the page body leaves out, so the page still carries that check's result. **Done: the board builds, its check passes, and the slots are marked.**
 
+- 23:49 to 23:53, the second run, for the words. The copy editor's file `work/boards/apply-3/board-editor-rows.json` held 59 rows and 25 flags. All 59 rows are placed in the data file; none is refused. Row 31 is placed with its opening changed ("Your answer of December 10 named 65 seconds, and this adds four (DR-466)."), since the editor's form opened the sentence on a code. Rows 3, 5, 6 and 7 are made at the source: the group's `out` line is gone, and its opening line says once that each can come out. All 25 flags are resolved in the data file but flag 13's second half, the placeholder text in the main session's slots and stage 3's slot, which I was told to leave.
+- What the flags changed beyond words: the builder now reads chart S106's measure line and source line from its spec at each build (`{s106_measure}`, `{s106_source}`), and the line on scrolling sideways is written only for a picture 390 px wide or wider. A 350 px phone capture therefore has no such line, though at a 360 px window its box scrolls by 22 px.
+- Flag 11's row is AL3b-2 (the back strip's read-aloud name): it is a register row and no ask, and the board now says it needs no answer.
+- 23:52: `--check` passed on the new build, 205,047 bytes (figures under Tested). The new text file is `S/a3b/BB/board/20261229_Apply-3-Board-Text.md`, 879 lines.
+
 ## What is built
 
 - `work/build/scripts/apply/apply3_board_build.py`: the builder. It holds no sentence. Modes: the page; `--check`; `--gaps`; `--cut [--only]`; `--shoot list` and `--shoot N`; `--spare`.
 - `work/build/scripts/apply/apply3_board_data.py`: every word, the one dict of figures (`FIGURES`), and each picture's recipe (`PICS`).
-- `work/boards/apply-3/20261215_Apply-3-Board.html`: 202,223 bytes, one page, its pictures linked as files.
+- `work/boards/apply-3/20261215_Apply-3-Board.html`: 205,047 bytes, one page, its pictures linked as files.
 - `work/boards/apply-3/img/20261229_*.webp`: 167 pictures, 3,329,868 bytes, each WebP with no loss.
 - The cards, 34: the identity landing (C1, C2, C3, C4, C5, C6 with DR-498, B35, B30, T1, T5, T9, and the studio's rulings R-B and L1); the first sitting (DR-486, DR-487, DR-489, DR-490, DR-491, B11, B13, B24, B25, B27, B28, B29, chart S106's guide, the eleven package A findings); December 29 (DR-505, DR-506, DR-508 with its sixteen rows, DR-509, DR-510, DR-512); stage 3 (B26 as a marked slot, Spec 17b).
 - The record: the bytes, the exports, 25 rows of places the build left a finding, a candidate or a nearest form, what moves on to chat 17.
@@ -59,12 +64,12 @@ Kept current so a new run can go on from here. Times are UTC, read from the cloc
 - **The bytes:** `_F` at the head of the data file's figures (`page_now`, and `final`), then the three sentences of the record's "The bytes" if stage 3 needs its own line.
 - **Tested and Not tested:** `TESTED['tested']`, `TESTED['not_tested']` and the two slot lines.
 - **The built pictures after stage 3,** as above.
-- **The copy editor's read** of the data file's words (the text as the page prints it is `S/a3b/BB/board/20261229_Apply-3-Board-Text.md`, 878 lines).
+- **The copy editor's read** of the data file's words (done once; the text as the page now prints it is `S/a3b/BB/board/20261229_Apply-3-Board-Text.md`, 879 lines).
 - **One thing I could not find:** the task names "the poster's fifth ink" among the departures. No notes file of December 29 and no row of the decision log I read says it, so the record's table has the Stone links row (EK3b-1, DD3b-5) and no row on a fifth ink. The main session adds it if it is a finding.
 
 ## Tested
 
-- The board's own check, 23:45 UTC (the second run; the first, at 23:41, read the same), on the final build: axe 0 faults at 1440, 390 and 360 px in the light and the dark theme (six runs); the page scrolls sideways by 0 px; 60 in-page links, 0 unresolved; 167 pictures, 0 not loaded, 0 drawn at any width but the file's own.
+- The board's own check, 23:52 UTC, on the build with the copy editor's rows (the runs of 23:41 and 23:45 on the earlier words read the same): axe 0 faults at 1440, 390 and 360 px in the light and the dark theme (six runs); the page scrolls sideways by 0 px; 60 in-page links, 0 unresolved; 167 pictures, 0 not loaded, 0 drawn at any width but the file's own.
 - The board's text check on the same build: 0 em or en dashes, 0 filler words, 0 straight apostrophes, every alt 12 characters or more, every picture sized at its file's own pixels, no heading skip, no duplicate id, every in-page link resolving, no figure left unfilled.
 - The clean copy of ed4f1708 builds 15,595,414 bytes with exit 0, the weight Apply 2 closed on.
 - Each plate id I photograph stands once on each of the three pages (a count by script).
@@ -76,4 +81,4 @@ Kept current so a new run can go on from here. Times are UTC, read from the cloc
 - The board by eye beyond four pictures of it at 1440 and 390 px; nothing of it in the dark theme by eye (axe read both themes).
 - Every picture by eye: I opened sheets of about 50 of the 167.
 - The pictures against stage 3: every built picture is stage 2's base.
-- The words by a copy editor.
+- The words after the copy editor's rows went in: no second read by an editor.

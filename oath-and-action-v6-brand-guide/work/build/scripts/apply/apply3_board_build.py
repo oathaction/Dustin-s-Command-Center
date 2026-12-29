@@ -23,7 +23,8 @@ Apply 2 board's, the fresh-eyes board's, Gate 4's and board 2's).
 Every word the board shows is in apply3_board_data.py, beside this file: the cards, the lists, the figures, the
 captions' forms and each picture's recipe. This script holds no sentence of its own. The one text it reads from
 elsewhere is the editor's table "Rows for Dustin by name" (work/handoffs/apply-3/20261229_Apply-3b-Editor-Notes.md),
-whose Today and Proposed cells stand in DR-508's table word for word.
+whose Today and Proposed cells stand in DR-508's table word for word, and chart S106's measure line and source line
+(work/build/chart-kit/specs/s106.json), which a sentence takes as {s106_measure} and {s106_source}.
 
 It writes one page, work/boards/apply-3/20261215_Apply-3-Board.html, and pictures into work/boards/apply-3/img/ under
 names that start 20261229_, each a WebP with no loss. Its check files and the board's text for the copy editor go to
@@ -93,6 +94,8 @@ GAPS = []
 PICS = [0]
 I = {}
 PX = ' class="px"'
+HINT_FROM = 390   # a picture this wide or wider carries the line on scrolling sideways, shown only where its box scrolls
+S106 = ROOT / 'work/build/chart-kit/specs/s106.json'
 
 
 # ================================================================ small helpers
@@ -124,6 +127,7 @@ def slot(what, key='slot_k'):
 def fill(text, extra=None):
     """{name} in a sentence becomes the figure of that name from the data file's one dict, with thousands separators."""
     vals = dict(D.FIGURES)
+    vals.update(I.get('read') or {})
     vals.update(extra or {})
 
     def one(m):
@@ -412,8 +416,9 @@ def figure(f, kind, label, spec, alt=None):
     w, h = wh
     PICS[0] += 1
     hard = spec.get('scale', 1) >= 1 and not spec.get('smooth')
-    cap = (f'<span class="label">{e(kind)}</span><span class="vh">. </span><span class="note">{e(how_shown(spec, w))}</span>'
-           f' <span class="note hint">{e(D.SAY["scroll_hint"])}</span>')
+    cap = f'<span class="label">{e(kind)}</span><span class="vh">. </span><span class="note">{e(how_shown(spec, w))}</span>'
+    if w >= HINT_FROM:   # a narrower picture never needs the line (the copy editor's flag 25)
+        cap += f' <span class="note hint">{e(D.SAY["scroll_hint"])}</span>'
     alt = alt or (kind + '. ' + plain(label).rstrip('.') + '.')
     return (f'<figure class="pic{" scrolls" if w > COLW else ""}" style="--w:{w}px"><div class="sbox"><a class="imglink" href="img/{e(f)}" target="_blank" rel="noopener">'
             f'<img{PX if hard else ""} src="img/{e(f)}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{e(alt)}">'
@@ -708,6 +713,9 @@ def build(args):
     cr = CHECK_DIR / 'check-results.json'
     if cr.is_file():
         I['check'] = json.loads(cr.read_text())
+    # chart S106's own measure and source lines, word for word, for the card that prints its counts
+    spec = json.loads(S106.read_text(encoding='utf-8')) if S106.is_file() else {}
+    I['read'] = {'s106_measure': spec.get('measure_line', ''), 's106_source': spec.get('source_line', '')}
     out = rep = fails = None
     for _ in range(2):   # the first pass's text check goes into Tested on the second
         GAPS.clear()
