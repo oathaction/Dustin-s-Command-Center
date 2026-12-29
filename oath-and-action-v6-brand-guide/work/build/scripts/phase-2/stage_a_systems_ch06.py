@@ -702,7 +702,14 @@ def build(ctx):
                 'related': ['03', '04'],
                 'builders': ['Tracking lives in each style’s <code>letter-spacing</code> property, in em, so it scales with '
                              'the size: <code>letter-spacing: var(--oa-type-h3-letter-spacing)</code>. Leave body text at '
-                             'the font’s own spacing.'],
+                             'the font’s own spacing. '
+                             # Apply 3b, stage 3 (B26, Spec 17b): the editor's row K2c, word for word
+                             'In the title, section and figure styles, the build wraps each r that a letter follows in '
+                             'a span of its own and sets that span’s <code>letter-spacing</code> to the font’s own '
+                             'kerning for the pair, so the gap after the r takes no tracking. A span cuts the font’s '
+                             'kerning at its edges, so a capital the font kerns against r, such as T, is wrapped too '
+                             'when it stands right before such an r, with the style’s tracking plus the font’s '
+                             'kerning, and it stays as close to the r as it stands today.'],
             },
             {
                 'id': '06.5', 'title': 'Line up figures in tables, and give negatives the true minus sign.',

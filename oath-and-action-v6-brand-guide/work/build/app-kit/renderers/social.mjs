@@ -15,7 +15,7 @@
 import fs from 'fs';
 import path from 'path';
 import { spawnSync } from 'child_process';
-import { ROOT, esc, mark, pair_r, platform, safe_boxes, type_css } from '../lib.mjs';   // B26 (Apply 3b; Spec 17b, R15): pair_r() sets the r alone in each title, section and figure line this renderer draws
+import { ROOT, esc, mark, pair_r, pair_unwrap, platform, safe_boxes, type_css } from '../lib.mjs';   // B26 (Apply 3b; Spec 17b, R15): pair_r() sets the r alone in each title, section and figure line this renderer draws
 import { FIG_MAX, FIG_MIN, WM, WORDMARK, render as post_render, wordmark } from './social-post.mjs';
 import { render as share_render } from './share-image.mjs';
 import { keyline } from './hinge-keyline.mjs';
@@ -57,8 +57,10 @@ export const kicker = (k) => `<p class="so-k">${esc(k[0])}<span class="s">${esc(
 // chat 14b (the editor's ED14b-1, BB14-1): a view's words for the alt the kit builds, block by block, each block ending
 // with a stop where its words lack one ("2025. 1 of 6."), and a hinge headline's B read as its own label, "and" (AL-69)
 // blocks(h): the drawn blocks' words in order; with { chart: false } a chart drawing (svg.oac-svg) stands as null in the list
+// B26 (Apply 3b; R15, item 2): the words are read with B26's spans taken out, since each tag reads as a space here and a
+// span stands inside its word; an alt, a label and a manifest line then read as they did before the spans
 export function blocks(h, { chart = true } = {}) {
-  let t = h.replace(/<svg\b(?=[^>]*\bclass="so-b")(?=[^>]*\baria-label="([^"]*)")[^>]*>[\s\S]*?<\/svg>/g, (m, l) => ` ${l} `);
+  let t = pair_unwrap(h).replace(/<svg\b(?=[^>]*\bclass="so-b")(?=[^>]*\baria-label="([^"]*)")[^>]*>[\s\S]*?<\/svg>/g, (m, l) => ` ${l} `);
   if (!chart) t = t.replace(/<svg\b(?=[^>]*\bclass="oac-svg")[^>]*>[\s\S]*?<\/svg>/g, '\u0001\u0002\u0001');
   return t.replace(/<title>[\s\S]*?<\/title>|<desc>[\s\S]*?<\/desc>/g, '')
     .replace(/<\/(?:p|h1|h2|h3|table)>|<\/svg>(?=\s*<\/div>)/g, (m) => m + '\u0001')

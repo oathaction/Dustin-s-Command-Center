@@ -23,18 +23,57 @@ Kept current so a new run can go on from here. Times are UTC, read from the cloc
 - `work/boards/apply-3/img/` (pictures whose names start `20261229_`)
 - this notes file
 
+## Status, continued
+
+- 23:22 to 23:39: the pictures. `--cut` wrote the export cuts; eight browser runs, each after the gate's "OK to open one", one browser a run: the export pages at their densities (twice, the second for one narrower clip), and seven plate runs by `apply3b_plate_shot.cjs` (today's page at 1440 px 1x, 390 px 1x and 1440 px 2x; stage 2's base page at the same three; the clean build of ed4f1708 at 1440 px 1x).
+- 23:39: the words are in the data file. First build: 167 pictures placed, 0 gaps.
+- 23:41: `--check` passed (figures under Tested). The stage 3 slot and the main session's slots are marked on the page.
+- Two slips of mine, both harmless: the first two readings of the browser gate shared a call with another command (every later one stood alone), and a syntax check with `py_compile` left two `.pyc` files in the scripts' `__pycache__`, which I took out.
+
+- 23:43: I photographed the board itself at ten places, 1440 and 390 px, in one browser after the gate's OK (a script in scratch), and opened four of the pictures: panel 1, the C1 card at both widths, DR-508's table. Each reads as meant; a wide picture scrolls in its box on the phone and the page does not.
+- 23:44: stage 3's part is ready behind one switch. `STAGE3_OPEN` in the data file is False. Set it True and ten views of Spec 17's pages to watch stand in the B26 card, from the recipes in `PICS_STAGE3` (today is `S/stage2`, built is the tree). I tried the switch with stage 2's exports on both sides: 187 pictures, 0 gaps; then set it back and took the trial pictures out.
+- 23:45: the final `--check` passed on the build that stands (figures under Tested). After it I changed one sentence in Not tested and one number's form in the board's own Tested line; both sit in the Tested panel, which the check's record of the page body leaves out, so the page still carries that check's result. **Done: the board builds, its check passes, and the slots are marked.**
+
 ## What is built
 
-(nothing yet)
+- `work/build/scripts/apply/apply3_board_build.py`: the builder. It holds no sentence. Modes: the page; `--check`; `--gaps`; `--cut [--only]`; `--shoot list` and `--shoot N`; `--spare`.
+- `work/build/scripts/apply/apply3_board_data.py`: every word, the one dict of figures (`FIGURES`), and each picture's recipe (`PICS`).
+- `work/boards/apply-3/20261215_Apply-3-Board.html`: 202,223 bytes, one page, its pictures linked as files.
+- `work/boards/apply-3/img/20261229_*.webp`: 167 pictures, 3,329,868 bytes, each WebP with no loss.
+- The cards, 34: the identity landing (C1, C2, C3, C4, C5, C6 with DR-498, B35, B30, T1, T5, T9, and the studio's rulings R-B and L1); the first sitting (DR-486, DR-487, DR-489, DR-490, DR-491, B11, B13, B24, B25, B27, B28, B29, chart S106's guide, the eleven package A findings); December 29 (DR-505, DR-506, DR-508 with its sixteen rows, DR-509, DR-510, DR-512); stage 3 (B26 as a marked slot, Spec 17b).
+- The record: the bytes, the exports, 25 rows of places the build left a finding, a candidate or a nearest form, what moves on to chat 17.
+
+## How the pictures were made, and how to make them again
+
+- Built pictures were cut from `S/stage2` (the exports of a5d18f07) and photographed on `S/close3/guide.html`. For the export cuts and the page run I set `OA_BOARD_BUILT_EXPORTS=S/stage2/oath-and-action-v6-brand-guide/work/build/exports/phase-4`, since the two engineers were changing the tree. Without that variable the builder reads the tree's exports. `OA_BOARD_GUIDE` names the built page (default `S/close3/guide.html`).
+- After stage 3: `--cut` makes every export cut again from the closing tree (no browser); `--shoot list` then names the browser runs. Runs 2, 3 and 4 are the built plates, run 1 the export pages. The pictures of today need no new run.
+- A plate's raw capture stays in `S/a3b/BB/board/shoot/`, and `--cut` shapes each plate again from it, so a new box needs no browser.
+- Where each picture came from, with its box, its scale and the hash of its source, is in `S/a3b/BB/board/pictures.json` (scratch, since the room allows no file beside the board).
+- The DR-508 table reads the Today and Proposed cells of rows N1 to N16 from the editor's notes at each build, word for word; the sixteen "where" labels are in the data file.
+- I used the design director's boxes (`S/a3b/DD/tools/b1.json`, `b2.json`) and cut each side as its own file, where its pairs are sheets with both sides and a label drawn into the picture. So no file of `S/a3b/DD/pairs/` is copied; each of its export pairs I use is made again by the builder.
 
 ## What waits for the main session
 
-(to come)
+- **Panel 1:** `PANEL1['asks']` (a list, empty today), `PANEL1['reply_line']` and `PANEL1['reply_note']`.
+- **Stage 3:** set `STAGE3_OPEN = True` in the data file, run `--cut` (the tree's exports are then the built side) and build. Ten views of Spec 17's pages to watch are written (`_STAGE3_READY`, recipes in `PICS_STAGE3`, today `'stage2'`). Still to add by hand there: a word that opens on "Tr", one balanced block, and Rule 06.4's and Rule 24.2's rows as a words table or a plate (a card in `STAGE3_CARDS`). For a guide plate of stage 3, today is `S/close3/guide.html` (source `'stage2'`) and built is the page `OA_BOARD_GUIDE` names. The B26 card's text and the section's opening line say "still being built": change both when it is built.
+- **The bytes:** `_F` at the head of the data file's figures (`page_now`, and `final`), then the three sentences of the record's "The bytes" if stage 3 needs its own line.
+- **Tested and Not tested:** `TESTED['tested']`, `TESTED['not_tested']` and the two slot lines.
+- **The built pictures after stage 3,** as above.
+- **The copy editor's read** of the data file's words (the text as the page prints it is `S/a3b/BB/board/20261229_Apply-3-Board-Text.md`, 878 lines).
+- **One thing I could not find:** the task names "the poster's fifth ink" among the departures. No notes file of December 29 and no row of the decision log I read says it, so the record's table has the Stone links row (EK3b-1, DD3b-5) and no row on a fifth ink. The main session adds it if it is a finding.
 
 ## Tested
 
-(nothing yet)
+- The board's own check, 23:45 UTC (the second run; the first, at 23:41, read the same), on the final build: axe 0 faults at 1440, 390 and 360 px in the light and the dark theme (six runs); the page scrolls sideways by 0 px; 60 in-page links, 0 unresolved; 167 pictures, 0 not loaded, 0 drawn at any width but the file's own.
+- The board's text check on the same build: 0 em or en dashes, 0 filler words, 0 straight apostrophes, every alt 12 characters or more, every picture sized at its file's own pixels, no heading skip, no duplicate id, every in-page link resolving, no figure left unfilled.
+- The clean copy of ed4f1708 builds 15,595,414 bytes with exit 0, the weight Apply 2 closed on.
+- Each plate id I photograph stands once on each of the three pages (a count by script).
+- Pictures I opened as sheets: the cover and the poster, today beside built; 17 of the cut pairs; the two DR-512 crops and Rule 10.9's crop; six of the phone plates; T9, B29, B35's Rule 10.9, T1, Rule 04.3's failure plate and L6 at 1440 px; the home page's icons at 1x and 2x, the dense bar's lockmark and the 360 px bar at three densities.
 
 ## Not tested
 
-(nothing yet)
+- The board in Safari, Firefox or a screen reader, at 1024 px, or inside the host's real wrapper.
+- The board by eye beyond four pictures of it at 1440 and 390 px; nothing of it in the dark theme by eye (axe read both themes).
+- Every picture by eye: I opened sheets of about 50 of the 167.
+- The pictures against stage 3: every built picture is stage 2's base.
+- The words by a copy editor.

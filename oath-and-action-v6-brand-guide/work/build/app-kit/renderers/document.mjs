@@ -20,7 +20,7 @@
 import fs from 'fs';
 import path from 'path';
 import { spawnSync } from 'child_process';
-import { ROOT, esc, pair_r, type_css } from '../lib.mjs';   // B26 (Apply 3b; Spec 17b, R15): pair_r() sets the r alone in each title, section and figure line this renderer draws
+import { ROOT, esc, pair_r, pair_unwrap, type_css } from '../lib.mjs';   // B26 (Apply 3b; Spec 17b, R15): pair_r() sets the r alone in each title, section and figure line this renderer draws
 import { GEN23, ROW_MIN, build_views, chart_still, chip, composed, page_words, pick } from './kit-frame.mjs';
 // the pages key their overlay for ROW_MIN, the 262 px a page draws alone in its row at a 360 px window (the four-width check)
 import { sign_off, hinge_b, kicker, sized, word_overlaps, phrases_faults, block_words, name_mark } from './social.mjs';
@@ -181,7 +181,7 @@ async function pages_of(spec) {
       + name_mark(M, WM_Y) + sign_off(920, 1190) + `</section>`;
   });
   // AL-67's words in order, for check-dimensions.py: each page's first words and its place
-  const order = P.map((b, i) => [b.replace(/<title>[\s\S]*?<\/title>|<desc>[\s\S]*?<\/desc>/g, '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim().split(' ').slice(0, 4).join(' '),
+  const order = P.map((b, i) => [pair_unwrap(b).replace(/<title>[\s\S]*?<\/title>|<desc>[\s\S]*?<\/desc>/g, '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim().split(' ').slice(0, 4).join(' '),
     place.replace('{n}', i + 1).replace('{total}', n)]).flat();
   return { W, s, d, title, head, tag, html, n, faults, src_text, rows, order, record, place, site, heads };
 }

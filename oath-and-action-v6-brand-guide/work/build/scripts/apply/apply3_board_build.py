@@ -37,6 +37,8 @@ scale; a reduced picture is made here too and says its percent.
 Where the pictures come from (each can be pointed elsewhere by its variable):
   today, the identity landing    the exports of 839c165a (S/start) and S/open/guide.html
   today, the first sitting       the exports of ed4f1708 (S/a3b/BB/ed4) and a strict build of a clean copy of it
+  today, stage 3                 the exports of a5d18f07 (S/stage2) and S/close3/guide.html
+  as first built, the L1 card    three email pictures of 42d25494 (S/a3b/BB/c42, by git show)
   built                          OA_BOARD_BUILT_EXPORTS, or the tree's exports; OA_BOARD_GUIDE, or S/close3/guide.html
 --shoot opens one browser a run, only when the chat's browser gate prints "OK to open one". A plate of the guide's
 page is photographed by apply3b_plate_shot.cjs; an export page at a stated density by a small script this file writes
@@ -78,6 +80,7 @@ SRC = {
     'start': {'exports': _CHAT / 'start' / _EX, 'guide': _CHAT / 'open/guide.html'},
     'ed4': {'exports': _CHAT / 'a3b/BB/ed4' / _EX, 'guide': _CHAT / 'a3b/BB/out-ed4/guide.html'},
     'c42': {'exports': _CHAT / 'a3b/BB/c42', 'guide': None},
+    'stage2': {'exports': _CHAT / 'stage2' / _EX, 'guide': _CHAT / 'close3/guide.html'},
     'built': {'exports': Path(os.environ.get('OA_BOARD_BUILT_EXPORTS') or ROOT / 'work/build/exports/phase-4'),
               'guide': Path(os.environ.get('OA_BOARD_GUIDE') or _CHAT / 'close3/guide.html')},
 }
@@ -573,14 +576,14 @@ def sec_tested():
         C = None   # the check read an earlier build
     out = [f'<section aria-labelledby="h-tested" id="tested"><h2 id="h-tested">{inline(T["title"])}</h2>', f'<p>{inline(T["lede"])}</p>']
     for key in ('tested', 'not_tested'):
-        out.append(f'<h3 id="h-{key}">{inline(T[key + "_title"])}</h3>')
+        out.append(f'<h3 id="list-{key.replace("_", "-")}">{inline(T[key + "_title"])}</h3>')
         if T.get(key + '_slot'):
             out.append(slot(T[key + '_slot'], 'slot_main'))
         out.append(rows_html(T[key], 4))
     S = D.SAY
     own = [fill(S['own_text'], {'line': I.get('text_line', '')}), fill(S['own_pics'], {'pics': PICS[0]})]
     if C:
-        own.append(fill(S['own_check'], {'ran': C['ran'], 'axe': C['axe_total'], 'widths': listed([n(w) for w in C['widths']]), 'overflow': C['overflow_total'],
+        own.append(fill(S['own_check'], {'ran': C['ran'], 'axe': C['axe_total'], 'widths': listed([str(w) for w in C['widths']]), 'overflow': C['overflow_total'],
                                          'links': C['links'], 'broken': C['broken'], 'imgs': C['imgs'], 'unloaded': C['unloaded'], 'scaled': C['scaled']}))
     nt = list(S['own_not'])
     if not C:
