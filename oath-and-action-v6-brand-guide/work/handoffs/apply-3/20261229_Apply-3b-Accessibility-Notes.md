@@ -8,6 +8,8 @@ R1 to R14 are in `20261215_Apply-3-Accessibility-Notes.md` and stand. These ruli
 
 - 18:34 UTC: run started. Brief, role file, rules 1 to 20, R10 to R14, Spec 17 and the seven lockup names read.
 - R15, R16 and "For the engineers" are written and final, 18:37 UTC. No file but this one is changed. I wait for the main session to resume me for the check of the built stage 2.
+- Second turn, the check of stage 2 as built, started 21:30 UTC, on the clean build of commit 42d25494 and the exports in `work/build/exports/phase-4/`.
+- **The check, stage 2, is written, 21:59 UTC: no Musts, one Should (EK).** It stands under its own heading after "For the engineers".
 
 ## Rulings
 
@@ -106,9 +108,62 @@ R11, restated with R-A, for the guide's masthead, the colophon's lockmark, the c
 4. **Count in print:** 1, the smooth drawing, for every mark that prints. The guide's own masthead is hidden in print, so its count is 0 and its colophon's is 1. Prove it on a PDF from `page.pdf()` as well as under print media, since a printed page may answer the 1x query (see Requests, 1).
 5. **Forced colors:** the same counts. The shown drawing is `CanvasText` throughout, ampersand and lever included, so each new drawing must carry the class the forced-colors rule names (`.wm`, `.sign-mark`, `.oa-masthead-amp`, and the kit's own).
 
+## The check, stage 2
+
+Read on `S/clean2/out/guide.html` (the clean build of commit 42d25494) and the exports, in Chromium 159. Scripts and outputs are in `S/a3b/AL/`.
+
+### Musts
+
+None, for EM, ES or EK.
+
+### Shoulds
+
+| # | Owner | Where | What is wrong | The exact fix | Proof |
+|---|---|---|---|---|---|
+| S1 | EK | The site's masthead from 48em, both L3 drawings (`.ws-l3`, `.ws-l3--d`; `web-site.mjs`), under forced colors | L3 keeps the page theme's own ink, where item 5 of "For the engineers" asks for the system's text color. In most cases it still reads: Charcoal on white, Newsprint on black. It fails for a reader whose system palette is dark and who has chosen **Light** in the footer's theme switch. The words draw #121212 on #000000 and disappear, leaving a red ampersand and the lever (`fc-chosenlight.png`). The link's name and focus are whole, and a logotype has no contrast floor in 1.4.3, so no criterion fails. The exports of 839c165a do the same, so stage 2 did not cause it. The footer's lockmark has a milder form: its nodes follow the system and its grid lines and lever do not | In `web-site.mjs`'s forced-colors rule, add `.ws .ws-l3{color:CanvasText;--amp:currentColor;--lever:currentColor;--link:currentColor;--line:currentColor}`, and give `.ws .ws-foot .sig svg` the same four variables. The guide's own shell already does this for `.sign-mark`. No pixel moves outside forced colors | With a dark system palette and Light chosen, at 1440 px, every fill in the shown L3 computes to `CanvasText` |
+
+If the main session holds S1 as outside stage 2's named changes, it is register row AL3b-3 below.
+
+### Item by item
+
+**1. R11, the marks with more than one drawing: passes.** One drawing is displayed, and it is the right one, in every case read at 1440, 390 and 360 px and at 1x, 1.5x and 2x.
+
+| Mark | Link's name in the accessibility tree | Print media | Forced colors |
+|---|---|---|---|
+| The guide's masthead | "Oath & Action", from one named image | Hidden, no link in the tree | One color, `CanvasText`, all three drawings |
+| The guide's colophon lockmark | None: both drawings are hidden from the tree, the tagline beside them is text | The smooth drawing, one | One color, `CanvasText`, both drawings |
+| `c-18-masthead`, live stage, light and dark | "Oath & Action", from one named image | The display drawing, one | One color, the system's link color |
+| `c-18-masthead`, pasted from the page's own three code blocks with `tokens.css` | "Oath & Action", from one named image | The display drawing, one | One color, the system's link color |
+| The home page, the atlas's loop R18, the article page | "Oath & Action, home", from one named image | One, the display drawing or L3's print master | One drawing; its color is S1 |
+| The three kit pages' footer lockmarks | None: hidden from the tree | One, smooth | One drawing; its color is S1 |
+
+The kit's name is "Oath & Action, home", which these pages carried before stage 2 and R16 keeps. The code set's three blocks are the same as its source files.
+
+**2. C6, B in the headline's ink on a phone: passes.** At 390 px, all 13 B's in the eight plates of chapters 01 and 02 compute rgb(18, 18, 18) on rgb(220, 217, 210), 13.29 to 1, the same as their headlines at 26 px. So do chapter 04's four at 26 px: the opener, both cards of Rule 04.2 and the third headline of Rule 04.3.
+- *Name:* each B is an image named "and". Each plate stage is one image with its own alt, which spells the headline with "and" (chapters 01 and 02) or "&" (chapter 04).
+- *What a sighted reader sees:* the four alts that describe B's color give both cases, for example "red from 48em wide and Charcoal on a phone" (`s-01-18-correct`, `s-02-27-correct`, `s-04-opener`), or name Charcoal at 26 px (`s-04-3-correct`). `s-04-2-correct` says "in the headline’s Charcoal". The other alts name no color for B, so none is false.
+- *Forced colors:* a plate keeps its own colors, so a reader sees the same Charcoal B on Newsprint. B carries its meaning by its shape and its place, so losing the red loses no information (1.4.1).
+- *From 48em:* B is red with its Charcoal keyline, as before.
+
+**3. The lockups on chapter 03's plates: passes.** On `s-03-opener`, `s-03-lockups`, `s-03-l6` and `s-03-4-correct`, L4 to L7 each give one image with the specimen name R16 lets stand. No file's `<title>` is in chapter 03's plates, and no name or alt on the page holds "master file" or a finding code. The plates show L7 with Track and Connect alone. Explain and Act are placed nowhere on chapter 03's plates, so their names are R16's and unread as built.
+
+**4. The 48 px pillar icons: passes.** 75 switches stand on the guide's page, in chapters 01, 09 and 20. Each shows one of its two drawings, and all 75 are hidden from the tree, at 1440 px at 1x and 2x and at 390 px at 1x. The word beside each icon is the name, read once: "Explain, Track, Connect, Act". On the home page (A06) the four are hidden too, and a cell reads heading, link "Explain", then its line.
+
+**5. The reading PDFs: passes.** I compared the brief, the letter and the slides with 839c165a.
+- In all three, every `/Figure` and its `/Alt` is the same as at the start. The lockup on the brief's cover, the one on its last page, the letter's mark and the first slide's mark each read "Oath & Action", one figure each.
+- The tags of the brief's cover, page 3 (a page head) and page 20, the letter and slides 1 and 3 of the PDF are the same as at the start, word for word.
+- On every page of the three files, no painted path or text stands outside a tag or an artifact, and none has a tag the tree does not own. Each page paints as many tagged and artifact marks as it did at the start.
+
+**6. B07's accessibility, for the creative director's rescore.**
+1. The end frame now meets WCAG 1.2.5. The step, the place with docket USBC-2026-0760, and the tagline are each spoken while the frame shows them, from 0:56 to 1:09.
+2. All four caption files keep the docket number whole on one line, for 5.9 or 6 seconds, and the transcript prints it. Rule 23.12 says how to speak it so a listener can type it.
+3. What held it at 3 is gone. My reading is **4**.
+4. It stays under 5 for one reason in the video: the name plate at 0:03, "Dustin Cathcart, Founder and Editor, Oath & Action", is never said (AL3-1). The upright frame's wordmark is not said either, so a listener never hears who made the video. One spoken line with the host's name, role and "Oath & Action" would mend both.
+5. The video is not made. No voice has read the number at this pace, so the reading rests on the script, the cue files and the frames.
+
 ## Requests
 
-1. **Main session, on R-A in print (ES and EK build it).** R-A says the smooth drawing serves print, but its query names no medium. If Chromium answers `resolution: 1dppx` when it prints, the pixel master would print. I have not run it. ES or EK tests one `page.pdf()` first. If the pixel master shows, the fix is `screen and` before each half of the query, which leaves every screen as ruled. The end mark (`END_CSS`) has the same query and is outside this chat's named changes, so it would be a register row.
+1. **Settled: the main session tested in Chromium 159 that the 1x query matches neither print media nor a PDF, so the smooth drawing prints.** The request as I wrote it: **Main session, on R-A in print (ES and EK build it).** R-A says the smooth drawing serves print, but its query names no medium. If Chromium answers `resolution: 1dppx` when it prints, the pixel master would print. I have not run it. ES or EK tests one `page.pdf()` first. If the pixel master shows, the fix is `screen and` before each half of the query, which leaves every screen as ruled. The end mark (`END_CSS`) has the same query and is outside this chat's named changes, so it would be a register row.
 2. **EK, for stage 3: `pdf_tags.py`** needs the change in R15, item 5. It moves no pixel.
 3. **ED: row K2 is final as drafted.** Its sentence matches R15.
 
@@ -124,8 +179,20 @@ R11, restated with R-A, for the guide's masthead, the colophon's lockmark, the c
 |---|---|---|---|---|---|---|
 | AL3b-1 | R16 | The `<title>` of the seven landed lockup files, `work/build/assets/identity/lockups/20261229_L4` to `L7` | A person who downloads a file and pastes it into a page gets a production note with finding codes as its name and tooltip | Set each title to the file's name in R16 and move the note to a comment; it moves no pixel (DR-506's form) | The masters are landed and locked, and no answer names their titles | Open |
 | AL3b-2 | R16 | The brief's back strip (A44), `strip_read_aloud` in `phase4_ch24_words.py`: "Oath & Action, our editorial signature: A country that answers to its people." | It says "our editorial signature", words the strip does not show, where R16's name is shorter | "Oath & Action. A country that answers to its people." | It fails no criterion, and no answer names a change to it | Open |
+| AL3b-3 | The check, stage 2, S1 | The site's masthead from 48em and the footer's lockmark, under forced colors (`web-site.mjs`) | With a dark system palette and the site's Light theme chosen, L3's words draw #121212 on black and disappear | S1's rule | Found in the check; the start's exports do the same, and no answer names it | Open, for the main session: EK now, or the register |
 
 ## Tested
+
+The second turn, the check of stage 2:
+
+- **The kit's three pages and the pasted masthead** (`chk2.cjs`, `fc.cjs`): the accessibility tree and names at 1440, 390 and 360 px, at 1x, 1.5x and 2x, in print media and in forced colors. The first script changed the density of an open page and read two article cases before the page had caught up, so its picks there were wrong. `fc.cjs` opened a fresh page for each case at 1440 and 390 px, and every pick was right.
+- **Forced colors on the kit,** light and dark palettes, today's exports beside 839c165a's; then the dark palette with Light chosen (`forcedlight.cjs`), on both.
+- **The guide's marks** (`g3.cjs`): on a small page cut by script from the built page, with its head and styles, masthead, colophon, code set and chapters 01, 02 and 04's plates, unchanged. On the whole page (`guide.out`) I also read the names and counts at the three widths and in print media, before that run was stopped by its time limit. Its density picks had the same lag, so I do not count them.
+- **The hinge headlines, chapter 03's lockups and the 48 px switches,** on the whole built page (`plates.out`); chapter 04's B's on the small page.
+- **The three reading PDFs** (`tags2.py`, `pdf_tags.py` in its report mode, which said each file was unchanged).
+- **The video:** the four caption files, the transcript, Rule 23.12 as built and the upright end frame, by eye.
+
+The first turn, the rulings:
 
 - In the slides' reading PDF, the `/H2` "A voter enrolled in one party can’t vote …" has no space between its pieces "party" and "can", where its line breaks. Its `/ActualText` puts the space back. This is the loss R15, item 5, guards against, and a `/P` has no such mend.
 - The structure trees of three approved reading PDFs (the brief, the slides and the poster, in `work/build/exports/phase-4/`), by my walker `span_tree.py` in my scratch: in the brief, each kerning span is its own `/NonStruct`, and the two headings I read that hold one carry no `/ActualText`. My walker found no apostrophe span on the poster.
@@ -134,9 +201,20 @@ R11, restated with R-A, for the guide's masthead, the colophon's lockmark, the c
 
 ## Not tested
 
+The second turn:
+
+- Any real screen reader, a real Windows contrast theme, or a phone. Forced colors is Chromium's emulation.
+- The guide's print media on a real PDF of the guide. The main session's test covers the query.
+- The other seven working pages of the kit: EK counted their drawings; I read three.
+- The explainer, the poster, the table tent and the LinkedIn document's tags.
+- The whole guide page at 1.5x and in forced colors; the small page stood in for it.
+- veraPDF: I took EK's result.
+- **One lapse:** the first try at `g3.cjs` started in the same call as a gate read that said "WAIT: load 4.13", and ran until its 500-second limit. A short run on the start's home page followed it in that call. Every other run waited for "OK to open one". The main session may want to know this if the guide check ran slowly between about 21:45 and 21:54 UTC.
+
+The first turn:
+
 - The pair's span itself, on any page or export: stage 3 is not built. R10's scratch measure of `hou<span>rs</span>` in December, on Chromium 158, gave the whole word in the name and in the PDF's text.
 - The lost space in a `/P` after a pair: I infer it from the slides' heading and the code of `line_spaces()`, and have no built `/P` that shows it.
-- Whether Chromium answers `resolution: 1dppx` in print.
 - Any real screen reader. VoiceOver on an iPhone may stop at each text piece of a line that is no heading; this container cannot show it.
 - A browser's own translation of a page with these spans.
-- No browser ran in this turn.
+- No browser ran in the first turn.
