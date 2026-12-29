@@ -116,7 +116,7 @@ def kerner(path):
 def build():
     path, rel, ur = face()
     kern, upm, cmap = kerner(path)
-    chars = sorted(chr(cp) for cp in cmap if in_range(cp, ur) and cp > 0x20)
+    chars = sorted(chr(cp) for cp in cmap if in_range(cp, ur) and cp >= 0x20)   # the space and the no-break space among them
     letters = [c for c in chars if unicodedata.category(c).startswith('L')]
     em = lambda u: round(u / upm, PLACES)
     g = lambda c: cmap[ord(c)]
@@ -162,11 +162,13 @@ def check():
 def self_test():
     t = build()['weights'][str(WEIGHT)]
     bad = []
-    # the main session's measures in Chromium 159 (apply3b_kern_table_probe.cjs), to a tenth of a thousandth of an em
-    for part, c, want in (('after_r', 'e', -0.0181), ('before_r', 'T', -0.0743), ('before_r', 'W', -0.0181), ('after_r', 'a', 0)):
+    # four values of this face's GPOS table, each proved in Chromium 159 on the kit's own page (Engineer P's notes, stage 3,
+    # proof 1: the gap after a wrapped r against the same two letters at letter-spacing 0): r then e is -58 units of 2048,
+    # r then v +34, T then r -116, and V then r has no pair
+    for part, c, want in (('after_r', 'e', -0.0283), ('after_r', 'v', 0.0166), ('before_r', 'T', -0.0566), ('before_r', 'V', 0), ('after_r', 'n', 0)):
         got = t[part].get(c, 0)
-        if abs(got - want) > 0.0002:
-            bad.append(f'{part} {c}: {got}, measured {want}')
+        if abs(got - want) > 0.00005:
+            bad.append(f'{part} {c}: {got}, the face holds {want}')
     # a plant: a table with one value changed must fail the check
     if os.path.exists(TABLE):
         have = json.load(open(TABLE, encoding='utf8'))

@@ -221,3 +221,20 @@ Every line is a check I ran in this run, in scratch.
 ## Status, step 2 (stage 3 open)
 
 - 23:08 UTC. The main session's "stage 3 open" read, with its five rulings and section 3.5 of the brief (Spec 17b, "the r alone"). The span is now one letter with `letter-spacing` alone, no margin; T, V and W before a wrapped r are wrapped too; dates take neither the word space nor a span; the base is a5d18f07. First: `work/build/app-kit/kern-after-r.json` from the font file, since Engineer G waits for it. Then section 3.5's three proofs in scratch, then the tree.
+- **kern-after-r.json: written, 23:10 UTC** (`work/build/app-kit/kern-after-r.json`, 12,188 bytes, by `work/build/app-kit/tools/kern_after_r.py --write`; `--check` and `--self-test` pass). **Engineer G, its shape:**
+  ```
+  { "about": "...",
+    "font": { "family": "Inter Tight", "weight": 800, "file": "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin.woff2", "sha256": "...", "units_per_em": 2048, "unicode_range": "..." },
+    "styles": ["title", "section", "figure"],
+    "weights": { "800": {
+      "after_r":     { "e": -0.0283, "v": 0.0166, ... },   // r, then this letter: the r span's letter-spacing in em. A letter not listed is 0
+      "before_r":    { "T": -0.0566, "W": -0.0337, ... },  // this character, then r: its span's letter-spacing is the style's tracking plus this
+      "before_that": { "T": { "A": -0.0908, ... }, ... }   // for each character of before_r, the characters that kern before it: where one stands before it, leave the word unwrapped
+    } } }
+  ```
+  **The font's own table differs from the main session's measures, in both lists. Read this before typing a rule from them.** By the face's GPOS `kern` feature (2,048 units to the em):
+  - **r, then a letter.** -0.0283 em before c, d, e, g, o and q (the measure said -0.0181 before c, e, o, q and 0 before d and g); -0.0205 before a; **+0.0249 before f and t; +0.0166 before v, x and y; +0.0083 before w** (the measure said 0 for all of these); and before the capitals A, J, T, Z and the accented forms of a, c, e, o, y. 47 letters in all. Every other letter is 0.
+  - **A character, then r.** T -0.0566 (the measure said -0.0743); W -0.0337 (it said -0.0181); **V has no pair** (it said -0.0743); and four the measure did not name: **F -0.0103, Y and Ý -0.0396, the apostrophe and the closing double quote (’ ”) -0.021,** with the underscore at +0.0454.
+  - My own measure in Chromium 159 at step 1, on the kit's page with the kit's font (`carrier_test.cjs`, 56 px), agrees with the font's table and not with the probe: r to v stood 0.92 px (0.0164 em) wider with its kerning than without, where the table holds +0.0166; v to e lost 0.98 px (0.0175 em), where the table holds -0.0171. I think the probe measured a fallback face: it reads `document.fonts.ready` before any text uses the face, so the face may not have loaded when the widths were read. Section 3.5's proof 1 settles it in the browser; I run it next and write the result here.
+  - So the characters to wrap before r are, by the font, **F, T, W, Y, Ý, ’ and ”** (and the underscore), not T, V and W. In `report-page.mjs` and `slide-deck.mjs` the apostrophe already stands in its own span (FE8-14), so nothing is lost there. Words like "we’re" on a screen are the case.
+  - A pair is kerned only where one face draws both characters. The table is the Latin face's; a letter of the Latin Extended face after r meets it with no kerning, so it takes 0.
