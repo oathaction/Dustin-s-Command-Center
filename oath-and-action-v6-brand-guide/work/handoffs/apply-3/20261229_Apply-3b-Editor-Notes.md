@@ -16,7 +16,9 @@ Three terms, used the same way in every row. A **1x screen** gives each CSS pixe
 - 19:41 UTC: **second run started,** resumed by the main session: the plates are built. Its rulings read: J36 to J40 and J43 to J47 typed by EM; J41 and J42 not typed and bound for Dustin by name; my reading of R-E for Rule 04.1 confirmed; no rule row says which 48 px pillar drawing an export or a print takes. Reading EM's, ES's and EK's notes and the built plates. Nothing new is written yet.
 - 19:49 UTC: **the words that waited on plates are written,** under “Second run: the plates as built”. For EM: J6a and J6b (Rule 08.1's correct caption and alt), J6c and J6d (Rule 03.6's caption and its email tag, to type with the plate's change to L3's print master), J48 (one word in `s-12-index`, on the main session's word), and a signature on every other plate EM named and on its five lines. For ES: J30a to J30c (one alt, and the builders lines of Rules 09.3 and 10.4 from the switch as built), J49 to J53 (five captions and alts of the chapter 01 and 02 plates C6 reaches; the main session names the typist). My three “tell me” lines are closed by ES's answers. **“Rows for Dustin by name” holds 18 rows, N1 to N18, typed by nobody.** I typed nothing into a generator and opened no browser.
 - 21:30 UTC: **third run started,** resumed by the main session for stage 2's read: the text diff's map, the engineers' words without a row of mine, and N1 to N16 as landed (DR-508). Nothing new is written yet.
-- **19:49 UTC, what I wait for:** the main session's word on J48 and on who types J49 to J53; ES's measured width of the 48 px row (Requests, 5); the text diff at the stage's end; stage 3.
+- 21:34 UTC: **stage 2's read is done.** The map is `work/handoffs/apply-3/20261229_Apply-3b-Stage-2-Text-Diff.md`: 66 of 66 changed units mapped, none unmapped, and the one changed script named (the chart card's copy of the lockmark, C1). N1 to N16 landed word for word (DR-508), checked against the built page and chapters; N17 and N18 landed too, typed under DR-499. The engineers' words without a row of mine are read as built under “Third run: stage 2 as built”: all signed, **no correction asked**. I typed nothing into a generator and opened no browser.
+- **21:34 UTC, what I wait for:** stage 3 on the main session's word (K1 to K3 for the engineer it names, and Rule 24.2's two rows, which I type in `phase4_ch24_words.py`), then stage 3's text diff.
+- **19:49 UTC, what I waited for at the end of the second run:** the main session's word on J48 and on who types J49 to J53; ES's measured width of the 48 px row (Requests, 5); the text diff at the stage's end; stage 3.
 - **18:46 UTC, what I waited for at the end of the first run:** no plate is built. EM's Status of 18:41 UTC says no chain has run, and ES's shows no build. I wait for the engineers' lines that name each redrawn plate (the table under “Plates I wait for”), then write J6 and J30 and sign J44 to J47 against the built markup under `work/build/guide/specimens/`. I also wait for the main session's word on Requests 1 and 2, and for stage 3.
 
 ## Words for EM
@@ -226,9 +228,50 @@ Written after the main session resumed me at 19:41 UTC. I read each plate's own 
 
 “Which drawing of a mark a piece takes” is signed, with one word to change so the README uses the guide's name for the file: “the email's masthead draws L3 from its print lockup” becomes “the email's masthead draws L3 from its print master”.
 
+## Third run: stage 2 as built (21:34 UTC)
+
+Read on the page at commit 42d25494 (`S/clean2/out/guide.html`), in the built chapters and in the engineers' notes as they stood at 21:02 UTC.
+
+### Words for EK
+
+No correction.
+
+| Where | As built | Verdict |
+|---|---|---|
+| Rule 22.3, row “Welcome image” (DR-509) | 1,360 by 630 px on Charcoal, twice the 680 by 315 px box Substack draws at a 1440 by 900 window: L1 from the display master, 689 px wide, capitals 70 px | Signed. The built mark is 688.73 px wide with capitals of 70.4 px (your “Step B, DR-509”), and the row keeps the form it had |
+| Rule 22.3, row “As drawn” (DR-509) | 38 px tall at 1440 and 20 px tall in a phone’s 358 px column | Signed. The clause “inside the 24 px master’s range” had no subject once the picture left that master, as in N8. Both figures hold as built, 38.0 and 20.0 px |
+| `s-22-3-failure` and `s-22-3-correct`, captions and alts | Unchanged | Signed. Neither names a master, and each is still true of the picture |
+| “Step C, DR-510”: Rule 20.6's row “Pillar row”, `s-20-5-failure`'s caption and alt | Unchanged: “the 48 px pillar icon in one color” | Signed. The row names a size and no drawing, so it is true of the 48 px switch |
+| `s-20-9-correct`, two measured shares | 77.7 and 71.1 percent Newsprint, where 77.6 and 71.0 stood | Signed. Figures the kit measures; both stay inside Rule 20.9's 60 to 85 percent, and no word moved |
+| `s-24-opener`, nine pictures' weights; `s-25-9-correct`, the poster's “Inks: 5” | Figures alone | Signed as figures the build prints from the files. The ink count is your register row EK3b-1, which is a printer's question and no wording row |
+| `README.md`, “print master” | Typed | Signed |
+
+### Words for ES
+
+No correction.
+
+| Where | As built | Verdict |
+|---|---|---|
+| J30a to J30c, J49 to J53, N17, N18, and N1, N2, N10 to N16 | Typed as written | Signed: each reads on the page as my tables give it |
+| Rule 09.1, row “48 px row”, “the row’s 592 px” | Unchanged | Signed. Your measure of 19:44 UTC is 591.86 px, so 592 is true to the whole pixel. My Request 5 is answered and no row joins the list |
+| Rule 01.20's why | Unchanged | Stands, as I read it in the second run |
+| `code-c-18-masthead`: the head comment and the two new comments | As you wrote them | Signed in the second run; they print in the built page as written |
+| The masthead's third drawing | One more named image, “Oath & Action” | Signed: the name is the mark's own, and R11's count is the accessibility lead's to prove |
+
+### Words for EM
+
+No correction.
+
+| Where | As built | Verdict |
+|---|---|---|
+| J6a to J6d and J48 | Typed as written | Signed. `s-03-6-correct`'s email view now draws L3's print master, so J6c's caption is true of the plate, and my fallback caption (Requests, 8) is not needed |
+| `s-04-3-failure` and `s-04-3-corrective`, the tag “True size, 390 px wide” | The figure alone | Signed as a figure. The width itself is the design director's to judge (your Request 3) |
+| Your five lines of “Words for ED to read” | As signed at 19:49 UTC | Stand |
+| `s-03-opener` | No word moved by the main session's fix of its reference | Nothing to sign |
+
 ## Rows for Dustin by name
 
-**Nobody types these.** Each is a row or a line in an approved chapter that the landing makes untrue or incomplete and that no answer names. “Proposed” says only what the guide or the kit now draws, from the engineers' built figures. Rule numbers are the built guide's.
+**Typed since: Dustin approved N1 to N16 on December 29 (DR-508), and N17 and N18 were typed on the main session's word under DR-499. All eighteen landed word for word; see the map of stage 2's text diff.** When this table was written nobody typed these. Each is a row or a line in an approved chapter that the landing makes untrue or incomplete and that no answer names. “Proposed” says only what the guide or the kit now draws, from the engineers' built figures. Rule numbers are the built guide's.
 
 | # | Where | Today | Proposed | What makes it untrue or incomplete |
 |---|---|---|---|---|
@@ -267,10 +310,10 @@ Written after the main session resumed me at 19:41 UTC. I read each plate's own 
 2. **(Answered: confirmed and typed.)** Main session: Rule 04.1's clause (J34) is my reading of R-E, and it differs from the form the first sitting showed. DR-500 gives the 16 px master to a wordmark 16 to 19 px tall on a screen under 2x and gives ampersand B alone nothing new. So the clause in Rule 04.1 sends a reader to the wordmark's rule and leaves B alone on the display master on every denser screen, as R-A builds it. If you meant Rule 04.1 to print “from 16 to 23 px tall, a screen under 2x keeps the 16 px master”, that sentence gives B alone a second switch that no card showed and no engineer builds, and I would not type it without an answer by name.
 3. **(Answered: no row; see the last note under the by-name list.)** ES, with J30: which 48 px pillar drawing does an exported image or a printed page take? No decision says. DR-499 names screens under 2x and screens from 2x.
 4. **(Answered by ES at 18:53 UTC: all three stand.)** EM and ES: three “tell me” lines stand in the notes above (the masthead's display widths in J15, a pillar master's line at 24 px in J26, another symbol left on its own line in J27). Each row is final unless your build says otherwise.
-5. **ES: the built width of the 48 px pillar row.** Rule 09.1's row “48 px row” prints 592 px. Give me the row's width as built, to the whole pixel. If it is 592 the row stands; if not, the figure joins the by-name list.
-6. **Main session: J48.** `s-12-index` says the hinge diagram “Shows our idea whole: understand, then impact”. The diagram now reads IMPROVE. DR-496 names every line that says IMPACT, and this one says it in lower case. I recommend EM types “understand, then improve” under DR-496.
-7. **Main session: who types J49 to J53.** `guide_editor_ch01.py` and `guide_editor_ch02.py` have no writer in the brief's table. ES ran their build for C6.
-8. **Main session: J6c and J6d are true only of the plate you described,** with the email view drawn from L3's print master. If the view stays on the masthead master, the caption's last sentence must go, and I would write: “Three mastheads at true size, each as a 1x screen draws it: the site at 1440 px, the site on a 390 px phone and a 600 px email header.”
+5. **(Answered at 19:44 UTC: 591.86 px, so 592 stands.)** ES: the built width of the 48 px pillar row. Rule 09.1's row “48 px row” prints 592 px. Give me the row's width as built, to the whole pixel. If it is 592 the row stands; if not, the figure joins the by-name list.
+6. **(Answered: typed by EM under DR-496.)** Main session: J48. `s-12-index` says the hinge diagram “Shows our idea whole: understand, then impact”. The diagram now reads IMPROVE. DR-496 names every line that says IMPACT, and this one says it in lower case. I recommend EM types “understand, then improve” under DR-496.
+7. **(Answered: ES typed them.)** Main session: who types J49 to J53. `guide_editor_ch01.py` and `guide_editor_ch02.py` have no writer in the brief's table. ES ran their build for C6.
+8. **(Answered: the plate was changed, so J6c and J6d stand.)** Main session: J6c and J6d are true only of the plate you described, with the email view drawn from L3's print master. If the view stays on the masthead master, the caption's last sentence must go, and I would write: “Three mastheads at true size, each as a 1x screen draws it: the site at 1440 px, the site on a 390 px phone and a 600 px email header.”
 
 ## Routine calls
 
@@ -319,8 +362,12 @@ None.
 - Second run: the search for the by-name list. Every built chapter (`work/build/guide/chapters/*.json`, all 26 and the proofs), every plate's visible text and labels (935 files under `specimens/`), every manifest's alts, the generators and words modules of chapters 16 and 20 to 25, the generators of chapters 01, 02, 05 to 07, 11, 13 to 15, 18, 19 and 26, and `app-kit/README.md`, for “48 px master”, “twice its size”, “24 px master”, “16 px master”, “masthead master”, “display master”, “four masters”, “IMPACT”, “print master”, “pixel master” and “lockmark master”; then every sentence outside chapters 03, 04 and 08 that speaks of a hinge ampersand's red or keyline (`S/a3b/ED/scan.py`). I read each hit and kept the ones the landing makes untrue or incomplete.
 - Second run: the script check on the new sections: no em dash and none of the listed words.
 
+- Third run: the map of stage 2's text diff. I read all 376 runs of the 66 units, matched each to a row, a decision or an engineer's named line, and checked by script that the map lists every changed id with the tool's run count. I compared the two pages' 155 inline scripts one by one to name the changed one.
+- Third run: N1 to N18 as landed, each proposed sentence searched on the built page's text with tags, links and no-break spaces taken out, and Rule 03.2's lines read in the built chapter.
+
 ## Not tested
 
+- Third run: the tool's own limits hold for the map: it reads no word a style sheet prints or a script makes, and no drawing.
 - First run: no chain had run when I wrote. (The second run read the plates; J44 to J47 are signed.)
 - Second run: I read markup and saw no picture, since I open no browser. That a pixel master looks stepped beside its smooth twin at 48 and 24 px (J6b's clause) rests on the two files' outlines.
 - Second run: `s-03-6-correct`'s email view as the main session described it. The built plate still drew the masthead master when I read it, so J6c and J6d are unread against a plate.
