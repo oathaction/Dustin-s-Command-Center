@@ -495,16 +495,32 @@
        14.0,
        0.0
       ]
+     },
+     {
+      "ink": "oa.color.palette.stone",
+      "cmyk": [
+       59,
+       43,
+       29,
+       36
+      ],
+      "total": 167,
+      "cmyk_in_file": [
+       59.0,
+       43.0,
+       29.0,
+       36.0
+      ]
      }
     ],
-    "count": 4,
+    "count": 5,
     "tac_max": 276.1,
     "tac_max_page": 1,
     "tac_max_read": "separations, 150 dpi, overprint simulated",
     "tac_limit": 280,
     "passes": true,
     "tac_max_vector": 261,
-    "black_plate_overprinting": 50,
+    "black_plate_overprinting": 44,
     "black_plate_knocking_out": 0,
     "rgb": 0,
     "color_spaces": {},
@@ -829,6 +845,22 @@
       ]
      },
      {
+      "ink": "oa.color.palette.stone",
+      "cmyk": [
+       59,
+       43,
+       29,
+       36
+      ],
+      "total": 167,
+      "cmyk_in_file": [
+       59.0,
+       43.0,
+       29.0,
+       36.0
+      ]
+     },
+     {
       "ink": "oa.color.tint.stoneN70",
       "cmyk": [
        27,
@@ -859,22 +891,6 @@
        2.0,
        46.0
       ]
-     },
-     {
-      "ink": "oa.color.palette.stone",
-      "cmyk": [
-       59,
-       43,
-       29,
-       36
-      ],
-      "total": 167,
-      "cmyk_in_file": [
-       59.0,
-       43.0,
-       29.0,
-       36.0
-      ]
      }
     ],
     "count": 10,
@@ -884,7 +900,7 @@
     "tac_limit": 280,
     "passes": true,
     "tac_max_vector": 261,
-    "black_plate_overprinting": 874,
+    "black_plate_overprinting": 868,
     "black_plate_knocking_out": 0,
     "rgb": 0,
     "color_spaces": {},
