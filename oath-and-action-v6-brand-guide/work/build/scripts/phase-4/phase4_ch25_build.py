@@ -256,7 +256,7 @@ SC = (f'.pg{{fill:{ctx.v("oa.color.surface.newsprint")};stroke:{ctx.v("oa.color.
       f'.bl{{stroke:{ctx.v("oa.color.palette.prussian")};stroke-width:3;fill:none}}'
       f'.fo{{{ctx.ty("label")};fill:{ctx.v("oa.color.text.primary.onNewsprint")}}}'
       f'.fd{{{ctx.ty("figure", fixed="ceil")};letter-spacing:-0.08em;fill:{ctx.v("oa.color.text.primary.onNewsprint")}}}')
-WM = 'work/build/assets/identity/wordmark/20261028_Wordmark-Display-Master.svg'
+WM = 'work/build/assets/identity/wordmark/20261229_Wordmark-Display-Master.svg'
 
 
 # Rule 25.7's plate on phones (chat 15d, the engineer's measure, the main session's edit): under 35.5em the poster's two

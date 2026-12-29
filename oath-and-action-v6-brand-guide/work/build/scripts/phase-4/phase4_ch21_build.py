@@ -2035,7 +2035,7 @@ def master(path, w, h, style, red='signature'):
     return f'<span class="mk"{dr}><img data-inline src="{path}" alt="" width="{w}" height="{h}" style="{style}"></span>'
 
 
-WM24 = 'work/build/assets/identity/wordmark/20261028_Wordmark-24px-Master.svg'
+WM24 = 'work/build/assets/identity/wordmark/20261229_Wordmark-24px-Master.svg'
 INK_NEWS = ('color:var(--oa-color-text-primary-on-newsprint);--amp:var(--oa-color-identity-signature-on-newsprint);'
             '--lever:var(--oa-color-identity-signature-on-newsprint)')
 

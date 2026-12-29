@@ -82,9 +82,10 @@ export function today() {
 }
 
 // The plate's own style, scoped by class: the frame, the scaled drawing, the switch and the overlay. Colors only by token.
-// DR-389: a frame shows as drawn in a forced-colors mode, as an image does. DR-383 (BR-1): in the guide's scaled frames the
-// sign-off lockmark draws with geometricPrecision, so its 1 px links never snap away; the exports, drawn at true pixels with no
-// .oa-app-scale around them, keep crispEdges. FE13-17 (Apply 2, A1-EC-2): a frame whose drawing ends on a dark band draws a
+// DR-389: a frame shows as drawn in a forced-colors mode, as an image does. DR-383 (BR-1) set the sign-off lockmark's
+// crisp edges back to its geometry in the guide's scaled frames; Apply 3b (C1, DR-492): the sign-off is the smooth display
+// master (data-oa-sign-off="lockmark-smooth-display-at-96") and carries no crisp edges anywhere, so that rule is gone.
+// FE13-17 (Apply 2, A1-EC-2): a frame whose drawing ends on a dark band draws a
 // strip of that ground past its foot (.oa-app-foot, kit-frame.mjs), cut here at the frame's own edge
 export const PLATE_CSS = `
 .oa-app-plate{display:grid;gap:8px;max-width:100%;margin:0 0 32px}
@@ -100,7 +101,6 @@ export const PLATE_CSS = `
 .oa-app-art{forced-color-adjust:none}
 .oa-app-frame:has(.oa-app-foot){overflow:hidden}
 .oa-app-frame:has(.oa-app-foot) svg.oa-app-scale{overflow:visible}
-.oa-app-scale [data-oa-sign-off][shape-rendering=crispEdges]{shape-rendering:geometricPrecision}
 .oa-app-safe{display:none}
 .oa-app-plate:has(.oa-app-switch input:checked) .oa-app-safe{display:inline}
 .oa-app-safe .shade{fill:var(--oa-color-text-primary);fill-opacity:.32}

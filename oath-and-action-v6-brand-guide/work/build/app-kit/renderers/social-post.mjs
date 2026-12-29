@@ -6,17 +6,18 @@ import { esc, mark, platform, safe_boxes, type_css } from '../lib.mjs';
 import { keyline } from './hinge-keyline.mjs';
 
 export const type = 'social-post';
-const AMP_DISPLAY = 'work/build/assets/identity/ampersand/20261028_Amp-B-Display-Master.svg';
-const LOCK48 = 'work/build/assets/identity/lockmark/20261109_Lockmark-48px-Master-Outline.svg';
+const AMP_DISPLAY = 'work/build/assets/identity/ampersand/20261229_Amp-B-Display-Master.svg';
+// Apply 3b (C1, DR-492): the 96 px sign-off draws the lockmark's smooth display master, with no crisp edges
+const LOCKD = 'work/build/assets/identity/lockmark/20261229_Lockmark-Smooth-Display-Master.svg';
 const M = 64;          // the margin on every side (--oa-space-800, S95's card_margin)
-const SIGN = 96;       // Rule 08.2's sign-off: the 48 px master at exactly twice its size (DR-211)
+const SIGN = 96;       // Rule 08.2's sign-off: the smooth display master at 96 px, its box on whole pixels (DR-211, DR-492)
 const GAP = 32;        // between the source line and the sign-off (--oa-space-400)
 const FLOOR = 36;      // every word at 36 px or more (Rule 14.141; R4-4)
 // Apply 2 (B05, DR-466; the design director's Spec 3.1): our name on a card is L1, the wordmark's display master, drawn
 // 456 px wide (so a 360 px feed draws it at L1's 152 px minimum) and 50.34 px tall, with Rule 03.3's clear space, 48 px,
 // kept on every side; a band that takes it grows by 98 px (50.34 + 48, to the whole pixel). social.mjs and document.mjs
 // draw the same mark on their own cards
-export const WORDMARK = 'work/build/assets/identity/wordmark/20261028_Wordmark-Display-Master.svg';
+export const WORDMARK = 'work/build/assets/identity/wordmark/20261229_Wordmark-Display-Master.svg';
 export const WM = { w: 456, h: 50.34, clear: 48, add: 98 };
 // the wordmark on a ground: its letters in the text's ink and its ampersand in the signature red (no ampersand moment,
 // Rule 04.2); cls carries the ground's tokens
@@ -39,13 +40,14 @@ export function render(spec) {
   const W = row.width, H = row.height;
   const cap = 0.7275 * 110;                         // ampersand B's cap height at the headline's 110 px
   const bw = +(93.29 * cap / 100).toFixed(2), bh = +(102.69 * cap / 100).toFixed(2);
-  // chat 13b (DR-330): the card is Newsprint, so its hinge headline's B takes Rule 05.3's keyline
+  // chat 13b (DR-330): the card is Newsprint, so its hinge headline's B takes Rule 05.3's keyline; Apply 3b (C6, DR-497): in
+  // the title style, which the floor keeps red
   const B = keyline(mark(AMP_DISPLAY, { cls: 'sp-b', width: bw, height: bh, label: 'and', red: 'working',
-    attrs: `data-red-job="${esc(spec.hinge_job)}"` }), 'sp-b-keyline');
-  // the sign-off: the 48 px master's own paints set to tokens for a dark ground (Rule 08.2's dark card: the links take the
-  // nodes' color), as the chart kit's social card paints it, on whole pixels
-  const sign = mark(LOCK48, { cls: 'sp-sign', width: SIGN, height: SIGN, red: 'signature',
-    attrs: 'data-oa-sign-off="lockmark-48-at-96" shape-rendering="crispEdges"' });
+    attrs: `data-red-job="${esc(spec.hinge_job)}"` }), 'sp-b-keyline', { style: 'title', size: 110 });
+  // the sign-off: the smooth display master's own paints set to tokens for a dark ground (Rule 08.2's dark card: the links
+  // take the nodes' color), as the chart kit's social card paints it, its box on whole pixels
+  const sign = mark(LOCKD, { cls: 'sp-sign', width: SIGN, height: SIGN, red: 'signature',
+    attrs: 'data-oa-sign-off="lockmark-smooth-display-at-96"' });
   // Apply 2: a content file opts in (name: 'band', figure_fit: true), so A01, the approved sample, draws as it did
   const named = spec.name === 'band', fit = spec.figure_fit === true;
   const css = `

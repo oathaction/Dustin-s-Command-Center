@@ -4,8 +4,8 @@
 // with a Charcoal foot band, the card's one dark panel. The kicker at the H3 style's 32 px, its lead in the text's ink and its
 // tail in the secondary ink; the headline at the title style's 110 px, line height 0.95, where {B} would set ampersand B as
 // its "and" in the card's one working red, with Rule 05.3's keyline inside it on Newsprint (DR-330); in the band, the wordmark's display master 44 px tall at the left, centered on the
-// sign-off, and Rule 08.2's sign-off at the right, the 48 px master drawn at exactly twice its size (96 px), on whole pixels,
-// in the dark card's paints (the links take the nodes' color).
+// sign-off, and Rule 08.2's sign-off at the right, the lockmark's smooth display master at 96 px (Apply 3b: C1, DR-492), its
+// box on whole pixels, in the dark card's paints (the links take the nodes' color).
 //
 // Content keys: id, type "share-image", platform (default website.share_preview), band (the foot band's height, default
 // 200), export_name, plate_head, plate_line; words (kicker [lead, tail], headline [lines], alt) from the chapter generator's
@@ -15,11 +15,11 @@ import { words } from './web-site.mjs';
 import { keyline } from './hinge-keyline.mjs';
 
 export const type = 'share-image';
-const AMP_DISPLAY = 'work/build/assets/identity/ampersand/20261028_Amp-B-Display-Master.svg';
-const WORDMARK = 'work/build/assets/identity/wordmark/20261028_Wordmark-Display-Master.svg';
-const LOCK48 = 'work/build/assets/identity/lockmark/20261109_Lockmark-48px-Master-Outline.svg';
+const AMP_DISPLAY = 'work/build/assets/identity/ampersand/20261229_Amp-B-Display-Master.svg';
+const WORDMARK = 'work/build/assets/identity/wordmark/20261229_Wordmark-Display-Master.svg';
+const LOCKD = 'work/build/assets/identity/lockmark/20261229_Lockmark-Smooth-Display-Master.svg';
 const M = 72;           // the margin on every side
-const SIGN = 96;        // Rule 08.2: the 48 px master at exactly twice its size
+const SIGN = 96;        // Rule 08.2: the smooth display master at 96 px
 const KICK = 32;        // the H3 style at 32 px
 const HL = 110;         // the title style at 110 px
 const WM_H = 44;        // the wordmark's display master, 44 px tall
@@ -33,9 +33,9 @@ export function render(spec) {
   const cap = 0.7275 * HL;
   const bw = +(93.29 * cap / 100).toFixed(2), bh = +(102.69 * cap / 100).toFixed(2);
   // chat 13b (DR-330): the card is Newsprint, so a hinge headline's B takes Rule 05.3's keyline
-  const B = keyline(mark(AMP_DISPLAY, { cls: 'sh-b', width: bw, height: bh, label: 'and', red: 'working', attrs: `data-red-job="${esc(spec.hinge_job || 'the one point the headline names')}"` }), 'sh-b-keyline');
+  const B = keyline(mark(AMP_DISPLAY, { cls: 'sh-b', width: bw, height: bh, label: 'and', red: 'working', attrs: `data-red-job="${esc(spec.hinge_job || 'the one point the headline names')}"` }), 'sh-b-keyline', { style: 'title', size: HL });
   const wm = mark(WORDMARK, { cls: 'sh-wm', width: wm_w, height: WM_H, label: 'Oath & Action', red: 'signature' });
-  const sign = mark(LOCK48, { cls: 'sh-sign', width: SIGN, height: SIGN, red: 'signature', attrs: 'data-oa-sign-off="lockmark-48-at-96" shape-rendering="crispEdges"' });
+  const sign = mark(LOCKD, { cls: 'sh-sign', width: SIGN, height: SIGN, red: 'signature', attrs: 'data-oa-sign-off="lockmark-smooth-display-at-96"' });
   const line = (s) => `<span class="ln">${s.split('{B}').map((x) => esc(x).replace(/ /g, '&nbsp;')).join(B)}</span>`;
   const css = `
 .sh{position:relative;width:${W}px;height:${H}px;box-sizing:border-box;overflow:hidden;background:var(--oa-color-surface-newsprint);color:var(--oa-color-text-primary-on-newsprint);font-kerning:normal;font-variant-ligatures:common-ligatures}
@@ -79,11 +79,11 @@ export function substack_card(w, { id = 'ss', hinge_job = 'the one point the hea
   const KS = 40, HS = 80, BAND_Y = 444, SIGN_X = sq + row.safe_area.width - IN - SIGN, SIGN_Y = 462;
   const cap = 0.7275 * HS;
   const bw = +(93.29 * cap / 100).toFixed(2), bh = +(102.69 * cap / 100).toFixed(2);
-  const B = keyline(mark(AMP_DISPLAY, { cls: 'ss-b', width: bw, height: bh, label: 'and', red: 'working', attrs: `data-red-job="${esc(hinge_job)}"` }), `${id}-b-keyline`)
+  const B = keyline(mark(AMP_DISPLAY, { cls: 'ss-b', width: bw, height: bh, label: 'and', red: 'working', attrs: `data-red-job="${esc(hinge_job)}"` }), `${id}-b-keyline`, { style: 'section', size: HS })
     .replace(' data-oa-master=', ' data-oa-master-keyline=');
   const wm_w = +(398.57 * WM_H / 44).toFixed(2), wm_y = Math.round(SIGN_Y + SIGN / 2 - WM_H / 2);
   const wm = mark(WORDMARK, { cls: 'ss-wm', width: wm_w, height: WM_H, label: 'Oath & Action', red: 'signature' });
-  const sign = mark(LOCK48, { cls: 'ss-sign', width: SIGN, height: SIGN, red: 'signature', attrs: 'data-oa-sign-off="lockmark-48-at-96" shape-rendering="crispEdges"' });
+  const sign = mark(LOCKD, { cls: 'ss-sign', width: SIGN, height: SIGN, red: 'signature', attrs: 'data-oa-sign-off="lockmark-smooth-display-at-96"' });
   const line = (s) => `<span class="ln">${s.split('{B}').map((x) => esc(x).replace(/ /g, '&nbsp;')).join(B)}</span>`;
   const css = `
 .ss{position:relative;width:${W}px;height:${H}px;box-sizing:border-box;overflow:hidden;background:var(--oa-color-surface-newsprint);color:var(--oa-color-text-primary-on-newsprint);font-kerning:normal;font-variant-ligatures:common-ligatures}

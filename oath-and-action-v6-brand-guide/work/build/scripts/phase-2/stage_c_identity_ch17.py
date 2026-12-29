@@ -166,7 +166,9 @@ def hinge_layer(rel, h, surface, sfx, still=None):
 
 def lever_layer(rel, h, surface, sfx, still=None):
     """A lockmark master inlined with its parts named: hlinks and vlinks (each link by its direction), nodes and lever.
-    Works on the 48 px master (rects and paths) and the display master (lines and circles)."""
+    Works on the 48 px master and on the smooth display master in use since C1 (DR-492), each written as link rects,
+    eight node paths in the currentColor group and a lever path that reads --lever; and on the fifth edition's display
+    drawing (lines and circles), which retired from use on December 29, 2026."""
     svg = _inline(rel, h, surface)
     attr = "data-still-part" if still is not None else "data-part"
     st = still or {}
@@ -184,11 +186,12 @@ def lever_layer(rel, h, surface, sfx, still=None):
             part = "vlinks" if x1 == x2 else "hlinks"
         return el.replace(" ", tag(part) + " ", 1)
     svg = re.sub(r"<rect [^>]*/>|<line [^>]*/>", link, svg)
-    # nodes: the 48 px master's eight paths in the currentColor group; the display master's circles of radius 3.8
+    # nodes: the eight paths in the currentColor group (the 48 px master and the smooth display master); the fifth
+    # edition's display drawing's circles of radius 3.8
     svg = re.sub(r'(<g fill="currentColor">)(.*?)(</g>)',
                  lambda m: m.group(1) + m.group(2).replace("<path ", "<path" + tag("nodes") + " ") + m.group(3), svg, count=1, flags=re.S)
     svg = re.sub(r'<circle ([^>]*r="3\.8"[^>]*)/>', lambda m: "<circle" + tag("nodes") + " " + m.group(1) + "/>", svg)
-    # the lever: the 48 px master's red path, or the display master's circle of radius 4.75
+    # the lever: the red path, or the fifth edition's drawing's circle of radius 4.75
     svg = re.sub(r'<path fill="var\(--lever', "<path" + tag("lever") + ' fill="var(--lever', svg, count=1)
     svg = re.sub(r'<circle ([^>]*r="4\.75"[^>]*)/>', lambda m: "<circle" + tag("lever") + " " + m.group(1) + "/>", svg)
     n = {p: svg.count(f'{attr}="{p}-{sfx}"') for p in ("hlinks", "vlinks", "nodes", "lever")}
@@ -203,7 +206,7 @@ HINGE_SIZES = [  # suffix, master, height px, slide each way in px (whole pixels
 ]
 LEVER_SIZES = [
     ("48", LOCK[48], 48, "48 px master at 48 px"),
-    ("120", LOCK["display"], 120, "Display master at 120 px"),
+    ("120", LOCK["display"], 120, "Smooth display master at 120 px"),      # C1 (DR-492): Rule 08.1's name for it
 ]
 
 
@@ -563,7 +566,7 @@ def s_17_lever_correct():
     body = player("oai-lever", title="The lever landing", kicker=f"{LEVER} ms, on request", grounds=grounds, words=LEVER_WORDS,
                   frames=frames, timeline=timeline, tracks=tracks, group="Play the lever landing", start_css=css, obj="the lockmark")
     alt = (f"A live player for the lever landing, the lockmark's own motion, on Newsprint and on Charcoal, at 48 pixels "
-           f"from the 48 pixel master and at 120 pixels from the display master. At rest it shows the lockmark's masters. "
+           f"from the 48 pixel master and at 120 pixels from the smooth display master. At rest it shows the lockmark's masters. "
            f"Play steps to the first frame, the red lever alone at bottom right, which lands from "
            f"{round(LAND_FROM * 100)} percent of its size over {STD} ms; one stagger later the six links draw out from "
            f"the lever's corner; then the eight nodes land together and come to rest at {LEVER} ms on the master. One "
@@ -572,7 +575,7 @@ def s_17_lever_correct():
            f"and lists each step with its time.")
     return rec("s-17-lever-correct", "17.6", None, alt, PLAYER_JS_WRAP(body), css=PLAYER_CSS + LEVER_CSS + css, interactive=True,
                label="The lockmark’s motion",
-               caption=(f"Live, at rest on the lockmark’s masters, the 48 px master at 48 px and the display master at "
+               caption=(f"Live, at rest on the lockmark’s masters, the 48 px master at 48 px and the smooth display master at "
                         f"120 px. Press Play, and the lever lands first, at bottom right. Its links then draw out from it "
                         f"and the eight nodes land together, coming to rest on the master again at {msw(LEVER)}."),
                notes=(f"Rule 17.6, the lever landing (oa.motion.duration.lever, {LEVER} ms). The moving layer is each "

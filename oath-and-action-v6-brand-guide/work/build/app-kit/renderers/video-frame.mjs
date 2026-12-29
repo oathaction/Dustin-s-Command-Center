@@ -58,10 +58,10 @@ export const type = 'video-frame';
 const require = createRequire(import.meta.url);
 const GEN16 = 'work/build/scripts/phase-4/phase4_ch16_build.py';
 const CK = path.join(ROOT, 'work/build/chart-kit');
-const L8 = 'work/build/assets/identity/lockups/20261028_L8-Monogram-Master.svg';
+const L8 = 'work/build/assets/identity/lockups/20261229_L8-Monogram-Master.svg';
 const L8_RATIO = 108 / 299.67;   // the master's viewBox, height to width
 // Apply 2, B06 (FE7-04): the wordmark's display master, for an upright end frame's sign-off on its Charcoal band
-const WM = 'work/build/assets/identity/wordmark/20261028_Wordmark-Display-Master.svg';
+const WM = 'work/build/assets/identity/wordmark/20261229_Wordmark-Display-Master.svg';
 const WM_RATIO = 978.31 / 108;   // the master's viewBox, width to height
 
 // ------------------------------------------------------------------------------------------------------------- words

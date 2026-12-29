@@ -24,8 +24,10 @@ import { VIDEO_CSS } from './video-frame.mjs';
 
 export const type = 'social';
 const GEN20 = 'work/build/scripts/phase-4/phase4_ch20_build.py';
-const AMP = 'work/build/assets/identity/ampersand/20261028_Amp-B-Display-Master.svg';
-const LOCK48 = 'work/build/assets/identity/lockmark/20261109_Lockmark-48px-Master-Outline.svg';
+const AMP = 'work/build/assets/identity/ampersand/20261229_Amp-B-Display-Master.svg';
+const AMP_NAME = '20261229_Amp-B-Display-Master';   // the master's name as lib.mark() writes it on a drawing
+// Apply 3b (C1, DR-492): the 96 px sign-off draws the lockmark's smooth display master, with no crisp edges
+const LOCKD = 'work/build/assets/identity/lockmark/20261229_Lockmark-Smooth-Display-Master.svg';
 const r2 = (x) => +(+x).toFixed(2);
 const M = 64, SIGN = 96, FLOOR = 36;
 
@@ -35,12 +37,13 @@ function ruled(where, gen, draft, form) { if (gen === draft) { composed(where, f
 // ------------------------------------------------------------------------------------------------------------- parts
 // chat 14 (Engineer V): the sign-off, the hinge headline's B and the kicker are exported for A43's pages (document.mjs)
 export function sign_off(x, y, ground = 'charcoal') {
-  return mark(LOCK48, { cls: `so-sign${ground === 'newsprint' ? ' so-sign--np' : ''}`, width: SIGN, height: SIGN, red: 'signature', attrs: `data-oa-sign-off="lockmark-48-at-96" shape-rendering="crispEdges" style="position:absolute;left:${x}px;top:${y}px"` });
+  return mark(LOCKD, { cls: `so-sign${ground === 'newsprint' ? ' so-sign--np' : ''}`, width: SIGN, height: SIGN, red: 'signature', attrs: `data-oa-sign-off="lockmark-smooth-display-at-96" style="position:absolute;left:${x}px;top:${y}px"` });
 }
-// a hinge headline's B in the view's one working red with DR-330's keyline (the card is Newsprint)
+// a hinge headline's B in the view's one working red with DR-330's keyline (the card is Newsprint). Apply 3b (C6, DR-497):
+// every caller's headline is .so-hl, the title style, which the floor keeps red
 export function hinge_b(size, id) {
   const cap = 0.7275 * size, bw = r2(93.29 * cap / 100), bh = r2(102.69 * cap / 100);
-  return keyline(mark(AMP, { cls: 'so-b', width: bw, height: bh, label: 'and', red: 'working', attrs: `data-red-job="the one point the headline names" style="vertical-align:${r2(-1.08 * size / 110)}px"` }), id)
+  return keyline(mark(AMP, { cls: 'so-b', width: bw, height: bh, label: 'and', red: 'working', attrs: `data-red-job="the one point the headline names" style="vertical-align:${r2(-1.08 * size / 110)}px"` }), id, { style: 'title', size })
     .replace(' data-oa-master=', ' data-oa-master-keyline=');
 }
 // CE1 (chat 14b): a headline's lines as the editor writes them, B only where a line holds {B} (A35's slide 1 and A36's
@@ -187,7 +190,7 @@ function figure_card(which) {
     figure: W.figure, counts: W.counts, context, source, alt, alt_short: W.alt_short, export_name: '', name: 'band', figure_fit: true });
   // SO-3: the counts and context lines set balanced, by a class on a wrapper the card's own markup never carries, so
   // social-post.mjs and A01 stay byte for byte
-  const html = `<div class="so-a33">${r.html.replace(/sp-b-keyline/g, `a33-${which}-b`).replace(' data-oa-master="20261028_Amp-B-Display-Master"', ' data-oa-master-keyline="20261028_Amp-B-Display-Master"')}</div>`;
+  const html = `<div class="so-a33">${r.html.replace(/sp-b-keyline/g, `a33-${which}-b`).replace(` data-oa-master="${AMP_NAME}"`, ` data-oa-master-keyline="${AMP_NAME}"`)}</div>`;
   return { W, r, html, alt, post: W.post, context, source };
 }
 // a card in a phone's feed at 390 px: the platform's own parts as labeled boxes, the post's words, the card at the column
@@ -1091,7 +1094,7 @@ function s76_card() {
     // the creative director's M1: with the 1 before the point mended, the figure's one-line fit would be 180 px, and the
     // card's Newsprint then reads 59.9 percent, under Rule 05.1's 60; it holds the 172 px the main session ruled
     figure: fig, counts, context, source, alt, alt_short: W.alt_short, export_name: '', name: 'band', figure_fit: true, figure_max: 172 });
-  const html = `<div class="so-a33">${r.html.replace(/sp-b-keyline/g, 'a33-linkedin-b').replace(' data-oa-master="20261028_Amp-B-Display-Master"', ' data-oa-master-keyline="20261028_Amp-B-Display-Master"')}</div>`;
+  const html = `<div class="so-a33">${r.html.replace(/sp-b-keyline/g, 'a33-linkedin-b').replace(` data-oa-master="${AMP_NAME}"`, ` data-oa-master-keyline="${AMP_NAME}"`)}</div>`;
   const post = pick(W.post, 'A33 linkedin post (AL-70)', `Individuals gave the campaigns of all ${n.toLocaleString('en-US')} House candidates ${fig} in the 2023 to 2024 cycle, ${pct} percent of all the campaigns took in. Source: Federal Election Commission, current campaigns for House and Senate file, 2023 to 2024 cycle. Summed by Oath & Action.`);
   return { W, r, html, alt, post, faults, alt_short: W.alt_short || `${said_hl(head)} ${fig}, ${counts}.` };
 }

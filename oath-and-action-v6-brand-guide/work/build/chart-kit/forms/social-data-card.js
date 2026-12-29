@@ -10,15 +10,16 @@
  * card's short source line), card_note (the line over the source that says what a mark stands for), card_inner (options
  * the inner form reads as c.card), card_title ([px on a tall crop, px on a square one], default [56, 40]), card_margin (px to every edge on
  * both crops, default 64, the safe margin a platform's own controls leave).
- * NB-M2 and call 18 (fix pass after rounds 4 and 5, DR-211, Rule 08.2): every crop signs off with the lockmark, the 48 px
- * master (work/build/assets/identity/lockmark/20261109_Lockmark-48px-Master-Outline.svg, held below as LOCK48 and checked
- * against the file by maker_i_round4_derive.py) drawn at exactly twice its size, 96 px, bottom right inside the margin, on
- * whole pixels, so each of its pixels is a 2 by 2 block. Its inks are the identity masters board's: letters' ink for the
+ * NB-M2 and call 18 (fix pass after rounds 4 and 5, DR-211, Rule 08.2): every crop signs off with the lockmark at 96 px,
+ * bottom right inside the margin, its box on whole pixels. Apply 3b (C1, DR-492): the sign-off draws the lockmark's smooth
+ * display master (work/build/assets/identity/lockmark/20261229_Lockmark-Smooth-Display-Master.svg), held below as LOCK48,
+ * the name its 48 unit field keeps; from November 11 to December 29, 2026 it held the 48 px master and drew it at twice
+ * its size. The copy is the file's own drawing, title out. Its inks are the identity masters board's: letters' ink for the
  * nodes, the signature red for the lever (data-red="signature"), Stone links on Newsprint and Newsprint links on Charcoal
  * (light-dark(), which follows the surface class's color-scheme). The source line under the hairline wraps clear of it. */
 (function (K) {
   'use strict';
-  var LOCK48 = '<g fill="var(--link,#5D636D)"><rect x="4.5" y="4" width="38" height="1"/><rect x="4" y="4.5" width="1" height="38"/><rect x="4.5" y="23" width="38" height="1"/><rect x="23" y="4.5" width="1" height="38"/><rect x="4.5" y="42" width="38" height="1"/><rect x="42" y="4.5" width="1" height="38"/></g><g fill="currentColor"><path d="M3 1H6V2H7V3H8V6H7V7H6V8H3V7H2V6H1V3H2V2H3Z"/><path d="M22 1H25V2H26V3H27V6H26V7H25V8H22V7H21V6H20V3H21V2H22Z"/><path d="M41 1H44V2H45V3H46V6H45V7H44V8H41V7H40V6H39V3H40V2H41Z"/><path d="M3 20H6V21H7V22H8V25H7V26H6V27H3V26H2V25H1V22H2V21H3Z"/><path d="M22 20H25V21H26V22H27V25H26V26H25V27H22V26H21V25H20V22H21V21H22Z"/><path d="M41 20H44V21H45V22H46V25H45V26H44V27H41V26H40V25H39V22H40V21H41Z"/><path d="M3 39H6V40H7V41H8V44H7V45H6V46H3V45H2V44H1V41H2V40H3Z"/><path d="M22 39H25V40H26V41H27V44H26V45H25V46H22V45H21V44H20V41H21V40H22Z"/></g><path fill="var(--lever,#E63946)" d="M40 38H45V39H46V40H47V45H46V46H45V47H40V46H39V45H38V40H39V39H40Z"/>', SIGN = 96, SIGN_GAP = 32;
+  var LOCK48 = '<g fill="var(--link,#5D636D)"><rect x="4.5" y="4" width="38" height="1"/><rect x="4" y="4.5" width="1" height="38"/><rect x="4.5" y="23" width="38" height="1"/><rect x="23" y="4.5" width="1" height="38"/><rect x="4.5" y="42" width="38" height="1"/><rect x="42" y="4.5" width="1" height="38"/></g><g fill="currentColor"><path d="M1 4.5A3.5 3.5 0 1 0 8 4.5A3.5 3.5 0 1 0 1 4.5Z"/><path d="M20 4.5A3.5 3.5 0 1 0 27 4.5A3.5 3.5 0 1 0 20 4.5Z"/><path d="M39 4.5A3.5 3.5 0 1 0 46 4.5A3.5 3.5 0 1 0 39 4.5Z"/><path d="M1 23.5A3.5 3.5 0 1 0 8 23.5A3.5 3.5 0 1 0 1 23.5Z"/><path d="M20 23.5A3.5 3.5 0 1 0 27 23.5A3.5 3.5 0 1 0 20 23.5Z"/><path d="M39 23.5A3.5 3.5 0 1 0 46 23.5A3.5 3.5 0 1 0 39 23.5Z"/><path d="M1 42.5A3.5 3.5 0 1 0 8 42.5A3.5 3.5 0 1 0 1 42.5Z"/><path d="M20 42.5A3.5 3.5 0 1 0 27 42.5A3.5 3.5 0 1 0 20 42.5Z"/></g><path fill="var(--lever,#E63946)" d="M38 42.5A4.5 4.5 0 1 0 47 42.5A4.5 4.5 0 1 0 38 42.5Z"/>', SIGN = 96, SIGN_GAP = 32;
   K.register_chart({
     form: 'social-data-card', name: 'Social Data Card', family: 'infographics', inner: true,
     encode: { of: 'form' },
@@ -61,13 +62,13 @@
       if (note) c.text(pad, ny + min * 0.93, note, { role: 'label', size: min, fill: 'label', max: cw, leading: lh });
       c.line(pad, fy, W - pad, fy, { stroke: 'gridline', width: 2, mark: false });
       c.text(pad, fy + 24 + min * 0.93, src, { role: 'tick', size: min, fill: 'secondary', max: sw, leading: lh });
-      // the sign-off (DR-211): the 48 px master at exactly 96 px, its box on whole pixels, bottom right inside the margin
+      // the sign-off (DR-211; C1, DR-492): the smooth display master at 96 px, its box on whole pixels, bottom right inside the margin
       var sx = Math.round(W - pad - SIGN), sy = Math.round(H - pad - SIGN);
       // the master's three paints, its letters' ink (currentColor), lever and links, set straight on its shapes as tokens, so the
       // standalone export resolves each to its color and carries no var() (no style attribute)
       var paint = LOCK48.split('var(--link,#5D636D)').join('light-dark(var(--oa-color-palette-stone), var(--oa-color-palette-newsprint))')
         .split('currentColor').join('var(--oa-color-text-primary)').split('var(--lever,#E63946)').join('var(--oa-color-identity-signature)');
-      c._push('<g class="oac-sign-off" data-red="signature" data-oa-sign-off="lockmark-48-at-96" aria-hidden="true" transform="translate(' + sx + ',' + sy + ') scale(' + SIGN / 48 + ')">' + paint + '</g>');
+      c._push('<g class="oac-sign-off" data-red="signature" data-oa-sign-off="lockmark-smooth-display-at-96" aria-hidden="true" transform="translate(' + sx + ',' + sy + ') scale(' + SIGN / 48 + ')">' + paint + '</g>');
       c._ink('icon', sx, sy, SIGN, SIGN, { fill: 'label' }, { a: SIGN * SIGN });
       c.height(H);
     }

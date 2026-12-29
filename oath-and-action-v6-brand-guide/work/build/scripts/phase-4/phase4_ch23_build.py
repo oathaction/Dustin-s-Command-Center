@@ -2263,7 +2263,7 @@ def master(path, w, h, style, red='signature', alt=''):
             f'style="{style}"></span>')
 
 
-L8 = 'work/build/assets/identity/lockups/20261028_L8-Monogram-Master.svg'
+L8 = 'work/build/assets/identity/lockups/20261229_L8-Monogram-Master.svg'
 INK_CHAR = ('color:var(--oa-color-text-primary-on-charcoal);--amp:var(--oa-color-identity-signature-on-charcoal);'
             '--lever:var(--oa-color-identity-signature-on-charcoal);--link:var(--oa-color-text-primary-on-charcoal);'
             '--line:var(--oa-color-text-primary-on-charcoal)')
@@ -2438,8 +2438,9 @@ CARD = ('.cd{position:relative;container-type:inline-size;width:min(100%,24rem);
         # the top block's 64 px margin dropped to 8 px, its lines run to that width (Rule 23.8)
         '.cd .bd24{height:33.981cqi}.cd .src24{width:auto;margin:0 -5.37cqi;font-size:2.222cqi;line-height:2.87cqi}'
         '.cd .tp8{left:0.741cqi;width:98.519cqi}.cd .tp8 .wh,.cd .tp8 .cx{text-wrap:wrap}')
-LOCK48 = 'work/build/assets/identity/lockmark/20261109_Lockmark-48px-Master-Outline.svg'
-WORDMARK = 'work/build/assets/identity/wordmark/20261028_Wordmark-Display-Master.svg'
+# Apply 3b (C1, DR-492): a card's 96 px sign-off draws the lockmark's smooth display master, as the kit's cards do
+LOCKD = 'work/build/assets/identity/lockmark/20261229_Lockmark-Smooth-Display-Master.svg'
+WORDMARK = 'work/build/assets/identity/wordmark/20261229_Wordmark-Display-Master.svg'
 
 
 def card_words(c):
@@ -2463,7 +2464,7 @@ def card_html(c, fault=None, box=True):
             # DQ-5 (chat 14): the source line sits inside the band it is drawn on, so its ground is the band's Charcoal
             f'<div class="{"bd bd24" if fault == "source" else "bd"}"><span class="wm">{master(WORDMARK, 456, 50.34, INK_CHAR)}</span>'
             f'<p class="{src}">{_esc(a["source"])}</p></div>'
-            f'<span class="sg">{master(LOCK48, 96, 96, INK_CHAR)}</span>'
+            f'<span class="sg">{master(LOCKD, 96, 96, INK_CHAR)}</span>'
             + ('<div class="box"></div>' if box else '') + '</div>')
 
 
@@ -3241,7 +3242,7 @@ def s23_19_failure():
     d = kit_drawing('s20', 722)
     kick = f'{S20["spec"]["evidence_label"]} · {a["chart_measure"]}'
     place = a['place'].replace('{n}', '2').replace('{total}', '5')
-    sign = master(LOCK48, 96, 96, 'width:100%;height:auto;color:var(--oa-color-text-primary-on-newsprint);'
+    sign = master(LOCKD, 96, 96, 'width:100%;height:auto;color:var(--oa-color-text-primary-on-newsprint);'
                   '--link:var(--oa-color-text-primary-on-newsprint);--lever:var(--oa-color-identity-signature-on-newsprint)')
     body = (f'<div class="fv"><div class="ab" style="{_st(left=11.111, top=22.222, width=77.778)}">'
             f'<p class="cp" style="margin:0;font-size:3.385cqi;line-height:4.352cqi;font-weight:800">{_esc(kick)}</p>'

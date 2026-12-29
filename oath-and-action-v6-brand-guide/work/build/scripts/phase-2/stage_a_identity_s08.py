@@ -13,8 +13,15 @@ Promotion, November 10, 2026 (DR-181): the 24 and 48 px masters are the rebuilt 
 outline, through stage_a_identity_lib.LOCK; the drawings on the plates keep the same pixels.
 
 Promotion C, November 11, 2026 (DR-211): the sign-off place shows a social card's corner, so it draws the 48 px master
-at exactly twice its size, 96 px (stage_a_identity_lib.sign_off)."""
-from stage_a_identity_lib import (E, LOCK, SIGN_OFF, fragment, mark, lockmark, sign_off, sgrid, progress, illus, head_label, dnp,
+at exactly twice its size, 96 px (stage_a_identity_lib.sign_off).
+
+Apply 3b, stage 2, December 29, 2026 (C1, DR-492): the lockmark is one drawing at two weights, each with a pixel master
+for a 1x screen and a smooth master for denser screens and print. Rule 08.1's plate draws its construction and its
+120 px drawing from the smooth display master and shows both smooth masters beside the pixel masters; the sign-off on
+a social card draws the smooth display master at 96 px. The fifth edition's display drawing retires from use and stays
+only in Rule 08.1's failure plate, which shows it scaled to 16 px (stage_a_identity_lib.LOCK_V5). A plate keeps one
+drawing of each place, chosen as for a 1x screen, so the masthead, page header and footer keep the pixel masters."""
+from stage_a_identity_lib import (E, LOCK, LOCK_V5, SIGN_OFF, fragment, mark, lockmark, sign_off, sgrid, progress, illus, head_label, dnp,
                                   steps, ink, ink2, hair, pal, ground, ty, tv)
 from stage_a_identity_s03 import rec as _rec, l3_small
 
@@ -36,70 +43,86 @@ def rec(*a, **k):
 # ------------------------------------------------------------------------------------------- 08.1
 @spec
 def s_08_1_correct():
-    k = 240 / 123.5
+    # C1 (DR-492): the construction is the smooth display master's, on its own field of 48 units
+    F, CENTERS, NODE_R, LEVER_R = 48, (4.5, 23.5, 42.5), 3.5, 4.5
+    k = 240 / F
     a = ink("newsprint")
     lines = []
-    for c in (11.75, 61.75, 111.75):
+    for c in CENTERS:
         X = 64 + c * k
         lines.append(f'<line x1="{X:.1f}" x2="{X:.1f}" y1="24" y2="36" stroke="{a}" stroke-width="1"/>')
         lines.append(f'<text x="{X:.1f}" y="18" text-anchor="middle" font-size="13" fill="{a}">{c:g}</text>')
-    lines.append(f'<text x="{64 + 240 + 16}" y="{40 + 111.75 * k + 5:.1f}" font-size="13" fill="{a}">Lever, radius 4.75, Pillar Red</text>')
-    lines.append(f'<text x="{64 + 240 + 16}" y="{40 + 61.75 * k + 5:.1f}" font-size="13" fill="{a}">Node, radius 3.8</text>')
-    lines.append(f'<text x="{64 + 240 + 16}" y="{40 + 11.75 * k + 5:.1f}" font-size="13" fill="{a}">Links, 1 px Stone</text>')
-    lines.append(f'<text x="64" y="{40 + 240 + 24}" font-size="13" fill="{a}">Field 123.5 units; node centers 11.75, 61.75 and 111.75 on each axis</text>')
+    lines.append(f'<text x="{64 + 240 + 16}" y="{40 + CENTERS[2] * k + 5:.1f}" font-size="13" fill="{a}">Lever, radius {LEVER_R:g}, Pillar Red</text>')
+    lines.append(f'<text x="{64 + 240 + 16}" y="{40 + CENTERS[1] * k + 5:.1f}" font-size="13" fill="{a}">Node, radius {NODE_R:g}</text>')
+    lines.append(f'<text x="{64 + 240 + 16}" y="{40 + CENTERS[0] * k + 5:.1f}" font-size="13" fill="{a}">Links, 1 unit wide, Stone</text>')
+    lines.append(f'<text x="64" y="{40 + 240 + 24}" font-size="13" fill="{a}">Field {F} units; node centers 4.5, 23.5 and 42.5 on each axis</text>')
     over = (f'<svg xmlns="http://www.w3.org/2000/svg" width="560" height="320" viewBox="0 0 560 320" aria-hidden="true" class="oai-svg" '
             f'style="position:absolute;left:0;top:0;font-family:var(--oa-font-family-reading)">{"".join(lines)}</svg>')
     cons = (f'<div style="position:relative;width:560px;height:320px">{over}'
-            f'<div style="position:absolute;left:64px;top:40px">{mark(LOCK["display"], h=240, label="Lockmark construction, display master at 240 px")}</div></div>')
+            f'<div style="position:absolute;left:64px;top:40px">{mark(LOCK["display"], h=240, label="Lockmark construction, smooth display master at 240 px")}</div></div>')
 
     def it(lbl, inner, wrap=False):
         st = ' style="max-width:260px;text-wrap:balance"' if wrap else ""
         return f'<div class="oai-cell">{inner}<span class="oai-tag"{st}>{E(lbl)}</span></div>'
-    # rows, each one group (CA-S14): the two large drawings side by side with their places named (round 2, CD-S15): the
-    # display master at 120 px and the 48 px master at 96 px, a social card's sign-off; then the three pixel-grid masters
-    # at their own sizes; then the 48 px master on the two dark surfaces
+    # rows, each one group (CA-S14). First the smooth display master at two sizes with their places named (round 2,
+    # CD-S15): 120 px, a size it serves on every screen, and 96 px, a social card's sign-off. Then each weight's two
+    # masters at their own sizes, the pixel master beside the smooth one: the display weight at 48 px, the small weight
+    # at 24 px, and the 16 px master, which serves every screen. Then the 48 px master on the two dark surfaces.
     body = ('<div class="oai-panel oai-s-newsprint"><div class="oai-stack" style="gap:24px">' + cons
             + '<div class="oai-row" style="flex-wrap:nowrap">'
-            + it("Display master, 120 px; every size from 49 px except a social card's sign-off",
-                 lockmark(120, label="Lockmark, display master, at 120 px"), wrap=True)
-            + it("48 px master, 96 px; only for a social card's sign-off",
-                 sign_off("social", label="Lockmark, 48 px master at 96 px, a social card's sign-off"), wrap=True)
+            + it("Smooth display master, 120 px; every size from 49 px on a 1x screen",
+                 lockmark(120, label="Lockmark, smooth display master, at 120 px"), wrap=True)
+            + it("Smooth display master, 96 px; a social card's sign-off",
+                 sign_off("social", label="Lockmark, smooth display master at 96 px, a social card's sign-off"), wrap=True)
             + '</div><div class="oai-row" style="flex-wrap:nowrap">'
-            + it("48 px master", lockmark(48, label="Lockmark, 48 px master"))
-            + it("24 px master", lockmark(24, label="Lockmark, 24 px master"))
-            + it("16 px master", lockmark(16, label="Lockmark, 16 px master"))
+            + it("48 px master, for a 1x screen", lockmark(48, label="Lockmark, 48 px master"), wrap=True)
+            + it("Smooth display master, 48 px, for denser screens and print",
+                 lockmark(48, screen="dense", label="Lockmark, smooth display master, at 48 px"), wrap=True)
+            + '</div><div class="oai-row" style="flex-wrap:nowrap">'
+            + it("24 px master, for a 1x screen", lockmark(24, label="Lockmark, 24 px master"), wrap=True)
+            + it("Smooth small master, 24 px, for denser screens and print",
+                 lockmark(24, screen="dense", label="Lockmark, smooth small master, at 24 px"), wrap=True)
+            + it("16 px master, for every screen", lockmark(16, label="Lockmark, 16 px master"), wrap=True)
             + '</div><div class="oai-row" style="flex-wrap:nowrap">'
             + f'<div class="oai-cell"><div class="oai-s-charcoal" style="padding:12px;line-height:0">{lockmark(48, surface="charcoal", label="Lockmark at 48 px on Charcoal")}</div><span class="oai-tag">On Charcoal</span></div>'
             + f'<div class="oai-cell"><div class="oai-s-prussian" style="padding:12px;line-height:0">{lockmark(48, surface="prussian", label="Lockmark at 48 px on Prussian, all White")}</div><span class="oai-tag">On Prussian, all White</span></div>'
             + '</div></div></div>')
-    alt = ("The lockmark: nine nodes on a three by three grid joined by thin links around the edge and through the center, with "
-           "a larger red node, the lever, at bottom right. Its construction at 240 pixels with the node centers and radii. "
-           "Then its four masters at true size: the display master at 120 pixels, labeled for every size from 49 pixels except "
-           "a social card's sign-off, with fine links and small nodes, beside the 48 pixel master drawn at exactly 96 pixels, "
-           "labeled only for a social card's sign-off, heavier, each of its pixels a block of 2 by 2; below them the 48, 24 and 16 "
-           "pixel masters at their own sizes, each heavier, with the same nine nodes, links and lever. Last, the 48 pixel "
-           "master on Charcoal, in Newsprint with its red lever, and on Prussian, all in White.")
+    # an engineer's plain description of the plate as built; the editor's alt (row J6) takes its place when it lands
+    alt = ("The lockmark: nine nodes on a three by three grid joined by links around the edge and through the center, with "
+           "a larger red node, the lever, at bottom right. Its construction at 240 pixels from the smooth display master, "
+           "with the node centers and radii on a field of 48 units. Then the smooth display master at true size, at 120 "
+           "pixels, labeled for every size from 49 pixels on a 1x screen, and at 96 pixels, a social card's sign-off. Below, "
+           "each weight's two masters side by side at their own sizes: the 48 pixel master for a 1x screen beside the smooth "
+           "display master at 48 pixels for denser screens and print, then the 24 pixel master beside the smooth small "
+           "master at 24 pixels, and the 16 pixel master, for every screen. Each has the same nine nodes, links and lever. "
+           "Last, the 48 pixel master on Charcoal, in Newsprint with its red lever, and on Prussian, all in White.")
     return rec("s-08-1-correct", "08.1", 700, alt, body, fit_switch=True,
-               notes="Construction from the display master at 240 px. The four masters (DR-131): the display master at 120 px, a "
-                     "size it serves and the size chapter 17's lever player uses (D2-1397), beside the 48 px master at exactly "
-                     "96 px, the social card's sign-off (DR-211), so the two large drawings stand side by side with their "
-                     "places named (stage C round 2, CD-S15); then the 48, 24 and 16 px masters on whole pixels. The 48 and 24 px masters are the rebuilt "
-                     "files in use since November 10, 2026, each node and the lever one outline (DR-181): "
-                     "lockmark/20261109_Lockmark-48px-Master-Outline.svg and lockmark/20261109_Lockmark-24px-Master-Outline.svg, the "
-                     "same pixels as the earlier files at these sizes (DR-145). The 16 px master is unchanged. On Prussian, the rebuilt "
-                     "48 px master's White file.")
+               notes="Since December 29, 2026 (C1, DR-492). Construction from the smooth display master, "
+                     "lockmark/20261229_Lockmark-Smooth-Display-Master.svg, at 240 px: field 48 units, node centers 4.5, 23.5 "
+                     "and 42.5, nodes of radius 3.5, a lever of radius 4.5, links 1 unit wide. The same master at 120 px, a "
+                     "size it serves on every screen and the size chapter 17's lever player uses (D2-1397), beside itself "
+                     "at 96 px, the social card's sign-off, which drew the 48 px master at twice its size from November 11 "
+                     "to December 29 (DR-211). Then each weight's pixel master beside its smooth master at their own sizes: "
+                     "the 48 px master, lockmark/20261109_Lockmark-48px-Master-Outline.svg, beside the smooth display master "
+                     "at 48 px; the 24 px master, lockmark/20261109_Lockmark-24px-Master-Outline.svg, beside the smooth small "
+                     "master, lockmark/20261229_Lockmark-Smooth-Small-Master.svg, at 24 px; and the 16 px master, unchanged, "
+                     "which serves every screen. A plate is a picture of each named master, so the smooth masters draw here "
+                     "on a 1x screen too. On Charcoal and on Prussian, the 48 px master, the one a 1x screen draws at 48 px.")
 
 
 @spec
 def s_08_1_failure():
-    v = mark(LOCK["display"], h=16, decorative=True)
+    v = mark(LOCK_V5, h=16, decorative=True)      # the fifth edition's display drawing, retired from use by C1 (DR-492)
     body = ('<div class="oai-panel oai-s-newsprint"><div class="oai-row mid">'
             f'<span class="oai-red" data-red="signature" data-failure="true">{v}</span>'
             f'<span class="oai-tag">The fifth edition\'s master scaled to 16 px</span>'
             f'<span style="width:24px"></span>{lockmark(16, label="The 16 px master, for comparison")}<span class="oai-tag">The 16 px master</span></div></div>')
     alt = ("Failure case: the lockmark master from our brand guide's fifth edition scaled to 16 pixels, its nodes no wider "
            "than its links and the lever a single pink pixel, beside the 16 pixel master for comparison.")
-    return rec("s-08-1-failure", "08.1", 420, alt, body)
+    return rec("s-08-1-failure", "08.1", 420, alt, body,
+               notes="The fifth edition's display drawing, lockmark/20261107_Lockmark-Display-Master.svg, which retired from "
+                     "use on December 29, 2026 (C1, DR-492) and stays in the folder as the record. This plate is the one "
+                     "place the guide still draws it, as the failure it shows.")
 
 
 # ------------------------------------------------------------------------------------------- 08.2
@@ -148,9 +171,9 @@ def _chart_foot():
 
 
 def _signoff(W=408, H=264):
-    """The bottom-right corner of a 1080 px social card at true size: its right and bottom edges, the lockmark at 96 px,
-    the 48 px master at exactly twice its size (DR-211), 72 px in from each, and two dimension lines that measure the
-    margin. The opener crops the corner closer, at 272 by 224 px."""
+    """The bottom-right corner of a 1080 px social card at true size: its right and bottom edges, the lockmark at 96 px
+    from the smooth display master (C1, DR-492; the size is DR-211's), 72 px in from each, and two dimension lines that
+    measure the margin. The opener crops the corner closer, at 272 by 224 px."""
     M, L = 72, SIGN_OFF["social"]     # widened from 360 by 216 for the 96 px mark (promotion C)
     st = pal("stone")
     cx, cy = W - M - L / 2, H - M - L / 2          # the lockmark's center
@@ -186,14 +209,14 @@ def s_08_2_correct():
                      "letterhead proof draws it too (CA-S10). Masthead: L3's masthead master, the 24 px wordmark master with the "
                      "lockmark at 48 px from its 48 px master, in a 768 px bar (Rule 03.6's breakpoint). Page header and footer: the "
                      "24 px master on whole pixels. Chart footer: the 16 px master beside chapter 02's jobs chart source line, word "
-                     "for word. Sign-off: since November 11, 2026 the 48 px master at exactly twice its size, 96 px, as a social "
-                     "card signs off (DR-211), 72 px from the card's right and bottom edges (D2-295's card margin), in a corner widened "
-                     "from 360 by 216 px to 408 by 264 px so the card shows around the larger mark; from November 8 to 10 it stood at "
-                     "48 px. The places and their labels stand 16 px in from the frame (CD-N9), so the plate is 802 px wide. Type "
-                     "takes sizes common to both columns of the scale (13 to 17 px). Since November 10, 2026 the 48 and 24 px masters "
-                     "are the rebuilt files, each node and the lever one outline, and L3's masthead master is "
-                     "lockups/20261110_L3-Horizontal-Master.svg, which carries the rebuilt 48 px master; each draws the same pixels "
-                     "as before (DR-145, DR-181). The 16 px master is unchanged.")
+                     "for word. Sign-off: 96 px, as a social card signs off (DR-211), since December 29, 2026 from the smooth display "
+                     "master (C1, DR-492), where it drew the 48 px master at twice its size; 72 px from the card's right and "
+                     "bottom edges (D2-295's card margin), in a corner of 408 by 264 px. The places and their labels stand 16 px "
+                     "in from the frame (CD-N9), so the plate is 802 px wide. Type takes sizes common to both columns of the "
+                     "scale (13 to 17 px). A plate keeps one drawing of each place, chosen as for a 1x screen: L3's masthead "
+                     "master, lockups/20261229_L3-Horizontal-Master.svg since December 29, 2026, which carries the 24 px "
+                     "wordmark redrawn on whole pixels (C2, DR-493) and the 48 px lockmark master; the 24 px master in the page "
+                     "header and footer; the 16 px master, unchanged, in the chart footer.")
 
 
 @spec
@@ -248,8 +271,8 @@ def s_08_opener():
     return rec("s-08-opener", None, None, alt, body, css=OPENER_CSS,
                notes="Gate 2's fix pass, CD-S1: chapter 08's opener, a light version of Rule 08.2's plate (s-08-2-correct) "
                      "from the same place functions and masters: L3's masthead master, the 24 px master in the page header and "
-                     "footer, and the 48 px master at exactly 96 px in the sign-off (DR-211). Each crop is 330 px wide or less, "
-                     "so the opener fits a phone at true size.")
+                     "footer, and the smooth display master at 96 px in the sign-off (C1, DR-492). Each crop is 330 px wide or "
+                     "less, so the opener fits a phone at true size.")
 
 
 # ------------------------------------------------------------------------------------------- 08.3

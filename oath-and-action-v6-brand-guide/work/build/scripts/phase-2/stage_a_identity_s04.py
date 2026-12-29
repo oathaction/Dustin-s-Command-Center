@@ -24,7 +24,15 @@ card ask for it (keyline=True); every other plate draws as before.
 Chat 13b, November 28, 2026 (DR-347, locked identity applied to approved plates by name): the same keyline reaches the
 hinge headlines chapter 04 drew before DR-330, in the opener, Rule 04.2's two cards and Rule 04.3's failure card
 (keyline=KL_DR347). Each failure keeps the one fault it teaches, and Rule 04.3's corrective card keeps its Charcoal B.
-Their ids come from their own series, so the plates drawn before keep their bytes."""
+Their ids come from their own series, so the plates drawn before keep their bytes.
+
+Apply 3b, stage 2, December 29, 2026 (C6, DR-497, which changes DR-330; and DR-498): the keyline's floor by type style.
+On Newsprint, B keeps Pillar Red with its keyline in the title and section styles, and takes the headline's ink, with no
+keyline, in H3 and smaller styles, where the 1 px edge would cover its thin strokes. On White and Charcoal B stays red
+in every style. Where a hinge headline sets smaller than large text, B takes the headline's ink on every ground
+(hinge_red). So Rule 04.3's third headline, the opener's phone form and Rule 04.2's two cards draw B in the headline's
+ink, and Rule 04.3's failure card sets its headline in the section style, where B is still red, so it still teaches its
+one fault; its corrective card follows it. C5 (DR-496): the hinge diagram's second word reads IMPROVE."""
 import re
 
 from stage_a_identity_lib import (E, ID_DIR, AMP, AMP_END, BADGE, HINGE, LORA, WM, fragment, mark, wordmark, amp, illus, head_label,
@@ -78,11 +86,37 @@ def keyline_b(path, h, style, stem="oai-kl"):
             f'<use href="#{k}" fill="none" clip-path="url(#{k}c)" stroke-width="2" style="stroke:{KEYLINE}"/></svg>')
 
 
-def hinge_amp(font_px, surface="newsprint", red=True, job="the one point the headline names", keyline=False):
+# C6 (DR-497): the styles in which a hinge headline's B keeps Pillar Red, with its keyline, on Newsprint. In every
+# other style of the scale, H3 and smaller, B takes the headline's ink there.
+RED_ON_NEWSPRINT = ("title", "section")
+# DR-498 (the accessibility lead's R13): under large text, which is 24 px, or 18.66 px in a bold face such as the
+# headline's Inter Tight 800, B takes the headline's ink on every ground, since Pillar Red measures 4.17 to 1 on White
+# and 4.49 to 1 on Charcoal, short of the 4.5 to 1 that text of that size needs. No hinge style sets that small today.
+LARGE_BOLD_PX = 18.66
+
+
+def hinge_red(style, font_px, surface="newsprint"):
+    """Whether B may take the view's working red in a hinge headline of a type style at a size on a ground (Rule 04.3)."""
+    if font_px < LARGE_BOLD_PX:
+        return False
+    if surface == "newsprint" and style is not None and style not in RED_ON_NEWSPRINT:
+        return False
+    return True
+
+
+def hinge_amp(font_px, surface="newsprint", red=True, job="the one point the headline names", keyline=False, style=None):
     """B set inside a line of Inter Tight 800 at a font size: its cap band on the text's cap band, its baseline on the
     baseline. The 16 and 24 px masters fill their box with 1 px of overshoot top and bottom (14 and 22 px capitals);
     the display master's box runs 1.34 units above the cap line and 1.35 below the baseline (cap height 100). With
-    keyline, a red B on Newsprint takes Rule 05.3's keyline (DR-330); a string names its id series (DR-347)."""
+    keyline, a red B on Newsprint takes Rule 05.3's keyline (DR-330); a string names its id series (DR-347).
+    style names the headline's type style, and hinge_red() then holds B to the floor (C6, DR-497; DR-498): where the
+    floor gives B the headline's ink, it draws as red=False does. A keyline the floor takes away still takes its
+    number in its id series, so the plates drawn after it keep their ids and their bytes."""
+    if red and not hinge_red(style, font_px, surface):
+        red = False
+        if keyline and surface == "newsprint":
+            stem = keyline if isinstance(keyline, str) else "oai-kl"
+            _KL[stem] = _KL.get(stem, 0) + 1
     cap = font_px * CAP
     if cap < 24:                 # Rule 04.1's ranges: 16 px master to 23 px, 24 px master to 47 px, display from 48 px
         f, h, below = AMP[16], cap * 16 / 14, cap / 14
@@ -103,10 +137,11 @@ def hinge_amp(font_px, surface="newsprint", red=True, job="the one point the hea
 
 def headline(text_a, text_b, style="h3", board=600, surface="newsprint", red=True, extra_style="", br=True, keyline=False):
     """A hinge headline in a style of the type scale at its fixed size on a board of a given width (D2-254). It breaks
-    at the hinge, so B leads the second line and a line break never splits a noun phrase (C-S14). keyline: DR-330."""
+    at the hinge, so B leads the second line and a line break never splits a noun phrase (C-S14). keyline: DR-330.
+    The style also sets whether B is red at all (C6, DR-497; hinge_red)."""
     from stage_a_identity_lib import FLOOR, CEIL
     px = (CEIL if board >= 1200 else FLOOR)[style]
-    a = hinge_amp(px, surface, red, keyline=keyline)
+    a = hinge_amp(px, surface, red, keyline=keyline, style=style)
     first = E(text_a).replace(" ", "&nbsp;") if br else E(text_a)
     b = E(text_b).replace(" ", "&nbsp;")
     return (f'<p style="{ty(style, board)};{extra_style}">'
@@ -170,7 +205,9 @@ def s_04_opener():
     return rec("s-04-opener", None, None, alt, body, css=OPENER_CSS,
                notes="Gate 2's fix pass, CD-S1: chapter 04's opener. B is Rule 04.1's display master at 160 px; the headline is "
                      "Rule 04.3's first, from chapter 02's list, B from the master whose range holds its cap height (the 24 px "
-                     "master at 56 px type, the 16 px master at 26 px). Two frames keep one ampersand moment each (Rule 04.2).")
+                     "master at 56 px type, the 16 px master at 26 px). Two frames keep one ampersand moment each (Rule 04.2). "
+                     "Since December 29, 2026 (C6, DR-497) the phone form, H3 at 26 px on Newsprint, draws B in the headline's "
+                     "ink with no keyline; the title style keeps its red B and its keyline.")
 
 
 # ------------------------------------------------------------------------------------------- 04.1
@@ -277,13 +314,17 @@ def s_04_3_correct():
     return rec("s-04-3-correct", "04.3", 600, alt, body,
                notes="Headlines from Rule 02.27's correct list (BE-M6, CP-M4), in the title, section and H3 styles at the phone floor "
                      "for a 600 px column (D2-254). B comes from the master whose range holds each cap height: the 24 px master at 56 "
-                     "and 44 px type, the 16 px master at 26 px.")
+                     "and 44 px type, the 16 px master at 26 px. Since December 29, 2026 (C6, DR-497, which changes DR-330): in "
+                     "the title and section styles B is Pillar Red with its 1 px Charcoal keyline, and in H3 it takes the "
+                     "headline's ink and no keyline.")
 
 
 def _act_card(red_amp):
     return (f'<div class="oai-s-newsprint" style="width:{PHONE}px;padding:20px;border:1px solid {hair("newsprint")}">'
             f'{kicker("Act · How to take part")}'
-            f'{headline("The route plan", "your commute.", "h3", red=red_amp, extra_style="margin-top:8px", keyline=KL_DR347)}'
+            # C6 (DR-497): the section style, where B keeps its red on Newsprint, so the failure still shows two
+            # working reds in one view; the corrective card is the same card, so it takes the same style
+            f'{headline("The route plan", "your commute.", "section", red=red_amp, extra_style="margin-top:8px", keyline=KL_DR347)}'
             f'<p style="margin-top:10px;{ty("body")}">The transit board votes on the new bus routes March 12. Comments close March 9.</p>'
             f'<div style="margin-top:18px">{ask("Send a comment")}</div></div>')
 
@@ -294,7 +335,9 @@ def s_04_3_failure():
     alt = ("Failure case: an Act card whose hinge headline The route plan & your commute. has a red ampersand above a red "
            "Send a comment button, two working reds in one view. Illustrative.")
     return rec("s-04-3-failure", "04.3", PHONE, alt, body, illustrative=True, check_exempt=["red"],
-               notes="The failure is two working reds in one view, so check_exempt red. Kicker per D2-250.")
+               notes="The failure is two working reds in one view, so check_exempt red. Kicker per D2-250. Since December 29, "
+                     "2026 (C6, DR-497) the card's headline sets in the section style, 44 px, where B keeps its red and its "
+                     "keyline on Newsprint; in H3 it would take the headline's ink and the card would show no fault.")
 
 
 @spec
@@ -341,7 +384,7 @@ def s_04_4_failure():
 # ------------------------------------------------------------------------------------------- 04.5
 @spec
 def s_04_5_correct():
-    disp = mark(HINGE["display"], w=600, label="The hinge diagram, display master: OATH and ACTION on a line with four nodes, ampersand B in a ring, two solid clockwise arcs, UNDERSTAND and IMPACT beneath")
+    disp = mark(HINGE["display"], w=600, label="The hinge diagram, display master: OATH and ACTION on a line with four nodes, ampersand B in a ring, two solid clockwise arcs, UNDERSTAND and IMPROVE beneath")
     comp = mark(HINGE["compact"], w=280, label="The hinge diagram, compact master")
     compc = mark(HINGE["compact"], w=280, surface="charcoal", label="The hinge diagram, compact master on Charcoal")
     # Gate 2's fix pass (CD-S5): the two compact masters stand side by side under the display master, and the frame fits
@@ -353,7 +396,7 @@ def s_04_5_correct():
             f'<div class="oai-panel oai-s-charcoal" style="flex:1">{compc}<p class="oai-tag" style="margin-top:12px">Compact master on Charcoal</p></div></div></div>')
     alt = ("The hinge diagram at true size: the display master 600 pixels wide on Newsprint, with OATH and ACTION on a line "
            "through four nodes, a red ampersand B in a ring between them, two solid arcs running clockwise and the words "
-           "UNDERSTAND and IMPACT beneath; and under it, side by side, the compact master at 280 pixels on Newsprint and on Charcoal.")
+           "UNDERSTAND and IMPROVE beneath; and under it, side by side, the compact master at 280 pixels on Newsprint and on Charcoal.")
     return rec("s-04-5-correct", "04.5", 676, alt, body)
 
 

@@ -78,11 +78,14 @@ TOKENS_DRAFT = ROOT / "work/build/tokens/20261021_Token-Schema-Draft.json"
 # Token families that must each have a reader in the page (D2-402): the marks on the tracker's shapes and the utility icons
 READ_FAMILIES = ("--oa-component-mark-", "--oa-component-icon-utility-")
 ASSETS = ROOT / "work/build/assets"
-WORDMARK_24 = ASSETS / "identity/wordmark/20261028_Wordmark-24px-Master.svg"
-WORDMARK_16 = ASSETS / "identity/wordmark/20261028_Wordmark-16px-Master.svg"
-WORDMARK_DISPLAY = ASSETS / "identity/wordmark/20261028_Wordmark-Display-Master.svg"
+# Apply 3b (December 29, 2026): the masters as Dustin approved them by name on December 16. C2 (DR-493): the 16 and 24 px
+# wordmark masters redrawn on whole pixels. C4 (DR-495): the display wordmark and ampersand B's display master with the
+# arm's inner edge straight. The files they replace stay beside them as the record (DR-181's form).
+WORDMARK_24 = ASSETS / "identity/wordmark/20261229_Wordmark-24px-Master.svg"
+WORDMARK_16 = ASSETS / "identity/wordmark/20261229_Wordmark-16px-Master.svg"
+WORDMARK_DISPLAY = ASSETS / "identity/wordmark/20261229_Wordmark-Display-Master.svg"
 AMP_B_24 = ASSETS / "identity/ampersand/20261028_Amp-B-24px-Master.svg"
-AMP_B_DISPLAY = ASSETS / "identity/ampersand/20261028_Amp-B-Display-Master.svg"   # Apply 1 (B15, FE1-11): the cover's crop
+AMP_B_DISPLAY = ASSETS / "identity/ampersand/20261229_Amp-B-Display-Master.svg"   # Apply 1 (B15, FE1-11): the cover's crop; C4's edge (DR-495)
 # Gate 2 (D2-1702): the preview is the page Dustin sees from now on, republished as version 8 (DR-225). Version 7's page,
 # work/boards/phase-2/stage-a/20261106_Stage-A-Chapters.html, stays as that version's record and is never rebuilt.
 DEFAULT_OUT = ROOT / "work/boards/phase-2/gate-2/20261111_Gate-2-Preview.html"
@@ -2868,13 +2871,18 @@ def pillar_row_24(surface="charcoal"):
 # Gate 2 fix pass (call 7, CD-A1): the colophon closes with the footer sign-off of Rule 08.2, the lockmark at 24 px from its
 # 24 px master, 12 px of space and the tagline, on one line at the left edge, in Newsprint on Charcoal, the lever in
 # signature red
+# Apply 3b (C1, DR-492; rulings R-A and R-B): the sign-off carries two drawings and shows one. The 24 px pixel master
+# draws where a CSS pixel is one device pixel (sign-mark-px), and the smooth small master on every other screen and in
+# print (sign-mark-s), by the shell's rule beside .sign-mark. Both are decoration beside the tagline, as the one was.
 LOCKMARK_24 = ASSETS / "identity/lockmark/20261109_Lockmark-24px-Master-Outline.svg"
+LOCKMARK_SMOOTH_SMALL = ASSETS / "identity/lockmark/20261229_Lockmark-Smooth-Small-Master.svg"
 
 
 def sign_off():
-    mark = svg_inline(LOCKMARK_24, cls="sign-mark", width=24, height=24,
-                      style="color:var(--oa-color-text-primary-on-charcoal);--amp:var(--oa-color-identity-signature-on-charcoal);"
-                            "--lever:var(--oa-color-identity-signature-on-charcoal);--link:var(--oa-color-palette-newsprint);--line:var(--oa-color-palette-newsprint)")
+    style = ("color:var(--oa-color-text-primary-on-charcoal);--amp:var(--oa-color-identity-signature-on-charcoal);"
+             "--lever:var(--oa-color-identity-signature-on-charcoal);--link:var(--oa-color-palette-newsprint);--line:var(--oa-color-palette-newsprint)")
+    mark = (svg_inline(LOCKMARK_24, cls="sign-mark sign-mark-px", width=24, height=24, style=style)
+            + svg_inline(LOCKMARK_SMOOTH_SMALL, cls="sign-mark sign-mark-s", width=24, height=24, style=style))
     return (f'<p class="colophon-sign"><span class="sign-red" data-red="signature">{mark}</span>'
             f'<span class="sign-t">{e(LOCKED["tagline"])}</span></p>')
 
@@ -3190,9 +3198,10 @@ SPRITE_FAMILIES = {
     # the 125 drawings in use, black edition (D2-716; CL-075 Housing from DR-207)
     "civic-line": {"name": "Civic Line", "dirs": ("civic-line-v6/black",), "deep": False, "pick": r"-Black\.svg$",
                    "key": "data-id", "key_re": r"(?:CL|R)-\d+", "sized": False, "ink": "#121212"},
-    # the pillar fits in use under 48 px, black edition only (D2-497); the red-black files beside them stay as the record
+    # the pillar fits in use, black edition only (D2-497); the red-black files beside them stay as the record.
+    # Apply 3b (B35, DR-499): the family takes the four 48 px fits, 2 px line, for the pillar row on screens under 2x
     "pillar": {"name": "pillar fits", "dirs": ("pillar-icons",), "deep": True, "pick": r"(?<!-Red)-Black\.svg$",
-               "key": "data-id", "key_re": r"CL-\d+", "sized": True, "sizes": (16, 24), "ink": "#121212"},
+               "key": "data-id", "key_re": r"CL-\d+", "sized": True, "sizes": (16, 24, 48), "ink": "#121212"},
     # the 24 px fits of the 37 other drawings on the list of 41, one color, black edition only (DR-209, D2-1132, D2-1265)
     "fit-24": {"name": "24 px fits", "dirs": ("civic-line-v6/fit-24",), "deep": False, "pick": r"(?<!-Red)-Black\.svg$",
                "key": "data-id", "key_re": r"(?:CL|R)-\d+", "sized": True, "sizes": (24,), "ink": "#121212"},
@@ -3223,7 +3232,9 @@ SPRITE_CARRY = ("fill", "fill-opacity", "fill-rule", "clip-rule", "stroke", "str
 # The token that sets a utility icon's line at each size; the 16 px line joins the token file with the first 16 px
 # utility icon on a page (D2-577).
 UTILITY_LINE = {24: "oa.component.icon.utility.line.medium", 16: "oa.component.icon.utility.line.small"}
-FIT = re.compile(r"^oa-sym-((?:cl|r)-\d+)-(16|24)px$")     # a pixel fit: a pillar fit, or one of the 37 at 24 px
+FIT = re.compile(r"^oa-sym-((?:cl|r)-\d+)-(16|24|48)px$")  # a pixel fit: a pillar fit (16, 24, 48 px), or one of the 37 at 24 px
+SWITCH_SIZES = (24, 48)        # the sizes at which a fit switches to its master from 2x: 24 px (DR-179), the pillar row's 48 px (DR-499)
+ICON_LINE = "--oa-icon-line"   # Apply 3b (B35): the custom property a master of the 41 reads its line from (Sprites.symbol)
 MASTER = re.compile(r"^oa-sym-((?:cl|r)-\d+)$")              # a Civic Line master
 SPRITE_FROM_CHAPTER = "09"     # from this chapter on, a specimen that inlines a drawing a sprite holds is a warning
 SHEET_COLORS = 16              # a contact sheet image is line art: a 16-color palette PNG at twice its shown width
@@ -3300,18 +3311,19 @@ class Sprites:
 
     def check_fits(self):
         """The fits in use against the list of 41 (DR-136, DR-179, DR-209): the pillar folder holds the four pillar icons'
-        fits at 16 and 24 px, fit-24/ holds a 24 px fit for each of the 37 others and nothing else, and each 24 px fit has
-        its master in the Civic Line family for 2x screens. (read() leaves out a fit the list does not allow.)"""
+        fits at 16, 24 and 48 px (DR-499), fit-24/ holds a 24 px fit for each of the 37 others and nothing else, and each
+        24 px fit, and each 48 px pillar fit, has its master in the Civic Line family for 2x screens. (read() leaves out a
+        fit the list does not allow.)"""
         for sid, (fam, p, label) in self.symbols.items():
             f = FIT.match(sid)
             if fam not in ("pillar", "fit-24") or not f:
                 continue
             cid, size = f.group(1).upper(), int(f.group(2))
-            if size == 24 and f"oa-sym-{f.group(1)}" not in self.symbols and "civic-line" not in self.missing:
+            if size in SWITCH_SIZES and f"oa-sym-{f.group(1)}" not in self.symbols and "civic-line" not in self.missing:
                 R.warn(f"sprite {fam}", f"{p.name}: {cid} has no master in {SPRITE_FAMILIES['civic-line']['dirs'][0]}/ to draw on 2x screens (DR-179, DR-209)")
         if self.list41 is None:
             return
-        want = {"pillar": [(c, s) for c in PILLAR_IDS for s in (16, 24)], "fit-24": [(c, 24) for c in self.list41 if c not in PILLAR_IDS]}
+        want = {"pillar": [(c, s) for c in PILLAR_IDS for s in SPRITE_FAMILIES["pillar"]["sizes"]], "fit-24": [(c, 24) for c in self.list41 if c not in PILLAR_IDS]}
         for fam, items in want.items():
             if fam in self.missing:
                 continue
@@ -3424,8 +3436,44 @@ class Sprites:
         if ink:
             inner = Sprites.accent(inner, ink)
             inner = inner.replace(f'"{ink}"', '"currentColor"')
+        if Sprites.line_follows(sid):
+            inner = Sprites.line(inner)
         inner = re.sub(r">\s+<", "><", inner).strip()
         return f'<symbol id="{sid}" viewBox="{vb}">{inner}</symbol>'
+
+    _line_ids = None
+
+    @staticmethod
+    def line_follows(sid):
+        """Whether a symbol reads its line from --oa-icon-line: the masters of the list of 41 alone (B35), the drawings a
+        24 px or 48 px switch shows from 2x. Every other symbol keeps its strokes as its file writes them."""
+        m = MASTER.match(sid)
+        if not m:
+            return False
+        if Sprites._line_ids is None:
+            Sprites._line_ids = frozenset(list_of_41() or ())
+        return m.group(1).upper() in Sprites._line_ids
+
+    @staticmethod
+    def line(inner):
+        """Apply 3b (B35, DR-466, DR-499; Engineer I's contract C3): each stroke's width moves from its attribute to
+        style="stroke-width:var(--oa-icon-line,<the file's own>)". A shape's own attribute outranks anything a <use>
+        passes down, and a custom property passes through <use>, so the shell's one 2x rule can set the line on the
+        <use> that draws a master in a switch (4.3 units at 24 px, 5.33 at 48 px) and every other use of the symbol,
+        which sets nothing, draws the file's own line."""
+        def one(m):
+            tag = m.group(0)
+            w = re.search(r'\sstroke-width="([^"]+)"', tag)
+            if not w:
+                return tag
+            prop = f"stroke-width:var({ICON_LINE},{w.group(1)})"
+            tag = tag[:w.start()] + tag[w.end():]
+            st = re.search(r'\sstyle="([^"]*)"', tag)
+            if st:
+                return tag[:st.start(1)] + st.group(1).rstrip(";") + ";" + prop + tag[st.end(1):]
+            end = len(tag) - (2 if tag.endswith("/>") else 1)
+            return tag[:end] + f' style="{prop}"' + tag[end:]
+        return re.sub(r"<[a-zA-Z][^>]*>", one, inner)
 
     @staticmethod
     def accent(inner, ink):
@@ -3468,7 +3516,10 @@ class Sprites:
         fit on 1x screens with its master on 2x screens beside it in one <svg>; a 16 px pillar fit draws on every screen;
         only the 41 switch, each fit to its own master; a fit draws at its own size; and under 48 px a symbol sets no
         accent (R10, D2-497). A plate marked data-oa-res="fixed" shows one drawing on every screen on purpose. The size
-        is the <svg>'s width attribute; guide_check.js's fitSwitch measures the drawn box, which CSS may set."""
+        is the <svg>'s width attribute; guide_check.js's fitSwitch measures the drawn box, which CSS may set.
+        Apply 3b (B35, DR-499): a pillar icon's 48 px fit switches to its master from 2x as a 24 px fit does, and may set
+        its accent, since a pillar icon keeps its red from 48 px (Rule 09.2). A pillar master may still stand alone at
+        48 px: inside a tile or a card it draws as it is (Rule 09.3), and the markup cannot tell a row from a card."""
         specs = [(m.start(), m.group(1)) for m in re.finditer(r'\sdata-specimen="([^"]+)"', page)]
 
         def where(pos):
@@ -3485,7 +3536,7 @@ class Sprites:
 
         def fit_of_41(sid):
             f = FIT.match(sid)
-            return bool(f) and f.group(2) == "24" and f.group(1).upper() in self.reads
+            return bool(f) and f.group(1).upper() in self.reads and (f.group(2) == "24" or (f.group(2) == "48" and f.group(1).upper() in PILLAR_IDS))
 
         uses = list(re.finditer(r"<use\b[^>]*>", page))
         seen = set()
@@ -3509,7 +3560,7 @@ class Sprites:
             fits = [(g, FIT.match(g[0])) for g in group if FIT.match(g[0])]
             masters = [g for g in group if on_list(g[0])]
             at = where(start)
-            small = [g[0] for g, _ in fits] + ([g[0] for g in masters] if width is not None and width < 48 else [])
+            small = [g[0] for g, m in fits if int(m.group(2)) < 48] + ([g[0] for g in masters] if width is not None and width < 48 else [])
             if small and "--oa-icon-accent" in open_tag:
                 cid = (FIT.match(small[0]) or MASTER.match(small[0])).group(1).upper()
                 kind = "pillar icon" if cid in PILLAR_IDS else "topic or atlas symbol"
@@ -3524,12 +3575,13 @@ class Sprites:
                     R.warn(at, f'{sid} is a {size} px fit drawn at {width:g} px; a fit serves its own size only, and data-oa-res="fixed" '
                                f"marks a plate that enlarges one on purpose")
                     continue
-                if size == 24:
+                if size in SWITCH_SIZES:
                     others = [t[0] for t in twos if t[0] != master]
+                    drs = "DR-179 and DR-209" if size == 24 else "DR-499"
                     if one and others and not any(t[0] == master for t in twos):
-                        R.warn(at, f"{sid} switches to {others[0]} on 2x screens; each fit switches to its own master, {master} (DR-179, DR-209)")
+                        R.warn(at, f"{sid} switches to {others[0]} on 2x screens; each fit switches to its own master, {master} ({drs.replace(' and ', ', ')})")
                     elif not one or not any(t[0] == master for t in twos):
-                        R.warn(at, f'{sid} draws the 24 px fit on 2x screens too; DR-179 and DR-209 give them the master: <use class="oa-at-1x" '
+                        R.warn(at, f'{sid} draws the {size} px fit on 2x screens too; {drs} give{"" if size == 24 else "s"} them the master: <use class="oa-at-1x" '
                                    f'href="#{sid}"/><use class="oa-at-2x" href="#{master}"/> in one <svg>, or data-oa-res="fixed" on a plate that shows the fit itself')
                 elif twos:
                     R.warn(at, f"{sid} has a master on 2x screens beside it; a 16 px pillar icon keeps its fit on every screen (D2-634)")
@@ -3544,8 +3596,8 @@ class Sprites:
                 R.warn(at, f"{twos[0][0]} draws only on 2x screens, so 1x screens show nothing; pair it with an oa-at-1x <use>")
             for sid, one, two in ones:
                 if not fit_of_41(sid):
-                    R.warn(at, f"{sid} is marked oa-at-1x but is no pixel fit of the 41; only the 24 px fit of a drawing on the list "
-                               f"switches by screen (DR-179, DR-209)")
+                    R.warn(at, f"{sid} is marked oa-at-1x but is no pixel fit of the 41; only the 24 px fit of a drawing on the list, "
+                               f"or a pillar icon's 48 px fit, switches by screen (DR-179, DR-209, DR-499)")
             for sid, one, two in twos:
                 if not on_list(sid):
                     R.warn(at, f"{sid} is marked oa-at-2x but is no master of the 41; only a drawing on the list switches by screen (DR-136, DR-209)")
@@ -4075,6 +4127,11 @@ def build(args):
 
     wm24 = svg_inline(WORDMARK_24, label="Oath & Action", cls="wm wm-24")
     wm16 = svg_inline(WORDMARK_16, label="Oath & Action", cls="wm wm-16")
+    # Apply 3b (B30, DR-500; rulings R-A and R11): the display master as the home link's third drawing, 24 px tall, each a
+    # named image and one displayed at any width and density (the shell's rules beside .home .wm). A pixel master draws
+    # where a CSS pixel is one device pixel; the display master draws on every other screen, but that at 16 px tall the
+    # 16 px master keeps every screen under 2x (option a).
+    wm_d = svg_inline(WORDMARK_DISPLAY, label="Oath & Action", cls="wm wm-d", height=24)
     # the cover's h1 names the guide in full, so the display wordmark above it is hidden from assistive technology
     wm_display = svg_inline(WORDMARK_DISPLAY, cls="cover-wm")
     # Apply 1 (B15, FE1-11; the design director's spec 4): ampersand B's display master, unchanged, in the cover's ink,
@@ -4170,7 +4227,7 @@ def build(args):
 <a class="skip" href="#contents">Skip to contents</a>
 <header class="masthead">
   <div class="mh-bar">
-    <a class="home" href="#top" data-red="signature">{wm24}{wm16}</a>
+    <a class="home" href="#top" data-red="signature">{wm24}{wm16}{wm_d}</a>
     <span class="edition"><span class="edition-k">Brand Guide</span> Edition 06</span>
     {find_block("d", sprites)}
     <nav class="partnav" aria-label="Parts"><ul>
@@ -4483,6 +4540,10 @@ def _self_test():
                 continue
             # the black edition one folder down, the red-black beside it, so the sprite must look down and pick black
             (pf / ("svg" if ed == "Black" else "") / f"20261110_Pillar-Icon-{cid}-{word}-{size}px-{ed}.svg").write_text(s)
+        # Apply 3b (B35, DR-499): the four 48 px fits, read from the folder in use, since they were approved as candidates
+        # and have no option files; the red-black edition beside them, which the sprite must pass over
+        for src in sorted((ASSETS / "pillar-icons/svg").glob("20261229_Pillar-Icon-CL-*-48px-*Black.svg")):
+            shutil.copyfile(src, pf / ("" if src.name.endswith("-Red-Black.svg") else "svg") / src.name)
         ft = root / "civic-line-v6/fit-24"
         ft.mkdir(parents=True)
         for src in sorted(fit_src.glob("20261110_Civic-Line-24px-Fit-*-Black.svg")):
@@ -4542,7 +4603,14 @@ def _self_test():
     f11, m11 = plates("11", "icons", "Status and utility icons", ["s-11-ui"])
     bad_specs = {"s-10-bad.html": f"<p>{use('cl-999')} No such drawing</p><p>{pair('cl-019')} Explain</p><p>{util('nothing', 24)}Nothing</p><p>{util('close', 24)}Close</p>"}
     b10, b10m = plates("10", "symbols", "Topic and atlas symbols", ["s-10-bad"])
-    res_specs = {"s-09-good.html": f"<p>{pair('cl-019')} Explain</p><p>{fit16('cl-020')} Track</p>",
+    pair48 = lambda i, extra="", to=None: (f'<svg viewBox="0 0 48 48" width="48" height="48" {hide} data-icon="{i.upper()}" data-icon-family="pillar"{extra}>'
+                                           f'<use class="oa-at-1x" href="#oa-sym-{i}-48px"/><use class="oa-at-2x" href="#oa-sym-{to or i}"/></svg>')
+    res_specs = {"s-09-good.html": f"<p>{pair('cl-019')} Explain</p><p>{fit16('cl-020')} Track</p><p>{pair48('cl-021')} Connect</p><p>{pair48('cl-022', accent)} Act</p>"
+                                   f"<p>{use('cl-019')} Explain, the master alone at 48 px, as a tile draws it</p>",
+                 "s-09-48alone.html": f'<p><svg viewBox="0 0 48 48" width="48" height="48" {hide} data-icon="CL-019" data-icon-family="pillar"><use href="#oa-sym-cl-019-48px"/></svg> Explain</p>',
+                 "s-09-48wrong.html": f"<p>{pair48('cl-020', to='cl-021')} Track</p>",
+                 "s-09-48big.html": (f'<p><svg viewBox="0 0 48 48" width="96" height="96" {hide} data-icon="CL-022" data-icon-family="pillar"><use class="oa-at-1x" '
+                                     f'href="#oa-sym-cl-022-48px"/><use class="oa-at-2x" href="#oa-sym-cl-022"/></svg> Act</p>'),
                  "s-09-alone.html": f'<p><svg viewBox="0 0 24 24" width="24" height="24" {hide} data-icon="CL-020" data-icon-family="pillar"><use href="#oa-sym-cl-020-24px"/></svg> Track</p>',
                  "s-09-sixteen.html": (f'<p><svg viewBox="0 0 16 16" width="16" height="16" {hide} data-icon="CL-021" data-icon-family="pillar"><use class="oa-at-1x" '
                                        f'href="#oa-sym-cl-021-16px"/><use class="oa-at-2x" href="#oa-sym-cl-021"/></svg> Connect</p>'),
@@ -4667,12 +4735,26 @@ def _self_test():
          {"09-pillar-icons.json": r09}, {"specimens": res_specs, "manifest": r09m},
          {"warn": ["[s-09-alone] oa-sym-cl-020-24px draws the 24 px fit on 2x screens too", "[s-09-sixteen] oa-sym-cl-021-16px has a master on 2x screens beside it",
                    "[s-09-twoonly] oa-sym-cl-022 draws only on 2x screens", "[s-09-accent] a pillar icon under 48 px (oa-sym-cl-022-24px) sets --oa-icon-accent",
-                   "[s-09-wrongone] oa-sym-cl-020 is marked oa-at-1x but is no pixel fit"],
-          "absent": ["[s-09-good]", "[s-09-fixed]", "reference(s) to no symbol"],
-          "html": [".oa-at-2x { display: none }", "@media (min-resolution: 2dppx) { .oa-at-1x { display: none } .oa-at-2x { display: inline } }",
+                   "[s-09-wrongone] oa-sym-cl-020 is marked oa-at-1x but is no pixel fit",
+                   "[s-09-48alone] oa-sym-cl-019-48px draws the 48 px fit on 2x screens too; DR-499 gives them the master",
+                   "[s-09-48wrong] oa-sym-cl-020-48px switches to oa-sym-cl-021 on 2x screens; each fit switches to its own master, oa-sym-cl-020 (DR-499)",
+                   "[s-09-48big] oa-sym-cl-022-48px is a 48 px fit drawn at 96 px"],
+          "absent": ["[s-09-good]", "[s-09-fixed]", "reference(s) to no symbol", "lacks"],
+          "html": [".oa-at-2x { display: none }", "@media (min-resolution: 2dppx) { .oa-at-1x { display: none } .oa-at-2x { display: inline; --oa-icon-line: 4.3 } .oa-at-1x[href$=\"-48px\"] + .oa-at-2x { --oa-icon-line: 5.33 } .oa-at-2x[href$=\"-cl-051\"] { --oa-icon-line: initial } }",
                    '<use class="oa-at-1x" href="#oa-sym-cl-019-24px"/><use class="oa-at-2x" href="#oa-sym-cl-019"/></svg>'],
           "tests": [("the sprite holds the fit and the master the pattern names", lambda pg: {"oa-sym-cl-019-24px", "oa-sym-cl-019", "oa-sym-cl-020-16px"} <= {s for s, _ in symbols_of(pg)}),
-                    ("the 16 px fit draws alone, on every screen", lambda pg: '<use href="#oa-sym-cl-020-16px"/>' in figure_of(pg, "s-09-good"))]}),
+                    ("the 16 px fit draws alone, on every screen", lambda pg: '<use href="#oa-sym-cl-020-16px"/>' in figure_of(pg, "s-09-good")),
+                    # Apply 3b (B35, DR-499)
+                    ("the pillar sprite holds the 48 px fits the page names, on their own grid, with the accent part through --oa-icon-accent",
+                     lambda pg: all(re.match(r'<g shape-rendering="crispEdges">', dict(symbols_of(pg)).get(f"oa-sym-cl-{n}-48px", "")) and "var(--oa-icon-accent,currentColor)" in dict(symbols_of(pg))[f"oa-sym-cl-{n}-48px"]
+                                    and f'<symbol id="oa-sym-cl-{n}-48px" viewBox="0 0 48 48">' in pg for n in ("019", "020", "021", "022"))),
+                    ("the red-black edition of a 48 px fit never reaches the sprite", lambda pg: "#E63946" not in "".join(b for _, b in symbols_of(pg))),
+                    ("a master of the 41 reads each stroke's width from --oa-icon-line, with the file's own as the fallback",
+                     lambda pg: all("stroke-width=" not in dict(symbols_of(pg))[f"oa-sym-cl-{n}"] and dict(symbols_of(pg))[f"oa-sym-cl-{n}"].count("stroke-width:var(--oa-icon-line,3.3508)") >= 3
+                                    for n in ("019", "020", "021", "022"))),
+                    ("an accent stroke keeps its accent beside the line: one style, two properties",
+                     lambda pg: 'style="stroke:var(--oa-icon-accent,currentColor);stroke-width:var(--oa-icon-line,3.3508)"' in dict(symbols_of(pg))["oa-sym-cl-019"]),
+                    ("a pixel fit reads no line", lambda pg: all("--oa-icon-line" not in b for sid, b in symbols_of(pg) if sid.endswith("px")))]}),
         ("IDs held whole (D2-975): an ASCII hyphen inside span.nw in text, no U+2011 anywhere",
          {"01-purpose.json": chapter("01", "purpose", "Purpose", [rule("01.1", {"rule": "Draw CL\u2011001 and R\u201102 beside the take\u2011part mark, and U-close at 24 px.",
                                                                                 "correct": {"specimen": "s-test-ids", "caption": "Reforms R\u201101 to R\u201125."}})])},
@@ -4936,6 +5018,9 @@ def _self_test():
                      lambda pg: all('fill="currentColor"' in b and "#121212" not in b and "oa-icon-accent" not in b and " id=" not in b and "<!--" not in b
                                     for s, b in symbols_of(pg) if s in ("oa-sym-cl-048-24px", "oa-sym-r-06-24px"))),
                     ("CL-075's accent draws through --oa-icon-accent", lambda pg: "var(--oa-icon-accent,currentColor)" in dict(symbols_of(pg)).get("oa-sym-cl-075", "")),
+                    # Apply 3b (B35): only the masters of the 41 read --oa-icon-line; CL-075 is off the list and keeps its strokes as attributes
+                    ("a master off the list of 41 keeps its line as its file writes it", lambda pg: "--oa-icon-line" not in dict(symbols_of(pg))["oa-sym-cl-075"] and 'stroke-width="' in dict(symbols_of(pg))["oa-sym-cl-075"]),
+                    ("R-06, on the list, reads the line with its own 2.9674 units as the fallback", lambda pg: "stroke-width:var(--oa-icon-line,2.9674)" in dict(symbols_of(pg))["oa-sym-r-06"]),
                     ("the 16 px Pause is DR-208's redraw, 5 px bars", lambda pg: "M10.5 2.75 L12.5 2.75" in dict(symbols_of(pg)).get("oa-sym-u-pause-16px", "")),
                     ("the 16 px Filter is DR-208's option A", lambda pg: "L10.414 6.295" in dict(symbols_of(pg)).get("oa-sym-u-filter-16px", "")),
                     ("no drawing in an _archive/ folder reaches the sprite: Pause, Filter and the superseded pillar fit",
@@ -4969,7 +5054,7 @@ def _self_test():
                    "[s-10-c-big] oa-sym-cl-048-24px is a 24 px fit drawn at 48 px",
                    "[s-10-c-twoonly] oa-sym-cl-048 draws only on 2x screens"],
           "absent": ["[s-10-c-good]", "[s-10-c-fixed]", "[s-10-c-big48]", "[s-10-c-accent-fixed] R-06 at 24 px", "[s-10-c-big] oa-sym-cl-048-24px draws"],
-          "html": [".oa-at-2x { display: none }", "@media (min-resolution: 2dppx) { .oa-at-1x { display: none } .oa-at-2x { display: inline } }"],
+          "html": [".oa-at-2x { display: none }", "@media (min-resolution: 2dppx) { .oa-at-1x { display: none } .oa-at-2x { display: inline; --oa-icon-line: 4.3 } .oa-at-1x[href$=\"-48px\"] + .oa-at-2x { --oa-icon-line: 5.33 } .oa-at-2x[href$=\"-cl-051\"] { --oa-icon-line: initial } }"],
           "tests": [("the sprite holds each fit and master the good pattern names",
                      lambda pg: {"oa-sym-cl-048-24px", "oa-sym-cl-048", "oa-sym-r-06-24px", "oa-sym-r-06", "oa-sym-cl-021-24px", "oa-sym-cl-021"} <= {s for s, _ in symbols_of(pg)})]}),
         ("promotion C: with no list of 41 to read, a warning, and the drawings whose 24 px fits are read still switch",

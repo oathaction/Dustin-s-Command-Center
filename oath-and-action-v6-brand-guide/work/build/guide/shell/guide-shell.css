@@ -115,8 +115,13 @@ html.oa-loading section.chapter:not(.oa-live) { content-visibility: auto; contai
    stands 101 px as before and --head-floor stays true. */
 @media (min-width: 64em) { .mh-bar { padding-top: var(--oa-space-100); row-gap: var(--oa-space-050) } }
 .home { display: inline-flex; align-items: center; min-height: var(--oa-size-target-touch); color: var(--ink); flex: none }
-.home .wm { display: block }
-.home .wm-16 { display: none }
+/* Apply 3b (B30, DR-500; rulings R-A and R11): the home link holds three drawings of the wordmark, each a named image,
+   and shows exactly one at any width and density. The display master is the default. A pixel master draws only where one
+   CSS pixel is one device pixel, the end mark's own switch (Rule 04.6). The one exception is option a: at 16 px tall
+   the 16 px master keeps every screen under 2x, and the display master takes over from 2x (the two rules under .where). */
+.home .wm { display: none }
+.home .wm-d { display: block; width: auto; height: 24px }
+@media screen and (resolution: 1dppx), screen and (-webkit-device-pixel-ratio: 1) { .home .wm-d { display: none } .home .wm-24 { display: block } }
 .edition { display: none; padding-left: var(--oa-space-300); border-left: var(--oa-border-width-hairline) solid var(--rule-hair);
   font: var(--oa-type-ui); white-space: nowrap }
 .edition-k { color: var(--ink-2); font-weight: var(--oa-font-weight-regular); margin-right: .35em }
@@ -136,12 +141,19 @@ html.oa-loading section.chapter:not(.oa-live) { content-visibility: auto; contai
 .bars { flex: none; width: var(--oa-size-icon-medium); height: var(--oa-size-icon-medium); margin-inline: -3px }
 /* A drawing with a pixel fit, any of the 41 at 24 px (DR-179, DR-209): <use class="oa-at-1x"> draws the fit on screens
    under two device pixels per CSS pixel, <use class="oa-at-2x"> the master from two up, where its line and gaps reach a
-   full device pixel. */
+   full device pixel.
+   Apply 3b (B35, DR-466, DR-499): from 2x the master draws with a heavier line, set through --oa-icon-line, which the
+   sprite's symbol reads on each stroke of the 41 masters (guide_build.py, Sprites.symbol): 4.3 units at 24 px, 0.8 px,
+   and 5.33 units in the 48 px pillar switch, 2 px, whose fit is named -48px. Market Power (CL-051) keeps its own line,
+   since its windows close at the heavier one; its selector reads the end of the href, since the build takes any
+   href="#oa-sym-..." written whole in the page for a drawing the page uses. Three readers take the next two lines by pattern (web-page.mjs,
+   sprite_check.js, guide_check.js): the first stays as written and the media rule stays on one line. */
 .oa-at-2x { display: none }
-@media (min-resolution: 2dppx) { .oa-at-1x { display: none } .oa-at-2x { display: inline } }
+@media (min-resolution: 2dppx) { .oa-at-1x { display: none } .oa-at-2x { display: inline; --oa-icon-line: 4.3 } .oa-at-1x[href$="-48px"] + .oa-at-2x { --oa-icon-line: 5.33 } .oa-at-2x[href$="-cl-051"] { --oa-icon-line: initial } }
 .where { min-height: var(--where-h); margin-block: 0; padding-bottom: var(--oa-space-050); display: flex; align-items: center; font: var(--oa-type-caption);
   color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
-@media (max-width: 23.25em) { .home .wm-24 { display: none } .home .wm-16 { display: block } }
+@media (max-width: 23.25em) { .home .wm-24, .home .wm-d { display: none } .home .wm-16 { display: block } }
+@media (max-width: 23.25em) and (min-resolution: 2dppx) { .home .wm-16 { display: none } .home .wm-d { display: block; height: 16px } }
 @media (min-width: 48em) { .edition { display: inline } }
 @media (min-width: 64em) { .partnav { display: block } .where, .menubtn { display: none } }
 
@@ -897,6 +909,10 @@ h3.plate-label { text-wrap: pretty; overflow-wrap: break-word }
   border-top: var(--oa-border-width-hairline) solid var(--oa-color-border-hairline); font: var(--oa-type-body-small); color: var(--oa-color-text-primary-on-charcoal) }
 .sign-red { display: inline-flex; flex: none; line-height: 0 }
 .sign-mark { display: block; flex: none }
+/* Apply 3b (C1, DR-492; ruling R-A): two drawings, one shown. The smooth small master is the default, print included; the
+   24 px pixel master draws only where one CSS pixel is one device pixel. */
+.sign-mark-px { display: none }
+@media screen and (resolution: 1dppx), screen and (-webkit-device-pixel-ratio: 1) { .sign-mark-px { display: block } .sign-mark-s { display: none } }
 .colophon-back a { display: inline-flex; align-items: center; min-height: var(--oa-size-target-touch); font: var(--oa-type-ui) }
 
 /* ---------------------------------------------------------------- Phone menu: a modal dialog with one navigation block */

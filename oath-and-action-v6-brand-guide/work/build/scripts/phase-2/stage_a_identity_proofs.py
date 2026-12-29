@@ -33,7 +33,7 @@ import stage_a_identity_lib as LIB
 from stage_a_identity_lib import (E, ROOT, WM, L2, LOCK, AMP, S1, S1_BOX, SIGN_OFF, mark, lockmark, sign_off, illus, ink, ink2,
                                   hair, pal, tv, ty, CHAP_DIR, HERE, curl_html, figures)
 from stage_a_identity_s03 import rec as _rec, l3_small
-from stage_a_identity_s04 import headline
+from stage_a_identity_s04 import headline, B_RISE
 
 S = []
 PROOF_DIR = ROOT / "work/boards/phase-2/stage-a/proofs"
@@ -98,9 +98,10 @@ def s_proofs_masthead():
     return rec("s-proofs-masthead", "proofs", 1488, alt, body, css=PROOF_CSS, fit_switch=True,
                notes="Today's width (DR-115). L3 from its masthead master: the 24 px wordmark master (221 px), 13 px and the lockmark "
                      "at 48 px from its 48 px master (DR-131); phone bar with the 24 px master (Rule 03.6). The width pair it replaces "
-                     "stays on board A as the record. Since November 10, 2026 the masthead master is "
-                     "lockups/20261110_L3-Horizontal-Master.svg, which carries the rebuilt 48 px lockmark master, each node and the "
-                     "lever one outline, and draws the same pixels as the November 8 file (DR-181).")
+                     "stays on board A as the record. Since December 29, 2026 the masthead master is "
+                     "lockups/20261229_L3-Horizontal-Master.svg, which carries the 24 px wordmark redrawn on whole pixels (C2, "
+                     "DR-493) and the 48 px lockmark master as before; the phone bar draws the redrawn 24 px master. A plate "
+                     "keeps one drawing, chosen as for a 1x screen.")
 
 
 # ------------------------------------------------------------------------------------------- avatar
@@ -108,8 +109,13 @@ def _b_tile(size, shape="circle"):
     b = 0.58 * size
     key = AMP["display"] if b >= 48 else (AMP[24] if b >= 24 else AMP[16])
     rad = "50%" if shape == "circle" else ("0" if shape == "full" else f"{0.2237 * size:.1f}px")
+    # Apply 3b (register row EI3-1; D5-582): the plate draws B "as Rule 04.7 sets it", so B stands centered left to
+    # right by its box and raised 2 percent of the tile, as the rule's row "B's position" sets it and as its own plate
+    # draws it (stage_a_identity_s04._tile): a foot padding of 4 percent lifts the centered B by 2, and the tile keeps
+    # its size (.oai * is border-box)
+    rise = f"padding-bottom:{B_RISE * 2 * size:g}px;"
     return (f'<span style="display:inline-flex;align-items:center;justify-content:center;width:{size}px;height:{size}px;border-radius:{rad};'
-            f'background:{tv("component-avatar-tile")};flex:none">{mark(key, h=b, surface="charcoal", decorative=True)}</span>')
+            f'background:{tv("component-avatar-tile")};{rise}flex:none">{mark(key, h=b, surface="charcoal", decorative=True)}</span>')
 
 
 def _upload():
@@ -136,7 +142,9 @@ def s_proofs_avatar():
            "Posted a link; and a 180 pixel Charcoal app icon with rounded corners.")
     return rec("s-proofs-avatar", "proofs", 760, alt, body, css=PROOF_CSS,
                notes="DR-116: B alone on the Charcoal tile, at 58 percent of the tile (Rule 04.7). The 400 px upload is Master Brief "
-                     "section 18's starting size; platform circles are drawn as a guide, not read from a platform's help page.")
+                     "section 18's starting size; platform circles are drawn as a guide, not read from a platform's help page. "
+                     "Since December 29, 2026 (D5-582) B stands raised 2 percent of the tile, as Rule 04.7's row sets it: 8 px "
+                     "on the 400 px upload, 3.6 px at 180 px, 0.96 px at 48 px and 0.64 px at 32 px.")
 
 
 # ------------------------------------------------------------------------------------------- social card
@@ -147,7 +155,8 @@ SOCIAL_SPECS = [
                "topic in Deep Stone (Rule 01.21)"),
     ("Headline", "The title style at 110 px, broken at the hinge; B from its display master in the card's working red"),
     ("Wordmark", "The display master, 44 px tall, bottom left"),
-    ("Lockmark", "96 px, the 48 px master drawn at exactly twice its size, bottom right, inside the margin (Rule 08.2)"),
+    # Apply 3b (C1, DR-492): the twin of Rule 08.2's row "Sign-off", in that row's words (the editor's J9)
+    ("Lockmark", "96 px from the smooth display master, bottom right, inside the margin (Rule 08.2)"),
     ("Feed test", None),
     ("Left out", "A deck, so the headline keeps the title size; a web address until ours is settled; the pillar row and "
                  "any topic or atlas symbol, since a phone's feed shows the card at about 30 percent and would draw a 48 px "
@@ -158,7 +167,7 @@ SOCIAL_SPECS = [
 def _social(surface="newsprint", sign=SIGN_OFF["social"], keyline=False):
     """The link-preview card. surface draws the same card on another approved ground for the feed test on dark cards
     (stage C, CD-N12); the guide's proof draws it on Newsprint. On Prussian, B in the headline goes White (Rule 05.3).
-    sign: the sign-off's size, 96 px since promotion C (DR-211), the 48 px master at exactly twice its size. The scripts
+    sign: the sign-off's size, 96 px since promotion C (DR-211), from the smooth display master since C1 (DR-492). The scripts
     that measured the card before ask for 48, so a rerun keeps their records. keyline: on Newsprint, B takes Rule 05.3's
     keyline (DR-330, chat 13b); the guide's proof asks for it, and the scripts that measured the card before do not."""
     s = surface
@@ -202,11 +211,10 @@ def s_proofs_social():
                      "step the type scale gives a 1200 px board below the section and title styles, so at 358 px wide in a "
                      "phone's feed it stands 9.5 px, legible on a 2x screen, where 24 px gave 7.2 px; its label takes Charcoal and its "
                      "topic Deep Stone, as Rule 01.21 sets a kicker's two parts. No pillar row or symbol (D2-962). "
-                     "Sign-off from the lockmark's 48 px master, the rebuilt file lockmark/20261109_Lockmark-48px-Master-Outline.svg, "
-                     "each node and the lever one outline (DR-181). Since November 11, 2026 it is drawn at exactly twice its size, "
-                     "96 px, 72 px in from the right and bottom edges, so each of its pixels is a 2 by 2 block on whole pixels "
-                     "(DR-211); from November 8 to 10 it stood at 48 px (DR-131). The feed test (D2-468) ran again on this card in "
-                     "the built page with the 96 px sign-off, and its figures are the ones printed here "
+                     "Sign-off at 96 px, 72 px in from the right and bottom edges (DR-211), since December 29, 2026 from the lockmark's "
+                     "smooth display master, lockmark/20261229_Lockmark-Smooth-Display-Master.svg (C1, DR-492); from November 11 "
+                     "it drew the 48 px master at exactly twice its size. The feed test (D2-468) ran again on this card in "
+                     "the built page with the smooth sign-off, and its figures are the ones printed here "
                      "(work/handoffs/phase-2/20261111_Promotion-C-Identity-Figures.json, key feed). No web address until the site is "
                      "settled (DR-55).")
 

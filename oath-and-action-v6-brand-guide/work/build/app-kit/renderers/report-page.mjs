@@ -35,10 +35,11 @@ import { heading_words, print_font_css, press_pdf, reading_pdf, verapdf } from '
 
 export const type = 'report-page';
 export const GEN24 = 'work/build/scripts/phase-4/phase4_ch24_build.py';
-const LOCK24 = 'work/build/assets/identity/lockmark/20261109_Lockmark-24px-Master-Outline.svg';
-const L3P = 'work/build/assets/identity/lockups/20261110_L3-Horizontal-Print-Master.svg';   // viewBox 0 -55.09 1256.49 218.18; cap 4 to 104
-const AMPB = 'work/build/assets/identity/ampersand/20261028_Amp-B-Display-Master.svg';      // viewBox 0 -1.34 93.29 102.69; cap 0 to 100
-const WMD = 'work/build/assets/identity/wordmark/20261028_Wordmark-Display-Master.svg';     // viewBox 0 0 978.31 108; cap 4 to 104
+// Apply 3b (C1, DR-492): in print the lockmark at 0.25 in (18 pt) draws its smooth small master
+const LOCKS = 'work/build/assets/identity/lockmark/20261229_Lockmark-Smooth-Small-Master.svg';
+const L3P = 'work/build/assets/identity/lockups/20261229_L3-Horizontal-Print-Master.svg';   // viewBox 0 -55.09 1256.49 218.18; cap 4 to 104
+const AMPB = 'work/build/assets/identity/ampersand/20261229_Amp-B-Display-Master.svg';      // viewBox 0 -1.34 93.29 102.69; cap 0 to 100
+const WMD = 'work/build/assets/identity/wordmark/20261229_Wordmark-Display-Master.svg';     // viewBox 0 0 978.31 108; cap 4 to 104
 const DATA = 'work/build/data/illustrative-research-brief-01.csv';
 
 // ------------------------------------------------------------------------------------------------- the page system
@@ -233,7 +234,7 @@ const RULE = (x, y, w, wt, ink, cls = '') => `<i class="rp-rule${cls ? ' ' + cls
 // sits at x 60 on a verso, 9 pt after the lockmark on a recto, on unit 3 (49.5); the Illustrative chip 6 pt after it
 function head(n, P, o = {}) {
   const rec = !verso(n) && !o.no_lockmark;
-  const lm = rec ? mark(LOCK24, { cls: 'rp-lock', red: 'signature', attrs: `data-part="head" style="left:48pt;top:36.85pt"` }) : '';
+  const lm = rec ? mark(LOCKS, { cls: 'rp-lock', red: 'signature', attrs: `data-part="head" style="left:48pt;top:36.85pt"` }) : '';
   const kx = rec ? 75 : X0(n);
   const k = tx(o.kicker ?? wd(n, 'kicker'));
   const lw = opt(n, 'label');
@@ -1257,7 +1258,7 @@ TEMPLATES.sources = async (n, P, ctx) => {
 // T18 About this brief (page 19): how it was made, how to cite it, the colophon in the main field; the L6 editorial
 // signature across the foot, placed by its ink (the wordmark's ink on x 48, the lockmark's ending on x 552, its foot on
 // 693), from the parts s-03-l6.html composes at its minimum (884 by 189.4 px), drawn about 1.20 times that
-const LOCKD = 'work/build/assets/identity/lockmark/20261107_Lockmark-Display-Master.svg';
+const LOCKD = 'work/build/assets/identity/lockmark/20261229_Lockmark-Smooth-Display-Master.svg';
 const TAG1 = 'work/build/assets/identity/reexport/20261028_Tagline-1-Line-Reexported.svg';
 TEMPLATES['notes-colophon'] = TEMPLATES.about = async (n, P, ctx) => {
   const x = X0(n);
@@ -1306,8 +1307,10 @@ TEMPLATES['notes-colophon'] = TEMPLATES.about = async (n, P, ctx) => {
     hung = sb2 + SYS.b + (nl - 1) * SYS.b; hung_what = 'next_text\u2019s last line';
   }
   const col = wd(n, 'colophon', 'list') || [];
-  // CR-S16 (chat 15b): the strip is placed by the lockmark's ink, not its box: the display master's ink runs from 7.95 to 116.5
-  // of its 123.5 viewBox (the red dot reaches furthest), so in the composition's 93.45 px box from 6.016 to 88.153
+  // CR-S16 (chat 15b): the strip was placed by the ink of the fifth edition's display lockmark, which ran from 7.95 to 116.5
+  // of its 123.5 viewBox, so in the composition's 93.45 px box from 6.016 to 88.153. Apply 3b (C1, DR-492): the smooth display
+  // master stands in that same box, which does not move (the identity designer's contract), so the two figures stay as the
+  // box's own; the new master's ink fills more of it, from 1 to 47 of its 48 units
   const LK = 93.45, LK_I0 = LK * 7.95 / 123.5, LK_I1 = LK * 116.5 / 123.5;
   const s0 = (552 - 48) / (739.1 + LK_I1 - 50.5), ink_top = U(42) - (LK_I1 - LK_I0) * s0;
   const cn = LN('colophon', col.length || 1), c_last = ink_top - 33, c_first = Math.floor((c_last - (cn - 1) * 13.75) / SYS.b + 1e-6) * SYS.b;

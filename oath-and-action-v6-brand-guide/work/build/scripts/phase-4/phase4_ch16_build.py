@@ -1630,7 +1630,7 @@ CARD = (f'.vc{{max-width:540px}}.pst{{position:relative;aspect-ratio:16/9;backgr
 
 def s16_13_correct():
     r = R['16.13']
-    l8 = ('<span class="l8"><img data-inline src="work/build/assets/identity/lockups/20261028_L8-Monogram-Master.svg" '
+    l8 = ('<span class="l8"><img data-inline src="work/build/assets/identity/lockups/20261229_L8-Monogram-Master.svg" '
           'alt="Oath &amp; Action" width="48" height="17.3" data-red="signature" '
           'style="color:var(--oa-color-text-primary-on-newsprint);--amp:var(--oa-color-identity-signature-on-newsprint)"></span>')
     html = (css(CARD) + f'<div class="w"><div class="vc"><div class="pst">{l8}<p class="pq">{r["title_text"]}</p></div>'

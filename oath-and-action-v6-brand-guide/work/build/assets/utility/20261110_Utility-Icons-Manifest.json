@@ -2,7 +2,7 @@
  "title": "Oath & Action utility icons: the finals in use",
  "edition": "Edition 06",
  "date": "2026-11-10",
- "updated": "2026-11-11",
+ "updated": "2026-12-29",
  "made_by": "The icon designer, utility hand, promoting the options Dustin approved on the stage B drawings board (DR-161 to DR-178) under 20261110_Promotion-Brief.md. Each drawing is its approved option file's, byte for byte; the options stay in work/build/assets/utility-icons/ as the record (D2-718).",
  "family": {
   "dr": "DR-161",
@@ -38,6 +38,11 @@
    "date": "2026-11-11",
    "dr": "DR-208",
    "what": "The 16 px Pause and Filter are drawings board C's approved redraws (the Pause redraw and Filter option A). The stage B 16 px files and their previews moved to _archive/ (D2-1264), so svg-16/ and png/ hold one file per icon and size. Every 24 px file and every other 16 px file stays as approved."
+  },
+  {
+   "date": "2026-12-29",
+   "dr": "DR-466, DR-507",
+   "what": "B35: the 24 px Search takes its ring on whole pixels (radius 7.5) and its handle from 16, 16. The file it replaces moved to _archive/svg-24/, so svg-24/ holds one file per icon. Every other file stays as approved."
   }
  ],
  "icons": [
@@ -423,15 +428,32 @@
    "turns_and_mirrors": [],
    "sizes": {
     "24": {
-     "svg": "work/build/assets/utility/svg-24/20261110_Utility-Search-24px.svg",
-     "png_1x": "work/build/assets/utility/png/20261110_Utility-Search-24px.png",
-     "png_2x": "work/build/assets/utility/png/20261110_Utility-Search-24px-2x.png",
+     "svg": "work/build/assets/utility/svg-24/20261229_Utility-Search-24px.svg",
      "line_px": 2.0,
      "sprite_symbol_id": "oa-sym-u-search-24px",
-     "source": "work/build/assets/utility-icons/svg-24/20261109_Utility-Search-Option-A-24px.svg",
-     "source_sha256": "422097c0bbd54ef3deb783ad668db4ae78b460d8624f0f49c858ebeda1c054b1",
-     "sha256": "80c2f3f182ff9a0e88858b7a419654922c0a7891b9c82e19fd2326417dd57fc7",
-     "drawing_sha256": "08085323d7577ec09960bfcf2509512b3e56e41f3cd3a0e11b69cf8114484cae"
+     "source": "work/boards/apply-3/candidate-masters/20261215_Utility-Search-24px-Candidate.svg",
+     "source_sha256": "9222213214fc0a3d7c79c2cd97f1bc3d3581ffd96fa28d0288d7ccc932c6a8c3",
+     "sha256": "cbe5720505dea9acda24580ea862101527f0b2558d107f8c36024c218a00ec9e",
+     "drawing_sha256": "a48bafdd68fda4ac2c37f888c9652d07e1282c0c1eaadaf6f575654e715dae57",
+     "approved": {
+      "what": "The ring on whole pixels: radius 7.5 about 10.5, 10.5, so its 2 px line covers x 2 to 4 and 17 to 19; the handle from 16, 16. The shape Dustin chose by name on November 10 (DR-168) is kept",
+      "dr": "DR-466",
+      "finding": "FE2-25",
+      "board": "Approved on December 10, 2026; shown for sight on the identity board of December 15 (B35)",
+      "in_use": "2026-12-29"
+     },
+     "previews": "None made. The two files in png/ under this icon's name at 24 px show the drawing it replaced.",
+     "replaces": {
+      "dr": "DR-168",
+      "svg": "work/build/assets/utility/_archive/svg-24/20261110_Utility-Search-24px.svg",
+      "png_1x": "work/build/assets/utility/png/20261110_Utility-Search-24px.png",
+      "png_2x": "work/build/assets/utility/png/20261110_Utility-Search-24px-2x.png",
+      "source": "work/build/assets/utility-icons/svg-24/20261109_Utility-Search-Option-A-24px.svg",
+      "source_sha256": "422097c0bbd54ef3deb783ad668db4ae78b460d8624f0f49c858ebeda1c054b1",
+      "sha256": "80c2f3f182ff9a0e88858b7a419654922c0a7891b9c82e19fd2326417dd57fc7",
+      "drawing_sha256": "08085323d7577ec09960bfcf2509512b3e56e41f3cd3a0e11b69cf8114484cae",
+      "note": "The drawing in use from November 10 to December 29, 2026: a ring of radius 7 about 10.5, 10.5, the handle from 15.5, 15.5. Its two previews stay in png/ and show this drawing."
+     }
     },
     "16": {
      "svg": "work/build/assets/utility/svg-16/20261110_Utility-Search-16px.svg",

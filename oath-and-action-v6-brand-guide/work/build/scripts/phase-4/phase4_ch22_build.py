@@ -1191,10 +1191,10 @@ def master(path, w, h, style, red='signature', alt=''):
             f'style="{style}"></span>')
 
 
-WM_DISPLAY = 'work/build/assets/identity/wordmark/20261028_Wordmark-Display-Master.svg'
-WM_24 = 'work/build/assets/identity/wordmark/20261028_Wordmark-24px-Master.svg'   # 221 by 24: A23 and A28's L1 (DD-3)
-S1 = 'work/build/assets/identity/lockups/20261107_S1-Stacked-Master.svg'
-L3_PRINT = 'work/build/assets/identity/lockups/20261110_L3-Horizontal-Print-Master.svg'
+WM_DISPLAY = 'work/build/assets/identity/wordmark/20261229_Wordmark-Display-Master.svg'
+WM_24 = 'work/build/assets/identity/wordmark/20261229_Wordmark-24px-Master.svg'   # 221 by 24: A28's L1 (DD-3)
+S1 = 'work/build/assets/identity/lockups/20261229_S1-Stacked-Master.svg'
+L3_PRINT = 'work/build/assets/identity/lockups/20261229_L3-Horizontal-Print-Master.svg'
 # Charcoal letters on a dark ground: the fault Rule 22.2's and 22.9's plates draw (the letters take the ground's own ink)
 INK_LOST = ('color:var(--oa-color-surface-charcoal);--amp:var(--oa-color-identity-signature-on-charcoal);'
             '--lever:var(--oa-color-identity-signature-on-charcoal);--link:var(--oa-color-surface-charcoal);'

@@ -21,7 +21,7 @@ import { words } from './web-site.mjs';
 
 export const type = 'favicon-set';
 const AMP16 = 'work/build/assets/identity/ampersand/20261028_Amp-B-16px-Master.svg';
-const AMP_DISPLAY = 'work/build/assets/identity/ampersand/20261028_Amp-B-Display-Master.svg';
+const AMP_DISPLAY = 'work/build/assets/identity/ampersand/20261229_Amp-B-Display-Master.svg';
 const B_SHARE = 0.58;   // Rule 04.7: B's height, 58 percent of the tile
 
 function master(rel) {

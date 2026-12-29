@@ -550,9 +550,9 @@ ${r.css}</style>
     const layers = key_layers(v.layers || [], { W, H: H_, words: f.words, marks: f.marks, min_draw: v.min_draw || Math.min(W, ROW_MIN), nums, legend, faults: kf, clear_layers: true });
     faults.push(...kf.splice(0).map((x) => `${v.key}: ${x}`));
     const feed = v.feed_w || (v.floor_px ? Math.round(13 * W / v.floor_px) : null);
-    // BR-1 (chat 14b): the sign-off's crisp edges hold only at its export's whole pixels; a frame the guide scales draws it
-    // with its geometry, so its links never snap away (the exports keep crispEdges)
-    const fhtml = frame_marks(sym.html, v).replace(/(data-oa-sign-off="[^"]*") shape-rendering="crispEdges"/g, '$1 shape-rendering="geometricPrecision"');
+    // Apply 3b (C1, DR-492): the sign-off is the lockmark's smooth display master and carries no crisp edges, so a frame the
+    // guide scales draws it as its export does (BR-1's swap to geometricPrecision is gone with the crisp edges)
+    const fhtml = frame_marks(sym.html, v);
     const fr = chips_last(twin_lines(overlay_two_inks(frame({ w: W, h: H_, html: fhtml, alt: v.alt, layers, page: { id: spec.id, key: v.key, type: spec.type } })
       .replace(/<rect class="hatch" /g, '<rect class="hatch" style="fill:url(#oa-app-hatch)" ')))
       .replace(/(id="|url\(#)(oa-app-hatch(?:-nc)?)([")])/g, `$1$2-${hsfx}$3`))

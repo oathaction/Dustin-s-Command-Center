@@ -43,8 +43,10 @@ async function kit_table(id) {
   return (fig.match(/<table[\s\S]*?<\/table>/) || [''])[0];
 }
 const GEN25 = 'work/build/scripts/phase-4/phase4_ch25_build.py';
-const WORDMARK = 'work/build/assets/identity/wordmark/20261028_Wordmark-Display-Master.svg';
-const LOCK48 = 'work/build/assets/identity/lockmark/20261109_Lockmark-48px-Master-Outline.svg';
+const WORDMARK = 'work/build/assets/identity/wordmark/20261229_Wordmark-Display-Master.svg';
+// Apply 3b (C1, DR-492): a slide's picture is made at twice size and its PDF prints, so the lockmark at 48 px draws its
+// smooth display master
+const LOCKD = 'work/build/assets/identity/lockmark/20261229_Lockmark-Smooth-Display-Master.svg';
 const W = 1920, H = 1080, S = 2.8;
 const CX = (c) => 120 + (c - 1) * 142;
 const SPAN = (k) => k * 142 - 24;
@@ -165,12 +167,12 @@ function cover(s, deck, where) {
   h += T(deck, 'display', 120, 456, SPAN(12), wd(s, 'title', where), { tag: 'h1', lines: true, role: 'title', ink: 'white' });
   h += T(deck, 'body', 120, 672, SPAN(12), wd(s, 'tagline', where), { role: 'body', ink: 'white' });
   h += T(deck, 'caption', 120, 912, SPAN(12), wd(s, 'audience', where), { role: 'body', ink: 'white' });
-  h += M(deck, LOCK48, 1752, 936, 48, 48, { part: 'sign-off', ink: 'white', key: 'lockmark-white' });
+  h += M(deck, LOCKD, 1752, 936, 48, 48, { part: 'sign-off', ink: 'white', key: 'lockmark-white' });
   return { html: h, ground: 'prussian' };
 }
 function head(s, deck, where, key = 'section_label') {
-  // Rule 08.2's page header: the lockmark's 48 px master at x 120, y 96 to 144, the section label beside it on 132
-  return M(deck, LOCK48, 120, 96, 48, 48, { part: 'lockmark', ink: 'newsprint', key: 'lockmark' })
+  // Rule 08.2's page header: the lockmark's smooth display master, 48 px, at x 120, y 96 to 144, the section label beside it on 132
+  return M(deck, LOCKD, 120, 96, 48, 48, { part: 'lockmark', ink: 'newsprint', key: 'lockmark' })
     + T(deck, 'label', 192, 132, SPAN(7), wd(s, key, where), { role: 'header' });
 }
 // B28 (Apply 3; FE8-12, the design director's Spec 12): two more layouts, both on Newsprint.

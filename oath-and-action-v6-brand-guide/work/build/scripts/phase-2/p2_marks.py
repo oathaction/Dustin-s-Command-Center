@@ -91,6 +91,10 @@ def hinge(width="regular", compact=False):
     if not compact:
         cap_l = 26.0
         lu, lw = M1.text_outline("UNDERSTAND", "Inter-600-normal.ttf", cap_l)
+        # A record. Since December 29, 2026 (C5, DR-496) the display master in use reads IMPROVE in this word's
+        # place: hinge/20261229_Hinge-Diagram-V2-Display-Master.svg, written by
+        # work/build/scripts/apply/apply3_identity_c5.py. This script drew the October masters and is kept to show
+        # how; do not run it to write a master in use, since it would set IMPACT again.
         li, iw = M1.text_outline("IMPACT", "Inter-600-normal.ttf", cap_l)
         ly = 104 + 36
         oc = (ob[0] + ob[2]) / 2

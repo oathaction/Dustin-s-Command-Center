@@ -28,11 +28,19 @@ first sentence and row "The beak" (B29, FE2-03); Rules 03.4, 03.6 and 04.1's sen
 03's introduction and opener caption, Rule 04.7's row "B's position" and Rule 08.2's row "Never a control" (B30: FE2-01,
 FE2-08, FE2-10, FE2-16). No master changes in stage 1; the second wordmark drawing and the masters follow Dustin's answer.
 
+Apply 3b, stage 2, December 29, 2026 (DR-492 to DR-502; the editor's rows J1 to J35 in work/handoffs/apply-3/, the
+first sitting's set 2 and 20261229_Apply-3b-Editor-Notes.md): the masters approved by name on the identity board are in
+use. C1: Rules 08.1 and 08.2 for the lockmark's two weights, each with a pixel master and a smooth master. C2 and C4:
+the Files lines, with Rule 03.1's sentence and rows on the small masters. C3: Rule 03.2 lists the files for L4 to L7.
+C5: IMPROVE in Rule 04.5. C6: Rule 04.3's keyline by type style, with DR-498's sentence. Option a for the wordmark at
+16 to 19 px tall (DR-500) in Rules 03.4, 03.6 and 04.1. T5 (DR-502) in Rules 04.3 and 04.6. Rule 04.7's row says
+"weight" (D5-589).
+
 Every word follows chapter 02's writing section (DR-73). Typographic quotes and apostrophes are set by smart() on the
 prose fields, so the source stays easy to edit."""
 import re
 
-from stage_a_identity_lib import figures, LOCK, L3, AMP_END, SIGN_OFF
+from stage_a_identity_lib import figures, LOCK, L3, L4, L5, L6, L7, L8, S1, WM, AMP, BADGE, HINGE, AMP_END, SIGN_OFF
 
 _END = (figures("endmark") or {}).get("measured_at_8x", {})
 _FEED = figures("feed") or {}            # since promotion C, the card with its 96 px sign-off (DR-211), promotion_c_identity.py
@@ -189,11 +197,11 @@ CH03 = {
     "opener": {"specimen": "s-03-opener", "caption": "Four lockups to start with, then the three for taglines and sections, each at true size from the masters in Rule 03.2's plate. A phone's column is too narrow for L5, so a phone shows six, and L6, the 884 px strip that closes a report, has its own plate under Rule 03.2."},
     "intro": [
         "The wordmark is our name drawn as one piece of artwork: OATH and ACTION in heavy capitals, joined by ampersand B, the red ampersand we drew for Oath & Action. A lockup is a fixed arrangement of the wordmark with another part, such as the tagline or the lockmark, the three by three grid of nodes that chapter 08 explains. The wordmark and ampersand B carry the brand. Start with four lockups: the wordmark, the masthead, the stacked lockup and the monogram.",
-        "Every mark here is a vector master drawn for a range of sizes. You place the master, color it with tokens and leave room around it. In this chapter x means the height of the wordmark's capitals. The wordmark keeps the width our fifth edition drew, with ampersand B as refined for this edition, and the identity proofs at the end of the guide show it in use.",
+        "Every mark here is a vector master drawn for a range of sizes. You place the master, color it with tokens and leave room around it. In this chapter x means the height of the wordmark's capitals. At display size the wordmark keeps the width our fifth edition drew, with ampersand B as refined for this edition, and the identity proofs at the end of the guide show it in use.",
     ],
     "rules": [
         R("03.1", "Place the wordmark from its master file.",
-          "Use the master drawn for the height you need and set its color with tokens. The masters hold the wordmark's one width, the width our fifth edition drew, with ampersand B as refined for this edition. Never type the name in a font, Inter Tight included, though we cut the capitals from it.",
+          "Use the master drawn for the height you need and set its color with tokens. The display master holds the width our fifth edition drew, with ampersand B as refined for this edition, and the two small masters run a little wider, on whole pixels, so their letters stay apart at 16 and 24 px. Never type the name in a font, Inter Tight included, though we cut the capitals from it.",
           "The masters set every gap between letters by eye and give the ampersand the same white on each side, 0.203x, so the name keeps one shape from a 16 px email footer to a printed banner. Ampersand B exists only as drawn artwork. A typed name takes the font's ampersand and the font's spacing, and a reader who meets two slightly different names starts to wonder which one is ours.",
           DJ,
           "The display master at 440 px wide on Newsprint, with its construction drawn in: the cap line and baseline, x, one cap height of clear space and the white on each side of the ampersand.",
@@ -201,14 +209,15 @@ CH03 = {
           tokens=["oa.color.text.primary.onNewsprint", "oa.color.identity.signature.onNewsprint"],
           # Apply 1, FE2-09: 978.31 / 100, 221 / 22 and 152 / 14, from the three rows below
           specs=[S("Width", "9.78 cap heights at display size. The 24 px master is 10.05 cap heights wide and the 16 px master 10.86, because small letters need more room between them"),
-                 S("Display master", "From 40 px tall; 978.31 by 108 units, capitals 100 units"),
-                 S("24 px master", "From 20 to 39 px tall; 221 by 24 px, capitals 22 px"),
-                 S("16 px master", "From 16 to 19 px tall; 152 by 16 px, capitals 14 px"),
+                 # Apply 3b (J14; B30's ranges, which land with the drawing)
+                 S("Display master", "From 40 px tall on a 1x screen, and from 16 px tall on a denser screen and in print; 978.31 by 108 units, capitals 100 units"),
+                 S("24 px master", "On a 1x screen, from 20 to 39 px tall; 221 by 24 px, capitals 22 px"),
+                 S("16 px master", "On a 1x screen, from 16 to 19 px tall; 152 by 16 px, capitals 14 px"),
                  S("White beside the ampersand", "0.203x on each side, measured as area"),
                  S("Overshoot", "The O and the ampersand run 1.34 units past the cap line and the baseline"),
                  S("Letters", "Charcoal on light surfaces, Newsprint on Charcoal", "oa.color.text.primary.onNewsprint"),
                  S("Ampersand", "Signature red on Newsprint, White and Charcoal; White on Prussian", "oa.color.identity.signature.onNewsprint")],
-          files=[A + "wordmark/20261028_Wordmark-Display-Master.svg", A + "wordmark/20261028_Wordmark-24px-Master.svg", A + "wordmark/20261028_Wordmark-16px-Master.svg"],
+          files=[A + WM["display"], A + WM[24], A + WM[16]],
           related=["04", "05", "27"],
           builders="Pick the file by the height you will draw it, from the files this rule lists. Set <code>color</code> to the surface's primary text token and <code>--amp</code> to its signature token; the file reads both. On Prussian, place the file from <code>prussian/</code>, which carries White in the drawing."),
         R("03.2", "Choose the lockup by the space and the surface.",
@@ -225,8 +234,9 @@ CH03 = {
                  S("L6 Editorial signature", "The strip that closes a report or a long page: the wordmark over the tagline, centered on the strip's height, and the lockmark at right. Minimum 884 px wide; 6.60 in. A narrower page closes with the footer place (Rule 08.2)"),
                  S("L7 Section masthead", "Names the pillar a piece serves. Minimum 250 px wide with the longest pillar word; 1.90 in"),
                  S("L8 Monogram", "Small squares where the name must show, such as a tile in a partner's directory; never an avatar or a favicon. Minimum 48 px wide; 0.50 in")],
-          files=[A + "lockups/20261107_S1-Stacked-Master.svg", A + "lockups/20261107_S1-Stacked-Master-24px.svg", A + "lockups/20261107_S1-Stacked-Master-16px.svg",
-                 A + L3["masthead"], A + L3["print"], A + "lockups/20261028_L8-Monogram-Master.svg"],
+          # Apply 3b (J17, C3): the seven lockup files join the line, in the editor's order
+          files=[A + S1["display"], A + S1[24], A + S1[16], A + L3["masthead"], A + L3["print"], A + L4, A + L5, A + L6,
+                 A + L7["EXPLAIN"], A + L7["TRACK"], A + L7["CONNECT"], A + L7["ACT"], A + L8["today"]],
           related=["04", "07", "27"],
           # stage C round 2 (PP-S12): one short line per lockup, and the record sentence dropped; the L3 lines keep DR-217
           builders=["Every lockup: check its minimum before you place it, and under that minimum switch to the lockup Rule 03.4's table names.",
@@ -235,8 +245,9 @@ CH03 = {
                     "L3 in the masthead: place L3's masthead master, which serves the 282 px masthead on screen.",
                     "L3 elsewhere on screen, with the wordmark under 40 px tall: build it from the masters drawn on the pixel grid, the wordmark's 16 or 24 px master beside the lockmark's master for its size, as the 196 px minimum does.",
                     "L3 in print, and on screen with the wordmark 40 px tall or more: place L3's print master, which sets the lockmark at 2.18 cap heights, the masthead's proportion.",
-                    "L4, L5 and L7: none has a master file yet, so build each from the wordmark, monogram and tagline masters on the layouts from our brand guide's fifth edition, as the sheet shows, or ask the editor for a file.",
-                    "L6: build it the same way, and leave out the four dots our fifth edition drew under its tagline. Move the wordmark and tagline down 14.7 of L6's 300 units, 9.3 px at 884 px, so the span from the wordmark's cap line to the tagline's baseline sits centered on the strip, as the lockmark does.",
+                    # Apply 3b (J16, J17; C3): two lines left, on building L4 to L7 from parts, and these two stand in
+                    "L4, L5, L6 and L7: place the master file for each, in the colors Rule 03.5 sets.",
+                    "L7 on a 1x screen: each L7 file holds the wordmark's display master, so place it where the wordmark stands 40 px tall or more, which is 575 px wide for the longest, Connect. Narrower than that, build L7 from the wordmark's 24 px or 16 px master, a hairline and the pillar's name (Rule 03.4).",
                     "L8: place its master from 48 px wide, in the colors Rule 03.5 sets for the surface."]),
         R("03.3", "Keep one cap height of clear space on every side.",
           "Leave 1.0x of open space around the lockup's outer edge, with its tagline and lockmark inside that edge. Text, rules, image edges and other logos all stay outside it. In a partnership lockup the hairline and the partner's logo belong to the lockup, so the clear space runs around all three (Rule 03.8). Over a photograph, set the lockup on a solid Newsprint or Charcoal panel with the same space inside the panel.",
@@ -253,7 +264,7 @@ CH03 = {
           related=["07", "12"],
           builders="Round the clear space up to the next step of the spacing scale, so a page built on the 8 px rhythm keeps it."),
         R("03.4", "Keep every mark at or above its minimum size.",
-          "On screen, no identity mark draws its capitals under 14 px, and no tagline inside a lockup sets under 13 px. In print, no capitals under 3 mm and no tagline under 7 pt. Under a lockup's minimum, switch to the lockup the table names. Only the end mark, ampersand B at the close of an article, may stand under B's 16 px minimum, at the text's cap height, because it follows a word and names nothing on its own (Rule 04.6). The wordmark's 16 px and 24 px masters are drawn for screens that give each CSS pixel one device pixel. On every denser screen, such as a phone, and in print, place the display master at every size from 16 px tall.",
+          "On screen, no identity mark draws its capitals under 14 px, and no tagline inside a lockup sets under 13 px. In print, no capitals under 3 mm and no tagline under 7 pt. Under a lockup's minimum, switch to the lockup the table names. Only the end mark, ampersand B at the close of an article, may stand under B's 16 px minimum, at the text's cap height, because it follows a word and names nothing on its own (Rule 04.6). The wordmark's 16 px and 24 px masters are drawn for screens that give each CSS pixel one device pixel. On every denser screen, such as a phone, and in print, place the display master at every size from 16 px tall; a wordmark 16 to 19 px tall keeps its 16 px master on a screen under 2x, and the display master takes over from 2x.",
           "We drew and checked each master at its smallest size, where the wordmark keeps its six enclosed counters, the holes inside letters such as O and A, and the ampersand keeps its two. Our fifth edition scaled one drawing to every size, and at its own 120 px minimum a notch in the ampersand closed into a seventh enclosed shape.",
           "Our measurements, October 2026",
           "Every mark at its screen minimum, at true size. These are graphics drawn at their smallest allowed size, so the 13 px floor for text does not apply to the letters inside them.",
@@ -281,27 +292,29 @@ CH03 = {
                  S("Charcoal", "Newsprint letters and links, red ampersand and lever at 4.49 to 1", "oa.color.identity.signature.onCharcoal"),
                  S("Prussian", "Every part White, from the files in prussian/", "oa.color.identity.signature.onPrussian"),
                  S("One color", "Charcoal on light grounds, White on dark ones")],
-          files=[A + "prussian/20261028_Wordmark-Display-Master-Prussian-White.svg", A + "prussian/20261107_S1-Stacked-Master-Prussian-White.svg",
-                 A + "prussian/20261028_L8-Monogram-Master-Prussian-White.svg"],
+          files=[A + "prussian/20261229_Wordmark-Display-Master-Prussian-White.svg", A + "prussian/20261229_S1-Stacked-Master-Prussian-White.svg",
+                 A + "prussian/20261229_L8-Monogram-Master-Prussian-White.svg"],
           related=["05", "12", "27"],
           builders="Pick the surface first. On Prussian, place the file whose name ends in Prussian-White; it needs no CSS."),
         R("03.6", "Use L3 for the masthead, and drop the lockmark when the bar gets narrow.",
           # DR-324 (ED11B-2): the rule text names the 16 px master under 24.375em, as DR-313's row does
-          "The masthead is the bar across the top of every page and email. From 48em wide, 768 px at the default text size, it sets L3 from its masthead master: the wordmark at left and, to its right, the lockmark's 48 px master at 48 px. Under 48em, it sets L1 from the 24 px master beside the menu button, and under 24.375em, 390 px, from the 16 px master. On every denser screen each of those two widths draws the display master at the same height (Rule 03.4). Email takes L3 as an image.",
+          "The masthead is the bar across the top of every page and email. From 48em wide, 768 px at the default text size, it sets L3 from its masthead master: the wordmark at left and, to its right, the lockmark's 48 px master at 48 px. Under 48em, it sets L1 from the 24 px master beside the menu button, and under 24.375em, 390 px, from the 16 px master. On every denser screen the wider of those two widths draws the display master at the same height, and the narrower does so from 2x, since a wordmark 16 to 19 px tall keeps its 16 px master on a screen under 2x (Rule 03.4). Email takes L3 as an image.",
           "The masthead is the one place every reader sees the mark, so it carries the fullest lockup the width allows. The lockmark needs about 34 px to show its nine nodes and its lever, and on a phone that room goes to the menu button.",
           DJ,
           "Three mastheads at true size: the site at 1440 px, the site on a 390 px phone and a 600 px email header, each from the master drawn for its height.",
           "L3 squeezed to 150 px across a phone bar, under its 196 px minimum. Its capitals fall to 12 px, under the 14 px floor, and the lockmark to 26 px.",
-          specs=[S("Site, from 48em", "L3 from its masthead master: the 24 px wordmark master, 13 px of space and the lockmark at 48 px from its 48 px master, 282 by 48 px on whole pixels; bar 80 px tall"),
+          # Apply 3b (J15): each row by screen. The widths are the masters' own: 978.31 by 108 units is 217.4 px at 24 px
+          # tall and 144.9 px at 16 px; L3's print master, 1256.49 by 218.18 units, is 276.4 px at 48 px tall
+          specs=[S("Site, from 48em", "On a 1x screen, L3 from its masthead master: the 24 px wordmark master, 13 px of space and the lockmark at 48 px from its 48 px master, 282 by 48 px on whole pixels. On every denser screen, L3's print master at 48 px tall, 276.4 px wide. Bar 80 px tall"),
                  # DR-324 (ED11B-2): the 24 px master's row ends where DR-313's row begins
-                 S("Site, from 24.375em to 48em", "L1 from the 24 px master, 221 px wide; bar 56 px; menu button 44 px", "oa.size.target.touch"),
-                 # DR-313 (ED11-2): a site under 24.375em keeps L1 from the 16 px master, as chapter 20 does
-                 S("Site, under 24.375em", "L1 from the 16 px master, 152 px wide"),
-                 S("Email header", "L3 at 282 px in a 600 px header, sent as a PNG at twice size"),
+                 S("Site, from 24.375em to 48em", "L1 at 24 px tall: the 24 px master, 221 px wide, on a 1x screen and the display master, 217.4 px wide, on every denser screen; bar 56 px; menu button 44 px", "oa.size.target.touch"),
+                 # DR-313 (ED11-2): a site under 24.375em keeps L1 from the 16 px master, as chapter 20 does; DR-500, option a
+                 S("Site, under 24.375em", "L1 at 16 px tall: the 16 px master, 152 px wide, on every screen under 2x and the display master, 144.9 px wide, from 2x"),
+                 S("Email header", "L3's print master at 48 px tall, 276.4 px wide, in a 600 px header, sent as a PNG at twice size"),
                  S("In print", "L3's print master, with the lockmark at 2.18 cap heights, the masthead's proportion (Rule 03.2)"),
                  S("Section masthead", "L7: L1, a hairline and the pillar's name in Inter 600 capitals, in the surface's ink")],
           # DR-325 (ED11B-3): the 16 px master that DR-313's row cites, after the 24 px master
-          files=[A + L3["masthead"], A + "wordmark/20261028_Wordmark-24px-Master.svg", A + "wordmark/20261028_Wordmark-16px-Master.svg",
+          files=[A + L3["masthead"], A + WM[24], A + WM[16],
                  A + LOCK[48], A + L3["print"]],
           related=["07", "20", "22"],
           builders="Write the switch as a media query in em, <code>@media (min-width: 48em)</code>, so it follows the reader's text size (Rule 07.5). In email, export the masthead as a PNG at twice its size with the alt text \"Oath & Action\". Most email clients drop web fonts, and several show no inline SVG. In a short email whose footer shows in the same view as its header, set L1 at the top and keep the lockmark in the footer (Rule 08.2)."),
@@ -314,7 +327,7 @@ CH03 = {
           specs=[S("Display master", "299.67 by 108 units"), S("Minimum", "48 px wide, capitals 16 px; 0.50 in"),
                  S("Below the minimum", "Ampersand B's 16 px master"), S("Avatars and the app icon", "Never L8; ampersand B alone on the Charcoal tile (Rule 04.7)"),
                  S("Favicon", "Never L8; ampersand B's 16 px master")],
-          files=[A + "lockups/20261028_L8-Monogram-Master.svg"],
+          files=[A + L8["today"]],
           related=["04", "23"],
           builders="L8 belongs where the name has to show and the square has room for 16 px capitals. For an app tile or an avatar, the platform prints the name, so use ampersand B alone on the Charcoal tile (Rule 04.7)."),
         R("03.8", "Join a partner with a hairline, and keep our ampersand inside our name.",
@@ -347,7 +360,7 @@ CH03 = {
 CH04 = {
     "number": "04", "anchor": "ampersand", "title": "The Ampersand and the hinge", "part": "Foundations",
     "instruction": "Use the ampersand once per composition to join a commitment to what it produces.",
-    "opener": {"specimen": "s-04-opener", "caption": "Ampersand B at display size, and a hinge headline in its own frame, since a composition carries one ampersand moment (Rule 04.2). On a phone the headline drops to 26 px, so each phrase stays whole on its line."},
+    "opener": {"specimen": "s-04-opener", "caption": "Ampersand B at display size, and a hinge headline in its own frame, since a composition carries one ampersand moment (Rule 04.2). On a phone the headline drops to 26 px, so each phrase stays whole on its line and B takes the headline's ink."},
     "intro": [
         "The ampersand is the hinge of the brand. It joins an oath, the commitment a person or an office makes, to the action that keeps it, and in our headlines it joins a rule to its result. Ampersand B is our own drawing: one pen path that crosses itself at the waist, with a beak at the top right and a tail that lands on the baseline. "
         # board 3, reply 23 (Q-12, D3-2310): one sentence until the trademark attorney reports
@@ -356,7 +369,7 @@ CH04 = {
     ],
     "rules": [
         R("04.1", "Draw the ampersand from B's master for its size.",
-          "B has three masters: the 16 px master for 16 to 23 px tall, the 24 px master for 24 to 47 px, and the display master from 48 px. Place the one whose range holds your height. The 16 px and 24 px masters are drawn for screens that give each CSS pixel one device pixel. On every denser screen, such as a phone, and in print, place the display master at every size from 16 px tall. The end mark keeps the drawings Rule 04.6 sets.",
+          "B has three masters: the 16 px master for 16 to 23 px tall, the 24 px master for 24 to 47 px, and the display master from 48 px. Place the one whose range holds your height. The 16 px and 24 px masters are drawn for screens that give each CSS pixel one device pixel. On every denser screen, such as a phone, and in print, place the display master at every size from 16 px tall; inside the wordmark, B follows the wordmark's master, and a wordmark 16 to 19 px tall keeps its 16 px master on a screen under 2x (Rule 03.4). The end mark keeps the drawings Rule 04.6 sets.",
           "B's strokes swell and thin at 1.74 to 1, so the glyph keeps its color beside the heavy capitals, and its waist crossing sits on the center line that the hinge diagram draws through its nodes. The small masters sit on the pixel grid: at 16 px, 66 percent of B's ink pixels are solid, where the glyph in our brand guide's fifth edition reached 48 percent.",
           "Our measurements, October 2026",
           "B at true size on one baseline: the display master at 160 and 48 px, the 24 px master and the 16 px master. Below, enlarged four times, the 16 px master as the browser draws it in pixels, and its outline on the pixel grid.",
@@ -365,7 +378,7 @@ CH04 = {
           specs=[S("Stroke contrast", "1.74 to 1, thickest over thinnest"), S("Weight", "Thick strokes at 0.91 of the wordmark's stem"),
                  S("Waist crossing", "On the glyph's vertical ink center"), S("Overshoot", "1.34 wordmark units above the cap line and below the baseline"),
                  S("Clear space, drawn alone", "1.0x of B's own cap height"), S("Color", "Signature red; White on Prussian", "oa.color.identity.signature.onNewsprint")],
-          files=[A + "ampersand/20261028_Amp-B-Display-Master.svg", A + "ampersand/20261028_Amp-B-24px-Master.svg", A + "ampersand/20261028_Amp-B-16px-Master.svg"],
+          files=[A + AMP["display"], A + AMP[24], A + AMP[16]],
           related=["03", "17", "27"],
           builders="The ampersand files draw in <code>currentColor</code>, so set <code>color</code> to the surface's signature token. Our fifth edition's <code>OA_Amp_Master.svg</code> holds the Lora glyph; retire it from your templates."),
         R("04.2", "Give each composition one ampersand moment.",
@@ -378,19 +391,21 @@ CH04 = {
           related=["02", "05"],
           builders="When a template already holds a hinge headline, leave its ampersand slot out of every other layer."),
         R("04.3", "Join a rule to its result with a hinge headline.",
-          "A hinge headline joins two noun phrases with B and gives B the view's working red, as in \"The zoning code & the rent.\" That red is the one each view may spend, so when an error or a step the reader can take now already holds it, B takes the headline's ink. Rule 02.27 sets how to write one, and Rules 01.18 to 01.20 set when to use one.",
+          "A hinge headline joins two noun phrases with B and gives B the view's working red, as in \"The zoning code & the rent.\" That red is the one each view may spend, so when an error or a step the reader can take now already holds it, B takes the headline's ink. On Newsprint, B also takes the headline's ink in H3 and smaller styles, where its keyline would cover its thin strokes. Where a hinge headline sets smaller than large text, under 24 px, or under 18.66 px in a bold face, B takes the headline's ink on every ground, because Pillar Red measures 4.17 to 1 on White and 4.49 to 1 on Charcoal, short of the 4.5 to 1 that text of that size needs. Rule 02.27 sets how to write one, and Rules 01.18 to 01.20 set when to use one.",
           "The headline names a mechanism in five or six words, and the red ampersand marks the joint. Rule 05.3 ranks an error first and the step a reader can take now second, so on an Act piece with a red button the step keeps the red.",
           "Rule 05.3, the red rule",
-          "Three hinge headlines from Rule 02.27 at three sizes of the type scale, at true size: the title style at 56 px, the section style at 44 and H3 at 26. Each B comes from the master whose range holds that cap height, with a 1 px Charcoal keyline drawn inside it on Newsprint.",
+          "Three hinge headlines from Rule 02.27 at three sizes of the type scale, at true size: the title style at 56 px, the section style at 44 and H3 at 26. Each B comes from the master whose range holds that cap height. In the title and section styles B is red with a 1 px Charcoal keyline drawn inside it, and in H3 it takes the headline's ink.",
           "An Act card with a red ampersand in its headline and a red button below it, two working reds in one view.",
           corrective="The same card with B in Charcoal. The button keeps the red, so the step to take is the one red mark.",
           tokens=["oa.color.identity.signature.onNewsprint", "oa.color.action.ask.fill.onNewsprint"],
           specs=[S("Face", "Inter Tight 800, the headline's tracking"), S("B's height", "The type's cap height, 0.7275 of the font size"),
                  S("B's position", "Its baseline on the text's baseline, a word space on each side"),
                  S("Line break", "At the hinge, so B leads the second line and each phrase stays whole"),
-                 S("Master", "16 px master for capitals 16 to 23 px tall, 24 px master from 24 to 47 px, display master from 48 px"),
-                 # chat 13b (DR-330): the keyline the plate now draws, in the editor's words
-                 S("B's keyline", "On Newsprint, a 1 px Charcoal edge drawn inside the mark, 13.29 to 1, as Rule 05.3 sets; none on White or Charcoal", "oa.color.border.strong.onNewsprint")],
+                 # Apply 3b (J32; T5, DR-502)
+                 S("Master", "On a 1x screen, the 16 px master for capitals 16 to 23 px tall, the 24 px master from 24 to 47 px and the display master from 48 px; on every other screen and in print, the master Rule 04.1 sets"),
+                 # chat 13b (DR-330): the keyline the plate now draws, in the editor's words; Apply 3b (J20; C6, DR-497,
+                 # which changes DR-330): the keyline by type style
+                 S("B's keyline", "On Newsprint in the title and section styles, a 1 px Charcoal edge drawn inside the mark, 13.29 to 1, as Rule 05.3 sets. In H3 and smaller styles on Newsprint, B takes the headline's ink and no edge, because the edge would cover its thin strokes. None on White or Charcoal, where B stays red", "oa.color.border.strong.onNewsprint")],
           related=["02", "05", "06"],
           builders="Set B as an inline image of its master, joined to the second phrase with no-break spaces, so a line break falls at the hinge."),
         R("04.4", "Set a hinge divider before the step a reader can take.",
@@ -408,7 +423,7 @@ CH04 = {
           related=["12", "02"],
           builders="Draw the line as two flexible halves with B between them, so B stays centered at any width. This guide draws the same divider between each rule and its correct use."),
         R("04.5", "Show the hinge diagram on its own, to explain the idea.",
-          "The hinge diagram draws OATH and ACTION on a line with four nodes, B in a ring between them, two solid arcs running clockwise, and UNDERSTAND and IMPACT beneath. Draw its lines solid, give it words alone, and keep it out of any view that holds the wordmark, the badge or a figure with a key. Where a page needs a break, use the divider.",
+          "The hinge diagram draws OATH and ACTION on a line with four nodes, B in a ring between them, two solid arcs running clockwise, and UNDERSTAND and IMPROVE, the mission's two verbs, beneath. Draw its lines solid, give it words alone, and keep it out of any view that holds the wordmark, the badge or a figure with a key. Where a page needs a break, use the divider.",
           "The diagram teaches the brand's idea in one picture: a promise becomes action, and the result shapes the next promise. Its arcs are solid because our systems atlas draws a hypothesis as a dotted line and a connection graded plausible as a dashed one. It carries words alone, with no ID, sign, grade, delay or count, so no reader takes it for one of the atlas's loops.",
           DJ,
           "The display master at 600 px on Newsprint, and the compact master at 280 px on Newsprint and on Charcoal.",
@@ -417,7 +432,7 @@ CH04 = {
           specs=[S("Display master", "From 533 px wide, labels at 13 px; 4.00 in in print"), S("Compact master", "From 245 px wide, no labels"),
                  S("Lines", "Solid; 3.5 units, arcs 2.8 units on the display master"), S("B", "In the ring, 1.25 cap heights, signature red"),
                  S("Below 245 px", "A hinge headline")],
-          files=[A + "hinge/20261028_Hinge-Diagram-V2-Display-Master.svg", A + "hinge/20261028_Hinge-Diagram-V2-Compact-Master.svg"],
+          files=[A + HINGE["display"], A + HINGE["compact"]],
           related=["15", "05", "17"],
           builders="The diagram's lines read <code>--line</code>; leave it at Stone on light grounds and Newsprint on Charcoal. On Prussian, place the White file."),
         R("04.6", "End an article with B alone, and keep the badge for back covers and events.",
@@ -429,7 +444,7 @@ CH04 = {
           tokens=["oa.color.text.primary.onNewsprint", "oa.color.identity.signature.onCharcoal"],
           specs=[S("End mark", "Ampersand B alone, half an em after the last word, held to it so B never starts a line"),
                  S("Ink", "The text's ink: Charcoal on Newsprint and White, Newsprint on Charcoal, White on Prussian; never red", "oa.color.text.primary.onNewsprint"),
-                 S("Size", "B at the text's cap height. On a 1x screen in 17 or 15 px text, B's pixel fit for that size, set on the baseline. On other screens and at other text sizes, B's band, its height less the overshoot above and below, on the text's capitals, so B stands 16/14 of the cap height tall, from the 16 px master until B reaches 24 px. In body text that puts B under its 16 px minimum, the end mark's exception (Rule 03.4)"),
+                 S("Size", "B at the text's cap height. On a 1x screen in 17 or 15 px text, B's pixel fit for that size, set on the baseline. On other screens and at other text sizes, B's band, its height less the overshoot above and below, on the text's capitals, so B stands 16/14 of the cap height tall, from the 16 px master until B reaches 24 px. In body text that puts B under its 16 px minimum, the end mark's exception (Rule 03.4). The end mark keeps these drawings on every screen, apart from Rule 04.1's choice of master by screen"),
                  S("At 17 px text", f"The body size. On a 1x screen, the 14 px pixel fit, {_F17[1]} by {_F17[0]} px: its top on the capitals' top row and its last row on theirs. On other screens: " + _end(17) + ", measured in Chromium"),
                  S("At 15 px text", f"On a 1x screen, the 12 px pixel fit, {_F15[1]} by {_F15[0]} px, on exactly the capitals' rows. On other screens: " + _end(15) + ", measured in Chromium"),
                  S("At 19 px text", _end(19)[:1].upper() + _end(19)[1:] + ", measured in Chromium. A screen may move B 1 px up or down as it rounds to whole pixels; its height stays the same"),
@@ -437,8 +452,8 @@ CH04 = {
                  S("Badge color", "Signature red, ring and B alike; White on Prussian", "oa.color.identity.signature.onCharcoal"),
                  S("Badge, never", "On an avatar or a favicon, or in a view with the wordmark or the hinge diagram"),
                  S("Print finishes", "A blind emboss on uncoated stock, matte red foil on Charcoal, or one color; chapter 25 sets the details")],
-          files=[A + AMP_END[17][0], A + AMP_END[15][0], A + "ampersand/20261028_Amp-B-16px-Master.svg", A + "ampersand/20261028_Amp-B-24px-Master.svg",
-                 A + "badge/20261028_Hinge-Badge-Display-Master.svg"],
+          files=[A + AMP_END[17][0], A + AMP_END[15][0], A + AMP[16], A + AMP[24],
+                 A + BADGE["display"]],
           related=["12", "24", "25"],
           builders="Wrap the last word and B in one span that does not break, with <code>margin-left: 0.5em</code> on B, so B never starts a line alone. In 17 and 15 px text, put two drawings of B in that span and let a media query show one: the pixel fit for the text size, at its own size with <code>vertical-align: 0</code>, under <code>@media (resolution: 1dppx)</code>, and the 16 px master on every other screen, 1.25x and 1.5x screens included, where the fit's pixels fall between device pixels and its edges soften. At other text sizes, draw the 16 px master alone. Draw the 16 px master at 16/14 of the text's cap height, with the master's lowest row under the baseline. In Inter that is <code>height: 0.831em</code> and <code>vertical-align: -0.052em</code>, and those values hold for text up to 27 px. Both drawings use <code>currentColor</code>, so B takes the paragraph's ink. Place the badge from its display master only."),
         R("04.7", "Put B on a Charcoal tile for avatars and the app icon.",
@@ -449,11 +464,11 @@ CH04 = {
           "A Newsprint circle in a white feed with no keyline. Its edge measures 1.41 to 1 against the page, so the tile fades and B floats.",
           tokens=["oa.component.avatar.tile", "oa.component.avatar.accent", "oa.component.appIcon.tile"],
           specs=[S("B's height", "58 percent of the tile"),
-                 S("B's position", "Centered left to right by its box and raised 2 percent of the tile, because B's ink sits low in its box"),
+                 S("B's position", "Centered left to right by its box and raised 2 percent of the tile, because B's weight sits low in its box"),
                  S("Default tile", "Charcoal, for avatars and the app icon", "oa.component.avatar.tile"),
                  S("Light tile", "Newsprint with a 1 px Charcoal keyline, for dark app themes"), S("Prussian tile", "B in White"),
                  S("Upload", "A full-bleed square at 1080 px; platforms cut their own circle or corner"), S("Favicon", "B's 16 px master at 16 px, no tile")],
-          files=[A + "ampersand/20261028_Amp-B-Display-Master.svg", A + "ampersand/20261028_Amp-B-16px-Master.svg"],
+          files=[A + AMP["display"], A + AMP[16]],
           related=["23", "03", "27"],
           builders="Export one 1080 px square and let each platform reduce it; check it at 48 and 32 px before you upload."),
         R("04.8", "Crop a large B through the bottom edge at the right, and keep its beak inside.",
@@ -468,7 +483,7 @@ CH04 = {
                  S("The beak", "Inside the trim, whole. The trim may take the tail and the foot of the bowl"),
                  S("Color", "The surface's ink, never red: Charcoal on Newsprint, Newsprint on Charcoal, White on Prussian", "oa.color.text.primary.onNewsprint"),
                  S("Text", "Clear of B's strokes by at least the body text's line height")],
-          files=[A + "ampersand/20261028_Amp-B-Display-Master.svg"],
+          files=[A + AMP["display"]],
           related=["12", "24", "25"],
           builders="Place the display master in a frame with its overflow hidden, and move it until 25 to 40 percent of its ink sits outside and every part left inside the trim joins the rest of the letter, with no fragment alone at the edge."),
     ],
@@ -490,37 +505,41 @@ CH08 = {
     ],
     "rules": [
         R("08.1", "Draw the lockmark from its master for its size, and keep its drawing fixed.",
-          "The lockmark is a three by three grid of nodes joined around its edge and through its center, with the lever in signature red at bottom right. It has four masters. Place the 16 px master from 16 to 23 px and the 24 px master from 24 to 47 px. The 48 px master serves 48 px in the masthead and on covers and posters, and exactly twice that, 96 px, in a social card's sign-off. The display master, drawn for our brand guide's fifth edition, serves every other size from 49 px. Each master keeps the nine nodes in the same order, their links and the lever at bottom right. The 16, 24 and 48 px masters sit on the pixel grid and draw the nodes and the lever heavier than the display master, so the drawing holds at the sizes each one serves.",
-          "At small sizes our fifth edition's single master lost its shape: at 24 px only 5 percent of its ink was solid, and at 16 px the lever became one pink pixel. The small masters set every node and link on whole pixels and draw the lever one size up, so it still reads as the place where one change moves the rest. At 48 px the display master covers 15 percent of its field with ink, against 42 percent for the 24 px master at 24 px, so the masthead and the sign-off take a 48 px master drawn the same way, which covers 22 percent. In the 24 and 48 px masters each node and the lever is one outline on the pixel grid, so between their sizes the nodes stay whole. The 48 px master serves 48 px and exactly twice that, 96 px, where each of its pixels becomes a block of 2 by 2. At any other size its edges fall between pixels and soften.",
-          "Our measurements, October and November 2026; the 48 px master, the rebuilt 24 and 48 px files and the 96 px sign-off on social cards approved by our founder and editor in November 2026",
+          "The lockmark is a three by three grid of nodes joined around its edge and through its center, with the lever in signature red at bottom right. It has one drawing at two weights, a small one under 48 px and a display one from 48 px. Each weight has a pixel master for a 1x screen, which gives each CSS pixel one device pixel, and a smooth master for every denser screen and for print. On a 1x screen, place the 24 px master from 24 to 47 px and the 48 px master at 48 px. Every denser screen, such as a phone, takes the smooth small master from 24 to 47 px and the smooth display master from 48 px. The 16 px master serves 16 to 23 px on every screen, and the smooth display master serves every size from 49 px on a 1x screen, a social card's 96 px sign-off among them. In print, the smooth small master starts at 0.25 in and the smooth display master at 0.50 in. Each master keeps the nine nodes in the same order, their links and the lever at bottom right.",
+          "At small sizes our fifth edition's single master lost its shape: at 24 px only 5 percent of its ink was solid, and at 16 px the lever became one pink pixel. The pixel masters set every node and link on whole pixels for a 1x screen and draw the lever one size up, so it still reads as the place where one change moves the rest. On a denser screen and in print a pixel master's steps show, so each weight also has a smooth master, with true circles on the same centers and links that grow with the mark and never fall under one device pixel. A reader then meets one drawing of the mark at every size.",
+          "Our measurements, October to December 2026; the pixel masters approved by our founder and editor in November 2026 and the two smooth masters in December 2026",
           "The lockmark's construction at 240 px, then its four masters at true size: the display master at 120 px beside the 48 px master drawn at 96 px for a social card's sign-off, then the 48, 24 and 16 px masters at their own sizes. Last, the 48 px master on Charcoal and on Prussian.",
           "Our fifth edition's master scaled to 16 px beside the 16 px master. Its nodes shrink to the width of a link and the lever turns into a single pink pixel.",
           tokens=["oa.color.identity.signature.onNewsprint", "oa.color.palette.stone"],
-          specs=[S("Field", "123.5 units square"), S("Node centers", "11.75, 61.75 and 111.75 units on each axis"),
-                 S("Nodes", "Radius 3.8 units"), S("Lever", "Radius 4.75 units, bottom right, signature red", "oa.color.identity.signature.onNewsprint"),
-                 S("Links", "1 px Stone around the edge and through the center", "oa.color.palette.stone"),
-                 S("16 px master", "Centers at 2.5, 7.5 and 12.5 px; 3 px nodes; 5 px lever"),
-                 S("24 px master", "Centers at 3.5, 11.5 and 19.5 px; 5 px nodes; 7 px lever"),
-                 S("48 px master", "Centers at 4.5, 23.5 and 42.5 px; 7 px nodes; 9 px lever; at 48 px, and at exactly 96 px in a social card's sign-off"),
-                 S("Display master", "The field and node sizes above, at every size from 49 px except a social card's 96 px sign-off; its links stay 1 px wide at every size"), S("Print", "0.25 in at the smallest")],
-          files=[A + LOCK["display"], A + LOCK[48], A + LOCK[24], A + LOCK[16]],
+          # Apply 3b (J4; C1, DR-492): six rows on the fifth edition's drawing left, and these eight stand in their place
+          specs=[S("Lever", "Bottom right, signature red, in every master", "oa.color.identity.signature.onNewsprint"),
+                 S("Links", "Stone, around the edge and through the center; 1 px wide in each pixel master and 1 unit wide in each smooth master", "oa.color.palette.stone"),
+                 S("Smooth display master", "Field 48 units; node centers at 4.5, 23.5 and 42.5; nodes of radius 3.5; lever of radius 4.5. From 48 px on every denser screen, from 49 px on a 1x screen, at a social card's 96 px sign-off, and in print from 0.50 in"),
+                 S("Smooth small master", "Field 24 units; node centers at 3.5, 11.5 and 19.5; nodes of radius 2.5; lever of radius 3.5. From 24 to 47 px on every denser screen, and in print from 0.25 in"),
+                 S("16 px master", "Centers at 2.5, 7.5 and 12.5 px; 3 px nodes; 5 px lever; from 16 to 23 px on every screen"),
+                 S("24 px master", "Centers at 3.5, 11.5 and 19.5 px; 5 px nodes; 7 px lever; from 24 to 47 px on a 1x screen"),
+                 S("48 px master", "Centers at 4.5, 23.5 and 42.5 px; 7 px nodes; 9 px lever; at 48 px on a 1x screen"),
+                 S("Print", "0.25 in at the smallest")],
+          # Apply 3b (J5): the two smooth masters lead the line
+          files=[A + LOCK["display"], A + LOCK["small"], A + LOCK[48], A + LOCK[24], A + LOCK[16]],
           related=["03", "05"],
-          builders="The lockmark files read <code>--link</code> for the links and <code>--lever</code> for the lever. Leave the lever on the signature token; on Prussian, place the White file from <code>prussian/</code>. Place the 48 px master on whole pixels at exactly 48 px, the size its pixel grid was drawn for, or at exactly 96 px in a social card's sign-off. The 24 and 48 px files this rule lists draw each node and the lever as one outline; the earlier files, one rect per pixel row, stay in the folder only as the record. The display master keeps our fifth edition's drawing, with its links held at 1 px at every size."),
+          builders="The lockmark files read <code>--link</code> for the links and <code>--lever</code> for the lever. Leave the lever on the signature token; on Prussian, place the White file from <code>prussian/</code>. Place the 24 and 48 px masters on whole pixels, on a 1x screen alone, the 48 px master at exactly 48 px. On every denser screen and in print, place the smooth master for the size. Where one page serves both kinds of screen, carry both drawings and show one with a media query: the pixel master under <code>@media (resolution: 1dppx)</code> and the smooth master on every other screen, as the masthead does for the wordmark (Rule 03.6). Our fifth edition's display drawing and the earlier pixel files stay in the folder only as the record."),
         R("08.2", "Place the lockmark only in its four places, once in a view.",
           # Apply 2, B05 (FE1-02, FE9-01; DR-466): a social card's foot band carries the wordmark with the sign-off. DR-372
           # said ampersand B appears on no card; from this chat it stands on a card inside the wordmark, in signature red.
           # The main session's ruling of 16:36 UTC: the chart card takes no wordmark in this chat (its foot is the chart
           # kit's drawing, chat 17's), so the rule and its row say what that card prints in the wordmark's place
-          "The lockmark signs four places: the masthead, the page header, the footer and the sign-off. Each place sets the lockmark's size, which this rule's specifications list, and draws the master made for that size. A social card draws the 48 px master at exactly twice its size, so its nodes, links and lever still land on whole pixels, and sets the wordmark to its left, so the name and the mark sign the card together. A chart's card, which the chart kit draws, prints \"Chart: Oath & Action\" in the wordmark's place. A view shows the lockmark once, so when a masthead and a footer share a view, the footer keeps it.",
-          "A signature works by turning up in the same place at the same size, so a reader finds it without looking. Because each place draws a master on whole pixels, at the size it was made for or at exactly twice that, the four places read as one mark at the size each one sets. " + _thumb() + " Used as a bullet or scattered as decoration, the lockmark stops signing the page.",
+          "The lockmark signs four places: the masthead, the page header, the footer and the sign-off. Each place sets the lockmark's size, which this rule's specifications list, and draws the master made for that size. A social card draws the smooth display master at 96 px and sets the wordmark to its left, so the name and the mark sign the card together. A chart's card, which the chart kit draws, prints \"Chart: Oath & Action\" in the wordmark's place. A view shows the lockmark once, so when a masthead and a footer share a view, the footer keeps it.",
+          "A signature works by turning up in the same place at the same size, so a reader finds it without looking. Because each place draws the master made for its size and its screen, the four places read as one mark at the size each one sets. " + _thumb() + " Used as a bullet or scattered as decoration, the lockmark stops signing the page.",
           "Design judgment, approved by our founder and editor in November 2026",
           "The four places at true size, each with the size it sets: the masthead, a report's page header, two footers and the corner of a social card.",
           "The lockmark used as list bullets on a flyer, three lockmarks in one view, each one decoration.",
           tokens=["oa.color.identity.signature.onNewsprint"],
-          specs=[S("Masthead", "L3 on screens from 48em, 768 px at the default text size, and in the email header, from its masthead master: the 24 px wordmark master, 13 px of space and the lockmark at 48 px from its 48 px master (Rule 03.6). In print, L3's print master, with the lockmark at the same 2.18 cap heights (Rule 03.2)"),
-                 S("Page header", "24 px beside the section label on report and slide pages; 0.25 in in print"),
-                 S("Footer", "24 px, then 12 px of space and the tagline, on one line at the footer's left edge, at the foot of a page, an email or a letter; 16 px at the right end of the source line on a chart exported alone. L6, the strip that closes a report, carries it at L6's own proportion (Rule 03.2), and a page narrower than L6's 884 px closes with this footer"),
-                 S("Sign-off", "Bottom right, inside the margin. On a social card, 96 px: the 48 px master drawn at exactly twice its size, so every node, every link and the lever land on whole pixels; the wordmark stands to its left, in the foot band or on the lockmark's own row, 456 px wide or more, so a 360 px feed still draws it at L1's 152 px minimum (Rule 23.2), and a chart's card prints \"Chart: Oath & Action\" in its place (Rule 23.9). On a cover or poster, 48 px from the 48 px master. In print, 0.50 in from the display master, since the 48 px master is drawn for a screen's pixel grid"),
+          # Apply 3b (J9, J10; C1, DR-492): each place by size and by screen
+          specs=[S("Masthead", "L3 on screens from 48em, 768 px at the default text size, with the lockmark at 48 px (Rule 03.6). On a 1x screen, L3's masthead master: the 24 px wordmark master, 13 px of space and the lockmark's 48 px master. On every denser screen, in the email header and in print, L3's print master, which holds the smooth display master at the same 2.18 cap heights (Rule 03.2)"),
+                 S("Page header", "24 px beside the section label on report and slide pages, from the 24 px master on a 1x screen and the smooth small master on every denser screen; 0.25 in in print, from the smooth small master"),
+                 S("Footer", "24 px, then 12 px of space and the tagline, on one line at the footer's left edge, at the foot of a page, an email or a letter, from the 24 px master on a 1x screen and the smooth small master on every denser screen and in print; 16 px at the right end of the source line on a chart exported alone, from the 16 px master on every screen. L6, the strip that closes a report, carries the smooth display master at L6's own proportion (Rule 03.2), and a page narrower than L6's 884 px closes with this footer"),
+                 S("Sign-off", "Bottom right, inside the margin. On a social card, 96 px from the smooth display master; the wordmark stands to its left, in the foot band or on the lockmark's own row, 456 px wide or more, so a 360 px feed still draws it at L1's 152 px minimum (Rule 23.2), and a chart's card prints \"Chart: Oath & Action\" in its place (Rule 23.9). On a cover or poster, 48 px: the 48 px master on a 1x screen and the smooth display master on a denser one. In print, 0.50 in from the smooth display master"),
                  S("Feed test", "A 1200 by 630 px card, reduced to 500 and 360 px wide, as a feed shows it, must keep a visible lockmark. On a light ground, such as Newsprint or White, each of its eight dark nodes keeps at least one near-black pixel (every color channel under 70), and the lever keeps at least four red pixels (red over 170, green and blue under 120). Reduce the card with Lanczos resampling, a common filter for shrinking images, and count each node's square plus 1 px on every side"),
                  S("Feed test, dark card", _feed_dark("rule")),
                  S("Feed test, our card", _feed() + ". " + _feed_dark("card")),
@@ -529,7 +548,7 @@ CH08 = {
                  S("Favicon", "Never the lockmark: favicons use ampersand B's 16 px master (Rule 03.4)")],
           files=[A + L3["masthead"], A + L3["print"], A + LOCK[48], A + LOCK[24], A + LOCK[16], A + LOCK["display"]],
           related=["03", "07", "14", "23"],
-          builders="Pick the master by the size each place sets in the specifications, and set it on whole pixels. On screen the masthead places L3's masthead master, which holds the lockmark already, and in print L3's print master. Run the feed test on every new template for a social card, on the file you will upload, before it ships. We run the test on the card in the identity proofs with a script of our own, and the asset package will carry a copy of that script that takes any card. Until then, ask the editor to run it on yours."),
+          builders="Pick the master by the size each place sets in the specifications and by the screen (Rule 08.1), and set a pixel master on whole pixels. A picture made at twice its size, such as an email's image or a slide, counts as a denser screen. On a 1x screen the masthead places L3's masthead master, which holds the lockmark already, and on every denser screen and in print it places L3's print master. Run the feed test on every new template for a social card, on the file you will upload, before it ships. We run the test on the card in the identity proofs with a script of our own, and the asset package will carry a copy of that script that takes any card. Until then, ask the editor to run it on yours."),
         R("08.3", "Let the lockmark code nothing.",
           "Draw the lockmark the same in every place, with no node lit, dimmed, moved or added. It never shows how far a bill has moved, which series a piece belongs to or which pillar a piece serves. Each of those jobs has its own sign: chapter 11 numbers a bill's steps, the kicker names a series in words (Rule 01.21), and a pillar takes its icon with its word beside it.",
           "One drawing with one job is easy to learn. Our fifth edition used the same nine nodes to code a bill's stage, a series, a pillar and a kind of content, and a reader could not tell which code a grid carried, or whether the mark in the masthead meant anything at all. Numbers and words do those jobs better, because a reader can say \"step 4 of 6\" out loud and words survive gray print.",

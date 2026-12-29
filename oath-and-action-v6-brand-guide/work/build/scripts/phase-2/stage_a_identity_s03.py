@@ -14,7 +14,13 @@ Q1 to Q4 pass, November 8, 2026: L3's masthead form places its new master, the l
 on whole pixels (DR-131); L6 draws without its four pillar dots (DR-129).
 
 Promotion, November 10, 2026: L6 draws its wordmark and tagline centered on the strip (DR-182); L3 places the masthead
-master that carries the rebuilt 48 px lockmark, and the minimum form draws the rebuilt 24 px master (DR-181)."""
+master that carries the rebuilt 48 px lockmark, and the minimum form draws the rebuilt 24 px master (DR-181).
+
+Apply 3b, stage 2, December 29, 2026: every plate draws the masters approved by name on the identity board, through
+stage_a_identity_lib's tables (C1, C2 and C4; DR-492, DR-493, DR-495). C3 (DR-494): l4(), l5() and l6() place the
+lockups' master files in the boxes the assemblies had, and l7() places a pillar's file where its wordmark stands 40 px
+tall or more, the display master's range on a 1x screen; narrower than that it builds L7 from the 24 px wordmark master
+as before, so Rule 03.2's sheet and the minimum sheet keep L7 as a 1x screen draws it."""
 import json
 import math
 import re
@@ -71,7 +77,7 @@ def l3_small(master16or24=24, width="today", surface="newsprint", label="Oath & 
         return (f'<span class="oai-l3" role="img" aria-label="{E(label)}" style="display:inline-flex;line-height:0;margin:{pad}">{m}</span>')
     if master16or24 == 24:
         wm = mark(files[24], h=24, surface=surface, decorative=True)
-        lk = mark(LOCK["display"], h=52, surface=surface, decorative=True)
+        lk = mark(LIB.LOCK_V5, h=52, surface=surface, decorative=True)      # the condensed proposal's record (DR-115)
         gap, top = 13, -14
     else:
         wm = mark(files[16], h=16, surface=surface, decorative=True)
@@ -84,32 +90,33 @@ def l3_small(master16or24=24, width="today", surface="newsprint", label="Oath & 
 
 
 def l4(width_px, surface="newsprint"):
-    """L4 on the fifth edition's layout: L8 at left, a hairline, the two-line tagline (re-exported outlines).
-    Units: L8 box 299.67 by 108; hairline at 334; tl-2a at x 368.65, y 25.12, cap 0.22x; tl-2b at y 60.95."""
+    """L4 from its master file (C3, DR-494): L8 at left, a hairline, the two-line tagline as outlines, on the fifth
+    edition's layout, 706.7 by 108 units. The file stands in the box the assembly had, so nothing beside it moves."""
     U = 706.7
     k = width_px / U
     h = 108 * k
-    l8 = mark(L8["today"], h=h, surface=surface, decorative=True)
-    t2a = svg_file(ID_DIR / TL2A, w=338.05 * k, style=f"color:{ink(surface)}", decorative=True)
-    t2b = svg_file(ID_DIR / TL2B, w=185.70 * k, style=f"color:{ink(surface)}", decorative=True)
+    m = mark(LIB.L4, h=h, surface=surface, decorative=True)
     return (f'<span role="img" aria-label="Oath &amp; Action, L4: monogram and tagline, A country that answers to its people." '
             f'style="position:relative;display:inline-block;width:{width_px:.1f}px;height:{h:.1f}px">'
-            f'<span style="position:absolute;left:0;top:0">{l8}</span>'
-            f'<span style="position:absolute;left:{334 * k:.1f}px;top:{4 * k:.1f}px;width:1px;height:{100 * k:.1f}px;background:{hair(surface)}"></span>'
-            f'<span style="position:absolute;left:{368.65 * k:.1f}px;top:{25.12 * k:.1f}px">{t2a}</span>'
-            f'<span style="position:absolute;left:{368.65 * k:.1f}px;top:{60.95 * k:.1f}px">{t2b}</span></span>')
+            f'<span style="position:absolute;left:0;top:0">{m}</span></span>')
 
 
 def l5(width_px, surface="newsprint"):
-    """L5 on the fifth edition's layout: the wordmark, then tl-1 at x 0, y 142.86 (re-exported), 581.35 units wide."""
+    """L5 from its master file (C3, DR-494): the wordmark's display master over the one-line tagline as outlines, on the
+    fifth edition's layout, 978.31 by 175.5 units. The file holds the display master, which a 1x screen draws from 40 px
+    tall; L5's 388 px minimum sets the wordmark 42.8 px tall, so every allowed size places the file. Under that, the
+    assembly from the 24 px master stays, as before, for a board that draws L5 under its minimum."""
     k = width_px / 978.31
     h = 175.5 * k
-    wm = mark(WM["display"] if 108 * k >= 40 else WM[24], h=108 * k, surface=surface, decorative=True)
-    t1 = svg_file(ID_DIR / TL1, w=581.35 * k, style=f"color:{ink(surface)}", decorative=True)
+    if 108 * k >= 40:
+        inner = f'<span style="position:absolute;left:0;top:0">{mark(LIB.L5, h=h, surface=surface, decorative=True)}</span>'
+    else:
+        wm = mark(WM[24], h=108 * k, surface=surface, decorative=True)
+        t1 = svg_file(ID_DIR / TL1, w=581.35 * k, style=f"color:{ink(surface)}", decorative=True)
+        inner = (f'<span style="position:absolute;left:0;top:0">{wm}</span>'
+                 f'<span style="position:absolute;left:0;top:{142.86 * k:.1f}px">{t1}</span>')
     return (f'<span role="img" aria-label="Oath &amp; Action, L5: wordmark and tagline, A country that answers to its people." '
-            f'style="position:relative;display:inline-block;width:{width_px:.1f}px;height:{h:.1f}px">'
-            f'<span style="position:absolute;left:0;top:0">{wm}</span>'
-            f'<span style="position:absolute;left:0;top:{142.86 * k:.1f}px">{t1}</span></span>')
+            f'style="position:relative;display:inline-block;width:{width_px:.1f}px;height:{h:.1f}px">{inner}</span>')
 
 
 # L6 centered (DR-182, November 10, 2026): the wordmark and the tagline move down 14.72 units of L6's 300, 9.3 px at 884 px,
@@ -121,25 +128,30 @@ L6_SHIFT = 14.72
 
 def l6(width_px, dots=False, centered=None):
     """L6, the editorial signature strip, on the fifth edition's layout (1400 by 300 units), on Prussian in White.
-    The web address waits until it is settled. L6 draws without the four pillar dots since November 8, 2026 (DR-129);
-    dots=True draws them only for the changes board's record (stage_a_identity_fix_boards.py). The lockmark keeps L6's
-    own proportion, 148 units, from the master whose range holds that height: the display master at 884 px.
-    centered (the default without dots, DR-182) moves the wordmark and the tagline down L6_SHIFT units; centered=False
-    draws L6 as it stood before, for the boards that keep that record."""
+    The web address waits until it is settled. L6 draws without the four pillar dots since November 8, 2026 (DR-129),
+    and with its wordmark and tagline centered on the strip since November 10 (DR-182). Since C3 (DR-494) that form
+    places L6's master file: mark() takes its White twin from prussian/, and this function draws the Prussian strip
+    under it, since the file draws no ground. The file carries the smooth display lockmark in L6's 148 unit box (C1).
+    dots=True, and centered=False, draw the earlier forms from parts, only for the boards that keep that record
+    (stage_a_identity_fix_boards.py, stage_b_identity_drawings.py)."""
     if centered is None:
         centered = not dots
     k = width_px / 1400
-    dy = L6_SHIFT if centered else 0
     wh = pal("white")
+    what = "the wordmark, the tagline, four pillar dots and the lockmark" if dots else "the wordmark, the tagline and the lockmark"
+    head = (f'<span role="img" aria-label="Oath &amp; Action, L6 editorial signature on Prussian, all in White: {what}." '
+            f'style="position:relative;display:block;width:{width_px:.1f}px;height:{300 * k:.1f}px;background:{tv("color-surface-prussian")}">')
+    if centered and not dots:
+        return (head + f'<span style="position:absolute;left:0;top:0">'
+                f'{mark(LIB.L6, w=width_px, surface="prussian", decorative=True)}</span></span>')
+    dy = L6_SHIFT if centered else 0
     wm = mark(WM["display"], h=50.8 * k, surface="prussian", decorative=True)
     t1 = svg_file(ID_DIR / TL1, w=363.34 * k, style=f"color:{wh}", decorative=True)
     lk = lockmark(148 * k, surface="prussian", decorative=True)
     dots = "".join(f'<span style="position:absolute;left:{(x - 6) * k:.1f}px;top:{(227.8 - 6) * k:.1f}px;width:{12 * k:.1f}px;height:{12 * k:.1f}px;border-radius:50%;background:{wh}"></span>'
                    for x in (85.6, 110.0, 134.4, 158.8)) if dots else ""
-    what = "the wordmark, the tagline, four pillar dots and the lockmark" if dots else "the wordmark, the tagline and the lockmark"
-    return (f'<span role="img" aria-label="Oath &amp; Action, L6 editorial signature on Prussian, all in White: {what}." '
-            f'style="position:relative;display:block;width:{width_px:.1f}px;height:{300 * k:.1f}px;background:{tv("color-surface-prussian")}">'
-            f'<span style="position:absolute;left:{80 * k:.1f}px;top:{(82.5 + dy) * k:.1f}px">{wm}</span>'
+    return (head
+            + f'<span style="position:absolute;left:{80 * k:.1f}px;top:{(82.5 + dy) * k:.1f}px">{wm}</span>'
             f'<span style="position:absolute;left:{80 * k:.1f}px;top:{(170.46 + dy) * k:.1f}px">{t1}</span>{dots}'
             f'<span style="position:absolute;left:{1170.5 * k:.1f}px;top:{74.9 * k:.1f}px">{lk}</span></span>')
 
@@ -152,9 +164,25 @@ def l7_width(word_px, word="TRACK"):
     return word_px / 82.8 * (1098.31 + L7_EST[word] * 82.8)
 
 
+# C3 (DR-494): each L7 file's width in units on a height of 108, as the identity designer measured it from the word's
+# outlines (the files' own viewBoxes). L7_EST, the estimate the sheets were laid out with, still sets the width of an
+# L7 built from the 24 px master, so no sheet moves.
+L7_FILE_W = {"EXPLAIN": 1487.98, "TRACK": 1407.55, "CONNECT": 1550.90, "ACT": 1280.85}
+
+
 def l7(width_px, word="TRACK", surface="newsprint"):
     """L7, section masthead: the wordmark, 0.6x of space, a 1 px hairline over the cap band, 0.6x, then the pillar word
-    in Inter 600 capitals at a cap height of 0.6x, tracked 0.08 em, in the surface's ink."""
+    in Inter 600 capitals at a cap height of 0.6x, tracked 0.08 em, in the surface's ink.
+
+    Since C3 (DR-494) each pillar has a master file, which holds the wordmark's display master. Rule 03.4 gives that
+    master to a wordmark 40 px tall or more on a 1x screen, so this function places the file from that height: 552 px
+    wide for Explain, 522 for Track, 575 for Connect and 475 for Act. Narrower than that it builds L7 as before, from
+    the 24 px wordmark master with the word as live text, which is how a 1x screen draws it and how a plate shows it."""
+    kf = width_px / L7_FILE_W[word]
+    if 108 * kf >= 40:
+        return (f'<span role="img" aria-label="Oath &amp; Action, L7 section masthead: {word.title()}" '
+                f'style="position:relative;display:inline-flex;align-items:center;height:{108 * kf:.1f}px;width:{width_px:.1f}px">'
+                f'{mark(LIB.L7[word], w=width_px, surface=surface, decorative=True)}</span>')
     F = 82.8                      # font size in units: cap height 0.7275 em = 60 units
     U = 1098.31 + L7_EST[word] * F
     k = width_px / U
@@ -313,11 +341,15 @@ def _lockups():
            "1.55 inches, beside L7 the wordmark, a hairline and the word TRACK, 250 pixels, 1.90 inches; and L5 the wordmark "
            "over the tagline, 388 pixels, 2.90 inches. L6 follows in its own plate.")
     return rec("s-03-lockups", "03.2", 712, alt, body, css=LOCK_CSS,
-               notes="Two columns at 712 px (C-S7), with L1, S1 and L3 in the left column, so a phone shows them first in the scrolling frame (CD-S7); every mark sits on the bottom of an 88 px box, so each row's names share one line (CA-S11). L1, S1, L3 and L8 are masters; S1 at 40 px capitals from its display master (DR-113). L4, L5 and L7 are assembled from the approved "
-                     "masters and re-exported taglines on V5's layouts (I8 note). L6 has its own plate, s-03-l6, since its 884 px "
-                     "minimum is wider than the column. L7's pillar word is live text at 17 px, a size on the scale, which sets L7 at 294 px. "
-                     "L3 from its masthead master in use since November 10, 2026, lockups/20261110_L3-Horizontal-Master.svg, which "
-                     "carries the rebuilt 48 px lockmark master and draws the same pixels as the November 8 file (DR-181).")
+               notes="Two columns at 712 px (C-S7), with L1, S1 and L3 in the left column, so a phone shows them first in the scrolling frame (CD-S7); every mark sits on the bottom of an 88 px box, so each row's names share one line (CA-S11). L1, S1, L3 and L8 are masters; S1 at 40 px capitals from its display master (DR-113). Since December 29, 2026 (C3, "
+                     "DR-494) L4 and L5 are placed from their master files, lockups/20261229_L4-Monogram-And-Tagline-Master.svg "
+                     "and lockups/20261229_L5-Wordmark-And-Tagline-Master.svg, each in the box its assembly had. L7 stands 294 px "
+                     "wide here, with its wordmark 22 px tall, under the 40 px from which a 1x screen draws the display master "
+                     "that L7's files hold, so the sheet builds it from the 24 px wordmark master with its pillar word as live "
+                     "text at 17 px, a size on the scale. L6 has its own plate, s-03-l6, since its 884 px minimum is wider than "
+                     "the column. L3 from its masthead master in use since December 29, 2026, "
+                     "lockups/20261229_L3-Horizontal-Master.svg, which carries the 24 px wordmark redrawn on whole pixels (C2, "
+                     "DR-493) and the 48 px lockmark master as before.")
 
 
 @spec
@@ -330,9 +362,11 @@ def s_03_l6():
                notes="L6 on V5's layout, measured from the Gate 0 capture: 1400 by 300 units, without the four pillar dots V5 drew "
                      "under the tagline (DR-129). In use since November 10, 2026: the wordmark and tagline centered on the strip "
                      "(DR-182), moved down 14.72 units, 9.3 px at 884 px, so the span from the wordmark's cap line to the tagline's "
-                     "baseline has its middle on the strip's middle, as the identity designer's stage B proposal drew it. The strip, "
-                     "the lockmark and every size stay as they were: the lockmark keeps L6's proportion, 93.5 px at 884 px, from the "
-                     "display master. No web address until it is settled (DR-55).")
+                     "baseline has its middle on the strip's middle, as the identity designer's stage B proposal drew it. The strip "
+                     "and every size stay as they were. Since December 29, 2026 (C3, DR-494) the plate places L6's master file, "
+                     "its White twin prussian/20261229_L6-Editorial-Signature-Master-Prussian-White.svg, on a Prussian strip; the "
+                     "file carries the lockmark's smooth display master (C1, DR-492) at L6's proportion, 93.5 px at 884 px, where "
+                     "the fifth edition's display drawing stood. No web address until it is settled (DR-55).")
 
 
 # ------------------------------------------------------------------------------------------- the opener
@@ -598,8 +632,10 @@ def s_03_6_correct():
            "wordmark and lockmark.")
     return rec("s-03-6-correct", "03.6", 1440, alt, body, fit_switch=True,
                notes="Navigation words are placeholders for chapter 20, drawn as div elements (AX-S8). The email header is drawn live here; in email it ships as a PNG. "
-                     "Both L3s from the masthead master in use since November 10, 2026, lockups/20261110_L3-Horizontal-Master.svg, "
-                     "which carries the rebuilt 48 px lockmark master and draws the same pixels as the November 8 file (DR-181).")
+                     "Both L3s from the masthead master in use since December 29, 2026, lockups/20261229_L3-Horizontal-Master.svg, "
+                     "which carries the 24 px wordmark redrawn on whole pixels (C2, DR-493) and the 48 px lockmark master as "
+                     "before; the phone bar draws the redrawn 24 px master alone. A plate keeps one drawing, chosen as for a 1x "
+                     "screen.")
 
 
 @spec
@@ -613,7 +649,7 @@ def s_03_6_failure():
     return rec("s-03-6-failure", "03.6", 400, alt, body,
                notes="L3's masthead master at 150 px wide: 11.7 px capitals, a 25.5 px lockmark. Since November 10, 2026 the masthead "
                      "master carries the rebuilt 48 px lockmark master (DR-181), so the squeezed lockmark keeps whole nodes, where the "
-                     "earlier file's pixel rows parted into stripes. The failure is the capitals under the 14 px floor and L3 under "
+                     "earlier file's pixel rows parted into stripes; since December 29, 2026 it carries the redrawn 24 px wordmark (C2). The failure is the capitals under the 14 px floor and L3 under "
                      "its 196 px minimum (Rule 03.4).")
 
 

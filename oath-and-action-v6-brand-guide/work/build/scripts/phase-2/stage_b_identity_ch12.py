@@ -161,7 +161,9 @@ def _page(surface, eyebrow, title, text, wm, behind=False, h=PAGE_H):
             f'<p style="{ty("body")};color:{ink(surface)};margin:0">{E(text)}</p></div></div>')
 
 
-BRIEF = ("Research brief", "The decision behind the service.",
+# Apply 3b (the editor's row J31; T1, DR-501): the mock page's heading asks its own paragraph's question, where it
+# read as Research brief 01's old title, "The decision behind the service."
+BRIEF = ("Research brief", "Who wrote the contract?",
          "Every five years the town puts its trash pickup out to bid. This brief traces who wrote the last contract, who "
          "voted on it and what the record shows.")
 OPENER = ("Track", "Follow the decision and keep its record within reach.",
@@ -175,13 +177,13 @@ def s_12_watermark_correct():
             f'<span class="oai-tag">A report page on Newsprint: Charcoal at 8 percent</span></div>'
             f'<div class="oai-cell">{_page("charcoal", *OPENER, watermark_b(WM_H, "charcoal"))}'
             f'<span class="oai-tag">A section opener on Charcoal: Newsprint at 10 percent</span></div></div></div>')
-    alt = ("Two Illustrative pages at true size. A report page on Newsprint headed Research brief, The decision behind the "
-           "service., with a paragraph at left, and a very large ampersand B in Charcoal at 8 percent in the open right "
+    alt = ("Two Illustrative pages at true size. A report page on Newsprint headed Research brief, Who wrote the "
+           "contract?, with a paragraph at left, and a very large ampersand B in Charcoal at 8 percent in the open right "
            "margin, sunk through the page's foot with its beak whole inside the page. A section opener "
            "on Charcoal headed Track, Follow the decision and keep its record within reach., with the same B in Newsprint at "
            "10 percent in its right margin. Neither watermark sits behind any words.")
     return rec("s-12-watermark-correct", "12.2", W, alt, body, illustrative=True,
-               notes=f"B's display master (ampersand/20261028_Amp-B-Display-Master.svg) at {WM_H} px tall, in Charcoal with "
+               notes=f"B's display master ({AMP['display']}) at {WM_H} px tall, in Charcoal with "
                      "opacity oa.opacity.watermarkOnLight (0.08, 1.17 to 1) and in Newsprint with oa.opacity.watermarkOnDark "
                      "(0.10, 1.24 to 1), the two opacities our fifth edition's quiet signatures used, now tokens (Rule 05.6). "
                      f"Apply 3 (B29; the design director's Spec 16): B's top stands {WM_TOP} px under the page's top, and the "
@@ -189,8 +191,8 @@ def s_12_watermark_correct():
                      "units, stands whole with its right end 16 px inside the page. The page's foot falls 74.0 units under "
                      "B's top, inside the page's 1 px keyline, and takes the tail and the foot of the bowl: 35.7 percent of "
                      "the ink is outside, counted on a raster of the master's path, and what stays inside is one piece (Rule "
-                     "04.8). The report page's heading is our fifth edition's watermark mockup's "
-                     "(architecture map, V5 03); the opener's line is Track's job line, as chapter 01 and Rule 09.4 print it; "
+                     "04.8). The report page's heading asks its paragraph's question since December 29, 2026 (T1, DR-501); "
+                     "until then it was our fifth edition's watermark mockup's (architecture map, V5 03). The opener's line is Track's job line, as chapter 01 and Rule 09.4 print it; "
                      "the paragraphs are invented.")
 
 
@@ -254,7 +256,7 @@ def s_12_signature_correct():
            "and above that line L8 in Newsprint with its red ampersand, 96 pixels wide, 24 pixels in from the right edge "
            "and 18 from the top.")
     return rec("s-12-signature-correct", "12.3", W, alt, body, illustrative=True,
-               notes="L8 (lockups/20261028_L8-Monogram-Master.svg) at its 48 px minimum (Rule 03.4), in Rule 03.5's colors: "
+               notes=f"L8 ({L8['today']}) at its 48 px minimum (Rule 03.4), in Rule 03.5's colors: "
                      "Charcoal with signature red on White, Newsprint with signature red on Charcoal. Our fifth edition's quiet "
                      "signatures sent small headers and video corners to an opaque compact signature; L8 is the one monogram "
                      "(D2-193). The steps are chapter 11's at 360 px (S.99002's states), on Charcoal. The report title is "
@@ -484,7 +486,7 @@ def _rules():
                                    "and foot (Rule 23.11); upright: no corner mark, since the app's avatar and handle sign it, "
                                    "and the wordmark on the upright end frame, inside the safe area (Rule 23.12)"),
                  SP_("Never", "At a watermark's opacity, or as an avatar or a favicon")],
-          files=[A + L8["today"], A + "prussian/20261028_L8-Monogram-Master-Prussian-White.svg"],
+          files=[A + L8["today"], A + "prussian/20261229_L8-Monogram-Master-Prussian-White.svg"],
           related=["03", "23", "24"],
           builders="Export the video's signature as a PNG at twice its size from the L8 master, with its colors written in, "
                    "and keep it in the same corner for the whole video."),

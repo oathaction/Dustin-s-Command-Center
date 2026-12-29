@@ -27,6 +27,14 @@
  "paths_relative_to": "work/build/assets/civic-line-v6/fit-24/",
  "order": "20261110_Stage-B-Ch10-Construction.md, section 10, as the approved fits' manifest",
  "count": 37,
+ "updated": "2026-12-29",
+ "updates": [
+  {
+   "date": "2026-12-29",
+   "dr": "DR-466, DR-499, DR-507",
+   "what": "B35: the fits of CL-032 Local Reporting and CL-039 Feed Ranking are the drawings approved on December 10 and shown on the identity board of December 15. Each landed file equals its candidate outside its title and description. The two files they replace moved to _archive/, which the sprite never reads, so fit-24/ holds one file for each drawing. The other 35 fits stay as approved. From 2x a 24 px symbol draws its master with its line at 4.3 units, set by the guide's stylesheet; CL-051 Market Power keeps its own line."
+  }
+ ],
  "fits": [
   {
    "id": "CL-001",
@@ -213,40 +221,66 @@
    "word": "Local Reporting",
    "family": "atlas",
    "atlas_id": "B2",
-   "approved": "DR-209",
-   "svg": "20261111_Civic-Line-CL-032-Local-Reporting-24px-Fit-Black.svg",
-   "png_1x": "png/20261111_Civic-Line-CL-032-Local-Reporting-24px-Fit-Black.png",
-   "png_2x": "png/20261111_Civic-Line-CL-032-Local-Reporting-24px-Fit-Black-2x.png",
+   "approved": "DR-466, shown for sight on the identity board of December 15, 2026 (B35)",
+   "svg": "20261229_Civic-Line-CL-032-Local-Reporting-24px-Fit-Black.svg",
    "sprite_symbol": "oa-sym-cl-032-24px",
    "master_from_2x": {
     "svg": "../black/20261029_Oath-And-Action-Civic-Line-CL-032-Local-Reporting-Black.svg",
     "sprite_symbol": "oa-sym-cl-032"
    },
-   "source_file": "../../civic-line-24-fit/svg/20261110_Civic-Line-24px-Fit-CL-032-Local-Reporting-Black.svg",
-   "source_sha256": "1f5957bf85847b934ce6c30e05c44034368f859a7e471586fbeabcb55b16b947",
-   "sha256": "c83687eeb899f3776b218d389307130ff2259bae231b041a71f3c6ef4b64e6ff",
-   "drawing_sha256": "c9788aea895dc81bfa37584696cf2c908cce6c9afbe953d6b14a6182145f878d",
-   "kept": "Front page, the fold with its inner line, five rules and the photo block."
+   "source_file": "../../../../boards/apply-3/candidate-masters/20261215_Civic-Line-CL-032-Local-Reporting-24px-Fit-Candidate.svg",
+   "source_sha256": "772424fc229cb79ec4a2f8cbfa91c6451f3ae8dac0ceab4c5fb0ede62766d3b1",
+   "sha256": "ca8fcbe41e11a241cfaca9dd18e1fc160daae58abed0eb9b91ce3c040da3af6b",
+   "drawing_sha256": "2b6a26b40c3eb26608f4ee42dbf7ab30b9519eb1df23dad2c28b6b827743c9c5",
+   "kept": "Front page, the fold with its inner line, five rules and the photo block.",
+   "changed": "The picture block opened to an outline and the second sheet's edge dropped: 162 ink pixels became 143 (finding FE2-24).",
+   "in_use": "2026-12-29",
+   "replaces": {
+    "approved": "DR-209",
+    "svg": "_archive/20261111_Civic-Line-CL-032-Local-Reporting-24px-Fit-Black.svg",
+    "png_1x": "png/20261111_Civic-Line-CL-032-Local-Reporting-24px-Fit-Black.png",
+    "png_2x": "png/20261111_Civic-Line-CL-032-Local-Reporting-24px-Fit-Black-2x.png",
+    "source_file": "../../civic-line-24-fit/svg/20261110_Civic-Line-24px-Fit-CL-032-Local-Reporting-Black.svg",
+    "source_sha256": "1f5957bf85847b934ce6c30e05c44034368f859a7e471586fbeabcb55b16b947",
+    "sha256": "c83687eeb899f3776b218d389307130ff2259bae231b041a71f3c6ef4b64e6ff",
+    "drawing_sha256": "c9788aea895dc81bfa37584696cf2c908cce6c9afbe953d6b14a6182145f878d",
+    "kept": "Front page, the fold with its inner line, five rules and the photo block.",
+    "note": "The drawing in use from November 11 to December 29, 2026. Its two previews stay in png/ and show this drawing."
+   },
+   "previews": "None made. The two files in png/ under this drawing's ID show the drawing it replaced."
   },
   {
    "id": "CL-039",
    "word": "Feed Ranking",
    "family": "atlas",
    "atlas_id": "TC1",
-   "approved": "DR-209",
-   "svg": "20261111_Civic-Line-CL-039-Feed-Ranking-24px-Fit-Black.svg",
-   "png_1x": "png/20261111_Civic-Line-CL-039-Feed-Ranking-24px-Fit-Black.png",
-   "png_2x": "png/20261111_Civic-Line-CL-039-Feed-Ranking-24px-Fit-Black-2x.png",
+   "approved": "DR-466, shown for sight on the identity board of December 15, 2026 (B35)",
+   "svg": "20261229_Civic-Line-CL-039-Feed-Ranking-24px-Fit-Black.svg",
    "sprite_symbol": "oa-sym-cl-039-24px",
    "master_from_2x": {
     "svg": "../black/20261029_Oath-And-Action-Civic-Line-CL-039-Feed-Ranking-Black.svg",
     "sprite_symbol": "oa-sym-cl-039"
    },
-   "source_file": "../../civic-line-24-fit/svg/20261110_Civic-Line-24px-Fit-CL-039-Feed-Ranking-Black.svg",
-   "source_sha256": "b3a775c1c0cd5a69ad64f10cb208f13caaa6edad1a0eb822a8ffb51d231c72a3",
-   "sha256": "e36953da84bee763cb0b69b4607ff3dccc69779002f897dd4c2a3dc04df0f2c0",
-   "drawing_sha256": "b76fd2162114904312fd91ea7b742f1622cfa244a01b554dc3c5c1926218e264",
-   "kept": "Three cards each with a square and two rules, the top card open below as drawn, and the slider's knob."
+   "source_file": "../../../../boards/apply-3/candidate-masters/20261215_Civic-Line-CL-039-Feed-Ranking-24px-Fit-Candidate.svg",
+   "source_sha256": "524a5099620c40bb3772e564ce5da4051f3361efc5ef10b58e8cb516e749f285",
+   "sha256": "5b8c9cd25786bb27bd0627696ef09b993d2a21d30de8b7626c92b30c429cca60",
+   "drawing_sha256": "2b6613253c945889caf45586063c55a994fa6f9c9a462ca12866eb532bf12da6",
+   "kept": "Three cards each with a square and two rules, the top card open below as drawn, and the slider's knob.",
+   "changed": "Each card's short line dropped: 169 ink pixels became 157 (finding FE2-24).",
+   "in_use": "2026-12-29",
+   "replaces": {
+    "approved": "DR-209",
+    "svg": "_archive/20261111_Civic-Line-CL-039-Feed-Ranking-24px-Fit-Black.svg",
+    "png_1x": "png/20261111_Civic-Line-CL-039-Feed-Ranking-24px-Fit-Black.png",
+    "png_2x": "png/20261111_Civic-Line-CL-039-Feed-Ranking-24px-Fit-Black-2x.png",
+    "source_file": "../../civic-line-24-fit/svg/20261110_Civic-Line-24px-Fit-CL-039-Feed-Ranking-Black.svg",
+    "source_sha256": "b3a775c1c0cd5a69ad64f10cb208f13caaa6edad1a0eb822a8ffb51d231c72a3",
+    "sha256": "e36953da84bee763cb0b69b4607ff3dccc69779002f897dd4c2a3dc04df0f2c0",
+    "drawing_sha256": "b76fd2162114904312fd91ea7b742f1622cfa244a01b554dc3c5c1926218e264",
+    "kept": "Three cards each with a square and two rules, the top card open below as drawn, and the slider's knob.",
+    "note": "The drawing in use from November 11 to December 29, 2026. Its two previews stay in png/ and show this drawing."
+   },
+   "previews": "None made. The two files in png/ under this drawing's ID show the drawing it replaced."
   },
   {
    "id": "CL-040",

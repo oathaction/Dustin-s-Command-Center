@@ -18,8 +18,12 @@ import { esc, mark, token_value } from '../lib.mjs';
 import { GEN22, KF_CSS, OV, STILL_CSS, STILL_PX, VA, build_views, self_close, chart_still, chip, composed, page_words, pick, still_html } from './kit-frame.mjs';
 
 export const type = 'email';
-const L3M = 'work/build/assets/identity/lockups/20261110_L3-Horizontal-Master.svg';            // 282 by 48, the masthead's
-const LOCK24 = 'work/build/assets/identity/lockmark/20261109_Lockmark-24px-Master-Outline.svg'; // 24 by 24
+// Apply 3b (C1, DR-492; FE2-01): each picture is made at twice size, which counts as a denser screen. The masthead's picture
+// draws L3's print lockup 48 px tall (276.43 px wide), at the left of its 282 by 48 px box; the footer's lockmark draws the
+// smooth small master, with no crisp edges. B's 24 px master in the hinge divider is unchanged
+const L3P = 'work/build/assets/identity/lockups/20261229_L3-Horizontal-Print-Master.svg';   // viewBox 0 -55.09 1256.49 218.18
+const L3P_W = +(1256.49 * 48 / 218.18).toFixed(2);
+const LOCKS = 'work/build/assets/identity/lockmark/20261229_Lockmark-Smooth-Small-Master.svg';   // 24 by 24
 const AMP24 = 'work/build/assets/identity/ampersand/20261028_Amp-B-24px-Master.svg';            // 21 by 24
 const FILE = 'Email-Working-Issue';
 
@@ -219,9 +223,9 @@ export async function render(spec) {
   const imgv = (key, w, h, scale, html, alt, name, ground = 'charcoal') => ({ key, w, h, scale, theme: 'light', frame: false, alt: alt || '',
     html: `<div class="em-pic oa-surface-${ground}" style="width:${w}px;height:${h}px">${html}</div>`, measure: h === 0, pad_bottom: 0,
     export: { name, platform: null, expect: null, note: 'an image of the working email; no row of the specifications table covers it yet (Request R-S1)' } });
-  const l3 = mark(L3M, { cls: 'em-mk', width: 282, height: 48, red: 'signature' });
-  const lk = mark(LOCK24, { cls: 'em-mk', width: 24, height: 24, red: 'signature', attrs: 'shape-rendering="crispEdges"' });
-  const lkN = mark(LOCK24, { cls: 'em-mk-np', width: 24, height: 24, red: 'signature', attrs: 'shape-rendering="crispEdges"' });
+  const l3 = mark(L3P, { cls: 'em-mk', width: L3P_W, height: 48, red: 'signature' });
+  const lk = mark(LOCKS, { cls: 'em-mk', width: 24, height: 24, red: 'signature' });
+  const lkN = mark(LOCKS, { cls: 'em-mk-np', width: 24, height: 24, red: 'signature' });
   const bN = mark(AMP24, { cls: 'em-b', width: 21, height: 24, attrs: 'shape-rendering="crispEdges"' });
   const views = [
     imgv('img-masthead', 282, 48, 2, l3, W.images.masthead, 'Email-Masthead-L3-564x96'),
@@ -274,9 +278,9 @@ export async function build(args) {
   const pxw = (k) => im(k).px;
   // 2. the file and its plain-text part
   const images = {
-    masthead: { file: file_of('masthead'), w: 282, h: 48, draw: () => mark(L3M, { cls: 'em-mk', width: 282, height: 48, red: 'signature' }) },
-    lockmark: { file: file_of('lockmark'), w: 24, h: 24, draw: () => `<span class="oa-surface-newsprint" style="display:block;width:24px;height:24px">${mark(LOCK24, { cls: 'em-mk-np', width: 24, height: 24, red: 'signature', attrs: 'shape-rendering="crispEdges"' })}</span>` },
-    lockmark_dark: { file: file_of('lockmark-dark'), w: 24, h: 24, draw: () => `<span class="oa-surface-charcoal" style="display:block;width:24px;height:24px">${mark(LOCK24, { cls: 'em-mk', width: 24, height: 24, red: 'signature', attrs: 'shape-rendering="crispEdges"' })}</span>` },
+    masthead: { file: file_of('masthead'), w: 282, h: 48, draw: () => mark(L3P, { cls: 'em-mk', width: L3P_W, height: 48, red: 'signature' }) },
+    lockmark: { file: file_of('lockmark'), w: 24, h: 24, draw: () => `<span class="oa-surface-newsprint" style="display:block;width:24px;height:24px">${mark(LOCKS, { cls: 'em-mk-np', width: 24, height: 24, red: 'signature' })}</span>` },
+    lockmark_dark: { file: file_of('lockmark-dark'), w: 24, h: 24, draw: () => `<span class="oa-surface-charcoal" style="display:block;width:24px;height:24px">${mark(LOCKS, { cls: 'em-mk', width: 24, height: 24, red: 'signature' })}</span>` },
     divider: { file: file_of('divider'), w: 48, h: 24, draw: () => `<span class="oa-surface-newsprint" style="position:relative;display:block;width:48px;height:24px"><span style="position:absolute;left:13.5px;top:0">${mark(AMP24, { cls: 'em-b', width: 21, height: 24, attrs: 'shape-rendering="crispEdges"' })}</span></span>` },
     divider_dark: { file: file_of('divider-dark'), w: 48, h: 24, draw: () => `<span class="oa-surface-charcoal" style="position:relative;display:block;width:48px;height:24px"><span style="position:absolute;left:13.5px;top:0">${mark(AMP24, { cls: 'em-b', width: 21, height: 24, attrs: 'shape-rendering="crispEdges"' })}</span></span>` },
     chart: { file: file_of('chart'), w: 552, h: Math.round(chart_css_h * 552 / STILL_PX), draw: (oo) => scaled(S.still(S.light, 'newsprint'), oo.cw) },

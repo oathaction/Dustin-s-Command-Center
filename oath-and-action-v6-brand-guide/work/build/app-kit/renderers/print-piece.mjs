@@ -34,8 +34,10 @@ import { drop_measures, heading_words, share_faults, print_font_css, press_pdf, 
 
 export const type = 'print-piece';
 export const GEN25 = 'work/build/scripts/phase-4/phase4_ch25_build.py';
-const WORDMARK = 'work/build/assets/identity/wordmark/20261028_Wordmark-Display-Master.svg';   // cap line y 4, baseline y 104
-const LOCK24 = 'work/build/assets/identity/lockmark/20261109_Lockmark-24px-Master-Outline.svg';
+const WORDMARK = 'work/build/assets/identity/wordmark/20261229_Wordmark-Display-Master.svg';   // cap line y 4, baseline y 104
+// Apply 3b (C1, DR-492): in print the lockmark draws its smooth masters, the small one from 0.25 in (18 pt) and the display
+// one from 0.50 in (36 pt, LOCKDP below)
+const LOCKS = 'work/build/assets/identity/lockmark/20261229_Lockmark-Smooth-Small-Master.svg';
 const PX = 4 / 3;
 const K_PRINT = 16.5 / 21;          // DV15-2: pt a kit px
 const BLEED = 9;
@@ -272,12 +274,12 @@ function place_chart(d, x, top, alt, k = K_PRINT) {
 const stand = (id, x, top, w, h, what) => `<div class="pp-stand" data-part="chart" style="left:${r3(x)}pt;top:${r3(top)}pt;width:${r3(w)}pt;height:${r3(h)}pt"><span class="pp-caption">${esc(`⟦chart ${id}: ${what}⟧`)}</span></div>`;
 
 // ------------------------------------------------------------------------------------------------- P01, the explainer
-// DD15a-4.0: Rule 08.2's footer on a single sheet. The lockmark's 24 px master at 0.25 in (18 pt), its centre on the
+// DD15a-4.0: Rule 08.2's footer on a single sheet. The lockmark's smooth small master at 0.25 in (18 pt), its centre on the
 // caption's capitals, 9 pt, the tagline; at the right the web address and its label. An artifact in the reading PDF
 function sheet_foot(W, id, pre = 'front.', date = false) {
   const cap = 10 * 0.7275, y0 = 742.5 - cap / 2 - 9;
   return RULE(54, U(44), 504, 0.75, '--oa-color-border-hairline-on-newsprint')
-    + mk(LOCK24, 54, y0, 18, 18, { red: 'signature', part: 'lockmark', artifact: 'pagination', label: null })
+    + mk(LOCKS, 54, y0, 18, 18, { red: 'signature', part: 'lockmark', artifact: 'pagination', label: null })
     + T('caption', 81, U(45), 240, tx(wd(W, id, pre + 'foot.tagline')), { attrs: 'data-part="foot" data-artifact="pagination"', style: 'white-space:nowrap' })
     + T('caption', 558 - 300, U(45), 300, (date ? `${tx(wd(W, id, pre + 'foot.date'))}<span style="margin-left:12pt">` : '') + runs(wd(W, id, pre + 'foot.address')) + (date ? '</span>' : ''),
       { cls: 'pp-right', attrs: 'data-part="foot" data-artifact="pagination"', style: 'white-space:nowrap' });
@@ -487,7 +489,7 @@ async function p02_sheet(spec, W, faults) {
   // Rule 08.2's footer: the lockmark at 0.25 in, 9 pt, the tagline; the commitment right-aligned on the same baseline
   const cap = 10 * 0.7275, y0 = 742.5 - cap / 2 - 9;
   h += RULE(54, U(44), 504, 0.75, '--oa-color-border-hairline-on-newsprint')
-    + mk(LOCK24, 54, y0, 18, 18, { red: 'signature', part: 'lockmark', artifact: 'pagination' })
+    + mk(LOCKS, 54, y0, 18, 18, { red: 'signature', part: 'lockmark', artifact: 'pagination' })
     + T('caption', 81, U(45), 240, tx(wd(W, id, 'foot.tagline')), { attrs: 'data-part="foot" data-artifact="pagination"', style: 'white-space:nowrap' })
     + T('caption', 558 - 260, U(45), 260, tx(wd(W, id, 'foot.commitment')), { cls: 'pp-right', attrs: 'data-part="foot" data-artifact="pagination"', style: 'white-space:nowrap' });
   CHECKS.push({ sel: '[data-k="letter"]', last_max: 660, what: 'the letter' });
@@ -510,7 +512,7 @@ async function p02_second(spec, W0, faults) {
     + `<p class="pp-close">${tx(W.close || W0.close || k2('close'))}</p><p class="pp-sig">${tx(sig[0])}</p>${sig.slice(1).map((x) => `<p>${tx(x)}</p>`).join('')}</div>`;
   const cap = 10 * 0.7275, y0 = 742.5 - cap / 2 - 9;
   h += RULE(54, U(44), 504, 0.75, '--oa-color-border-hairline-on-newsprint')
-    + mk(LOCK24, 54, y0, 18, 18, { red: 'signature', part: 'lockmark', artifact: 'pagination' })
+    + mk(LOCKS, 54, y0, 18, 18, { red: 'signature', part: 'lockmark', artifact: 'pagination' })
     + T('caption', 558 - 260, U(45), 260, tx(k2('page')), { cls: 'pp-right', attrs: 'data-part="foot" data-artifact="pagination"', style: 'white-space:nowrap' });
   CHECKS.push({ sel: '[data-k="letter2"]', last_max: 660, what: 'the second sheet\u2019s letter' });
   return h;
@@ -523,8 +525,8 @@ const LINESETS = []; // chat 15c (AX-12): a block's lines as set, each line's wo
 // ------------------------------------------------------------------------------------------------- P06, the poster
 // DD15a-4.4 with chat 15's corrections: 24 by 36 in, trim 1728 by 2592 pt, 9 pt of bleed, 96 pt margins, twelve columns of
 // 106 pt with 24 pt gutters, a 48 pt baseline; the photograph form (the placeholder frame, Rule 16.8 at poster size)
-const AMPB = 'work/build/assets/identity/ampersand/20261028_Amp-B-Display-Master.svg';   // viewBox 0 -1.34 93.29 102.69, cap 0 to 100
-const L3P = 'work/build/assets/identity/lockups/20261110_L3-Horizontal-Print-Master.svg'; // viewBox 0 -55.09 1256.49 218.18, cap 4 to 104
+const AMPB = 'work/build/assets/identity/ampersand/20261229_Amp-B-Display-Master.svg';   // viewBox 0 -1.34 93.29 102.69, cap 0 to 100
+const L3P = 'work/build/assets/identity/lockups/20261229_L3-Horizontal-Print-Master.svg'; // viewBox 0 -55.09 1256.49 218.18, cap 4 to 104
 const PX6 = (c) => 96 + (c - 1) * 130;
 const PS6 = (k) => k * 130 - 24;
 function hinge(line, cap) {
@@ -656,7 +658,7 @@ async function p06_poster(spec, W, faults, form = spec.form === NO_PHOTO ? NO_PH
 // DD15a-4.5 with chat 15's corrections: one 11 by 17 in sheet scored at y 612; each face 792 by 612 pt, its top the fold;
 // face A (toward arrivals) set rotated 180 degrees in the sheet's top half, face B upright in the bottom half; margins 36 pt
 // at the sides, 54 at the foot, 72 from the fold; an 18 pt baseline. The guide and the reading PDF show each face upright
-const LOCK48P = 'work/build/assets/identity/lockmark/20261109_Lockmark-48px-Master-Outline.svg';
+const LOCKDP = 'work/build/assets/identity/lockmark/20261229_Lockmark-Smooth-Display-Master.svg';   // 0.50 in
 function tent_face(key) {
   return async (spec, W0, faults) => {
     const id = spec.id, W = W0[key] || {};
@@ -669,7 +671,7 @@ function tent_face(key) {
     h += T('ttext', 36, 396, 720, runs(W.venue || F('venue'), 'pp-chip-t'), { attrs: 'data-part="venue"' });
     const k = 22 / 100;
     h += mk(WORDMARK, 36, 540 - 104 * k, r3(978.31 * k), r3(108 * k), { red: 'signature', part: 'wordmark', label: plain(W.wordmark_read_aloud || F('wordmark_read_aloud')) });
-    h += mk(LOCK48P, 720, 504, 36, 36, { red: 'signature', part: 'lockmark', artifact: 'layout' });
+    h += mk(LOCKDP, 720, 504, 36, 36, { red: 'signature', part: 'lockmark', artifact: 'layout' });
     return h;
   };
 }

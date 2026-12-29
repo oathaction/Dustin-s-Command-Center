@@ -27,6 +27,11 @@
    "print": "0.65 in wide",
    "below": "Use L8",
    "files": [
+    "lockups/20261229_S1-Stacked-Master.svg",
+    "lockups/20261229_S1-Stacked-Master-24px.svg",
+    "lockups/20261229_S1-Stacked-Master-16px.svg"
+   ],
+   "record_files": [
     "lockups/20261107_S1-Stacked-Master.svg",
     "lockups/20261107_S1-Stacked-Master-24px.svg",
     "lockups/20261107_S1-Stacked-Master-16px.svg"
@@ -41,16 +46,18 @@
    "below": "Use L1",
    "condensed": "kept for the record, not in use (D2-328)",
    "files": [
-    "lockups/20261110_L3-Horizontal-Master.svg",
-    "lockups/20261110_L3-Horizontal-Print-Master.svg"
+    "lockups/20261229_L3-Horizontal-Master.svg",
+    "lockups/20261229_L3-Horizontal-Print-Master.svg"
    ],
-   "status_note": "The masthead master has set the lockmark at 48 px since November 8, 2026 (DR-131). Since November 10, 2026 it carries the rebuilt 48 px lockmark master and draws the same pixels as the November 8 file, lockups/20261108_L3-Horizontal-Master.svg, which stays in lockups/ for the record (DR-181). The October master, lockups/20261028_L3-Horizontal-Master.svg, with the lockmark at 2.4 cap heights, served print until November 11, 2026 and stays in lockups/ as the record (DR-210)",
-   "print_note": "The masthead master serves the 282 px masthead on screen. Since November 11, 2026 print and every other width take the print master, lockups/20261110_L3-Horizontal-Print-Master.svg: the October master with its lockmark at 48/22 cap heights, 2.18, the masthead's proportion, centered on the capitals as before; the wordmark, the 0.60 cap height of space, the display drawings and the colors are the October master's (DR-210)",
+   "status_note": "The masthead master has set the lockmark at 48 px since November 8, 2026 (DR-131). Since November 10, 2026 it carries the rebuilt 48 px lockmark master and draws the same pixels as the November 8 file, lockups/20261108_L3-Horizontal-Master.svg, which stays in lockups/ for the record (DR-181). Since December 29, 2026 the masthead master is lockups/20261229_L3-Horizontal-Master.svg, which carries the 24 px wordmark redrawn on whole pixels in the same 282 by 48 px box (DR-493); the November 10 files, lockups/20261110_L3-Horizontal-Master.svg and lockups/20261110_L3-Horizontal-Print-Master.svg, stay in lockups/ for the record. The October master, lockups/20261028_L3-Horizontal-Master.svg, with the lockmark at 2.4 cap heights, served print until November 11, 2026 and stays in lockups/ as the record (DR-210)",
+   "print_note": "The masthead master serves the 282 px masthead on a 1x screen. Since November 11, 2026 print and every other width take the print master: the October master with its lockmark at 48/22 cap heights, 2.18, the masthead's proportion, centered on the capitals as before (DR-210). Since December 29, 2026 the print master is lockups/20261229_L3-Horizontal-Print-Master.svg, which carries the lockmark's smooth display master in the same box and ampersand B with its inner edge straight, and it also serves the masthead on every denser screen and the email header (DR-492, DR-495)",
    "prussian_files": [
-    "prussian/20261110_L3-Horizontal-Master-Prussian-White.svg",
-    "prussian/20261110_L3-Horizontal-Print-Master-Prussian-White.svg"
+    "prussian/20261229_L3-Horizontal-Master-Prussian-White.svg",
+    "prussian/20261229_L3-Horizontal-Print-Master-Prussian-White.svg"
    ],
    "record_files": [
+    "lockups/20261110_L3-Horizontal-Master.svg",
+    "lockups/20261110_L3-Horizontal-Print-Master.svg",
     "lockups/20261108_L3-Horizontal-Master.svg",
     "lockups/20261028_L3-Horizontal-Master.svg"
    ]
@@ -60,14 +67,20 @@
    "v5": "144 px wide (tagline cap 4.5 px)",
    "screen": "304 px wide (tagline at 13 px)",
    "print": "2.30 in (tagline at 7 pt)",
-   "below": "Use L8 and set the tagline as live text"
+   "below": "Use L8 and set the tagline as live text",
+   "files": [
+    "lockups/20261229_L4-Monogram-And-Tagline-Master.svg"
+   ]
   },
   {
    "lockup": "L5 wordmark and tagline",
    "v5": "240 px wide (tagline cap 5.9 px)",
    "screen": "388 px wide (tagline at 13 px)",
    "print": "2.90 in (tagline at 7 pt)",
-   "below": "Use L1 and set the tagline as live text"
+   "below": "Use L1 and set the tagline as live text",
+   "files": [
+    "lockups/20261229_L5-Wordmark-And-Tagline-Master.svg"
+   ]
   },
   {
    "lockup": "L6 editorial signature",
@@ -75,14 +88,24 @@
    "screen": "884 px wide (tagline at 13 px)",
    "print": "6.60 in (tagline at 7 pt)",
    "below": "Close the page with the footer place: the lockmark at 24 px, then the tagline (Rule 08.2)",
-   "status_note": "Drawn without its four pillar dots since November 8, 2026 (DR-129). Since November 10, 2026 the wordmark and tagline sit centered on the strip, moved down 14.72 units of L6's 300, 9.3 px at 884 px, so the span from the wordmark's cap line to the tagline's baseline has its middle on the strip's middle; the strip, the lockmark and every size stay as they were (DR-182)"
+   "status_note": "Drawn without its four pillar dots since November 8, 2026 (DR-129). Since November 10, 2026 the wordmark and tagline sit centered on the strip, moved down 14.72 units of L6's 300, 9.3 px at 884 px, so the span from the wordmark's cap line to the tagline's baseline has its middle on the strip's middle; the strip and every size stay as they were (DR-182). Since December 29, 2026 L6 has a master file, which carries the lockmark's smooth display master at L6's own proportion (DR-492, DR-494)",
+   "files": [
+    "lockups/20261229_L6-Editorial-Signature-Master.svg"
+   ]
   },
   {
    "lockup": "L7 section masthead",
    "v5": "168 px wide",
    "screen": "250 px wide (pillar word at 13 px), from V5's layout",
    "print": "1.90 in (pillar word at 7 pt)",
-   "below": "Use L1 and name the pillar in live text"
+   "below": "Use L1 and name the pillar in live text",
+   "files": [
+    "lockups/20261229_L7-Section-Masthead-Explain-Master.svg",
+    "lockups/20261229_L7-Section-Masthead-Track-Master.svg",
+    "lockups/20261229_L7-Section-Masthead-Connect-Master.svg",
+    "lockups/20261229_L7-Section-Masthead-Act-Master.svg"
+   ],
+   "files_note": "Each file holds the wordmark's display master. On a 1x screen, place it where the wordmark stands 40 px tall or more, 575 px wide for the longest, Connect; narrower than that, build L7 from the wordmark's 24 px or 16 px master (Rule 03.2)"
   },
   {
    "lockup": "L8 monogram",
@@ -110,20 +133,26 @@
   {
    "lockup": "Lockmark",
    "v5": "16 px, one color",
-   "screen": "16 px master from 16 to 23 px; 24 px master from 24 to 47 px; 48 px master at 48 px, and at exactly 96 px in a social card's sign-off; display master at every other size from 49 px",
-   "print": "0.25 in; the sign-off at 0.50 in from the display master",
+   "screen": "16 px master from 16 to 23 px on every screen; on a 1x screen, 24 px master from 24 to 47 px, 48 px master at 48 px and smooth display master from 49 px; on every denser screen, smooth small master from 24 to 47 px and smooth display master from 48 px",
+   "print": "0.25 in from the smooth small master; 0.50 in from the smooth display master",
    "below": "Nothing smaller; the lever stays one size up at 16, 24 and 48 px",
    "files": [
     "lockmark/20261028_Lockmark-16px-Master.svg",
     "lockmark/20261109_Lockmark-24px-Master-Outline.svg",
     "lockmark/20261109_Lockmark-48px-Master-Outline.svg",
-    "lockmark/20261107_Lockmark-Display-Master.svg"
+    "lockmark/20261229_Lockmark-Smooth-Small-Master.svg",
+    "lockmark/20261229_Lockmark-Smooth-Display-Master.svg"
    ],
-   "places": "Masthead (inside L3), and the sign-off of a cover or poster: the 48 px master at 48 px. The sign-off of a social card: the 48 px master at exactly twice its size, 96 px (DR-211). Page header and footer: the 24 px master at 24 px. A chart's footer: the 16 px master at 16 px. In print, the sign-off at 0.50 in takes the display master, since the 48 px master is drawn for a screen's pixel grid (Rule 08.2)",
-   "status_note": "The 48 px master joined on November 8, 2026 (DR-131). Since November 10, 2026 the 24 and 48 px files in use draw each node and the lever as one outline, the same pixels as the earlier files at 24 and 48 px, so their nodes stay whole between those sizes (DR-145, DR-181). The earlier files, one rect per pixel row, stay in lockmark/ for the record (record_files). The 48 px master serves 48 px, the size its pixel grid was drawn for, and since November 11, 2026 exactly twice that, 96 px, in a social card's sign-off, where each of its pixels is a block of 2 by 2 (DR-211). Between whole multiples of its grid its edges fall between pixels (work/handoffs/phase-2/20261109_Stage-B-Identity-Notes.md, section 2)",
+   "places": "Masthead (inside L3), and the sign-off of a cover or poster, 48 px: the 48 px master on a 1x screen and the smooth display master on every denser screen. The sign-off of a social card, 96 px: the smooth display master. Page header and footer, 24 px: the 24 px master on a 1x screen and the smooth small master on every denser screen. A chart's footer: the 16 px master at 16 px on every screen. In print, the smooth small master from 0.25 in and the smooth display master from 0.50 in. A picture made at twice its size counts as a denser screen (Rule 08.2)",
+   "status_note": "The 48 px master joined on November 8, 2026 (DR-131). Since November 10, 2026 the 24 and 48 px files in use draw each node and the lever as one outline, the same pixels as the earlier files at 24 and 48 px, so their nodes stay whole between those sizes (DR-145, DR-181). The earlier files, one rect per pixel row, stay in lockmark/ for the record (record_files). Since December 29, 2026 the lockmark is one drawing at two weights: the 24 and 48 px masters serve a 1x screen, and two smooth masters, with true circles on the same centers, serve every denser screen and print; the smooth display master also serves every size from 49 px on a 1x screen and a social card's 96 px sign-off, which drew the 48 px master at twice its size from November 11 (DR-211). The fifth edition's display drawing retired from use that day and stays in lockmark/ for the record (DR-492)",
    "record_files": [
     "lockmark/20261028_Lockmark-24px-Master.svg",
-    "lockmark/20261108_Lockmark-48px-Master.svg"
+    "lockmark/20261108_Lockmark-48px-Master.svg",
+    "lockmark/20261107_Lockmark-Display-Master.svg"
+   ],
+   "prussian_files": [
+    "prussian/20261229_Lockmark-Smooth-Small-Master-Prussian-White.svg",
+    "prussian/20261229_Lockmark-Smooth-Display-Master-Prussian-White.svg"
    ]
   },
   {
@@ -145,5 +174,5 @@
   }
  ],
  "condensed": "Figures marked condensed belong to the condensed wordmark, kept in the files for the record and not in use: Edition 06 keeps today's width (DR-115, D2-328).",
- "updated": "November 11, 2026, promotion C: L3's print master for print and every width but the 282 px masthead (DR-210), and the 48 px lockmark master at exactly 96 px in a social card's sign-off (DR-211). November 10, 2026, promotion: the end mark's pixel masters on a 1x screen (DR-180), the rebuilt 24 and 48 px lockmark files and L3's masthead master that carries the rebuilt 48 px file (DR-181), and L6 centered (DR-182). November 8, 2026, Q1 to Q4 pass: the lockmark's 48 px master and ranges, the end mark's exception, L3's masthead master and L6 without its dots. November 7, 2026, apply pass: S1 added, L2 retired, the badge from 48 px, condensed figures kept for the record"
+ "updated": "December 29, 2026, Apply 3b: the masters approved by name on the identity board. The lockmark's two smooth masters and its ranges by screen, with L3's print master (DR-492); S1's two small masters and L3's masthead master, cut from the wordmark's redrawn 16 and 24 px masters (DR-493); master files for L4 to L7 (DR-494); S1's display master with ampersand B's inner edge straight (DR-495). November 11, 2026, promotion C: L3's print master for print and every width but the 282 px masthead (DR-210), and the 48 px lockmark master at exactly 96 px in a social card's sign-off (DR-211). November 10, 2026, promotion: the end mark's pixel masters on a 1x screen (DR-180), the rebuilt 24 and 48 px lockmark files and L3's masthead master that carries the rebuilt 48 px file (DR-181), and L6 centered (DR-182). November 8, 2026, Q1 to Q4 pass: the lockmark's 48 px master and ranges, the end mark's exception, L3's masthead master and L6 without its dots. November 7, 2026, apply pass: S1 added, L2 retired, the badge from 48 px, condensed figures kept for the record"
 }

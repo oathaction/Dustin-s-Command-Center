@@ -20,10 +20,12 @@ import { GEN22, GEN23, KF_CSS, OV, STILL_CSS, STILL_PX, TG, VA, build_views, cha
 import { substack_card } from './share-image.mjs';
 
 export const type = 'substack';
-const AMP = 'work/build/assets/identity/ampersand/20261028_Amp-B-Display-Master.svg';     // viewBox 93.29 by 102.69
-const WM24 = 'work/build/assets/identity/wordmark/20261028_Wordmark-24px-Master.svg';       // 221 by 24, capitals 22 (y 1 to 23)
-const L3P = 'work/build/assets/identity/lockups/20261110_L3-Horizontal-Print-Master.svg';  // 1,256.49 by 218.18
-// DD-3 (2.2, 2.7): the wordmark file and the welcome image draw L1, the wordmark's 24 px master, filling their height
+const AMP = 'work/build/assets/identity/ampersand/20261229_Amp-B-Display-Master.svg';     // viewBox 93.29 by 102.69
+const WM24 = 'work/build/assets/identity/wordmark/20261229_Wordmark-24px-Master.svg';       // 221 by 24, capitals 22 (y 1 to 23)
+const WMD = 'work/build/assets/identity/wordmark/20261229_Wordmark-Display-Master.svg';     // viewBox 978.31 by 108, capitals 100 (y 4 to 104)
+const L3P = 'work/build/assets/identity/lockups/20261229_L3-Horizontal-Print-Master.svg';  // 1,256.49 by 218.18
+// DD-3 (2.2, 2.7): the wordmark file and the welcome image draw L1. The welcome image draws the wordmark's 24 px master.
+// Apply 3b (FE2-01, B30): the wordmark file, which Substack draws from a picture 12 times its size, draws the display master
 const r2 = (x) => +(+x).toFixed(2);
 
 // ------------------------------------------------------------------------------------------------------------- parts
@@ -37,13 +39,16 @@ function tile(px, { round = false, radius = 0 } = {}) {
   return `<div class="sb-tile" style="width:${px}px;height:${px}px${round ? ';border-radius:50%' : radius ? `;border-radius:${radius}px` : ''}">`
     + mark(AMP, { cls: 'sb-tile-b', width: bw, height: bh, red: 'signature', style: `transform:translateY(-${B_RISE(px)}px)` }) + `</div>`;
 }
-// the wordmark file as Substack shows it h px tall: DD-3 2.2, 3,180 by 288 px, the 24 px master drawn 12 times (2,652 by
-// 288 at x 264), 264 px of Charcoal (1.0x) at each side
-const WMF = { w: 3180, h: 288, x: 264, mw: 2652 };
+// the wordmark file as Substack shows it h px tall: DD-3 2.2, 3,180 by 288 px. Apply 3b (FE2-01): the display master with
+// its capitals where the 24 px master's stood, 264 px tall on y 12 to 276 (so Substack still draws them 22 px tall in a
+// 24 px header), which makes the mark 2,582.74 by 285.12 px; it is centered, 298.63 px of Charcoal at each side (1.13x)
+const WMF_CAP = 264, WMF_K = WMF_CAP / 100;
+const WMF = { w: 3180, h: 288, capy: 12, cap: WMF_CAP, mw: 978.31 * WMF_K, mh: 108 * WMF_K };
+WMF.x = (WMF.w - WMF.mw) / 2; WMF.y = WMF.capy - 4 * WMF_K;
 function wordmark_image(h) {
   const k = h / WMF.h;
   return `<div class="sb-wmi" style="width:${r2(WMF.w * k)}px;height:${r2(h)}px">`
-    + mark(WM24, { cls: 'sb-on-ch', width: r2(WMF.mw * k), height: r2(h), red: 'signature', style: `position:absolute;left:${r2(WMF.x * k)}px;top:0` }) + `</div>`;
+    + mark(WMD, { cls: 'sb-on-ch', width: r2(WMF.mw * k), height: r2(WMF.mh * k), red: 'signature', style: `position:absolute;left:${r2(WMF.x * k)}px;top:${r2(WMF.y * k)}px` }) + `</div>`;
 }
 // the email banner as drawn at w px wide (the 1,100 by 220 file scaled)
 function banner_image(w) {
@@ -173,12 +178,12 @@ function logo(spec) {
 function wordmark(spec) {
   const W = page_words(GEN22).A23;
   const { ls, sw } = chip(WMF.w);
-  const capy = 1 * WMF.h / 24, caph = 22 * WMF.h / 24;   // the 24 px master's capitals run from y 1 to 23
+  const capy = WMF.capy, caph = WMF.cap;   // the capitals run from y 12 to 276, as the 24 px master's did at 12 times
   const v = { key: String(WMF.w), w: WMF.w, h: WMF.h, theme: 'light', html: `<div class="sb" style="width:${WMF.w}px;height:${WMF.h}px">${wordmark_image(WMF.h)}</div>`,
     alt: pick(VA(W, String(WMF.w)), `A23 ${WMF.w} alt`, `${String(W.alt).replace(/\.?$/, '.')} The file, 3,180 by 288 px.`),
-    layers: [{ kind: 'solid', x: WMF.x, y: capy, w: WMF.mw, h: caph, sw, ls, label: pick(OV(W, 'A23', 'capitals'), 'A23 overlay', 'Capitals, 264 px'), lx: WMF.x + 16, ly: capy + 8 },
-      { x: 0, y: 0, w: WMF.x, h: WMF.h, sw, ls, label: pick(OV(W, 'A23', 'sides'), 'A23 overlay', 'Clear space, 1.0x'), lx: 8, ly: WMF.h - Math.round(ls * 1.6) - 8 },
-      { x: WMF.x + WMF.mw, y: 0, w: WMF.x, h: WMF.h, sw, ls }],
+    layers: [{ kind: 'solid', x: r2(WMF.x), y: capy, w: r2(WMF.mw), h: caph, sw, ls, label: pick(OV(W, 'A23', 'capitals'), 'A23 overlay', 'Capitals, 264 px'), lx: r2(WMF.x) + 16, ly: capy + 8 },
+      { x: 0, y: 0, w: r2(WMF.x), h: WMF.h, sw, ls, label: pick(OV(W, 'A23', 'sides'), 'A23 overlay', 'Clear space, 1.0x'), lx: 8, ly: WMF.h - Math.round(ls * 1.6) - 8 },
+      { x: r2(WMF.x + WMF.mw), y: 0, w: r2(WMF.x), h: WMF.h, sw, ls }],
     export: { name: 'Substack-Wordmark-3180x288', platform: 'substack.wordmark', carried_by: 'The publication’s name, Oath & Action, which Substack prints as text beside it (AL-43)' } };
   const hv = (w) => {
     const narrow = w < 600, h = narrow ? 56 + 44 + 68 : 76 + 48 + 48;

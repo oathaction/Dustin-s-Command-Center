@@ -1357,11 +1357,14 @@ def master(path, w, h, style, red='signature', alt=''):
 
 
 AMP16 = 'work/build/assets/identity/ampersand/20261028_Amp-B-16px-Master.svg'
-AMP_DISPLAY = 'work/build/assets/identity/ampersand/20261028_Amp-B-Display-Master.svg'
+AMP_DISPLAY = 'work/build/assets/identity/ampersand/20261229_Amp-B-Display-Master.svg'
 LOCK16 = 'work/build/assets/identity/lockmark/20261028_Lockmark-16px-Master.svg'
-LOCK48 = 'work/build/assets/identity/lockmark/20261109_Lockmark-48px-Master-Outline.svg'
-LOCK24 = 'work/build/assets/identity/lockmark/20261109_Lockmark-24px-Master-Outline.svg'   # the footer's (Rule 08.2)
-WM_DISPLAY = 'work/build/assets/identity/wordmark/20261028_Wordmark-Display-Master.svg'
+# Apply 3b (C1, DR-492): a card's sign-off draws the lockmark's smooth display master, as the kit's cards do; the failure
+# card of Rule 20.10 keeps that drawing and shows its one fault, the size
+LOCKD = 'work/build/assets/identity/lockmark/20261229_Lockmark-Smooth-Display-Master.svg'
+# a plate shows one drawing, chosen as for a 1x screen: the footer's 24 px master (Rule 08.2)
+LOCK24 = 'work/build/assets/identity/lockmark/20261109_Lockmark-24px-Master-Outline.svg'
+WM_DISPLAY = 'work/build/assets/identity/wordmark/20261229_Wordmark-Display-Master.svg'
 INK_NEWS = ('color:var(--oa-color-text-primary-on-newsprint);--amp:var(--oa-color-identity-signature-on-newsprint);'
             '--lever:var(--oa-color-identity-signature-on-newsprint);--link:var(--oa-color-palette-stone);'
             '--line:var(--oa-color-palette-stone)')
@@ -1745,7 +1748,7 @@ FAIL_DARK = ('.ph{width:390px;max-width:100%;padding:0 20px 32px}'
 def s20_5_failure():
     r = R['20.5']
     p = PAGES['A06']['pillars'][0]
-    wm = master('work/build/assets/identity/wordmark/20261028_Wordmark-24px-Master.svg', 221, 24, INK_CHAR)
+    wm = master('work/build/assets/identity/wordmark/20261229_Wordmark-24px-Master.svg', 221, 24, INK_CHAR)
     pil = (f'<svg class="pil" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false" '
            f'data-icon="CL-019" data-icon-family="pillar"><use href="#oa-sym-{p["icon"]}"/></svg>')
     html = (css(FAIL_DARK) + f'<div class="w"><div class="ph dk"><div class="top">{wm}<span class="mn">{uicon("menu")}'
@@ -1776,7 +1779,7 @@ FAIL_HERO = ('.scr{max-width:720px;border:1px solid var(--oa-color-border-hairli
 
 def s20_6_failure():
     r = R['20.6']
-    wm = master('work/build/assets/identity/wordmark/20261028_Wordmark-24px-Master.svg', 221, 24, INK_NEWS)
+    wm = master('work/build/assets/identity/wordmark/20261229_Wordmark-24px-Master.svg', 221, 24, INK_NEWS)
     html = (css(FAIL_HERO) + f'<div class="w"><div class="scr"><div class="mh">{wm}</div><div class="hero dk">'
             f'<p class="sl">{r["fail_slogan"]}</p><span class="btn">{r["fail_button"]}</span></div></div>'
             f'<p class="cap mt8">{r["fail_note"]}</p></div>')
@@ -2042,7 +2045,7 @@ def s20_10_failure():
     html = (css(CARD) + f'<div class="w"><div class="card"><p class="kk">{a["kicker"][0]}<span> · {a["kicker"][1]}</span></p>'
             f'<p class="hl">{"<br>".join(a["headline"])}</p><div class="ft dk">'
             f'<span class="wm">{master(WM_DISPLAY, 398.57, 44, INK_CHAR)}</span>'
-            f'<span class="lm">{master(LOCK48, 48, 48, INK_CHAR)}</span></div></div></div>')
+            f'<span class="lm">{master(LOCKD, 48, 48, INK_CHAR)}</span></div></div></div>')
     # D4-210: the card is a 1200 by 630 artboard drawn in cqi at the frame's scale, so its words sit off the screen
     # scale, as the kit's own frames do (contract C4); the correct plate is a kit frame and needs no exemption
     return spec('s-20-10-failure', html, '20.10', r['failure_alt'], exempt=['scale', 'size'], readable=False,

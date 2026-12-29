@@ -32,6 +32,16 @@ centered. promotion_identity.py calls update_minimums() alone. The 48 px master 
 November 8 files under their own names (LOCK_RECT[48], L3["masthead_rect"]), so a rerun keeps the record and never
 touches the files in use.
 
+Apply 3b, stage 2, December 29, 2026 (DR-492 to DR-495): the minimum sizes table names the masters approved by name on
+the identity board. S1's row lists its three files dated 20261229; L3's row its masthead and print masters of that
+date, with the November files as the record; the lockmark's row its two smooth masters and the ranges by screen (C1);
+L4 to L7 list their master files (C3). Engineer M called update_minimums() alone, as the promotion did:
+    python3 -I -c "import sys; sys.path.insert(0, 'work/build/scripts/phase-2'); import stage_a_identity_s1 as S; S.update_minimums()"
+Do not run this script whole to write a master in use. run() writes the November S1 files under their own names, from
+Board 6's files, and reads the wordmark masters through stage_a_identity_lib.WM, which since December 29 names the
+redrawn masters, so its contour check no longer describes the November files. The S1 masters in use were cut from the
+redrawn wordmarks by work/build/scripts/apply/apply3_identity_c2.py.
+
 Run: python3 -I work/build/scripts/phase-2/stage_a_identity_s1.py      (prints the contour check)
 """
 import json
@@ -42,7 +52,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import board6_stacked_geom as G  # noqa: E402  (path reader and glyph split, read only)
-from stage_a_identity_lib import LOCK, LOCK_RECT, LOCK_DISPLAY_FROM, L3, WM, AMP_END, SIGN_OFF  # noqa: E402  (file names and ranges)
+from stage_a_identity_lib import LOCK, LOCK_RECT, LOCK_V5, LOCK_DISPLAY_FROM, L3, WM, AMP_END, SIGN_OFF  # noqa: E402  (file names and ranges)
+import stage_a_identity_lib as LIB  # noqa: E402  (S1, L4 to L7: the files in use since December 29, 2026)
 from stage_a_identity_lib import FIGURES_STAGE_C  # noqa: E402  (the print L3's figures, stage C round 0)
 
 ROOT = HERE.parents[3]
@@ -149,8 +160,11 @@ S1_ROW = {
     "screen": "79 px wide, capitals 14 px: 16 px master for capitals 14 to 17 px (79 by 33 px), 24 px master for capitals 18 to 36 px (115 by 50 px), display master from 37 px",
     "print": "0.65 in wide",
     "below": "Use L8",
-    "files": ["lockups/20261107_S1-Stacked-Master.svg", "lockups/20261107_S1-Stacked-Master-24px.svg",
-              "lockups/20261107_S1-Stacked-Master-16px.svg"],
+    # the files in use since December 29, 2026: the two small masters cut from the redrawn wordmarks (C2, DR-493) and
+    # the display master with ampersand B's inner edge straight (C4, DR-495)
+    "files": [LIB.S1["display"], LIB.S1[24], LIB.S1[16]],
+    "record_files": ["lockups/20261107_S1-Stacked-Master.svg", "lockups/20261107_S1-Stacked-Master-24px.svg",
+                     "lockups/20261107_S1-Stacked-Master-16px.svg"],
     "source": "work/boards/phase-2/board-6/stacked/20261107_Board-6-Stacked-Measurements.json, variant S1",
 }
 CONDENSED_NOTE = ("Figures marked condensed belong to the condensed wordmark, kept in the files for the record and not in use: "
@@ -175,26 +189,33 @@ def update_minimums():
                       "below": "End an article with ampersand B alone (Rule 04.6). Never an avatar or favicon",
                       "status_note": "From 48 px only, for back covers and events, since November 7, 2026 (DR-118)"})
         if r["lockup"] == "Lockmark":
-            r["screen"] = (f"16 px master from 16 to 23 px; 24 px master from 24 to 47 px; 48 px master {M48_RANGE}, and at "
-                           f"exactly {SIGN_OFF['social']} px in a social card's sign-off; display master at every other size from "
-                           f"{LOCK_DISPLAY_FROM} px")
-            r["files"] = [LOCK[16], LOCK[24], LOCK[48], LOCK["display"]]
-            r["record_files"] = [LOCK_RECT[24], LOCK_RECT[48]]
+            # C1 (DR-492): one drawing at two weights, each with a pixel master for a 1x screen and a smooth master
+            # for every denser screen and for print. The screen and print cells print in the guide's minimum sizes
+            # table (s-03-minimums), in the terms of the editor's rows J1 and J4.
+            r["screen"] = (f"16 px master from 16 to 23 px on every screen; on a 1x screen, 24 px master from 24 to 47 px, 48 px "
+                           f"master {M48_RANGE} and smooth display master from {LOCK_DISPLAY_FROM} px; on every denser screen, "
+                           "smooth small master from 24 to 47 px and smooth display master from 48 px")
+            r["files"] = [LOCK[16], LOCK[24], LOCK[48], LOCK["small"], LOCK["display"]]
+            r["prussian_files"] = ["prussian/" + Path(LOCK[k]).stem + "-Prussian-White.svg" for k in ("small", "display")]
+            r["record_files"] = [LOCK_RECT[24], LOCK_RECT[48], LOCK_V5]
             r["below"] = "Nothing smaller; the lever stays one size up at 16, 24 and 48 px"
-            r["print"] = "0.25 in; the sign-off at 0.50 in from the display master"
-            r["places"] = (f"Masthead (inside L3), and the sign-off of a cover or poster: the 48 px master at 48 px. The sign-off of a "
-                           f"social card: the 48 px master at exactly twice its size, {SIGN_OFF['social']} px (DR-211). Page header "
-                           "and footer: the 24 px master at 24 px. A chart's footer: the 16 px master at 16 px. In print, the "
-                           "sign-off at 0.50 in takes the display master, since the 48 px master is drawn for a screen's pixel grid "
-                           "(Rule 08.2)")
+            r["print"] = "0.25 in from the smooth small master; 0.50 in from the smooth display master"
+            r["places"] = (f"Masthead (inside L3), and the sign-off of a cover or poster, 48 px: the 48 px master on a 1x screen "
+                           "and the smooth display master on every denser screen. The sign-off of a social card, "
+                           f"{SIGN_OFF['social']} px: the smooth display master. Page header and footer, 24 px: the 24 px master "
+                           "on a 1x screen and the smooth small master on every denser screen. A chart's footer: the 16 px "
+                           "master at 16 px on every screen. In print, the smooth small master from 0.25 in and the smooth "
+                           "display master from 0.50 in. A picture made at twice its size counts as a denser screen (Rule 08.2)")
             r["status_note"] = ("The 48 px master joined on November 8, 2026 (DR-131). Since November 10, 2026 the 24 and 48 px "
                                 "files in use draw each node and the lever as one outline, the same pixels as the earlier files at "
                                 "24 and 48 px, so their nodes stay whole between those sizes (DR-145, DR-181). The earlier files, one "
-                                "rect per pixel row, stay in lockmark/ for the record (record_files). The 48 px master serves "
-                                "48 px, the size its pixel grid was drawn for, and since November 11, 2026 exactly twice that, "
-                                f"{SIGN_OFF['social']} px, in a social card's sign-off, where each of its pixels is a block of 2 by 2 "
-                                "(DR-211). Between whole multiples of its grid its edges fall between pixels "
-                                "(work/handoffs/phase-2/20261109_Stage-B-Identity-Notes.md, section 2)")
+                                "rect per pixel row, stay in lockmark/ for the record (record_files). Since December 29, 2026 the "
+                                "lockmark is one drawing at two weights: the 24 and 48 px masters serve a 1x screen, and two smooth "
+                                "masters, with true circles on the same centers, serve every denser screen and print; the smooth "
+                                "display master also serves every size from 49 px on a 1x screen and a social card's "
+                                f"{SIGN_OFF['social']} px sign-off, which drew the 48 px master at twice its size from November 11 "
+                                "(DR-211). The fifth edition's display drawing retired from use that day and stays in lockmark/ "
+                                "for the record (DR-492)")
         if r["lockup"] == "Ampersand B, freestanding":
             r["below"] = ("Nothing smaller, except the end mark, which stands at the text's cap height (Rule 04.6). "
                           "Favicon: the 16 px master at 16 px")
@@ -212,17 +233,22 @@ def update_minimums():
             r["files"] = [L3["masthead"], L3["print"]]
             r["prussian_files"] = ["prussian/" + Path(L3["masthead"]).stem + "-Prussian-White.svg",
                                    "prussian/" + Path(L3["print"]).stem + "-Prussian-White.svg"]
-            r["record_files"] = [L3["masthead_rect"], L3["today"]]
+            r["record_files"] = [L3["masthead_20261110"], L3["print_20261110"], L3["masthead_rect"], L3["today"]]
             pm = json.loads(FIGURES_STAGE_C.read_text())["proposals"]["print_l3"]["proposal_at_1.55_in"]   # stage C, round 0
             r["print"] = (f"1.55 in wide (condensed 1.30 in), from the print master, with capitals {pm['capitals_mm']} mm tall "
                           f"and the lockmark {pm['lockmark_in']} in at that width (Rule 03.2)")
-            r["print_note"] = ("The masthead master serves the 282 px masthead on screen. Since November 11, 2026 print and every "
-                               f"other width take the print master, {L3['print']}: the October master with its lockmark at 48/22 "
-                               "cap heights, 2.18, the masthead's proportion, centered on the capitals as before; the wordmark, "
-                               "the 0.60 cap height of space, the display drawings and the colors are the October master's (DR-210)")
+            r["print_note"] = ("The masthead master serves the 282 px masthead on a 1x screen. Since November 11, 2026 print and "
+                               "every other width take the print master: the October master with its lockmark at 48/22 "
+                               "cap heights, 2.18, the masthead's proportion, centered on the capitals as before (DR-210). Since "
+                               f"December 29, 2026 the print master is {L3['print']}, which carries the lockmark's smooth display "
+                               "master in the same box and ampersand B with its inner edge straight, and it also serves the "
+                               "masthead on every denser screen and the email header (DR-492, DR-495)")
             r["status_note"] = ("The masthead master has set the lockmark at 48 px since November 8, 2026 (DR-131). Since "
                                 "November 10, 2026 it carries the rebuilt 48 px lockmark master and draws the same pixels as the "
-                                f"November 8 file, {L3['masthead_rect']}, which stays in lockups/ for the record (DR-181). The October "
+                                f"November 8 file, {L3['masthead_rect']}, which stays in lockups/ for the record (DR-181). Since "
+                                f"December 29, 2026 the masthead master is {L3['masthead']}, which carries the 24 px wordmark "
+                                f"redrawn on whole pixels in the same 282 by 48 px box (DR-493); the November 10 files, "
+                                f"{L3['masthead_20261110']} and {L3['print_20261110']}, stay in lockups/ for the record. The October "
                                 f"master, {L3['today']}, with the lockmark at 2.4 cap heights, served print until November 11, 2026 and "
                                 "stays in lockups/ as the record (DR-210)")
         if r["lockup"] == "L6 editorial signature":
@@ -230,13 +256,30 @@ def update_minimums():
             r["status_note"] = ("Drawn without its four pillar dots since November 8, 2026 (DR-129). Since November 10, 2026 "
                                 "the wordmark and tagline sit centered on the strip, moved down 14.72 units of L6's 300, 9.3 px at "
                                 "884 px, so the span from the wordmark's cap line to the tagline's baseline has its middle on the "
-                                "strip's middle; the strip, the lockmark and every size stay as they were (DR-182)")
+                                "strip's middle; the strip and every size stay as they were (DR-182). Since December 29, "
+                                "2026 L6 has a master file, which carries the lockmark's smooth display master at L6's own "
+                                "proportion (DR-492, DR-494)")
+            r["files"] = [LIB.L6]
+        # C3 (DR-494): master files for L4, L5 and each pillar's L7
+        if r["lockup"] == "L4 monogram and tagline":
+            r["files"] = [LIB.L4]
+        if r["lockup"] == "L5 wordmark and tagline":
+            r["files"] = [LIB.L5]
+        if r["lockup"] == "L7 section masthead":
+            r["files"] = [LIB.L7[w] for w in ("EXPLAIN", "TRACK", "CONNECT", "ACT")]
+            r["files_note"] = ("Each file holds the wordmark's display master. On a 1x screen, place it where the wordmark "
+                               "stands 40 px tall or more, 575 px wide for the longest, Connect; narrower than that, build "
+                               "L7 from the wordmark's 24 px or 16 px master (Rule 03.2)")
         if r["lockup"] == "L8 monogram":
             r["screen"] = r["screen"].replace("Never a favicon", "Never an avatar or a favicon")
             r["status_note"] = ("For squares where the name must show, such as a tile in a partner's directory. Social avatars "
                                 "and the app icon show ampersand B alone on the Charcoal tile (DR-116)")
     d["condensed"] = CONDENSED_NOTE
-    d["updated"] = ("November 11, 2026, promotion C: L3's print master for print and every width but the 282 px masthead "
+    d["updated"] = ("December 29, 2026, Apply 3b: the masters approved by name on the identity board. The lockmark's two "
+                    "smooth masters and its ranges by screen, with L3's print master (DR-492); S1's two small masters and "
+                    "L3's masthead master, cut from the wordmark's redrawn 16 and 24 px masters (DR-493); master files for "
+                    "L4 to L7 (DR-494); S1's display master with ampersand B's inner edge straight (DR-495). "
+                    "November 11, 2026, promotion C: L3's print master for print and every width but the 282 px masthead "
                     "(DR-210), and the 48 px lockmark master at exactly 96 px in a social card's sign-off (DR-211). "
                     "November 10, 2026, promotion: the end mark's pixel masters on a 1x screen (DR-180), the rebuilt 24 and "
                     "48 px lockmark files and L3's masthead master that carries the rebuilt 48 px file (DR-181), and L6 "
