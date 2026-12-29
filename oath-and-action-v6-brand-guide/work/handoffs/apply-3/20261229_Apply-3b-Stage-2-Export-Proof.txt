@@ -1,0 +1,440 @@
+moved  phase-4/20261121_Phase-4-Exports-Manifest.json  [192114, 192114]
+moved  phase-4/20261121_Studio-Sample-Article-1024-Dark.png  [A02] 648 px in 6 box(es); ALL INSIDE A MARK
+          6 box(es), extent [40, 67, 221, 22] -> px (as built) [40, 65.5, 221, 24]
+moved  phase-4/20261121_Studio-Sample-Article-1024-Light.png  [A02] 651 px in 6 box(es); ALL INSIDE A MARK
+          6 box(es), extent [40, 67, 221, 22] -> px (as built) [40, 65.5, 221, 24]
+moved  phase-4/20261121_Studio-Sample-Article-1440-Dark.png  [A02] 634 px in 5 box(es); ALL INSIDE A MARK
+          5 box(es), extent [85, 67, 200, 22] -> px (as built) [64, 65.5, 221, 24]
+moved  phase-4/20261121_Studio-Sample-Article-1440-Light.png  [A02] 634 px in 5 box(es); ALL INSIDE A MARK
+          5 box(es), extent [85, 67, 200, 22] -> px (as built) [64, 65.5, 221, 24]
+moved  phase-4/20261121_Studio-Sample-Article-360-Dark.png  [A02] 647 px in 6 box(es); ALL INSIDE A MARK
+          6 box(es), extent [16, 97, 221, 22] -> px (as built) [16, 96, 221, 24]
+moved  phase-4/20261121_Studio-Sample-Article-360-Light.png  [A02] 651 px in 6 box(es); ALL INSIDE A MARK
+          6 box(es), extent [16, 97, 221, 22] -> px (as built) [16, 96, 221, 24]
+moved  phase-4/20261121_Studio-Sample-Article-390-Dark.png  [A02] 647 px in 6 box(es); ALL INSIDE A MARK
+          6 box(es), extent [20, 97, 221, 22] -> px (as built) [20, 96, 221, 24]
+moved  phase-4/20261121_Studio-Sample-Article-390-Light.png  [A02] 651 px in 6 box(es); ALL INSIDE A MARK
+          6 box(es), extent [20, 97, 221, 22] -> px (as built) [20, 96, 221, 24]
+moved  phase-4/20261121_Studio-Sample-Instagram-Portrait-1080x1350.png  [A01] 492 px in 14 box(es); ALL INSIDE A MARK
+          5 box(es), extent [68, 299, 64, 16] -> sp-b (as built) [64, 258.3, 74.7, 82.2]
+          9 box(es), extent [922, 1192, 92, 92] -> sp-sign (as built) [920, 1190, 96, 96]
+moved  phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1024-Light.png  [A08] 651 px in 6 box(es); ALL INSIDE A MARK
+          6 box(es), extent [40, 29, 221, 22] -> ws-l3 (as built) [40, 16, 282, 48]
+moved  phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1440-Dark.png  [A08] 634 px in 5 box(es); ALL INSIDE A MARK
+          5 box(es), extent [85, 29, 200, 22] -> ws-l3 (as built) [64, 16, 282, 48]
+moved  phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1440-Light.png  [A08] 634 px in 5 box(es); ALL INSIDE A MARK
+          5 box(es), extent [85, 29, 200, 22] -> ws-l3 (as built) [64, 16, 282, 48]
+moved  phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-360-Light.png  [A08] 399 px in 5 box(es); ALL INSIDE A MARK
+          5 box(es), extent [30, 21, 138, 14] -> oa-masthead-wm oa-masthead-wm--16 (as built) [16, 20, 152, 16]
+moved  phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-390-Dark.png  [A08] 647 px in 6 box(es); ALL INSIDE A MARK
+          6 box(es), extent [20, 17, 221, 22] -> oa-masthead-wm oa-masthead-wm--24 (as built) [20, 16, 221, 24]
+moved  phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-390-Light.png  [A08] 651 px in 6 box(es); ALL INSIDE A MARK
+          6 box(es), extent [20, 17, 221, 22] -> oa-masthead-wm oa-masthead-wm--24 (as built) [20, 16, 221, 24]
+moved  phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule.html  [631212, 642144]
+moved  phase-4/20261121_Web-Apple-Touch-Icon-180.png  [A10] 13 px in 4 box(es); ALL INSIDE A MARK
+          4 box(es), extent [70, 96, 58, 8] -> B on the tile (as built) [42.6, 34.2, 94.8, 104.4]
+moved  phase-4/20261121_Web-Article-Page-Special-Districts-1024-Light.png  [A07] 651 px in 6 box(es); ALL INSIDE A MARK
+          6 box(es), extent [40, 29, 221, 22] -> ws-l3 (as built) [40, 16, 282, 48]
+moved  phase-4/20261121_Web-Article-Page-Special-Districts-1440-Dark.png  [A07] 634 px in 5 box(es); ALL INSIDE A MARK
+          5 box(es), extent [85, 29, 200, 22] -> ws-l3 (as built) [64, 16, 282, 48]
+moved  phase-4/20261121_Web-Article-Page-Special-Districts-1440-Light.png  [A07] 634 px in 5 box(es); ALL INSIDE A MARK
+          5 box(es), extent [85, 29, 200, 22] -> ws-l3 (as built) [64, 16, 282, 48]
+moved  phase-4/20261121_Web-Article-Page-Special-Districts-360-Light.png  [A07] 399 px in 5 box(es); ALL INSIDE A MARK
+          5 box(es), extent [30, 21, 138, 14] -> oa-masthead-wm oa-masthead-wm--16 (as built) [16, 20, 152, 16]
+moved  phase-4/20261121_Web-Article-Page-Special-Districts-390-Dark.png  [A07] 647 px in 6 box(es); ALL INSIDE A MARK
+          6 box(es), extent [20, 17, 221, 22] -> oa-masthead-wm oa-masthead-wm--24 (as built) [20, 16, 221, 24]
+moved  phase-4/20261121_Web-Article-Page-Special-Districts-390-Light.png  [A07] 651 px in 6 box(es); ALL INSIDE A MARK
+          6 box(es), extent [20, 17, 221, 22] -> oa-masthead-wm oa-masthead-wm--24 (as built) [20, 16, 221, 24]
+moved  phase-4/20261121_Web-Article-Page-Special-Districts.html  [601784, 613028]
+moved  phase-4/20261121_Web-Home-Page-1024-Light.png  [A06] 2011 px in 10 box(es); ALL INSIDE A MARK
+          6 box(es), extent [40, 29, 221, 22] -> ws-l3 (as built) [40, 16, 282, 48]
+          1 box(es), extent [539, 295, 42, 32] -> (nested svg) (as built) [536, 287.4, 48, 48]
+          1 box(es), extent [68, 296, 40, 31] -> (nested svg) (as built) [64, 287.4, 48, 48]
+          1 box(es), extent [548, 923, 24, 32] -> (nested svg) (as built) [536, 914.6, 48, 48]
+          1 box(es), extent [67, 927, 42, 24] -> (nested svg) (as built) [64, 914.6, 48, 48]
+moved  phase-4/20261121_Web-Home-Page-1440-Dark.png  [A06] 1995 px in 9 box(es); ALL INSIDE A MARK
+          5 box(es), extent [85, 29, 200, 22] -> ws-l3 (as built) [64, 16, 282, 48]
+          1 box(es), extent [413, 202, 42, 32] -> (nested svg) (as built) [410, 194, 48, 48]
+          1 box(es), extent [1090, 202, 24, 32] -> (nested svg) (as built) [1078, 194, 48, 48]
+          1 box(es), extent [92, 203, 40, 31] -> (nested svg) (as built) [88, 194, 48, 48]
+          1 box(es), extent [747, 206, 42, 24] -> (nested svg) (as built) [744, 194, 48, 48]
+moved  phase-4/20261121_Web-Home-Page-1440-Light.png  [A06] 1995 px in 9 box(es); ALL INSIDE A MARK
+          5 box(es), extent [85, 29, 200, 22] -> ws-l3 (as built) [64, 16, 282, 48]
+          1 box(es), extent [413, 202, 42, 32] -> (nested svg) (as built) [410, 194, 48, 48]
+          1 box(es), extent [1090, 202, 24, 32] -> (nested svg) (as built) [1078, 194, 48, 48]
+          1 box(es), extent [92, 203, 40, 31] -> (nested svg) (as built) [88, 194, 48, 48]
+          1 box(es), extent [747, 206, 42, 24] -> (nested svg) (as built) [744, 194, 48, 48]
+moved  phase-4/20261121_Web-Home-Page-360-Light.png  [A06] 1759 px in 9 box(es); ALL INSIDE A MARK
+          5 box(es), extent [30, 21, 138, 14] -> oa-masthead-wm oa-masthead-wm--16 (as built) [16, 20, 152, 16]
+          1 box(es), extent [40, 356, 40, 31] -> (nested svg) (as built) [36, 346.5, 48, 48]
+          1 box(es), extent [39, 736, 42, 32] -> (nested svg) (as built) [36, 727.9, 48, 48]
+          1 box(es), extent [39, 1398, 42, 24] -> (nested svg) (as built) [36, 1386.1, 48, 48]
+          1 box(es), extent [48, 1816, 24, 32] -> (nested svg) (as built) [36, 1808.4, 48, 48]
+moved  phase-4/20261121_Web-Home-Page-390-Dark.png  [A06] 2007 px in 10 box(es); ALL INSIDE A MARK
+          6 box(es), extent [20, 17, 221, 22] -> oa-masthead-wm oa-masthead-wm--24 (as built) [20, 16, 221, 24]
+          1 box(es), extent [44, 356, 40, 31] -> (nested svg) (as built) [40, 346.5, 48, 48]
+          1 box(es), extent [43, 708, 42, 32] -> (nested svg) (as built) [40, 699.8, 48, 48]
+          1 box(es), extent [43, 1349, 42, 24] -> (nested svg) (as built) [40, 1337.1, 48, 48]
+          1 box(es), extent [52, 1767, 24, 32] -> (nested svg) (as built) [40, 1759.3, 48, 48]
+moved  phase-4/20261121_Web-Home-Page-390-Light.png  [A06] 2011 px in 10 box(es); ALL INSIDE A MARK
+          6 box(es), extent [20, 17, 221, 22] -> oa-masthead-wm oa-masthead-wm--24 (as built) [20, 16, 221, 24]
+          1 box(es), extent [44, 356, 40, 31] -> (nested svg) (as built) [40, 346.5, 48, 48]
+          1 box(es), extent [43, 708, 42, 32] -> (nested svg) (as built) [40, 699.8, 48, 48]
+          1 box(es), extent [43, 1349, 42, 24] -> (nested svg) (as built) [40, 1337.1, 48, 48]
+          1 box(es), extent [52, 1767, 24, 32] -> (nested svg) (as built) [40, 1759.3, 48, 48]
+moved  phase-4/20261121_Web-Home-Page.html  [637077, 654365]
+moved  phase-4/20261121_Web-Manifest-Icon-192.png  [A10] 27 px in 4 box(es); ALL INSIDE A MARK
+          4 box(es), extent [53, 101, 83, 10] -> B on the tile (as built) [45.4, 36.5, 101.2, 111.4]
+moved  phase-4/20261121_Web-Manifest-Icon-512-Maskable.png  [A10] 36 px in 6 box(es); ALL INSIDE A MARK
+          6 box(es), extent [300, 270, 64, 51] -> B on the tile (as built) [121.1, 97.3, 269.8, 297.0]
+moved  phase-4/20261121_Web-Share-Preview-Special-Districts-1200x630.png  [A09] 444 px in 11 box(es); ALL INSIDE A MARK
+          9 box(es), extent [1034, 464, 92, 92] -> sh-sign (as built) [1032, 462, 96, 96]
+          2 box(es), extent [233, 514, 19, 3] -> sh-wm (as built) [72, 488, 398.6, 44]
+moved  phase-4/20261122_Atlas-Home-Page-1440-Dark.png  [A11] 634 px in 5 box(es); ALL INSIDE A MARK
+          5 box(es), extent [85, 29, 200, 22] -> ws-l3 (as built) [64, 16, 282, 48]
+moved  phase-4/20261122_Atlas-Home-Page-1440-Light.png  [A11] 634 px in 5 box(es); ALL INSIDE A MARK
+          5 box(es), extent [85, 29, 200, 22] -> ws-l3 (as built) [64, 16, 282, 48]
+moved  phase-4/20261122_Atlas-Home-Page-390-Dark.png  [A11] 647 px in 6 box(es); ALL INSIDE A MARK
+          6 box(es), extent [20, 17, 221, 22] -> oa-masthead-wm oa-masthead-wm--24 (as built) [20, 16, 221, 24]
+moved  phase-4/20261122_Atlas-Home-Page-390-Light.png  [A11] 651 px in 6 box(es); ALL INSIDE A MARK
+          6 box(es), extent [20, 17, 221, 22] -> oa-masthead-wm oa-masthead-wm--24 (as built) [20, 16, 221, 24]
+moved  phase-4/20261122_Atlas-Home-Page.html  [760390, 770760]
+moved  phase-4/20261122_Atlas-How-To-Read-Page-1440-Light.png  [A16] 634 px in 5 box(es); ALL INSIDE A MARK
+          5 box(es), extent [85, 29, 200, 22] -> ws-l3 (as built) [64, 16, 282, 48]
+moved  phase-4/20261122_Atlas-How-To-Read-Page-390-Light.png  [A16] 651 px in 6 box(es); ALL INSIDE A MARK
+          6 box(es), extent [20, 17, 221, 22] -> oa-masthead-wm oa-masthead-wm--24 (as built) [20, 16, 221, 24]
+moved  phase-4/20261122_Atlas-How-To-Read-Page.html  [651536, 661906]
+moved  phase-4/20261122_Atlas-Loop-Index-Page-1440-Light.png  [A15] 634 px in 5 box(es); ALL INSIDE A MARK
+          5 box(es), extent [85, 29, 200, 22] -> ws-l3 (as built) [64, 16, 282, 48]
+moved  phase-4/20261122_Atlas-Loop-Index-Page-390-Light.png  [A15] 651 px in 6 box(es); ALL INSIDE A MARK
+          6 box(es), extent [20, 17, 221, 22] -> oa-masthead-wm oa-masthead-wm--24 (as built) [20, 16, 221, 24]
+moved  phase-4/20261122_Atlas-Loop-Index-Page.html  [677221, 687591]
+moved  phase-4/20261122_Atlas-Loop-R18-Page-1440-Dark.png  [A14] 634 px in 5 box(es); ALL INSIDE A MARK
+          5 box(es), extent [85, 29, 200, 22] -> ws-l3 (as built) [64, 16, 282, 48]
+moved  phase-4/20261122_Atlas-Loop-R18-Page-1440-Light.png  [A14] 634 px in 5 box(es); ALL INSIDE A MARK
+          5 box(es), extent [85, 29, 200, 22] -> ws-l3 (as built) [64, 16, 282, 48]
+moved  phase-4/20261122_Atlas-Loop-R18-Page-390-Dark.png  [A14] 647 px in 6 box(es); ALL INSIDE A MARK
+          6 box(es), extent [20, 17, 221, 22] -> oa-masthead-wm oa-masthead-wm--24 (as built) [20, 16, 221, 24]
+moved  phase-4/20261122_Atlas-Loop-R18-Page-390-Light.png  [A14] 651 px in 6 box(es); ALL INSIDE A MARK
+          6 box(es), extent [20, 17, 221, 22] -> oa-masthead-wm oa-masthead-wm--24 (as built) [20, 16, 221, 24]
+moved  phase-4/20261122_Atlas-Loop-R18-Page.html  [688420, 698790]
+moved  phase-4/20261122_Atlas-Reform-R-23-Page-1440-Dark.png  [A12] 634 px in 5 box(es); ALL INSIDE A MARK
+          5 box(es), extent [85, 29, 200, 22] -> ws-l3 (as built) [64, 16, 282, 48]
+moved  phase-4/20261122_Atlas-Reform-R-23-Page-1440-Light.png  [A12] 634 px in 5 box(es); ALL INSIDE A MARK
+          5 box(es), extent [85, 29, 200, 22] -> ws-l3 (as built) [64, 16, 282, 48]
+moved  phase-4/20261122_Atlas-Reform-R-23-Page-390-Dark.png  [A12] 647 px in 6 box(es); ALL INSIDE A MARK
+          6 box(es), extent [20, 17, 221, 22] -> oa-masthead-wm oa-masthead-wm--24 (as built) [20, 16, 221, 24]
+moved  phase-4/20261122_Atlas-Reform-R-23-Page-390-Light.png  [A12] 651 px in 6 box(es); ALL INSIDE A MARK
+          6 box(es), extent [20, 17, 221, 22] -> oa-masthead-wm oa-masthead-wm--24 (as built) [20, 16, 221, 24]
+moved  phase-4/20261122_Atlas-Reform-R-23-Page.html  [656901, 667271]
+moved  phase-4/20261122_Atlas-Register-D04-Page-1440-Dark.png  [A13] 634 px in 5 box(es); ALL INSIDE A MARK
+          5 box(es), extent [85, 29, 200, 22] -> ws-l3 (as built) [64, 16, 282, 48]
+moved  phase-4/20261122_Atlas-Register-D04-Page-1440-Light.png  [A13] 634 px in 5 box(es); ALL INSIDE A MARK
+          5 box(es), extent [85, 29, 200, 22] -> ws-l3 (as built) [64, 16, 282, 48]
+moved  phase-4/20261122_Atlas-Register-D04-Page-390-Dark.png  [A13] 647 px in 6 box(es); ALL INSIDE A MARK
+          6 box(es), extent [20, 17, 221, 22] -> oa-masthead-wm oa-masthead-wm--24 (as built) [20, 16, 221, 24]
+moved  phase-4/20261122_Atlas-Register-D04-Page-390-Light.png  [A13] 651 px in 6 box(es); ALL INSIDE A MARK
+          6 box(es), extent [20, 17, 221, 22] -> oa-masthead-wm oa-masthead-wm--24 (as built) [20, 16, 221, 24]
+moved  phase-4/20261122_Atlas-Register-D04-Page.html  [732134, 742504]
+moved  phase-4/20261124_Video-Frame-S04-Storyboard-0-08-1920x1080.png  [A21] 6 px in 3 box(es); ALL INSIDE A MARK
+          3 box(es), extent [1835, 39, 24, 3] -> L8 on a landscape frame, 96 px wide, 24 px in from the right edge, from y 18 (a38-video-frames.json, sign; Rule 23.11) [1800, 18, 96, 34.6]
+moved  phase-4/20261124_Video-Frame-S04-Storyboard-0-08-Safe-Areas-1920x1080.png  [None] 6 px in 3 box(es); ALL INSIDE A MARK
+          3 box(es), extent [1835, 39, 24, 3] -> L8 on a landscape frame, 96 px wide, 24 px in from the right edge, from y 18 (a38-video-frames.json, sign; Rule 23.11) [1800, 18, 96, 34.6]
+moved  phase-4/20261124_Video-Frame-S04-Storyboard-0-30-1920x1080.png  [A21] 6 px in 3 box(es); ALL INSIDE A MARK
+          3 box(es), extent [1835, 39, 24, 3] -> L8 on a landscape frame, 96 px wide, 24 px in from the right edge, from y 18 (a38-video-frames.json, sign; Rule 23.11) [1800, 18, 96, 34.6]
+moved  phase-4/20261124_Video-Frame-S04-Storyboard-0-30-Safe-Areas-1920x1080.png  [None] 6 px in 3 box(es); ALL INSIDE A MARK
+          3 box(es), extent [1835, 39, 24, 3] -> L8 on a landscape frame, 96 px wide, 24 px in from the right edge, from y 18 (a38-video-frames.json, sign; Rule 23.11) [1800, 18, 96, 34.6]
+moved  phase-4/20261128_Avatar-Ampersand-B-Charcoal-Tile-1080x1080.png  [A22] 73 px in 7 box(es); ALL INSIDE A MARK
+          7 box(es), extent [627, 571, 136, 81] -> sb-tile-b (as built) [255.5, 205.2, 569.0, 626.4]
+moved  phase-4/20261128_Carousel-Take-It-Down-Act-Slide-1-1080x1350.png  [A35] 443 px in 10 box(es); ALL INSIDE A MARK
+          1 box(es), extent [265, 1077, 11, 3] -> so-wm (as built) [64, 1047, 456, 50.3]
+          9 box(es), extent [922, 1192, 92, 92] -> so-sign (as built) [920, 1190, 96, 96]
+moved  phase-4/20261128_Carousel-Take-It-Down-Act-Slide-2-1080x1350.png  [A35] 443 px in 10 box(es); ALL INSIDE A MARK
+          1 box(es), extent [265, 1077, 11, 3] -> so-wm (as built) [64, 1047, 456, 50.3]
+          9 box(es), extent [922, 1192, 92, 92] -> so-sign (as built) [920, 1190, 96, 96]
+moved  phase-4/20261128_Carousel-Take-It-Down-Act-Slide-3-1080x1350.png  [A35] 443 px in 10 box(es); ALL INSIDE A MARK
+          1 box(es), extent [265, 1077, 11, 3] -> so-wm (as built) [64, 1047, 456, 50.3]
+          9 box(es), extent [922, 1192, 92, 92] -> so-sign (as built) [920, 1190, 96, 96]
+moved  phase-4/20261128_Carousel-Take-It-Down-Act-Slide-4-1080x1350.png  [A35] 443 px in 10 box(es); ALL INSIDE A MARK
+          1 box(es), extent [265, 1077, 11, 3] -> so-wm (as built) [64, 1047, 456, 50.3]
+          9 box(es), extent [922, 1192, 92, 92] -> so-sign (as built) [920, 1190, 96, 96]
+moved  phase-4/20261128_Carousel-Take-It-Down-Act-Slide-5-1080x1350.png  [A35] 443 px in 10 box(es); ALL INSIDE A MARK
+          1 box(es), extent [265, 1077, 11, 3] -> so-wm (as built) [64, 1047, 456, 50.3]
+          9 box(es), extent [922, 1192, 92, 92] -> so-sign (as built) [920, 1190, 96, 96]
+moved  phase-4/20261128_Carousel-Take-It-Down-Act-Slide-6-1080x1350.png  [A35] 460 px in 16 box(es); ALL INSIDE A MARK
+          6 box(es), extent [518, 509, 43, 15] -> (nested svg) (as built) [514.6, 486, 50.9, 56]
+          1 box(es), extent [265, 1077, 11, 3] -> so-wm (as built) [64, 1047, 456, 50.3]
+          9 box(es), extent [922, 1192, 92, 92] -> so-sign (as built) [920, 1190, 96, 96]
+moved  phase-4/20261128_Email-Footer-Lockmark-48x48.png  [A29] 301 px in 7 box(es); ALL INSIDE A MARK
+          7 box(es), extent [2, 2, 44, 44] -> em-mk-np (as built) [0, 0, 48, 48]
+moved  phase-4/20261128_Email-Footer-Lockmark-Charcoal-48x48.png  [A29] 290 px in 7 box(es); ALL INSIDE A MARK
+          7 box(es), extent [2, 2, 44, 44] -> em-mk (as built) [0, 0, 48, 48]
+moved  phase-4/20261128_Email-Masthead-L3-564x96.png  [A29] 11975 px in 11 box(es); ALL INSIDE A MARK
+          2 box(es), extent [458, 2, 64, 90] -> (nested svg) (as built) [458.9, 2, 92, 92]
+          1 box(es), extent [532, 2, 30, 92] -> the masthead picture's whole box, 282 by 48 px at twice size [0, 0, 564, 96]
+          8 box(es), extent [0, 24, 442, 48] -> em-mk (as built) [0, 0, 552.8, 96]
+moved  phase-4/20261128_Email-Working-Issue-375-Dark.png  [A29] 3697 px in 4 box(es); ALL INSIDE A MARK
+          1 box(es), extent [245, 110, 13, 45] -> (nested svg) (as built) [245.4, 110, 46, 46]
+          1 box(es), extent [264, 110, 33, 46] -> the masthead picture's box, 282 by 48 px [16, 109, 282, 48]
+          1 box(es), extent [16, 121, 221, 24] -> em-mk (as built) [16, 109, 276.4, 48]
+          1 box(es), extent [17, 3140, 22, 22] -> em-mk (as built) [16, 3138.7, 24, 24]
+moved  phase-4/20261128_Email-Working-Issue-375-Light.png  [A29] 3708 px in 4 box(es); ALL INSIDE A MARK
+          1 box(es), extent [245, 110, 13, 45] -> (nested svg) (as built) [245.4, 110, 46, 46]
+          1 box(es), extent [264, 110, 33, 46] -> the masthead picture's box, 282 by 48 px [16, 109, 282, 48]
+          1 box(es), extent [16, 121, 221, 24] -> em-mk (as built) [16, 109, 276.4, 48]
+          1 box(es), extent [17, 3137, 22, 22] -> em-mk-np (as built) [16, 3135.7, 24, 24]
+moved  phase-4/20261128_Email-Working-Issue-600-Dark.png  [A29] 3697 px in 4 box(es); ALL INSIDE A MARK
+          1 box(es), extent [253, 89, 13, 45] -> (nested svg) (as built) [253.4, 89, 46, 46]
+          1 box(es), extent [272, 89, 33, 46] -> the masthead picture's box, 282 by 48 px [24, 88, 282, 48]
+          1 box(es), extent [24, 100, 221, 24] -> em-mk (as built) [24, 88, 276.4, 48]
+          1 box(es), extent [25, 2759, 22, 22] -> em-mk (as built) [24, 2757.8, 24, 24]
+moved  phase-4/20261128_Email-Working-Issue-600-Light.png  [A29] 3708 px in 4 box(es); ALL INSIDE A MARK
+          1 box(es), extent [253, 89, 13, 45] -> (nested svg) (as built) [253.4, 89, 46, 46]
+          1 box(es), extent [272, 89, 33, 46] -> the masthead picture's box, 282 by 48 px [24, 88, 282, 48]
+          1 box(es), extent [24, 100, 221, 24] -> em-mk (as built) [24, 88, 276.4, 48]
+          1 box(es), extent [25, 2756, 22, 22] -> em-mk-np (as built) [24, 2754.8, 24, 24]
+moved  phase-4/20261128_Instagram-Post-Imprisonment-Rates-S95-1080x1350.png  [A34] 460 px in 9 box(es); ALL INSIDE A MARK
+          9 box(es), extent [922, 1192, 92, 92] -> the chart card's sign-off, 96 px, 64 px in from the right and the foot (chart-kit/forms/social-data-card.js) [920, 1190, 96, 96]
+moved  phase-4/20261128_Instagram-Post-Imprisonment-Rates-S95-Square-1080x1080.png  [A34] 460 px in 9 box(es); ALL INSIDE A MARK
+          9 box(es), extent [922, 922, 92, 92] -> the chart card's sign-off, 96 px, 64 px in from the right and the foot (chart-kit/forms/social-data-card.js) [920, 920, 96, 96]
+moved  phase-4/20261128_Instagram-Story-Imprisonment-Rates-1080x1920.png  [A36] 468 px in 10 box(es); ALL INSIDE A MARK
+          9 box(es), extent [921, 1154, 92, 92] -> so-sign so-sign--np (as built) [919, 1152, 96, 96]
+          1 box(es), extent [266, 1205, 11, 3] -> so-wm so-wm--np (as built) [65, 1175, 456, 50.3]
+moved  phase-4/20261128_Substack-Email-Banner-1100x220.png  [A25] 3463 px in 2 box(es); ALL INSIDE A MARK
+          1 box(es), extent [603, 55, 111, 111] -> (nested svg) (as built) [603.8, 55.4, 109.8, 109.8]
+          1 box(es), extent [287, 115, 1, 4] -> sb-on-ch (as built) [56, 53, 660, 114.6]
+moved  phase-4/20261128_Substack-Share-Image-1200x630.png  [A27] 445 px in 11 box(es); ALL INSIDE A MARK
+          9 box(es), extent [797, 464, 92, 92] -> ss-sign (as built) [795, 462, 96, 96]
+          2 box(es), extent [470, 514, 24, 3] -> ss-wm (as built) [309, 488, 398.6, 44]
+moved  phase-4/20261128_Substack-Welcome-Image-1360x630.png  [A28] 18026 px in 4 box(es); 1 OUTSIDE
+          1 box(es), extent [326, 277, 707, 76] -> OUTSIDE [326, 277, 707, 76]
+          3 box(es), extent [420, 291, 532, 50] -> sb-on-ch (as built) [335.6, 277.0, 688.7, 76.0]
+moved  phase-4/20261128_Substack-Wordmark-3180x288.png  [A23] 208209 px in 14 box(es); ALL INSIDE A MARK
+          3 box(es), extent [264, 0, 2650, 288] -> the 24 px master's old box, drawn 12 times (the start's substack.mjs: x 264, width 2,652, the file's height) [264, 0, 2652, 288]
+          11 box(es), extent [322, 8, 2278, 271] -> sb-on-ch (as built) [298.6, 1.4, 2582.7, 285.1]
+moved  phase-4/20261128_Threads-Post-Minimum-Wage-1080x1350.png  [A33] 443 px in 10 box(es); ALL INSIDE A MARK
+          1 box(es), extent [265, 1077, 11, 3] -> sp-wm (as built) [64, 1047, 456, 50.3]
+          9 box(es), extent [922, 1192, 92, 92] -> sp-sign (as built) [920, 1190, 96, 96]
+moved  phase-4/20261128_X-Post-Laws-By-Congress-1080x1350.png  [A33] 443 px in 10 box(es); ALL INSIDE A MARK
+          1 box(es), extent [265, 1077, 11, 3] -> sp-wm (as built) [64, 1047, 456, 50.3]
+          9 box(es), extent [922, 1192, 92, 92] -> sp-sign (as built) [920, 1190, 96, 96]
+moved  phase-4/20261128_X-Post-Take-It-Down-Act-1-Of-4-1080x1080.png  [A35] 446 px in 10 box(es); ALL INSIDE A MARK
+          1 box(es), extent [265, 852, 11, 3] -> so-wm (as built) [64, 822, 456, 50.3]
+          9 box(es), extent [922, 922, 92, 92] -> so-sign (as built) [920, 920, 96, 96]
+moved  phase-4/20261128_X-Post-Take-It-Down-Act-2-Of-4-1080x1080.png  [A35] 446 px in 10 box(es); ALL INSIDE A MARK
+          1 box(es), extent [265, 852, 11, 3] -> so-wm (as built) [64, 822, 456, 50.3]
+          9 box(es), extent [922, 922, 92, 92] -> so-sign (as built) [920, 920, 96, 96]
+moved  phase-4/20261128_X-Post-Take-It-Down-Act-3-Of-4-1080x1080.png  [A35] 446 px in 10 box(es); ALL INSIDE A MARK
+          1 box(es), extent [265, 852, 11, 3] -> so-wm (as built) [64, 822, 456, 50.3]
+          9 box(es), extent [922, 922, 92, 92] -> so-sign (as built) [920, 920, 96, 96]
+moved  phase-4/20261128_X-Post-Take-It-Down-Act-4-Of-4-1080x1080.png  [A35] 446 px in 10 box(es); ALL INSIDE A MARK
+          1 box(es), extent [265, 852, 11, 3] -> so-wm (as built) [64, 822, 456, 50.3]
+          9 box(es), extent [922, 922, 92, 92] -> so-sign (as built) [920, 920, 96, 96]
+moved  phase-4/20261201_Avatar-Ampersand-B-Charcoal-Tile-400x400.png  [A22] 33 px in 6 box(es); ALL INSIDE A MARK
+          6 box(es), extent [118, 212, 167, 21] -> sb-tile-b (as built) [94.6, 76, 210.8, 232]
+moved  phase-4/20261201_Avatar-Ampersand-B-Charcoal-Tile-800x800.png  [A22] 104 px in 10 box(es); ALL INSIDE A MARK
+          10 box(es), extent [296, 422, 272, 62] -> sb-tile-b (as built) [189.2, 152, 421.5, 464]
+moved  phase-4/20261201_LinkedIn-Company-Page-1440x485.png  [A41] 15 px in 2 box(es); ALL INSIDE A MARK
+          2 box(es), extent [256, 222, 14, 8] -> so-av-b (as built) [213.4, 181.8, 63.2, 69.6]
+moved  phase-4/20261201_LinkedIn-Document-Household-Income-By-Fifth-2025.pdf  pdf against control: pages [6, 6], text same True, moved pages [1, 2, 3, 4, 5, 6]
+          page 1 [[921, 1191, 15, 15], [959, 1191, 15, 15], [997, 1191, 15, 15], [921, 1229, 15, 15], [959, 1229, 15, 15], [997, 1229, 15, 15], [995, 1265, 19, 19], [921, 1267, 15, 15], [959, 1267, 15, 15]]
+          page 2 [[921, 1191, 15, 15], [959, 1191, 15, 15], [997, 1191, 15, 15], [921, 1229, 15, 15], [959, 1229, 15, 15], [997, 1229, 15, 15], [995, 1265, 19, 19], [921, 1267, 15, 15], [959, 1267, 15, 15]]
+          page 3 [[921, 1191, 15, 15], [959, 1191, 15, 15], [997, 1191, 15, 15], [921, 1229, 15, 15], [959, 1229, 15, 15], [997, 1229, 15, 15], [995, 1265, 19, 19], [921, 1267, 15, 15], [959, 1267, 15, 15]]
+          page 4 [[921, 1191, 15, 15], [959, 1191, 15, 15], [997, 1191, 15, 15], [921, 1229, 15, 15], [959, 1229, 15, 15], [997, 1229, 15, 15], [995, 1265, 19, 19], [921, 1267, 15, 15], [959, 1267, 15, 15]]
+          page 5 [[921, 1191, 15, 15], [959, 1191, 15, 15], [997, 1191, 15, 15], [921, 1229, 15, 15], [959, 1229, 15, 15], [997, 1229, 15, 15], [995, 1265, 19, 19], [921, 1267, 15, 15], [959, 1267, 15, 15]]
+          page 6 [[921, 1191, 15, 15], [959, 1191, 15, 15], [997, 1191, 15, 15], [921, 1229, 15, 15], [959, 1229, 15, 15], [997, 1229, 15, 15], [995, 1265, 19, 19], [921, 1267, 15, 15], [959, 1267, 15, 15]]
+moved  phase-4/20261201_LinkedIn-Post-House-Campaign-Money-1080x1350.png  [A33] 443 px in 10 box(es); ALL INSIDE A MARK
+          1 box(es), extent [265, 1077, 11, 3] -> sp-wm (as built) [64, 1047, 456, 50.3]
+          9 box(es), extent [922, 1192, 92, 92] -> sp-sign (as built) [920, 1190, 96, 96]
+moved  phase-4/20261201_TikTok-Photo-1-Of-5-Homeownership-Under-35-1080x1920.webp  [A40] 472 px in 12 box(es); ALL INSIDE A MARK
+          9 box(es), extent [686, 1166, 92, 92] -> so-sign so-sign--np (as built) [684, 1164, 96, 96]
+          3 box(es), extent [294, 1217, 37, 3] -> so-wm so-wm--np (as built) [120, 1187, 456, 50.3]
+moved  phase-4/20261201_TikTok-Photo-2-Of-5-Homeownership-Under-35-1080x1920.webp  [A40] 460 px in 9 box(es); ALL INSIDE A MARK
+          9 box(es), extent [686, 1166, 92, 92] -> so-sign so-sign--np (as built) [684, 1164, 96, 96]
+moved  phase-4/20261201_TikTok-Photo-3-Of-5-Homeownership-Under-35-1080x1920.webp  [A40] 472 px in 12 box(es); ALL INSIDE A MARK
+          9 box(es), extent [686, 1166, 92, 92] -> so-sign so-sign--np (as built) [684, 1164, 96, 96]
+          3 box(es), extent [294, 1217, 37, 3] -> so-wm so-wm--np (as built) [120, 1187, 456, 50.3]
+moved  phase-4/20261201_TikTok-Photo-4-Of-5-Homeownership-Under-35-1080x1920.webp  [A40] 472 px in 12 box(es); ALL INSIDE A MARK
+          9 box(es), extent [686, 1166, 92, 92] -> so-sign so-sign--np (as built) [684, 1164, 96, 96]
+          3 box(es), extent [294, 1217, 37, 3] -> so-wm so-wm--np (as built) [120, 1187, 456, 50.3]
+moved  phase-4/20261201_TikTok-Photo-5-Of-5-Homeownership-Under-35-1080x1920.webp  [A40] 472 px in 12 box(es); ALL INSIDE A MARK
+          9 box(es), extent [686, 1166, 92, 92] -> so-sign so-sign--np (as built) [684, 1164, 96, 96]
+          3 box(es), extent [294, 1217, 37, 3] -> so-wm so-wm--np (as built) [120, 1187, 456, 50.3]
+moved  phase-4/20261201_Video-End-Frame-1080x1920.png  [A38] 10 px in 3 box(es); ALL INSIDE A MARK
+          3 box(es), extent [315, 1049, 40, 4] -> the wordmark on the upright end frame's band (a38-video-frames.json, wordmark: x 120, foot 1,072, 56 px tall) [120, 1016, 507.3, 56]
+moved  phase-4/20261201_Video-End-Frame-1920x1080.png  [A38] 4 px in 2 box(es); ALL INSIDE A MARK
+          2 box(es), extent [1840, 39, 15, 2] -> L8 on a landscape frame, 96 px wide, 24 px in from the right edge, from y 18 (a38-video-frames.json, sign; Rule 23.11) [1800, 18, 96, 34.6]
+moved  phase-4/20261201_Video-End-Frame-Safe-Areas-1080x1920.png  [None] 10 px in 3 box(es); ALL INSIDE A MARK
+          3 box(es), extent [315, 1049, 40, 4] -> the wordmark on the upright end frame's band (a38-video-frames.json, wordmark: x 120, foot 1,072, 56 px tall) [120, 1016, 507.3, 56]
+moved  phase-4/20261201_Video-End-Frame-Safe-Areas-1920x1080.png  [None] 4 px in 2 box(es); ALL INSIDE A MARK
+          2 box(es), extent [1840, 39, 15, 2] -> L8 on a landscape frame, 96 px wide, 24 px in from the right edge, from y 18 (a38-video-frames.json, sign; Rule 23.11) [1800, 18, 96, 34.6]
+moved  phase-4/20261201_Video-Frame-S04-Title-Safe-Width-1920x1080.png  [A38] 6 px in 3 box(es); ALL INSIDE A MARK
+          3 box(es), extent [1835, 39, 24, 3] -> L8 on a landscape frame, 96 px wide, 24 px in from the right edge, from y 18 (a38-video-frames.json, sign; Rule 23.11) [1800, 18, 96, 34.6]
+moved  phase-4/20261201_Video-Frame-S04-Title-Safe-Width-Safe-Areas-1920x1080.png  [None] 6 px in 3 box(es); ALL INSIDE A MARK
+          3 box(es), extent [1835, 39, 24, 3] -> L8 on a landscape frame, 96 px wide, 24 px in from the right edge, from y 18 (a38-video-frames.json, sign; Rule 23.11) [1800, 18, 96, 34.6]
+moved  phase-4/20261201_Video-Host-Frame-Name-Plate-1920x1080.png  [A38] 4 px in 2 box(es); ALL INSIDE A MARK
+          2 box(es), extent [1840, 39, 15, 2] -> L8 on a landscape frame, 96 px wide, 24 px in from the right edge, from y 18 (a38-video-frames.json, sign; Rule 23.11) [1800, 18, 96, 34.6]
+moved  phase-4/20261201_Video-Host-Frame-Name-Plate-Safe-Areas-1920x1080.png  [None] 4 px in 2 box(es); ALL INSIDE A MARK
+          2 box(es), extent [1840, 39, 15, 2] -> L8 on a landscape frame, 96 px wide, 24 px in from the right edge, from y 18 (a38-video-frames.json, sign; Rule 23.11) [1800, 18, 96, 34.6]
+moved  phase-4/20261201_Video-Title-Frame-1920x1080.png  [A38] 4 px in 2 box(es); ALL INSIDE A MARK
+          2 box(es), extent [1840, 39, 15, 2] -> L8 on a landscape frame, 96 px wide, 24 px in from the right edge, from y 18 (a38-video-frames.json, sign; Rule 23.11) [1800, 18, 96, 34.6]
+moved  phase-4/20261201_Video-Title-Frame-Safe-Areas-1920x1080.png  [None] 4 px in 2 box(es); ALL INSIDE A MARK
+          2 box(es), extent [1840, 39, 15, 2] -> L8 on a landscape frame, 96 px wide, 24 px in from the right edge, from y 18 (a38-video-frames.json, sign; Rule 23.11) [1800, 18, 96, 34.6]
+moved  phase-4/20261201_YouTube-Channel-Page-1440x763.png  [A39] 15 px in 4 box(es); ALL INSIDE A MARK
+          4 box(es), extent [352, 347, 67, 8] -> so-av-b (as built) [342.8, 292.9, 84.3, 92.8]
+moved  phase-4/20261201_YouTube-Thumbnail-Which-Age-Groups-3840x2160.png  [A39] 54 px in 5 box(es); ALL INSIDE A MARK
+          5 box(es), extent [782, 1925, 135, 28] -> so-wm (as built) [192, 1824, 1565, 172.8]
+moved  phase-4/20261202_Share-Image-Business-Applications-S24-1200x630.png  [A37] 444 px in 11 box(es); ALL INSIDE A MARK
+          9 box(es), extent [1034, 464, 92, 92] -> sh-sign (as built) [1032, 462, 96, 96]
+          2 box(es), extent [233, 514, 19, 3] -> sh-wm (as built) [72, 488, 398.6, 44]
+moved  phase-4/20261202_Substack-Post-First-Screen-1440x900.png  [A26] 2273 px in 1 box(es); ALL INSIDE A MARK
+          1 box(es), extent [47, 26, 221, 24] -> the wordmark picture in Substack's bar, 265 by 24 px at x 25, y 26 (substack.mjs, header()) [25, 26, 265, 24]
+moved  phase-4/20261202_Substack-Welcome-Page-1440x900.png  [A28] 5160 px in 1 box(es); 1 OUTSIDE
+          1 box(es), extent [543, 234, 354, 39] -> OUTSIDE [543, 234, 354, 39]
+moved  phase-4/20261205_Explainer-Open-Primaries-Back-Proof-1632x2112.png  [A45] 298 px in 7 box(es); ALL INSIDE A MARK
+          7 box(es), extent [146, 1948, 44, 44] -> pp-mk (as built) [144, 1946.3, 48, 48]
+moved  phase-4/20261205_Explainer-Open-Primaries-Front-Proof-1632x2112.png  [A45] 307 px in 10 box(es); ALL INSIDE A MARK
+          3 box(es), extent [311, 158, 33, 4] -> pp-mk (as built) [144, 130.2, 430.4, 47.5]
+          7 box(es), extent [146, 1948, 44, 44] -> pp-mk (as built) [144, 1946.3, 48, 48]
+moved  phase-4/20261205_Explainer-Open-Primaries-Press-PDFX4.pdf  pdf against start: pages [2, 2], text same True, moved pages [1, 2]
+          page 1 [[85, 985, 23, 24]]
+          page 2 [[85, 985, 23, 24]]
+moved  phase-4/20261205_Explainer-Open-Primaries-Reading-Letter.pdf  pdf against control: pages [2, 2], text same True, moved pages [1, 2]
+          page 1 [[72, 973, 23, 23]]
+          page 2 [[72, 973, 23, 23]]
+moved  phase-4/20261205_Letterhead-Letter-Proof-1632x2112.png  [A46] 308 px in 9 box(es); ALL INSIDE A MARK
+          2 box(es), extent [282, 161, 24, 3] -> pp-mk (as built) [144, 137.8, 358.7, 39.6]
+          7 box(es), extent [146, 1948, 44, 44] -> pp-mk (as built) [144, 1946.3, 48, 48]
+moved  phase-4/20261205_Letterhead-Press-PDFX4.pdf  pdf against start: pages [1, 1], text same True, moved pages [1]
+          page 1 [[85, 985, 23, 24]]
+moved  phase-4/20261205_Letterhead-Reading-Letter.pdf  pdf against control: pages [1, 1], text same True, moved pages [1]
+          page 1 [[72, 973, 23, 23]]
+moved  phase-4/20261205_Poster-Hearing-Workshop-Poster-Proof-2304x3456.png  [A48] 4906 px in 2 box(es); ALL INSIDE A MARK
+          1 box(es), extent [795, 93, 135, 134] -> (nested svg) (as built) [795.4, 93.1, 133.8, 133.8]
+          1 box(es), extent [409, 165, 1, 6] -> pp-mk (as built) [128, 90.2, 804.1, 139.6]
+moved  phase-4/20261205_Poster-Hearing-Workshop-Press-PDFX4.pdf  pdf against start: pages [1, 1], text same True, moved pages [1]
+          page 1 [[807, 104, 135, 135]]
+moved  phase-4/20261205_Poster-Hearing-Workshop-Reading.pdf  pdf against control: pages [1, 1], text same True, moved pages [1]
+          page 1 [[795, 92, 135, 135]]
+moved  phase-4/20261205_Research-Brief-01-Page-01-Proof-1632x2112.png  [A44] 2665 px in 13 box(es); ALL INSIDE A MARK
+          4 box(es), extent [295, 108, 384, 92] -> rp-mk rp-l3 (as built) [128, 106, 552.8, 96]
+          9 box(es), extent [1287, 1911, 130, 120] -> the cover's crop of ampersand B (report-page.mjs, rp-bcrop: x 190 pt, y 432 pt, 447.79 by 492.91 pt, at 8/3 px to the pt) [506.7, 1152.0, 1194.1, 1314.4]
+moved  phase-4/20261205_Research-Brief-01-Page-03-Proof-1632x2112.png  [A44] 301 px in 7 box(es); ALL INSIDE A MARK
+          7 box(es), extent [130, 100, 44, 44] -> rp-lock (as built) [128, 98.2, 48, 48]
+moved  phase-4/20261205_Research-Brief-01-Page-05-Proof-1632x2112.png  [A44] 301 px in 7 box(es); ALL INSIDE A MARK
+          7 box(es), extent [130, 100, 44, 44] -> rp-lock (as built) [128, 98.2, 48, 48]
+moved  phase-4/20261205_Research-Brief-01-Page-07-Proof-1632x2112.png  [A44] 301 px in 7 box(es); ALL INSIDE A MARK
+          7 box(es), extent [130, 100, 44, 44] -> rp-lock (as built) [128, 98.2, 48, 48]
+moved  phase-4/20261205_Research-Brief-01-Page-09-Proof-1632x2112.png  [A44] 301 px in 7 box(es); ALL INSIDE A MARK
+          7 box(es), extent [130, 100, 44, 44] -> rp-lock (as built) [128, 98.2, 48, 48]
+moved  phase-4/20261205_Research-Brief-01-Page-11-Proof-1632x2112.png  [A44] 301 px in 7 box(es); ALL INSIDE A MARK
+          7 box(es), extent [130, 100, 44, 44] -> rp-lock (as built) [128, 98.2, 48, 48]
+moved  phase-4/20261205_Research-Brief-01-Page-13-Proof-1632x2112.png  [A44] 301 px in 7 box(es); ALL INSIDE A MARK
+          7 box(es), extent [130, 100, 44, 44] -> rp-lock (as built) [128, 98.2, 48, 48]
+moved  phase-4/20261205_Research-Brief-01-Page-15-Proof-1632x2112.png  [A44] 301 px in 7 box(es); ALL INSIDE A MARK
+          7 box(es), extent [130, 100, 44, 44] -> rp-lock (as built) [128, 98.2, 48, 48]
+moved  phase-4/20261205_Research-Brief-01-Page-17-Proof-1632x2112.png  [A44] 301 px in 7 box(es); ALL INSIDE A MARK
+          7 box(es), extent [130, 100, 44, 44] -> rp-lock (as built) [128, 98.2, 48, 48]
+moved  phase-4/20261205_Research-Brief-01-Page-19-Proof-1632x2112.png  [A44] 6412 px in 4 box(es); ALL INSIDE A MARK
+          1 box(es), extent [1323, 1699, 156, 156] -> rp-mk rp-l6-lock (as built) [1319.5, 1695.5, 161.7, 161.7]
+          3 box(es), extent [322, 1753, 39, 4] -> rp-mk rp-l6-wm (as built) [128, 1719.8, 502.7, 55.5]
+moved  phase-4/20261205_Research-Brief-01-Page-20-Proof-1632x2112.png  [A44] 109 px in 9 box(es); ALL INSIDE A MARK
+          3 box(es), extent [327, 158, 33, 3] -> rp-mk rp-wm-dark (as built) [160, 130.2, 430.4, 47.5]
+          6 box(es), extent [1330, 704, 126, 46] -> rp-mk rp-b-red (as built) [1011.4, 388.9, 492.6, 542.2]
+moved  phase-4/20261205_Research-Brief-01-Press-PDFX4.pdf  pdf against start: pages [20, 20], text same True, moved pages [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 20]
+          page 1 [[305, 66, 47, 47], [719, 979, 1, 46]]
+          page 3 [[77, 61, 23, 24]]
+          page 5 [[77, 61, 23, 24]]
+          page 7 [[77, 61, 23, 24]]
+          page 9 [[77, 61, 23, 24]]
+          page 11 [[77, 61, 23, 24]]
+          page 13 [[77, 61, 23, 24]]
+          page 15 [[77, 61, 23, 24]]
+          page 17 [[77, 61, 23, 24]]
+          page 19 [[673, 861, 79, 79]]
+          page 20 [[705, 368, 1, 18]]
+moved  phase-4/20261205_Research-Brief-01-Reading-Letter.pdf  pdf against control: pages [20, 20], text same True, moved pages [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 20]
+          page 1 [[293, 54, 47, 46], [707, 967, 1, 46]]
+          page 3 [[64, 49, 23, 23]]
+          page 5 [[64, 49, 23, 23]]
+          page 7 [[64, 49, 23, 23]]
+          page 9 [[64, 49, 23, 23]]
+          page 11 [[64, 49, 23, 23]]
+          page 13 [[64, 49, 23, 23]]
+          page 15 [[64, 49, 23, 23]]
+          page 17 [[64, 49, 23, 23]]
+          page 19 [[661, 849, 13, 13], [661, 849, 79, 79]]
+          page 20 [[693, 356, 1, 18]]
+moved  phase-4/20261205_Slides-Open-Primaries-Briefing-1-Cover-1920x1080.png  [A47] 197 px in 11 box(es); ALL INSIDE A MARK
+          2 box(es), extent [255, 130, 28, 3] -> sd-mk (as built) [120, 106.5, 352.2, 38.9]
+          9 box(es), extent [1753, 937, 46, 46] -> sd-mk (as built) [1752, 936, 48, 48]
+moved  phase-4/20261205_Slides-Open-Primaries-Briefing-3-Content-1920x1080.png  [A47] 224 px in 9 box(es); ALL INSIDE A MARK
+          9 box(es), extent [121, 97, 46, 46] -> sd-mk (as built) [120, 96, 48, 48]
+moved  phase-4/20261205_Slides-Open-Primaries-Briefing-4-Data-1920x1080.png  [A47] 224 px in 9 box(es); ALL INSIDE A MARK
+          9 box(es), extent [121, 97, 46, 46] -> sd-mk (as built) [120, 96, 48, 48]
+moved  phase-4/20261205_Slides-Open-Primaries-Briefing.pdf  pdf against control: pages [11, 11], text same True, moved pages [1, 3, 5, 7, 10]
+          page 1 [[1752, 936, 47, 47]]
+          page 3 [[120, 96, 47, 47]]
+          page 5 [[120, 96, 47, 47]]
+          page 7 [[120, 96, 47, 47]]
+          page 10 [[120, 96, 47, 47]]
+moved  phase-4/20261205_Slides-Open-Primaries-Briefing.pptx  [258135, 259426]
+moved  phase-4/20261205_Table-Tent-Sign-In-Flat-Proof-2112x3264.png  [A49] 941 px in 24 box(es); ALL INSIDE A MARK
+          9 box(es), extent [98, 194, 92, 92] -> pp-mk (as built) [96, 192, 96, 96]
+          2 box(es), extent [1757, 212, 21, 6] -> pp-mk (as built) [1442.1, 189.7, 573.9, 63.3]
+          9 box(es), extent [1922, 2978, 92, 92] -> pp-mk (as built) [1920, 2976, 96, 96]
+          4 box(es), extent [319, 3047, 36, 9] -> pp-mk (as built) [96, 3011.0, 573.9, 63.3]
+moved  phase-4/20261205_Table-Tent-Sign-In-Press-PDFX4.pdf  pdf against start: pages [1, 1], text same True, moved pages [1]
+          page 1 [[61, 109, 47, 47], [973, 1501, 47, 47]]
+moved  phase-4/20261205_Table-Tent-Sign-In-Reading.pdf  pdf against control: pages [2, 2], text same True, moved pages [1, 2]
+          page 1 [[960, 672, 47, 47]]
+          page 2 [[960, 672, 47, 47]]
+moved  phase-4/20261205_Table-Tent-Sign-In-Standing-Proof-2144x816.png  [A49] 458 px in 24 box(es); ALL INSIDE A MARK
+          9 box(es), extent [961, 673, 46, 46] -> pp-mk (as built) [960, 672, 48, 48]
+          9 box(es), extent [2049, 673, 46, 46] -> pp-mk (as built) [2048, 672, 48, 48]
+          3 box(es), extent [158, 708, 23, 2] -> pp-mk (as built) [48, 689.5, 287.0, 31.7]
+          3 box(es), extent [1246, 708, 23, 2] -> pp-mk (as built) [1136, 689.5, 287.0, 31.7]
+moved  phase-4/20261210_Video-End-Frame-Clean-1080x1920.png  [None] 10 px in 3 box(es); ALL INSIDE A MARK
+          3 box(es), extent [315, 1049, 40, 4] -> the wordmark on the upright end frame's band (a38-video-frames.json, wordmark: x 120, foot 1,072, 56 px tall) [120, 1016, 507.3, 56]
+moved  phase-4/20261210_Video-End-Frame-Clean-1920x1080.png  [None] 4 px in 2 box(es); ALL INSIDE A MARK
+          2 box(es), extent [1840, 39, 15, 2] -> L8 on a landscape frame, 96 px wide, 24 px in from the right edge, from y 18 (a38-video-frames.json, sign; Rule 23.11) [1800, 18, 96, 34.6]
+moved  phase-4/20261210_Video-Frame-S04-Title-Safe-Width-Build-0-Clean-1920x1080.png  [None] 6 px in 3 box(es); ALL INSIDE A MARK
+          3 box(es), extent [1835, 39, 24, 3] -> L8 on a landscape frame, 96 px wide, 24 px in from the right edge, from y 18 (a38-video-frames.json, sign; Rule 23.11) [1800, 18, 96, 34.6]
+moved  phase-4/20261210_Video-Frame-S04-Title-Safe-Width-Build-1-At-0-08-Clean-1920x1080.png  [None] 6 px in 3 box(es); ALL INSIDE A MARK
+          3 box(es), extent [1835, 39, 24, 3] -> L8 on a landscape frame, 96 px wide, 24 px in from the right edge, from y 18 (a38-video-frames.json, sign; Rule 23.11) [1800, 18, 96, 34.6]
+moved  phase-4/20261210_Video-Frame-S04-Title-Safe-Width-Build-2-At-0-13-Clean-1920x1080.png  [None] 6 px in 3 box(es); ALL INSIDE A MARK
+          3 box(es), extent [1835, 39, 24, 3] -> L8 on a landscape frame, 96 px wide, 24 px in from the right edge, from y 18 (a38-video-frames.json, sign; Rule 23.11) [1800, 18, 96, 34.6]
+moved  phase-4/20261210_Video-Frame-S04-Title-Safe-Width-Build-3-At-0-21-Clean-1920x1080.png  [None] 6 px in 3 box(es); ALL INSIDE A MARK
+          3 box(es), extent [1835, 39, 24, 3] -> L8 on a landscape frame, 96 px wide, 24 px in from the right edge, from y 18 (a38-video-frames.json, sign; Rule 23.11) [1800, 18, 96, 34.6]
+moved  phase-4/20261210_Video-Frame-S04-Title-Safe-Width-Clean-1920x1080.png  [None] 6 px in 3 box(es); ALL INSIDE A MARK
+          3 box(es), extent [1835, 39, 24, 3] -> L8 on a landscape frame, 96 px wide, 24 px in from the right edge, from y 18 (a38-video-frames.json, sign; Rule 23.11) [1800, 18, 96, 34.6]
+moved  phase-4/20261210_Video-Overlay-L8-1920x1080.png  [None] 4 px in 2 box(es); ALL INSIDE A MARK
+          2 box(es), extent [1840, 39, 15, 2] -> L8 on a landscape frame, 96 px wide, 24 px in from the right edge, from y 18 (a38-video-frames.json, sign; Rule 23.11) [1800, 18, 96, 34.6]
+moved  phase-4/20261210_Video-Title-Frame-Clean-1920x1080.png  [None] 4 px in 2 box(es); ALL INSIDE A MARK
+          2 box(es), extent [1840, 39, 15, 2] -> L8 on a landscape frame, 96 px wide, 24 px in from the right edge, from y 18 (a38-video-frames.json, sign; Rule 23.11) [1800, 18, 96, 34.6]
+moved  phase-4/20261210_Web-About-Page-1024-Light.png  [A50] 2984 px in 7 box(es); ALL INSIDE A MARK
+          6 box(es), extent [40, 29, 221, 22] -> ws-l3 (as built) [40, 16, 282, 48]
+          1 box(es), extent [123, 3098, 92, 92] -> (nested svg) (as built) [120.7, 3095.6, 96, 96]
+moved  phase-4/20261210_Web-About-Page-1440-Dark.png  [A50] 2967 px in 6 box(es); ALL INSIDE A MARK
+          5 box(es), extent [85, 29, 200, 22] -> ws-l3 (as built) [64, 16, 282, 48]
+          1 box(es), extent [289, 3172, 92, 92] -> (nested svg) (as built) [286.7, 3170.1, 96, 96]
+moved  phase-4/20261210_Web-About-Page-1440-Light.png  [A50] 2967 px in 6 box(es); ALL INSIDE A MARK
+          5 box(es), extent [85, 29, 200, 22] -> ws-l3 (as built) [64, 16, 282, 48]
+          1 box(es), extent [289, 3172, 92, 92] -> (nested svg) (as built) [286.7, 3170.1, 96, 96]
+moved  phase-4/20261210_Web-About-Page-360-Light.png  [A50] 2732 px in 6 box(es); ALL INSIDE A MARK
+          5 box(es), extent [30, 21, 138, 14] -> oa-masthead-wm oa-masthead-wm--16 (as built) [16, 20, 152, 16]
+          1 box(es), extent [42, 3168, 92, 92] -> (nested svg) (as built) [40, 3166.0, 96, 96]
+moved  phase-4/20261210_Web-About-Page-390-Dark.png  [A50] 2980 px in 7 box(es); ALL INSIDE A MARK
+          6 box(es), extent [20, 17, 221, 22] -> oa-masthead-wm oa-masthead-wm--24 (as built) [20, 16, 221, 24]
+          1 box(es), extent [46, 3086, 92, 92] -> (nested svg) (as built) [44, 3083.5, 96, 96]
+moved  phase-4/20261210_Web-About-Page-390-Light.png  [A50] 2984 px in 7 box(es); ALL INSIDE A MARK
+          6 box(es), extent [20, 17, 221, 22] -> oa-masthead-wm oa-masthead-wm--24 (as built) [20, 16, 221, 24]
+          1 box(es), extent [46, 3086, 92, 92] -> (nested svg) (as built) [44, 3083.5, 96, 96]
+moved  phase-4/20261210_Web-About-Page.html  [563531, 574222]
+moved  phase-4/20261215_Letterhead-Second-Sheet-Proof-1632x2112.png  [A46] 298 px in 7 box(es); ALL INSIDE A MARK
+          7 box(es), extent [146, 1948, 44, 44] -> pp-mk (as built) [144, 1946.3, 48, 48]
+moved  phase-4/20261215_Slides-Open-Primaries-Briefing-2-Section-1920x1080.png  [A47] 224 px in 9 box(es); ALL INSIDE A MARK
+          9 box(es), extent [121, 97, 46, 46] -> sd-mk (as built) [120, 96, 48, 48]
+moved  phase-4/20261215_Slides-Open-Primaries-Briefing-5-Ask-1920x1080.png  [A47] 224 px in 9 box(es); ALL INSIDE A MARK
+          9 box(es), extent [121, 97, 46, 46] -> sd-mk (as built) [120, 96, 48, 48]
+55 same, 168 moved or new, of 223 files

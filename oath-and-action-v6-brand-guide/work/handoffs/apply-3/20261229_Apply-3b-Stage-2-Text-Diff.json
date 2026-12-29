@@ -1,0 +1,3171 @@
+{
+ "old": "/tmp/claude-0/s/430769914178/scratchpad/open/guide.html",
+ "new": "/tmp/claude-0/s/430769914178/scratchpad/clean2/out/guide.html",
+ "reads": "text nodes, alt, aria-label (with aria-description, aria-roledescription, aria-valuetext), title (with placeholder), the strings of JSON data islands, and a hash of each unit's other inline scripts",
+ "does_not_read": [
+  "a word a style sheet prints with content",
+  "a word a script makes when the page runs",
+  "a change of white space alone, which is listed under nbsp_only"
+ ],
+ "units": {
+  "old": 1610,
+  "new": 1610
+ },
+ "ids_twice": {
+  "old": [],
+  "new": []
+ },
+ "removed_ids": [],
+ "added_ids": [],
+ "moved_ids": [],
+ "changed": [
+  {
+   "id": "masthead",
+   "kind": "shell",
+   "chapter": null,
+   "in": "page",
+   "kinds": {
+    "label": [
+     {
+      "was": null,
+      "is": "Oath & Action"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-01-4",
+   "kind": "rule",
+   "chapter": "purpose",
+   "in": "purpose",
+   "kinds": {
+    "text": [
+     {
+      "before": "Newsprint --oa-color-data-emphasis-on-prussian Files",
+      "left": "20261028_Wordmark-24px-Master-Prussian-White.svg",
+      "arrived": "20261229_Wordmark-24px-Master-Prussian-White.svg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-01-18",
+   "kind": "rule",
+   "chapter": "purpose",
+   "in": "purpose",
+   "kinds": {
+    "text": [
+     {
+      "before": "view already holds",
+      "left": "it;",
+      "arrived": "it, or the headline sets in H3 or smaller on Newsprint;"
+     },
+     {
+      "before": "the view’s working",
+      "left": "red",
+      "arrived": "red; in H3 and smaller on Newsprint, in the headline’s ink (Rule 04.3)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-01-18-correct",
+   "kind": "figure",
+   "chapter": "purpose",
+   "in": "rule-01-18",
+   "kinds": {
+    "text": [
+     {
+      "before": "share Charcoal and",
+      "left": "ExtraBold, and ampersand",
+      "arrived": "ExtraBold. Ampersand"
+     },
+     {
+      "before": "B carries the",
+      "left": "red.",
+      "arrived": "red at the section size, and on a phone, in H3 on Newsprint, it takes the headline’s ink (Rule 04.3)."
+     }
+    ],
+    "label": [
+     {
+      "was": "A hinge headline: The overtime rule and the paycheck. Both halves in Charcoal Inter Tight ExtraBold; only ampersand B is red.",
+      "is": "A hinge headline: The overtime rule and the paycheck. Both halves in Charcoal Inter Tight ExtraBold. Ampersand B is red from 48em wide and Charcoal on a phone.",
+      "runs": [
+       {
+        "before": "Charcoal Inter Tight",
+        "left": "ExtraBold; only ampersand",
+        "arrived": "ExtraBold. Ampersand"
+       },
+       {
+        "before": "ampersand B is",
+        "left": "red.",
+        "arrived": "red from 48em wide and Charcoal on a phone."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-01-18-failure",
+   "kind": "figure",
+   "chapter": "purpose",
+   "in": "rule-01-18",
+   "kinds": {
+    "label": [
+     {
+      "was": "Failure case: do not publish. The same headline with the second half, the paycheck, also set in red.",
+      "is": "Failure case: do not publish. The same headline with the second half, the paycheck, set in red.",
+      "runs": [
+       {
+        "before": "half, the paycheck,",
+        "left": "also",
+        "arrived": ""
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-01-20-failure",
+   "kind": "figure",
+   "chapter": "purpose",
+   "in": "rule-01-20",
+   "kinds": {
+    "text": [
+     {
+      "before": "Rule 01.20. The",
+      "left": "red",
+      "arrived": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "purpose-specs",
+   "kind": "closer",
+   "chapter": "purpose",
+   "in": "purpose",
+   "kinds": {
+    "text": [
+     {
+      "before": "Rule 01.22 Files",
+      "left": "20261028_Wordmark-24px-Master-Prussian-White.svg",
+      "arrived": "20261229_Wordmark-24px-Master-Prussian-White.svg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-02-27-correct",
+   "kind": "figure",
+   "chapter": "voice",
+   "in": "rule-02-27",
+   "kinds": {
+    "label": [
+     {
+      "was": "Four hinge headlines, each a rule and then its result: The zoning code and the rent. The filing deadline and the ballot. The coverage rule and the copay. The records law and the answer. Each ampersand is ampersand B in red.",
+      "is": "Four hinge headlines, each a rule and then its result: The zoning code and the rent. The filing deadline and the ballot. The coverage rule and the copay. The records law and the answer. Each ampersand is ampersand B, red from 48em wide and Charcoal on a phone.",
+      "runs": [
+       {
+        "before": "ampersand is ampersand",
+        "left": "B in red.",
+        "arrived": "B, red from 48em wide and Charcoal on a phone."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "identity",
+   "kind": "chapter",
+   "chapter": "identity",
+   "in": "page",
+   "kinds": {
+    "text": [
+     {
+      "before": "the wordmark’s capitals.",
+      "left": "The",
+      "arrived": "At display size the"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-03-1",
+   "kind": "rule",
+   "chapter": "identity",
+   "in": "identity",
+   "kinds": {
+    "text": [
+     {
+      "before": "with tokens. The",
+      "left": "masters hold the wordmark’s one width,",
+      "arrived": "display master holds"
+     },
+     {
+      "before": "refined for this",
+      "left": "edition.",
+      "arrived": "edition, and the two small masters run a little wider, on whole pixels, so their letters stay apart at 16 and 24 px."
+     },
+     {
+      "before": "them Display master",
+      "left": "From",
+      "arrived": "On a 1x screen, from"
+     },
+     {
+      "before": "40 px tall;",
+      "left": "",
+      "arrived": "on every denser screen, from 20 px tall, and from 16 px tall from 2x; in print, at every size."
+     },
+     {
+      "before": "24 px master",
+      "left": "From",
+      "arrived": "On a 1x screen, from"
+     },
+     {
+      "before": "16 px master",
+      "left": "From",
+      "arrived": "On every screen under 2x, from"
+     },
+     {
+      "before": "Prussian --oa-color-identity-signature-on-newsprint Files",
+      "left": "20261028_Wordmark-Display-Master.svg 20261028_Wordmark-24px-Master.svg 20261028_Wordmark-16px-Master.svg",
+      "arrived": "20261229_Wordmark-Display-Master.svg 20261229_Wordmark-24px-Master.svg 20261229_Wordmark-16px-Master.svg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-03-2",
+   "kind": "rule",
+   "chapter": "identity",
+   "in": "identity",
+   "kinds": {
+    "text": [
+     {
+      "before": "and email masthead,",
+      "left": "where it is 282 px wide",
+      "arrived": ""
+     },
+     {
+      "before": "lockmark at 48",
+      "left": "px.",
+      "arrived": "px: 282 px wide from its masthead master and 276.4 px from its print master."
+     },
+     {
+      "before": "0.50 in Files",
+      "left": "20261107_S1-Stacked-Master.svg 20261107_S1-Stacked-Master-24px.svg 20261107_S1-Stacked-Master-16px.svg 20261110_L3-Horizontal-Master.svg 20261110_L3-Horizontal-Print-Master.svg 20261028_L8-Monogram-Master.svg",
+      "arrived": "20261229_S1-Stacked-Master.svg 20261229_S1-Stacked-Master-24px.svg 20261229_S1-Stacked-Master-16px.svg 20261229_L3-Horizontal-Master.svg 20261229_L3-Horizontal-Print-Master.svg 20261229_L4-Monogram-And-Tagline-Master.svg 20261229_L5-Wordmark-And-Tagline-Master.svg 20261229_L6-Editorial-Signature-Master.svg 20261229_L7-Section-Masthead-Explain-Master.svg 20261229_L7-Section-Masthead-Track-Master.svg 20261229_L7-Section-Masthead-Connect-Master.svg 20261229_L7-Section-Masthead-Act-Master.svg 20261229_L8-Monogram-Master.svg"
+     },
+     {
+      "before": "in the masthead:",
+      "left": "",
+      "arrived": "on a 1x screen"
+     },
+     {
+      "before": "the 282 px",
+      "left": "masthead",
+      "arrived": "masthead, and"
+     },
+     {
+      "before": "px masthead on",
+      "left": "screen.",
+      "arrived": "every denser screen L3’s print master at the same height (Rule 03.6)."
+     },
+     {
+      "before": "on screen. L3",
+      "left": "elsewhere on screen, with",
+      "arrived": "elsewhere, where Rule 03.4 gives"
+     },
+     {
+      "before": "with the wordmark",
+      "left": "under 40 px tall: build it from the masters drawn on the pixel grid, the wordmark’s",
+      "arrived": "its"
+     },
+     {
+      "before": "or 24 px",
+      "left": "",
+      "arrived": "master: build it from that"
+     },
+     {
+      "before": "master for its",
+      "left": "size,",
+      "arrived": "size and screen (Rule 08.1),"
+     },
+     {
+      "before": "and on screen",
+      "left": "with",
+      "arrived": "where Rule 03.4 gives"
+     },
+     {
+      "before": "with the wordmark",
+      "left": "40 px tall or more:",
+      "arrived": "its display master:"
+     },
+     {
+      "before": "masthead’s proportion. L4,",
+      "left": "L5",
+      "arrived": "L5, L6"
+     },
+     {
+      "before": "L5 and L7:",
+      "left": "none has a",
+      "arrived": "place the"
+     },
+     {
+      "before": "a master file",
+      "left": "yet,",
+      "arrived": "for each, in the colors Rule 03.5 sets. L6’s file draws the marks alone, in one ink,"
+     },
+     {
+      "before": "file yet, so",
+      "left": "build",
+      "arrived": "set it in White on a Prussian strip of its own proportion, 1400 by 300 units. L7’s files:"
+     },
+     {
+      "before": "so build each",
+      "left": "from",
+      "arrived": "holds"
+     },
+     {
+      "before": "each from the",
+      "left": "wordmark, monogram and tagline masters on the layouts from our brand guide’s fifth edition, as the sheet shows, or ask the editor for a file. L6: build it the same way, and leave out the four dots our fifth edition drew under its tagline. Move",
+      "arrived": "wordmark’s display master, so place one where Rule 03.4 gives"
+     },
+     {
+      "before": "Move the wordmark",
+      "left": "and tagline down 14.7 of L6’s 300 units, 9.3",
+      "arrived": "that master. On a 1x screen that is from 40"
+     },
+     {
+      "before": "units, 9.3 px",
+      "left": "at 884 px, so",
+      "arrived": "tall, which is 575 px wide for"
+     },
+     {
+      "before": "px, so the",
+      "left": "span",
+      "arrived": "longest, Connect. Anywhere else, build L7"
+     },
+     {
+      "before": "from the wordmark’s",
+      "left": "cap line to",
+      "arrived": "24 px or 16 px master, a hairline and"
+     },
+     {
+      "before": "line to the",
+      "left": "tagline’s baseline sits centered on the strip, as the lockmark does.",
+      "arrived": "pillar’s name."
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-03-lockups",
+   "kind": "figure",
+   "chapter": "identity",
+   "in": "identity",
+   "kinds": {
+    "text": [
+     {
+      "before": "plate. L1, S1,",
+      "left": "L3",
+      "arrived": "L3, L4, L5"
+     },
+     {
+      "before": "and L8 are",
+      "left": "masters; L4, L5",
+      "arrived": "masters. L7 has a master file for each pillar,"
+     },
+     {
+      "before": "L4, L5 and",
+      "left": "L7 are built",
+      "arrived": "at this width a 1x screen builds it"
+     },
+     {
+      "before": "built from the",
+      "left": "approved masters on our fifth edition’s layouts.",
+      "arrived": "wordmark’s 24 px master (Rule 03.2)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-03-4",
+   "kind": "rule",
+   "chapter": "identity",
+   "in": "identity",
+   "kinds": {
+    "text": [
+     {
+      "before": "from 16 px",
+      "left": "tall.",
+      "arrived": "tall; a wordmark 16 to 19 px tall keeps its 16 px master on a screen under 2x, and the display master takes over from 2x."
+     },
+     {
+      "before": "The lockmark’s 16",
+      "left": "and",
+      "arrived": "px master runs from 16 to 23 px on every screen. On a 1x screen its"
+     },
+     {
+      "before": "and 24 px",
+      "left": "masters take B’s ranges. Its",
+      "arrived": "master runs from 24 to 47 px, its"
+     },
+     {
+      "before": "master serves 48",
+      "left": "px,",
+      "arrived": "px"
+     },
+     {
+      "before": "48 px, and",
+      "left": "exactly twice that, 96 px, in a social card’s sign-off;",
+      "arrived": ""
+     },
+     {
+      "before": "card’s sign-off; its",
+      "left": "",
+      "arrived": "smooth"
+     },
+     {
+      "before": "its display master",
+      "left": "serves",
+      "arrived": ""
+     },
+     {
+      "before": "master serves every",
+      "left": "other",
+      "arrived": ""
+     },
+     {
+      "before": "size from 49",
+      "left": "",
+      "arrived": "px; every denser screen takes its smooth small master from 24 to 47 px and its smooth display master from 48"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-03-minimums",
+   "kind": "figure",
+   "chapter": "identity",
+   "in": "identity",
+   "kinds": {
+    "text": [
+     {
+      "before": "Wordmark 16 px",
+      "left": "tall:",
+      "arrived": "tall. On a 1x screen:"
+     },
+     {
+      "before": "master from 40",
+      "left": "",
+      "arrived": "px. On every denser screen: display master, and under 2x the 16"
+     },
+     {
+      "before": "from 40 px",
+      "left": "",
+      "arrived": "master from 16 to 19 px tall"
+     },
+     {
+      "before": "master. In the",
+      "left": "masthead,",
+      "arrived": "masthead on a 1x screen,"
+     },
+     {
+      "before": "its 48 px",
+      "left": "",
+      "arrived": "master. On every denser screen, 276.4 px wide from its print"
+     },
+     {
+      "before": "Ampersand B, freestanding",
+      "left": "",
+      "arrived": "On a 1x screen,"
+     },
+     {
+      "before": "to 23 px",
+      "left": "tall;",
+      "arrived": "tall,"
+     },
+     {
+      "before": "24 to 47",
+      "left": "px;",
+      "arrived": "px and"
+     },
+     {
+      "before": "master from 48",
+      "left": "",
+      "arrived": "px; on every denser screen, display master from 16"
+     },
+     {
+      "before": "from 48 px",
+      "left": "",
+      "arrived": "tall"
+     },
+     {
+      "before": "16 to 23",
+      "left": "px;",
+      "arrived": "px on every screen; on a 1x screen,"
+     },
+     {
+      "before": "24 to 47",
+      "left": "px;",
+      "arrived": "px,"
+     },
+     {
+      "before": "master at 48",
+      "left": "px,",
+      "arrived": "px"
+     },
+     {
+      "before": "48 px, and",
+      "left": "at exactly 96 px in a social card’s sign-off;",
+      "arrived": "smooth"
+     },
+     {
+      "before": "sign-off; display master",
+      "left": "at every other size",
+      "arrived": ""
+     },
+     {
+      "before": "size from 49",
+      "left": "",
+      "arrived": "px; on every denser screen, smooth small master from 24 to 47 px and smooth display master from 48"
+     },
+     {
+      "before": "49 px 0.25",
+      "left": "in;",
+      "arrived": "in from"
+     },
+     {
+      "before": "0.25 in; the",
+      "left": "sign-off at",
+      "arrived": "smooth small master;"
+     },
+     {
+      "before": "in from the",
+      "left": "",
+      "arrived": "smooth"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-03-5",
+   "kind": "rule",
+   "chapter": "identity",
+   "in": "identity",
+   "kinds": {
+    "text": [
+     {
+      "before": "dark ones Files",
+      "left": "20261028_Wordmark-Display-Master-Prussian-White.svg 20261107_S1-Stacked-Master-Prussian-White.svg 20261028_L8-Monogram-Master-Prussian-White.svg",
+      "arrived": "20261229_Wordmark-Display-Master-Prussian-White.svg 20261229_S1-Stacked-Master-Prussian-White.svg 20261229_L8-Monogram-Master-Prussian-White.svg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-03-6",
+   "kind": "rule",
+   "chapter": "identity",
+   "in": "identity",
+   "kinds": {
+    "text": [
+     {
+      "before": "size, it sets",
+      "left": "L3 from its masthead master:",
+      "arrived": "L3,"
+     },
+     {
+      "before": "wordmark at left",
+      "left": "and,",
+      "arrived": "and the lockmark at 48 px"
+     },
+     {
+      "before": "and, to its",
+      "left": "right, the lockmark’s 48 px",
+      "arrived": "right: from its masthead master on a 1x screen, and from its print"
+     },
+     {
+      "before": "px master at",
+      "left": "48 px.",
+      "arrived": "the same height on every denser screen."
+     },
+     {
+      "before": "every denser screen",
+      "left": "each",
+      "arrived": "the wider"
+     },
+     {
+      "before": "at the same",
+      "left": "height",
+      "arrived": "height, and the narrower does so from 2x, since a wordmark 16 to 19 px tall keeps its 16 px master on a screen under 2x"
+     },
+     {
+      "before": "Site, from 48em",
+      "left": "",
+      "arrived": "On a 1x screen,"
+     },
+     {
+      "before": "px on whole",
+      "left": "pixels; bar",
+      "arrived": "pixels. On every denser screen, L3’s print master at 48 px tall, 276.4 px wide. Bar"
+     },
+     {
+      "before": "to 48em L1",
+      "left": "from",
+      "arrived": "at 24 px tall:"
+     },
+     {
+      "before": "master, 221 px",
+      "left": "wide;",
+      "arrived": "wide, on a 1x screen and the display master, 217.4 px wide, on every denser screen;"
+     },
+     {
+      "before": "under 24.375em L1",
+      "left": "from",
+      "arrived": "at 16 px tall:"
+     },
+     {
+      "before": "master, 152 px",
+      "left": "wide",
+      "arrived": "wide, on every screen under 2x and the display master, 144.9 px wide, from 2x"
+     },
+     {
+      "before": "wide Email header",
+      "left": "L3",
+      "arrived": "L3’s print master"
+     },
+     {
+      "before": "header L3 at",
+      "left": "282",
+      "arrived": "48"
+     },
+     {
+      "before": "at 282 px",
+      "left": "",
+      "arrived": "tall, 276.4 px wide,"
+     },
+     {
+      "before": "surface’s ink Files",
+      "left": "20261110_L3-Horizontal-Master.svg 20261028_Wordmark-24px-Master.svg 20261028_Wordmark-16px-Master.svg",
+      "arrived": "20261229_L3-Horizontal-Master.svg 20261229_Wordmark-24px-Master.svg 20261229_Wordmark-16px-Master.svg 20261229_Wordmark-Display-Master.svg"
+     },
+     {
+      "before": "20261028_Wordmark-24px-Master.svg 20261028_Wordmark-16px-Master.svg 20261109_Lockmark-48px-Master-Outline.svg",
+      "left": "20261110_L3-Horizontal-Print-Master.svg",
+      "arrived": "20261229_L3-Horizontal-Print-Master.svg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-03-6-correct",
+   "kind": "figure",
+   "chapter": "identity",
+   "in": "rule-03-6",
+   "kinds": {
+    "text": [
+     {
+      "before": "Email, 600 px:",
+      "left": "L3,",
+      "arrived": "L3’s print master,"
+     },
+     {
+      "before": "mastheads at true",
+      "left": "size: the site",
+      "arrived": "size. The site’s two,"
+     },
+     {
+      "before": "site at 1440",
+      "left": "px, the site",
+      "arrived": "px and"
+     },
+     {
+      "before": "a 390 px",
+      "left": "phone and",
+      "arrived": "phone, draw the masters"
+     },
+     {
+      "before": "phone and a",
+      "left": "",
+      "arrived": "1x screen takes. The"
+     },
+     {
+      "before": "600 px email",
+      "left": "header, each from the master drawn for its height.",
+      "arrived": "header draws L3’s print master, because an email’s masthead is one picture made at twice size."
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-03-7",
+   "kind": "rule",
+   "chapter": "identity",
+   "in": "identity",
+   "kinds": {
+    "text": [
+     {
+      "before": "px master Files",
+      "left": "20261028_L8-Monogram-Master.svg",
+      "arrived": "20261229_L8-Monogram-Master.svg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "identity-specs",
+   "kind": "closer",
+   "chapter": "identity",
+   "in": "identity",
+   "kinds": {
+    "text": [
+     {
+      "before": "Rule 03.8 Files",
+      "left": "20261028_Wordmark-Display-Master.svg 20261028_Wordmark-24px-Master.svg 20261028_Wordmark-16px-Master.svg 20261107_S1-Stacked-Master.svg 20261107_S1-Stacked-Master-24px.svg 20261107_S1-Stacked-Master-16px.svg 20261110_L3-Horizontal-Master.svg 20261110_L3-Horizontal-Print-Master.svg 20261028_L8-Monogram-Master.svg 20261028_Wordmark-Display-Master-Prussian-White.svg 20261107_S1-Stacked-Master-Prussian-White.svg 20261028_L8-Monogram-Master-Prussian-White.svg",
+      "arrived": "20261229_Wordmark-Display-Master.svg 20261229_Wordmark-24px-Master.svg 20261229_Wordmark-16px-Master.svg 20261229_S1-Stacked-Master.svg 20261229_S1-Stacked-Master-24px.svg 20261229_S1-Stacked-Master-16px.svg 20261229_L3-Horizontal-Master.svg 20261229_L3-Horizontal-Print-Master.svg 20261229_L4-Monogram-And-Tagline-Master.svg 20261229_L5-Wordmark-And-Tagline-Master.svg 20261229_L6-Editorial-Signature-Master.svg 20261229_L7-Section-Masthead-Explain-Master.svg 20261229_L7-Section-Masthead-Track-Master.svg 20261229_L7-Section-Masthead-Connect-Master.svg 20261229_L7-Section-Masthead-Act-Master.svg 20261229_L8-Monogram-Master.svg 20261229_Wordmark-Display-Master-Prussian-White.svg 20261229_S1-Stacked-Master-Prussian-White.svg 20261229_L8-Monogram-Master-Prussian-White.svg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-04-opener",
+   "kind": "figure",
+   "chapter": "ampersand",
+   "in": "ampersand",
+   "kinds": {
+    "text": [
+     {
+      "before": "whole on its",
+      "left": "line.",
+      "arrived": "line and B takes the headline’s ink."
+     }
+    ],
+    "label": [
+     {
+      "was": "Two frames at true size on Newsprint. In the first, ampersand B in red from its display master, 160 pixels tall. In the second, the hinge headline The zoning code & the rent., its red B leading the second line, in the title style at 56 pixels, or in H3 at 26 pixels on a phone.",
+      "is": "Two frames at true size on Newsprint. In the first, ampersand B in red from its display master, 160 pixels tall. In the second, the hinge headline The zoning code & the rent., with B leading the second line: red in the title style at 56 pixels, or in the headline’s Charcoal in H3 at 26 pixels on a phone.",
+      "runs": [
+       {
+        "before": "& the rent.,",
+        "left": "its red",
+        "arrived": "with"
+       },
+       {
+        "before": "leading the second",
+        "left": "line,",
+        "arrived": "line: red"
+       },
+       {
+        "before": "pixels, or in",
+        "left": "",
+        "arrived": "the headline’s Charcoal in"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-04-1",
+   "kind": "rule",
+   "chapter": "ampersand",
+   "in": "ampersand",
+   "kinds": {
+    "text": [
+     {
+      "before": "from 16 px",
+      "left": "tall.",
+      "arrived": "tall; inside the wordmark, B follows the wordmark’s master, and a wordmark 16 to 19 px tall keeps its 16 px master on a screen under 2x (Rule 03.4)."
+     },
+     {
+      "before": "Prussian --oa-color-identity-signature-on-newsprint Files",
+      "left": "20261028_Amp-B-Display-Master.svg",
+      "arrived": "20261229_Amp-B-Display-Master.svg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-04-2-correct",
+   "kind": "figure",
+   "chapter": "ampersand",
+   "in": "rule-04-2",
+   "kinds": {
+    "label": [
+     {
+      "was": "A link card at 358 by 188 pixels, the size a phone feed shows it: the hinge headline The zoning code & the rent. with one red ampersand, a line under it, and the wordmark at the foot. Illustrative.",
+      "is": "A link card at 358 by 188 pixels, the size a phone feed shows it: the hinge headline The zoning code & the rent. with one ampersand, in the headline’s Charcoal, a line under it, and the wordmark at the foot. Illustrative.",
+      "runs": [
+       {
+        "before": "rent. with one",
+        "left": "red",
+        "arrived": ""
+       },
+       {
+        "before": "one red ampersand,",
+        "left": "",
+        "arrived": "in the headline’s Charcoal,"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-04-3",
+   "kind": "rule",
+   "chapter": "ampersand",
+   "in": "ampersand",
+   "kinds": {
+    "text": [
+     {
+      "before": "the headline’s ink.",
+      "left": "",
+      "arrived": "On Newsprint, B also takes the headline’s ink in H3 and smaller styles, where its keyline would cover its thin strokes. Where a hinge headline sets smaller than large text, under 24 px, or under 18.66 px in a bold face, B takes the headline’s ink on every ground, because Pillar Red measures 4.17 to 1 on White and 4.49 to 1 on Charcoal, short of the 4.5 to 1 that text of that size needs."
+     },
+     {
+      "before": "stays whole Master",
+      "left": "",
+      "arrived": "On a 1x screen, the"
+     },
+     {
+      "before": "23 px tall,",
+      "left": "",
+      "arrived": "the"
+     },
+     {
+      "before": "24 to 47",
+      "left": "px,",
+      "arrived": "px and the"
+     },
+     {
+      "before": "master from 48",
+      "left": "px",
+      "arrived": "px; on every other screen and in print, the master Rule 04.1 sets"
+     },
+     {
+      "before": "B’s keyline On",
+      "left": "Newsprint,",
+      "arrived": "Newsprint in the title and section styles,"
+     },
+     {
+      "before": "as Rule 05.3",
+      "left": "sets; none",
+      "arrived": "sets. In H3 and smaller styles on Newsprint, B takes the headline’s ink and no edge, because the edge would cover its thin strokes. None"
+     },
+     {
+      "before": "on White or",
+      "left": "Charcoal",
+      "arrived": "Charcoal, where B stays red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-04-3-correct",
+   "kind": "figure",
+   "chapter": "ampersand",
+   "in": "rule-04-3",
+   "kinds": {
+    "text": [
+     {
+      "before": "holds that cap",
+      "left": "height,",
+      "arrived": "height. In the title and section styles B is red"
+     },
+     {
+      "before": "keyline drawn inside",
+      "left": "",
+      "arrived": "it, and in H3"
+     },
+     {
+      "before": "drawn inside it",
+      "left": "on Newsprint.",
+      "arrived": "takes the headline’s ink."
+     }
+    ],
+    "label": [
+     {
+      "was": "Three hinge headlines at true size in heavy type, each naming a rule and then what it produces, joined by a red ampersand B that leads the second line and carries a thin Charcoal edge: The zoning code & the rent. at 56 pixels, The filing deadline & the ballot. at 44, and The records law & the answer. at 26.",
+      "is": "Three hinge headlines at true size in heavy type, each naming a rule and then what it produces, joined by an ampersand B that leads the second line. In The zoning code & the rent. at 56 pixels and The filing deadline & the ballot. at 44, B is red and carries a thin Charcoal edge. In The records law & the answer. at 26, B takes the headline’s Charcoal.",
+      "runs": [
+       {
+        "before": "produces, joined by",
+        "left": "a red",
+        "arrived": "an"
+       },
+       {
+        "before": "leads the second",
+        "left": "line and carries a thin Charcoal edge:",
+        "arrived": "line. In"
+       },
+       {
+        "before": "rent. at 56",
+        "left": "pixels,",
+        "arrived": "pixels and"
+       },
+       {
+        "before": "ballot. at 44,",
+        "left": "",
+        "arrived": "B is red"
+       },
+       {
+        "before": "at 44, and",
+        "left": "",
+        "arrived": "carries a thin Charcoal edge. In"
+       },
+       {
+        "before": "the answer. at",
+        "left": "26.",
+        "arrived": "26, B takes the headline’s Charcoal."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-04-3-failure",
+   "kind": "figure",
+   "chapter": "ampersand",
+   "in": "rule-04-3",
+   "kinds": {
+    "text": [
+     {
+      "before": "case True size,",
+      "left": "358",
+      "arrived": "390"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-04-3-corrective",
+   "kind": "figure",
+   "chapter": "ampersand",
+   "in": "rule-04-3",
+   "kinds": {
+    "text": [
+     {
+      "before": "example True size,",
+      "left": "358",
+      "arrived": "390"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-04-5",
+   "kind": "rule",
+   "chapter": "ampersand",
+   "in": "ampersand",
+   "kinds": {
+    "text": [
+     {
+      "before": "and UNDERSTAND and",
+      "left": "IMPACT",
+      "arrived": "IMPROVE, the mission’s two verbs,"
+     },
+     {
+      "before": "hinge headline Files",
+      "left": "20261028_Hinge-Diagram-V2-Display-Master.svg 20261028_Hinge-Diagram-V2-Compact-Master.svg",
+      "arrived": "20261229_Hinge-Diagram-V2-Display-Master.svg 20261229_Hinge-Diagram-V2-Compact-Master.svg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-04-5-correct",
+   "kind": "figure",
+   "chapter": "ampersand",
+   "in": "rule-04-5",
+   "kinds": {
+    "label": [
+     {
+      "was": "The hinge diagram at true size: the display master 600 pixels wide on Newsprint, with OATH and ACTION on a line through four nodes, a red ampersand B in a ring between them, two solid arcs running clockwise and the words UNDERSTAND and IMPACT beneath; and under it, side by side, the compact master at 280 pixels on Newsprint and on Charcoal.",
+      "is": "The hinge diagram at true size: the display master 600 pixels wide on Newsprint, with OATH and ACTION on a line through four nodes, a red ampersand B in a ring between them, two solid arcs running clockwise and the words UNDERSTAND and IMPROVE beneath; and under it, side by side, the compact master at 280 pixels on Newsprint and on Charcoal.",
+      "runs": [
+       {
+        "before": "words UNDERSTAND and",
+        "left": "IMPACT",
+        "arrived": "IMPROVE"
+       }
+      ]
+     },
+     {
+      "was": "The hinge diagram, display master: OATH and ACTION on a line with four nodes, ampersand B in a ring, two solid clockwise arcs, UNDERSTAND and IMPACT beneath",
+      "is": "The hinge diagram, display master: OATH and ACTION on a line with four nodes, ampersand B in a ring, two solid clockwise arcs, UNDERSTAND and IMPROVE beneath",
+      "runs": [
+       {
+        "before": "arcs, UNDERSTAND and",
+        "left": "IMPACT",
+        "arrived": "IMPROVE"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-04-6",
+   "kind": "rule",
+   "chapter": "ampersand",
+   "in": "ampersand",
+   "kinds": {
+    "text": [
+     {
+      "before": "mark’s exception (Rule",
+      "left": "03.4)",
+      "arrived": "03.4). The end mark keeps these drawings on every screen, apart from Rule 04.1’s choice of master by screen"
+     },
+     {
+      "before": "20261109_Amp-B-12px-End-Mark-Fit-B.svg 20261028_Amp-B-16px-Master.svg 20261028_Amp-B-24px-Master.svg",
+      "left": "20261028_Hinge-Badge-Display-Master.svg",
+      "arrived": "20261229_Hinge-Badge-Display-Master.svg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-04-7",
+   "kind": "rule",
+   "chapter": "ampersand",
+   "in": "ampersand",
+   "kinds": {
+    "text": [
+     {
+      "before": "tile, because B’s",
+      "left": "ink",
+      "arrived": "weight"
+     },
+     {
+      "before": "no tile Files",
+      "left": "20261028_Amp-B-Display-Master.svg",
+      "arrived": "20261229_Amp-B-Display-Master.svg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-04-8",
+   "kind": "rule",
+   "chapter": "ampersand",
+   "in": "ampersand",
+   "kinds": {
+    "text": [
+     {
+      "before": "line height Files",
+      "left": "20261028_Amp-B-Display-Master.svg",
+      "arrived": "20261229_Amp-B-Display-Master.svg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ampersand-specs",
+   "kind": "closer",
+   "chapter": "ampersand",
+   "in": "ampersand",
+   "kinds": {
+    "text": [
+     {
+      "before": "Rule 04.7 Files",
+      "left": "20261028_Amp-B-Display-Master.svg",
+      "arrived": "20261229_Amp-B-Display-Master.svg"
+     },
+     {
+      "before": "20261028_Amp-B-Display-Master.svg 20261028_Amp-B-24px-Master.svg 20261028_Amp-B-16px-Master.svg",
+      "left": "20261028_Hinge-Diagram-V2-Display-Master.svg 20261028_Hinge-Diagram-V2-Compact-Master.svg",
+      "arrived": "20261229_Hinge-Diagram-V2-Display-Master.svg 20261229_Hinge-Diagram-V2-Compact-Master.svg"
+     },
+     {
+      "before": "20261028_Hinge-Diagram-V2-Compact-Master.svg 20261109_Amp-B-14px-End-Mark-Fit-B.svg 20261109_Amp-B-12px-End-Mark-Fit-B.svg",
+      "left": "20261028_Hinge-Badge-Display-Master.svg",
+      "arrived": "20261229_Hinge-Badge-Display-Master.svg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-05-3",
+   "kind": "rule",
+   "chapter": "color",
+   "in": "color",
+   "kinds": {
+    "text": [
+     {
+      "before": "the view’s working",
+      "left": "red.",
+      "arrived": "red; in H3 and smaller on Newsprint it takes the headline’s ink (Rule 04.3)."
+     },
+     {
+      "before": "not count. Files",
+      "left": "20261028_Wordmark-16px-Master.svg",
+      "arrived": "20261229_Wordmark-16px-Master.svg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "color-specs",
+   "kind": "closer",
+   "chapter": "color",
+   "in": "color",
+   "kinds": {
+    "text": [
+     {
+      "before": "under Rule 26.8",
+      "left": "20261028_Wordmark-16px-Master.svg",
+      "arrived": "20261229_Wordmark-16px-Master.svg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-08-1",
+   "kind": "rule",
+   "chapter": "lockmark",
+   "in": "lockmark",
+   "kinds": {
+    "text": [
+     {
+      "before": "right. It has",
+      "left": "four masters. Place the 16 px master from 16 to 23",
+      "arrived": "one drawing at two weights, a small one under 48"
+     },
+     {
+      "before": "23 px and",
+      "left": "",
+      "arrived": "a display one from 48 px. Each weight has a pixel master for a 1x screen, which gives each CSS pixel one device pixel, and a smooth master for every denser screen and for print. On a 1x screen, place"
+     },
+     {
+      "before": "24 to 47",
+      "left": "px. The",
+      "arrived": "px and the"
+     },
+     {
+      "before": "48 px master",
+      "left": "",
+      "arrived": "at 48 px. Every denser screen, such as a phone, takes the smooth small master from 24 to 47 px and the smooth display master from 48 px. The 16 px master"
+     },
+     {
+      "before": "px master serves",
+      "left": "48",
+      "arrived": "16 to 23"
+     },
+     {
+      "before": "serves 48 px",
+      "left": "in",
+      "arrived": "on every screen, and"
+     },
+     {
+      "before": "px in the",
+      "left": "masthead and",
+      "arrived": "smooth display master serves every size from 49 px"
+     },
+     {
+      "before": "masthead and on",
+      "left": "covers and posters, and exactly twice that, 96 px, in",
+      "arrived": "a 1x screen,"
+     },
+     {
+      "before": "a social card’s",
+      "left": "sign-off. The",
+      "arrived": "96 px sign-off among them. In print, the smooth small master starts at 0.25 in and the smooth"
+     },
+     {
+      "before": "sign-off. The display",
+      "left": "master, drawn for our brand guide’s fifth edition, serves every other size from 49 px.",
+      "arrived": "master at 0.50 in."
+     },
+     {
+      "before": "at bottom right.",
+      "left": "The 16, 24 and 48 px masters sit on the pixel grid and draw the nodes and the lever heavier than the display master, so the drawing holds at the sizes each one serves.",
+      "arrived": ""
+     },
+     {
+      "before": "Our measurements, October",
+      "left": "and November",
+      "arrived": "to December"
+     },
+     {
+      "before": "November 2026; the",
+      "left": "48 px master, the rebuilt 24 and 48 px files and the 96 px sign-off on social cards",
+      "arrived": "pixel masters"
+     },
+     {
+      "before": "editor in November",
+      "left": "",
+      "arrived": "2026 and the two smooth masters in December"
+     },
+     {
+      "before": "pink pixel. The",
+      "left": "small",
+      "arrived": "pixel"
+     },
+     {
+      "before": "on whole pixels",
+      "left": "",
+      "arrived": "for a 1x screen"
+     },
+     {
+      "before": "moves the rest.",
+      "left": "At 48 px the display master covers 15 percent of its field",
+      "arrived": "On a denser screen and in print a pixel master’s steps show, so each weight also has a smooth master,"
+     },
+     {
+      "before": "its field with",
+      "left": "ink, against 42 percent for the 24 px master at 24 px, so the masthead and the sign-off take a 48 px master drawn",
+      "arrived": "true circles on"
+     },
+     {
+      "before": "drawn the same",
+      "left": "way, which covers 22 percent. In",
+      "arrived": "centers and links that grow with"
+     },
+     {
+      "before": "percent. In the",
+      "left": "24",
+      "arrived": "mark"
+     },
+     {
+      "before": "the 24 and",
+      "left": "48 px masters each node and",
+      "arrived": "never fall under one device pixel. A reader then meets one drawing of"
+     },
+     {
+      "before": "node and the",
+      "left": "lever is one outline on the pixel grid, so between their sizes the nodes stay whole. The 48 px master serves 48 px and exactly twice that, 96 px, where each of its pixels becomes a block of 2 by 2. At any other size its edges fall between pixels and soften.",
+      "arrived": "mark at every size."
+     },
+     {
+      "before": "and soften. Specifications",
+      "left": "Field 123.5 units square Node centers 11.75, 61.75 and 111.75 units on each axis Nodes Radius 3.8 units",
+      "arrived": ""
+     },
+     {
+      "before": "3.8 units Lever",
+      "left": "Radius 4.75 units, bottom",
+      "arrived": "Bottom"
+     },
+     {
+      "before": "bottom right, signature",
+      "left": "red",
+      "arrived": "red, in every master"
+     },
+     {
+      "before": "red --oa-color-identity-signature-on-newsprint Links",
+      "left": "1 px Stone",
+      "arrived": "Stone,"
+     },
+     {
+      "before": "and through the",
+      "left": "center",
+      "arrived": "center; 1 px wide in each pixel master and 1 unit wide in each smooth master"
+     },
+     {
+      "before": "the center --oa-color-palette-stone",
+      "left": "",
+      "arrived": "Smooth display master Field 48 units; node centers at 4.5, 23.5 and 42.5; nodes of radius 3.5; lever of radius 4.5. From 48 px on every denser screen, from 49 px on a 1x screen, at a social card’s 96 px sign-off, and in print from 0.50 in Smooth small master Field 24 units; node centers at 3.5, 11.5 and 19.5; nodes of radius 2.5; lever of radius 3.5. From 24 to 47 px on every denser screen, and in print from 0.25 in"
+     },
+     {
+      "before": "nodes; 5 px",
+      "left": "lever",
+      "arrived": "lever; from 16 to 23 px on every screen"
+     },
+     {
+      "before": "nodes; 7 px",
+      "left": "lever",
+      "arrived": "lever; from 24 to 47 px on a 1x screen"
+     },
+     {
+      "before": "lever; at 48",
+      "left": "px, and at exactly 96",
+      "arrived": ""
+     },
+     {
+      "before": "exactly 96 px",
+      "left": "in",
+      "arrived": "on"
+     },
+     {
+      "before": "px in a",
+      "left": "social card’s sign-off Display master The field and node sizes above, at every size from 49 px except a social card’s 96 px sign-off; its links stay 1 px wide at every size",
+      "arrived": "1x screen"
+     },
+     {
+      "before": "the smallest Files",
+      "left": "20261107_Lockmark-Display-Master.svg",
+      "arrived": "20261229_Lockmark-Smooth-Display-Master.svg 20261229_Lockmark-Smooth-Small-Master.svg"
+     },
+     {
+      "before": "prussian/. Place the",
+      "left": "48 px master on whole pixels at exactly 48 px, the size its pixel grid was drawn for, or at exactly 96 px in a social card’s sign-off. The",
+      "arrived": ""
+     },
+     {
+      "before": "and 48 px",
+      "left": "files this rule lists draw each node",
+      "arrived": "masters on whole pixels, on a 1x screen alone, the 48 px master at exactly 48 px. On every denser screen and in print, place the smooth master for the size. Where one page serves both kinds of screen, carry both drawings and show one with a media query: the pixel master under @media (resolution: 1dppx)"
+     },
+     {
+      "before": "node and the",
+      "left": "lever",
+      "arrived": "smooth master on every other screen,"
+     },
+     {
+      "before": "the lever as",
+      "left": "one outline;",
+      "arrived": "the masthead does for the wordmark (Rule 03.6). Our fifth edition’s display drawing and"
+     },
+     {
+      "before": "outline; the earlier",
+      "left": "files, one rect per",
+      "arrived": ""
+     },
+     {
+      "before": "rect per pixel",
+      "left": "row,",
+      "arrived": "files"
+     },
+     {
+      "before": "as the record.",
+      "left": "The display master keeps our fifth edition’s drawing, with its links held at 1 px at every size.",
+      "arrived": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-08-1-correct",
+   "kind": "figure",
+   "chapter": "lockmark",
+   "in": "rule-08-1",
+   "kinds": {
+    "text": [
+     {
+      "before": "all of it.",
+      "left": "11.75 61.75 111.75",
+      "arrived": "4.5 23.5 42.5"
+     },
+     {
+      "before": "111.75 Lever, radius",
+      "left": "4.75,",
+      "arrived": "4.5,"
+     },
+     {
+      "before": "Red Node, radius",
+      "left": "3.8",
+      "arrived": "3.5"
+     },
+     {
+      "before": "3.8 Links, 1",
+      "left": "px",
+      "arrived": "unit wide,"
+     },
+     {
+      "before": "px Stone Field",
+      "left": "123.5",
+      "arrived": "48"
+     },
+     {
+      "before": "units; node centers",
+      "left": "11.75, 61.75",
+      "arrived": "4.5, 23.5"
+     },
+     {
+      "before": "11.75, 61.75 and",
+      "left": "111.75",
+      "arrived": "42.5"
+     },
+     {
+      "before": "on each axis",
+      "left": "Display",
+      "arrived": "Smooth display"
+     },
+     {
+      "before": "from 49 px",
+      "left": "except",
+      "arrived": "on a 1x screen Smooth display master, 96 px;"
+     },
+     {
+      "before": "48 px master,",
+      "left": "96 px; only",
+      "arrived": ""
+     },
+     {
+      "before": "only for a",
+      "left": "social card’s sign-off",
+      "arrived": "1x screen Smooth display master,"
+     },
+     {
+      "before": "card’s sign-off 48",
+      "left": "px master",
+      "arrived": "px, for denser screens and print"
+     },
+     {
+      "before": "master 24 px",
+      "left": "master",
+      "arrived": "master, for a 1x screen Smooth small master, 24 px, for denser screens and print"
+     },
+     {
+      "before": "master 16 px",
+      "left": "master",
+      "arrived": "master, for every screen"
+     },
+     {
+      "before": "px, then its",
+      "left": "four",
+      "arrived": ""
+     },
+     {
+      "before": "masters at true",
+      "left": "size:",
+      "arrived": "size. First"
+     },
+     {
+      "before": "true size: the",
+      "left": "",
+      "arrived": "smooth"
+     },
+     {
+      "before": "size: the display",
+      "left": "master",
+      "arrived": "master,"
+     },
+     {
+      "before": "at 120 px",
+      "left": "",
+      "arrived": "and at 96 px, a social card’s sign-off. Then each pixel master"
+     },
+     {
+      "before": "120 px beside",
+      "left": "",
+      "arrived": "the smooth master that serves its size on denser screens and in print:"
+     },
+     {
+      "before": "48 px master",
+      "left": "drawn at 96",
+      "arrived": "with the smooth display master, and the 24"
+     },
+     {
+      "before": "at 96 px",
+      "left": "for a social card’s sign-off,",
+      "arrived": "master with the smooth small master,"
+     },
+     {
+      "before": "sign-off, then the",
+      "left": "48, 24 and",
+      "arrived": ""
+     },
+     {
+      "before": "and 16 px",
+      "left": "masters at their own sizes.",
+      "arrived": "master, which serves every screen."
+     }
+    ],
+    "label": [
+     {
+      "was": "The lockmark: nine nodes on a three by three grid joined by thin links around the edge and through the center, with a larger red node, the lever, at bottom right. Its construction at 240 pixels with the node centers and radii. Then its four masters at true size: the display master at 120 pixels, labeled for every size from 49 pixels except a social card’s sign-off, with fine links and small nodes, beside the 48 pixel master drawn at exactly 96 pixels, labeled only for a social card’s sign-off, heavier, each of its pixels a block of 2 by 2; below them the 48, 24 and 16 pixel masters at their own sizes, each heavier, with the same nine nodes, links and lever. Last, the 48 pixel master on Charcoal, in Newsprint with its red lever, and on Prussian, all in White.",
+      "is": "The lockmark: nine nodes on a three by three grid joined by links around the edge and through the center, with a larger red node, the lever, at bottom right. Its construction at 240 pixels from the smooth display master, with the node centers and radii on a field of 48 units. Then the smooth display master at true size, at 120 pixels, labeled for every size from 49 pixels on a 1x screen, and at 96 pixels, a social card’s sign-off. Below, each weight’s two masters side by side at their own sizes, the first drawn on whole pixels and the second with true circles: the 48 pixel master for a 1x screen beside the smooth display master at 48 pixels for denser screens and print, then the 24 pixel master beside the smooth small master at 24 pixels, and the 16 pixel master, for every screen. Each has the same nine nodes, links and lever. Last, the 48 pixel master on Charcoal, in Newsprint with its red lever, and on Prussian, all in White.",
+      "runs": [
+       {
+        "before": "grid joined by",
+        "left": "thin",
+        "arrived": ""
+       },
+       {
+        "before": "at 240 pixels",
+        "left": "",
+        "arrived": "from the smooth display master,"
+       },
+       {
+        "before": "node centers and",
+        "left": "radii.",
+        "arrived": "radii on a field of 48 units."
+       },
+       {
+        "before": "and radii. Then",
+        "left": "its four masters",
+        "arrived": "the smooth display master"
+       },
+       {
+        "before": "masters at true",
+        "left": "size: the display master",
+        "arrived": "size,"
+       },
+       {
+        "before": "from 49 pixels",
+        "left": "except",
+        "arrived": "on a 1x screen, and at 96 pixels,"
+       },
+       {
+        "before": "a social card’s",
+        "left": "sign-off,",
+        "arrived": "sign-off. Below, each weight’s two masters side by side at their own sizes, the first drawn on whole pixels and the second"
+       },
+       {
+        "before": "card’s sign-off, with",
+        "left": "fine links and small nodes, beside",
+        "arrived": "true circles:"
+       },
+       {
+        "before": "48 pixel master",
+        "left": "drawn at exactly 96 pixels, labeled only",
+        "arrived": ""
+       },
+       {
+        "before": "only for a",
+        "left": "social card’s sign-off, heavier, each of its",
+        "arrived": "1x screen beside the smooth display master at 48"
+       },
+       {
+        "before": "of its pixels",
+        "left": "a block of 2 by 2; below them",
+        "arrived": "for denser screens and print, then"
+       },
+       {
+        "before": "below them the",
+        "left": "48,",
+        "arrived": ""
+       },
+       {
+        "before": "the 48, 24",
+        "left": "",
+        "arrived": "pixel master beside the smooth small master at 24 pixels,"
+       },
+       {
+        "before": "48, 24 and",
+        "left": "",
+        "arrived": "the"
+       },
+       {
+        "before": "and 16 pixel",
+        "left": "masters at their own sizes, each heavier, with",
+        "arrived": "master, for every screen. Each has"
+       }
+      ]
+     },
+     {
+      "was": "Lockmark construction, display master at 240 px",
+      "is": "Lockmark construction, smooth display master at 240 px",
+      "runs": [
+       {
+        "before": "Lockmark construction,",
+        "left": "",
+        "arrived": "smooth"
+       }
+      ]
+     },
+     {
+      "was": "Lockmark, display master, at 120 px",
+      "is": "Lockmark, smooth display master, at 120 px",
+      "runs": [
+       {
+        "before": "Lockmark,",
+        "left": "",
+        "arrived": "smooth"
+       }
+      ]
+     },
+     {
+      "was": "Lockmark, 48 px master at 96 px, a social card’s sign-off",
+      "is": "Lockmark, smooth display master at 96 px, a social card’s sign-off",
+      "runs": [
+       {
+        "before": "Lockmark,",
+        "left": "48 px",
+        "arrived": "smooth display"
+       }
+      ]
+     },
+     {
+      "was": null,
+      "is": "Lockmark, smooth display master, at 48 px"
+     },
+     {
+      "was": null,
+      "is": "Lockmark, smooth small master, at 24 px"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-08-2",
+   "kind": "rule",
+   "chapter": "lockmark",
+   "in": "lockmark",
+   "kinds": {
+    "text": [
+     {
+      "before": "made for that",
+      "left": "size.",
+      "arrived": "size and screen."
+     },
+     {
+      "before": "card draws the",
+      "left": "48 px",
+      "arrived": "smooth display"
+     },
+     {
+      "before": "px master at",
+      "left": "exactly twice its size, so its nodes, links and lever still land on whole pixels,",
+      "arrived": "96 px"
+     },
+     {
+      "before": "each place draws",
+      "left": "a",
+      "arrived": "the"
+     },
+     {
+      "before": "draws a master",
+      "left": "on whole pixels, at the size it was",
+      "arrived": ""
+     },
+     {
+      "before": "was made for",
+      "left": "or at exactly twice that,",
+      "arrived": "its size and its screen,"
+     },
+     {
+      "before": "48 px and",
+      "left": "17",
+      "arrived": "15"
+     },
+     {
+      "before": "default text size,",
+      "left": "and in",
+      "arrived": "with"
+     },
+     {
+      "before": "and in the",
+      "left": "email header, from its",
+      "arrived": "lockmark at 48 px (Rule 03.6). On a 1x screen, L3’s"
+     },
+     {
+      "before": "space and the",
+      "left": "lockmark at",
+      "arrived": "lockmark’s"
+     },
+     {
+      "before": "at 48 px",
+      "left": "from its 48 px master (Rule 03.6). In",
+      "arrived": "master. On every denser screen, in the email header and in"
+     },
+     {
+      "before": "L3’s print master,",
+      "left": "with",
+      "arrived": "which holds"
+     },
+     {
+      "before": "master, with the",
+      "left": "lockmark",
+      "arrived": "lockmark’s smooth display master"
+     },
+     {
+      "before": "report and slide",
+      "left": "pages;",
+      "arrived": "pages, from the 24 px master on a 1x screen and the smooth small master on every denser screen;"
+     },
+     {
+      "before": "0.25 in in",
+      "left": "print",
+      "arrived": "print, from the smooth small master"
+     },
+     {
+      "before": "email or a",
+      "left": "letter;",
+      "arrived": "letter, from the 24 px master on a 1x screen and the smooth small master on every denser screen and in print;"
+     },
+     {
+      "before": "a chart exported",
+      "left": "alone.",
+      "arrived": "alone, from the 16 px master on every screen."
+     },
+     {
+      "before": "a report, carries",
+      "left": "it",
+      "arrived": "the smooth display master"
+     },
+     {
+      "before": "social card, 96",
+      "left": "px:",
+      "arrived": "px from"
+     },
+     {
+      "before": "96 px: the",
+      "left": "48 px master drawn at exactly twice its size, so every node, every link and the lever land on whole pixels;",
+      "arrived": "smooth display master;"
+     },
+     {
+      "before": "or poster, 48",
+      "left": "px from",
+      "arrived": "px:"
+     },
+     {
+      "before": "the 48 px",
+      "left": "master.",
+      "arrived": "master on a 1x screen and the smooth display master on every denser screen."
+     },
+     {
+      "before": "in from the",
+      "left": "",
+      "arrived": "smooth"
+     },
+     {
+      "before": "from the display",
+      "left": "master, since the 48 px",
+      "arrived": ""
+     },
+     {
+      "before": "48 px master",
+      "left": "is drawn for a screen’s pixel grid",
+      "arrived": ""
+     },
+     {
+      "before": "every channel over",
+      "left": "190.",
+      "arrived": "195."
+     },
+     {
+      "before": "8 nodes and",
+      "left": "52",
+      "arrived": "42"
+     },
+     {
+      "before": "8 nodes and",
+      "left": "22",
+      "arrived": "20"
+     },
+     {
+      "before": "8 nodes and",
+      "left": "48",
+      "arrived": "36"
+     },
+     {
+      "before": "(Rule 03.4) Files",
+      "left": "20261110_L3-Horizontal-Master.svg 20261110_L3-Horizontal-Print-Master.svg",
+      "arrived": "20261229_L3-Horizontal-Master.svg 20261229_L3-Horizontal-Print-Master.svg 20261229_Lockmark-Smooth-Display-Master.svg 20261229_Lockmark-Smooth-Small-Master.svg"
+     },
+     {
+      "before": "20261109_Lockmark-48px-Master-Outline.svg 20261109_Lockmark-24px-Master-Outline.svg 20261028_Lockmark-16px-Master.svg",
+      "left": "20261107_Lockmark-Display-Master.svg",
+      "arrived": ""
+     },
+     {
+      "before": "sets in the",
+      "left": "specifications,",
+      "arrived": "specifications and by the screen (Rule 08.1),"
+     },
+     {
+      "before": "specifications, and set",
+      "left": "it",
+      "arrived": "a pixel master"
+     },
+     {
+      "before": "on whole pixels.",
+      "left": "",
+      "arrived": "A picture made at twice its size, such as an email’s image or a slide, counts as a denser screen."
+     },
+     {
+      "before": "whole pixels. On",
+      "left": "",
+      "arrived": "a 1x"
+     },
+     {
+      "before": "lockmark already, and",
+      "left": "",
+      "arrived": "on every denser screen and"
+     },
+     {
+      "before": "and in print",
+      "left": "",
+      "arrived": "it places"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-08-3",
+   "kind": "rule",
+   "chapter": "lockmark",
+   "in": "lockmark",
+   "kinds": {
+    "text": [
+     {
+      "before": "place and from",
+      "left": "each of the four masters:",
+      "arrived": "every master:"
+     },
+     {
+      "before": "bottom right. The",
+      "left": "16, 24 and 48 px",
+      "arrived": "small"
+     },
+     {
+      "before": "the lever heavier",
+      "left": "",
+      "arrived": "for their size"
+     },
+     {
+      "before": "than the display",
+      "left": "master,",
+      "arrived": "masters,"
+     }
+    ]
+   }
+  },
+  {
+   "id": "lockmark-specs",
+   "kind": "closer",
+   "chapter": "lockmark",
+   "in": "lockmark",
+   "kinds": {
+    "text": [
+     {
+      "before": "Rule 08.1 Files",
+      "left": "20261107_Lockmark-Display-Master.svg",
+      "arrived": "20261229_Lockmark-Smooth-Display-Master.svg 20261229_Lockmark-Smooth-Small-Master.svg"
+     },
+     {
+      "before": "20261109_Lockmark-48px-Master-Outline.svg 20261109_Lockmark-24px-Master-Outline.svg 20261028_Lockmark-16px-Master.svg",
+      "left": "20261110_L3-Horizontal-Master.svg 20261110_L3-Horizontal-Print-Master.svg",
+      "arrived": "20261229_L3-Horizontal-Master.svg 20261229_L3-Horizontal-Print-Master.svg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "pillar-icons",
+   "kind": "chapter",
+   "chapter": "pillar-icons",
+   "in": "page",
+   "kinds": {
+    "text": [
+     {
+      "before": "its word. At",
+      "left": "16",
+      "arrived": "16, 24"
+     },
+     {
+      "before": "At 16 and",
+      "left": "24",
+      "arrived": "48"
+     },
+     {
+      "before": "redrawn on whole",
+      "left": "pixels",
+      "arrived": "pixels,"
+     },
+     {
+      "before": "a 1 px",
+      "left": "line,",
+      "arrived": "line at 16 and 24 px and a 2 px line at 48 px,"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-09-1",
+   "kind": "rule",
+   "chapter": "pillar-icons",
+   "in": "pillar-icons",
+   "kinds": {
+    "text": [
+     {
+      "before": "to a line",
+      "left": "",
+      "arrived": "48 px icons The 48 px drawing with its 2 px line (Rule 09.3), so each icon holds its weight beside its bold word"
+     },
+     {
+      "before": "whole pixels at",
+      "left": "16",
+      "arrived": "16, 24"
+     },
+     {
+      "before": "at 16 and",
+      "left": "24",
+      "arrived": "48"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-09-3",
+   "kind": "rule",
+   "chapter": "pillar-icons",
+   "in": "pillar-icons",
+   "kinds": {
+    "text": [
+     {
+      "before": "guide’s stylesheet switches.",
+      "left": "From",
+      "arrived": "At"
+     },
+     {
+      "before": "px, draw the",
+      "left": "master.",
+      "arrived": "48 px drawing, which has a 2 px line: its pixel fit on screens under 2x, and the master with its line set to 5.33 units from 2x. Above 48 px, and inside a tile, draw the master as it is."
+     },
+     {
+      "before": "screens under 2x;",
+      "left": "",
+      "arrived": "from 2x,"
+     },
+     {
+      "before": "2x; the master",
+      "left": "from 2x",
+      "arrived": "with its line at 4.3 units"
+     },
+     {
+      "before": "--oa-size-icon-medium 48 px",
+      "left": "",
+      "arrived": "The 48 px drawing, with a 2 px line: its pixel fit on screens under 2x,"
+     },
+     {
+      "before": "48 px and",
+      "left": "up",
+      "arrived": "the master at that line from 2x --oa-size-icon-large Over 48 px, and inside a tile"
+     },
+     {
+      "before": "whole pixel sizes",
+      "left": "--oa-size-icon-large",
+      "arrived": ""
+     },
+     {
+      "before": "1 px in",
+      "left": "each",
+      "arrived": "the 16 and 24 px fits and 2 px in the 48 px"
+     },
+     {
+      "before": "128 in each",
+      "left": "master",
+      "arrived": "master, set to 4.3 units at 24 px and to 5.33 units at 48 px from 2x"
+     },
+     {
+      "before": "20261110_Pillar-Icon-CL-021-Connect-16px-Black.svg 20261110_Pillar-Icon-CL-022-Act-24px-Black.svg 20261110_Pillar-Icon-CL-022-Act-16px-Black.svg",
+      "left": "",
+      "arrived": "20261229_Pillar-Icon-CL-019-Explain-48px-Black.svg 20261229_Pillar-Icon-CL-020-Track-48px-Black.svg 20261229_Pillar-Icon-CL-021-Connect-48px-Black.svg 20261229_Pillar-Icon-CL-022-Act-48px-Black.svg"
+     },
+     {
+      "before": "Write a 24",
+      "left": "",
+      "arrived": "px or 48"
+     },
+     {
+      "before": "class=\"oa-at-1x\" href=\"#oa-sym-cl-020-24px\"/><use class=\"oa-at-2x\"",
+      "left": "href=\"#oa-sym-cl-020\"/>.",
+      "arrived": "href=\"#oa-sym-cl-020\"/>; at 48 px the fit is #oa-sym-cl-020-48px."
+     },
+     {
+      "before": "pixels per CSS",
+      "left": "pixel",
+      "arrived": "pixel, and sets its line there,"
+     },
+     {
+      "before": ".oa-at-2x { display:",
+      "left": "inline",
+      "arrived": "inline; --oa-icon-line: 4.3 } .oa-at-1x[href$=\"-48px\"] + .oa-at-2x { --oa-icon-line: 5.33 } .oa-at-2x[href$=\"-cl-051\"] { --oa-icon-line: initial"
+     },
+     {
+      "before": "inline } }.",
+      "left": "",
+      "arrived": "Take the symbols from the guide’s sprite, where each stroke of a master reads --oa-icon-line; a master placed from its own file keeps its own line."
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-09-3-correct",
+   "kind": "figure",
+   "chapter": "pillar-icons",
+   "in": "rule-09-3",
+   "kinds": {
+    "label": [
+     {
+      "was": "The four pillar icons at true size at 16, 24, 48 and 96 pixels, one row per pillar with its word first: Explain, Track, Connect and Act, every icon in one color. At 16 and 24 pixels each is a pixel fit, a 1 pixel line drawn on whole pixels. Below, Track’s 16 and 24 pixel fits as a standard screen draws them, enlarged four times, every pixel full or empty.",
+      "is": "The four pillar icons at true size at 16, 24, 48 and 96 pixels, one row per pillar with its word first: Explain, Track, Connect and Act, every icon in one color. At 16, 24 and 48 pixels each is a pixel fit drawn on whole pixels, with a 1 pixel line at 16 and 24 and a 2 pixel line at 48. At 96 pixels each is its master. Below, Track’s 16 and 24 pixel fits as a standard screen draws them, enlarged four times, every pixel full or empty.",
+      "runs": [
+       {
+        "before": "one color. At",
+        "left": "16",
+        "arrived": "16, 24"
+       },
+       {
+        "before": "At 16 and",
+        "left": "24",
+        "arrived": "48"
+       },
+       {
+        "before": "is a pixel",
+        "left": "fit,",
+        "arrived": "fit drawn on whole pixels, with"
+       },
+       {
+        "before": "1 pixel line",
+        "left": "drawn on whole pixels.",
+        "arrived": "at 16 and 24 and a 2 pixel line at 48. At 96 pixels each is its master."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "pillar-icons-specs",
+   "kind": "closer",
+   "chapter": "pillar-icons",
+   "in": "pillar-icons",
+   "kinds": {
+    "text": [
+     {
+      "before": "20261110_Pillar-Icon-CL-021-Connect-16px-Black.svg 20261110_Pillar-Icon-CL-022-Act-24px-Black.svg 20261110_Pillar-Icon-CL-022-Act-16px-Black.svg",
+      "left": "",
+      "arrived": "20261229_Pillar-Icon-CL-019-Explain-48px-Black.svg 20261229_Pillar-Icon-CL-020-Track-48px-Black.svg 20261229_Pillar-Icon-CL-021-Connect-48px-Black.svg 20261229_Pillar-Icon-CL-022-Act-48px-Black.svg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-10-4",
+   "kind": "rule",
+   "chapter": "symbols",
+   "in": "symbols",
+   "kinds": {
+    "text": [
+     {
+      "before": "From 2x the",
+      "left": "master’s half-pixel",
+      "arrived": "master draws, with its"
+     },
+     {
+      "before": "master’s half-pixel line",
+      "left": "covers",
+      "arrived": "set to 4.3 units, 0.8 px, so"
+     },
+     {
+      "before": "line covers a",
+      "left": "whole device pixel, so the master draws there.",
+      "arrived": "symbol holds its weight beside its word."
+     },
+     {
+      "before": "screens under 2x;",
+      "left": "",
+      "arrived": "from 2x,"
+     },
+     {
+      "before": "2x; the master",
+      "left": "from 2x",
+      "arrived": "with its line at 4.3 units. Market Power, CL-051, keeps the master’s own line, since its gaps fill at the heavier one"
+     },
+     {
+      "before": "in each fit;",
+      "left": "",
+      "arrived": "from 2x at 24 px,"
+     },
+     {
+      "before": "fit; the master’s",
+      "left": "0.50",
+      "arrived": "line set"
+     },
+     {
+      "before": "master’s 0.50 to",
+      "left": "0.63 px at 24",
+      "arrived": "4.3 units, 0.8"
+     },
+     {
+      "before": "at 24 px;",
+      "left": "",
+      "arrived": "the master’s own"
+     },
+     {
+      "before": "stylesheet switches the",
+      "left": "two",
+      "arrived": "two, and sets the master’s line from 2x,"
+     },
+     {
+      "before": ".oa-at-2x { display:",
+      "left": "inline",
+      "arrived": "inline; --oa-icon-line: 4.3 } .oa-at-1x[href$=\"-48px\"] + .oa-at-2x { --oa-icon-line: 5.33 } .oa-at-2x[href$=\"-cl-051\"] { --oa-icon-line: initial"
+     },
+     {
+      "before": "inline } }.",
+      "left": "",
+      "arrived": "Take the symbols from the guide’s sprite, where each stroke of a master reads --oa-icon-line; a master placed from its own file keeps its own line."
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-12-index",
+   "kind": "figure",
+   "chapter": "graphic-devices",
+   "in": "graphic-devices",
+   "kinds": {
+    "text": [
+     {
+      "before": "whole: understand, then",
+      "left": "impact",
+      "arrived": "improve"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-12-2",
+   "kind": "rule",
+   "chapter": "graphic-devices",
+   "in": "graphic-devices",
+   "kinds": {
+    "text": [
+     {
+      "before": "of B Files",
+      "left": "20261028_Amp-B-Display-Master.svg",
+      "arrived": "20261229_Amp-B-Display-Master.svg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-12-watermark-correct",
+   "kind": "figure",
+   "chapter": "graphic-devices",
+   "in": "rule-12-2",
+   "kinds": {
+    "text": [
+     {
+      "before": "Illustrative Research brief",
+      "left": "The decision behind",
+      "arrived": "Who wrote"
+     },
+     {
+      "before": "decision behind the",
+      "left": "service.",
+      "arrived": "contract?"
+     }
+    ],
+    "label": [
+     {
+      "was": "Two Illustrative pages at true size. A report page on Newsprint headed Research brief, The decision behind the service., with a paragraph at left, and a very large ampersand B in Charcoal at 8 percent in the open right margin, sunk through the page’s foot with its beak whole inside the page. A section opener on Charcoal headed Track, Follow the decision and keep its record within reach., with the same B in Newsprint at 10 percent in its right margin. Neither watermark sits behind any words.",
+      "is": "Two Illustrative pages at true size. A report page on Newsprint headed Research brief, Who wrote the contract?, with a paragraph at left, and a very large ampersand B in Charcoal at 8 percent in the open right margin, sunk through the page’s foot with its beak whole inside the page. A section opener on Charcoal headed Track, Follow the decision and keep its record within reach., with the same B in Newsprint at 10 percent in its right margin. Neither watermark sits behind any words.",
+      "runs": [
+       {
+        "before": "headed Research brief,",
+        "left": "The decision behind",
+        "arrived": "Who wrote"
+       },
+       {
+        "before": "decision behind the",
+        "left": "service.,",
+        "arrived": "contract?,"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-12-watermark-failure",
+   "kind": "figure",
+   "chapter": "graphic-devices",
+   "in": "rule-12-2",
+   "kinds": {
+    "text": [
+     {
+      "before": "Illustrative Research brief",
+      "left": "The decision behind",
+      "arrived": "Who wrote"
+     },
+     {
+      "before": "decision behind the",
+      "left": "service.",
+      "arrived": "contract?"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-12-3",
+   "kind": "rule",
+   "chapter": "graphic-devices",
+   "in": "graphic-devices",
+   "kinds": {
+    "text": [
+     {
+      "before": "a favicon Files",
+      "left": "20261028_L8-Monogram-Master.svg 20261028_L8-Monogram-Master-Prussian-White.svg",
+      "arrived": "20261229_L8-Monogram-Master.svg 20261229_L8-Monogram-Master-Prussian-White.svg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-12-4",
+   "kind": "rule",
+   "chapter": "graphic-devices",
+   "in": "graphic-devices",
+   "kinds": {
+    "text": [
+     {
+      "before": "or ampersands Files",
+      "left": "20261028_Amp-B-Display-Master.svg",
+      "arrived": "20261229_Amp-B-Display-Master.svg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "graphic-devices-specs",
+   "kind": "closer",
+   "chapter": "graphic-devices",
+   "in": "graphic-devices",
+   "kinds": {
+    "text": [
+     {
+      "before": "Rule 12.9 Files",
+      "left": "20261028_Amp-B-Display-Master.svg 20261028_L8-Monogram-Master.svg 20261028_L8-Monogram-Master-Prussian-White.svg",
+      "arrived": "20261229_Amp-B-Display-Master.svg 20261229_L8-Monogram-Master.svg 20261229_L8-Monogram-Master-Prussian-White.svg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-14-141",
+   "kind": "rule",
+   "chapter": "data-visualization",
+   "in": "data-visualization",
+   "kinds": {
+    "text": [
+     {
+      "before": "crop with the",
+      "left": "48 px lockmark",
+      "arrived": "lockmark’s smooth display"
+     },
+     {
+      "before": "px lockmark master",
+      "left": "drawn",
+      "arrived": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-17-lever-correct",
+   "kind": "figure",
+   "chapter": "motion-and-states",
+   "in": "motion-and-states",
+   "kinds": {
+    "text": [
+     {
+      "before": "pixels from the",
+      "left": "",
+      "arrived": "smooth"
+     },
+     {
+      "before": "at 48 px",
+      "left": "Display",
+      "arrived": "Smooth display"
+     },
+     {
+      "before": "at 48 px",
+      "left": "Display",
+      "arrived": "Smooth display"
+     },
+     {
+      "before": "px and the",
+      "left": "",
+      "arrived": "smooth"
+     }
+    ]
+   }
+  },
+  {
+   "id": "code-c-18-masthead",
+   "kind": "figure",
+   "chapter": "components",
+   "in": "rule-18-6",
+   "kinds": {
+    "text": [
+     {
+      "before": "21.876Q13.71 23 10.508",
+      "left": "23ZM189.95 23Q186.898 23 184.312 21.87Q181.726 20.741 180.231 18.478Q178.732 15.827 178.732 12.016Q178.732 8.189 180.231 5.522Q181.726 3.248 184.312 2.124Q186.898 1 189.95 1Q192.674 1 194.869 2.124Q197.061 3.248 198.342 5.719Q199.623 8.189 199.623 12.016Q199.623 15.827 198.342 18.488Q197.061 20.752 194.869 21.876Q192.674 23 189.95 23ZM220.763 1V23H216.529L208.24 10.302H208.079V23H202.846V1H207.365L215.598 13.668H215.763V1ZM27.318 23H21.578L28.623 1H36.318L43.579 23H37.579L36.116 18H28.885ZM111.506 23H106.211L113.464 1H120.399L128.217 23H122.219L120.817 18H113.271ZM60.847 23V1H66.029V10H74.847V1H79.847V23H74.847V14H66.029V23ZM138.741",
+      "arrived": "23ZM10.508 19Q12.221 19 13.455 18.191Q14.688 17.382 15.344 15.827Q16 14.272 16 12.016Q16 9.745 15.344 8.18Q14.688 6.618 13.455 5.809Q12.221 5 10.508 5Q8.795 5 7.562 5.809Q6.331 6.618 5.666 8.18Q5 9.745 5 12.016Q5 14.272 5.666 15.827Q6.331 17.382 7.562 18.191Q8.795 19 10.508 19ZM27 23H21L28 1H36L43 23H37L35.615 18H28.385ZM34.403 14L32.1 6.4H31.9L29.597 14ZM40 5V1H59V5H52V23H47V5ZM61 23V1H66V10H75V1H80V23H75V14H66V23ZM112 23H106L113 1H121L128 23H122L120.615 18H113.385ZM119.403 14L117.1 6.4H116.9L114.597 14ZM138.741"
+     },
+     {
+      "before": "22.404Q141.035 23 138.741",
+      "left": "23ZM149.707 5V1H168.016V5H161.362V23H155.977V5ZM40.5 5V1H58.808V5H52.154V23H47.052V5ZM10.508 19Q12.221",
+      "arrived": "23ZM150 5V1H169V5H162V23H157V5ZM176 1V23H171V1ZM189.508 23Q186.29 23 183.919 21.87Q181.548 20.741 180.275 18.478Q179 15.827 179 12.016Q179 8.189 180.275 5.522Q181.548 3.248 183.919 2.124Q186.29 1 189.508 1Q192.71 1 195.075 2.124Q197.44 3.248 198.719 5.522Q200 8.189 200 12.016Q200 15.827 198.719 18.488Q197.44 20.752 195.075 21.876Q192.71 23 189.508 23ZM189.508 19Q191.221"
+     },
+     {
+      "before": "5V1H58.808V5H52.154V23H47.052V5ZM10.508 19Q12.221 19",
+      "left": "13.455 18.191Q14.688",
+      "arrived": "192.455 18.191Q193.688"
+     },
+     {
+      "before": "13.455 18.191Q14.688 17.382",
+      "left": "15.344 15.827Q16",
+      "arrived": "194.344 15.827Q195"
+     },
+     {
+      "before": "15.344 15.827Q16 14.272",
+      "left": "16 12.016Q16",
+      "arrived": "195 12.016Q195"
+     },
+     {
+      "before": "16 12.016Q16 9.745",
+      "left": "15.344 8.18Q14.688",
+      "arrived": "194.344 8.18Q193.688"
+     },
+     {
+      "before": "15.344 8.18Q14.688 6.618",
+      "left": "13.455 5.809Q12.221",
+      "arrived": "192.455 5.809Q191.221"
+     },
+     {
+      "before": "13.455 5.809Q12.221 5",
+      "left": "10.508 5Q8.795",
+      "arrived": "189.508 5Q187.795"
+     },
+     {
+      "before": "10.508 5Q8.795 5",
+      "left": "7.562 5.809Q6.331",
+      "arrived": "186.562 5.809Q185.331"
+     },
+     {
+      "before": "7.562 5.809Q6.331 6.618",
+      "left": "5.666 8.18Q5",
+      "arrived": "184.666 8.18Q184"
+     },
+     {
+      "before": "5.666 8.18Q5 9.745",
+      "left": "5 12.016Q5",
+      "arrived": "184 12.016Q184"
+     },
+     {
+      "before": "5 12.016Q5 14.272",
+      "left": "5.666 15.827Q6.331",
+      "arrived": "184.666 15.827Q185.331"
+     },
+     {
+      "before": "5.666 15.827Q6.331 17.382",
+      "left": "7.562 18.191Q8.795",
+      "arrived": "186.562 18.191Q187.795"
+     },
+     {
+      "before": "7.562 18.191Q8.795 19",
+      "left": "10.508 19ZM189.95 19Q191.408 19 192.457 18.191Q193.507 17.382 194.065 15.827Q194.623 14.272 194.623 12.016Q194.623 9.745 194.065 8.18Q193.507 6.618 192.457 5.809Q191.408 5 189.906 5Q188.404 5 187.17 5.809Q185.937 6.618 185.274 8.18Q184.608 9.745 184.608 12.016Q184.608 14.272 185.274 15.827Q185.937 17.382 187.17 18.191Q188.404 19 189.95 19ZM175.732 1V23H170.732V1ZM119.696 14 117.566 6.4H117.364L114.682 14ZM34.946 14 32.723 6.4H32.521L30.139 14Z\"/>",
+      "arrived": "189.508 19ZM221 1V23H216.74L208 9.875V23H203V1H207.26L216 14.125V1Z\"/>"
+     },
+     {
+      "before": "14.157Q8.543 15 6.505",
+      "left": "15ZM131.311 15Q129.667 15 128.227 14.153Q126.787 13.306 125.835 11.702Q124.882 10.187 124.882 8.009Q124.882 5.823 125.835 4.298Q126.787 2.686 128.227 1.843Q129.667 1 131.311 1Q132.945 1 134.262 1.843Q135.577 2.686 136.346 4.254Q137.114 5.823 137.114 8.009Q137.114 10.187 136.346 11.707Q135.577 13.314 134.262 14.157Q132.945 15 131.311 15ZM76.312 15H73.055L77.291 1H81.862L87.074 15H83.076L82.057 12H77.158ZM18.636 15H14.77L19.623 1H23.637L28.772 15H24.772L23.901 12H19.461ZM151.17 1V15H148.629L143.676 6.919H143.584V15H140.456V1H143.175L148.071 9.061H148.17V1ZM42.042 15V1H45.493V6H51.042V1H54.042V15H51.042V9H45.493V15ZM95.06",
+      "arrived": "15ZM6.505 12Q7.595 12 8.38 11.538Q9.165 11.075 9.583 10.187Q10 9.298 10 8.009Q10 6.711 9.583 5.817Q9.165 4.925 8.38 4.462Q7.595 4 6.505 4Q5.415 4 4.63 4.462Q3.847 4.925 3.424 5.817Q3 6.711 3 8.009Q3 9.298 3.424 10.187Q3.847 11.075 4.63 11.538Q5.415 12 6.505 12ZM19 15H15L20 1H24L29 15H25L24.22 12H19.78ZM23.5 9L22.2 4.5H21.8L20.5 9ZM28 4V1H39V4H35V15H32V4ZM42 15V1H45V6H51V1H54V15H51V9H45V15ZM77 15H73L78 1H82L87 15H83L82.22 12H77.78ZM81.5 9L80.2 4.5H79.8L78.5 9ZM95.06"
+     },
+     {
+      "before": "14.553Q96.589 15 95.06",
+      "left": "15ZM103.27 4V1H115.341V4H111.001V15H107.084V4ZM27.846 4V1H38.989V4H34.649V15H31.263V4ZM6.505 12Q7.595",
+      "arrived": "15ZM104 4V1H115V4H111V15H108V4ZM121 1V15H118V1ZM130.505 15Q128.457 15 126.993 14.153Q125.529 13.306 124.765 11.702Q124 10.187 124 8.009Q124 5.823 124.765 4.298Q125.529 2.686 126.993 1.843Q128.457 1 130.505 1Q132.543 1 134.003 1.843Q135.464 2.686 136.231 4.298Q137 5.823 137 8.009Q137 10.187 136.231 11.707Q135.464 13.314 134.003 14.157Q132.543 15 130.505 15ZM130.505 12Q131.595"
+     },
+     {
+      "before": "4V1H38.989V4H34.649V15H31.263V4ZM6.505 12Q7.595 12",
+      "left": "8.38 11.538Q9.165",
+      "arrived": "132.38 11.538Q133.165"
+     },
+     {
+      "before": "8.38 11.538Q9.165 11.075",
+      "left": "9.583 10.187Q10",
+      "arrived": "133.583 10.187Q134"
+     },
+     {
+      "before": "9.583 10.187Q10 9.298",
+      "left": "10 8.009Q10",
+      "arrived": "134 8.009Q134"
+     },
+     {
+      "before": "10 8.009Q10 6.711",
+      "left": "9.583 5.817Q9.165",
+      "arrived": "133.583 5.817Q133.165"
+     },
+     {
+      "before": "9.583 5.817Q9.165 4.925",
+      "left": "8.38 4.462Q7.595",
+      "arrived": "132.38 4.462Q131.595"
+     },
+     {
+      "before": "8.38 4.462Q7.595 4",
+      "left": "6.505 4Q5.415",
+      "arrived": "130.505 4Q129.415"
+     },
+     {
+      "before": "6.505 4Q5.415 4",
+      "left": "4.63 4.462Q3.847",
+      "arrived": "128.63 4.462Q127.847"
+     },
+     {
+      "before": "4.63 4.462Q3.847 4.925",
+      "left": "3.424 5.817Q3",
+      "arrived": "127.424 5.817Q127"
+     },
+     {
+      "before": "3.424 5.817Q3 6.711",
+      "left": "3 8.009Q3",
+      "arrived": "127 8.009Q127"
+     },
+     {
+      "before": "3 8.009Q3 9.298",
+      "left": "3.424 10.187Q3.847",
+      "arrived": "127.424 10.187Q127.847"
+     },
+     {
+      "before": "3.424 10.187Q3.847 11.075",
+      "left": "4.63 11.538Q5.415",
+      "arrived": "128.63 11.538Q129.415"
+     },
+     {
+      "before": "4.63 11.538Q5.415 12",
+      "left": "6.505 12ZM121.33 1V15H118.33V1ZM131.311 12Q132.185 12 132.815 11.538Q133.445 11.075 133.78 10.187Q134.115 9.298 134.115 8.009Q134.115 6.711 133.78 5.817Q133.445 4.925 132.815 4.462Q132.185 4 131.311 4Q130.436 4 129.806 4.462Q129.177 4.925 128.838 5.817Q128.498 6.711 128.498 8.009Q128.498 9.298 128.838 10.187Q129.177 11.075 129.806 11.538Q130.436 12 131.311 12ZM81.038 9 79.449 4.323H79.324L78.005 9ZM23.031 9 21.673 4.323H21.572L20.286 9Z\"/>",
+      "arrived": "130.505 12ZM151 1V15H148.43L143 6.506V15H140V1H142.57L148 9.494V1Z\"/>"
+     },
+     {
+      "before": "2 62.5 2Z\"/>",
+      "left": "",
+      "arrived": "</svg> <svg class=\"oa-masthead-wm oa-masthead-wm--d\" width=\"217.4\" height=\"24\" role=\"img\" aria-label=\"Oath &amp; Action\" focusable=\"false\" data-red=\"signature\" viewBox=\"0 0 978.31 108\"> <path class=\"oa-masthead-ink\" fill=\"currentColor\" d=\"M47.72 105.34Q34.23 105.34 23.39 99.37Q12.55 93.4 6.28 81.95Q0 70.51 0 54.07Q0 37.56 6.28 26.05Q12.55 14.54 23.39 8.6Q34.23 2.66 47.72 2.66Q61.14 2.66 71.95 8.6Q82.76 14.54 89.06 26.05Q95.37 37.56 95.37 54.07Q95.37 70.51 89.06 81.99Q82.76 93.46 71.95 99.4Q61.14 105.34 47.72 105.34ZM835.77 105.34Q822.28 105.34 811.44 99.37Q800.6 93.4 794.33 81.95Q788.05 70.51 788.05 54.07Q788.05 37.56 794.33 26.05Q800.6 14.54 811.44 8.6Q822.28 2.66 835.77 2.66Q849.19 2.66 860 8.6Q870.8 14.54 877.11 26.05Q883.42 37.56 883.42 54.07Q883.42 70.51 877.11 81.99Q870.8 93.46 860 99.4Q849.19 105.34 835.77 105.34ZM978.31 4V104H957.9L918.11 46.28H917.37V104H893.27V4H914.08L953.41 61.58H954.21V4ZM119.13 104H93.16L126.99 4H159.07L192.83 104H166.92L160.32 82.99H125.73ZM495.65 104H469.68L503.5 4H535.58L569.34 104H543.44L536.84 82.99H502.25ZM272.42 104V4H296.51V44.13H335.98V4H360.07V104H335.98V63.8H296.51V104ZM614.58 105.34Q601.02 105.34 590.32 99.37Q579.61 93.4 573.41 81.95Q567.2 70.51 567.2 54.07Q567.2 37.56 573.47 26.05Q579.75 14.54 590.52 8.6Q601.29 2.66 614.58 2.66Q623.64 2.66 631.36 5.17Q639.08 7.69 644.95 12.52Q650.82 17.36 654.45 24.34Q658.07 31.32 659.01 40.31H634.58Q634.11 36.55 632.6 33.5Q631.09 30.44 628.57 28.3Q626.06 26.15 622.7 24.97Q619.35 23.8 615.18 23.8Q607.94 23.8 602.7 27.39Q597.47 30.98 594.65 37.72Q591.83 44.47 591.83 54.07Q591.83 63.93 594.68 70.68Q597.53 77.42 602.73 80.81Q607.94 84.2 615.12 84.2Q619.08 84.2 622.37 83.16Q625.65 82.12 628.17 80.14Q630.69 78.16 632.33 75.31Q633.98 72.46 634.58 68.83H659.01Q658.34 75.48 655.18 81.99Q652.03 88.5 646.43 93.77Q640.82 99.03 632.84 102.19Q624.85 105.34 614.58 105.34ZM181.28 23.66V4H265.71V23.66H235.38V104H211.62V23.66ZM662.97 23.66V4H747.4V23.66H717.07V104H693.31V23.66ZM778.2 4V104H754.11V4ZM835.77 84.2Q842.95 84.2 848.12 80.71Q853.29 77.22 856.04 70.51Q858.79 63.8 858.79 54.07Q858.79 44.27 856.04 37.52Q853.29 30.78 848.12 27.29Q842.95 23.8 835.77 23.8Q828.59 23.8 823.42 27.29Q818.25 30.78 815.47 37.52Q812.68 44.27 812.68 54.07Q812.68 63.8 815.47 70.51Q818.25 77.22 823.42 80.71Q828.59 84.2 835.77 84.2ZM47.72 84.2Q54.9 84.2 60.07 80.71Q65.24 77.22 67.99 70.51Q70.74 63.8 70.74 54.07Q70.74 44.27 67.99 37.52Q65.24 30.78 60.07 27.29Q54.9 23.8 47.72 23.8Q40.54 23.8 35.37 27.29Q30.21 30.78 27.42 37.52Q24.63 44.27 24.63 54.07Q24.63 63.8 27.42 70.51Q30.21 77.22 35.37 80.71Q40.54 84.2 47.72 84.2ZM154.55 64.6 143.43 29.17H142.62L131.5 64.6ZM531.07 64.6 519.95 29.17H519.14L508.02 64.6Z\"/> <path class=\"oa-masthead-amp\" d=\"M409.54 2.66C395.83 2.66 384.4 12 384.4 27.43C384.4 37.43 388.4 45.71 396.69 53.71C385.26 60.86 369.4 69.43 369.4 80.29C369.4 94.86 385.83 105.34 404.97 105.34C417.54 105.34 427.54 102.29 436.11 96C441.26 101.43 447.83 104 455.83 104H462.69V92C456.97 91.71 451.4 87.71 448.54 80.29C450.83 74 453.54 67.14 453.54 58.57V48.57H434.11V58H438.4C439.69 58 440.4 59.43 440.4 62V71.29L419.54 54.14C425.83 46.43 433.26 40.29 433.26 27.14C433.26 12.86 422.69 2.66 409.54 2.66ZM426.69 89.86C420.97 91.86 416.97 92.49 410.4 92.49C400.11 92.49 391.11 87.43 391.11 77.43C391.11 71.14 396.26 66.86 402.83 63.71ZM408.11 15.23C413.26 15.23 415.54 19.43 415.54 24.86C415.54 32.57 413.83 41 410.4 47.29C405.54 41.57 401.97 30.57 401.97 24.29C401.97 19.14 403.83 15.23 408.11 15.23Z\"/>"
+     },
+     {
+      "before": "Masthead: the wordmark",
+      "left": "from its 24 px master",
+      "arrived": ""
+     },
+     {
+      "before": "text-decoration-thickness: var(--oa-border-width-underline-hover); }",
+      "left": "",
+      "arrived": "/* The wordmark has three drawings, and the masthead shows one. The display master is the default, in print too. On a screen that gives each CSS pixel one device pixel, the 24 px master draws in its place. */"
+     },
+     {
+      "before": ".oa-masthead-wm { display:",
+      "left": "block;",
+      "arrived": "none;"
+     },
+     {
+      "before": "flex: none; }",
+      "left": ".oa-masthead-wm--16",
+      "arrived": ".oa-masthead-wm--d { display: block; } @media (resolution: 1dppx), (-webkit-device-pixel-ratio: 1) { .oa-masthead-wm--d"
+     },
+     {
+      "before": "{ display: none;",
+      "left": "",
+      "arrived": "} .oa-masthead-wm--24 { display: block; }"
+     },
+     {
+      "before": "none; } }",
+      "left": "",
+      "arrived": "/* Under 25rem of room the wordmark stands 16 px tall. There the 16 px master serves every screen under 2x, and the display master takes over from 2x and in print. */"
+     },
+     {
+      "before": "(max-width: 25rem) {",
+      "left": ".oa-masthead-wm--24",
+      "arrived": ".oa-masthead-wm--24, .oa-masthead-wm--d"
+     },
+     {
+      "before": "{ display: block;",
+      "left": "",
+      "arrived": "} } @media print, (min-resolution: 2dppx) { @container (max-width: 25rem) { .oa-masthead-wm--16 { display: none; } .oa-masthead-wm--d { display: block; width: auto; height: 16px; }"
+     }
+    ],
+    "label": [
+     {
+      "was": null,
+      "is": "Oath & Action"
+     },
+     {
+      "was": null,
+      "is": "Oath & Action"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-20-1",
+   "kind": "rule",
+   "chapter": "web",
+   "in": "web",
+   "kinds": {
+    "text": [
+     {
+      "before": "px tall: L3",
+      "left": "",
+      "arrived": "at the left margin,"
+     },
+     {
+      "before": "on whole pixels,",
+      "left": "at the left margin;",
+      "arrived": "on a 1x screen and from its print master, 48 px tall, on every denser screen;"
+     },
+     {
+      "before": "56 px bar:",
+      "left": "L1",
+      "arrived": "L1, 24 px tall, and Menu,"
+     },
+     {
+      "before": "by 24 px,",
+      "left": "",
+      "arrived": "on a 1x screen"
+     },
+     {
+      "before": "24 px, and",
+      "left": "Menu;",
+      "arrived": "from the display master on every denser screen;"
+     },
+     {
+      "before": "152 by 16",
+      "left": "",
+      "arrived": "px, on every screen under 2x and from the display master, 16"
+     },
+     {
+      "before": "by 16 px",
+      "left": "",
+      "arrived": "tall, from 2x"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-20-3",
+   "kind": "rule",
+   "chapter": "web",
+   "in": "web",
+   "kinds": {
+    "text": [
+     {
+      "before": "the strip: the",
+      "left": "lockmark’s",
+      "arrived": "lockmark at 24 px, from its"
+     },
+     {
+      "before": "lockmark’s 24 px",
+      "left": "master,",
+      "arrived": "master on a 1x screen and its smooth small master on every denser screen,"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-20-9-correct",
+   "kind": "figure",
+   "chapter": "web",
+   "in": "rule-20-9",
+   "kinds": {
+    "text": [
+     {
+      "before": "page, first screen",
+      "left": "77.6",
+      "arrived": "77.7"
+     },
+     {
+      "before": "Track, Connect, Act",
+      "left": "71.0",
+      "arrived": "71.1"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-20-10",
+   "kind": "rule",
+   "chapter": "web",
+   "in": "web",
+   "kinds": {
+    "text": [
+     {
+      "before": "left; the lockmark’s",
+      "left": "48 px",
+      "arrived": "smooth display"
+     },
+     {
+      "before": "px master at",
+      "left": "twice its size,",
+      "arrived": "96 px,"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-22-2",
+   "kind": "rule",
+   "chapter": "newsletter-and-email",
+   "in": "newsletter-and-email",
+   "kinds": {
+    "text": [
+     {
+      "before": "on Charcoal: the",
+      "left": "24",
+      "arrived": "display master, centered, its capitals 264"
+     },
+     {
+      "before": "the 24 px",
+      "left": "master filling the file’s height,",
+      "arrived": "tall,"
+     },
+     {
+      "before": "at each side",
+      "left": "",
+      "arrived": "1.13 times"
+     },
+     {
+      "before": "phone, capitals 18.3",
+      "left": "px, inside the 24",
+      "arrived": ""
+     },
+     {
+      "before": "the 24 px",
+      "left": "master’s range",
+      "arrived": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-22-2-correct",
+   "kind": "figure",
+   "chapter": "newsletter-and-email",
+   "in": "rule-22-2",
+   "kinds": {
+    "text": [
+     {
+      "before": "2 Clear space,",
+      "left": "1.0x,",
+      "arrived": "1.13x,"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-22-3",
+   "kind": "rule",
+   "chapter": "newsletter-and-email",
+   "in": "newsletter-and-email",
+   "kinds": {
+    "text": [
+     {
+      "before": "L1 from the",
+      "left": "24 px",
+      "arrived": "display"
+     },
+     {
+      "before": "24 px master,",
+      "left": "707",
+      "arrived": "689"
+     },
+     {
+      "before": "phone’s 358 px",
+      "left": "column, inside the 24 px master’s range",
+      "arrived": "column"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-24-opener",
+   "kind": "figure",
+   "chapter": "reports",
+   "in": "reports",
+   "kinds": {
+    "text": [
+     {
+      "before": "true size (PNG,",
+      "left": "375",
+      "arrived": "377"
+     },
+     {
+      "before": "true size (PNG,",
+      "left": "409",
+      "arrived": "410"
+     },
+     {
+      "before": "true size (PNG,",
+      "left": "321",
+      "arrived": "322"
+     },
+     {
+      "before": "true size (PNG,",
+      "left": "390",
+      "arrived": "391"
+     },
+     {
+      "before": "true size (PNG,",
+      "left": "283",
+      "arrived": "284"
+     },
+     {
+      "before": "true size (PNG,",
+      "left": "344",
+      "arrived": "345"
+     },
+     {
+      "before": "true size (PNG,",
+      "left": "358",
+      "arrived": "360"
+     },
+     {
+      "before": "true size (PNG,",
+      "left": "340",
+      "arrived": "341"
+     },
+     {
+      "before": "true size (PNG,",
+      "left": "309",
+      "arrived": "310"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-25-9-correct",
+   "kind": "figure",
+   "chapter": "print",
+   "in": "rule-25-9",
+   "kinds": {
+    "text": [
+     {
+      "before": "0. Passes. Inks:",
+      "left": "4;",
+      "arrived": "5;"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-proofs-social",
+   "kind": "figure",
+   "chapter": null,
+   "in": "proofs-social-card",
+   "kinds": {
+    "text": [
+     {
+      "before": "left Lockmark 96",
+      "left": "px,",
+      "arrived": "px from"
+     },
+     {
+      "before": "96 px, the",
+      "left": "48 px master drawn at exactly twice its size,",
+      "arrived": "smooth display master,"
+     },
+     {
+      "before": "8 nodes and",
+      "left": "52",
+      "arrived": "42"
+     },
+     {
+      "before": "8 nodes and",
+      "left": "22",
+      "arrived": "20"
+     }
+    ]
+   }
+  },
+  {
+   "id": "colophon",
+   "kind": "front",
+   "chapter": null,
+   "in": "page",
+   "kinds": {
+    "text": [
+     {
+      "before": "29, 2026 at",
+      "left": "18:00",
+      "arrived": "21:28"
+     }
+    ]
+   }
+  }
+ ],
+ "scripts_changed": [
+  "page"
+ ],
+ "nbsp_only": [],
+ "added": [],
+ "removed": [],
+ "counts": {
+  "units_compared": 1610,
+  "units_changed": 66,
+  "runs": 376,
+  "added": 0,
+  "removed": 0,
+  "moved": 0,
+  "scripts_changed": 1,
+  "nbsp_only": 0,
+  "patterns": 25,
+  "runs_in_patterns": 60
+ },
+ "changed_by_chapter": {
+  "(shell and front)": [
+   "masthead",
+   "fig-s-proofs-social",
+   "colophon"
+  ],
+  "purpose": [
+   "rule-01-4",
+   "rule-01-18",
+   "fig-s-01-18-correct",
+   "fig-s-01-18-failure",
+   "fig-s-01-20-failure",
+   "purpose-specs"
+  ],
+  "voice": [
+   "fig-s-02-27-correct"
+  ],
+  "identity": [
+   "identity",
+   "rule-03-1",
+   "rule-03-2",
+   "fig-s-03-lockups",
+   "rule-03-4",
+   "fig-s-03-minimums",
+   "rule-03-5",
+   "rule-03-6",
+   "fig-s-03-6-correct",
+   "rule-03-7",
+   "identity-specs"
+  ],
+  "ampersand": [
+   "fig-s-04-opener",
+   "rule-04-1",
+   "fig-s-04-2-correct",
+   "rule-04-3",
+   "fig-s-04-3-correct",
+   "fig-s-04-3-failure",
+   "fig-s-04-3-corrective",
+   "rule-04-5",
+   "fig-s-04-5-correct",
+   "rule-04-6",
+   "rule-04-7",
+   "rule-04-8",
+   "ampersand-specs"
+  ],
+  "color": [
+   "rule-05-3",
+   "color-specs"
+  ],
+  "lockmark": [
+   "rule-08-1",
+   "fig-s-08-1-correct",
+   "rule-08-2",
+   "rule-08-3",
+   "lockmark-specs"
+  ],
+  "pillar-icons": [
+   "pillar-icons",
+   "rule-09-1",
+   "rule-09-3",
+   "fig-s-09-3-correct",
+   "pillar-icons-specs"
+  ],
+  "symbols": [
+   "rule-10-4"
+  ],
+  "graphic-devices": [
+   "fig-s-12-index",
+   "rule-12-2",
+   "fig-s-12-watermark-correct",
+   "fig-s-12-watermark-failure",
+   "rule-12-3",
+   "rule-12-4",
+   "graphic-devices-specs"
+  ],
+  "data-visualization": [
+   "rule-14-141"
+  ],
+  "motion-and-states": [
+   "fig-s-17-lever-correct"
+  ],
+  "components": [
+   "code-c-18-masthead"
+  ],
+  "web": [
+   "rule-20-1",
+   "rule-20-3",
+   "fig-s-20-9-correct",
+   "rule-20-10"
+  ],
+  "newsletter-and-email": [
+   "rule-22-2",
+   "fig-s-22-2-correct",
+   "rule-22-3"
+  ],
+  "reports": [
+   "fig-s-24-opener"
+  ],
+  "print": [
+   "fig-s-25-9-correct"
+  ]
+ },
+ "patterns": [
+  {
+   "kind": "text",
+   "left": "",
+   "arrived": "smooth",
+   "count": 6,
+   "units": [
+    "rule-03-4",
+    "fig-s-03-minimums",
+    "fig-s-08-1-correct",
+    "rule-08-2",
+    "fig-s-17-lever-correct",
+    "fig-s-17-lever-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "20261028_Amp-B-Display-Master.svg",
+   "arrived": "20261229_Amp-B-Display-Master.svg",
+   "count": 6,
+   "units": [
+    "rule-04-1",
+    "rule-04-7",
+    "rule-04-8",
+    "ampersand-specs",
+    "rule-12-2",
+    "rule-12-4"
+   ]
+  },
+  {
+   "kind": "label",
+   "left": "",
+   "arrived": "Oath & Action",
+   "count": 3,
+   "units": [
+    "masthead",
+    "code-c-18-masthead",
+    "code-c-18-masthead"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "Display",
+   "arrived": "Smooth display",
+   "count": 3,
+   "units": [
+    "fig-s-08-1-correct",
+    "fig-s-17-lever-correct",
+    "fig-s-17-lever-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "",
+   "arrived": "20261229_Pillar-Icon-CL-019-Explain-48px-Black.svg 20261229_Pillar-Icon-CL-020-Track-48px-Black.svg 20261229_Pillar-Icon-CL-021-Connect-48px-Black.svg 20261229_Pillar-Icon-CL-022-Act-48px-Black.svg",
+   "count": 2,
+   "units": [
+    "rule-09-3",
+    "pillar-icons-specs"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "",
+   "arrived": "On a 1x screen,",
+   "count": 2,
+   "units": [
+    "fig-s-03-minimums",
+    "rule-03-6"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "",
+   "arrived": "Take the symbols from the guide’s sprite, where each stroke of a master reads --oa-icon-line; a master placed from its own file keeps its own line.",
+   "count": 2,
+   "units": [
+    "rule-09-3",
+    "rule-10-4"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "",
+   "arrived": "from 2x,",
+   "count": 2,
+   "units": [
+    "rule-09-3",
+    "rule-10-4"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "",
+   "arrived": "on a 1x screen",
+   "count": 2,
+   "units": [
+    "rule-03-2",
+    "rule-20-1"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "16",
+   "arrived": "16, 24",
+   "count": 2,
+   "units": [
+    "pillar-icons",
+    "rule-09-1"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "20261028_Hinge-Badge-Display-Master.svg",
+   "arrived": "20261229_Hinge-Badge-Display-Master.svg",
+   "count": 2,
+   "units": [
+    "rule-04-6",
+    "ampersand-specs"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "20261028_Hinge-Diagram-V2-Display-Master.svg 20261028_Hinge-Diagram-V2-Compact-Master.svg",
+   "arrived": "20261229_Hinge-Diagram-V2-Display-Master.svg 20261229_Hinge-Diagram-V2-Compact-Master.svg",
+   "count": 2,
+   "units": [
+    "rule-04-5",
+    "ampersand-specs"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "20261028_Wordmark-16px-Master.svg",
+   "arrived": "20261229_Wordmark-16px-Master.svg",
+   "count": 2,
+   "units": [
+    "rule-05-3",
+    "color-specs"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "20261028_Wordmark-24px-Master-Prussian-White.svg",
+   "arrived": "20261229_Wordmark-24px-Master-Prussian-White.svg",
+   "count": 2,
+   "units": [
+    "rule-01-4",
+    "purpose-specs"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "20261107_Lockmark-Display-Master.svg",
+   "arrived": "20261229_Lockmark-Smooth-Display-Master.svg 20261229_Lockmark-Smooth-Small-Master.svg",
+   "count": 2,
+   "units": [
+    "rule-08-1",
+    "lockmark-specs"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "22",
+   "arrived": "20",
+   "count": 2,
+   "units": [
+    "rule-08-2",
+    "fig-s-proofs-social"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "24",
+   "arrived": "48",
+   "count": 2,
+   "units": [
+    "pillar-icons",
+    "rule-09-1"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "358",
+   "arrived": "390",
+   "count": 2,
+   "units": [
+    "fig-s-04-3-failure",
+    "fig-s-04-3-corrective"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "48 px",
+   "arrived": "smooth display",
+   "count": 2,
+   "units": [
+    "rule-08-2",
+    "rule-20-10"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "52",
+   "arrived": "42",
+   "count": 2,
+   "units": [
+    "rule-08-2",
+    "fig-s-proofs-social"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "From",
+   "arrived": "On a 1x screen, from",
+   "count": 2,
+   "units": [
+    "rule-03-1",
+    "rule-03-1"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "The decision behind",
+   "arrived": "Who wrote",
+   "count": 2,
+   "units": [
+    "fig-s-12-watermark-correct",
+    "fig-s-12-watermark-failure"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "inline",
+   "arrived": "inline; --oa-icon-line: 4.3 } .oa-at-1x[href$=\"-48px\"] + .oa-at-2x { --oa-icon-line: 5.33 } .oa-at-2x[href$=\"-cl-051\"] { --oa-icon-line: initial",
+   "count": 2,
+   "units": [
+    "rule-09-3",
+    "rule-10-4"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "px,",
+   "arrived": "px",
+   "count": 2,
+   "units": [
+    "rule-03-4",
+    "fig-s-03-minimums"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "service.",
+   "arrived": "contract?",
+   "count": 2,
+   "units": [
+    "fig-s-12-watermark-correct",
+    "fig-s-12-watermark-failure"
+   ]
+  }
+ ]
+}
