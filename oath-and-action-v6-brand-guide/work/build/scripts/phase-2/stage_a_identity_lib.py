@@ -275,17 +275,30 @@ def icon(cl_id, *, size=24, edition="black", label=None, decorative=False, surfa
 
 
 # --------------------------------------------------------------------------------------------- file names
-WM = {"display": "wordmark/20261028_Wordmark-Display-Master.svg", 24: "wordmark/20261028_Wordmark-24px-Master.svg",
-      16: "wordmark/20261028_Wordmark-16px-Master.svg"}
+# Apply 3b, stage 2, December 29, 2026 (DR-492 to DR-497): the masters Dustin Cathcart approved by name on the identity
+# board are the files in use, each under a new name dated 20261229. C1: the lockmark's two smooth masters and L3's print
+# lockup. C2: the wordmark's 16 and 24 px masters, S1's two small masters and L3's masthead master. C3: files for L4 to
+# L7. C4: every master in use that carries B's display outline. C5: the hinge diagram's display master. Every file they
+# replace stays on disk as the record (DR-181's form), and the scripts of closed boards that name a file by its old
+# name keep that record on a rerun.
+WM = {"display": "wordmark/20261229_Wordmark-Display-Master.svg", 24: "wordmark/20261229_Wordmark-24px-Master.svg",
+      16: "wordmark/20261229_Wordmark-16px-Master.svg"}
 WMC = {"display": "wordmark-condensed/20261028_Wordmark-Condensed-Display-Master.svg",
        24: "wordmark-condensed/20261028_Wordmark-Condensed-24px-Master.svg",
        16: "wordmark-condensed/20261028_Wordmark-Condensed-16px-Master.svg"}
-AMP = {"display": "ampersand/20261028_Amp-B-Display-Master.svg", 24: "ampersand/20261028_Amp-B-24px-Master.svg",
+AMP = {"display": "ampersand/20261229_Amp-B-Display-Master.svg", 24: "ampersand/20261028_Amp-B-24px-Master.svg",
        16: "ampersand/20261028_Amp-B-16px-Master.svg"}
 AMPN = {"display": "ampersand/20261028_Amp-B-Narrow-Display-Master.svg", 24: "ampersand/20261028_Amp-B-Narrow-24px-Master.svg",
         16: "ampersand/20261028_Amp-B-Narrow-16px-Master.svg"}
-LOCK = {"display": "lockmark/20261107_Lockmark-Display-Master.svg", 48: "lockmark/20261109_Lockmark-48px-Master-Outline.svg",
+# The lockmark since C1 (DR-492): one drawing at two weights, small and display. Each weight has a pixel master for a
+# 1x screen (24 and 48) and a smooth master for denser screens and print ("small" and "display"). The 16 px master
+# serves 16 to 23 px on every screen. "display", the smooth display master, also serves every size from 49 px on a 1x
+# screen and a social card's 96 px sign-off. The fifth edition's display drawing retires from use; LOCK_V5 names it
+# for the one plate that shows it as a failure (s-08-1-failure) and for the record.
+LOCK = {"display": "lockmark/20261229_Lockmark-Smooth-Display-Master.svg", "small": "lockmark/20261229_Lockmark-Smooth-Small-Master.svg",
+        48: "lockmark/20261109_Lockmark-48px-Master-Outline.svg",
         24: "lockmark/20261109_Lockmark-24px-Master-Outline.svg", 16: "lockmark/20261028_Lockmark-16px-Master.svg"}
+LOCK_V5 = "lockmark/20261107_Lockmark-Display-Master.svg"
 # Promotion, November 10, 2026 (DR-181): the rebuilt 24 and 48 px masters, each node and the lever one outline, are the
 # files in use. They draw the same pixels as the earlier files at 24 and 48 px (DR-145), and between those sizes their
 # nodes stay whole. The earlier files, one rect per pixel row, stay in lockmark/ as the record; the scripts that drew
@@ -296,36 +309,48 @@ LOCK_RECT = {48: "lockmark/20261108_Lockmark-48px-Master.svg", 24: "lockmark/202
 # text's cap height (stage_a_identity_s04.end_b).
 AMP_END = {17: ("ampersand/20261109_Amp-B-14px-End-Mark-Fit-B.svg", 13, 13),
            15: ("ampersand/20261109_Amp-B-12px-End-Mark-Fit-B.svg", 11, 11)}
-# The lockmark's four masters and the heights each covers (Q1 to Q4 pass, November 8, 2026; DR-131): the 16 px master
-# from 16 to 23 px, the 24 px master from 24 to 47 px, the 48 px master at 48 px, and the display master from 49 px.
-# stage_a_identity_q_measure.py's range test chose the switch: built from one rect per pixel row, the 48 px master
-# parts into stripes at any size between whole multiples of its grid (its node cores fall to 0 to 72 percent full
-# color from 49 to 95 px at 1x), while the display master draws each part as one shape at every size.
+# The lockmark's ranges on a 1x screen (Q1 to Q4 pass, November 8, 2026, DR-131; C1, DR-492): the 16 px master from 16
+# to 23 px, the 24 px master from 24 to 47 px, the 48 px master at 48 px, and the smooth display master from 49 px.
+# stage_a_identity_q_measure.py's range test chose the switch at 49: the 48 px master's edges fall between pixels at
+# any size between whole multiples of its grid, while a master drawn as outlines for every size holds its shapes.
 LOCK_DISPLAY_FROM = 49
-# Promotion C, November 11, 2026 (DR-211): a social card signs off with the 48 px master drawn at exactly twice its size,
-# 96 px, so every node, link and the lever still land on whole pixels, each of its pixels a 2 by 2 block. Covers,
-# posters and the masthead keep 48 px. lockmark() keeps its ranges; sign_off() draws the place.
+# Promotion C, November 11, 2026 (DR-211): a social card signs off at 96 px, and covers, posters and the masthead keep
+# 48 px. Since C1 (DR-492) the card's 96 px sign-off draws the smooth display master, where it drew the 48 px master
+# at twice its size. lockmark() keeps its ranges; sign_off() draws the place.
 SIGN_OFF = {"social": 96, "cover": 48}
-BADGE = {"display": "badge/20261028_Hinge-Badge-Display-Master.svg", 24: "badge/20261028_Hinge-Badge-24px-Master.svg",
+BADGE = {"display": "badge/20261229_Hinge-Badge-Display-Master.svg", 24: "badge/20261028_Hinge-Badge-24px-Master.svg",
          16: "badge/20261028_Hinge-Badge-16px-Master.svg"}
 L2 = {"today": "lockups/20261028_L2-Stacked-Master.svg", "condensed": "lockups/20261028_L2-Stacked-Condensed-Master.svg"}
 L3 = {"today": "lockups/20261028_L3-Horizontal-Master.svg", "condensed": "lockups/20261028_L3-Horizontal-Condensed-Master.svg",
-      "masthead": "lockups/20261110_L3-Horizontal-Master.svg", "masthead_rect": "lockups/20261108_L3-Horizontal-Master.svg",
-      "print": "lockups/20261110_L3-Horizontal-Print-Master.svg"}
+      "masthead": "lockups/20261229_L3-Horizontal-Master.svg", "masthead_rect": "lockups/20261108_L3-Horizontal-Master.svg",
+      "print": "lockups/20261229_L3-Horizontal-Print-Master.svg",
+      # the files in use from November 10 and 11 to December 29, 2026, kept as the record (promotion_identity.py and
+      # promotion_c_identity.py wrote them and compare against them)
+      "masthead_20261110": "lockups/20261110_L3-Horizontal-Master.svg", "print_20261110": "lockups/20261110_L3-Horizontal-Print-Master.svg"}
 # L3 at the masthead since November 8, 2026 (DR-131): the 24 px wordmark master, 13 px of space and the lockmark's 48 px
 # master, on the pixel grid, 282 by 48 px. Since November 10, 2026 (DR-181) the masthead master is the file that carries
 # the rebuilt 48 px lockmark, written by promotion_identity.py; the November 8 file (stage_a_identity_s1.py) and the
-# October file stay as the record.
+# October file stay as the record. Since December 29, 2026 (C2, DR-493) the masthead master carries the 24 px wordmark
+# redrawn on whole pixels, with the same 48 px lockmark in the same 282 by 48 px box.
 # Promotion C, November 11, 2026 (DR-210): the print master serves print and every width but the 282 px masthead. It is
 # the October master with its lockmark at 48/22 cap heights, the masthead's proportion, centered on the capitals as
-# before (stage_c_identity_round0.py proposals wrote it, with its White file in prussian/). It enters use by reference,
-# bytes unchanged. "today", the October master with its lockmark at 2.4 cap heights, stays as the record.
-L8 = {"today": "lockups/20261028_L8-Monogram-Master.svg", "condensed": "lockups/20261028_L8-Monogram-Condensed-Master.svg"}
-HINGE = {"display": "hinge/20261028_Hinge-Diagram-V2-Display-Master.svg", "compact": "hinge/20261028_Hinge-Diagram-V2-Compact-Master.svg"}
-# S1, the stacked lockup that replaced L2 (DR-113), written by stage_a_identity_s1.py from Board 6's files.
-S1 = {"display": "lockups/20261107_S1-Stacked-Master.svg", 24: "lockups/20261107_S1-Stacked-Master-24px.svg",
-      16: "lockups/20261107_S1-Stacked-Master-16px.svg"}
+# before (stage_c_identity_round0.py proposals wrote it, with its White file in prussian/). "today", the October master
+# with its lockmark at 2.4 cap heights, stays as the record. Since December 29, 2026 (C1, DR-492; C4, DR-495) the print
+# master carries the smooth display lockmark in the lockmark's place, in the same box at the same proportion.
+L8 = {"today": "lockups/20261229_L8-Monogram-Master.svg", "condensed": "lockups/20261028_L8-Monogram-Condensed-Master.svg"}
+HINGE = {"display": "hinge/20261229_Hinge-Diagram-V2-Display-Master.svg", "compact": "hinge/20261229_Hinge-Diagram-V2-Compact-Master.svg"}
+# S1, the stacked lockup that replaced L2 (DR-113), written by stage_a_identity_s1.py from Board 6's files. Since
+# December 29, 2026: the two small masters cut again from the redrawn wordmarks (C2), the display master with C4's edge.
+S1 = {"display": "lockups/20261229_S1-Stacked-Master.svg", 24: "lockups/20261229_S1-Stacked-Master-24px.svg",
+      16: "lockups/20261229_S1-Stacked-Master-16px.svg"}
 S1_BOX = {"display": (508.63, 218.81, 100.0), 24: (115.0, 50.0, 22.0), 16: (79.0, 33.0, 14.0)}   # width, height, capitals
+# C3 (DR-494): master files for L4 to L7, each with a White twin in prussian/ that mark() places on Prussian. The files
+# read currentColor, --amp and, for the hairline, --hair, whose default is Stone. L6 is one ink throughout and draws no
+# ground. Each L7 file holds the wordmark's display master (see stage_a_identity_s03.l7 for its limit on a 1x screen).
+L4 = "lockups/20261229_L4-Monogram-And-Tagline-Master.svg"
+L5 = "lockups/20261229_L5-Wordmark-And-Tagline-Master.svg"
+L6 = "lockups/20261229_L6-Editorial-Signature-Master.svg"
+L7 = {w: f"lockups/20261229_L7-Section-Masthead-{w.title()}-Master.svg" for w in ("EXPLAIN", "TRACK", "CONNECT", "ACT")}
 TL1 = "reexport/20261028_Tagline-1-Line-Reexported.svg"
 TL2A = "reexport/20261028_Tagline-2-Line-A-Reexported.svg"
 TL2B = "reexport/20261028_Tagline-2-Line-B-Reexported.svg"
@@ -384,23 +409,40 @@ def figures(key):
         print(f"  WARNING: no '{key}' figures in {FIGURES.name}, {FIGURES_PROMOTION.name} or {FIGURES_PROMOTION_C.name}; "
               "run the test that writes it, then build again")
         return None
-    if key in ("feed", "feed_dark") and LOCK[48] not in str(d[key].get("lockmark_master", "")):
-        print(f"  WARNING: the {key} figures were measured on {d[key].get('lockmark_master')}, not {LOCK[48]}; run the feed test again")
+    sign = LOCK[lockmark_key(SIGN_OFF["social"])]      # since C1 the card's sign-off draws the smooth display master
+    if key in ("feed", "feed_dark") and sign not in str(d[key].get("lockmark_master", "")):
+        print(f"  WARNING: the {key} figures were measured on {d[key].get('lockmark_master')}, not {sign}; run the feed test again")
     if key in ("feed", "feed_dark", "feed_thumbnail") and d[key].get("sign_off_px") != SIGN_OFF["social"]:
         print(f"  WARNING: the {key} figures were measured on a {d[key].get('sign_off_px', 48)} px sign-off, not the "
               f"{SIGN_OFF['social']} px one in use (DR-211); run promotion_c_identity.py feed, then build again")
     return d[key]
 
 
-def lockmark(size, *, surface="newsprint", mode="color", label="Lockmark", decorative=False):
-    key = 16 if size < 24 else (24 if size < 48 else (48 if size < LOCK_DISPLAY_FROM else "display"))
-    return mark(LOCK[key], h=size, surface=surface, mode=mode, label=label, decorative=decorative)
+def lockmark_key(size, screen="1x"):
+    """The lockmark's master for a size and a screen (Rule 08.1 since C1, DR-492). "1x", a screen that gives each CSS
+    pixel one device pixel: the 16 px master from 16 to 23 px, the 24 px master from 24 to 47 px, the 48 px master at
+    48 px and the smooth display master from 49 px. "dense", every other screen, and "print": the 16 px master from 16
+    to 23 px, the smooth small master from 24 to 47 px and the smooth display master from 48 px."""
+    assert screen in ("1x", "dense", "print"), screen
+    if size < 24:
+        return 16
+    if screen == "1x":
+        return 24 if size < 48 else (48 if size < LOCK_DISPLAY_FROM else "display")
+    return "small" if size < 48 else "display"
+
+
+def lockmark(size, *, surface="newsprint", mode="color", label="Lockmark", decorative=False, screen="1x"):
+    """The lockmark at a size in px, from the master whose range holds it. A plate is a picture of a master, so it keeps
+    one drawing, chosen as for a 1x screen (the default); screen="dense" or "print" draws the smooth master for the size
+    where a plate shows that drawing by name."""
+    return mark(LOCK[lockmark_key(size, screen)], h=size, surface=surface, mode=mode, label=label, decorative=decorative)
 
 
 def sign_off(place="social", *, surface="newsprint", mode="color", label="Lockmark", decorative=False):
-    """The sign-off at the size its place sets (Rule 08.2): 96 px on a social card, the 48 px master at exactly twice its
-    size (DR-211); 48 px from the same master on a cover or poster."""
-    return mark(LOCK[48], h=SIGN_OFF[place], surface=surface, mode=mode, label=label, decorative=decorative)
+    """The sign-off at the size its place sets (Rule 08.2): 96 px on a social card, from the smooth display master
+    (C1, DR-492; from November 11 to December 29, 2026 it drew the 48 px master at twice its size, DR-211); 48 px on a
+    cover or poster, from the 48 px master as a 1x screen draws it."""
+    return mark(LOCK[lockmark_key(SIGN_OFF[place])], h=SIGN_OFF[place], surface=surface, mode=mode, label=label, decorative=decorative)
 
 
 def s1_key(caps):
