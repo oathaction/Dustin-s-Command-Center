@@ -213,11 +213,11 @@
       "specs": [
         {
           "label": "Welcome image",
-          "value": "1,360 by 630 px on Charcoal, twice the 680 by 315 px box Substack draws at a 1440 by 900 window: L1 from the 24 px master, 707 px wide, capitals 70 px"
+          "value": "1,360 by 630 px on Charcoal, twice the 680 by 315 px box Substack draws at a 1440 by 900 window: L1 from the display master, 689 px wide, capitals 70 px"
         },
         {
           "label": "As drawn",
-          "value": "38 px tall at 1440 and 20 px tall in a phone’s 358 px column, inside the 24 px master’s range"
+          "value": "38 px tall at 1440 and 20 px tall in a phone’s 358 px column"
         },
         {
           "label": "Name",

@@ -21,11 +21,11 @@ import { substack_card } from './share-image.mjs';
 
 export const type = 'substack';
 const AMP = 'work/build/assets/identity/ampersand/20261229_Amp-B-Display-Master.svg';     // viewBox 93.29 by 102.69
-const WM24 = 'work/build/assets/identity/wordmark/20261229_Wordmark-24px-Master.svg';       // 221 by 24, capitals 22 (y 1 to 23)
 const WMD = 'work/build/assets/identity/wordmark/20261229_Wordmark-Display-Master.svg';     // viewBox 978.31 by 108, capitals 100 (y 4 to 104)
 const L3P = 'work/build/assets/identity/lockups/20261229_L3-Horizontal-Print-Master.svg';  // 1,256.49 by 218.18
-// DD-3 (2.2, 2.7): the wordmark file and the welcome image draw L1. The welcome image draws the wordmark's 24 px master.
-// Apply 3b (FE2-01, B30): the wordmark file, which Substack draws from a picture 12 times its size, draws the display master
+// DD-3 (2.2, 2.7): the wordmark file and the welcome image draw L1. Apply 3b (FE2-01, B30): the wordmark file, which
+// Substack draws from a picture 12 times its size, draws the display master; so does the welcome image, a picture made at
+// twice the size Substack shows it (R-C, DR-509)
 const r2 = (x) => +(+x).toFixed(2);
 
 // ------------------------------------------------------------------------------------------------------------- parts
@@ -56,13 +56,17 @@ function banner_image(w) {
   return `<div class="sb-bni" style="width:${r2(w)}px;height:${r2(220 * k)}px">`
     + mark(L3P, { cls: 'sb-on-ch', width: mw, height: mh, red: 'signature', style: `position:absolute;left:${r2(56 * k)}px;top:${r2(53 * k)}px` }) + `</div>`;
 }
-// the welcome image drawn w px wide: DD-3 2.7, 1,360 by 630 px, L1 (the 24 px master) drawn 3.2 times, 707.2 by 76.8 px,
-// centered on Charcoal
-const WLF = { w: 1360, h: 630, mw: 707.2, mh: 76.8 };
+// the welcome image drawn w px wide: DD-3 2.7, 1,360 by 630 px on Charcoal. DD-3 drew L1 from the 24 px master at 3.2
+// times, 707.2 by 76.8 px, centered. Apply 3b (DR-509): the display master, with its capitals and its baseline where the
+// 24 px master's stood, capitals 70.4 px tall on y 279.8 to 350.2, and centered as before. The mark is then 688.73 by
+// 76.03 px, with 335.63 px of Charcoal at each side where there were 326.4, and nothing else in the picture moves
+const WL_CAP = 22 * 3.2, WL_K = WL_CAP / 100;
+const WLF = { w: 1360, h: 630, mw: 978.31 * WL_K, mh: 108 * WL_K, y: (630 - 76.8) / 2 + 3.2 - 4 * WL_K };
+WLF.x = (WLF.w - WLF.mw) / 2;
 function welcome_image(w) {
   const k = w / WLF.w;
   return `<div class="sb-wli" style="width:${r2(w)}px;height:${r2(WLF.h * k)}px">`
-    + mark(WM24, { cls: 'sb-on-ch', width: r2(WLF.mw * k), height: r2(WLF.mh * k), red: 'signature', style: `position:absolute;left:${r2((WLF.w - WLF.mw) / 2 * k)}px;top:${r2((WLF.h - WLF.mh) / 2 * k)}px` }) + `</div>`;
+    + mark(WMD, { cls: 'sb-on-ch', width: r2(WLF.mw * k), height: r2(WLF.mh * k), red: 'signature', style: `position:absolute;left:${r2(WLF.x * k)}px;top:${r2(WLF.y * k)}px` }) + `</div>`;
 }
 // research lead 2's R-1 (November 28, 2026): Substack's drawn sizes measured on live Classic publications
 const MEASURED = 'measured on a live Classic publication, November 28, 2026';

@@ -746,8 +746,8 @@ R['22.3'] = {
     'basis': 'Rules 02.23, 02.24 and 03.2; Substack’s help center, read again November 28, 2026; our measure of '
              'Substack’s welcome page, November 28, 2026',
     'specs': [('Welcome image', '1,360 by 630 px on Charcoal, twice the 680 by 315 px box Substack draws at a 1440 by 900 '
-                                'window: L1 from the 24 px master, 707 px wide, capitals 70 px'),
-              ('As drawn', '38 px tall at 1440 and 20 px tall in a phone’s 358 px column, inside the 24 px master’s range'),
+                                'window: L1 from the display master, 689 px wide, capitals 70 px'),
+              ('As drawn', '38 px tall at 1440 and 20 px tall in a phone’s 358 px column'),
               ('Name', 'Hidden; the image draws it from the masters'),
               ('Description', 'The reader promise, exact'),
               ('Skip link', '25 characters or fewer'),
@@ -1193,7 +1193,6 @@ def master(path, w, h, style, red='signature', alt=''):
 
 
 WM_DISPLAY = 'work/build/assets/identity/wordmark/20261229_Wordmark-Display-Master.svg'
-WM_24 = 'work/build/assets/identity/wordmark/20261229_Wordmark-24px-Master.svg'   # 221 by 24: A28's L1 (DD-3)
 S1 = 'work/build/assets/identity/lockups/20261229_S1-Stacked-Master.svg'
 L3_PRINT = 'work/build/assets/identity/lockups/20261229_L3-Horizontal-Print-Master.svg'
 # Charcoal letters on a dark ground: the fault Rule 22.2's and 22.9's plates draw (the letters take the ground's own ink)
@@ -1534,7 +1533,7 @@ def s22_3_correct():
 WEL = ('.wl{display:grid;justify-items:center;gap:16px;padding:32px;max-width:24rem;'
        'background:var(--oa-color-surface-newsprint);border:1px solid var(--oa-color-border-hairline-on-newsprint)}'
        '.wl .sq{display:flex;align-items:center;justify-content:center;width:20rem;max-width:100%;aspect-ratio:1360/630;'
-       'background:var(--oa-color-surface-charcoal)}.wl .sq .mk{width:52%}.wl .sq img{width:100%;height:auto}'
+       'background:var(--oa-color-surface-charcoal)}.wl .sq .mk{width:50.642%}.wl .sq img{width:100%;height:auto}'
        '.wl .sq1{width:12rem;aspect-ratio:1}.wl .sq1 .mk{width:60%}'
        f'.wl .nm{{{ty("h4")};font-family:var(--oa-font-family-reading)}}')
 
@@ -1548,10 +1547,12 @@ def wide_welcome():
 
 def s22_3_failure():
     r = R['22.3']
-    # DD-3: the welcome image is 1,360 by 630 px with L1 from the 24 px master at 52 percent of its width (707 of 1,360);
-    # until the kit draws it, the fault follows the kit's square with S1, so the rule's two plates show one design
+    # DD-3: the welcome image is 1,360 by 630 px with L1 at 52 percent of its width (707 of 1,360). Apply 3b (DR-509): the
+    # kit draws L1 there from the display master, 688.73 px wide and centered, so this plate does too (50.642 percent of
+    # the width), and the rule's two plates show one design;
+    # until the kit draws the wide image, the fault follows the kit's square with S1
     if wide_welcome():
-        img = f'<div class="sq">{master(WM_24, 166.4, 18.07, INK_CHAR)}</div>'
+        img = f'<div class="sq">{master(WM_DISPLAY, 162.05, 17.89, INK_CHAR)}</div>'
     else:
         img = f'<div class="sq sq1">{master(S1, 115.2, 49.56, INK_CHAR)}</div>'
     html = (css(WEL) + f'<div class="w"><div class="wl">{img}'
