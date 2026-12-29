@@ -24,3 +24,11 @@ So in this chat a reading PDF's byte proof is read against the control run's cop
 **The work tracker** shows Apply 3b in progress since December 29.
 
 **Next, on Dustin's go:** stage 2, as handoff V51's section 2B sets it.
+
+## Stage 2 started, December 29, 2026, 18:36
+
+- Dustin's go: "Go as recommended" (DR-505 to DR-507 in the decision log, with D5-752 to D5-757).
+- **Identity answer logged.** The 58 candidates are landed as masters dated 20261229, commit 823f7d44, each equal to its candidate outside its title text. No reader pointed at them at that commit.
+- The brief: `20261229_Apply-3b-Brief.md`. Helpers in scratch: `snap.sh "<message>"` (commit and push), `measure.sh` (ledger `20261229_Apply-3b-Measures.json`, rows from 839c165a), `s3_all.txt`.
+- Owners started at 18:35, each a fresh background agent that writes its own notes file in this folder: EM (the marks in the guide), ES (the sprite, the shell, the build), EK (the kit), ED (the editor's waiting rows), AL (two rulings, on a cheaper model). Agent ids, for a resume in this chat only: EM ae33568096bee4519, ES a0049a3a517e29822, EK a56c8b0fb07c68f67, ED a1ff6a9c5c97320c1, AL a117c109bd1c7723c. After a restart no id resumes: start a fresh run from the owner's notes.
+- **Next for the main session:** commit after every owner's report; read every Requests section at every snapshot; when EM, ES and EK are done, the closing run (`bash S/close_run.sh close2`), the pixel proofs against `S/start` (reading PDFs against `S/control-base`), DD's look and AL's check, then the quick check on a clean copy of the closing commit.
