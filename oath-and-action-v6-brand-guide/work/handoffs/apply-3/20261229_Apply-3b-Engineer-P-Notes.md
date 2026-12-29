@@ -245,3 +245,98 @@ Every line is a check I ran in this run, in scratch.
   - **The cost where a mark stands before a wrapped r:** an apostrophe or a closing quotation mark is no letter and takes no span (R15), so the r loses the font's -0.021 em to it and stands 2.3 px further off at 110 px. `pair_cost()` in `lib.mjs` lists each such word a build draws. Every content file's `render()` lists none today, and none held unwrapped; the web pages' are read from their built markup after the orders run. In the brief and the slides the apostrophe already stands in its own span (FE8-14), so nothing changes there.
 - 23:22 UTC. **Typed into the tree, every file parsing** (`node --check`, `py_compile`): `lib.mjs`, `oa-app.mjs`, `renderers/atlas-page.mjs`, `document.mjs`, `kit-frame.mjs`, `print-parts.mjs`, `print-piece.mjs`, `report-page.mjs`, `share-image.mjs`, `slide-deck.mjs`, `social-post.mjs`, `social.mjs`, `video-frame.mjs`, `web-page.mjs`, `web-site.mjs`, `tools/pdf_tags.py`, `tools/atlas_test.py`, the new `tools/pair_test.mjs` (93 checks, PASS) and one paragraph in `README.md`; `kern-after-r.json` and `tools/kern_after_r.py` stand as written at 23:10 UTC (`--check` and `--self-test` pass). Stage 2's facts are saved from the closing folder to `a3b/EP/base-facts/` before my builds overwrite it. **The run of every order in the tree starts now,** in parts (`a3b/EP/orders3.sh <part>`: 16, 20, 21, 22, 23, 24, 25, samples, end; log `a3b/EP/run3/log/run.log`). If a restart ends it, run the parts not in the log again: each is safe to repeat. Until the log reads `done`, the tree's plates and exports are part old and part new.
 - 23:27 UTC. **Engineer G: the kit's selector changed with Spec 17b; `KERN_SEL` is gone.** The kit's span is `<span style="letter-spacing:0">r</span>` or `<span style="letter-spacing:-0.0283em">r</span>` (and the same on a T, W, Y or F before it): one attribute, `style`, holding `letter-spacing` alone, and one letter. Find it in a frame with `span[style^="letter-spacing:"]` kept to those whose `attributes.length` is 1 and whose style matches `/^letter-spacing:(?:0|-?[\d.]+em)$/` (`lib.mjs` exports that as `KERN_STYLE`); the kit's readers use exactly this test. No other span in a kit frame has a style attribute that starts with `letter-spacing:` and no class. In the tree: chapters 16 and 20 are built (exit 0, 0 faults); chapter 21 is building.
+- 23:36 UTC (the run's own log time). **One run of every chapter's order in the tree is done** (23:22 to 23:36 UTC, `a3b/EP/run3/log/run.log`): 37 steps, every one exit 0; 0 faults in every piece; each press PDF built alone with 0 preflight faults; the atlas test 1,408 PASS, 0 FAIL, self-test PASS; `--out S/closeout`; A01 and A02 last, their working folders moved to `a3b/EP/run3/closeout-samples/`.
+- 23:40 UTC. **The main session's note read: a reader I had missed.** `social.mjs` `blocks()` turns a card's drawn markup into words with a space at each tag, so the TikTok set's alts (plate A40, three views) read "Homeowne r ship", "The r ise is la r ger", "Janua r y 4", and chapter 23's text plate took them from the manifest. That was R15's item 2 broken by my reader, and my step 1 proof had not read a plate's values, only its drawings. **Mended in the reader, never the words:** `blocks()` reads the markup with B26's spans taken out (`pair_unwrap()`), and `document.mjs`'s list of first words does the same. Chapter 23's two groups built again (23:42 and 23:50 UTC, exit 0, 0 faults), then the generators of chapters 23, 22, 20, 24 and 25.
+- **"Janua r y 4" is no date set as a figure.** It is the fifth TikTok photo's headline, "Comment by January 4, 2027.", running words in the title style at 110 px (`.so-hl`), so it keeps its span, as the video's end frame step does ("…by January 4, 2027."). The dates set as figures are the brief's page 16 date block and page 17 month and the ask slide's two date lines: none takes a span or the word space, and all four measure as at a5d18f07.
+- 23:52 UTC. **A strict build of the tree into scratch: exit 0, 0 warnings, 466 rules, 890 specimens, 15,674,355 bytes** (`a3b/EP/run3/guide.html`; a5d18f07's page is 15,660,141, so both engineers' work adds 14,214). **Its words against a5d18f07's page** (`apply_text_diff.py a3b/EG/base2/guide.html a3b/EP/run3/guide.html`, `a3b/EP/run3/text-diff.json`): 1,610 units compared, 4 with words that moved and no other change: `rule-06-4` (K1, K2c, K3, Engineer G's), `rule-24-2` (the editor's two rows), `fig-s-24-opener` (13 export sizes in KB) and the colophon's build time.
+- 23:55 UTC. **Step 2 is done but for one check still running** (`export_checks.py`, started 23:52; its result goes in the line after this). The report is "Step 2: the tree, and the proof" below. `app-kit/` and the phase 4 generators hold nothing half done; no build of mine is running.
+- 23:57 UTC. **The last check is in: `export_checks.py` 169 of 169 views pass; `check-dimensions.py` exit 0 (314 exports); the tracker guard passes.** Step 2 is done. `work/build/app-kit/` and the phase 4 generators: done, the main session's now, 23:57 UTC. No build and no browser of mine is running (checked by process). The measure row is written to the measures file by `measure.sh`.
+
+## Step 2: the tree, and the proof
+
+### What is in the tree
+
+- **Spec 17's word space** as step 1 set it (`word-spacing:0.025em` on the nine `STYLES` rows of 32 pt and above, on `sdisplaym`, `sdisplay`, `sheads` and `tdisplay`, and on the slides' `display`, `title` and `figure`), with `.rp-t.rp-tab{word-spacing:0}` and `.sd-date{word-spacing:0}` for dates.
+- **Spec 17b's spans, one form in every renderer.** `lib.mjs` `pair_r(markup, style)` writes `<span style="letter-spacing:{k}">r</span>` for each r that a letter follows, where `{k}` is `0` or the font's kerning of r and that letter in em; a T, W, Y or F right before the r is wrapped too, with the style's tracking plus its kerning with r (`<span style="letter-spacing:-0.0866em">T</span>` in the title style). A doubled r is two spans. No margin, class, role or `!important`. Called at every title, section and figure line of the eleven renderers step 1 lists; a date set as a figure is passed by (`.rp-tab` in the brief, the ask slide's date role).
+- **The table,** `kern-after-r.json`, written from the font file by `tools/kern_after_r.py --write`. **The kit's check:** `lib.mjs` `kern_table()` refuses to build if the font file's SHA-256 is not the one the table was read from, and `kern_after_r.py --check` compares every value with the font's GPOS table and names the ones that moved. `tools/pair_test.mjs` tests the helper (93 checks: each rule of R15's item 2 as a plant, the inverse, the tokens' tracking).
+- **Two rules of my own, where the font left a case Spec 17b did not name.** (1) A word stays unwrapped, and `pair_held()` lists it, where a letter kerns before the capital the build would have to wrap ("ATrium": A kerns with T). None in today's words. (2) A mark that kerns before r (’ and ”, -0.021 em) takes no span, by the main session's word; the r is wrapped, stands 0.021 em further from the mark (2.3 px at 110 px), and `pair_cost()` lists the word. **No export, working page or plate holds such a line today** (searched for ’ or ” right before a wrapped r in all three).
+- **The readers.** `kjoin()` in the five run readers, now finding the span by its one attribute (`KERN_STYLE`); the brief's crop box; `headline_breaks`; `FIT_RE`; "Page N as text"; `tools/atlas_test.py`; `tools/pdf_tags.py --kern` with the list kept to the blocks a file prints; and, new in step 2, `social.mjs` `blocks()` and `document.mjs`'s first words.
+- **Not in the tree: the atlas register's `h1` (A13).** I did not run the proof ruling 2 asks for (the neutral state against no span, pixel for pixel), so the block takes no span and no class, and row EP3b-1 stands. Its words, "The Register", hold no r that a letter follows.
+
+### Moved exports, against a5d18f07
+
+By SHA-256 (`a3b/EP/moved.py`, list in `a3b/EP/run3/moved.txt`; boxes in `a3b/EP/run3/cmp-all.json`). **119 of 220 moved (102 PNG, 3 WebP, 5 HTML, 9 PDF); 101 are byte for byte the same.** The decision for every one is B26 (DR-466, DR-505, D5-757), and the region is its display lines.
+
+| Order | Moved | Same | Which moved |
+|---|---|---|---|
+| 16 (A21) | 4 | 3 | Two storyboard frames, each with its safe-area twin |
+| 20 (A04 to A10, A50) | 15 | 21 | The article page and the Act page (six captures and the HTML each), the share preview |
+| 21 (A11 to A20) | 13 | 13 | The loop index (two captures, HTML); loop R18 and reform R-23 (four captures and the HTML each) |
+| 22 (A22 to A29) | 1 | 24 | The Substack share image |
+| 23 (A30 to A43) | 40 | 32 | The X header; two one-figure cards; five carousel slides; the story; one share image; 19 video frames; four YouTube pictures; three TikTok photos; four LinkedIn pictures |
+| 24 (A44) | 20 | 2 | 18 page proofs and both PDFs (pages 5 and 10 are the same) |
+| 25 (A45 to A49) | 17 | 6 | The explainer's front and grid and both PDFs; the slides' five pictures and PDF; the poster's proof and both PDFs; the tent's two proofs and both PDFs. The same: the explainer's back, the letterhead's four files, the `.pptx` |
+| A01, A02 | 9 | 0 | The card; the sample article's eight captures |
+
+- **Each moved picture moves only inside its display lines' boxes** (`a3b/EP/boxproof3.py`: the changed pixel boxes against the kit's own boxes of the runs that moved, stage 2's facts against the tree's, 6 px of grace): 88 of 105 pictures, every box inside; 16 are the video's clean and safe-area twins, whose views the facts do not hold (their frames pass); 1, the ask slide, has a box that reaches past the words, since the "Illustrative" box after "H.99011" rides its line 10 px right.
+- **No line breaks at a new word** (`a3b/EP/lines3.py` on every piece's facts): no display run changes its count of lines, and none moves by half an em. The ten exports that rewrapped under Spec 17's span break where stage 2 broke them.
+- **The five HTML exports are a5d18f07's with their spans out,** byte for byte: 8 spans, 334 bytes (38 to 45 a span, where Spec 17's cost 59 or 60).
+- **Every export with no such line is byte for byte the same,** the letterhead's two PDFs, the LinkedIn document and the `.pptx` among them.
+- **The PDFs, page by page at 96 dpi** (`pdfcmp.py`): brief 18 of 20 pages, explainer 1 of 2, poster 1 of 1, tent, slides 5 of 11; the words are the same by `pdftotext` in each (the tent's press file by plain `pdftotext`; with `-layout` one line starts a space further left).
+- **Every value beside a drawing reads as at a5d18f07** (`a3b/EP/values_proof.py`): in the 46 plates, 3,847 values are the same and 103 are the same once the spans are out; 4 differ otherwise and each is a measure or my date class (the video overlay's key 12 px right, the brief's miniature bars, the reader's "236 KB" for "234 KB", `sd-date` on the ask slide's date lines). The exports' manifest, the captions, the plain-text parts and the calendar file: 2,604 values, all the same. Chapters 16 and 20 to 25: 3,688 values the same and 2 that differ, Rule 24.2's two rows.
+- **On the guide's page:** 269 spans in 23 plates (5 on a capital), 11,655 bytes in the plates' markup and 579 in three style files; the built page holds 240 of them after it shares frames that are alike.
+
+### Pages to watch, in the tree
+
+Page 12's second line 417.11 pt on 418 (0.89 to spare); the poster's second line 1,519.27 on 1,536 (16.7); page 3's lines 385.22, 297.07, 240.47 on 418; page 6's 283.86 and 274.81 on 504; page 8's widest 460.75 on 504; page 9's second line 377.46 on 418; page 7's "before free hours begin." 470.18 on 504, the brief's widest; the explainer's headline 386.45 on 504; the tent's "Write your name" 670.34 on 720; the content slide's second line 1,321.65 px on 1,396; the ask slide's step 1,553.06 on 1,584. Every block on its baseline within 0.1 pt, craft clean on 20 pages, the same count of word runs on every page as the closing run at a5d18f07.
+
+### R15's tests, with its one change
+
+| Row | Result |
+|---|---|
+| Markup (`a3b/EP/r15_markup2.py`) | HTML exports: 8 spans, 0 faults. Plates: 269 spans (264 on an r, 5 on the letter before one), 0 faults. One attribute, `letter-spacing` alone, one letter, a letter or another r span after each r span |
+| Broken references | None in any export or plate |
+| Display, screen reader, copy, find, text spacing (`r15_browser.cjs`, nine cases: the article page, loop R18, the reform page and the loop index at 1440 and 390 px, the Act page at 1440) | Every span `inline`; each heading's name in Chromium's accessibility tree is the source's words, and so are its static text nodes joined; a copy is the source's words; `window.find()` finds "district", "proposed", "rule", "further", "unilateral", "rises", "Every" whole; a reader's `letter-spacing: .12em !important` wins on every span |
+| Live SVG text | None in the three styles in the kit's renderers |
+| Reading PDF, tags (`r15_pdf.py`) | Every heading and paragraph that holds a span has `/ActualText` equal to its source words: brief 17, slides 5, tent 2, explainer 1; no span element carries `/ActualText`, `/Alt` or `/Lang` |
+| Reading PDF, copy and search | The word lists by `pdftotext` and `pypdf` are a5d18f07's in all six files (the brief, 2,545 words); none joined, none split |
+| Reading PDF, standard | veraPDF PDF/UA-1: six compliant; the LinkedIn document not, as at the start (G4-07) |
+| `.pptx` | Byte for byte a5d18f07's |
+
+### Routine calls, step 2
+
+- D5-xxx | The table holds every pair the font has for r then a letter and for a character then r, read from GPOS; the letters wrapped before r are T, W, Y and F, and V is not | The font holds no pair of V and r; the figures first printed in section 3.5 were a fallback face's
+- D5-xxx | The table is the Latin face's alone | The browser shapes each face's run apart, so r and a Latin Extended letter meet with no kerning
+- D5-xxx | A word stays unwrapped where a letter kerns before the capital the build would wrap | Wrapping the capital would drop that kerning; Spec 17b says leave the word and list it
+- D5-xxx | The kit's check on the table is the font file's SHA-256 at every build, with `kern_after_r.py --check` for the values | A build cannot go on with a table read from another font file, and the hash costs no browser
+- D5-xxx | `social.mjs` `blocks()` and `document.mjs` read drawn markup with B26's spans out | Each tag reads as a space there; an alt and a manifest line must read as before (R15, item 2)
+- D5-xxx | The atlas register's `h1` takes no span | Ruling 2 allows it only with a pixel proof of the neutral state, which I did not run; its words hold no pair
+- D5-xxx | `pdf_tags.py`'s kerning list is kept to the blocks whose letters a file prints | The explainer's grid view draws blocks the reading PDF does not hold
+
+### Not made, step 2
+
+| Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
+|---|---|---|---|---|---|---|
+| EP3b-1 | B26, D5-757; ruling 2 | `atlas-page.mjs`, the register's `h1` (A13) | In the section style under the desktop width it takes no span | A class on the span with its rule inside the section style's own width, neutral (`letter-spacing: inherit`) from the desktop width, proved pixel for pixel against no span | The proof was not run in this sitting; today's words hold no r that a letter follows, so nothing is drawn wrong | Open |
+| EP3b-2 | B26, Spec 17 | Balanced blocks | Closed by Spec 17b: no margin, and every balanced block breaks where stage 2 broke it | | | Closed |
+| EP3b-3 | B26, Spec 17b | A mark that kerns before r (’ ”) in a title, section or figure line outside the brief and the slides | The r would stand 0.021 em further from the mark | Give the mark a span of its own, if the accessibility lead allows a span that holds a mark | A mark is no letter (R15); no line in today's exports holds the case | Open |
+| EP3b-4 | R15, item 5 | `pdf_tags.py`'s report for the explainer | `kern_actual_missing` still names "Open primaries", a grid-view block whose letters the reading PDF's headline also holds | Key the list by the face a block is drawn on | It is a report line and raises no fault; the tags are right | Open |
+
+### Tested, step 2
+
+- Everything under "Moved exports", "Pages to watch" and "R15's tests" above, each by the tool named, on the tree's own files.
+- Section 3.5's three proofs in scratch (Status, 23:20 UTC).
+- `node --check` and `py_compile` after every save; `pair_test.mjs` 93 of 93; `kern_after_r.py --check` and `--self-test`.
+- One run of every chapter's order in the tree (37 steps exit 0), then chapter 23 twice more after the reader's mend, then the closing generators; every log against the closing run's at a5d18f07 for the brief (the same but for one share by 0.1).
+- The atlas test and its self-test inside chapter 21's run: 1,408 PASS, 0 FAIL, PASS. I added no plant for a span inside a stored name: a plant is made in the parsed page after the spans are out, so the clean pages staying quiet with their spans in (loop R18, reform R-23, the loop index) is the proof.
+- A strict build of the tree, 0 warnings, and its text diff against a5d18f07's page.
+- `check-dimensions.py`, the tracker guard and `export_checks.py`: see the next Status line.
+- The measure: `measure.sh row` reads +64 bytes in `24-reports.json` (the editor's two rows) for the files under `work/build/guide/` that my generators rewrote; the plates' own growth is the figure above.
+
+### Not tested, step 2
+
+- The guide's page at 1440 and 390 px, plate by plate (rule 20): I proved the plates' markup and values and built the page strictly, and did not photograph the frames. The design director's look and the main session's quick check are the reads of record.
+- Any browser but Chromium 159; a screen reader itself; the press files on a press; the `.pptx` opened in PowerPoint or Keynote.
+- `guide_check.js` and `closing_checks.cjs`: the main session's.
+- Proof 1's gaps at the poster's 272 pt and the brief's 264 pt numeral: I read 110, 104 and 80 px. The table's four decimal places are 0.00004 em off the font's own units, 0.015 px at 272 pt.
+- The pixel proof ruling 2 asks for A13.

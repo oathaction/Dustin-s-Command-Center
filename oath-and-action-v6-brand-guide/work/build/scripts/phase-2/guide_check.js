@@ -4293,7 +4293,7 @@ async function selfTest() {
     + `${report.hiDpi.map((h) => `${h.width} at ${h.dpr}x ${h.pairs} switches (${h.pairs48} at 48 px), master shown in ${h.masterShown}, lines ${Object.entries(h.lines || {}).map(([k, n]) => `${k} in ${n}`).join(', ') || 'none read'}`).join('; ')}`);
   console.log(`  oneDrawing: ${report.runs.map((r) => `${r.width} at 1x ${r.oneDrawing.shown.map((x) => x.shown).join(' | ')}${r.oneDrawingPrint ? ' (print: ' + r.oneDrawingPrint.shown.map((x) => x.shown).join(' | ') + ')' : ''}`).join('; ')}; `
     + `${report.hiDpi.map((h) => `${h.width} at ${h.dpr}x ${h.oneDrawing.shown.map((x) => x.shown).join(' | ')}`).join('; ')}`);
-  console.log(`  afterR: ${report.runs.map((r) => `${r.width} px ${r.afterR.spans} r spans and ${r.afterR.capitals} before r in ${r.afterR.lines} text runs of the three styles`
+  console.log(`  afterR: ${report.runs.map((r) => `${r.width} px ${r.afterR.spans} r spans and ${r.afterR.capitals} letters wrapped before r; ${r.afterR.lines} runs of the three styles still hold an r, none before a letter`
     + `${r.afterR.off ? ', ' + r.afterR.off + ' neutral at this width' : ''}, ${r.afterR.kit} kit spans in frames, ${r.afterR.exempt.length} exempt run(s), ${r.afterR.left.length} word(s) left for a kerning`
     + `${r.afterR.read ? ', ' + r.afterR.readers.length + ' own lines read for name, copy and find' : ''}`).join('; ')}`);
   if (report.keys) console.log(`  keyPath: ${report.keys.withKeys} of ${report.keys.sets} code sets and ${report.keys.specimens || 0} specimen stages with keys files, ${report.keys.paths} paths, ${report.keys.walks} walks and ${report.keys.steps} steps at ${report.keys.widths.join(' and ')} px`

@@ -190,7 +190,14 @@
   "work/build/guide/specimens/s-09-2-correct.html": 11555,
   "work/build/guide/specimens/s-09-2-failure.html": 7928,
   "work/build/guide/specimens/s-09-3-correct.html": 10172,
-  "work/build/guide/specimens/s-20-9-correct.html": 5375
+  "work/build/guide/specimens/s-20-9-correct.html": 5375,
+  "work/build/guide/chapters/16-photography.json": 58219,
+  "work/build/guide/chapters/21-atlas.json": 57095,
+  "work/build/guide/chapters/23-social-and-video.json": 83775,
+  "work/build/guide/chapters/24-reports.json": 41101,
+  "work/build/guide/chapters/25-print.json": 32448,
+  "work/build/guide/chapters/06-type.json": 29047,
+  "work/build/guide/specimens/manifest-systems.json": 90974
  },
  "rows": [
   {
@@ -1087,6 +1094,37 @@
      "path": "work/build/guide/specimens/s-03-opener.html",
      "before": 7824,
      "after": 7786
+    }
+   ]
+  },
+  {
+   "time": "2026-12-29T23:54:22Z",
+   "owner": "EP",
+   "label": "B26 in the kit (DR-466, DR-505, D5-757; Spec 17, Spec 17b): the kit's plates and chapters 16 and 20 to 25",
+   "bytes": 64,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/24-reports.json",
+     "before": 41037,
+     "after": 41101
+    }
+   ]
+  },
+  {
+   "time": "2026-12-29T23:56:18Z",
+   "owner": "EG",
+   "label": "B26 in the guide (DR-466, DR-505, D5-757; Spec 17b): Rule 06.4's rows K1 and K3, its builders sentences K2c, and the after-r exemption on s-06-4-failure",
+   "bytes": 842,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/06-type.json",
+     "before": 28243,
+     "after": 29047
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-systems.json",
+     "before": 90936,
+     "after": 90974
     }
    ]
   }
