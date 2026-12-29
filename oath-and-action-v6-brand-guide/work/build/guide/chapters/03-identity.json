@@ -109,7 +109,7 @@
     },
     {
      "label": "L3 Horizontal with the lockmark",
-     "value": "The site and email masthead, where it is 282 px wide with the lockmark at 48 px. Minimum 196 px wide; 1.55 in"
+     "value": "The site and email masthead, with the lockmark at 48 px: 282 px wide from its masthead master and 276.4 px from its print master. Minimum 196 px wide; 1.55 in"
     },
     {
      "label": "L4 Monogram and tagline",
@@ -156,9 +156,9 @@
     "Every lockup: check its minimum before you place it, and under that minimum switch to the lockup Rule 03.4’s table names.",
     "L1: place the wordmark master drawn for its height (Rule 03.1).",
     "S1: place its master for the size. Its files come in a Charcoal edition with its colors written in, for light grounds, and a White edition in <code>prussian/</code>. S1 replaced the stacked L2 in November 2026, so retire L2 from your templates.",
-    "L3 in the masthead: place L3’s masthead master, which serves the 282 px masthead on screen.",
-    "L3 elsewhere on screen, with the wordmark under 40 px tall: build it from the masters drawn on the pixel grid, the wordmark’s 16 or 24 px master beside the lockmark’s master for its size, as the 196 px minimum does.",
-    "L3 in print, and on screen with the wordmark 40 px tall or more: place L3’s print master, which sets the lockmark at 2.18 cap heights, the masthead’s proportion.",
+    "L3 in the masthead: on a 1x screen place L3’s masthead master, which serves the 282 px masthead, and on every denser screen L3’s print master at the same height (Rule 03.6).",
+    "L3 elsewhere, where Rule 03.4 gives the wordmark its 16 or 24 px master: build it from that master beside the lockmark’s master for its size and screen (Rule 08.1), as the 196 px minimum does.",
+    "L3 in print, and on screen where Rule 03.4 gives the wordmark its display master: place L3’s print master, which sets the lockmark at 2.18 cap heights, the masthead’s proportion.",
     "L4, L5, L6 and L7: place the master file for each, in the colors Rule 03.5 sets. L6’s file draws the marks alone, in one ink, so set it in White on a Prussian strip of its own proportion, 1400 by 300 units.",
     "L7’s files: each holds the wordmark’s display master, so place one where Rule 03.4 gives the wordmark that master. On a 1x screen that is from 40 px tall, which is 575 px wide for the longest, Connect. Anywhere else, build L7 from the wordmark’s 24 px or 16 px master, a hairline and the pillar’s name.",
     "L8: place its master from 48 px wide, in the colors Rule 03.5 sets for the surface."

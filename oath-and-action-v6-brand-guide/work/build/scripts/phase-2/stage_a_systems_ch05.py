@@ -1024,6 +1024,9 @@ def build(ctx):
     if len(R053) != 10:
         raise ValueError(f'Rule 05.3 splits into {len(R053)} sentences; the body and specification rows expect 10')
     R053_BODY = (0, 4, 5, 9)
+    # Apply 3b (C6, DR-497; the editor's N13, approved by name, DR-508): the row "A hinge headline" prints the approved
+    # sentence, word for word, with the floor Rule 04.3 now sets after it. RULE_053 stays as tokens.json quotes it.
+    R053_HINGE_ROW = R053[6].rstrip('.') + '; in H3 and smaller on Newsprint it takes the headline’s ink (Rule 04.3).'
 
     ch = {
         'number': '05', 'anchor': 'color', 'title': 'Color', 'part': 'Foundations',
@@ -1162,9 +1165,7 @@ def build(ctx):
                     {'label': 'An icon that stands alone', 'value': R053[2]},
                     {'label': 'Icons in a row or a menu', 'value': R053[3]},
                     {'label': 'The hinge diagram', 'value': R053[1]},
-                    # Apply 3b (C6, DR-497; the editor's N13, approved by name, DR-508): the approved sentence, word for
-                    # word, and the floor Rule 04.3 now sets. RULE_053 itself stays as tokens.json quotes it.
-                    {'label': 'A hinge headline', 'value': R053[6].rstrip('.') + '; in H3 and smaller on Newsprint it takes the headline’s ink (Rule 04.3).'},
+                    {'label': 'A hinge headline', 'value': R053_HINGE_ROW},   # N13 (DR-508)
                     {'label': 'Hinge divider ampersand', 'value': R053[7], 'token': 'oa.color.identity.hingeDivider.onNewsprint'},
                     # DR-305 (ED10-3): the keyline's exceptions point to Rule 05.5
                     {'label': 'Keyline on a red mark on Newsprint', 'value': f'Charcoal, 1 px, {ch_n} to 1, except the marks Rule 05.5 names', 'token': 'oa.component.button.ask.keyline.onNewsprint'},
@@ -1389,7 +1390,9 @@ def build(ctx):
     }
     # CD-S10: every sentence of the approved Rule 05.3 appears once, in its body or a specification row
     r053 = next(r for r in ch['rules'] if r['id'] == '05.3')
-    placed = re.split(r'(?<=\.)\s+(?=[A-Z])', r053['rule'][0]) + [x['value'] for x in r053['specs'] if x['value'] in R053]
+    # N13 (DR-508): the hinge headline's row counts as its approved sentence, which it holds whole before its clause
+    said = lambda v: R053[6] if v == R053_HINGE_ROW else v
+    placed = re.split(r'(?<=\.)\s+(?=[A-Z])', r053['rule'][0]) + [said(x['value']) for x in r053['specs'] if said(x['value']) in R053]
     if sorted(placed) != sorted(R053):
         raise ValueError('Rule 05.3 no longer holds each sentence of the approved wording exactly once')
     ctx.fig('Rule 05.3 sentences placed', f'body {", ".join(str(i + 1) for i in R053_BODY)}; the other six in specifications',

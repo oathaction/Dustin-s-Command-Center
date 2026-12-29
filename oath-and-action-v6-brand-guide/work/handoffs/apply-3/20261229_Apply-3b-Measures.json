@@ -18,8 +18,8 @@
   "work/build/guide/specimens/s-02-27-correct.html": 12867,
   "work/build/guide/specimens/s-02-27-failure.html": 9640,
   "work/build/guide/specimens/s-01-pillars.html": 14886,
-  "work/build/guide/chapters/01-purpose.json": 56436,
-  "work/build/guide/chapters/05-color.json": 34993,
+  "work/build/guide/chapters/01-purpose.json": 56557,
+  "work/build/guide/chapters/05-color.json": 35067,
   "work/build/guide/specimens/s-01-4-correct.html": 6514,
   "work/build/guide/specimens/s-01-4-failure.html": 6606,
   "work/build/guide/specimens/s-02-23-correct.html": 7939,
@@ -40,7 +40,7 @@
   "work/build/guide/specimens/s-08-3-correct.html": 7503,
   "work/build/guide/specimens/s-08-3-failure.html": 6523,
   "work/build/guide/specimens/s-08-opener.html": 6951,
-  "work/build/guide/chapters/03-identity.json": 29695,
+  "work/build/guide/chapters/03-identity.json": 29819,
   "work/build/guide/specimens/s-03-1-correct.html": 5877,
   "work/build/guide/specimens/s-03-1-failure.html": 3958,
   "work/build/guide/specimens/s-03-2-correct.html": 4191,
@@ -59,7 +59,7 @@
   "work/build/guide/specimens/s-03-8-failure.html": 4929,
   "work/build/guide/specimens/s-03-l6.html": 4104,
   "work/build/guide/specimens/s-03-lockups.html": 60112,
-  "work/build/guide/specimens/s-03-minimums.html": 7797,
+  "work/build/guide/specimens/s-03-minimums.html": 8061,
   "work/build/guide/specimens/s-03-misuse.html": 6082,
   "work/build/guide/specimens/s-03-opener.html": 7824,
   "work/build/guide/chapters/04-ampersand.json": 25906,
@@ -97,18 +97,18 @@
   "work/build/guide/specimens/s-proofs-social.html": 8886,
   "work/build/guide/specimens/s-proofs-stacked.html": 7565,
   "work/build/guide/chapters/proofs.json": 2687,
-  "work/build/guide/specimens/manifest-identity.json": 64726,
+  "work/build/guide/specimens/manifest-identity.json": 64806,
   "work/build/guide/specimens/manifest-atlas.json": 19098,
   "work/build/guide/specimens/manifest-newsletter.json": 18275,
   "work/build/guide/specimens/manifest-social.json": 36860,
   "work/build/guide/specimens/manifest-web.json": 18744,
   "work/build/guide/specimens/s-16-13-correct.html": 4358,
   "work/build/guide/specimens/s-20-10-failure.html": 3305,
-  "work/build/guide/specimens/s-20-5-failure.html": 4276,
+  "work/build/guide/specimens/s-20-5-failure.html": 4343,
   "work/build/guide/specimens/s-20-6-failure.html": 3467,
   "work/build/guide/specimens/s-21-1-failure.html": 2999,
   "work/build/guide/specimens/s-22-2-failure.html": 1630,
-  "work/build/guide/specimens/s-22-3-failure.html": 2873,
+  "work/build/guide/specimens/s-22-3-failure.html": 2881,
   "work/build/guide/specimens/s-22-9-failure.html": 1568,
   "work/build/guide/specimens/s-23-1-failure.html": 1751,
   "work/build/guide/specimens/s-23-13-failure.html": 7814,
@@ -120,7 +120,7 @@
   "work/build/guide/specimens/s-25-9-correct.html": 4363,
   "work/build/app-kit/plates/a04.json": 52406,
   "work/build/app-kit/plates/a05.json": 41621,
-  "work/build/app-kit/plates/a06.json": 297322,
+  "work/build/app-kit/plates/a06.json": 299748,
   "work/build/app-kit/plates/a07.json": 146669,
   "work/build/app-kit/plates/a08.json": 263929,
   "work/build/app-kit/plates/a09.json": 9052,
@@ -141,7 +141,7 @@
   "work/build/app-kit/plates/a25.json": 15658,
   "work/build/app-kit/plates/a26.json": 61693,
   "work/build/app-kit/plates/a27.json": 17061,
-  "work/build/app-kit/plates/a28.json": 42612,
+  "work/build/app-kit/plates/a28.json": 42942,
   "work/build/app-kit/plates/a29.json": 183432,
   "work/build/app-kit/plates/a30.json": 21968,
   "work/build/app-kit/plates/a31.json": 25683,
@@ -179,8 +179,18 @@
   "work/build/guide/specimens/manifest-editor.json": 68282,
   "work/build/guide/specimens/s-12-index.html": 5914,
   "work/build/guide/chapters/20-web.json": 49754,
-  "work/build/guide/chapters/22-newsletter-and-email.json": 42395,
-  "work/build/guide/specimens/s-22-2-correct.html": 3696
+  "work/build/guide/chapters/22-newsletter-and-email.json": 42362,
+  "work/build/guide/specimens/s-22-2-correct.html": 3696,
+  "work/build/guide/chapters/09-pillar-icons.json": 17397,
+  "work/build/guide/chapters/14-data-visualization.json": 311738,
+  "work/build/guide/entries/14-141.json": 2078,
+  "work/build/guide/specimens/s-09-opener.html": 5183,
+  "work/build/guide/specimens/s-09-1-correct.html": 12792,
+  "work/build/guide/specimens/s-09-phone.html": 9466,
+  "work/build/guide/specimens/s-09-2-correct.html": 11555,
+  "work/build/guide/specimens/s-09-2-failure.html": 7928,
+  "work/build/guide/specimens/s-09-3-correct.html": 10172,
+  "work/build/guide/specimens/s-20-9-correct.html": 5375
  },
  "rows": [
   {
@@ -884,6 +894,188 @@
    "label": "DR-508, the editor's rows N3 to N9: chapter 22's other plates and chapter 23's manifest",
    "bytes": 0,
    "files": []
+  },
+  {
+   "time": "2026-12-29T20:28:56Z",
+   "owner": "ES",
+   "label": "DR-508, N1, N2, N14 to N16: Rule 03.2 and the minimum sizes table",
+   "bytes": 388,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/03-identity.json",
+     "before": 29695,
+     "after": 29819
+    },
+    {
+     "path": "work/build/guide/specimens/s-03-minimums.html",
+     "before": 7797,
+     "after": 8061
+    }
+   ]
+  },
+  {
+   "time": "2026-12-29T20:28:56Z",
+   "owner": "ES",
+   "label": "B35: chapter 09's words, J30a, J30b, N17, N18 (DR-499, DR-466)",
+   "bytes": 1551,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/09-pillar-icons.json",
+     "before": 15926,
+     "after": 17397
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-identity.json",
+     "before": 64726,
+     "after": 64806
+    }
+   ]
+  },
+  {
+   "time": "2026-12-29T20:28:56Z",
+   "owner": "ES",
+   "label": "DR-508, N11, N12: Rule 01.18",
+   "bytes": 121,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/01-purpose.json",
+     "before": 56436,
+     "after": 56557
+    }
+   ]
+  },
+  {
+   "time": "2026-12-29T20:28:56Z",
+   "owner": "ES",
+   "label": "DR-508, N13: Rule 05.3's hinge headline row",
+   "bytes": 74,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/05-color.json",
+     "before": 34993,
+     "after": 35067
+    }
+   ]
+  },
+  {
+   "time": "2026-12-29T20:28:56Z",
+   "owner": "ES",
+   "label": "DR-508, N10: Rule 14.14.1's builders line",
+   "bytes": 14,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/14-data-visualization.json",
+     "before": 311731,
+     "after": 311738
+    },
+    {
+     "path": "work/build/guide/entries/14-141.json",
+     "before": 2071,
+     "after": 2078
+    }
+   ]
+  },
+  {
+   "time": "2026-12-29T20:31:34Z",
+   "owner": "EK",
+   "label": "DR-509, A28's welcome image from the display master",
+   "bytes": 359,
+   "files": [
+    {
+     "path": "work/build/app-kit/plates/a28.json",
+     "before": 42612,
+     "after": 42941
+    },
+    {
+     "path": "work/build/guide/chapters/22-newsletter-and-email.json",
+     "before": 42395,
+     "after": 42397
+    },
+    {
+     "path": "work/build/guide/specimens/s-22-3-failure.html",
+     "before": 2873,
+     "after": 2901
+    }
+   ]
+  },
+  {
+   "time": "2026-12-29T20:34:47Z",
+   "owner": "ES",
+   "label": "B35: chapter 09's six plates with the 48 px switch (DR-499)",
+   "bytes": 2096,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-09-opener.html",
+     "before": 4947,
+     "after": 5183
+    },
+    {
+     "path": "work/build/guide/specimens/s-09-1-correct.html",
+     "before": 12320,
+     "after": 12792
+    },
+    {
+     "path": "work/build/guide/specimens/s-09-phone.html",
+     "before": 9230,
+     "after": 9466
+    },
+    {
+     "path": "work/build/guide/specimens/s-09-2-correct.html",
+     "before": 11083,
+     "after": 11555
+    },
+    {
+     "path": "work/build/guide/specimens/s-09-2-failure.html",
+     "before": 7692,
+     "after": 7928
+    },
+    {
+     "path": "work/build/guide/specimens/s-09-3-correct.html",
+     "before": 9728,
+     "after": 10172
+    }
+   ]
+  },
+  {
+   "time": "2026-12-29T20:38:46Z",
+   "owner": "EK",
+   "label": "DR-509, the welcome image centered and the As drawn row's clause out",
+   "bytes": -54,
+   "files": [
+    {
+     "path": "work/build/app-kit/plates/a28.json",
+     "before": 42941,
+     "after": 42942
+    },
+    {
+     "path": "work/build/guide/chapters/22-newsletter-and-email.json",
+     "before": 42397,
+     "after": 42362
+    },
+    {
+     "path": "work/build/guide/specimens/s-22-3-failure.html",
+     "before": 2901,
+     "after": 2881
+    }
+   ]
+  },
+  {
+   "time": "2026-12-29T20:57:09Z",
+   "owner": "EK",
+   "label": "DR-510, the home page's four 48 px pillar icons with the 48 px switch",
+   "bytes": 2493,
+   "files": [
+    {
+     "path": "work/build/app-kit/plates/a06.json",
+     "before": 297322,
+     "after": 299748
+    },
+    {
+     "path": "work/build/guide/specimens/s-20-5-failure.html",
+     "before": 4276,
+     "after": 4343
+    }
+   ]
   }
  ],
  "pages": []

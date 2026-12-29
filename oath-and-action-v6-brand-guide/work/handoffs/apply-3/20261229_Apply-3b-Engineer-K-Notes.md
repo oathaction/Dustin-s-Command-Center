@@ -23,6 +23,11 @@ Oath & Action Brand Guide, Edition 06. December 29, 2026. Written by EK, Enginee
 - 20:16 UTC. **The main session's message read: Dustin answered my Requests (DR-508 to DR-510, read in the decision log).** Request 3 is ruled: A01 and A02 stay as I rebuilt them and are proved like every other export (they are nine of the 168 rows under "Moved exports"). Three steps follow, one to a hand-back.
 - **step A done, 20:23 UTC** (DR-508). Typed, words alone: the editor's rows N3 (Rule 20.10's `Foot` row), N4 and N5 (Rule 20.1's `Bar, from 64em` and `Under 48em` rows; my Request called the rule 20.2), N6 (Rule 20.3's `Lockmark row`) in `phase4_ch20_build.py`; N7 and N8 (Rule 22.2's `Wordmark` and `Wordmark size` rows) and N9 (A23's overlay word `sides`) in `phase4_ch22_build.py`; and the editor's one word in `README.md` ("print master" for "print lockup"). Run, each under the lock, the gate read before each kit build: chapter 20's generator; chapter 22's generator, `oa-app.mjs build A22 A23 A25 A26 A27 A28 A29 --out S/closeout`, the generator again; chapter 23's generator; chapter 20's once more (`S/a3b/EK/stepA/log/run.log`). I first built A23 alone, and the strict build then named A22 and A25 to A29 as older than their words, since a plate records its chapter's page words whole; the whole order cleared them. 0 faults in every view. **Every export is byte for byte what it was before the step** (`S/a3b/EK/stepA/hash-before.txt` against `hash-after.txt`, all 223). The overlay word is drawn in no export: it prints in the legend under A23's frame, so it moved `plates/a23.json` and `s-22-2-correct.html` ("1.0x" to "1.13x", once each). Files of mine that changed: the two generators, the README, `chapters/20-web.json` (four rows), `chapters/22-newsletter-and-email.json` (two rows), `s-22-2-correct.html`, `manifest-newsletter.json` and `manifest-social.json` (plate hashes), and the seven plates of chapter 22 (A23 in its legend word, its words' hash and its time; the six others in their words' hash and time alone). `git status` at 20:23 UTC also shows other owners' files (chapters 01 and 14, `entries/14-141.json`, the minimum sizes record and four phase 2 scripts), which no run of mine writes. A strict build into `S/a3b/EK/stepA/guide.html`: exit 0, 0 warnings, 15,655,475 bytes. **Not started: step B (DR-509, A28's welcome image) and step C (DR-510, the home page's four 48 px pillar icons).**
 
+- **step B done, 20:31 UTC** (DR-509, read in the decision log). A28's welcome image draws L1 from the wordmark's display master. The whole of it is under "Step B, DR-509" below. That build kept the mark's left edge, as the message asked, and left it off center.
+- **step B done, 20:39 UTC**, again, after the main session's fix of 20:32 UTC: the mark is centered, Rule 22.3's `As drawn` row has lost its clause, and the failure plate stays as it follows the picture. "Step B, DR-509" below is rewritten whole and lists the exact files. **Not started: step C (DR-510).**
+
+- **step C done, 20:57 UTC** (DR-510, read in the decision log). The home page's four pillar icons draw with the 48 px switch. The whole of it is under "Step C, DR-510" below. I hold nothing open; stage 3 (B26) is not started.
+
 ## Contracts
 
 - **For EM.** The sign-off's attribute reads `data-oa-sign-off="lockmark-smooth-display-at-96"` in the kit, the value your chart card writes. Nothing in the kit reads the value: `lib.mjs`'s rule and `kit-frame.mjs`'s swap chose a sign-off by its crisp edges, and both are gone with them. The kit's floor for C6 is `hinge-keyline.mjs`'s `hinge_red(style, size, ground)`, the same test as your `hinge_red()` (title and section styles on Newsprint; 18.66 px on every ground).
@@ -31,6 +36,100 @@ Oath & Action Brand Guide, Edition 06. December 29, 2026. Written by EK, Enginee
 - **For DD, what to look at beside the board.** (1) A23, the Substack wordmark file, is drawn from the display master for the first time; no sketch of it was on the board (see Routine calls and `S/a3b/EK/look/a23.png`, today over built). (2) The email's masthead picture now draws L3's print lockup, so its lockmark stands 46 px tall at the right of a 276.43 px lockup where the 48 px master ended the 282 px box (`look/email-mast.png`). (3) Page 19's closing strip: the smooth display master fills the same 93.45 unit box, so its ink ends 2.2 pt further right and lower than the fifth edition's did (x 554.2 pt, y 695.2 pt), as the board's picture showed (`look/p19.png`).
 - **For ED.** Words of mine a reader of the kit meets: the README's new paragraph "Which drawing of a mark a piece takes" (under "What is here"). Rule rows of yours that the landing makes untrue or incomplete are under Requests 1.
 - **For the main session, the closing run.** (a) A01 and A02, the two studio samples, are in no chapter's order, so `close_run.sh` does not build them; my `orders.sh` builds them last, and moves `closeout/a01` and `closeout/a02` to `S/a3b/EK/run1/closeout-samples/` afterwards, because `export_checks.py` reads the closing folder whole and the sample page fails its Newsprint share on the first screen, with the start's exports too (174 of 178 with the samples in, 169 of 169 without). (b) The exports manifest moves in its `written` time and in the byte counts it holds for moved files. (c) My proof tool is `python3 -I S/a3b/EK/proof.py <exports folder> [--only words] [--json OUT]`: it reads the start's exports, the control copy for a reading PDF, and the marks the kit measured for each view (`closeout/<id>/facts.json`, and the control run's copies I saved in `S/a3b/EK/oldfacts/` before my first build).
+
+## Step B, DR-509
+
+Kept apart so its commit holds it alone and it can come out on Dustin's word. This section is the step as it stands after the main session's fix of 20:32 UTC; my first build of it, 20:26 UTC, kept the mark's left edge and left it off center, and is replaced.
+
+**What changed in the drawing.** `substack.mjs`'s `welcome_image()` draws `wordmark/20261229_Wordmark-Display-Master.svg` where it drew the 24 px master at 3.2 times. The capitals keep their height, 70.4 px, and their place, y 279.8 to 350.2, and the mark stays centered. It is 688.73 by 76.03 px where it was 707.2 by 76.8, so 335.63 px of Charcoal stands at each side where 326.4 px stood. Nothing else in the picture moves. The welcome page draws the same picture at half size: its wordmark is 344.36 by 38.02 px from x 547.81, y 234.48.
+
+**The words, both in Rule 22.3, both under DR-509.** The `Welcome image` row, in its own sentence form: "L1 from the 24 px master, 707 px wide, capitals 70 px" reads "L1 from the display master, 689 px wide, capitals 70 px". The `As drawn` row loses its last clause, as row N8 did for Rule 22.2: "38 px tall at 1440 and 20 px tall in a phone’s 358 px column, inside the 24 px master’s range" reads "38 px tall at 1440 and 20 px tall in a phone’s 358 px column". Both figures hold as built (38.0 and 20.0 px). No alt or caption of A28 names the 24 px master (I searched the generator and the built chapter). The editor signs both rows at the stage's read.
+
+**The failure plate follows, kept on the main session's word.** `s-22-3-failure` is the generator's own drawing of the welcome image with one fault, the typed name under it. It drew the 24 px master at 52 percent of the image's width, centered; it draws the display master at 50.642 percent, centered, the kit's own figure.
+
+**Run.** Chapter 22's order (the generator, `oa-app.mjs build A22 A23 A25 A26 A27 A28 A29 --out S/closeout` after the gate's OK, the generator again) and chapter 23's generator, each under the lock, 20:32:53 to 20:34:13 UTC (`S/a3b/EK/stepB/log/run2.log`). 0 faults in all 49 views.
+
+**Proof.** A hash of every file under `exports`, `app-kit/plates` and `guide` before the step and after it (`S/a3b/EK/stepB/hash-before.txt`, `hash-after2.txt`): two exports moved and 221 are byte for byte as before step B. The old mark's box holds the new mark, so it is the box that holds both.
+
+| Export | Decision | Region, against the export as it stood before step B |
+|---|---|---|
+| `20261128_Substack-Welcome-Image-1360x630.png` | DR-509 | The box of the old and the new mark, x 326.4, y 276.6, 707.2 by 76.8 px: 18,825 pixels within x 326, y 277, 708 by 76. The new mark's box is x 335.63, y 276.97, 688.72 by 76.02; its ink runs x 336 to 1,023 and y 279 to 350 |
+| `20261202_Substack-Welcome-Page-1440x900.png` | DR-509 | The same picture at half size, the box x 543.2, y 234.3, 353.6 by 38.4 px: 5,279 pixels within x 543, y 234, 354 by 39. The new mark's ink runs x 548 to 891 and y 235 to 270 |
+
+Against the start, commit 839c165a, the count stays 55 the same and 168 moved: both pictures had moved in stage 2 by C2, inside the same box (18,026 and 5,160 pixels now).
+
+**The files this step changed, and no others of mine:**
+
+- `work/build/app-kit/renderers/substack.mjs`
+- `work/build/scripts/phase-4/phase4_ch22_build.py`
+- `work/build/exports/phase-4/20261128_Substack-Welcome-Image-1360x630.png`
+- `work/build/exports/phase-4/20261202_Substack-Welcome-Page-1440x900.png`
+- `work/build/app-kit/plates/a28.json` (the drawing), and `a22.json`, `a23.json`, `a25.json`, `a26.json`, `a27.json` (each in its time and its record of `substack.mjs` alone; A29's plate does not read that renderer and did not move)
+- `work/build/guide/chapters/22-newsletter-and-email.json` (the two rows)
+- `work/build/guide/specimens/s-22-3-failure.html`
+- `work/build/guide/specimens/manifest-newsletter.json` and `manifest-social.json` (plate hashes)
+- `work/handoffs/apply-3/20261229_Apply-3b-Measures.json` (two rows) and these notes
+
+`git status` at 20:39 UTC also shows other owners' work in progress, which no run of mine writes: chapters 03, 05 and 09, `manifest-identity.json`, `s-03-minimums.html` and `stage_a_systems_ch05.py`.
+
+**Checks after the step.** A strict build into `S/a3b/EK/stepB/guide.html`: exit 0, 0 warnings, 15,654,120 bytes with the other owners' files as they stood. `export_checks.py`: 169 of 169 views. `check-dimensions.py`: 314 of 314. `substack.mjs` and chapter 22's generator no longer name the 24 px wordmark master; `web-page.mjs` and the generators of chapters 20 and 21 still do, for a 1x screen's masthead, as stage 2 left them. Not tested: the welcome page on Substack itself, and a look at the plates on the guide's page at 1440 and 390 px.
+
+**Measures.** DR-509, A28's welcome image from the display master: +359 bytes in 3 changed file(s) of 10 named (EK). DR-509, the welcome image centered and the As drawn row's clause out: -54 bytes in 3 changed file(s) of 10 named (EK).
+
+## Step C, DR-510
+
+Kept apart so its commit holds it alone and it can come out on Dustin's word.
+
+**Every place the kit draws a pillar icon at 48 px, read before any edit.**
+
+| Place | How it drew | This step |
+|---|---|---|
+| `web-site.mjs`, `cl48()`: the home page's four pillar cells, Explain, Track, Connect and Act, each icon 48 px beside its word on the Charcoal cell. The home page is A06 (the message and DR-510 say A04, which is the masthead and menu, drawn on the article page). It is the function's one caller | The master alone, `viewBox 0 0 128 128`, with its own 1.26 px line | **Changed:** the 48 px switch |
+| `phase4_ch20_build.py`, `s20_5_failure()`: Rule 20.5's failure plate, the generator's own drawing of the dark home page's first screen with the cell's edge left off; its one icon, Explain, at 48 px | The master alone in a 48 px box | **Changed, beyond the message's list:** the same switch, so the plate keeps its one fault and draws the cell's icon as the page does |
+| `report-page.mjs`, `.rp-pillar`: the brief's pillar icon on a section opener | A master file at 96 pt in print | Kept: another size, and print |
+| `web-site.mjs`, `cl24()`: the pillar row at 24 px, and the atlas pages' icons | The 24 px switch | Kept: another size |
+
+No atlas page, card, slide or video frame draws a pillar icon at 48 px, and none stands in a tile.
+
+**What changed in the drawing.** `cl48()` writes one svg, `viewBox 0 0 48 48`, 48 by 48 px, holding `<use class="oa-at-1x" href="#oa-sym-cl-0NN-48px"/>` and `<use class="oa-at-2x" href="#oa-sym-cl-0NN"/>`, the form of the guide's `glyph()` at 48 px. The shell's two switch lines, which the page already copies (`res_switch_css()`), show the fit under 2x and the master from 2x, with `--oa-icon-line: 5.33` on the master. The home page's sprite gains the four fit symbols, drawn by the guide's own sprite code. The svg's box, its place in the cell and its size do not move. The fit's accent and base both draw in `currentColor`, so on the Charcoal cell it is one color, the cell's ink, as the master is.
+
+**Words.** None changed. Rule 20.6's `Pillar row` row says "the 48 px pillar icon in one color" and names no drawing, so it stands. I searched `phase4_ch20_build.py` and the built chapter for a row that names the icon's master or fit and found none. For ED: nothing to sign in this step.
+
+**Run.** `web-site.mjs` is a recorded input of 36 plates, so the orders of chapters 20, 21, 22 and 23 ran, with their generators as each order sets them and chapter 23's two S95 steps, each under the lock, the gate read before each kit build, 20:41:38 to 20:50:20 UTC (`S/a3b/EK/orders_c.sh`, `S/a3b/EK/stepC/log/run.log`). 0 faults in every application; the atlas test 1,408 PASS and its self-test PASS.
+
+**Proof.** A hash of every file under `exports`, `app-kit/plates` and `guide` before and after (`S/a3b/EK/stepC/hash-before.txt`, `hash-after.txt`): seven exports moved, the home page's six captures and its file, and 216 are byte for byte as before the step. Against the start the count stays 55 the same and 168 moved. Every changed pixel of each capture stands inside one of the four icons' 48 by 48 px boxes (`S/a3b/EK/stepC/proof.json`):
+
+| Export | The four icons' boxes, x, y (each 48 by 48 px), in the page's order | Moved |
+|---|---|---|
+| `20261121_Web-Home-Page-1440-Light.png` and `-1440-Dark.png` | 88, 194; 410, 194; 744, 194; 1,078, 194 | 1,361 pixels each: within 40 by 31 px of Explain's box, 42 by 32 of Track's, 42 by 24 of Connect's, 24 by 32 of Act's |
+| `20261121_Web-Home-Page-1024-Light.png` | 64, 287.44; 536, 287.44; 64, 914.64; 536, 914.64 | 1,360 pixels, the same four extents |
+| `20261121_Web-Home-Page-390-Light.png` and `-390-Dark.png` | 40, 346.5; 40, 699.8; 40, 1,337.06; 40, 1,759.33 | 1,360 pixels each, the same four extents |
+| `20261121_Web-Home-Page-360-Light.png` | 36, 346.5; 36, 727.88; 36, 1,386.14; 36, 1,808.41 | 1,360 pixels, the same four extents |
+| `20261121_Web-Home-Page.html` | Markup alone | 648,321 to 654,365 bytes: the four fit symbols in the sprite and the two uses in each of the four svgs. The compare tool reads no word left or arrived |
+
+At 1024, 390 and 360 px the icon's box stands on a fraction of a pixel down the page, as it did before this step; the fit's rows still draw whole and sharp there (the third row of `S/a3b/EK/stepC/look-icons.png`).
+
+**The 1x picture shows the fit and a 2x capture the master at the heavier line** (`S/a3b/EK/stepc_shots.cjs` on the built page, `S/a3b/EK/stepC/shots.txt`, 32 cases, all pass): at 1440 and 390 px, at 1x and 1.5x each of the four svgs shows its `oa-at-1x` use of the 48 px fit alone; at 2x and 3x each shows its `oa-at-2x` use of the master alone, with `--oa-icon-line` computed as 5.33; the box is 48 by 48 px and the ink rgb(220, 217, 210) in every case. Pictures of all four icons at 1x and 2x, both widths: `S/a3b/EK/stepC/look-icons.png`. In the six captures, which are made at 1x, the fit is what moved.
+
+**The checks that still pass.** The one-drawing test (R11's count) on the home page, 42 cases, and on every frame of A06's plate at 1x, 1.5x and 2x, 27 cases. `sprite_check.js`, which ES ran in stage 2 and I ran now for the first time: exit 0, 45 of 45 switches draw the fit alone at 1x and 1.5x and the master alone at 2x, 4 of them at 48 px. A06's nine frames each hold the switch in every cell they show and no master alone at 48 px. `export_checks.py`: 169 of 169 views. `check-dimensions.py`: 314 of 314. A strict build into `S/a3b/EK/stepC/guide.html`: exit 0, 0 warnings, 15,656,567 bytes with the other owners' files as they stood.
+
+**The files this step changed, and no others of mine:**
+
+- `work/build/app-kit/renderers/web-site.mjs`
+- `work/build/scripts/phase-4/phase4_ch20_build.py`
+- `work/build/exports/phase-4/20261121_Web-Home-Page.html` and its six captures, `20261121_Web-Home-Page-1440-Light.png`, `-1440-Dark.png`, `-1024-Light.png`, `-390-Light.png`, `-390-Dark.png`, `-360-Light.png`
+- `work/build/app-kit/plates/a06.json` (the drawing: the switch in its frames and the four fit symbols, 2,426 bytes more)
+- 35 more plates, each in its time and its record of `web-site.mjs` alone: `a04`, `a05`, `a07` to `a20`, `a22`, `a23`, `a25` to `a28`, `a30` to `a37`, `a39` to `a41`, `a43`, `a50`; and `plates/atlas-test.json` in its `ran` time
+- `work/build/guide/specimens/s-20-5-failure.html` (the switch, 67 bytes more)
+- `work/build/guide/specimens/s-20-9-correct.html`: Rule 20.9's plate prints the kit's measured shares of the home page's screens, and two moved by a tenth with the icons' heavier drawing, 77.6 to 77.7 percent Newsprint on the first screen and 71.0 to 71.1 on the pillar row's
+- `work/build/guide/specimens/manifest-web.json`, `manifest-atlas.json`, `manifest-newsletter.json`, `manifest-social.json` (plate hashes)
+- `work/handoffs/apply-3/20261229_Apply-3b-Measures.json` (one row) and these notes
+
+`git status` at 20:57 UTC also shows other owners' work in progress, which no run of mine writes: chapters 03, 05 and 09, `manifest-identity.json`, `s-03-minimums.html` and `stage_a_systems_ch05.py`.
+
+**Not tested.** The two changed plates on the guide's page at 1440 and 390 px, by eye (the strict build places them with no warning). The frames' switch in the guide on a 2x screen: a frame is scaled to its column, so its fit does not stand on whole pixels there, as the 24 px fits in frames do not today. Safari and Firefox.
+
+**Measure.** DR-510, the home page's four 48 px pillar icons with the 48 px switch: +2,493 bytes in 2 changed file(s) of 64 named (EK)
 
 ## Words for ED
 
@@ -266,7 +365,7 @@ The 55 that did not move: the favicon's SVG and ICO (B's 16 px master), the thre
 | Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
 |---|---|---|---|---|---|---|
 | EK3b-1 | EK, from the preflight summary, which moved in two rows | The press PDFs of the brief (page 1) and the poster: the lockmark inside L3's print lockup | Its six links now print as Stone in four inks (C59 M43 Y29 K36), about 0.7 pt wide on the brief's cover and 2.1 pt on the poster. The fifth edition's lockmark drew them as hairline strokes, which B27's press rule sets as K 100 at 0.5 pt; the new master draws them as filled bars, which that rule does not read. The count of black-plate lines fell by six in each file. The running heads' 18 pt lockmark has always printed its links as Stone bars 0.75 pt wide. Preflight reads 0 faults and the ink totals did not move | Ask a printer whether a lockmark's links under 1 pt should take the black plate alone, as hairlines do, and if so teach `press_pdf.py` to read a bar under 1 pt as it reads a stroke | No answer names it, and it would change how an approved master prints | Open |
-| EK3b-2 | EK | `substack.mjs`, A28's welcome image; Rule 22.3 | The picture is made at twice the size Substack shows it and draws the 24 px master at 3.2 times. By R-C it would take the display master, as A23 now does | Rule on it with Dustin, then one line in `welcome_image()` and Rule 22.3's two rows | FE2-01 names the email header and A23 alone | Approved, DR-509; step B, not started |
+| EK3b-2 | EK | `substack.mjs`, A28's welcome image; Rule 22.3 | The picture is made at twice the size Substack shows it and draws the 24 px master at 3.2 times. By R-C it would take the display master, as A23 now does | Rule on it with Dustin, then one line in `welcome_image()` and Rule 22.3's two rows | FE2-01 names the email header and A23 alone | Made in step B, 20:31 UTC (DR-509) |
 | EK3b-3 | EK | Chapters 20 and 22: Rule 20.2's `Bar, from 64em` and `Under 48em` rows, Rule 20.3's `Lockmark row`, Rule 20.10's `Foot` row, Rule 22.2's `Wordmark` and `Wordmark size` rows, A23's overlay word `sides` | Each names one master where the kit now draws another, or a second one on denser screens (Requests 1, with both texts) | The editor's words, typed by me | No answer named the rows when I wrote this (rule 19) | Made in step A, 20:23 UTC (DR-508) |
 | EK3b-4 | EK, by building the sample | A02, the studio sample page, in no chapter's order | `export_checks.py` fails its four light first screens on the Newsprint share (92.2 percent at 1440 px, outside 60 to 85), with the start's exports as with mine | Leave the sample out of the checks' folder, as the closing run does today, or retire the sample | Not mine to rule; it is older than this chat | Open |
 

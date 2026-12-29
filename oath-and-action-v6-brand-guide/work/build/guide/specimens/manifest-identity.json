@@ -436,7 +436,7 @@
   "chapter": "09",
   "rule": "09.3",
   "width_px": 600,
-  "alt": "The four pillar icons at true size at 16, 24, 48 and 96 pixels, one row per pillar with its word first: Explain, Track, Connect and Act, every icon in one color. At 16 and 24 pixels each is a pixel fit, a 1 pixel line drawn on whole pixels. Below, Track’s 16 and 24 pixel fits as a standard screen draws them, enlarged four times, every pixel full or empty.",
+  "alt": "The four pillar icons at true size at 16, 24, 48 and 96 pixels, one row per pillar with its word first: Explain, Track, Connect and Act, every icon in one color. At 16, 24 and 48 pixels each is a pixel fit drawn on whole pixels, with a 1 pixel line at 16 and 24 and a 2 pixel line at 48. At 96 pixels each is its master. Below, Track’s 16 and 24 pixel fits as a standard screen draws them, enlarged four times, every pixel full or empty.",
   "illustrative": false,
   "notes": "DR-133, DR-179, D2-634, D2-808; B35, DR-499 (Apply 3b). From the sprite: the 16 px fit, the 24 px pattern (the fit under 2x, the master from 2x with its line at 4.3 units), the 48 px pattern (the 48 px fit under 2x, the master from 2x with its line at 5.33 units) and the master at 96 px, one color. The enlarged views are PNG renders at 1x of the fit files in pillar-icons/svg/, scaled four times in square pixels; each plate's word sits in the first column, so every icon under 48 px keeps its word beside it (R9). Marks at true size are graphics, so the 13 px floor applies to the words only."
  },
