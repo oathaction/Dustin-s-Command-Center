@@ -10,13 +10,13 @@
  },
  "intro": [
   "The wordmark is our name drawn as one piece of artwork: OATH and ACTION in heavy capitals, joined by ampersand B, the red ampersand we drew for Oath & Action. A lockup is a fixed arrangement of the wordmark with another part, such as the tagline or the lockmark, the three by three grid of nodes that chapter 08 explains. The wordmark and ampersand B carry the brand. Start with four lockups: the wordmark, the masthead, the stacked lockup and the monogram.",
-  "Every mark here is a vector master drawn for a range of sizes. You place the master, color it with tokens and leave room around it. In this chapter x means the height of the wordmark’s capitals. The wordmark keeps the width our fifth edition drew, with ampersand B as refined for this edition, and the identity proofs at the end of the guide show it in use."
+  "Every mark here is a vector master drawn for a range of sizes. You place the master, color it with tokens and leave room around it. In this chapter x means the height of the wordmark’s capitals. At display size the wordmark keeps the width our fifth edition drew, with ampersand B as refined for this edition, and the identity proofs at the end of the guide show it in use."
  ],
  "rules": [
   {
    "id": "03.1",
    "title": "Place the wordmark from its master file.",
-   "rule": "Use the master drawn for the height you need and set its color with tokens. The masters hold the wordmark’s one width, the width our fifth edition drew, with ampersand B as refined for this edition. Never type the name in a font, Inter Tight included, though we cut the capitals from it.",
+   "rule": "Use the master drawn for the height you need and set its color with tokens. The display master holds the width our fifth edition drew, with ampersand B as refined for this edition, and the two small masters run a little wider, on whole pixels, so their letters stay apart at 16 and 24 px. Never type the name in a font, Inter Tight included, though we cut the capitals from it.",
    "tokens": [
     "oa.color.text.primary.onNewsprint",
     "oa.color.identity.signature.onNewsprint"
@@ -40,15 +40,15 @@
     },
     {
      "label": "Display master",
-     "value": "From 40 px tall; 978.31 by 108 units, capitals 100 units"
+     "value": "On a 1x screen, from 40 px tall; on every denser screen, from 20 px tall, and from 16 px tall from 2x; in print, at every size. 978.31 by 108 units, capitals 100 units"
     },
     {
      "label": "24 px master",
-     "value": "From 20 to 39 px tall; 221 by 24 px, capitals 22 px"
+     "value": "On a 1x screen, from 20 to 39 px tall; 221 by 24 px, capitals 22 px"
     },
     {
      "label": "16 px master",
-     "value": "From 16 to 19 px tall; 152 by 16 px, capitals 14 px"
+     "value": "On every screen under 2x, from 16 to 19 px tall; 152 by 16 px, capitals 14 px"
     },
     {
      "label": "White beside the ampersand",
@@ -70,9 +70,9 @@
     }
    ],
    "files": [
-    "work/build/assets/identity/wordmark/20261028_Wordmark-Display-Master.svg",
-    "work/build/assets/identity/wordmark/20261028_Wordmark-24px-Master.svg",
-    "work/build/assets/identity/wordmark/20261028_Wordmark-16px-Master.svg"
+    "work/build/assets/identity/wordmark/20261229_Wordmark-Display-Master.svg",
+    "work/build/assets/identity/wordmark/20261229_Wordmark-24px-Master.svg",
+    "work/build/assets/identity/wordmark/20261229_Wordmark-16px-Master.svg"
    ],
    "related": [
     "04",
@@ -133,12 +133,19 @@
     }
    ],
    "files": [
-    "work/build/assets/identity/lockups/20261107_S1-Stacked-Master.svg",
-    "work/build/assets/identity/lockups/20261107_S1-Stacked-Master-24px.svg",
-    "work/build/assets/identity/lockups/20261107_S1-Stacked-Master-16px.svg",
-    "work/build/assets/identity/lockups/20261110_L3-Horizontal-Master.svg",
-    "work/build/assets/identity/lockups/20261110_L3-Horizontal-Print-Master.svg",
-    "work/build/assets/identity/lockups/20261028_L8-Monogram-Master.svg"
+    "work/build/assets/identity/lockups/20261229_S1-Stacked-Master.svg",
+    "work/build/assets/identity/lockups/20261229_S1-Stacked-Master-24px.svg",
+    "work/build/assets/identity/lockups/20261229_S1-Stacked-Master-16px.svg",
+    "work/build/assets/identity/lockups/20261229_L3-Horizontal-Master.svg",
+    "work/build/assets/identity/lockups/20261229_L3-Horizontal-Print-Master.svg",
+    "work/build/assets/identity/lockups/20261229_L4-Monogram-And-Tagline-Master.svg",
+    "work/build/assets/identity/lockups/20261229_L5-Wordmark-And-Tagline-Master.svg",
+    "work/build/assets/identity/lockups/20261229_L6-Editorial-Signature-Master.svg",
+    "work/build/assets/identity/lockups/20261229_L7-Section-Masthead-Explain-Master.svg",
+    "work/build/assets/identity/lockups/20261229_L7-Section-Masthead-Track-Master.svg",
+    "work/build/assets/identity/lockups/20261229_L7-Section-Masthead-Connect-Master.svg",
+    "work/build/assets/identity/lockups/20261229_L7-Section-Masthead-Act-Master.svg",
+    "work/build/assets/identity/lockups/20261229_L8-Monogram-Master.svg"
    ],
    "related": [
     "04",
@@ -152,8 +159,8 @@
     "L3 in the masthead: place L3’s masthead master, which serves the 282 px masthead on screen.",
     "L3 elsewhere on screen, with the wordmark under 40 px tall: build it from the masters drawn on the pixel grid, the wordmark’s 16 or 24 px master beside the lockmark’s master for its size, as the 196 px minimum does.",
     "L3 in print, and on screen with the wordmark 40 px tall or more: place L3’s print master, which sets the lockmark at 2.18 cap heights, the masthead’s proportion.",
-    "L4, L5 and L7: none has a master file yet, so build each from the wordmark, monogram and tagline masters on the layouts from our brand guide’s fifth edition, as the sheet shows, or ask the editor for a file.",
-    "L6: build it the same way, and leave out the four dots our fifth edition drew under its tagline. Move the wordmark and tagline down 14.7 of L6’s 300 units, 9.3 px at 884 px, so the span from the wordmark’s cap line to the tagline’s baseline sits centered on the strip, as the lockmark does.",
+    "L4, L5, L6 and L7: place the master file for each, in the colors Rule 03.5 sets. L6’s file draws the marks alone, in one ink, so set it in White on a Prussian strip of its own proportion, 1400 by 300 units.",
+    "L7’s files: each holds the wordmark’s display master, so place one where Rule 03.4 gives the wordmark that master. On a 1x screen that is from 40 px tall, which is 575 px wide for the longest, Connect. Anywhere else, build L7 from the wordmark’s 24 px or 16 px master, a hairline and the pillar’s name.",
     "L8: place its master from 48 px wide, in the colors Rule 03.5 sets for the surface."
    ]
   },
@@ -209,7 +216,7 @@
   {
    "id": "03.4",
    "title": "Keep every mark at or above its minimum size.",
-   "rule": "On screen, no identity mark draws its capitals under 14 px, and no tagline inside a lockup sets under 13 px. In print, no capitals under 3 mm and no tagline under 7 pt. Under a lockup’s minimum, switch to the lockup the table names. Only the end mark, ampersand B at the close of an article, may stand under B’s 16 px minimum, at the text’s cap height, because it follows a word and names nothing on its own (Rule 04.6). The wordmark’s 16 px and 24 px masters are drawn for screens that give each CSS pixel one device pixel. On every denser screen, such as a phone, and in print, place the display master at every size from 16 px tall.",
+   "rule": "On screen, no identity mark draws its capitals under 14 px, and no tagline inside a lockup sets under 13 px. In print, no capitals under 3 mm and no tagline under 7 pt. Under a lockup’s minimum, switch to the lockup the table names. Only the end mark, ampersand B at the close of an article, may stand under B’s 16 px minimum, at the text’s cap height, because it follows a word and names nothing on its own (Rule 04.6). The wordmark’s 16 px and 24 px masters are drawn for screens that give each CSS pixel one device pixel. On every denser screen, such as a phone, and in print, place the display master at every size from 16 px tall; a wordmark 16 to 19 px tall keeps its 16 px master on a screen under 2x, and the display master takes over from 2x.",
    "tokens": [],
    "why": {
     "text": "We drew and checked each master at its smallest size, where the wordmark keeps its six enclosed counters, the holes inside letters such as O and A, and the ampersand keeps its two. Our fifth edition scaled one drawing to every size, and at its own 120 px minimum a notch in the ampersand closed into a seventh enclosed shape.",
@@ -269,7 +276,7 @@
     "19",
     "27"
    ],
-   "builders": "Read the height you will draw, then pick the master whose range holds it. For the wordmark on a 1x screen, the 16 px master runs from 16 to 19 px tall, the 24 px master from 20 to 39 px and the display master from 40 px. For ampersand B on a 1x screen, the 16 px master runs from 16 to 23 px, the 24 px master from 24 to 47 px and the display master from 48 px (Rule 04.1). The lockmark’s 16 and 24 px masters take B’s ranges. Its 48 px master serves 48 px, and exactly twice that, 96 px, in a social card’s sign-off; its display master serves every other size from 49 px (Rule 08.1). S1’s masters follow its capitals: the 16 px master for capitals 14 to 17 px, the 24 px master for 18 to 36 px and the display master from 37 px. The badge starts at 48 px, from its display master. In print, set the width in inches from the table."
+   "builders": "Read the height you will draw, then pick the master whose range holds it. For the wordmark on a 1x screen, the 16 px master runs from 16 to 19 px tall, the 24 px master from 20 to 39 px and the display master from 40 px. For ampersand B on a 1x screen, the 16 px master runs from 16 to 23 px, the 24 px master from 24 to 47 px and the display master from 48 px (Rule 04.1). The lockmark’s 16 px master runs from 16 to 23 px on every screen. On a 1x screen its 24 px master runs from 24 to 47 px, its 48 px master serves 48 px and its smooth display master every size from 49 px; every denser screen takes its smooth small master from 24 to 47 px and its smooth display master from 48 px (Rule 08.1). S1’s masters follow its capitals: the 16 px master for capitals 14 to 17 px, the 24 px master for 18 to 36 px and the display master from 37 px. The badge starts at 48 px, from its display master. In print, set the width in inches from the table."
   },
   {
    "id": "03.5",
@@ -313,9 +320,9 @@
     }
    ],
    "files": [
-    "work/build/assets/identity/prussian/20261028_Wordmark-Display-Master-Prussian-White.svg",
-    "work/build/assets/identity/prussian/20261107_S1-Stacked-Master-Prussian-White.svg",
-    "work/build/assets/identity/prussian/20261028_L8-Monogram-Master-Prussian-White.svg"
+    "work/build/assets/identity/prussian/20261229_Wordmark-Display-Master-Prussian-White.svg",
+    "work/build/assets/identity/prussian/20261229_S1-Stacked-Master-Prussian-White.svg",
+    "work/build/assets/identity/prussian/20261229_L8-Monogram-Master-Prussian-White.svg"
    ],
    "related": [
     "05",
@@ -327,7 +334,7 @@
   {
    "id": "03.6",
    "title": "Use L3 for the masthead, and drop the lockmark when the bar gets narrow.",
-   "rule": "The masthead is the bar across the top of every page and email. From 48em wide, 768 px at the default text size, it sets L3 from its masthead master: the wordmark at left and, to its right, the lockmark’s 48 px master at 48 px. Under 48em, it sets L1 from the 24 px master beside the menu button, and under 24.375em, 390 px, from the 16 px master. On every denser screen each of those two widths draws the display master at the same height (Rule 03.4). Email takes L3 as an image.",
+   "rule": "The masthead is the bar across the top of every page and email. From 48em wide, 768 px at the default text size, it sets L3, the wordmark at left and the lockmark at 48 px to its right: from its masthead master on a 1x screen, and from its print master at the same height on every denser screen. Under 48em, it sets L1 from the 24 px master beside the menu button, and under 24.375em, 390 px, from the 16 px master. On every denser screen the wider of those two widths draws the display master at the same height, and the narrower does so from 2x, since a wordmark 16 to 19 px tall keeps its 16 px master on a screen under 2x (Rule 03.4). Email takes L3 as an image.",
    "tokens": [],
    "why": {
     "text": "The masthead is the one place every reader sees the mark, so it carries the fullest lockup the width allows. The lockmark needs about 34 px to show its nine nodes and its lever, and on a phone that room goes to the menu button.",
@@ -344,20 +351,20 @@
    "specs": [
     {
      "label": "Site, from 48em",
-     "value": "L3 from its masthead master: the 24 px wordmark master, 13 px of space and the lockmark at 48 px from its 48 px master, 282 by 48 px on whole pixels; bar 80 px tall"
+     "value": "On a 1x screen, L3 from its masthead master: the 24 px wordmark master, 13 px of space and the lockmark at 48 px from its 48 px master, 282 by 48 px on whole pixels. On every denser screen, L3’s print master at 48 px tall, 276.4 px wide. Bar 80 px tall"
     },
     {
      "label": "Site, from 24.375em to 48em",
-     "value": "L1 from the 24 px master, 221 px wide; bar 56 px; menu button 44 px",
+     "value": "L1 at 24 px tall: the 24 px master, 221 px wide, on a 1x screen and the display master, 217.4 px wide, on every denser screen; bar 56 px; menu button 44 px",
      "token": "oa.size.target.touch"
     },
     {
      "label": "Site, under 24.375em",
-     "value": "L1 from the 16 px master, 152 px wide"
+     "value": "L1 at 16 px tall: the 16 px master, 152 px wide, on every screen under 2x and the display master, 144.9 px wide, from 2x"
     },
     {
      "label": "Email header",
-     "value": "L3 at 282 px in a 600 px header, sent as a PNG at twice size"
+     "value": "L3’s print master at 48 px tall, 276.4 px wide, in a 600 px header, sent as a PNG at twice size"
     },
     {
      "label": "In print",
@@ -369,11 +376,12 @@
     }
    ],
    "files": [
-    "work/build/assets/identity/lockups/20261110_L3-Horizontal-Master.svg",
-    "work/build/assets/identity/wordmark/20261028_Wordmark-24px-Master.svg",
-    "work/build/assets/identity/wordmark/20261028_Wordmark-16px-Master.svg",
+    "work/build/assets/identity/lockups/20261229_L3-Horizontal-Master.svg",
+    "work/build/assets/identity/wordmark/20261229_Wordmark-24px-Master.svg",
+    "work/build/assets/identity/wordmark/20261229_Wordmark-16px-Master.svg",
+    "work/build/assets/identity/wordmark/20261229_Wordmark-Display-Master.svg",
     "work/build/assets/identity/lockmark/20261109_Lockmark-48px-Master-Outline.svg",
-    "work/build/assets/identity/lockups/20261110_L3-Horizontal-Print-Master.svg"
+    "work/build/assets/identity/lockups/20261229_L3-Horizontal-Print-Master.svg"
    ],
    "related": [
     "07",
@@ -422,7 +430,7 @@
     }
    ],
    "files": [
-    "work/build/assets/identity/lockups/20261028_L8-Monogram-Master.svg"
+    "work/build/assets/identity/lockups/20261229_L8-Monogram-Master.svg"
    ],
    "related": [
     "04",
@@ -493,7 +501,7 @@
    "after_rule": "03.2",
    "specimen": "s-03-lockups",
    "label": "The eight lockups",
-   "caption": "Seven of the eight lockups at true size, each with its job and its minimum on screen and in print; L6 follows in its own plate. L1, S1, L3 and L8 are masters; L4, L5 and L7 are built from the approved masters on our fifth edition’s layouts."
+   "caption": "Seven of the eight lockups at true size, each with its job and its minimum on screen and in print; L6 follows in its own plate. L1, S1, L3, L4, L5 and L8 are masters. L7 has a master file for each pillar, and at this width a 1x screen builds it from the wordmark’s 24 px master (Rule 03.2)."
   },
   {
    "after_rule": "03.2",

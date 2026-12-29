@@ -1,6 +1,5 @@
-/* Masthead: the wordmark from its 24 px master links home; the part links mark the current part
-   with a 2 px underline and bold; under 40rem of room a Menu button opens a modal dialog with the
-   same links. The masthead and the dialog paint the ground of whatever theme they sit in. Reads
+/* Masthead: the wordmark links home; the part links mark the current part with a 2 px underline
+   and bold; under 40rem of room a Menu button opens a modal dialog with the same links. The masthead and the dialog paint the ground of whatever theme they sit in. Reads
    only tokens.css. */
 .oa-masthead {
   container-type: inline-size;
@@ -36,12 +35,23 @@
   text-decoration: underline;
   text-decoration-thickness: var(--oa-border-width-underline-hover);
 }
+/* The wordmark has three drawings, and the masthead shows one. The display master is the default,
+   in print too. On a screen that gives each CSS pixel one device pixel, the 24 px master draws in
+   its place. */
 .oa-masthead-wm {
-  display: block;
+  display: none;
   flex: none;
 }
-.oa-masthead-wm--16 {
-  display: none;
+.oa-masthead-wm--d {
+  display: block;
+}
+@media (resolution: 1dppx), (-webkit-device-pixel-ratio: 1) {
+  .oa-masthead-wm--d {
+    display: none;
+  }
+  .oa-masthead-wm--24 {
+    display: block;
+  }
 }
 .oa-masthead-amp {
   fill: var(--oa-color-identity-signature);
@@ -128,12 +138,27 @@
   }
 }
 
+/* Under 25rem of room the wordmark stands 16 px tall. There the 16 px master serves every screen
+   under 2x, and the display master takes over from 2x and in print. */
 @container (max-width: 25rem) {
-  .oa-masthead-wm--24 {
+  .oa-masthead-wm--24,
+  .oa-masthead-wm--d {
     display: none;
   }
   .oa-masthead-wm--16 {
     display: block;
+  }
+}
+@media print, (min-resolution: 2dppx) {
+  @container (max-width: 25rem) {
+    .oa-masthead-wm--16 {
+      display: none;
+    }
+    .oa-masthead-wm--d {
+      display: block;
+      width: auto;
+      height: 16px;
+    }
   }
 }
 

@@ -21,12 +21,16 @@
 .ws .oa-masthead-bar{min-height:56px;padding:0 var(--m);gap:0 16px;flex-wrap:nowrap}
 .ws .oa-masthead-home{min-height:var(--oa-size-target-touch);display:inline-flex;align-items:center}
 .ws .ws-h1home{display:contents;font:inherit}
-.ws .ws-l3,.ws .oa-masthead-wm--16{display:none}
-.ws .oa-masthead-wm--24{display:block}
+.ws .ws-l3,.ws .oa-masthead-wm--16,.ws .oa-masthead-wm--24{display:none}
+.ws .oa-masthead-wm--d{display:block;width:auto;height:24px}
+@media (resolution: 1dppx), (-webkit-device-pixel-ratio: 1){.ws .oa-masthead-wm--d{display:none}.ws .oa-masthead-wm--24{display:block}}
 .ws .ws-l3{color:var(--oa-color-text-primary);--amp:var(--oa-color-identity-signature);--lever:var(--oa-color-identity-signature);--link:var(--oa-color-palette-stone);--line:var(--oa-color-palette-stone)}
 .ws[data-oa-theme="dark"] .ws-l3,:where(:root[data-oa-theme="dark"]) .ws:not([data-oa-theme]) .ws-l3{--link:var(--oa-color-text-primary);--line:var(--oa-color-text-primary)}@media (prefers-color-scheme: dark){:root:not([data-oa-theme="light"]) .ws:not([data-oa-theme="light"]) .ws-l3{--link:var(--oa-color-text-primary);--line:var(--oa-color-text-primary)}}
-@container ws (max-width: 24.374em){.ws .oa-masthead-wm--24{display:none}.ws .oa-masthead-wm--16{display:block}.ws .oa-masthead-home{padding-block:14px}}
-@container ws (min-width: 48em){.ws .oa-masthead-wm--24,.ws .oa-masthead-wm--16{display:none}.ws .ws-l3{display:block}.ws .oa-masthead-bar{min-height:80px}}
+@container ws (max-width: 24.374em){.ws .oa-masthead-wm--24,.ws .oa-masthead-wm--d{display:none}.ws .oa-masthead-wm--16{display:block}.ws .oa-masthead-home{padding-block:14px}}
+@media print, (min-resolution: 2dppx){@container ws (max-width: 24.374em){.ws .oa-masthead-wm--16{display:none}.ws .oa-masthead-wm--d{display:block;height:16px}}}
+@container ws (min-width: 48em){.ws .oa-masthead-wm--24,.ws .oa-masthead-wm--16,.ws .oa-masthead-wm--d{display:none}.ws .ws-l3--d{display:block}.ws .oa-masthead-bar{min-height:80px}}
+@media (resolution: 1dppx), (-webkit-device-pixel-ratio: 1){@container ws (min-width: 48em){.ws .ws-l3--d{display:none}.ws .ws-l3:not(.ws-l3--d){display:block}}}
+.oa-app-frame .ws .oa-masthead-wm--24,.oa-app-frame .ws .oa-masthead-wm--16,.oa-app-frame .ws .ws-l3:not(.ws-l3--d){display:block}
 .ws .oa-masthead-nav{display:none}
 .ws .oa-masthead-menu{display:inline-flex;margin-left:auto}
 .ws .oa-site-switch-menu{margin-top:24px}
@@ -80,6 +84,9 @@
 .ws-foot .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px}
 .ws-foot .sig{display:flex;align-items:center;gap:12px;font-family:var(--oa-type-body-small-font-family);font-style:var(--oa-type-body-small-font-style);font-weight:var(--oa-type-body-small-font-weight);font-size:var(--oa-type-body-small-font-size);line-height:var(--oa-type-body-small-line-height);letter-spacing:var(--oa-type-body-small-letter-spacing);text-transform:var(--oa-type-body-small-text-transform);font-variant-numeric:var(--oa-type-body-small-font-variant-numeric);color:var(--oa-color-text-primary)}
 .ws-foot .sig svg{display:block;color:var(--oa-color-text-primary);--link:var(--oa-color-text-primary);--line:var(--oa-color-text-primary);--lever:var(--oa-color-identity-signature-on-charcoal)}
+.ws-foot .sig .px{display:none}
+@media (resolution: 1dppx), (-webkit-device-pixel-ratio: 1){.ws-foot .sig .px{display:block}.ws-foot .sig .dn{display:none}}
+.oa-app-frame .ws-foot .sig .px{display:block}
 .ws-foot .addr{display:flex;align-items:center;gap:8px;font-family:var(--oa-type-caption-font-family);font-style:var(--oa-type-caption-font-style);font-weight:var(--oa-type-caption-font-weight);font-size:var(--oa-type-caption-font-size);line-height:var(--oa-type-caption-line-height);letter-spacing:var(--oa-type-caption-letter-spacing);text-transform:var(--oa-type-caption-text-transform);font-variant-numeric:var(--oa-type-caption-font-variant-numeric);color:var(--oa-color-text-secondary)}
 @container ws (max-width: 47.999em){.ws-foot .addr{flex:0 0 100%}.ws-foot .row{row-gap:8px}}
 .ws-illus{font-family:var(--oa-type-label-font-family);font-style:var(--oa-type-label-font-style);font-weight:var(--oa-type-label-font-weight);font-size:var(--oa-type-label-font-size);line-height:var(--oa-type-label-line-height);letter-spacing:var(--oa-type-label-letter-spacing);text-transform:var(--oa-type-label-text-transform);font-variant-numeric:var(--oa-type-label-font-variant-numeric);padding:2px 6px;border:1px solid var(--oa-color-border-strong-on-charcoal);color:var(--oa-color-text-secondary)}
@@ -409,9 +416,8 @@
 .ws-steps--words li::before{display:none}
 .ws-box p b{display:block}
 
-/* Masthead: the wordmark from its 24 px master links home; the part links mark the current part
-   with a 2 px underline and bold; under 40rem of room a Menu button opens a modal dialog with the
-   same links. The masthead and the dialog paint the ground of whatever theme they sit in. Reads
+/* Masthead: the wordmark links home; the part links mark the current part with a 2 px underline
+   and bold; under 40rem of room a Menu button opens a modal dialog with the same links. The masthead and the dialog paint the ground of whatever theme they sit in. Reads
    only tokens.css. */
 .oa-masthead {
   container-type: inline-size;
@@ -447,12 +453,23 @@
   text-decoration: underline;
   text-decoration-thickness: var(--oa-border-width-underline-hover);
 }
+/* The wordmark has three drawings, and the masthead shows one. The display master is the default,
+   in print too. On a screen that gives each CSS pixel one device pixel, the 24 px master draws in
+   its place. */
 .oa-masthead-wm {
-  display: block;
+  display: none;
   flex: none;
 }
-.oa-masthead-wm--16 {
-  display: none;
+.oa-masthead-wm--d {
+  display: block;
+}
+@media (resolution: 1dppx), (-webkit-device-pixel-ratio: 1) {
+  .oa-masthead-wm--d {
+    display: none;
+  }
+  .oa-masthead-wm--24 {
+    display: block;
+  }
 }
 .oa-masthead-amp {
   fill: var(--oa-color-identity-signature);
@@ -539,12 +556,27 @@
   }
 }
 
+/* Under 25rem of room the wordmark stands 16 px tall. There the 16 px master serves every screen
+   under 2x, and the display master takes over from 2x and in print. */
 @container (max-width: 25rem) {
-  .oa-masthead-wm--24 {
+  .oa-masthead-wm--24,
+  .oa-masthead-wm--d {
     display: none;
   }
   .oa-masthead-wm--16 {
     display: block;
+  }
+}
+@media print, (min-resolution: 2dppx) {
+  @container (max-width: 25rem) {
+    .oa-masthead-wm--16 {
+      display: none;
+    }
+    .oa-masthead-wm--d {
+      display: block;
+      width: auto;
+      height: 16px;
+    }
   }
 }
 

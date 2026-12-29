@@ -16,14 +16,14 @@
   {
    "id": "08.1",
    "title": "Draw the lockmark from its master for its size, and keep its drawing fixed.",
-   "rule": "The lockmark is a three by three grid of nodes joined around its edge and through its center, with the lever in signature red at bottom right. It has four masters. Place the 16 px master from 16 to 23 px and the 24 px master from 24 to 47 px. The 48 px master serves 48 px in the masthead and on covers and posters, and exactly twice that, 96 px, in a social card’s sign-off. The display master, drawn for our brand guide’s fifth edition, serves every other size from 49 px. Each master keeps the nine nodes in the same order, their links and the lever at bottom right. The 16, 24 and 48 px masters sit on the pixel grid and draw the nodes and the lever heavier than the display master, so the drawing holds at the sizes each one serves.",
+   "rule": "The lockmark is a three by three grid of nodes joined around its edge and through its center, with the lever in signature red at bottom right. It has one drawing at two weights, a small one under 48 px and a display one from 48 px. Each weight has a pixel master for a 1x screen, which gives each CSS pixel one device pixel, and a smooth master for every denser screen and for print. On a 1x screen, place the 24 px master from 24 to 47 px and the 48 px master at 48 px. Every denser screen, such as a phone, takes the smooth small master from 24 to 47 px and the smooth display master from 48 px. The 16 px master serves 16 to 23 px on every screen, and the smooth display master serves every size from 49 px on a 1x screen, a social card’s 96 px sign-off among them. In print, the smooth small master starts at 0.25 in and the smooth display master at 0.50 in. Each master keeps the nine nodes in the same order, their links and the lever at bottom right.",
    "tokens": [
     "oa.color.identity.signature.onNewsprint",
     "oa.color.palette.stone"
    ],
    "why": {
-    "text": "At small sizes our fifth edition’s single master lost its shape: at 24 px only 5 percent of its ink was solid, and at 16 px the lever became one pink pixel. The small masters set every node and link on whole pixels and draw the lever one size up, so it still reads as the place where one change moves the rest. At 48 px the display master covers 15 percent of its field with ink, against 42 percent for the 24 px master at 24 px, so the masthead and the sign-off take a 48 px master drawn the same way, which covers 22 percent. In the 24 and 48 px masters each node and the lever is one outline on the pixel grid, so between their sizes the nodes stay whole. The 48 px master serves 48 px and exactly twice that, 96 px, where each of its pixels becomes a block of 2 by 2. At any other size its edges fall between pixels and soften.",
-    "basis": "Our measurements, October and November 2026; the 48 px master, the rebuilt 24 and 48 px files and the 96 px sign-off on social cards approved by our founder and editor in November 2026"
+    "text": "At small sizes our fifth edition’s single master lost its shape: at 24 px only 5 percent of its ink was solid, and at 16 px the lever became one pink pixel. The pixel masters set every node and link on whole pixels for a 1x screen and draw the lever one size up, so it still reads as the place where one change moves the rest. On a denser screen and in print a pixel master’s steps show, so each weight also has a smooth master, with true circles on the same centers and links that grow with the mark and never fall under one device pixel. A reader then meets one drawing of the mark at every size.",
+    "basis": "Our measurements, October to December 2026; the pixel masters approved by our founder and editor in November 2026 and the two smooth masters in December 2026"
    },
    "correct": {
     "specimen": "s-08-1-correct",
@@ -35,42 +35,34 @@
    },
    "specs": [
     {
-     "label": "Field",
-     "value": "123.5 units square"
-    },
-    {
-     "label": "Node centers",
-     "value": "11.75, 61.75 and 111.75 units on each axis"
-    },
-    {
-     "label": "Nodes",
-     "value": "Radius 3.8 units"
-    },
-    {
      "label": "Lever",
-     "value": "Radius 4.75 units, bottom right, signature red",
+     "value": "Bottom right, signature red, in every master",
      "token": "oa.color.identity.signature.onNewsprint"
     },
     {
      "label": "Links",
-     "value": "1 px Stone around the edge and through the center",
+     "value": "Stone, around the edge and through the center; 1 px wide in each pixel master and 1 unit wide in each smooth master",
      "token": "oa.color.palette.stone"
     },
     {
+     "label": "Smooth display master",
+     "value": "Field 48 units; node centers at 4.5, 23.5 and 42.5; nodes of radius 3.5; lever of radius 4.5. From 48 px on every denser screen, from 49 px on a 1x screen, at a social card’s 96 px sign-off, and in print from 0.50 in"
+    },
+    {
+     "label": "Smooth small master",
+     "value": "Field 24 units; node centers at 3.5, 11.5 and 19.5; nodes of radius 2.5; lever of radius 3.5. From 24 to 47 px on every denser screen, and in print from 0.25 in"
+    },
+    {
      "label": "16 px master",
-     "value": "Centers at 2.5, 7.5 and 12.5 px; 3 px nodes; 5 px lever"
+     "value": "Centers at 2.5, 7.5 and 12.5 px; 3 px nodes; 5 px lever; from 16 to 23 px on every screen"
     },
     {
      "label": "24 px master",
-     "value": "Centers at 3.5, 11.5 and 19.5 px; 5 px nodes; 7 px lever"
+     "value": "Centers at 3.5, 11.5 and 19.5 px; 5 px nodes; 7 px lever; from 24 to 47 px on a 1x screen"
     },
     {
      "label": "48 px master",
-     "value": "Centers at 4.5, 23.5 and 42.5 px; 7 px nodes; 9 px lever; at 48 px, and at exactly 96 px in a social card’s sign-off"
-    },
-    {
-     "label": "Display master",
-     "value": "The field and node sizes above, at every size from 49 px except a social card’s 96 px sign-off; its links stay 1 px wide at every size"
+     "value": "Centers at 4.5, 23.5 and 42.5 px; 7 px nodes; 9 px lever; at 48 px on a 1x screen"
     },
     {
      "label": "Print",
@@ -78,7 +70,8 @@
     }
    ],
    "files": [
-    "work/build/assets/identity/lockmark/20261107_Lockmark-Display-Master.svg",
+    "work/build/assets/identity/lockmark/20261229_Lockmark-Smooth-Display-Master.svg",
+    "work/build/assets/identity/lockmark/20261229_Lockmark-Smooth-Small-Master.svg",
     "work/build/assets/identity/lockmark/20261109_Lockmark-48px-Master-Outline.svg",
     "work/build/assets/identity/lockmark/20261109_Lockmark-24px-Master-Outline.svg",
     "work/build/assets/identity/lockmark/20261028_Lockmark-16px-Master.svg"
@@ -87,17 +80,17 @@
     "03",
     "05"
    ],
-   "builders": "The lockmark files read <code>--link</code> for the links and <code>--lever</code> for the lever. Leave the lever on the signature token; on Prussian, place the White file from <code>prussian/</code>. Place the 48 px master on whole pixels at exactly 48 px, the size its pixel grid was drawn for, or at exactly 96 px in a social card’s sign-off. The 24 and 48 px files this rule lists draw each node and the lever as one outline; the earlier files, one rect per pixel row, stay in the folder only as the record. The display master keeps our fifth edition’s drawing, with its links held at 1 px at every size."
+   "builders": "The lockmark files read <code>--link</code> for the links and <code>--lever</code> for the lever. Leave the lever on the signature token; on Prussian, place the White file from <code>prussian/</code>. Place the 24 and 48 px masters on whole pixels, on a 1x screen alone, the 48 px master at exactly 48 px. On every denser screen and in print, place the smooth master for the size. Where one page serves both kinds of screen, carry both drawings and show one with a media query: the pixel master under <code>@media (resolution: 1dppx)</code> and the smooth master on every other screen, as the masthead does for the wordmark (Rule 03.6). Our fifth edition’s display drawing and the earlier pixel files stay in the folder only as the record."
   },
   {
    "id": "08.2",
    "title": "Place the lockmark only in its four places, once in a view.",
-   "rule": "The lockmark signs four places: the masthead, the page header, the footer and the sign-off. Each place sets the lockmark’s size, which this rule’s specifications list, and draws the master made for that size. A social card draws the 48 px master at exactly twice its size, so its nodes, links and lever still land on whole pixels, and sets the wordmark to its left, so the name and the mark sign the card together. A chart’s card, which the chart kit draws, prints “Chart: Oath & Action” in the wordmark’s place. A view shows the lockmark once, so when a masthead and a footer share a view, the footer keeps it.",
+   "rule": "The lockmark signs four places: the masthead, the page header, the footer and the sign-off. Each place sets the lockmark’s size, which this rule’s specifications list, and draws the master made for that size and screen. A social card draws the smooth display master at 96 px and sets the wordmark to its left, so the name and the mark sign the card together. A chart’s card, which the chart kit draws, prints “Chart: Oath & Action” in the wordmark’s place. A view shows the lockmark once, so when a masthead and a footer share a view, the footer keeps it.",
    "tokens": [
     "oa.color.identity.signature.onNewsprint"
    ],
    "why": {
-    "text": "A signature works by turning up in the same place at the same size, so a reader finds it without looking. Because each place draws a master on whole pixels, at the size it was made for or at exactly twice that, the four places read as one mark at the size each one sets. On a social card the sign-off stands at 96 px. A feed shrinks the card to 500 px wide or less, and some services then save the small copy as a JPEG that keeps color in blocks of 2 by 2 pixels. On our card at 360 px, that leaves the lever no red pixels at 48 px and 17 red pixels at 96 px. Used as a bullet or scattered as decoration, the lockmark stops signing the page.",
+    "text": "A signature works by turning up in the same place at the same size, so a reader finds it without looking. Because each place draws the master made for its size and its screen, the four places read as one mark at the size each one sets. On a social card the sign-off stands at 96 px. A feed shrinks the card to 500 px wide or less, and some services then save the small copy as a JPEG that keeps color in blocks of 2 by 2 pixels. On our card at 360 px, that leaves the lever no red pixels at 48 px and 15 red pixels at 96 px. Used as a bullet or scattered as decoration, the lockmark stops signing the page.",
     "basis": "Design judgment, approved by our founder and editor in November 2026"
    },
    "correct": {
@@ -111,19 +104,19 @@
    "specs": [
     {
      "label": "Masthead",
-     "value": "L3 on screens from 48em, 768 px at the default text size, and in the email header, from its masthead master: the 24 px wordmark master, 13 px of space and the lockmark at 48 px from its 48 px master (Rule 03.6). In print, L3’s print master, with the lockmark at the same 2.18 cap heights (Rule 03.2)"
+     "value": "L3 on screens from 48em, 768 px at the default text size, with the lockmark at 48 px (Rule 03.6). On a 1x screen, L3’s masthead master: the 24 px wordmark master, 13 px of space and the lockmark’s 48 px master. On every denser screen, in the email header and in print, L3’s print master, which holds the lockmark’s smooth display master at the same 2.18 cap heights (Rule 03.2)"
     },
     {
      "label": "Page header",
-     "value": "24 px beside the section label on report and slide pages; 0.25 in in print"
+     "value": "24 px beside the section label on report and slide pages, from the 24 px master on a 1x screen and the smooth small master on every denser screen; 0.25 in in print, from the smooth small master"
     },
     {
      "label": "Footer",
-     "value": "24 px, then 12 px of space and the tagline, on one line at the footer’s left edge, at the foot of a page, an email or a letter; 16 px at the right end of the source line on a chart exported alone. L6, the strip that closes a report, carries it at L6’s own proportion (Rule 03.2), and a page narrower than L6’s 884 px closes with this footer"
+     "value": "24 px, then 12 px of space and the tagline, on one line at the footer’s left edge, at the foot of a page, an email or a letter, from the 24 px master on a 1x screen and the smooth small master on every denser screen and in print; 16 px at the right end of the source line on a chart exported alone, from the 16 px master on every screen. L6, the strip that closes a report, carries the smooth display master at L6’s own proportion (Rule 03.2), and a page narrower than L6’s 884 px closes with this footer"
     },
     {
      "label": "Sign-off",
-     "value": "Bottom right, inside the margin. On a social card, 96 px: the 48 px master drawn at exactly twice its size, so every node, every link and the lever land on whole pixels; the wordmark stands to its left, in the foot band or on the lockmark’s own row, 456 px wide or more, so a 360 px feed still draws it at L1’s 152 px minimum (Rule 23.2), and a chart’s card prints “Chart: Oath & Action” in its place (Rule 23.9). On a cover or poster, 48 px from the 48 px master. In print, 0.50 in from the display master, since the 48 px master is drawn for a screen’s pixel grid"
+     "value": "Bottom right, inside the margin. On a social card, 96 px from the smooth display master; the wordmark stands to its left, in the foot band or on the lockmark’s own row, 456 px wide or more, so a 360 px feed still draws it at L1’s 152 px minimum (Rule 23.2), and a chart’s card prints “Chart: Oath & Action” in its place (Rule 23.9). On a cover or poster, 48 px: the 48 px master on a 1x screen and the smooth display master on every denser screen. In print, 0.50 in from the smooth display master"
     },
     {
      "label": "Feed test",
@@ -131,11 +124,11 @@
     },
     {
      "label": "Feed test, dark card",
-     "value": "On Charcoal, each of the eight light nodes keeps at least one block of 2 by 2 pixels, anywhere in the node’s square plus 1 px on every side, whose four pixels each have every color channel over 155. Judge each pixel on its own, since an average of the four can pass a block whose dimmest pixel fails. The lever keeps at least four red pixels, counted as on a light ground. On Prussian, where the lever is White as well, each of the nine nodes keeps such a block, its four pixels each with every channel over 190. Reduce the card with Lanczos resampling, as on a light ground. On a dark ground the links take the nodes’ own color. In a 96 px sign-off they run 2 px wide, so a single bright pixel can come from a link, and the test counts blocks because a link the feed shrinks under 1 px wide cannot fill one. Each floor sits halfway between the brightest block the links alone leave in a node’s square and the dimmest node’s brightest block, measured on our card at both widths, then rounded down to a multiple of 5"
+     "value": "On Charcoal, each of the eight light nodes keeps at least one block of 2 by 2 pixels, anywhere in the node’s square plus 1 px on every side, whose four pixels each have every color channel over 155. Judge each pixel on its own, since an average of the four can pass a block whose dimmest pixel fails. The lever keeps at least four red pixels, counted as on a light ground. On Prussian, where the lever is White as well, each of the nine nodes keeps such a block, its four pixels each with every channel over 195. Reduce the card with Lanczos resampling, as on a light ground. On a dark ground the links take the nodes’ own color. In a 96 px sign-off they run 2 px wide, so a single bright pixel can come from a link, and the test counts blocks because a link the feed shrinks under 1 px wide cannot fill one. Each floor sits halfway between the brightest block the links alone leave in a node’s square and the dimmest node’s brightest block, measured on our card at both widths, then rounded down to a multiple of 5"
     },
     {
      "label": "Feed test, our card",
-     "value": "The link-preview card in the identity proofs, on Newsprint, passes with its 96 px sign-off. At 500 px wide, its lockmark keeps 8 of 8 nodes and 52 red pixels; at 360 px, 8 of 8 nodes and 22 red pixels. Drawn on White or on Charcoal, the same card keeps 8 of 8 nodes and 48 red pixels at 500 px, and 8 of 8 nodes and 20 red pixels at 360 px. On Prussian, with the White lever counted as a ninth node, it keeps 9 of 9 nodes at both widths"
+     "value": "The link-preview card in the identity proofs, on Newsprint, passes with its 96 px sign-off. At 500 px wide, its lockmark keeps 8 of 8 nodes and 42 red pixels; at 360 px, 8 of 8 nodes and 20 red pixels. Drawn on White or on Charcoal, the same card keeps 8 of 8 nodes and 36 red pixels at 500 px, and 8 of 8 nodes and 20 red pixels at 360 px. On Prussian, with the White lever counted as a ninth node, it keeps 9 of 9 nodes at both widths"
     },
     {
      "label": "Once in a view",
@@ -151,12 +144,13 @@
     }
    ],
    "files": [
-    "work/build/assets/identity/lockups/20261110_L3-Horizontal-Master.svg",
-    "work/build/assets/identity/lockups/20261110_L3-Horizontal-Print-Master.svg",
+    "work/build/assets/identity/lockups/20261229_L3-Horizontal-Master.svg",
+    "work/build/assets/identity/lockups/20261229_L3-Horizontal-Print-Master.svg",
+    "work/build/assets/identity/lockmark/20261229_Lockmark-Smooth-Display-Master.svg",
+    "work/build/assets/identity/lockmark/20261229_Lockmark-Smooth-Small-Master.svg",
     "work/build/assets/identity/lockmark/20261109_Lockmark-48px-Master-Outline.svg",
     "work/build/assets/identity/lockmark/20261109_Lockmark-24px-Master-Outline.svg",
-    "work/build/assets/identity/lockmark/20261028_Lockmark-16px-Master.svg",
-    "work/build/assets/identity/lockmark/20261107_Lockmark-Display-Master.svg"
+    "work/build/assets/identity/lockmark/20261028_Lockmark-16px-Master.svg"
    ],
    "related": [
     "03",
@@ -164,7 +158,7 @@
     "14",
     "23"
    ],
-   "builders": "Pick the master by the size each place sets in the specifications, and set it on whole pixels. On screen the masthead places L3’s masthead master, which holds the lockmark already, and in print L3’s print master. Run the feed test on every new template for a social card, on the file you will upload, before it ships. We run the test on the card in the identity proofs with a script of our own, and the asset package will carry a copy of that script that takes any card. Until then, ask the editor to run it on yours."
+   "builders": "Pick the master by the size each place sets in the specifications and by the screen (Rule 08.1), and set a pixel master on whole pixels. A picture made at twice its size, such as an email’s image or a slide, counts as a denser screen. On a 1x screen the masthead places L3’s masthead master, which holds the lockmark already, and on every denser screen and in print it places L3’s print master. Run the feed test on every new template for a social card, on the file you will upload, before it ships. We run the test on the card in the identity proofs with a script of our own, and the asset package will carry a copy of that script that takes any card. Until then, ask the editor to run it on yours."
   },
   {
    "id": "08.3",
@@ -186,7 +180,7 @@
    "specs": [
     {
      "label": "Drawing",
-     "value": "The same in every place and from each of the four masters: nine nodes in the same three by three order, their links around the edge and through the center, and the red lever at bottom right. The 16, 24 and 48 px masters draw the nodes and the lever heavier than the display master, so only the weight changes (Rule 08.1)"
+     "value": "The same in every place and from every master: nine nodes in the same three by three order, their links around the edge and through the center, and the red lever at bottom right. The small masters draw the nodes and the lever heavier for their size than the display masters, so only the weight changes (Rule 08.1)"
     },
     {
      "label": "A bill’s progress",

@@ -234,7 +234,7 @@
       "why": {
         "text": [
           "Each drawing is one thin line on a 128-unit box, so at 24 px its line measures half a pixel and turns gray on a screen under 2x. Reviewers set every drawing at 128, 64, 32 and 24 px on Newsprint: 41 still read at 24 px, and 94 of the 125 still read at 32 px, the size Rule 10.5’s smallest tiles hold.",
-          "A fit puts every line of its drawing on whole pixels, so it draws in full ink where the master turns gray, and keeps each part that makes the master read. From 2x the master’s half-pixel line covers a whole device pixel, so the master draws there."
+          "A fit puts every line of its drawing on whole pixels, so it draws in full ink where the master turns gray, and keeps each part that makes the master read. From 2x the master draws, with its line set to 4.3 units, 0.8 px, so a symbol holds its weight beside its word."
         ],
         "basis": "Design judgment, approved by our founder and editor in November 2026"
       },
@@ -259,7 +259,7 @@
         },
         {
           "label": "24 px, by screen",
-          "value": "The pixel fit on screens under 2x; the master from 2x",
+          "value": "The pixel fit on screens under 2x; from 2x, the master with its line at 4.3 units. Market Power, CL‑051, keeps the master’s own line, since its gaps fill at the heavier one",
           "token": "oa.size.icon.medium"
         },
         {
@@ -269,7 +269,7 @@
         },
         {
           "label": "Line",
-          "value": "1 px in each fit; the master’s 0.50 to 0.63 px at 24 px; 1.01 to 1.26 px at 48 px"
+          "value": "1 px in each fit; from 2x at 24 px, the master’s line set to 4.3 units, 0.8 px; the master’s own 1.01 to 1.26 px at 48 px"
         },
         {
           "label": "Exported image and print",

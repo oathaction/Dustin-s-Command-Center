@@ -35,6 +35,14 @@ The platform rows live in `work/research/20261121_Platform-Specifications.json` 
 reads the same rows as a table). The exports of the guide's own applications go to `work/build/exports/phase-4/` with one
 manifest, `20261121_Phase-4-Exports-Manifest.json`.
 
+**Which drawing of a mark a piece takes.** The renderers choose it, and a content file never names a master. Chapters
+03, 04 and 08 of the guide give the ranges. A card made at true pixels for a feed draws the lockmark's smooth display
+master at its 96 px sign-off. A picture made at twice its drawn size (the email's pictures, a slide) and every print
+piece draw the smooth masters, and the email's masthead draws L3 from its print lockup. A working web page carries two
+drawings of its masthead's mark and of its footer's lockmark and shows one of each: the pixel master where a CSS pixel
+is one device pixel, the smooth or display drawing on every other screen and in print. The guide's frame of a page keeps
+the pixel drawing alone.
+
 ## How a build runs
 
 ```sh

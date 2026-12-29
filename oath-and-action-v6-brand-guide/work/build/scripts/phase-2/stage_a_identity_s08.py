@@ -23,6 +23,8 @@ only in Rule 08.1's failure plate, which shows it scaled to 16 px (stage_a_ident
 drawing of each place, chosen as for a 1x screen, so the masthead, page header and footer keep the pixel masters."""
 from stage_a_identity_lib import (E, LOCK, LOCK_V5, SIGN_OFF, fragment, mark, lockmark, sign_off, sgrid, progress, illus, head_label, dnp,
                                   steps, ink, ink2, hair, pal, ground, ty, tv)
+import re
+
 from stage_a_identity_s03 import rec as _rec, l3_small
 
 S = []
@@ -61,29 +63,36 @@ def s_08_1_correct():
     cons = (f'<div style="position:relative;width:560px;height:320px">{over}'
             f'<div style="position:absolute;left:64px;top:40px">{mark(LOCK["display"], h=240, label="Lockmark construction, smooth display master at 240 px")}</div></div>')
 
-    def it(lbl, inner, wrap=False):
-        st = ' style="max-width:260px;text-wrap:balance"' if wrap else ""
-        return f'<div class="oai-cell">{inner}<span class="oai-tag"{st}>{E(lbl)}</span></div>'
-    # rows, each one group (CA-S14). First the smooth display master at two sizes with their places named (round 2,
-    # CD-S15): 120 px, a size it serves on every screen, and 96 px, a social card's sign-off. Then each weight's two
-    # masters at their own sizes, the pixel master beside the smooth one: the display weight at 48 px, the small weight
-    # at 24 px, and the 16 px master, which serves every screen. Then the 48 px master on the two dark surfaces.
-    body = ('<div class="oai-panel oai-s-newsprint"><div class="oai-stack" style="gap:24px">' + cons
-            + '<div class="oai-row" style="flex-wrap:nowrap">'
+    def it(lbl, inner, box):
+        # each mark stands on the foot of a box as tall as its row's tallest mark, so a row's marks share one bottom line
+        # and its labels one top line; a number keeps its unit on its line (CA-N4); the labels take whole-pixel lines,
+        # so every row, and each pixel master in it, starts on a whole pixel of the stage
+        lab = re.sub(r"(\d) (px)\b", "\\1\u00a0\\2", E(lbl))
+        return (f'<div class="oai-cell"><div style="height:{box}px;display:flex;align-items:flex-end">{inner}</div>'
+                f'<span class="oai-tag" style="max-width:240px;line-height:18px;text-wrap:balance">{lab}</span></div>')
+    # One grid of three columns, so each weight's pixel master and its smooth master stand in the same two columns in
+    # every row (CA-S14: each row one group). First the smooth display master at two sizes with their places named
+    # (round 2, CD-S15): 120 px, a size it serves on every screen, and 96 px, a social card's sign-off. Then each
+    # weight's two masters at their own sizes, the pixel master beside the smooth one: the display weight at 48 px, the
+    # small weight at 24 px, and the 16 px master, which serves every screen. Then the 48 px master on the two dark
+    # surfaces.
+    grid = ('<div style="display:grid;grid-template-columns:220px 240px minmax(0,1fr);gap:24px 32px;align-items:start">'
             + it("Smooth display master, 120 px; every size from 49 px on a 1x screen",
-                 lockmark(120, label="Lockmark, smooth display master, at 120 px"), wrap=True)
+                 lockmark(120, label="Lockmark, smooth display master, at 120 px"), 120)
             + it("Smooth display master, 96 px; a social card's sign-off",
-                 sign_off("social", label="Lockmark, smooth display master at 96 px, a social card's sign-off"), wrap=True)
-            + '</div><div class="oai-row" style="flex-wrap:nowrap">'
-            + it("48 px master, for a 1x screen", lockmark(48, label="Lockmark, 48 px master"), wrap=True)
+                 sign_off("social", label="Lockmark, smooth display master at 96 px, a social card's sign-off"), 120)
+            + '<span></span>'
+            + it("48 px master, for a 1x screen", lockmark(48, label="Lockmark, 48 px master"), 48)
             + it("Smooth display master, 48 px, for denser screens and print",
-                 lockmark(48, screen="dense", label="Lockmark, smooth display master, at 48 px"), wrap=True)
-            + '</div><div class="oai-row" style="flex-wrap:nowrap">'
-            + it("24 px master, for a 1x screen", lockmark(24, label="Lockmark, 24 px master"), wrap=True)
+                 lockmark(48, screen="dense", label="Lockmark, smooth display master, at 48 px"), 48)
+            + '<span></span>'
+            + it("24 px master, for a 1x screen", lockmark(24, label="Lockmark, 24 px master"), 24)
             + it("Smooth small master, 24 px, for denser screens and print",
-                 lockmark(24, screen="dense", label="Lockmark, smooth small master, at 24 px"), wrap=True)
-            + it("16 px master, for every screen", lockmark(16, label="Lockmark, 16 px master"), wrap=True)
-            + '</div><div class="oai-row" style="flex-wrap:nowrap">'
+                 lockmark(24, screen="dense", label="Lockmark, smooth small master, at 24 px"), 24)
+            + it("16 px master, for every screen", lockmark(16, label="Lockmark, 16 px master"), 24)
+            + '</div>')
+    body = ('<div class="oai-panel oai-s-newsprint"><div class="oai-stack" style="gap:24px">' + cons + grid
+            + '<div class="oai-row" style="flex-wrap:nowrap">'
             + f'<div class="oai-cell"><div class="oai-s-charcoal" style="padding:12px;line-height:0">{lockmark(48, surface="charcoal", label="Lockmark at 48 px on Charcoal")}</div><span class="oai-tag">On Charcoal</span></div>'
             + f'<div class="oai-cell"><div class="oai-s-prussian" style="padding:12px;line-height:0">{lockmark(48, surface="prussian", label="Lockmark at 48 px on Prussian, all White")}</div><span class="oai-tag">On Prussian, all White</span></div>'
             + '</div></div></div>')

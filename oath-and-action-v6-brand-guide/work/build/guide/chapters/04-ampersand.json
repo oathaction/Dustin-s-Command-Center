@@ -6,7 +6,7 @@
  "instruction": "Use the ampersand once per composition to join a commitment to what it produces.",
  "opener": {
   "specimen": "s-04-opener",
-  "caption": "Ampersand B at display size, and a hinge headline in its own frame, since a composition carries one ampersand moment (Rule 04.2). On a phone the headline drops to 26 px, so each phrase stays whole on its line."
+  "caption": "Ampersand B at display size, and a hinge headline in its own frame, since a composition carries one ampersand moment (Rule 04.2). On a phone the headline drops to 26 px, so each phrase stays whole on its line and B takes the headline’s ink."
  },
  "intro": [
   "The ampersand is the hinge of the brand. It joins an oath, the commitment a person or an office makes, to the action that keeps it, and in our headlines it joins a rule to its result. Ampersand B is our own drawing: one pen path that crosses itself at the waist, with a beak at the top right and a tail that lands on the baseline. Before launch, a trademark attorney will check whether our name, our monogram and this ampersand are clear to use.",
@@ -16,7 +16,7 @@
   {
    "id": "04.1",
    "title": "Draw the ampersand from B’s master for its size.",
-   "rule": "B has three masters: the 16 px master for 16 to 23 px tall, the 24 px master for 24 to 47 px, and the display master from 48 px. Place the one whose range holds your height. The 16 px and 24 px masters are drawn for screens that give each CSS pixel one device pixel. On every denser screen, such as a phone, and in print, place the display master at every size from 16 px tall. The end mark keeps the drawings Rule 04.6 sets.",
+   "rule": "B has three masters: the 16 px master for 16 to 23 px tall, the 24 px master for 24 to 47 px, and the display master from 48 px. Place the one whose range holds your height. The 16 px and 24 px masters are drawn for screens that give each CSS pixel one device pixel. On every denser screen, such as a phone, and in print, place the display master at every size from 16 px tall; inside the wordmark, B follows the wordmark’s master, and a wordmark 16 to 19 px tall keeps its 16 px master on a screen under 2x (Rule 03.4). The end mark keeps the drawings Rule 04.6 sets.",
    "tokens": [
     "oa.color.identity.signature.onNewsprint"
    ],
@@ -60,7 +60,7 @@
     }
    ],
    "files": [
-    "work/build/assets/identity/ampersand/20261028_Amp-B-Display-Master.svg",
+    "work/build/assets/identity/ampersand/20261229_Amp-B-Display-Master.svg",
     "work/build/assets/identity/ampersand/20261028_Amp-B-24px-Master.svg",
     "work/build/assets/identity/ampersand/20261028_Amp-B-16px-Master.svg"
    ],
@@ -108,7 +108,7 @@
   {
    "id": "04.3",
    "title": "Join a rule to its result with a hinge headline.",
-   "rule": "A hinge headline joins two noun phrases with B and gives B the view’s working red, as in “The zoning code & the rent.” That red is the one each view may spend, so when an error or a step the reader can take now already holds it, B takes the headline’s ink. Rule 02.27 sets how to write one, and Rules 01.18 to 01.20 set when to use one.",
+   "rule": "A hinge headline joins two noun phrases with B and gives B the view’s working red, as in “The zoning code & the rent.” That red is the one each view may spend, so when an error or a step the reader can take now already holds it, B takes the headline’s ink. On Newsprint, B also takes the headline’s ink in H3 and smaller styles, where its keyline would cover its thin strokes. Where a hinge headline sets smaller than large text, under 24 px, or under 18.66 px in a bold face, B takes the headline’s ink on every ground, because Pillar Red measures 4.17 to 1 on White and 4.49 to 1 on Charcoal, short of the 4.5 to 1 that text of that size needs. Rule 02.27 sets how to write one, and Rules 01.18 to 01.20 set when to use one.",
    "tokens": [
     "oa.color.identity.signature.onNewsprint",
     "oa.color.action.ask.fill.onNewsprint"
@@ -119,7 +119,7 @@
    },
    "correct": {
     "specimen": "s-04-3-correct",
-    "caption": "Three hinge headlines from Rule 02.27 at three sizes of the type scale, at true size: the title style at 56 px, the section style at 44 and H3 at 26. Each B comes from the master whose range holds that cap height, with a 1 px Charcoal keyline drawn inside it on Newsprint."
+    "caption": "Three hinge headlines from Rule 02.27 at three sizes of the type scale, at true size: the title style at 56 px, the section style at 44 and H3 at 26. Each B comes from the master whose range holds that cap height. In the title and section styles B is red with a 1 px Charcoal keyline drawn inside it, and in H3 it takes the headline’s ink."
    },
    "failure": {
     "specimen": "s-04-3-failure",
@@ -144,11 +144,11 @@
     },
     {
      "label": "Master",
-     "value": "16 px master for capitals 16 to 23 px tall, 24 px master from 24 to 47 px, display master from 48 px"
+     "value": "On a 1x screen, the 16 px master for capitals 16 to 23 px tall, the 24 px master from 24 to 47 px and the display master from 48 px; on every other screen and in print, the master Rule 04.1 sets"
     },
     {
      "label": "B’s keyline",
-     "value": "On Newsprint, a 1 px Charcoal edge drawn inside the mark, 13.29 to 1, as Rule 05.3 sets; none on White or Charcoal",
+     "value": "On Newsprint in the title and section styles, a 1 px Charcoal edge drawn inside the mark, 13.29 to 1, as Rule 05.3 sets. In H3 and smaller styles on Newsprint, B takes the headline’s ink and no edge, because the edge would cover its thin strokes. None on White or Charcoal, where B stays red",
      "token": "oa.color.border.strong.onNewsprint"
     }
    ],
@@ -218,7 +218,7 @@
   {
    "id": "04.5",
    "title": "Show the hinge diagram on its own, to explain the idea.",
-   "rule": "The hinge diagram draws OATH and ACTION on a line with four nodes, B in a ring between them, two solid arcs running clockwise, and UNDERSTAND and IMPACT beneath. Draw its lines solid, give it words alone, and keep it out of any view that holds the wordmark, the badge or a figure with a key. Where a page needs a break, use the divider.",
+   "rule": "The hinge diagram draws OATH and ACTION on a line with four nodes, B in a ring between them, two solid arcs running clockwise, and UNDERSTAND and IMPROVE, the mission’s two verbs, beneath. Draw its lines solid, give it words alone, and keep it out of any view that holds the wordmark, the badge or a figure with a key. Where a page needs a break, use the divider.",
    "tokens": [
     "oa.color.identity.signature.onNewsprint",
     "oa.color.graphic.subtle.onNewsprint"
@@ -258,8 +258,8 @@
     }
    ],
    "files": [
-    "work/build/assets/identity/hinge/20261028_Hinge-Diagram-V2-Display-Master.svg",
-    "work/build/assets/identity/hinge/20261028_Hinge-Diagram-V2-Compact-Master.svg"
+    "work/build/assets/identity/hinge/20261229_Hinge-Diagram-V2-Display-Master.svg",
+    "work/build/assets/identity/hinge/20261229_Hinge-Diagram-V2-Compact-Master.svg"
    ],
    "related": [
     "15",
@@ -300,7 +300,7 @@
     },
     {
      "label": "Size",
-     "value": "B at the text’s cap height. On a 1x screen in 17 or 15 px text, B’s pixel fit for that size, set on the baseline. On other screens and at other text sizes, B’s band, its height less the overshoot above and below, on the text’s capitals, so B stands 16/14 of the cap height tall, from the 16 px master until B reaches 24 px. In body text that puts B under its 16 px minimum, the end mark’s exception (Rule 03.4)"
+     "value": "B at the text’s cap height. On a 1x screen in 17 or 15 px text, B’s pixel fit for that size, set on the baseline. On other screens and at other text sizes, B’s band, its height less the overshoot above and below, on the text’s capitals, so B stands 16/14 of the cap height tall, from the 16 px master until B reaches 24 px. In body text that puts B under its 16 px minimum, the end mark’s exception (Rule 03.4). The end mark keeps these drawings on every screen, apart from Rule 04.1’s choice of master by screen"
     },
     {
      "label": "At 17 px text",
@@ -337,7 +337,7 @@
     "work/build/assets/identity/ampersand/20261109_Amp-B-12px-End-Mark-Fit-B.svg",
     "work/build/assets/identity/ampersand/20261028_Amp-B-16px-Master.svg",
     "work/build/assets/identity/ampersand/20261028_Amp-B-24px-Master.svg",
-    "work/build/assets/identity/badge/20261028_Hinge-Badge-Display-Master.svg"
+    "work/build/assets/identity/badge/20261229_Hinge-Badge-Display-Master.svg"
    ],
    "related": [
     "12",
@@ -374,7 +374,7 @@
     },
     {
      "label": "B’s position",
-     "value": "Centered left to right by its box and raised 2 percent of the tile, because B’s ink sits low in its box"
+     "value": "Centered left to right by its box and raised 2 percent of the tile, because B’s weight sits low in its box"
     },
     {
      "label": "Default tile",
@@ -399,7 +399,7 @@
     }
    ],
    "files": [
-    "work/build/assets/identity/ampersand/20261028_Amp-B-Display-Master.svg",
+    "work/build/assets/identity/ampersand/20261229_Amp-B-Display-Master.svg",
     "work/build/assets/identity/ampersand/20261028_Amp-B-16px-Master.svg"
    ],
    "related": [
@@ -456,7 +456,7 @@
     }
    ],
    "files": [
-    "work/build/assets/identity/ampersand/20261028_Amp-B-Display-Master.svg"
+    "work/build/assets/identity/ampersand/20261229_Amp-B-Display-Master.svg"
    ],
    "related": [
     "12",

@@ -4,10 +4,11 @@ s-01-pillars, s-01-21-correct and s-01-21-failure are written by the editor's bu
 inlines each Civic Line master. Their drawings move to the identity designer this round, and their words stay the
 editor's. This step rewrites only the drawings, in place:
 
-  pillar icons     each inline master becomes chapter 09's glyph (stage_b_identity_ch09.glyph): the master from the
-                   sprite at 48 px, the 24 px pattern (the pixel fit under 2x, the master from 2x, DR-179, D2-783), with
-                   data-icon-family="pillar" (D2-517); the current pillar's 48 px icon keeps its red through the
-                   accent token; margins pulled in to the ink (D2-439), whole pixels at 24 px
+  pillar icons     each inline master becomes chapter 09's glyph (stage_b_identity_ch09.glyph): at 48 px the 48 px
+                   drawing (Apply 3b, B35, DR-499: the pixel fit with a 2 px line under 2x, the master with its line at
+                   5.33 units from 2x), the 24 px pattern (the pixel fit under 2x, the master from 2x, DR-179, D2-783),
+                   with data-icon-family="pillar" (D2-517); the current pillar's 48 px icon keeps its red through the
+                   accent token; margins pulled in to the ink (D2-439), whole pixels at 24 and 48 px
   the kicker icon  s-01-21-correct's CL-055 Productivity, which is not among the 41 that read at 24 px (DR-136, D2-373),
                    becomes CL-057 from the sprite, data-icon-family="atlas" (Variable EC3, as chapter 10 files it; round 3),
                    with the word the editor gave it, "Workers' share of income" (editor's round 2 notes, section 4; DR-185)

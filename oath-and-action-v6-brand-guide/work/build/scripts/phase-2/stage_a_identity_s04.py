@@ -200,8 +200,8 @@ def s_04_opener():
             f'<div class="oai-panel oai-s-newsprint">{b}<p class="oai-tag">B, display master, 160 px</p></div>'
             f'<div class="oai-panel oai-s-newsprint">{wide}{narrow}</div></div>')
     alt = ("Two frames at true size on Newsprint. In the first, ampersand B in red from its display master, 160 pixels tall. "
-           "In the second, the hinge headline The zoning code & the rent., its red B leading the second line, in the title "
-           "style at 56 pixels, or in H3 at 26 pixels on a phone.")
+           "In the second, the hinge headline The zoning code & the rent., with B leading the second line: red in the title "
+           "style at 56 pixels, or in the headline's Charcoal in H3 at 26 pixels on a phone.")
     return rec("s-04-opener", None, None, alt, body, css=OPENER_CSS,
                notes="Gate 2's fix pass, CD-S1: chapter 04's opener. B is Rule 04.1's display master at 160 px; the headline is "
                      "Rule 04.3's first, from chapter 02's list, B from the master whose range holds its cap height (the 24 px "
@@ -284,7 +284,7 @@ def _card(extra_crop=False, extra_free=False):
 def s_04_2_correct():
     body = f'<div>{head_label()}{_card()}</div>'
     alt = ("A link card at 358 by 188 pixels, the size a phone feed shows it: the hinge headline The zoning code & the rent. "
-           "with one red ampersand, a line under it, and the wordmark at the foot. Illustrative.")
+           "with one ampersand, in the headline's Charcoal, a line under it, and the wordmark at the foot. Illustrative.")
     return rec("s-04-2-correct", "04.2", PHONE, alt, body, illustrative=True,
                notes="A 1200 by 630 link preview as a 390 px phone's feed draws it, 358 by 188 px, so it fits a phone at true size. "
                      "H3 at 26 px and body at 17 px, the phone floor (D2-254). The headline is chapter 02's hinge example.")
@@ -308,9 +308,10 @@ def s_04_3_correct():
             f'<div>{headline("The filing deadline", "the ballot.", "section", keyline=True)}{lab("Section style, 44 px")}</div>'
             f'<div>{headline("The records law", "the answer.", "h3", keyline=True)}{lab("H3 style, 26 px")}</div>'
             '</div></div>')
-    alt = ("Three hinge headlines at true size in heavy type, each naming a rule and then what it produces, joined by a red "
-           "ampersand B that leads the second line and carries a thin Charcoal edge: The zoning code & the rent. at 56 pixels, The filing deadline & the "
-           "ballot. at 44, and The records law & the answer. at 26.")
+    alt = ("Three hinge headlines at true size in heavy type, each naming a rule and then what it produces, joined by an "
+           "ampersand B that leads the second line. In The zoning code & the rent. at 56 pixels and The filing deadline & "
+           "the ballot. at 44, B is red and carries a thin Charcoal edge. In The records law & the answer. at 26, B takes "
+           "the headline's Charcoal.")
     return rec("s-04-3-correct", "04.3", 600, alt, body,
                notes="Headlines from Rule 02.27's correct list (BE-M6, CP-M4), in the title, section and H3 styles at the phone floor "
                      "for a 600 px column (D2-254). B comes from the master whose range holds each cap height: the 24 px master at 56 "
@@ -319,8 +320,14 @@ def s_04_3_correct():
                      "headline's ink and no keyline.")
 
 
+# C6 (DR-497): the Act card's headline sets in the section style, 44 px, and its second phrase, "& your commute.",
+# runs 337 px, 19 px past the 318 px a 358 px card leaves it. So this card and its corrective twin stand 390 px wide, a
+# 390 px phone's own width, which leaves the phrase 348 px. Every other card in the chapter keeps PHONE.
+ACT_W = 390
+
+
 def _act_card(red_amp):
-    return (f'<div class="oai-s-newsprint" style="width:{PHONE}px;padding:20px;border:1px solid {hair("newsprint")}">'
+    return (f'<div class="oai-s-newsprint" style="width:{ACT_W}px;padding:20px;border:1px solid {hair("newsprint")}">'
             f'{kicker("Act · How to take part")}'
             # C6 (DR-497): the section style, where B keeps its red on Newsprint, so the failure still shows two
             # working reds in one view; the corrective card is the same card, so it takes the same style
@@ -334,10 +341,12 @@ def s_04_3_failure():
     body = f'<div>{head_label()}{_act_card(True)}</div>'
     alt = ("Failure case: an Act card whose hinge headline The route plan & your commute. has a red ampersand above a red "
            "Send a comment button, two working reds in one view. Illustrative.")
-    return rec("s-04-3-failure", "04.3", PHONE, alt, body, illustrative=True, check_exempt=["red"],
+    return rec("s-04-3-failure", "04.3", ACT_W, alt, body, illustrative=True, check_exempt=["red"],
                notes="The failure is two working reds in one view, so check_exempt red. Kicker per D2-250. Since December 29, "
                      "2026 (C6, DR-497) the card's headline sets in the section style, 44 px, where B keeps its red and its "
-                     "keyline on Newsprint; in H3 it would take the headline's ink and the card would show no fault.")
+                     "keyline on Newsprint; in H3 it would take the headline's ink and the card would show no fault. The card "
+                     "stands 390 px wide, where it stood 358, since the second phrase runs 337 px at 44 px and a 358 px "
+                     "card leaves it 318.")
 
 
 @spec
@@ -345,7 +354,9 @@ def s_04_3_corrective():
     body = f'<div>{head_label()}{_act_card(False)}</div>'
     alt = ("The same Act card corrected: the headline's ampersand in Charcoal and the Send a comment button in red, so the "
            "step to take is the one red mark. Illustrative.")
-    return rec("s-04-3-corrective", "04.3", PHONE, alt, body, illustrative=True)
+    return rec("s-04-3-corrective", "04.3", ACT_W, alt, body, illustrative=True,
+               notes="The same card as the failure, in the section style and 390 px wide since December 29, 2026 (C6, "
+                     "DR-497), with B in the headline's ink, so the button holds the one red.")
 
 
 # ------------------------------------------------------------------------------------------- 04.4

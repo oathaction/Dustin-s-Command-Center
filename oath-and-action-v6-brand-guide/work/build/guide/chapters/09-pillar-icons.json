@@ -41,6 +41,10 @@
      "value": "Words in the intro style, bold, 19 px on a phone and 22 px from 48em; 12 px from each icon’s ink to its word. Where the column is narrower than the row’s 592 px, from 48em to screens about 1,080 px wide, the row breaks after the arrow that follows Track, two pillars to a line"
     },
     {
+     "label": "48 px icons",
+     "value": "The 48 px drawing with its 2 px line (Rule 09.3), so each icon holds its weight beside its bold word"
+    },
+    {
      "label": "24 px row",
      "value": "Words in body text, 17 px; 8 px from each icon’s ink to its word"
     },
@@ -123,7 +127,7 @@
   {
    "id": "09.3",
    "title": "Draw a pillar icon from the file made for its size.",
-   "rule": "Each size has its own drawing. At 16 px, draw the 16 px pixel fit on every screen. At 24 px, draw the 24 px pixel fit on screens under 2x, which give each CSS pixel fewer than two device pixels, and the master on 2x screens and denser, with both in one svg that the guide’s stylesheet switches. From 48 px, draw the master. An exported image or a printed page has no stylesheet to switch them, so pick the 24 px file yourself: the fit in an image exported at 1x, and the master in an image exported at 2x or more and in print. Never scale a master down to 16 px or draw a fit at any size but its own.",
+   "rule": "Each size has its own drawing. At 16 px, draw the 16 px pixel fit on every screen. At 24 px, draw the 24 px pixel fit on screens under 2x, which give each CSS pixel fewer than two device pixels, and the master on 2x screens and denser, with both in one svg that the guide’s stylesheet switches. At 48 px, draw the 48 px drawing, which has a 2 px line: its pixel fit on screens under 2x, and the master with its line set to 5.33 units from 2x. Above 48 px, and inside a tile, draw the master as it is. An exported image or a printed page has no stylesheet to switch them, so pick the 24 px file yourself: the fit in an image exported at 1x, and the master in an image exported at 2x or more and in print. Never scale a master down to 16 px or draw a fit at any size but its own.",
    "tokens": [
     "oa.size.icon.small",
     "oa.size.icon.medium",
@@ -149,17 +153,21 @@
     },
     {
      "label": "24 px",
-     "value": "The 24 px pixel fit on screens under 2x; the master from 2x",
+     "value": "The 24 px pixel fit on screens under 2x; from 2x, the master with its line at 4.3 units",
      "token": "oa.size.icon.medium"
     },
     {
-     "label": "48 px and up",
-     "value": "The master, at whole pixel sizes",
+     "label": "48 px",
+     "value": "The 48 px drawing, with a 2 px line: its pixel fit on screens under 2x, and the master at that line from 2x",
      "token": "oa.size.icon.large"
     },
     {
+     "label": "Over 48 px, and inside a tile",
+     "value": "The master, at whole pixel sizes"
+    },
+    {
      "label": "Line",
-     "value": "1 px in each fit; 3.35 units of 128 in each master"
+     "value": "1 px in the 16 and 24 px fits and 2 px in the 48 px fit; 3.35 units of 128 in each master, set to 4.3 units at 24 px and to 5.33 units at 48 px from 2x"
     },
     {
      "label": "Exported image and print",
@@ -183,6 +191,10 @@
     "work/build/assets/pillar-icons/svg/20261110_Pillar-Icon-CL-021-Connect-16px-Black.svg",
     "work/build/assets/pillar-icons/svg/20261110_Pillar-Icon-CL-022-Act-24px-Black.svg",
     "work/build/assets/pillar-icons/svg/20261110_Pillar-Icon-CL-022-Act-16px-Black.svg",
+    "work/build/assets/pillar-icons/svg/20261229_Pillar-Icon-CL-019-Explain-48px-Black.svg",
+    "work/build/assets/pillar-icons/svg/20261229_Pillar-Icon-CL-020-Track-48px-Black.svg",
+    "work/build/assets/pillar-icons/svg/20261229_Pillar-Icon-CL-021-Connect-48px-Black.svg",
+    "work/build/assets/pillar-icons/svg/20261229_Pillar-Icon-CL-022-Act-48px-Black.svg",
     "work/build/assets/pillar-icons/20261110_Pillar-Icons-Manifest.json"
    ],
    "related": [

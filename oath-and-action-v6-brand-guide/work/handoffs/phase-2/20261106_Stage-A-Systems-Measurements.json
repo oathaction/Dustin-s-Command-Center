@@ -5620,11 +5620,11 @@
    ],
    "pixels": 281160,
    "shares": {
-    "newsprint": 75.57,
-    "charcoal": 17.89,
+    "newsprint": 75.59,
+    "charcoal": 17.9,
     "pillarRed": 3.12,
     "prussian": 0.29,
-    "stone": 2.91,
+    "stone": 2.88,
     "verdigris": 0.0,
     "white": 0.23
    }
@@ -5637,10 +5637,10 @@
    "pixels": 263880,
    "shares": {
     "newsprint": 9.94,
-    "charcoal": 61.98,
+    "charcoal": 62.01,
     "pillarRed": 0.04,
     "prussian": 24.42,
-    "stone": 3.06,
+    "stone": 3.05,
     "verdigris": 0.0,
     "white": 0.54
    }
@@ -5685,11 +5685,11 @@
   }
  },
  "render_environment": {
-  "browser": "chromium 158.0.8127.88",
+  "browser": "chromium 159.0.8154.112",
   "viewport": "1440x900",
   "deviceScaleFactor": 1,
   "fonts": "Google Fonts css2: Inter 400 600 700, Inter Tight 800, Lora italic 400 500",
-  "date": "2026-12-10T02:59:54.269Z"
+  "date": "2026-12-29T18:56:41.499Z"
  },
  "tokens_cited": [
   "oa.border.width.rule",

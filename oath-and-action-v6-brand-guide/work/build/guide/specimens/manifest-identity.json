@@ -41,7 +41,7 @@
   "width_px": 712,
   "alt": "Seven lockups at true size on Newsprint, two to a row, each with its job and its minimum on screen and in print: L1 the wordmark, 16 pixels tall or 152 wide, 1.20 inches, beside L8 the O & A monogram, 48 pixels, 0.50 inches; S1 stacked, OATH & over ACTION on two flush-left lines, 79 pixels, 0.65 inches, beside L4 the monogram, a hairline and the tagline on two lines, 304 pixels, 2.30 inches; L3 the wordmark with the lockmark at its right, 196 pixels, 1.55 inches, beside L7 the wordmark, a hairline and the word TRACK, 250 pixels, 1.90 inches; and L5 the wordmark over the tagline, 388 pixels, 2.90 inches. L6 follows in its own plate.",
   "illustrative": false,
-  "notes": "Two columns at 712 px (C-S7), with L1, S1 and L3 in the left column, so a phone shows them first in the scrolling frame (CD-S7); every mark sits on the bottom of an 88 px box, so each row's names share one line (CA-S11). L1, S1, L3 and L8 are masters; S1 at 40 px capitals from its display master (DR-113). L4, L5 and L7 are assembled from the approved masters and re-exported taglines on V5's layouts (I8 note). L6 has its own plate, s-03-l6, since its 884 px minimum is wider than the column. L7's pillar word is live text at 17 px, a size on the scale, which sets L7 at 294 px. L3 from its masthead master in use since November 10, 2026, lockups/20261110_L3-Horizontal-Master.svg, which carries the rebuilt 48 px lockmark master and draws the same pixels as the November 8 file (DR-181)."
+  "notes": "Two columns at 712 px (C-S7), with L1, S1 and L3 in the left column, so a phone shows them first in the scrolling frame (CD-S7); every mark sits on the bottom of an 88 px box, so each row's names share one line (CA-S11). L1, S1, L3 and L8 are masters; S1 at 40 px capitals from its display master (DR-113). Since December 29, 2026 (C3, DR-494) L4 and L5 are placed from their master files, lockups/20261229_L4-Monogram-And-Tagline-Master.svg and lockups/20261229_L5-Wordmark-And-Tagline-Master.svg, each in the box its assembly had. L7 stands 294 px wide here, with its wordmark 22 px tall, under the 40 px from which a 1x screen draws the display master that L7's files hold, so the sheet builds it from the 24 px wordmark master with its pillar word as live text at 17 px, a size on the scale. L6 has its own plate, s-03-l6, since its 884 px minimum is wider than the column. L3 from its masthead master in use since December 29, 2026, lockups/20261229_L3-Horizontal-Master.svg, which carries the 24 px wordmark redrawn on whole pixels (C2, DR-493) and the 48 px lockmark master as before."
  },
  "s-03-l6": {
   "chapter": "03",
@@ -49,7 +49,7 @@
   "width_px": 932,
   "alt": "L6, the editorial signature, at its 884 pixel minimum on a Prussian strip, all in White: the wordmark and the tagline at left, centered on the strip’s height, and the lockmark at right. Its print minimum is 6.60 inches.",
   "illustrative": false,
-  "notes": "L6 on V5's layout, measured from the Gate 0 capture: 1400 by 300 units, without the four pillar dots V5 drew under the tagline (DR-129). In use since November 10, 2026: the wordmark and tagline centered on the strip (DR-182), moved down 14.72 units, 9.3 px at 884 px, so the span from the wordmark's cap line to the tagline's baseline has its middle on the strip's middle, as the identity designer's stage B proposal drew it. The strip, the lockmark and every size stay as they were: the lockmark keeps L6's proportion, 93.5 px at 884 px, from the display master. No web address until it is settled (DR-55).",
+  "notes": "L6 on V5's layout, measured from the Gate 0 capture: 1400 by 300 units, without the four pillar dots V5 drew under the tagline (DR-129). In use since November 10, 2026: the wordmark and tagline centered on the strip (DR-182), moved down 14.72 units, 9.3 px at 884 px, so the span from the wordmark's cap line to the tagline's baseline has its middle on the strip's middle, as the identity designer's stage B proposal drew it. The strip and every size stay as they were. Since December 29, 2026 (C3, DR-494) the plate places L6's master file, its White twin prussian/20261229_L6-Editorial-Signature-Master-Prussian-White.svg, on a Prussian strip; the file carries the lockmark's smooth display master (C1, DR-492) at L6's proportion, 93.5 px at 884 px, where the fifth edition's display drawing stood. No web address until it is settled (DR-55).",
   "fit_switch": true
  },
  "s-03-opener": {
@@ -120,7 +120,7 @@
   "width_px": 1440,
   "alt": "Three mastheads at true size: a 1440 pixel site bar with the wordmark and lockmark at left and five navigation words at right; a 390 pixel phone bar with the wordmark and a menu button; and a 600 pixel white email header with the wordmark and lockmark.",
   "illustrative": false,
-  "notes": "Navigation words are placeholders for chapter 20, drawn as div elements (AX-S8). The email header is drawn live here; in email it ships as a PNG. Both L3s from the masthead master in use since November 10, 2026, lockups/20261110_L3-Horizontal-Master.svg, which carries the rebuilt 48 px lockmark master and draws the same pixels as the November 8 file (DR-181).",
+  "notes": "Navigation words are placeholders for chapter 20, drawn as div elements (AX-S8). The email header is drawn live here; in email it ships as a PNG. Both L3s from the masthead master in use since December 29, 2026, lockups/20261229_L3-Horizontal-Master.svg, which carries the 24 px wordmark redrawn on whole pixels (C2, DR-493) and the 48 px lockmark master as before; the phone bar draws the redrawn 24 px master alone. A plate keeps one drawing, chosen as for a 1x screen.",
   "fit_switch": true
  },
  "s-03-6-failure": {
@@ -129,7 +129,7 @@
   "width_px": 400,
   "alt": "Failure case: do not publish. A 390 pixel phone bar with the L3 lockup squeezed to 150 pixels wide; its capitals are 12 pixels tall, under the 14 pixel floor, and the lockmark shrinks to 26 pixels.",
   "illustrative": false,
-  "notes": "L3's masthead master at 150 px wide: 11.7 px capitals, a 25.5 px lockmark. Since November 10, 2026 the masthead master carries the rebuilt 48 px lockmark master (DR-181), so the squeezed lockmark keeps whole nodes, where the earlier file's pixel rows parted into stripes. The failure is the capitals under the 14 px floor and L3 under its 196 px minimum (Rule 03.4)."
+  "notes": "L3's masthead master at 150 px wide: 11.7 px capitals, a 25.5 px lockmark. Since November 10, 2026 the masthead master carries the rebuilt 48 px lockmark master (DR-181), so the squeezed lockmark keeps whole nodes, where the earlier file's pixel rows parted into stripes; since December 29, 2026 it carries the redrawn 24 px wordmark (C2). The failure is the capitals under the 14 px floor and L3 under its 196 px minimum (Rule 03.4)."
  },
  "s-03-7-correct": {
   "chapter": "03",
@@ -180,9 +180,9 @@
  "s-04-opener": {
   "chapter": "04",
   "rule": null,
-  "alt": "Two frames at true size on Newsprint. In the first, ampersand B in red from its display master, 160 pixels tall. In the second, the hinge headline The zoning code & the rent., its red B leading the second line, in the title style at 56 pixels, or in H3 at 26 pixels on a phone.",
+  "alt": "Two frames at true size on Newsprint. In the first, ampersand B in red from its display master, 160 pixels tall. In the second, the hinge headline The zoning code & the rent., with B leading the second line: red in the title style at 56 pixels, or in the headline’s Charcoal in H3 at 26 pixels on a phone.",
   "illustrative": false,
-  "notes": "Gate 2's fix pass, CD-S1: chapter 04's opener. B is Rule 04.1's display master at 160 px; the headline is Rule 04.3's first, from chapter 02's list, B from the master whose range holds its cap height (the 24 px master at 56 px type, the 16 px master at 26 px). Two frames keep one ampersand moment each (Rule 04.2)."
+  "notes": "Gate 2's fix pass, CD-S1: chapter 04's opener. B is Rule 04.1's display master at 160 px; the headline is Rule 04.3's first, from chapter 02's list, B from the master whose range holds its cap height (the 24 px master at 56 px type, the 16 px master at 26 px). Two frames keep one ampersand moment each (Rule 04.2). Since December 29, 2026 (C6, DR-497) the phone form, H3 at 26 px on Newsprint, draws B in the headline's ink with no keyline; the title style keeps its red B and its keyline."
  },
  "s-04-1-correct": {
   "chapter": "04",
@@ -203,7 +203,7 @@
   "chapter": "04",
   "rule": "04.2",
   "width_px": 358,
-  "alt": "A link card at 358 by 188 pixels, the size a phone feed shows it: the hinge headline The zoning code & the rent. with one red ampersand, a line under it, and the wordmark at the foot. Illustrative.",
+  "alt": "A link card at 358 by 188 pixels, the size a phone feed shows it: the hinge headline The zoning code & the rent. with one ampersand, in the headline’s Charcoal, a line under it, and the wordmark at the foot. Illustrative.",
   "illustrative": true,
   "notes": "A 1200 by 630 link preview as a 390 px phone's feed draws it, 358 by 188 px, so it fits a phone at true size. H3 at 26 px and body at 17 px, the phone floor (D2-254). The headline is chapter 02's hinge example."
  },
@@ -219,17 +219,17 @@
   "chapter": "04",
   "rule": "04.3",
   "width_px": 600,
-  "alt": "Three hinge headlines at true size in heavy type, each naming a rule and then what it produces, joined by a red ampersand B that leads the second line and carries a thin Charcoal edge: The zoning code & the rent. at 56 pixels, The filing deadline & the ballot. at 44, and The records law & the answer. at 26.",
+  "alt": "Three hinge headlines at true size in heavy type, each naming a rule and then what it produces, joined by an ampersand B that leads the second line. In The zoning code & the rent. at 56 pixels and The filing deadline & the ballot. at 44, B is red and carries a thin Charcoal edge. In The records law & the answer. at 26, B takes the headline’s Charcoal.",
   "illustrative": false,
-  "notes": "Headlines from Rule 02.27's correct list (BE-M6, CP-M4), in the title, section and H3 styles at the phone floor for a 600 px column (D2-254). B comes from the master whose range holds each cap height: the 24 px master at 56 and 44 px type, the 16 px master at 26 px."
+  "notes": "Headlines from Rule 02.27's correct list (BE-M6, CP-M4), in the title, section and H3 styles at the phone floor for a 600 px column (D2-254). B comes from the master whose range holds each cap height: the 24 px master at 56 and 44 px type, the 16 px master at 26 px. Since December 29, 2026 (C6, DR-497, which changes DR-330): in the title and section styles B is Pillar Red with its 1 px Charcoal keyline, and in H3 it takes the headline's ink and no keyline."
  },
  "s-04-3-failure": {
   "chapter": "04",
   "rule": "04.3",
-  "width_px": 358,
+  "width_px": 390,
   "alt": "Failure case: do not publish. An Act card whose hinge headline The route plan & your commute. has a red ampersand above a red Send a comment button, two working reds in one view. Illustrative.",
   "illustrative": true,
-  "notes": "The failure is two working reds in one view, so check_exempt red. Kicker per D2-250.",
+  "notes": "The failure is two working reds in one view, so check_exempt red. Kicker per D2-250. Since December 29, 2026 (C6, DR-497) the card's headline sets in the section style, 44 px, where B keeps its red and its keyline on Newsprint; in H3 it would take the headline's ink and the card would show no fault. The card stands 390 px wide, where it stood 358, since the second phrase runs 337 px at 44 px and a 358 px card leaves it 318.",
   "check_exempt": [
    "red"
   ]
@@ -237,10 +237,10 @@
  "s-04-3-corrective": {
   "chapter": "04",
   "rule": "04.3",
-  "width_px": 358,
+  "width_px": 390,
   "alt": "The same Act card corrected: the headline’s ampersand in Charcoal and the Send a comment button in red, so the step to take is the one red mark. Illustrative.",
   "illustrative": true,
-  "notes": ""
+  "notes": "The same card as the failure, in the section style and 390 px wide since December 29, 2026 (C6, DR-497), with B in the headline's ink, so the button holds the one red."
  },
  "s-04-4-correct": {
   "chapter": "04",
@@ -264,7 +264,7 @@
   "chapter": "04",
   "rule": "04.5",
   "width_px": 676,
-  "alt": "The hinge diagram at true size: the display master 600 pixels wide on Newsprint, with OATH and ACTION on a line through four nodes, a red ampersand B in a ring between them, two solid arcs running clockwise and the words UNDERSTAND and IMPACT beneath; and under it, side by side, the compact master at 280 pixels on Newsprint and on Charcoal.",
+  "alt": "The hinge diagram at true size: the display master 600 pixels wide on Newsprint, with OATH and ACTION on a line through four nodes, a red ampersand B in a ring between them, two solid arcs running clockwise and the words UNDERSTAND and IMPROVE beneath; and under it, side by side, the compact master at 280 pixels on Newsprint and on Charcoal.",
   "illustrative": false,
   "notes": ""
  },
@@ -335,9 +335,9 @@
   "chapter": "08",
   "rule": "08.1",
   "width_px": 700,
-  "alt": "The lockmark: nine nodes on a three by three grid joined by thin links around the edge and through the center, with a larger red node, the lever, at bottom right. Its construction at 240 pixels with the node centers and radii. Then its four masters at true size: the display master at 120 pixels, labeled for every size from 49 pixels except a social card’s sign-off, with fine links and small nodes, beside the 48 pixel master drawn at exactly 96 pixels, labeled only for a social card’s sign-off, heavier, each of its pixels a block of 2 by 2; below them the 48, 24 and 16 pixel masters at their own sizes, each heavier, with the same nine nodes, links and lever. Last, the 48 pixel master on Charcoal, in Newsprint with its red lever, and on Prussian, all in White.",
+  "alt": "The lockmark: nine nodes on a three by three grid joined by links around the edge and through the center, with a larger red node, the lever, at bottom right. Its construction at 240 pixels from the smooth display master, with the node centers and radii on a field of 48 units. Then the smooth display master at true size, at 120 pixels, labeled for every size from 49 pixels on a 1x screen, and at 96 pixels, a social card’s sign-off. Below, each weight’s two masters side by side at their own sizes: the 48 pixel master for a 1x screen beside the smooth display master at 48 pixels for denser screens and print, then the 24 pixel master beside the smooth small master at 24 pixels, and the 16 pixel master, for every screen. Each has the same nine nodes, links and lever. Last, the 48 pixel master on Charcoal, in Newsprint with its red lever, and on Prussian, all in White.",
   "illustrative": false,
-  "notes": "Construction from the display master at 240 px. The four masters (DR-131): the display master at 120 px, a size it serves and the size chapter 17's lever player uses (D2-1397), beside the 48 px master at exactly 96 px, the social card's sign-off (DR-211), so the two large drawings stand side by side with their places named (stage C round 2, CD-S15); then the 48, 24 and 16 px masters on whole pixels. The 48 and 24 px masters are the rebuilt files in use since November 10, 2026, each node and the lever one outline (DR-181): lockmark/20261109_Lockmark-48px-Master-Outline.svg and lockmark/20261109_Lockmark-24px-Master-Outline.svg, the same pixels as the earlier files at these sizes (DR-145). The 16 px master is unchanged. On Prussian, the rebuilt 48 px master's White file.",
+  "notes": "Since December 29, 2026 (C1, DR-492). Construction from the smooth display master, lockmark/20261229_Lockmark-Smooth-Display-Master.svg, at 240 px: field 48 units, node centers 4.5, 23.5 and 42.5, nodes of radius 3.5, a lever of radius 4.5, links 1 unit wide. The same master at 120 px, a size it serves on every screen and the size chapter 17's lever player uses (D2-1397), beside itself at 96 px, the social card's sign-off, which drew the 48 px master at twice its size from November 11 to December 29 (DR-211). Then each weight's pixel master beside its smooth master at their own sizes: the 48 px master, lockmark/20261109_Lockmark-48px-Master-Outline.svg, beside the smooth display master at 48 px; the 24 px master, lockmark/20261109_Lockmark-24px-Master-Outline.svg, beside the smooth small master, lockmark/20261229_Lockmark-Smooth-Small-Master.svg, at 24 px; and the 16 px master, unchanged, which serves every screen. A plate is a picture of each named master, so the smooth masters draw here on a 1x screen too. On Charcoal and on Prussian, the 48 px master, the one a 1x screen draws at 48 px.",
   "fit_switch": true
  },
  "s-08-1-failure": {
@@ -346,7 +346,7 @@
   "width_px": 420,
   "alt": "Failure case: do not publish. The lockmark master from our brand guide’s fifth edition scaled to 16 pixels, its nodes no wider than its links and the lever a single pink pixel, beside the 16 pixel master for comparison.",
   "illustrative": false,
-  "notes": ""
+  "notes": "The fifth edition's display drawing, lockmark/20261107_Lockmark-Display-Master.svg, which retired from use on December 29, 2026 (C1, DR-492) and stays in the folder as the record. This plate is the one place the guide still draws it, as the failure it shows."
  },
  "s-08-2-correct": {
   "chapter": "08",
@@ -354,7 +354,7 @@
   "width_px": 802,
   "alt": "The lockmark’s four places at true size, one under another. Masthead: a 768 pixel Newsprint bar with the wordmark and the lockmark at 48 pixels at left and four navigation words at right. Page header: a white report header with the lockmark at 24 pixels beside the section label 03 Who writes the budget and the page number 7; the section title is Illustrative. Footer: a Charcoal footer with the lockmark at 24 pixels beside the tagline, A country that answers to its people., and a chart’s footer with its source line and the lockmark at 16 pixels at right. Sign-off: the bottom-right corner of a 1080 pixel social card with the lockmark at 96 pixels inside its 72 pixel margin.",
   "illustrative": false,
-  "notes": "DR-110 and DR-131. Footer place: the lockmark, 12 px, then the tagline, at the footer's left edge, as the letterhead proof draws it too (CA-S10). Masthead: L3's masthead master, the 24 px wordmark master with the lockmark at 48 px from its 48 px master, in a 768 px bar (Rule 03.6's breakpoint). Page header and footer: the 24 px master on whole pixels. Chart footer: the 16 px master beside chapter 02's jobs chart source line, word for word. Sign-off: since November 11, 2026 the 48 px master at exactly twice its size, 96 px, as a social card signs off (DR-211), 72 px from the card's right and bottom edges (D2-295's card margin), in a corner widened from 360 by 216 px to 408 by 264 px so the card shows around the larger mark; from November 8 to 10 it stood at 48 px. The places and their labels stand 16 px in from the frame (CD-N9), so the plate is 802 px wide. Type takes sizes common to both columns of the scale (13 to 17 px). Since November 10, 2026 the 48 and 24 px masters are the rebuilt files, each node and the lever one outline, and L3's masthead master is lockups/20261110_L3-Horizontal-Master.svg, which carries the rebuilt 48 px master; each draws the same pixels as before (DR-145, DR-181). The 16 px master is unchanged.",
+  "notes": "DR-110 and DR-131. Footer place: the lockmark, 12 px, then the tagline, at the footer's left edge, as the letterhead proof draws it too (CA-S10). Masthead: L3's masthead master, the 24 px wordmark master with the lockmark at 48 px from its 48 px master, in a 768 px bar (Rule 03.6's breakpoint). Page header and footer: the 24 px master on whole pixels. Chart footer: the 16 px master beside chapter 02's jobs chart source line, word for word. Sign-off: 96 px, as a social card signs off (DR-211), since December 29, 2026 from the smooth display master (C1, DR-492), where it drew the 48 px master at twice its size; 72 px from the card's right and bottom edges (D2-295's card margin), in a corner of 408 by 264 px. The places and their labels stand 16 px in from the frame (CD-N9), so the plate is 802 px wide. Type takes sizes common to both columns of the scale (13 to 17 px). A plate keeps one drawing of each place, chosen as for a 1x screen: L3's masthead master, lockups/20261229_L3-Horizontal-Master.svg since December 29, 2026, which carries the 24 px wordmark redrawn on whole pixels (C2, DR-493) and the 48 px lockmark master; the 24 px master in the page header and footer; the 16 px master, unchanged, in the chart footer.",
   "fit_switch": true
  },
  "s-08-2-failure": {
@@ -370,7 +370,7 @@
   "rule": null,
   "alt": "The lockmark in its four places at true size, each a crop. Masthead: the left end of a Newsprint bar with L3, the wordmark and the lockmark at 48 pixels. Page header: a white header with the lockmark at 24 pixels beside the section label 03 Who writes the budget and the page number 7, Illustrative. Footer: a Charcoal footer with the lockmark at 24 pixels beside the tagline, A country that answers to its people. Sign-off: the bottom-right corner of a 1080 pixel social card with the lockmark at 96 pixels, 72 pixels from its right and bottom edges.",
   "illustrative": false,
-  "notes": "Gate 2's fix pass, CD-S1: chapter 08's opener, a light version of Rule 08.2's plate (s-08-2-correct) from the same place functions and masters: L3's masthead master, the 24 px master in the page header and footer, and the 48 px master at exactly 96 px in the sign-off (DR-211). Each crop is 330 px wide or less, so the opener fits a phone at true size."
+  "notes": "Gate 2's fix pass, CD-S1: chapter 08's opener, a light version of Rule 08.2's plate (s-08-2-correct) from the same place functions and masters: L3's masthead master, the 24 px master in the page header and footer, and the smooth display master at 96 px in the sign-off (C1, DR-492). Each crop is 330 px wide or less, so the opener fits a phone at true size."
  },
  "s-08-3-correct": {
   "chapter": "08",
@@ -400,7 +400,7 @@
   "rule": "09.1",
   "alt": "The pillar row at true size, four times. On Newsprint at 48 pixels, then at 24 pixels; on Charcoal at 48 pixels, then at 24 pixels. Each row reads Explain, Track, Connect, Act, each icon beside its word, joined by arrows, every icon in one color: Explain, three short rays rising from an open book; Track, a route from a map pin to a magnifier; Connect, two overlapping rings; Act, a finger pressing a round control.",
   "illustrative": false,
-  "notes": "DR-111, R9, D2-439. Each icon from the sprite with data-icon-family pillar: the master at 48 px, and at 24 px the pixel fit under 2x with the master from 2x (DR-179, D2-783). One color, in the surface's icon ink token, since no pillar is current. Words in the intro style, bold, 19 px and 22 px from 48em, beside the 48 px icons, as chapter 01's row sets them, and in body text beside the 24 px icons. Spaced from each icon's ink. A sheet that flows: at 390 px the 48 px rows stack in one column (D2-376)."
+  "notes": "DR-111, R9, D2-439; B35, DR-499 (Apply 3b). Each icon from the sprite with data-icon-family pillar: at 48 px the 48 px drawing, its pixel fit with a 2 px line under 2x and the master with its line at 5.33 units from 2x, and at 24 px the pixel fit under 2x with the master from 2x (DR-179, D2-783). One color, in the surface's icon ink token, since no pillar is current. Words in the intro style, bold, 19 px and 22 px from 48em, beside the 48 px icons, as chapter 01's row sets them, and in body text beside the 24 px icons. Spaced from each icon's ink. A sheet that flows: at 390 px the 48 px rows stack in one column (D2-376)."
  },
  "s-09-1-failure": {
   "chapter": "09",
@@ -438,7 +438,7 @@
   "width_px": 600,
   "alt": "The four pillar icons at true size at 16, 24, 48 and 96 pixels, one row per pillar with its word first: Explain, Track, Connect and Act, every icon in one color. At 16 and 24 pixels each is a pixel fit, a 1 pixel line drawn on whole pixels. Below, Track’s 16 and 24 pixel fits as a standard screen draws them, enlarged four times, every pixel full or empty.",
   "illustrative": false,
-  "notes": "DR-133, DR-179, D2-634, D2-808. From the sprite: the 16 px fit, the 24 px pattern (the fit under 2x, the master from 2x) and the master at 48 and 96 px, one color. The enlarged views are PNG renders at 1x of the fit files in pillar-icons/svg/, scaled four times in square pixels; each plate's word sits in the first column, so every icon under 48 px keeps its word beside it (R9). Marks at true size are graphics, so the 13 px floor applies to the words only."
+  "notes": "DR-133, DR-179, D2-634, D2-808; B35, DR-499 (Apply 3b). From the sprite: the 16 px fit, the 24 px pattern (the fit under 2x, the master from 2x with its line at 4.3 units), the 48 px pattern (the 48 px fit under 2x, the master from 2x with its line at 5.33 units) and the master at 96 px, one color. The enlarged views are PNG renders at 1x of the fit files in pillar-icons/svg/, scaled four times in square pixels; each plate's word sits in the first column, so every icon under 48 px keeps its word beside it (R9). Marks at true size are graphics, so the 13 px floor applies to the words only."
  },
  "s-09-3-failure": {
   "chapter": "09",
@@ -492,9 +492,9 @@
   "chapter": "12",
   "rule": "12.2",
   "width_px": 600,
-  "alt": "Two Illustrative pages at true size. A report page on Newsprint headed Research brief, The decision behind the service., with a paragraph at left, and a very large ampersand B in Charcoal at 8 percent in the open right margin, sunk through the page’s foot with its beak whole inside the page. A section opener on Charcoal headed Track, Follow the decision and keep its record within reach., with the same B in Newsprint at 10 percent in its right margin. Neither watermark sits behind any words.",
+  "alt": "Two Illustrative pages at true size. A report page on Newsprint headed Research brief, Who wrote the contract?, with a paragraph at left, and a very large ampersand B in Charcoal at 8 percent in the open right margin, sunk through the page’s foot with its beak whole inside the page. A section opener on Charcoal headed Track, Follow the decision and keep its record within reach., with the same B in Newsprint at 10 percent in its right margin. Neither watermark sits behind any words.",
   "illustrative": true,
-  "notes": "B's display master (ampersand/20261028_Amp-B-Display-Master.svg) at 240 px tall, in Charcoal with opacity oa.opacity.watermarkOnLight (0.08, 1.17 to 1) and in Newsprint with oa.opacity.watermarkOnDark (0.10, 1.24 to 1), the two opacities our fifth edition's quiet signatures used, now tokens (Rule 05.6). Apply 3 (B29; the design director's Spec 16): B's top stands 185 px under the page's top, and the page's right edge stands at 91 of B's 93.29 units and cuts no ink, so the beak, 64.71 to 84.14 units, stands whole with its right end 16 px inside the page. The page's foot falls 74.0 units under B's top, inside the page's 1 px keyline, and takes the tail and the foot of the bowl: 35.7 percent of the ink is outside, counted on a raster of the master's path, and what stays inside is one piece (Rule 04.8). The report page's heading is our fifth edition's watermark mockup's (architecture map, V5 03); the opener's line is Track's job line, as chapter 01 and Rule 09.4 print it; the paragraphs are invented."
+  "notes": "B's display master (ampersand/20261229_Amp-B-Display-Master.svg) at 240 px tall, in Charcoal with opacity oa.opacity.watermarkOnLight (0.08, 1.17 to 1) and in Newsprint with oa.opacity.watermarkOnDark (0.10, 1.24 to 1), the two opacities our fifth edition's quiet signatures used, now tokens (Rule 05.6). Apply 3 (B29; the design director's Spec 16): B's top stands 185 px under the page's top, and the page's right edge stands at 91 of B's 93.29 units and cuts no ink, so the beak, 64.71 to 84.14 units, stands whole with its right end 16 px inside the page. The page's foot falls 74.0 units under B's top, inside the page's 1 px keyline, and takes the tail and the foot of the bowl: 35.7 percent of the ink is outside, counted on a raster of the master's path, and what stays inside is one piece (Rule 04.8). The report page's heading asks its paragraph's question since December 29, 2026 (T1, DR-501); until then it was our fifth edition's watermark mockup's (architecture map, V5 03). The opener's line is Track's job line, as chapter 01 and Rule 09.4 print it; the paragraphs are invented."
  },
  "s-12-watermark-failure": {
   "chapter": "12",
@@ -510,7 +510,7 @@
   "width_px": 600,
   "alt": "Two Illustrative pieces. At true size, a report’s running head on White: the L8 monogram, O & A with a red ampersand, 48 pixels wide and opaque, then Report 3, How state committees record their votes, and the page number 7. Then the top right quarter of a still from an explainer video, a 1,920 by 1,080 pixel frame on Charcoal shown at half size: a bill’s six numbered steps, steps 1 to 3 done, step 4 now and steps 5 and 6 not yet, the words Step 4 of 6: First chamber, a dashed line where the graphics-safe area starts, 54 pixels from the top and 96 from the right edge, and above that line L8 in Newsprint with its red ampersand, 96 pixels wide, 24 pixels in from the right edge and 18 from the top.",
   "illustrative": true,
-  "notes": "L8 (lockups/20261028_L8-Monogram-Master.svg) at its 48 px minimum (Rule 03.4), in Rule 03.5's colors: Charcoal with signature red on White, Newsprint with signature red on Charcoal. Our fifth edition's quiet signatures sent small headers and video corners to an opaque compact signature; L8 is the one monogram (D2-193). The steps are chapter 11's at 360 px (S.99002's states), on Charcoal. The report title is chapter 01's invented Report example. The video still is the top right quarter of a 1,920 by 1,080 px frame at half size: L8 at 96 px wide, as chapter 23's frames draw it (A38), 24 px in from the right edge and from y 18, above the graphics-safe area's dashed edge at y 54 and x 1,824 (DR-382, D4-1014)."
+  "notes": "L8 (lockups/20261229_L8-Monogram-Master.svg) at its 48 px minimum (Rule 03.4), in Rule 03.5's colors: Charcoal with signature red on White, Newsprint with signature red on Charcoal. Our fifth edition's quiet signatures sent small headers and video corners to an opaque compact signature; L8 is the one monogram (D2-193). The steps are chapter 11's at 360 px (S.99002's states), on Charcoal. The report title is chapter 01's invented Report example. The video still is the top right quarter of a 1,920 by 1,080 px frame at half size: L8 at 96 px wide, as chapter 23's frames draw it (A38), 24 px in from the right edge and from y 18, above the graphics-safe area's dashed edge at y 54 and x 1,824 (DR-382, D4-1014)."
  },
  "s-12-signature-failure": {
   "chapter": "12",
@@ -526,7 +526,7 @@
   "width_px": 360,
   "alt": "An Illustrative report cover at true size on Newsprint, 360 by 466 pixels, with the kicker Report 3, the title How state committees record their votes and a short paragraph at the top. A large Charcoal ampersand B stands at the bottom right, sunk through the cover’s foot, with its beak whole inside the right edge. What stays inside reads as one letter, clear of the words.",
   "illustrative": true,
-  "notes": "DR-216: the large crop of B (Rule 04.8) signs the cover's open corner. B's display master (ampersand/20261028_Amp-B-Display-Master.svg) at 232 px tall in the surface's ink, oa.color.text.primary.onNewsprint, at s-04-8-correct's proportions: 3.8 percent of its width past the right edge and 27.0 percent of its height past the foot. Measured on a 1x Chromium render (20261111_Stage-C-Round-1-Identity-Figures.json, key rule_12_4): 34.2 percent of B's ink falls outside the cover, within Rule 04.8's 25 to 40 percent; what stays inside is one piece; B's ink stands 57.3 px from the words, over the body text's 27.2 px line height. Apply 3 (B29; the design director's Spec 16): the right edge stands at 89.8 of B's 93.29 units and cuts no ink, so the beak stands whole, its right end 12.8 px inside the edge, and the foot falls 74.9 units under B's top. On a raster of the master's path the crop stays one piece with its beak whole at every offset within 4 px. B keeps the 232 px it had; the measure, run again on December 15, 2026, finds every height to 268 px keeps all three with 2 px to spare. The cover is a report's first screen, with type at the phone floor (D2-254); its words are invented."
+  "notes": "DR-216: the large crop of B (Rule 04.8) signs the cover's open corner. B's display master (ampersand/20261229_Amp-B-Display-Master.svg) at 232 px tall in the surface's ink, oa.color.text.primary.onNewsprint, at s-04-8-correct's proportions: 3.8 percent of its width past the right edge and 27.0 percent of its height past the foot. Measured on a 1x Chromium render (20261111_Stage-C-Round-1-Identity-Figures.json, key rule_12_4): 34.2 percent of B's ink falls outside the cover, within Rule 04.8's 25 to 40 percent; what stays inside is one piece; B's ink stands 57.3 px from the words, over the body text's 27.2 px line height. Apply 3 (B29; the design director's Spec 16): the right edge stands at 89.8 of B's 93.29 units and cuts no ink, so the beak stands whole, its right end 12.8 px inside the edge, and the foot falls 74.9 units under B's top. On a raster of the master's path the crop stays one piece with its beak whole at every offset within 4 px. B keeps the 232 px it had; the measure, run again on December 15, 2026, finds every height to 268 px keeps all three with 2 px to spare. The cover is a report's first screen, with type at the phone floor (D2-254); its words are invented."
  },
  "s-12-pattern-failure": {
   "chapter": "12",
@@ -542,7 +542,7 @@
   "width_px": 1488,
   "alt": "The site masthead at true size: a 1440 pixel Newsprint bar with OATH & ACTION and the lockmark at left and five navigation words at right. Below it, on the same left edge, the 390 pixel phone bar with the wordmark and a menu button.",
   "illustrative": false,
-  "notes": "Today's width (DR-115). L3 from its masthead master: the 24 px wordmark master (221 px), 13 px and the lockmark at 48 px from its 48 px master (DR-131); phone bar with the 24 px master (Rule 03.6). The width pair it replaces stays on board A as the record. Since November 10, 2026 the masthead master is lockups/20261110_L3-Horizontal-Master.svg, which carries the rebuilt 48 px lockmark master, each node and the lever one outline, and draws the same pixels as the November 8 file (DR-181).",
+  "notes": "Today's width (DR-115). L3 from its masthead master: the 24 px wordmark master (221 px), 13 px and the lockmark at 48 px from its 48 px master (DR-131); phone bar with the 24 px master (Rule 03.6). The width pair it replaces stays on board A as the record. Since December 29, 2026 the masthead master is lockups/20261229_L3-Horizontal-Master.svg, which carries the 24 px wordmark redrawn on whole pixels (C2, DR-493) and the 48 px lockmark master as before; the phone bar draws the redrawn 24 px master. A plate keeps one drawing, chosen as for a 1x screen.",
   "fit_switch": true
  },
  "s-proofs-avatar": {
@@ -551,7 +551,7 @@
   "width_px": 760,
   "alt": "Ampersand B alone, red on Charcoal, at true size: a 400 pixel square upload with a thin circle showing where a platform cuts it; the same avatar in a white feed at 48 and 32 pixels beside the name Oath & Action and the words Posted a link; and a 180 pixel Charcoal app icon with rounded corners.",
   "illustrative": false,
-  "notes": "DR-116: B alone on the Charcoal tile, at 58 percent of the tile (Rule 04.7). The 400 px upload is Master Brief section 18's starting size; platform circles are drawn as a guide, not read from a platform's help page."
+  "notes": "DR-116: B alone on the Charcoal tile, at 58 percent of the tile (Rule 04.7). The 400 px upload is Master Brief section 18's starting size; platform circles are drawn as a guide, not read from a platform's help page. Since December 29, 2026 (D5-582) B stands raised 2 percent of the tile, as Rule 04.7's row sets it: 8 px on the 400 px upload, 3.6 px at 180 px, 0.96 px at 48 px and 0.64 px at 32 px."
  },
  "s-proofs-social": {
   "chapter": "proofs",
@@ -559,7 +559,7 @@
   "width_px": 1248,
   "alt": "A social card at actual size, 1200 by 630 pixels, on Newsprint: the kicker Explainer · Zoning, its label in Charcoal and its topic in gray, the hinge headline The zoning code & the rent. broken before a red ampersand B, the wordmark 44 pixels tall at bottom left and the lockmark at 96 pixels at bottom right, inside the 72 pixel margin. No web address. Under it, the card’s specifications. The headline and kicker are invented.",
   "illustrative": true,
-  "notes": "1200 by 630, the link-preview size, type at the desktop ceiling (D2-254). The headline is chapter 02's hinge example. Round 3 (D2-973, CA-S18): the kicker moves from the H4 style at 24 px to the H3 style at 32 px, the largest step the type scale gives a 1200 px board below the section and title styles, so at 358 px wide in a phone's feed it stands 9.5 px, legible on a 2x screen, where 24 px gave 7.2 px; its label takes Charcoal and its topic Deep Stone, as Rule 01.21 sets a kicker's two parts. No pillar row or symbol (D2-962). Sign-off from the lockmark's 48 px master, the rebuilt file lockmark/20261109_Lockmark-48px-Master-Outline.svg, each node and the lever one outline (DR-181). Since November 11, 2026 it is drawn at exactly twice its size, 96 px, 72 px in from the right and bottom edges, so each of its pixels is a 2 by 2 block on whole pixels (DR-211); from November 8 to 10 it stood at 48 px (DR-131). The feed test (D2-468) ran again on this card in the built page with the 96 px sign-off, and its figures are the ones printed here (work/handoffs/phase-2/20261111_Promotion-C-Identity-Figures.json, key feed). No web address until the site is settled (DR-55).",
+  "notes": "1200 by 630, the link-preview size, type at the desktop ceiling (D2-254). The headline is chapter 02's hinge example. Round 3 (D2-973, CA-S18): the kicker moves from the H4 style at 24 px to the H3 style at 32 px, the largest step the type scale gives a 1200 px board below the section and title styles, so at 358 px wide in a phone's feed it stands 9.5 px, legible on a 2x screen, where 24 px gave 7.2 px; its label takes Charcoal and its topic Deep Stone, as Rule 01.21 sets a kicker's two parts. No pillar row or symbol (D2-962). Sign-off at 96 px, 72 px in from the right and bottom edges (DR-211), since December 29, 2026 from the lockmark's smooth display master, lockmark/20261229_Lockmark-Smooth-Display-Master.svg (C1, DR-492); from November 11 it drew the 48 px master at exactly twice its size. The feed test (D2-468) ran again on this card in the built page with the smooth sign-off, and its figures are the ones printed here (work/handoffs/phase-2/20261111_Promotion-C-Identity-Figures.json, key feed). No web address until the site is settled (DR-55).",
   "fit_switch": true
  },
  "s-proofs-letterhead": {
@@ -596,12 +596,12 @@
  "s-17-lever-correct": {
   "chapter": "17",
   "rule": "17.6",
-  "alt": "A live player for the lever landing, the lockmark’s own motion, on Newsprint and on Charcoal, at 48 pixels from the 48 pixel master and at 120 pixels from the display master. At rest it shows the lockmark’s masters. Play steps to the first frame, the red lever alone at bottom right, which lands from 112 percent of its size over 200 ms; one stagger later the six links draw out from the lever’s corner; then the eight nodes land together and come to rest at 560 ms on the master. One button plays and pauses, Reset returns to the master, Slow motion plays at one tenth speed, and a status line says each frame in words. The still view draws the lever alone, the links drawing and the last frame, and lists each step with its time.",
+  "alt": "A live player for the lever landing, the lockmark’s own motion, on Newsprint and on Charcoal, at 48 pixels from the 48 pixel master and at 120 pixels from the smooth display master. At rest it shows the lockmark’s masters. Play steps to the first frame, the red lever alone at bottom right, which lands from 112 percent of its size over 200 ms; one stagger later the six links draw out from the lever’s corner; then the eight nodes land together and come to rest at 560 ms on the master. One button plays and pauses, Reset returns to the master, Slow motion plays at one tenth speed, and a status line says each frame in words. The still view draws the lever alone, the links drawing and the last frame, and lists each step with its time.",
   "illustrative": false,
   "notes": "Rule 17.6, the lever landing (oa.motion.duration.lever, 560 ms). The moving layer is each master's own elements, inlined and named by part: three horizontal and three vertical links, eight nodes and the lever. The end layer is the master placed by reference. Timing read from tokens.css at the press. Apply 2, B31 (FE7-03): the lever lands from 0 over 200 ms; the links draw at standard plus stagger, 240 ms, each from its right end or its foot, the lever's side; the nodes land at lever minus standard, 360 ms; each land 200 ms with the enter easing from 112 percent. Every token is the earlier order's. Round 2 fix pass (CD-M1, call 5): the player rests on the master, Play steps to the first frame and runs to the master, Reset returns to the master and is unavailable at rest. The still view's first frame keeps a dashed square for the field, and its middle frame is the instant before the nodes show, 360 ms, each link at 90 percent of its length (the design director's Spec 8.2). Written by stage_c_identity_ch17.py.",
   "interactive": true,
   "label": "The lockmark’s motion",
-  "caption": "Live, at rest on the lockmark’s masters, the 48 px master at 48 px and the display master at 120 px. Press Play, and the lever lands first, at bottom right. Its links then draw out from it and the eight nodes land together, coming to rest on the master again at 560 ms."
+  "caption": "Live, at rest on the lockmark’s masters, the 48 px master at 48 px and the smooth display master at 120 px. Press Play, and the lever lands first, at bottom right. Its links then draw out from it and the eight nodes land together, coming to rest on the master again at 560 ms."
  },
  "s-17-hinge-failure": {
   "chapter": "17",

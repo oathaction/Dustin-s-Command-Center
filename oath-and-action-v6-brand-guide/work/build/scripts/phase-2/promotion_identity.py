@@ -33,6 +33,14 @@ Steps, each run alone:
 
 Run: python3 -I work/build/scripts/phase-2/promotion_identity.py masters | specimens | checks <scratch dir> | density <scratch dir>
 Then specimens again, so the chapters print the figures checks wrote, and checks again on the final page.
+
+Apply 3b, stage 2, December 29, 2026 (C2, DR-493): L3's masthead master in use is lockups/20261229_L3-Horizontal-Master.svg,
+which carries the 24 px wordmark redrawn on whole pixels. This script wrote the November 10 file, so its masters step
+names that file and the October 24 px wordmark by their own names (L3_NOV10, WM24_OCT): a rerun rewrites the November
+record and can never write over a master in use. checks still compares the masters in use with the earlier files, so
+it now reports every L3 masthead drawing as different, by design: the difference is C2's wordmark. checks writes
+work/handoffs/phase-2/20261110_Promotion-Identity-Figures.json, November's record, so keep a copy and put it back
+after a run made only to read the report.
 """
 import hashlib
 import json
@@ -47,6 +55,8 @@ sys.path.insert(0, str(HERE))
 import stage_a_identity_lib as LIB  # noqa: E402
 from stage_a_identity_lib import ROOT, ID_DIR, LOCK, LOCK_RECT, L3, WM, AMP_END  # noqa: E402
 
+L3_NOV10 = L3["masthead_20261110"]                       # the file this script's masters step wrote, the record since December 29
+WM24_OCT = "wordmark/20261028_Wordmark-24px-Master.svg"   # the 24 px wordmark master that file carries
 FIGS = LIB.FIGURES_PROMOTION
 STAGE_B = ROOT / "work/boards/phase-2/stage-b/drawings/identity"
 STAGE_B_FIGS = STAGE_B / "20261109_Identity-Figures.json"
@@ -101,13 +111,13 @@ def l3_masthead():
     assert inner(rect48) in old, "the November 8 L3 does not carry the November 8 48 px master's drawing"
     new = old.replace(inner(rect48), inner(out48), 1)
     new = re.sub(r"<title>.*?</title>", f"<title>{esc(L3_TITLE)}</title>", new, count=1, flags=re.S)
-    assert inner((ID_DIR / WM[24]).read_text()) in new, "the wordmark's 24 px master is not in the new L3 byte for byte"
+    assert inner((ID_DIR / WM24_OCT).read_text()) in new, "the wordmark's 24 px master is not in the new L3 byte for byte"
     assert inner(out48) in new and inner(rect48) not in new
     assert new.count("<svg") == 2 and 'viewBox="0 -12 282 48"' in new and '<svg x="234" y="-12" width="48" height="48" viewBox="0 0 48 48">' in new
     white = S1.prussian_hooks(new)
     pw_out48 = (ID_DIR / "prussian" / (Path(LOCK[48]).stem + "-Prussian-White.svg")).read_text()
     assert inner(pw_out48) in white, "the new L3's White file does not carry the rebuilt 48 px White file's drawing"
-    f1 = ID_DIR / L3["masthead"]
+    f1 = ID_DIR / L3_NOV10
     f2 = ID_DIR / "prussian" / (f1.stem + "-Prussian-White.svg")
     for f in (f1, f2):
         assert f.name.startswith("20261110_"), f            # a new file beside the old; never an existing master

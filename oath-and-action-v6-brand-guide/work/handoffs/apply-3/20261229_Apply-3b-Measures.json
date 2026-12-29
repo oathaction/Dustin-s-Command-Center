@@ -1,0 +1,418 @@
+{
+ "base_commit": "839c165a",
+ "base_page_bytes": 15400153,
+ "stop_net_bytes": 150000,
+ "base_chapters": {},
+ "base_parts": {},
+ "last_seen": {
+  "work/build/guide/shell/guide-shell.css": 98610,
+  "work/build/guide/code/c-18-masthead.html": 14771,
+  "work/build/guide/code/c-18-masthead.css": 8479,
+  "work/build/guide/chapters/10-symbols.json": 38645,
+  "work/build/guide/specimens/s-01-18-correct.html": 7782,
+  "work/build/guide/specimens/s-01-18-failure.html": 7944,
+  "work/build/guide/specimens/s-01-19-correct.html": 9620,
+  "work/build/guide/specimens/s-01-19-failure.html": 7846,
+  "work/build/guide/specimens/s-01-20-correct.html": 8513,
+  "work/build/guide/specimens/s-01-20-failure.html": 7857,
+  "work/build/guide/specimens/s-02-27-correct.html": 12867,
+  "work/build/guide/specimens/s-02-27-failure.html": 9640,
+  "work/build/guide/specimens/s-01-pillars.html": 14886,
+  "work/build/guide/chapters/01-purpose.json": 56345,
+  "work/build/guide/chapters/05-color.json": 34993,
+  "work/build/guide/specimens/s-01-4-correct.html": 6514,
+  "work/build/guide/specimens/s-01-4-failure.html": 6606,
+  "work/build/guide/specimens/s-02-23-correct.html": 7939,
+  "work/build/guide/specimens/s-02-23-failure.html": 7041,
+  "work/build/guide/specimens/s-02-24-correct.html": 7211,
+  "work/build/guide/specimens/s-05-1-correct.html": 7064,
+  "work/build/guide/specimens/s-05-1-failure.html": 7147,
+  "work/build/guide/specimens/s-05-3-correct.html": 4665,
+  "work/build/guide/specimens/s-05-3-corrective.html": 6235,
+  "work/build/guide/specimens/s-05-3-failure.html": 5437,
+  "work/build/guide/specimens/s-06-9-correct.html": 1112,
+  "work/build/guide/specimens/s-06-9-failure.html": 1576,
+  "work/build/guide/chapters/08-lockmark.json": 16876,
+  "work/build/guide/specimens/s-08-1-correct.html": 11621,
+  "work/build/guide/specimens/s-08-1-failure.html": 4676,
+  "work/build/guide/specimens/s-08-2-correct.html": 11306,
+  "work/build/guide/specimens/s-08-2-failure.html": 6133,
+  "work/build/guide/specimens/s-08-3-correct.html": 7503,
+  "work/build/guide/specimens/s-08-3-failure.html": 6523,
+  "work/build/guide/specimens/s-08-opener.html": 6951,
+  "work/build/guide/chapters/03-identity.json": 29609,
+  "work/build/guide/specimens/s-03-1-correct.html": 5877,
+  "work/build/guide/specimens/s-03-1-failure.html": 3958,
+  "work/build/guide/specimens/s-03-2-correct.html": 4191,
+  "work/build/guide/specimens/s-03-2-failure.html": 4267,
+  "work/build/guide/specimens/s-03-3-correct.html": 4692,
+  "work/build/guide/specimens/s-03-3-failure.html": 4516,
+  "work/build/guide/specimens/s-03-4-correct.html": 12682,
+  "work/build/guide/specimens/s-03-4-failure.html": 4046,
+  "work/build/guide/specimens/s-03-5-correct.html": 11921,
+  "work/build/guide/specimens/s-03-5-failure.html": 4040,
+  "work/build/guide/specimens/s-03-6-correct.html": 7826,
+  "work/build/guide/specimens/s-03-6-failure.html": 4581,
+  "work/build/guide/specimens/s-03-7-correct.html": 5083,
+  "work/build/guide/specimens/s-03-7-failure.html": 3950,
+  "work/build/guide/specimens/s-03-8-correct.html": 5309,
+  "work/build/guide/specimens/s-03-8-failure.html": 4929,
+  "work/build/guide/specimens/s-03-l6.html": 4104,
+  "work/build/guide/specimens/s-03-lockups.html": 60112,
+  "work/build/guide/specimens/s-03-minimums.html": 7797,
+  "work/build/guide/specimens/s-03-misuse.html": 6082,
+  "work/build/guide/specimens/s-03-opener.html": 7824,
+  "work/build/guide/chapters/04-ampersand.json": 25906,
+  "work/build/guide/specimens/s-04-1-correct.html": 8742,
+  "work/build/guide/specimens/s-04-1-failure.html": 5175,
+  "work/build/guide/specimens/s-04-2-correct.html": 5149,
+  "work/build/guide/specimens/s-04-2-failure.html": 5938,
+  "work/build/guide/specimens/s-04-3-correct.html": 7466,
+  "work/build/guide/specimens/s-04-3-corrective.html": 5640,
+  "work/build/guide/specimens/s-04-3-failure.html": 6644,
+  "work/build/guide/specimens/s-04-4-correct.html": 7825,
+  "work/build/guide/specimens/s-04-4-failure.html": 5383,
+  "work/build/guide/specimens/s-04-5-correct.html": 5441,
+  "work/build/guide/specimens/s-04-5-failure.html": 4041,
+  "work/build/guide/specimens/s-04-6-correct.html": 7766,
+  "work/build/guide/specimens/s-04-6-failure.html": 8517,
+  "work/build/guide/specimens/s-04-7-correct.html": 10336,
+  "work/build/guide/specimens/s-04-7-failure.html": 4717,
+  "work/build/guide/specimens/s-04-8-correct.html": 4954,
+  "work/build/guide/specimens/s-04-8-failure.html": 5131,
+  "work/build/guide/specimens/s-04-opener.html": 4300,
+  "work/build/guide/chapters/12-graphic-devices.json": 26025,
+  "work/build/guide/specimens/s-12-watermark-correct.html": 7120,
+  "work/build/guide/specimens/s-12-watermark-failure.html": 5307,
+  "work/build/guide/specimens/s-12-signature-correct.html": 9783,
+  "work/build/guide/specimens/s-12-signature-failure.html": 7652,
+  "work/build/guide/specimens/s-12-pattern-correct.html": 5142,
+  "work/build/guide/chapters/17-motion-and-states.json": 49199,
+  "work/build/guide/specimens/s-17-hinge-correct.html": 41277,
+  "work/build/guide/specimens/s-17-hinge-failure.html": 15399,
+  "work/build/guide/specimens/s-17-lever-correct.html": 29778,
+  "work/build/guide/specimens/s-proofs-avatar.html": 7705,
+  "work/build/guide/specimens/s-proofs-letterhead.html": 59329,
+  "work/build/guide/specimens/s-proofs-masthead.html": 7129,
+  "work/build/guide/specimens/s-proofs-social.html": 8886,
+  "work/build/guide/specimens/s-proofs-stacked.html": 7565,
+  "work/build/guide/chapters/proofs.json": 2687,
+  "work/build/guide/specimens/manifest-identity.json": 64329
+ },
+ "rows": [
+  {
+   "time": "2026-12-29T19:13:09Z",
+   "owner": "ES",
+   "label": "B30, C1, B35: the shell's masthead, sign-off and switch rules (DR-500, DR-492, DR-466, DR-499)",
+   "bytes": 1998,
+   "files": [
+    {
+     "path": "work/build/guide/shell/guide-shell.css",
+     "before": 96612,
+     "after": 98610
+    }
+   ]
+  },
+  {
+   "time": "2026-12-29T19:13:09Z",
+   "owner": "ES",
+   "label": "B30, C2: the copyable masthead, three drawings (DR-500, DR-493)",
+   "bytes": 4251,
+   "files": [
+    {
+     "path": "work/build/guide/code/c-18-masthead.html",
+     "before": 11284,
+     "after": 14771
+    },
+    {
+     "path": "work/build/guide/code/c-18-masthead.css",
+     "before": 7715,
+     "after": 8479
+    }
+   ]
+  },
+  {
+   "time": "2026-12-29T19:13:09Z",
+   "owner": "ES",
+   "label": "B35: Rule 10.4, J27 and J28 (DR-466)",
+   "bytes": 186,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/10-symbols.json",
+     "before": 38459,
+     "after": 38645
+    }
+   ]
+  },
+  {
+   "time": "2026-12-29T19:13:09Z",
+   "owner": "ES",
+   "label": "C6 in chapters 01 and 02, the added job (DR-497)",
+   "bytes": -3100,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-01-18-correct.html",
+     "before": 7986,
+     "after": 7782
+    },
+    {
+     "path": "work/build/guide/specimens/s-01-18-failure.html",
+     "before": 8148,
+     "after": 7944
+    },
+    {
+     "path": "work/build/guide/specimens/s-01-19-correct.html",
+     "before": 10108,
+     "after": 9620
+    },
+    {
+     "path": "work/build/guide/specimens/s-01-19-failure.html",
+     "before": 8050,
+     "after": 7846
+    },
+    {
+     "path": "work/build/guide/specimens/s-01-20-correct.html",
+     "before": 8723,
+     "after": 8513
+    },
+    {
+     "path": "work/build/guide/specimens/s-01-20-failure.html",
+     "before": 8067,
+     "after": 7857
+    },
+    {
+     "path": "work/build/guide/specimens/s-02-27-correct.html",
+     "before": 13947,
+     "after": 12867
+    },
+    {
+     "path": "work/build/guide/specimens/s-02-27-failure.html",
+     "before": 10140,
+     "after": 9640
+    }
+   ]
+  },
+  {
+   "time": "2026-12-29T19:13:09Z",
+   "owner": "ES",
+   "label": "B35: chapter 01's pillars figure (DR-499)",
+   "bytes": 472,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-01-pillars.html",
+     "before": 14414,
+     "after": 14886
+    }
+   ]
+  },
+  {
+   "time": "2026-12-29T19:13:09Z",
+   "owner": "ES",
+   "label": "C2: the wordmark's file name in chapters 01, 02, 05 and 06 (DR-493, D5-756)",
+   "bytes": 0,
+   "files": []
+  },
+  {
+   "time": "2026-12-29T19:34:02Z",
+   "owner": "EM",
+   "label": "C1 (DR-492), J1 to J10, J36, J40: chapter 08 and its plates",
+   "bytes": 2922,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/08-lockmark.json",
+     "before": 16057,
+     "after": 16876
+    },
+    {
+     "path": "work/build/guide/specimens/s-08-1-correct.html",
+     "before": 9522,
+     "after": 11621
+    },
+    {
+     "path": "work/build/guide/specimens/s-08-2-correct.html",
+     "before": 11304,
+     "after": 11306
+    },
+    {
+     "path": "work/build/guide/specimens/s-08-opener.html",
+     "before": 6949,
+     "after": 6951
+    }
+   ]
+  },
+  {
+   "time": "2026-12-29T19:34:03Z",
+   "owner": "EM",
+   "label": "C2, C3, C4 (DR-493 to DR-495), J11 to J17, J34, J35, J37 to J39, J43, J47: chapter 03 and its plates",
+   "bytes": -50901,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/03-identity.json",
+     "before": 27869,
+     "after": 29609
+    },
+    {
+     "path": "work/build/guide/specimens/s-03-4-correct.html",
+     "before": 46529,
+     "after": 12682
+    },
+    {
+     "path": "work/build/guide/specimens/s-03-l6.html",
+     "before": 21217,
+     "after": 4104
+    },
+    {
+     "path": "work/build/guide/specimens/s-03-lockups.html",
+     "before": 60837,
+     "after": 60112
+    },
+    {
+     "path": "work/build/guide/specimens/s-03-minimums.html",
+     "before": 7707,
+     "after": 7797
+    },
+    {
+     "path": "work/build/guide/specimens/s-03-opener.html",
+     "before": 8870,
+     "after": 7824
+    }
+   ]
+  },
+  {
+   "time": "2026-12-29T19:34:03Z",
+   "owner": "EM",
+   "label": "C4, C5, C6 (DR-495 to DR-498), T5 (DR-502), option a (DR-500), I19b, J18 to J24, J32 to J34, J44 to J46: chapter 04 and its plates",
+   "bytes": -2430,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/04-ampersand.json",
+     "before": 24852,
+     "after": 25906
+    },
+    {
+     "path": "work/build/guide/specimens/s-04-1-correct.html",
+     "before": 8670,
+     "after": 8742
+    },
+    {
+     "path": "work/build/guide/specimens/s-04-1-failure.html",
+     "before": 5176,
+     "after": 5175
+    },
+    {
+     "path": "work/build/guide/specimens/s-04-2-correct.html",
+     "before": 6051,
+     "after": 5149
+    },
+    {
+     "path": "work/build/guide/specimens/s-04-2-failure.html",
+     "before": 6840,
+     "after": 5938
+    },
+    {
+     "path": "work/build/guide/specimens/s-04-3-correct.html",
+     "before": 8362,
+     "after": 7466
+    },
+    {
+     "path": "work/build/guide/specimens/s-04-3-corrective.html",
+     "before": 5615,
+     "after": 5640
+    },
+    {
+     "path": "work/build/guide/specimens/s-04-3-failure.html",
+     "before": 6623,
+     "after": 6644
+    },
+    {
+     "path": "work/build/guide/specimens/s-04-5-correct.html",
+     "before": 5440,
+     "after": 5441
+    },
+    {
+     "path": "work/build/guide/specimens/s-04-opener.html",
+     "before": 5202,
+     "after": 4300
+    }
+   ]
+  },
+  {
+   "time": "2026-12-29T19:34:03Z",
+   "owner": "EM",
+   "label": "T1 (DR-501), J31, C4's names: chapter 12's identity rules and plates",
+   "bytes": -18,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-12-watermark-correct.html",
+     "before": 7129,
+     "after": 7120
+    },
+    {
+     "path": "work/build/guide/specimens/s-12-watermark-failure.html",
+     "before": 5316,
+     "after": 5307
+    }
+   ]
+  },
+  {
+   "time": "2026-12-29T19:34:03Z",
+   "owner": "EM",
+   "label": "C1, C2, C4 in chapter 17's hinge and lever plates",
+   "bytes": -807,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/17-motion-and-states.json",
+     "before": 49192,
+     "after": 49199
+    },
+    {
+     "path": "work/build/guide/specimens/s-17-hinge-correct.html",
+     "before": 42213,
+     "after": 41277
+    },
+    {
+     "path": "work/build/guide/specimens/s-17-hinge-failure.html",
+     "before": 14823,
+     "after": 15399
+    },
+    {
+     "path": "work/build/guide/specimens/s-17-lever-correct.html",
+     "before": 30232,
+     "after": 29778
+    }
+   ]
+  },
+  {
+   "time": "2026-12-29T19:34:03Z",
+   "owner": "EM",
+   "label": "C1, C2, C4 and EI3-1 in the identity proofs",
+   "bytes": 8,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-proofs-avatar.html",
+     "before": 7620,
+     "after": 7705
+    },
+    {
+     "path": "work/build/guide/specimens/s-proofs-social.html",
+     "before": 8963,
+     "after": 8886
+    }
+   ]
+  },
+  {
+   "time": "2026-12-29T19:34:03Z",
+   "owner": "EM",
+   "label": "the identity manifest (EM's entries; chapter 09's are ES's)",
+   "bytes": 2873,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/manifest-identity.json",
+     "before": 61456,
+     "after": 64329
+    }
+   ]
+  }
+ ],
+ "pages": []
+}

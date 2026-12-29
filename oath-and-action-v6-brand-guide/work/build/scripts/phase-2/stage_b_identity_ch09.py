@@ -5,8 +5,10 @@ the drawings and the specimens; the editor owns every word and copy edits them.
 
 Every pillar icon on a page is drawn from the guide's sprite with <use>, never inlined (D2-590), with data-icon and
 data-icon-family="pillar" on its <svg> (D2-517), hidden from assistive technology beside its visible word (R9):
-  48 px and up   the Civic Line master, oa-sym-cl-0xx, in the surface's icon ink; its red only as the current pillar's
+  over 48 px     the Civic Line master, oa-sym-cl-0xx, in the surface's icon ink; its red only as the current pillar's
                  second sign or on a standalone icon (DR-66, DR-111, R11)
+  48 px          Apply 3b (B35, DR-499): the 48 px pixel fit, 2 px line, under 2x and the master from 2x with its line at
+                 5.33 units, two <use> in one <svg> as at 24 px; its red as the current pillar's second sign
   24 px          the pixel fit under 2x and the master from 2x, two <use> in one <svg> (DR-179, D2-783)
   16 px          the 16 px pixel fit on every screen (D2-634)
 Under 48 px every pillar icon is one color (R10, D2-497). Words and arrows are spaced from each icon's ink, never its box
@@ -81,23 +83,28 @@ def rec(*a, **k):
 # ============================================================================================ the glyph and the row
 def glyph(cid, size, surface="newsprint", red=False, trim=False, cls="p9-ic", extra=""):
     """One pillar icon from the sprite at a size, in the surface's icon ink. red keeps its accent (48 px and up only,
-    never on Prussian). trim pulls the box in to the ink with negative margins (D2-439); at 16 and 24 px the margins
-    are whole pixels, so the fit keeps its pixel grid."""
+    never on Prussian). trim pulls the box in to the ink with negative margins (D2-439); at 16, 24 and 48 px the margins
+    are whole pixels, read from the fit's pixel map, so the fit keeps its pixel grid.
+    Apply 3b (B35, DR-499): at exactly 48 px the icon is the 48 px drawing, its pixel fit under 2x and the master from
+    2x in one svg, which the shell's 2x rule switches and whose master it draws with a line of 5.33 units. Over 48 px
+    the master draws alone, as it is."""
     if red and (size < 48 or surface == "prussian"):
         raise ValueError("a pillar icon keeps its red only from 48 px and never on Prussian (R10, D2-497, Rule 05.3)")
     st = [f"color:{tv(f'component-icon-ink-on-{surface}')}"]
     if red:
         st.append(f"--oa-icon-accent:{tv(f'component-icon-accent-on-{surface}')}")
     if trim:
-        if size >= 48:
+        if size > 48:
             x0, _, x1, _ = MASTER_INK[cid]
             st.append(f"margin:0 {-(128 - x1) * size / 128:.2f}px 0 {-x0 * size / 128:.2f}px")
         else:
             x0, _, x1, _ = FIT_INK[(cid, size)]
             st.append(f"margin:0 {-(size - 1 - x1)}px 0 {-x0}px")
     sid = cid.lower()
-    if size >= 48:
+    if size > 48:
         vb, uses = "0 0 128 128", f'<use href="#oa-sym-{sid}"/>'
+    elif size == 48:
+        vb, uses = "0 0 48 48", f'<use class="oa-at-1x" href="#oa-sym-{sid}-48px"/><use class="oa-at-2x" href="#oa-sym-{sid}"/>'
     elif size == 24:
         vb, uses = "0 0 24 24", f'<use class="oa-at-1x" href="#oa-sym-{sid}-24px"/><use class="oa-at-2x" href="#oa-sym-{sid}"/>'
     elif size == 16:
@@ -210,7 +217,8 @@ def s_09_1_correct():
            "icon in one color: Explain, three short rays rising from an open book; Track, a route from a map pin to a magnifier; "
            "Connect, two overlapping rings; Act, a finger pressing a round control.")
     return rec("s-09-1-correct", "09.1", None, alt, body, css=ROW_CSS,
-               notes="DR-111, R9, D2-439. Each icon from the sprite with data-icon-family pillar: the master at 48 px, and at 24 px "
+               notes="DR-111, R9, D2-439; B35, DR-499 (Apply 3b). Each icon from the sprite with data-icon-family pillar: at 48 px the "
+                     "48 px drawing, its pixel fit with a 2 px line under 2x and the master with its line at 5.33 units from 2x, and at 24 px "
                      "the pixel fit under 2x with the master from 2x (DR-179, D2-783). One color, in the surface's icon ink token, "
                      "since no pillar is current. Words in the intro style, bold, 19 px and 22 px from 48em, beside the 48 px icons, "
                      "as chapter 01's row sets them, and in body text beside the 24 px icons. Spaced from each icon's ink. A sheet "
@@ -312,8 +320,9 @@ def s_09_3_correct():
            "whole pixels. Below, Track's 16 and 24 pixel fits as a standard screen draws them, enlarged four times, every "
            "pixel full or empty.")
     return rec("s-09-3-correct", "09.3", 600, alt, body, css=LADDER_CSS,
-               notes="DR-133, DR-179, D2-634, D2-808. From the sprite: the 16 px fit, the 24 px pattern (the fit under 2x, the "
-                     "master from 2x) and the master at 48 and 96 px, one color. The enlarged views are PNG renders at 1x of the "
+               notes="DR-133, DR-179, D2-634, D2-808; B35, DR-499 (Apply 3b). From the sprite: the 16 px fit, the 24 px pattern (the fit "
+                     "under 2x, the master from 2x with its line at 4.3 units), the 48 px pattern (the 48 px fit under 2x, the master from 2x "
+                     "with its line at 5.33 units) and the master at 96 px, one color. The enlarged views are PNG renders at 1x of the "
                      "fit files in pillar-icons/svg/, scaled four times in square pixels; each plate's word sits in the first "
                      "column, so every icon under 48 px keeps its word beside it (R9). Marks at true size are graphics, so the "
                      "13 px floor applies to the words only.")
@@ -443,6 +452,9 @@ def chapter():
                      SP_("48 px row", "Words in the intro style, bold, 19 px on a phone and 22 px from 48em; 12 px from each icon's ink to its word. "
                                      "Where the column is narrower than the row's 592 px, from 48em to screens about 1,080 px wide, the row "
                                      "breaks after the arrow that follows Track, two pillars to a line"),
+                     # Apply 3b (B35, DR-499; the editor's J29)
+                     SP_("48 px icons", "The 48 px drawing with its 2 px line (Rule 09.3), so each icon holds its weight beside its "
+                                        "bold word"),
                      SP_("24 px row", "Words in body text, 17 px; 8 px from each icon's ink to its word"),
                      SP_("Spacing", "Measured from each icon's ink, so Act's narrow hand sits as close to its word as Explain's book; in a stacked column, from each icon's whole box, so the four words share one left edge"),
                      SP_("Color", "One color in the surface's icon ink: Charcoal on Newsprint and White, Newsprint on Charcoal and Prussian",
@@ -486,7 +498,10 @@ def chapter():
             R("09.3", "Draw a pillar icon from the file made for its size.",
               "Each size has its own drawing. At 16 px, draw the 16 px pixel fit on every screen. At 24 px, draw the 24 px pixel "
               "fit on screens under 2x, which give each CSS pixel fewer than two device pixels, and the master on 2x screens and "
-              "denser, with both in one svg that the guide's stylesheet switches. From 48 px, draw the master. An exported image "
+              "denser, with both in one svg that the guide's stylesheet switches. "
+              # Apply 3b (B35, DR-499; the editor's J25)
+              "At 48 px, draw the 48 px drawing, which has a 2 px line: its pixel fit on screens under 2x, and the master with "
+              "its line set to 5.33 units from 2x. Above 48 px, and inside a tile, draw the master as it is. An exported image "
               "or a printed page has no stylesheet to switch them, so pick the 24 px file yourself: the fit in an image exported "
               "at 1x, and the master in an image exported at 2x or more and in print. Never scale a master down to 16 px or draw "
               "a fit at any size but its own.",
@@ -503,9 +518,13 @@ def chapter():
               "under a pixel and draw gray, and its magnifier blurs.",
               tokens=["oa.size.icon.small", "oa.size.icon.medium", "oa.size.icon.large"],
               specs=[SP_("16 px", "The 16 px pixel fit, on every screen", "oa.size.icon.small"),
-                     SP_("24 px", "The 24 px pixel fit on screens under 2x; the master from 2x", "oa.size.icon.medium"),
-                     SP_("48 px and up", "The master, at whole pixel sizes", "oa.size.icon.large"),
-                     SP_("Line", "1 px in each fit; 3.35 units of 128 in each master"),
+                     # Apply 3b (B35; the editor's J27 and J26)
+                     SP_("24 px", "The 24 px pixel fit on screens under 2x; from 2x, the master with its line at 4.3 units", "oa.size.icon.medium"),
+                     SP_("48 px", "The 48 px drawing, with a 2 px line: its pixel fit on screens under 2x, and the master at that "
+                                  "line from 2x", "oa.size.icon.large"),
+                     SP_("Over 48 px, and inside a tile", "The master, at whole pixel sizes"),
+                     SP_("Line", "1 px in the 16 and 24 px fits and 2 px in the 48 px fit; 3.35 units of 128 in each master, set to "
+                                 "4.3 units at 24 px and to 5.33 units at 48 px from 2x"),
                      SP_("Exported image and print", "At 24 px, the fit in an image exported at 1x; the master in an image "
                                                      "exported at 2x or more and in print. At 16 px, the fit"),
                      SP_("Color", "One color under 48 px (Rule 09.2)"),

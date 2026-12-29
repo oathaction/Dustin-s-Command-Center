@@ -25,9 +25,22 @@ import { UTILITY_SPRITE, close_on_widen_js, copy_button, copy_js, copy_status, d
 
 export const type = 'web-site';
 const GEN = 'work/build/scripts/phase-4/phase4_ch20_build.py';
-const L3 = 'work/build/assets/identity/lockups/20261110_L3-Horizontal-Master.svg';
+// Apply 3b (R-A and the accessibility lead's R11; C1, C2, FE2-01, DR-492, DR-493, DR-500). A mark that has a pixel master
+// carries two drawings on the working page and shows one. The dense drawing is the default, in print too; where a CSS pixel
+// is one device pixel (ONE_X, the end mark's own query and the guide shell's) the pixel master draws in its place. From
+// 48em the masthead is L3: its masthead master on a 1x screen, its print lockup 48 px tall (276.43 px wide) on every other.
+// Under 48em it is chapter 18's wordmark, three drawings from the code set (the 24 px, the 16 px and the display master),
+// with option a at 16 px tall: the 16 px master on every screen under 2x, the display master from 2x and in print. The
+// footer's lockmark is the 24 px master on a 1x screen and the smooth small master on every other. A guide frame is a
+// picture of the page as a 1x screen draws it, so the build prunes the dense drawing from it and the frame shows its pixel
+// master on every screen (the last rule of each group)
+const L3 = 'work/build/assets/identity/lockups/20261229_L3-Horizontal-Master.svg';
+const L3P = 'work/build/assets/identity/lockups/20261229_L3-Horizontal-Print-Master.svg';   // viewBox 0 -55.09 1256.49 218.18
+const L3P_W = +(1256.49 * 48 / 218.18).toFixed(2);
 const LOCK24 = 'work/build/assets/identity/lockmark/20261109_Lockmark-24px-Master-Outline.svg';
-const LOCKD = 'work/build/assets/identity/lockmark/20261107_Lockmark-Display-Master.svg';   // for 49 px and up
+const LOCKS = 'work/build/assets/identity/lockmark/20261229_Lockmark-Smooth-Small-Master.svg';
+const LOCKD = 'work/build/assets/identity/lockmark/20261229_Lockmark-Smooth-Display-Master.svg';   // for 49 px and up on a 1x screen, 48 px and up on a denser one
+const ONE_X = '@media (resolution: 1dppx), (-webkit-device-pixel-ratio: 1)';
 const AMP16 = 'work/build/assets/identity/ampersand/20261028_Amp-B-16px-Master.svg';
 const AMP24 = 'work/build/assets/identity/ampersand/20261028_Amp-B-24px-Master.svg';
 const AMP14FIT = 'work/build/assets/identity/ampersand/20261109_Amp-B-14px-End-Mark-Fit-B.svg';
@@ -133,12 +146,16 @@ ${at(BP.wide, `.ws-in{${g('wide')}}`)}
 .ws .oa-masthead-bar{min-height:56px;padding:0 var(--m);gap:0 16px;flex-wrap:nowrap}
 .ws .oa-masthead-home{min-height:var(--oa-size-target-touch);display:inline-flex;align-items:center}
 .ws .ws-h1home{display:contents;font:inherit}
-.ws .ws-l3,.ws .oa-masthead-wm--16{display:none}
-.ws .oa-masthead-wm--24{display:block}
+.ws .ws-l3,.ws .oa-masthead-wm--16,.ws .oa-masthead-wm--24{display:none}
+.ws .oa-masthead-wm--d{display:block;width:auto;height:24px}
+${ONE_X}{.ws .oa-masthead-wm--d{display:none}.ws .oa-masthead-wm--24{display:block}}
 .ws .ws-l3{color:var(--oa-color-text-primary);--amp:var(--oa-color-identity-signature);--lever:var(--oa-color-identity-signature);--link:var(--oa-color-palette-stone);--line:var(--oa-color-palette-stone)}
 ${dark('.ws-l3', '--link:var(--oa-color-text-primary);--line:var(--oa-color-text-primary)')}
-${under(BP.phone, '.ws .oa-masthead-wm--24{display:none}.ws .oa-masthead-wm--16{display:block}.ws .oa-masthead-home{padding-block:14px}')}
-${at(BP.tablet, '.ws .oa-masthead-wm--24,.ws .oa-masthead-wm--16{display:none}.ws .ws-l3{display:block}.ws .oa-masthead-bar{min-height:80px}')}
+${under(BP.phone, '.ws .oa-masthead-wm--24,.ws .oa-masthead-wm--d{display:none}.ws .oa-masthead-wm--16{display:block}.ws .oa-masthead-home{padding-block:14px}')}
+@media print, (min-resolution: 2dppx){${under(BP.phone, '.ws .oa-masthead-wm--16{display:none}.ws .oa-masthead-wm--d{display:block;height:16px}')}}
+${at(BP.tablet, '.ws .oa-masthead-wm--24,.ws .oa-masthead-wm--16,.ws .oa-masthead-wm--d{display:none}.ws .ws-l3--d{display:block}.ws .oa-masthead-bar{min-height:80px}')}
+${ONE_X}{${at(BP.tablet, '.ws .ws-l3--d{display:none}.ws .ws-l3:not(.ws-l3--d){display:block}')}}
+.oa-app-frame .ws .oa-masthead-wm--24,.oa-app-frame .ws .oa-masthead-wm--16,.oa-app-frame .ws .ws-l3:not(.ws-l3--d){display:block}
 .ws .oa-masthead-nav{display:none}
 .ws .oa-masthead-menu{display:inline-flex;margin-left:auto}
 .ws .oa-site-switch-menu{margin-top:24px}
@@ -192,6 +209,9 @@ ${at(BP.wide, `.ws-foot-lists>nav{grid-column:1/9}
 .ws-foot .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px}
 .ws-foot .sig{display:flex;align-items:center;gap:12px;${type_css('body-small')};color:var(--oa-color-text-primary)}
 .ws-foot .sig svg{display:block;color:var(--oa-color-text-primary);--link:var(--oa-color-text-primary);--line:var(--oa-color-text-primary);--lever:var(--oa-color-identity-signature-on-charcoal)}
+.ws-foot .sig .px{display:none}
+${ONE_X}{.ws-foot .sig .px{display:block}.ws-foot .sig .dn{display:none}}
+.oa-app-frame .ws-foot .sig .px{display:block}
 .ws-foot .addr{display:flex;align-items:center;gap:8px;${type_css('caption')};color:var(--oa-color-text-secondary)}
 ${under(BP.tablet, '.ws-foot .addr{flex:0 0 100%}.ws-foot .row{row-gap:8px}')}
 .ws-illus{${type_css('label')};padding:2px 6px;border:1px solid var(--oa-color-border-strong-on-charcoal);color:var(--oa-color-text-secondary)}
@@ -666,7 +686,7 @@ export function footer(W, sw = LAST_SW) {
   // DD-4, 10.1: the lists on the page's own ground under a 2 px rule, then the closing strip, the footer's one dark panel
   return `<footer class="ws-foot" data-oa-section="Footer"><div class="ws-g"><div class="ws-foot-lists">`
     + `<nav aria-label="${esc(f.nav_label)}"><div class="ws-g">${groups}</div></nav>${theme}</div></div>`
-    + `<div class="ws-strip oa-surface-charcoal ws-panel"><div class="ws-g"><div class="row"><p class="sig">${mark(LOCK24, { width: 24, height: 24, red: 'signature' })}<span>${esc(f.tagline)}</span></p>`
+    + `<div class="ws-strip oa-surface-charcoal ws-panel"><div class="ws-g"><div class="row"><p class="sig">${mark(LOCKS, { cls: 'dn', width: 24, height: 24, red: 'signature' })}${mark(LOCK24, { cls: 'px', width: 24, height: 24, red: 'signature' })}<span>${esc(f.tagline)}</span></p>`
     + `<p class="addr"><span translate="no">${esc(f.address)}</span><span class="ws-illus">${esc(f.illustrative)}</span></p></div></div></div>`
     + `</footer>`;
 }
@@ -830,7 +850,8 @@ function about_main(A, pid, keep) {
     // keep their heading and their name and are running text inside the part their band opens
     if (s.band || s.mark) {
       const inner = s.band ? `<p class="ws-line">${esc(s.band.line)}</p><p class="ws-p">${esc(s.band.p)}</p>`
-        // R6.4: beside its line the lockmark takes a name; Spec 5.5 and 5.9: 96 px, the display master, on the band
+        // R6.4: beside its line the lockmark takes a name; Spec 5.5 and 5.9: 96 px, the display master, on the band (Apply 3b,
+        // C1: the smooth display master, one drawing on every screen at this size)
         : `<div class="ws-lockrow">${mark(LOCKD, { width: 96, height: 96, label: s.mark.name, red: 'signature' })}<p>${esc(s.mark.line)}</p></div>`;
       return `<section class="ws-g" data-oa-section="${esc(s.heading)}" aria-labelledby="${fid(s.id)}"><div class="ws-body">${h}</div>${band(inner)}`
         + (s.mark ? `<div class="ws-body"><p class="ws-p">${esc(s.mark.p)}</p></div>` : '') + `</section>`;
@@ -948,6 +969,8 @@ function drop(html, open, tag) {
 // chat 11c: exported for the atlas pages, whose frames carry the masthead as the website's frames do
 export function frame_masthead(head, w, open) {
   const em = w / 16;
+  // Apply 3b: a frame is a picture of the page as a 1x screen draws it, so the two dense drawings go from every frame
+  head = drop(head, /<svg class="oa-masthead-wm oa-masthead-wm--d"/, 'svg'); head = drop(head, /<svg [^>]*class="ws-l3 ws-l3--d"/, 'svg');
   if (em >= BP.tablet) { head = drop(head, /<svg class="oa-masthead-wm oa-masthead-wm--24"/, 'svg'); head = drop(head, /<svg class="oa-masthead-wm oa-masthead-wm--16"/, 'svg'); }
   else { head = drop(head, /<svg [^>]*class="ws-l3"/, 'svg'); head = drop(head, em >= BP.phone ? /<svg class="oa-masthead-wm oa-masthead-wm--16"/ : /<svg class="oa-masthead-wm oa-masthead-wm--24"/, 'svg'); }
   if (em >= NAV_BP) head = drop(head, /<button\s+type="button"\s+class="oa-masthead-menu"/, 'button');
@@ -962,8 +985,11 @@ export function frame_masthead(head, w, open) {
 export function site_head({ pid, parts, site, sw, theme_for = null, home_page = false, open = false, width = null }) {
   LAST_SW = sw;   // the footer of this page takes the same switch (footer())
   let head = masthead({ pid, parts: parts.map((p) => ({ ...p, href: theme_for ? `#${pid}-main` : p.href })), home: { href: theme_for ? `#${pid}-main` : '/', name: site.home_name }, sw });
-  // L3 from 48em, in the home link with chapter 18's two wordmark masters (spec 2.1)
-  head = head.replace(/(<a class="oa-masthead-home"[^>]*>)/, `$1${mark(L3, { cls: 'ws-l3', width: 282, height: 48, label: site.home_name, red: 'signature' })}`);
+  // L3 from 48em, in the home link with chapter 18's wordmark drawings (spec 2.1): its masthead master for a 1x screen, then
+  // its print lockup, 48 px tall, for every other screen and for print (Apply 3b)
+  if (!/<svg class="oa-masthead-wm oa-masthead-wm--d"/.test(head)) throw new Error('the masthead code set holds no display drawing of the wordmark (oa-masthead-wm--d)');
+  head = head.replace(/(<a class="oa-masthead-home"[^>]*>)/, (m) => m + mark(L3, { cls: 'ws-l3', width: 282, height: 48, label: site.home_name, red: 'signature' })
+    + mark(L3P, { cls: 'ws-l3 ws-l3--d', width: L3P_W, height: 48, label: site.home_name, red: 'signature' }));
   head = head.replace(/aria-label="Parts of the site"/, `aria-label="${esc(site.nav_label)}"`)
     .replace(/>Menu<\/span><\/button>/, `>${esc(site.menu.button)}</span></button>`)
     .replace(/(id="[^"]*-menu-name">)Menu</, `$1${esc(site.menu.title)}<`)

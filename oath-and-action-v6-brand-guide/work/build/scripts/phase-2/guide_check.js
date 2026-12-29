@@ -114,6 +114,18 @@
 //                      high-density screen the master shows alone (1440 px at 2x and 390 px at 3x, in their own runs);
 //                      data-oa-res="fixed" marks a plate that shows one drawing on every screen. The list of 41 is read
 //                      from the construction file, as guide_build.py and chapter 10's generator read it (B-3 too)
+// Added in Apply 3b (December 29, 2026; B35, B30, C1):
+//   fitSwitch          DR-499: a pillar icon's 48 px fit pairs with its own master as a 24 px fit does, at exactly 48 px.
+//                      DR-466: on a high-density screen each shown master carries the line the shell's 2x rule sets,
+//                      --oa-icon-line 4.3 at 24 px and 5.33 at 48 px, Market Power (CL-051) none, and its symbol in
+//                      the sprite reads that property on every stroke, or the rule would set nothing
+//   oneDrawing         R11 with R-A and DR-500's option a: a mark that carries more than one drawing shows exactly one.
+//                      The masthead's home link holds three named drawings of the wordmark, the colophon's sign-off two
+//                      of the lockmark, and each live stage of the copyable masthead three; at this run's width and
+//                      scale the right one shows alone (a pixel master only at 1x; the display or smooth drawing on
+//                      every other screen, but that a wordmark 16 px tall keeps its 16 px master under 2x), and the
+//                      home link's name reads "Oath & Action" once. Under print media, at 1440 and 390 px, each mark's
+//                      drawings are counted by their own display, since print hides the masthead: one, never a pixel master
 // Added in stage C, round 1 (November 11, 2026), each described where it is defined below:
 //   keyPath            every code set's keyboard path from its keys file, walked in both live stages at 1440 and 390 px
 //   motionPlay         every moving specimen: still on load, Play, Pause and Reset, comes to rest, and under reduced motion
@@ -1231,22 +1243,31 @@ async function sbInstall(page) { await page.evaluate((src) => { if (!window.__sb
 // classes: the switch pairs one 24 px fit of the 41 with its own master, the right one of the two shows alone at this
 // scale, and a master of the 41 never stands alone at 24 px. A fit standing alone at 24 px draws on 2x screens too.
 // data-oa-res="fixed" exempts a plate that shows one drawing on every screen on purpose.
+// Apply 3b (B35): a pillar icon's 48 px fit switches too (DR-499), and each master a switch shows carries the line the
+// shell's 2x rule sets (DR-466): 4.3 units at 24 px, 5.33 at 48 px, and none for Market Power, CL-051.
+const PILLAR_IDS = ['CL-019', 'CL-020', 'CL-021', 'CL-022'];
+const ICON_LINE = { 24: '4.3', 48: '5.33' };
+const OWN_LINE = ['CL-051'];
 async function fitSwitch(page, dpr) {
-  return page.evaluate(({ READS_AT_24, dpr }) => {
-    const out = { dpr, glyphs: 0, pairs: 0, fitShown: 0, masterShown: 0, fixed: 0, problems: [] };
+  return page.evaluate(({ READS_AT_24, PILLAR_IDS, ICON_LINE, OWN_LINE, dpr }) => {
+    const out = { dpr, glyphs: 0, pairs: 0, pairs48: 0, fitShown: 0, masterShown: 0, fixed: 0, lines: {}, lineRead: 0, problems: [] };
     const framePage = (el) => { const art = el.closest('.oa-app-art'); const f = art && art.closest('[data-oa-page-frame]');
       return !!f && art.hasAttribute('inert') && art.getAttribute('aria-hidden') === 'true' && !!art.closest('svg[role="img"]') && f.contains(art); };
     const where = (el) => { const st = el.closest('[data-specimen]'); const sec = el.closest('section[id]'); return st ? st.getAttribute('data-specimen') : sec ? '#' + sec.id : 'masthead and shell'; };
     const ref = (u) => (u.getAttribute('href') || u.getAttribute('xlink:href') || '').replace(/^#/, '');
     const kind = (sid) => {
-      let m = sid.match(/^oa-sym-((?:cl|r)-\d+)-(16|24)px$/);
+      let m = sid.match(/^oa-sym-((?:cl|r)-\d+)-(16|24|48)px$/);
       if (m) return { fit: true, id: m[1].toUpperCase(), size: Number(m[2]) };
       m = sid.match(/^oa-sym-((?:cl|r)-\d+)$/);
       return m ? { fit: false, id: m[1].toUpperCase() } : null;
     };
     const shown = (el) => getComputedStyle(el).display !== 'none';
     const drawn = (el) => { const r = el.getBoundingClientRect(); if (!r.width && !r.height) return false; for (let e = el; e && e.nodeType === 1; e = e.parentElement) { const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden') return false; } return !el.closest('dialog:not([open])'); };
-    const on41 = (k) => k && READS_AT_24.includes(k.id) && (!k.fit || k.size === 24);
+    const on41 = (k) => k && READS_AT_24.includes(k.id) && (!k.fit || k.size === 24 || (k.size === 48 && PILLAR_IDS.includes(k.id)));
+    // whether a master's symbol in the sprite reads --oa-icon-line on every stroke it draws (guide_build.py, Sprites.line)
+    const readsLine = (sid) => { const sym = document.getElementById(sid); if (!sym) return null;
+      const strokes = [...sym.querySelectorAll('*')].filter((e) => e.hasAttribute('stroke-width') || /stroke-width/.test(e.getAttribute('style') || ''));
+      return strokes.length > 0 && strokes.every((e) => /stroke-width:\s*var\(--oa-icon-line,/.test(e.getAttribute('style') || '') && !e.hasAttribute('stroke-width')); };
     for (const svg of document.querySelectorAll('svg')) {
       if (svg.closest('.oa-sprite') || framePage(svg)) continue;   // 22:07 call: a frame's page is a picture
       const uses = [...svg.querySelectorAll('use')].filter((u) => u.closest('svg') === svg)
@@ -1263,12 +1284,23 @@ async function fitSwitch(page, dpr) {
       if (ones.length || twos.length) {
         const fit = ones.length === 1 && ones[0].k && ones[0].k.fit && on41(ones[0].k) ? ones[0] : null;
         const master = fit && twos.length === 1 && twos[0].k && !twos[0].k.fit && twos[0].k.id === fit.k.id ? twos[0] : null;
-        if (!fit || !master) { out.problems.push({ ...loc, why: 'the switch pairs one 24 px fit of the 41 with its own master, and nothing else switches (DR-179, DR-209)' }); continue; }
-        if (!at24) { out.problems.push({ ...loc, why: `the switch drawn at ${w} px; a fit serves 24 px only` }); continue; }
-        out.pairs++;
+        if (!fit || !master) { out.problems.push({ ...loc, why: 'the switch pairs one 24 px fit of the 41, or one 48 px fit of a pillar icon, with its own master, and nothing else switches (DR-179, DR-209, DR-499)' }); continue; }
+        const size = fit.k.size;
+        if (Math.abs(w - size) >= 0.5) { out.problems.push({ ...loc, why: `the switch drawn at ${w} px; a ${size} px fit serves ${size} px only` }); continue; }
+        out.pairs++; if (size === 48) out.pairs48++;
         const wantFit = dpr < 2;
-        if (shown(fit.u) !== wantFit || shown(master.u) === wantFit) out.problems.push({ ...loc, why: `at ${dpr}x the ${wantFit ? 'fit' : 'master'} must show alone, and the fit is ${shown(fit.u) ? 'shown' : 'hidden'}, the master ${shown(master.u) ? 'shown' : 'hidden'}` });
-        else if (wantFit) out.fitShown++; else out.masterShown++;
+        if (shown(fit.u) !== wantFit || shown(master.u) === wantFit) { out.problems.push({ ...loc, why: `at ${dpr}x the ${wantFit ? 'fit' : 'master'} must show alone, and the fit is ${shown(fit.u) ? 'shown' : 'hidden'}, the master ${shown(master.u) ? 'shown' : 'hidden'}` }); continue; }
+        if (wantFit) { out.fitShown++; continue; }
+        out.masterShown++;
+        // the line on the master this switch shows: the shell's 2x rule sets it on the <use>, and the symbol reads it
+        const line = getComputedStyle(master.u).getPropertyValue('--oa-icon-line').trim();
+        const want = OWN_LINE.includes(master.k.id) ? '' : ICON_LINE[size];
+        const key = `${size} px${OWN_LINE.includes(master.k.id) ? ', ' + master.k.id : ''}: ${line || 'its own line'}`;
+        out.lines[key] = (out.lines[key] || 0) + 1;
+        if (line !== want) out.problems.push({ ...loc, why: `at ${dpr}x the master's line reads ${line ? '--oa-icon-line ' + line : 'no --oa-icon-line'}, and ${want ? `a ${size} px switch sets ${want}` : master.k.id + ' keeps its own line'} (DR-466${size === 48 ? ', DR-499' : ''})` });
+        else if (want) { const rd = readsLine(master.sid);
+          if (rd === false) out.problems.push({ ...loc, why: `the sprite's symbol ${master.sid} does not read --oa-icon-line on every stroke, so the 2x rule sets nothing on it (DR-466)` });
+          else if (rd) out.lineRead++; }
       } else {
         const m = uses.find((x) => x.k && !x.k.fit && on41(x.k));
         const f = uses.find((x) => x.k && x.k.fit && on41(x.k));
@@ -1277,7 +1309,55 @@ async function fitSwitch(page, dpr) {
       }
     }
     return out;
-  }, { READS_AT_24, dpr });
+  }, { READS_AT_24, PILLAR_IDS, ICON_LINE, OWN_LINE, dpr });
+}
+
+// Apply 3b (B30, C1; the accessibility lead's R11, rulings R-A and R-B, DR-500's option a). A live mark that carries more
+// than one drawing shows exactly one at any width and density: the masthead's home link (three drawings of the
+// wordmark, each a named image), the colophon's sign-off (two of the lockmark, decoration beside the tagline) and each
+// live stage of the copyable masthead (three). Which one: a pixel master only where a CSS pixel is one device pixel; the
+// display or smooth drawing on every other screen and in print; and a wordmark 16 px tall keeps its 16 px master on
+// every screen under 2x. With print true the page is under print media, where the shell hides the masthead, so each
+// drawing is read by its own display alone.
+async function oneDrawing(page, dpr, print) {
+  return page.evaluate(({ dpr, print }) => {
+    const out = { dpr, print: !!print, marks: 0, shown: [], problems: [] };
+    const own = (el) => getComputedStyle(el).display !== 'none';
+    const drawn = (el) => { for (let e = el; e && e.nodeType === 1; e = e.parentElement) { const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden') return false; } return true; };
+    const cls = (el, pre) => (String(el.getAttribute('class') || '').split(/\s+/).find((c) => c.startsWith(pre) && c !== pre.replace(/-+$/, '')) || '').slice(pre.length);
+    // the wordmark a masthead shows, by how tall it stands (16 px in its narrow form) and the screen
+    const wordmark = (narrow) => (print ? 'd' : dpr === 1 ? (narrow ? '16' : '24') : narrow && dpr < 2 ? '16' : 'd');
+    const read = (where, list, pre, want, named) => {
+      const all = [...list]; if (!all.length) return;
+      out.marks++;
+      const on = all.filter(own);
+      const which = on.map((e) => cls(e, pre));
+      out.shown.push({ where, drawings: all.length, shown: which.join(', ') || 'none' });
+      if (on.length !== 1) { out.problems.push({ where, why: `${on.length} of its ${all.length} drawings are displayed (${which.join(', ') || 'none'}); exactly one shows at any width and density, and the others take display: none (R11)` }); return; }
+      if (which[0] !== want) out.problems.push({ where, why: `it shows the drawing ${which[0] || '(unnamed)'} where this ${print ? 'printed page' : 'screen, at ' + dpr + 'x,'} takes ${want} (R-A, DR-500)` });
+      if (!print && !drawn(on[0]) && !on[0].closest('dialog:not([open])')) out.problems.push({ where, why: 'its one displayed drawing stands inside a hidden box' });
+      if (named) {
+        const bad = all.filter((e) => e.getAttribute('role') !== 'img' || e.getAttribute('aria-label') !== named || e.getAttribute('focusable') !== 'false');
+        if (bad.length) out.problems.push({ where, why: `${bad.length} of its drawings lack role="img", aria-label="${named}" or focusable="false", so the link would lose its name when that drawing shows (R11)` });
+        const link = all[0].closest('a');
+        const words = link ? [...link.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim()).length + [...link.querySelectorAll('*')].filter((e) => !e.closest('svg') && own(e) && e.textContent.trim()).length : 0;
+        if (link && (link.getAttribute('aria-label') || words)) out.problems.push({ where, why: 'the home link carries a name beside its drawing, so the name would read twice (R11)' });
+      }
+    };
+    const home = document.querySelector('.masthead a.home');
+    if (home) read('the masthead\'s home link', home.querySelectorAll('svg.wm'), 'wm-', wordmark(window.matchMedia('(max-width: 23.25em)').matches), 'Oath & Action');
+    const sign = document.querySelector('.colophon-sign');
+    if (sign) read('the colophon\'s sign-off', sign.querySelectorAll('svg.sign-mark'), 'sign-mark-', !print && dpr === 1 ? 'px' : 's', null);
+    for (const st of document.querySelectorAll('.code-stage[data-code-set="c-18-masthead"]')) {
+      const mh = st.querySelector('.oa-masthead'), link = st.querySelector('.oa-masthead-home'); if (!mh || !link) continue;
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      // the stage's own room decides its form, as its container query does; a printed page has no stage to measure
+      const room = mh.getBoundingClientRect().width;
+      if (print && !room) continue;
+      read(`the copyable masthead, ${st.getAttribute('data-code-theme')} stage`, link.querySelectorAll('svg.oa-masthead-wm'), 'oa-masthead-wm--', wordmark(room <= 25 * rem), 'Oath & Action');
+    }
+    return out;
+  }, { dpr, print: !!print });
 }
 
 async function sbAudit(page) {
@@ -2758,7 +2838,18 @@ async function checkPage(browser, file, widths, opts = {}) {
     // DR-179, DR-209: the 41 switch at 24 px; at this run's scale, 1x, the fit shows
     const failsSwitch = [];
     a.fitSwitch = await fitSwitch(page, 1);
-    if (a.fitSwitch.problems.length) failsSwitch.push({ key: 'fitSwitch', msg: `${width}: ${a.fitSwitch.problems.length} glyph(s) of the 41 at 24 px off the 1x and 2x switch (DR-179, DR-209), first: ${JSON.stringify(a.fitSwitch.problems[0])}` });
+    if (a.fitSwitch.problems.length) failsSwitch.push({ key: 'fitSwitch', msg: `${width}: ${a.fitSwitch.problems.length} glyph(s) of the 41 off the 1x and 2x switch (DR-179, DR-209, DR-499), first: ${JSON.stringify(a.fitSwitch.problems[0])}` });
+    // Apply 3b (R11): a mark with more than one drawing shows exactly one; at this run's scale, 1x, the pixel master
+    a.oneDrawing = await oneDrawing(page, 1, false);
+    if (a.oneDrawing.problems.length) failsSwitch.push({ key: 'oneDrawing', msg: `${width}: ${a.oneDrawing.problems.length} mark(s) that do not show exactly the one drawing this screen takes (R11, R-A), first: ${JSON.stringify(a.oneDrawing.problems[0])}` });
+    // and under print media, at 1440 and 390 px, where the 1x query must not match
+    if (width === 1440 || width === 390) {
+      await page.emulateMedia({ media: 'print' });
+      a.oneDrawingPrint = await oneDrawing(page, 1, true);
+      await page.emulateMedia({ media: null });
+      await page.waitForTimeout(50);
+      if (a.oneDrawingPrint.problems.length) failsSwitch.push({ key: 'oneDrawing', msg: `${width}, print media: ${a.oneDrawingPrint.problems.length} mark(s) that do not print exactly the one drawing print takes (R11, R-A), first: ${JSON.stringify(a.oneDrawingPrint.problems[0])}` });
+    }
     // round 2 (call 6, PP-M1, PP-M2): each chapter's For builders block offers tokens.css as the one route, says it holds no
     // themes, and holds no surface class or theme of its own, so no reader takes it for tokens.css
     if (width === widths[0]) {
@@ -2898,8 +2989,11 @@ async function checkPage(browser, file, widths, opts = {}) {
     await page.evaluate(() => document.fonts.ready);
     if (opts.mutate) await page.evaluate(opts.mutate);
     const r = await fitSwitch(page, dpr);
-    report.hiDpi.push({ width, dpr, glyphs: r.glyphs, pairs: r.pairs, masterShown: r.masterShown, fixed: r.fixed, problems: r.problems.slice(0, 10) });
-    if (r.problems.length) report.failures.push({ key: 'fitSwitch', msg: `${width} at ${dpr}x: ${r.problems.length} glyph(s) of the 41 at 24 px off the 1x and 2x switch (DR-179, DR-209), first: ${JSON.stringify(r.problems[0])}` });
+    const od = await oneDrawing(page, dpr, false);
+    report.hiDpi.push({ width, dpr, glyphs: r.glyphs, pairs: r.pairs, pairs48: r.pairs48, masterShown: r.masterShown, fixed: r.fixed, lines: r.lines, lineRead: r.lineRead, problems: r.problems.slice(0, 10),
+      oneDrawing: { marks: od.marks, shown: od.shown, problems: od.problems.slice(0, 10) } });
+    if (r.problems.length) report.failures.push({ key: 'fitSwitch', msg: `${width} at ${dpr}x: ${r.problems.length} glyph(s) of the 41 off the 1x and 2x switch (DR-179, DR-209, DR-499), first: ${JSON.stringify(r.problems[0])}` });
+    if (od.problems.length) report.failures.push({ key: 'oneDrawing', msg: `${width} at ${dpr}x: ${od.problems.length} mark(s) that do not show exactly the one drawing this screen takes (R11, R-A), first: ${JSON.stringify(od.problems[0])}` });
     await ctx.close();
   }
   // round 1: each code set's keyboard path, and every moving specimen
@@ -3544,6 +3638,58 @@ const PLANTS = [
   { key: 'fitSwitch', fault: 'a master of the 41 at 24 px on a plate marked data-oa-res="fixed" (allowed: must not be flagged)', expect: false, js: () => {
     document.querySelector('.rule .why').insertAdjacentHTML('beforeend', '<p><svg viewBox="0 0 128 128" width="24" height="24" data-oa-res="fixed" aria-hidden="true" focusable="false" data-icon="CL-048" data-icon-family="topic"><use href="#oa-sym-cl-048"/></svg> Public records, the master at 24 px</p>'); },
     verify: (r) => r.runs[0].fitSwitch.fixed === 1 },
+  // Apply 3b (B35, DR-499, DR-466): the pillar icons' 48 px switch, and the line each shown master carries from 2x
+  { key: 'fitSwitch', fault: 'the 48 px switch of a pillar icon as chapter 09 writes it, the fit at 1x and the master at 2x with its line at 5.33 units (allowed: must not be flagged)', expect: false, hiDpi: [[1440, 2]], js: () => {
+    document.querySelector('.rule .why').insertAdjacentHTML('beforeend', '<p><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false" data-icon="CL-020" data-icon-family="pillar"><use class="oa-at-1x" href="#oa-sym-cl-020-48px"/><use class="oa-at-2x" href="#oa-sym-cl-020"/></svg> Track</p>'); },
+    verify: (r) => r.runs[0].fitSwitch.pairs48 === 1 && r.runs[0].fitSwitch.fitShown === r.runs[0].fitSwitch.pairs && r.hiDpi[0].pairs48 === 1 && r.hiDpi[0].masterShown === r.hiDpi[0].pairs && r.hiDpi[0].lines['48 px: 5.33'] === 1 },
+  { key: 'fitSwitch', fault: 'Market Power, CL-051, in the 24 px switch: at 2x its master keeps its own line (allowed: must not be flagged)', expect: false, hiDpi: [[1440, 2]], js: () => {
+    document.querySelector('.rule .why').insertAdjacentHTML('beforeend', '<p><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" data-icon="CL-051" data-icon-family="topic"><use class="oa-at-1x" href="#oa-sym-cl-051-24px"/><use class="oa-at-2x" href="#oa-sym-cl-051"/></svg> Market power</p>'); },
+    verify: (r) => r.hiDpi[0].lines['24 px, CL-051: its own line'] === 1 && r.hiDpi[0].lines['24 px: 4.3'] >= 1 && r.hiDpi[0].lineRead >= 1 },
+  { key: 'fitSwitch', fault: 'a 48 px pillar fit standing alone, so 2x screens draw it too (DR-499)', js: () => {
+    document.querySelector('.rule .why').insertAdjacentHTML('beforeend', '<p><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false" data-icon="CL-020" data-icon-family="pillar"><use href="#oa-sym-cl-020-48px"/></svg> Track</p>'); } },
+  { key: 'fitSwitch', fault: 'a 48 px pillar fit switched to another pillar\'s master', js: () => {
+    document.querySelector('.rule .why').insertAdjacentHTML('beforeend', '<p><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false" data-icon="CL-020" data-icon-family="pillar"><use class="oa-at-1x" href="#oa-sym-cl-020-48px"/><use class="oa-at-2x" href="#oa-sym-cl-021"/></svg> Track</p>'); } },
+  { key: 'fitSwitch', fault: 'the 48 px switch drawn at 64 px by a style the build cannot see', js: () => {
+    document.querySelector('.rule .why').insertAdjacentHTML('beforeend', '<p><svg viewBox="0 0 48 48" style="width:64px;height:64px" aria-hidden="true" focusable="false" data-icon="CL-020" data-icon-family="pillar"><use class="oa-at-1x" href="#oa-sym-cl-020-48px"/><use class="oa-at-2x" href="#oa-sym-cl-020"/></svg> Track</p>'); } },
+  { key: 'fitSwitch', fault: 'a 48 px switch on a symbol that is no pillar icon, which has no 48 px fit', js: () => {
+    document.querySelector('.rule .why').insertAdjacentHTML('beforeend', '<p><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false" data-icon="CL-048" data-icon-family="pillar"><use class="oa-at-1x" href="#oa-sym-cl-048-48px"/><use class="oa-at-2x" href="#oa-sym-cl-048"/></svg> Public records</p>'); } },
+  { key: 'fitSwitch', fault: 'a pillar master standing alone at 48 px, as a tile or a card draws it (allowed: must not be flagged)', expect: false, hiDpi: [[1440, 2]], js: () => {
+    document.querySelector('.rule .why').insertAdjacentHTML('beforeend', '<p><svg viewBox="0 0 128 128" width="48" height="48" aria-hidden="true" focusable="false" data-icon="CL-020" data-icon-family="pillar"><use href="#oa-sym-cl-020"/></svg> Track</p>'); } },
+  { key: 'fitSwitch', fault: 'a specimen style that takes the heavier line off a 24 px switch\'s master, which only the high-density run sees', hiDpi: [[1440, 2]], js: () => {
+    document.querySelector('.rule .why').insertAdjacentHTML('beforeend', '<style>.sb-thin .oa-at-2x { --oa-icon-line: initial }</style><p class="sb-thin"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" data-icon="CL-048" data-icon-family="topic"><use class="oa-at-1x" href="#oa-sym-cl-048-24px"/><use class="oa-at-2x" href="#oa-sym-cl-048"/></svg> Public records</p>'); },
+    verify: (r) => r.runs[0].fitSwitch.problems.length === 0 && r.hiDpi[0].problems.length === 1 },
+  { key: 'fitSwitch', fault: 'a 48 px switch whose master draws at the 24 px line, 4.3 units, where the row takes 5.33', hiDpi: [[1440, 2]], js: () => {
+    document.querySelector('.rule .why').insertAdjacentHTML('beforeend', '<style>.sb-light .oa-at-2x { --oa-icon-line: 4.3 !important }</style><p class="sb-light"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false" data-icon="CL-020" data-icon-family="pillar"><use class="oa-at-1x" href="#oa-sym-cl-020-48px"/><use class="oa-at-2x" href="#oa-sym-cl-020"/></svg> Track</p>'); },
+    verify: (r) => r.runs[0].fitSwitch.problems.length === 0 && r.hiDpi[0].problems.length === 1 },
+  { key: 'fitSwitch', fault: 'a sprite whose master lost the line property on one stroke, so the 2x rule sets nothing there', hiDpi: [[1440, 2]], js: () => {
+    const el = document.querySelector('#oa-sym-cl-019 [style*="--oa-icon-line"]'); el.setAttribute('stroke-width', '3.3508'); el.setAttribute('style', (el.getAttribute('style') || '').replace(/;?stroke-width:[^;]+/, '')); },
+    verify: (r) => r.runs[0].fitSwitch.problems.length === 0 && r.hiDpi[0].problems.length >= 1 },
+  // Apply 3b (B30, C1; R11, R-A, DR-500): a mark with more than one drawing shows exactly the one its screen takes
+  { key: 'oneDrawing', fault: 'a masthead style that shows the 16 px wordmark beside the 24 px one', js: () => {
+    const css = document.createElement('style'); css.textContent = '.home .wm-16 { display: block !important }'; document.head.append(css); } },
+  { key: 'oneDrawing', fault: 'a second wordmark hidden by opacity, which leaves it in the tree and gives the link two names', js: () => {
+    const css = document.createElement('style'); css.textContent = '.home .wm-d { display: block !important; opacity: 0; position: absolute }'; document.head.append(css); } },
+  { key: 'oneDrawing', fault: 'a masthead whose every wordmark drawing is hidden, so the home link has no name', js: () => {
+    const css = document.createElement('style'); css.textContent = '.home .wm { display: none !important }'; document.head.append(css); } },
+  { key: 'oneDrawing', fault: 'the display wordmark shown on a 1x screen, where the 24 px pixel master belongs', js: () => {
+    const css = document.createElement('style'); css.textContent = '.home .wm-24 { display: none !important } .home .wm-d { display: block !important }'; document.head.append(css); } },
+  { key: 'oneDrawing', fault: 'the 24 px pixel wordmark kept on a 2x screen, which only the high-density run sees', hiDpi: [[1440, 2]], js: () => {
+    const css = document.createElement('style'); css.textContent = '@media (min-resolution: 2dppx) { .home .wm-24 { display: block !important } .home .wm-d { display: none !important } }'; document.head.append(css); },
+    verify: (r) => r.runs[0].oneDrawing.problems.length === 0 && r.hiDpi[0].oneDrawing.problems.length === 1 },
+  { key: 'oneDrawing', fault: 'a narrow masthead whose 16 px master is kept on a 3x phone, where the display master takes over from 2x', widths: [360], hiDpi: [[360, 3]], js: () => {
+    const css = document.createElement('style'); css.textContent = '@media (min-resolution: 2dppx) { .home .wm-16 { display: block !important } .home .wm-d { display: none !important } }'; document.head.append(css); },
+    verify: (r) => r.runs[0].oneDrawing.problems.length === 0 && r.hiDpi[0].oneDrawing.problems.length === 1 },
+  { key: 'oneDrawing', fault: 'a wordmark drawing with no name of its own, so the link loses its name when that drawing shows', js: () => {
+    document.querySelector('.home .wm-d').removeAttribute('aria-label'); } },
+  { key: 'oneDrawing', fault: 'the 24 px pixel wordmark displayed under print media', js: () => {
+    const css = document.createElement('style'); css.textContent = '@media print { .home .wm-24 { display: block !important } .home .wm-d { display: none !important } }'; document.head.append(css); } },
+  { key: 'oneDrawing', fault: 'a colophon that shows both drawings of the lockmark', js: () => {
+    const css = document.createElement('style'); css.textContent = '.sign-mark-s, .sign-mark-px { display: block !important }'; document.head.append(css); } },
+  { key: 'oneDrawing', fault: 'a colophon whose pixel lockmark is kept on a 2x screen, which only the high-density run sees', hiDpi: [[1440, 2]], js: () => {
+    const css = document.createElement('style'); css.textContent = '@media (min-resolution: 2dppx) { .sign-mark-px { display: block !important } .sign-mark-s { display: none !important } }'; document.head.append(css); },
+    verify: (r) => r.runs[0].oneDrawing.problems.length === 0 && r.hiDpi[0].oneDrawing.problems.length === 1 },
+  { key: 'oneDrawing', fault: 'the masthead and the colophon as the shell draws them, at 360 px on a 1x screen and a 1.5x screen, where the 16 px master serves both (allowed: must not be flagged)', expect: false, widths: [360], hiDpi: [[360, 1.5], [1440, 1.5]], js: () => {},
+    verify: (r) => r.runs[0].oneDrawing.shown[0].shown === '16' && r.hiDpi[0].oneDrawing.shown[0].shown === '16' && r.hiDpi[1].oneDrawing.shown[0].shown === 'd' && r.hiDpi[1].oneDrawing.shown[1].shown === 's' },
   { key: 'iconSizes', fault: 'CL-075 Housing at 24 px, off the list of 41 (DR-136, DR-207, B-3)', js: () => {
     document.querySelector('.rule .why').insertAdjacentHTML('beforeend', '<p><svg viewBox="0 0 128 128" width="24" height="24" aria-hidden="true" focusable="false" data-icon="CL-075" data-icon-family="topic"><use href="#oa-sym-cl-075"/></svg> Housing</p>'); } },
   { key: 'iconSizes', fault: 'CL-075 Housing at 48 px (allowed: must not be flagged)', expect: false, js: () => {
@@ -3926,7 +4072,9 @@ async function selfTest() {
   console.log(`${report.pass ? 'PASS' : 'FAIL'} ${report.file}: ${widths.length} widths, ${r0.structure.rules} rules, ${r0.specimens.stages} specimens, ${r0.anchors.links} same-page links, ${report.failures.length} failures`);
   if (r0.specimens.exemptions.length) console.log(`  exemptions: ${r0.specimens.exemptions.map((x) => x.specimen + ' (' + x.skips + ')').join(', ')}`);
   console.log(`  fitSwitch: ${report.runs.map((r) => `${r.width} at 1x ${r.fitSwitch.pairs} switches, fit shown in ${r.fitSwitch.fitShown}`).join('; ')}; `
-    + `${report.hiDpi.map((h) => `${h.width} at ${h.dpr}x ${h.pairs} switches, master shown in ${h.masterShown}`).join('; ')}`);
+    + `${report.hiDpi.map((h) => `${h.width} at ${h.dpr}x ${h.pairs} switches (${h.pairs48} at 48 px), master shown in ${h.masterShown}, lines ${Object.entries(h.lines || {}).map(([k, n]) => `${k} in ${n}`).join(', ') || 'none read'}`).join('; ')}`);
+  console.log(`  oneDrawing: ${report.runs.map((r) => `${r.width} at 1x ${r.oneDrawing.shown.map((x) => x.shown).join(' | ')}${r.oneDrawingPrint ? ' (print: ' + r.oneDrawingPrint.shown.map((x) => x.shown).join(' | ') + ')' : ''}`).join('; ')}; `
+    + `${report.hiDpi.map((h) => `${h.width} at ${h.dpr}x ${h.oneDrawing.shown.map((x) => x.shown).join(' | ')}`).join('; ')}`);
   if (report.keys) console.log(`  keyPath: ${report.keys.withKeys} of ${report.keys.sets} code sets and ${report.keys.specimens || 0} specimen stages with keys files, ${report.keys.paths} paths, ${report.keys.walks} walks and ${report.keys.steps} steps at ${report.keys.widths.join(' and ')} px`
     + (report.keys.missing.length ? `; no keys file: ${report.keys.missing.join(', ')}` : ''));
   if (report.motion) console.log(`  motion: ${report.motion.players} moving specimen(s), ${report.motion.reduced.filter((x) => x.finalAtOnce).length} showing the final frame at once under reduced motion; ${report.motion.failurePlates} on failure plates left alone`);

@@ -11,8 +11,13 @@ import { ROOT, CODE, esc, fluid_cqi, mark, type_css } from '../lib.mjs';
 
 export const type = 'web-page';
 const require = createRequire(import.meta.url);
-const WORDMARK24 = 'work/build/assets/identity/wordmark/20261028_Wordmark-24px-Master.svg';
+// Apply 3b (R-A and the accessibility lead's R11; C1, C2, FE2-01): the masthead's wordmark and the footer's lockmark each
+// carry two drawings and show one. The dense drawing (class dn: the wordmark's display master, the lockmark's smooth small
+// master) is the default, in print too; where a CSS pixel is one device pixel the pixel master (class px) draws in its place
+const WORDMARK24 = 'work/build/assets/identity/wordmark/20261229_Wordmark-24px-Master.svg';
+const WORDMARKD = 'work/build/assets/identity/wordmark/20261229_Wordmark-Display-Master.svg';   // viewBox 978.31 by 108: 217.4 px wide at 24 px tall
 const LOCK24 = 'work/build/assets/identity/lockmark/20261109_Lockmark-24px-Master-Outline.svg';
+const LOCKS = 'work/build/assets/identity/lockmark/20261229_Lockmark-Smooth-Small-Master.svg';
 const AMP16 = 'work/build/assets/identity/ampersand/20261028_Amp-B-16px-Master.svg';
 const AMP14FIT = 'work/build/assets/identity/ampersand/20261109_Amp-B-14px-End-Mark-Fit-B.svg';
 const KIT = path.join(ROOT, 'work/build/chart-kit');
@@ -118,6 +123,8 @@ export function page_css() {
 .wa-head .bar{display:flex;align-items:center;min-height:56px}
 .wa-home{display:inline-flex;color:var(--oa-color-text-primary);--amp:var(--oa-color-identity-signature)}
 .wa-home svg{display:block}
+.wa-home .px,.wa-foot .r1 .px{display:none}
+@media (resolution: 1dppx), (-webkit-device-pixel-ratio: 1){.wa-home .px,.wa-foot .r1 .px{display:block}.wa-home .dn,.wa-foot .r1 .dn{display:none}}
 @container wa (min-width: 48em){
  .wa-head{display:flex;align-items:center;justify-content:space-between;min-height:80px;padding-bottom:0}
  .wa-head .oa-theme{display:flex;align-items:center;gap:12px}
@@ -172,7 +179,7 @@ export function page_html(spec, fig, { pid = 'wa', theme = 'light', theme_for = 
     + `<a class="wa-skip" href="#${pid}-main">${words(spec.skip)}</a>`
     + `<aside class="wa-row wa-strip" aria-label="About this sample"><span class="k">${words(spec.strip[0])}</span><span class="n">${words(spec.strip[1])}</span></aside>`
     + `<header class="wa-row wa-head"><div class="bar"><a class="wa-home" href="#${pid}" aria-label="${esc(spec.home_name)}">`
-    + mark(WORDMARK24, { width: 221, height: 24, red: 'signature' }) + `</a></div>${theme_switch(theme, theme_for, group)}</header>`
+    + mark(WORDMARKD, { cls: 'dn', width: 217.4, height: 24, red: 'signature' }) + mark(WORDMARK24, { cls: 'px', width: 221, height: 24, red: 'signature' }) + `</a></div>${theme_switch(theme, theme_for, group)}</header>`
     + `<main id="${pid}-main" class="wa-main" tabindex="-1"><article>`
     + `<div class="wa-g"><div class="wa-open"><p class="wa-kick"><span class="a">${words(spec.kicker[0])}</span><span class="d" aria-hidden="true">·</span>${sym}<span class="b">${words(spec.kicker[1])}</span></p>`
     + `<h1 class="wa-h1">${words(spec.headline)}</h1></div>`
@@ -183,7 +190,7 @@ export function page_html(spec, fig, { pid = 'wa', theme = 'light', theme_for = 
     + `<div class="wa-fig">${fig.replace(/id="oac-[a-z0-9-]+/g, (m) => m + '-' + pid).replace(/(aria-(?:labelledby|describedby|controls)=")([^"]+)"/g, (m, a, v) => a + v.split(' ').map((x) => x.startsWith('oac-') ? x + '-' + pid : x).join(' ') + '"').replace(/href="#(oac-[a-z0-9-]+)"/g, `href="#$1-${pid}"`)}</div>`
     + `<div class="wa-body"><p class="wa-p">${words(last.join(' '))} ${end}</p><p class="wa-src">${words(spec.def_source)}</p></div></section>`
     + `</article></main>`
-    + `<footer class="wa-row wa-foot oa-surface-charcoal"><p class="r1">${mark(LOCK24, { width: 24, height: 24, red: 'signature' })}<span>${words(spec.tagline)}</span></p>`
+    + `<footer class="wa-row wa-foot oa-surface-charcoal"><p class="r1">${mark(LOCKS, { cls: 'dn', width: 24, height: 24, red: 'signature' })}${mark(LOCK24, { cls: 'px', width: 24, height: 24, red: 'signature' })}<span>${words(spec.tagline)}</span></p>`
     + `<p class="r2">${words(spec.footer_note)}</p></footer>`
     + `</div></div>`;
 }

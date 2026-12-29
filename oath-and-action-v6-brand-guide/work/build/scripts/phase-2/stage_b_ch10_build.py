@@ -1245,8 +1245,10 @@ def chapter(rows, reads24, like, sheets, figs, icons):
                          f'Newsprint: 41 still read at 24 px, and 94 of the {n_all} still read at 32 px, the size Rule '
                          '10.5’s smallest tiles hold.',
                          'A fit puts every line of its drawing on whole pixels, so it draws in full ink where the master '
-                         'turns gray, and keeps each part that makes the master read. From 2x the master’s half-pixel '
-                         'line covers a whole device pixel, so the master draws there.'],
+                         'turns gray, and keeps each part that makes the master read. '
+                         # Apply 3b (B35, DR-466; the editor's J28)
+                         'From 2x the master draws, with its line set to 4.3 units, 0.8 px, so a symbol holds its weight '
+                         'beside its word.'],
                 'basis': 'Design judgment, approved by our founder and editor in November 2026'},
         'correct': {'specimen': 's-10-4-correct',
                     'caption': f'{lab("CL-048")}, on the list, from 128 down to 24 px, where a screen under 2x draws its '
@@ -1260,10 +1262,14 @@ def chapter(rows, reads24, like, sheets, figs, icons):
             {'label': 'Floor', 'value': f'48 px for any of the {n_all}, except inside a one-color tile (Rule 10.5)',
              'token': 'oa.size.icon.large'},
             {'label': '24 px', 'value': f'Only the 41: {n41}', 'token': 'oa.size.icon.medium'},
-            {'label': '24 px, by screen', 'value': 'The pixel fit on screens under 2x; the master from 2x',
+            # Apply 3b (B35, DR-466; the editor's J27)
+            {'label': '24 px, by screen', 'value': 'The pixel fit on screens under 2x; from 2x, the master with its line at '
+                                                    '4.3 units. Market Power, CL-051, keeps the master’s own line, since its '
+                                                    'gaps fill at the heavier one',
              'token': 'oa.size.icon.medium'},
             {'label': '16 px', 'value': 'Never for a topic or atlas symbol', 'token': 'oa.size.icon.small'},
-            {'label': 'Line', 'value': '1 px in each fit; the master’s 0.50 to 0.63 px at 24 px; 1.01 to 1.26 px at 48 px'},
+            {'label': 'Line', 'value': '1 px in each fit; from 2x at 24 px, the master’s line set to 4.3 units, 0.8 px; the '
+                                       'master’s own 1.01 to 1.26 px at 48 px'},
             {'label': 'Exported image and print', 'value': 'At 24 px, the fit in an image exported at 1x; the master in an '
                                                            'image exported at 2x or more and in print'},
             {'label': 'Kicker icon', 'value': '24 px, one color, 8 px before its word'},

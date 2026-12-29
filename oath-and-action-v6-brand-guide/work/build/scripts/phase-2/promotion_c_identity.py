@@ -29,6 +29,13 @@ Steps, each run alone:
 
 Run: python3 -I work/build/scripts/phase-2/promotion_c_identity.py minimums | specimens | feed DIR | hashes | plates DIR
 Then specimens again, so the chapters print the figures feed wrote, then the generator chain and a strict build.
+
+Apply 3b, stage 2, December 29, 2026 (C1, DR-492): a social card's 96 px sign-off draws the lockmark's smooth display
+master, where it drew the 48 px master at twice its size. feed measures that sign-off (SIGN_MASTER): the smooth master
+keeps the 48 px master's field, node centers and radii (4.5, 23.5 and 42.5 on 48; nodes of radius 3.5, a lever of 4.5),
+so counts() reads each node's square as before, and the figures name the master they were measured on. The cards with
+the sign-off at 48 px, kept for the thumbnail path's comparison, draw the 48 px master as a 1x screen does. hashes
+still reads the print L3 the promotion put into use, the November file, as that step's record.
 """
 import hashlib
 import io
@@ -48,7 +55,8 @@ ROUND0 = LIB.FIGURES_STAGE_C
 GUIDE_BUILD = HERE / "guide_build.py"
 CARD = (1200, 630)
 MARGIN = 72
-CENTERS48 = (4.5, 23.5, 42.5)        # the 48 px master's node centers; 7 px nodes, a 9 px lever
+CENTERS48 = (4.5, 23.5, 42.5)        # the 48 px master's node centers; 7 px nodes, a 9 px lever (the smooth display master's too)
+SIGN_MASTER = LOCK[LIB.lockmark_key(SIGN_OFF["social"])]     # the master a social card's sign-off draws: since C1, the smooth display master
 FEED_WIDTHS = (500, 360)
 MIN_RED = 4                          # Rule 08.2: the lever keeps at least four red pixels
 DARK_MAX = 70                        # Rule 08.2: a near-black pixel has every channel under 70
@@ -56,6 +64,9 @@ GROUNDS = {"newsprint": (0xDC, 0xD9, 0xD2), "white": (0xFF, 0xFF, 0xFF), "charco
            "prussian": (0x1F, 0x2D, 0x5A)}
 LIGHT = ("newsprint", "white")
 NODE_INK = {"charcoal": (0xDC, 0xD9, 0xD2), "prussian": (0xFF, 0xFF, 0xFF)}
+EDGE_LEVELS = 32                     # of 255, one eighth of the range: the most an edge pixel's shade may differ between two places
+                                     # on a page (C1). Measured on December 29, 2026: 13 on Newsprint, 10 on White, 11 on Charcoal and
+                                     # 23 on Prussian, on 3 to 13 pixels of the 9,216; a drawing moved by a pixel differs by 100 or more
 THUMB = (75, 2)                      # the thumbnail path: JPEG quality 75, chroma at half size (4:2:0), as round 0 ran it
 
 
@@ -162,21 +173,28 @@ def lean(c):
 
 
 # ============================================================================================ captures
+# Apply 3b, December 29, 2026: the guide's page has grown to 15 MB since November and takes over 30 seconds to lay out, so
+# the capture waits for the page's own loading class to clear, with timeouts to match, and scrolls the card into view by
+# script. What it captures and measures is as before.
 CARD_JS = r"""
 const { chromium } = require('playwright');
 const [page, out] = process.argv.slice(2);
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1700, height: 1000 }, deviceScaleFactor: 1 });
-  await p.goto('file://' + page, { waitUntil: 'networkidle' });
+  await p.goto('file://' + page, { waitUntil: 'load', timeout: 300000 });
+  await p.waitForFunction(() => !document.documentElement.classList.contains('oa-loading'), null, { timeout: 300000 });
   await p.evaluate(() => document.fonts.ready);
-  const card = p.locator('[data-oai="s-proofs-social"] .oai-stackpair > div:first-child > div').first();
-  await card.scrollIntoViewIfNeeded();
-  const box = await card.boundingBox();
-  const lk = await card.locator('svg[aria-label="Lockmark"]').last().evaluate((e) => {
-    const r = e.getBoundingClientRect(); return { viewBox: e.getAttribute('viewBox'), x: r.x, y: r.y, w: r.width, h: r.height }; });
+  const sel = '[data-oai="s-proofs-social"] .oai-stackpair > div:first-child > div';
+  await p.evaluate((s) => document.querySelector(s).scrollIntoView({ block: 'center' }), sel);
+  await p.waitForTimeout(1500);
+  const { box, lk } = await p.evaluate((s) => {
+    const c = document.querySelector(s), r = c.getBoundingClientRect();
+    const all = c.querySelectorAll('svg[aria-label="Lockmark"]'), e = all[all.length - 1], q = e.getBoundingClientRect();
+    return { box: { x: r.x, y: r.y, width: r.width, height: r.height },
+             lk: { viewBox: e.getAttribute('viewBox'), x: q.x, y: q.y, w: q.width, h: q.height } }; }, sel);
   const clip = { x: Math.round(box.x), y: Math.round(box.y), width: 1200, height: 630 };
-  await p.screenshot({ path: out, clip });
+  await p.screenshot({ path: out, clip, timeout: 120000 });
   console.log(JSON.stringify({ box, clip, lk }));
   await b.close();
 })();
@@ -231,6 +249,17 @@ def links_only(m):
     return links
 
 
+def built_draws(page, master):
+    """Whether the built page's link-preview card draws a master: the build inlines a master placed by reference, so the
+    card's markup holds every path the master's own file holds."""
+    html = Path(page).read_text()
+    i = html.find('data-oai="s-proofs-social"')
+    j = html.find('data-oai="', i + 30)
+    card = html[i:j if j > 0 else None]
+    paths = re.findall(r'\sd="([^"]+)"', (ID_DIR / master).read_text())
+    return i >= 0 and bool(paths) and all(d in card for d in paths)
+
+
 def feed(scratch):
     import numpy as np
     from PIL import Image
@@ -251,8 +280,9 @@ def feed(scratch):
     # stage_a_identity_q_measure.feed_test did, and the pixel check below shows whether Chromium snapped the drawing.
     got = (round(lk["x"] - info["clip"]["x"], 3), round(lk["y"] - info["clip"]["y"], 3), round(lk["w"], 3), round(lk["h"], 3))
     assert (round(got[0]), round(got[1]), got[2], got[3]) == (ox, oy, S, S), f"the built page puts the sign-off at {got}, not {(ox, oy, S, S)}"
-    vb48 = re.search(r'viewBox="([^"]+)"', (ID_DIR / LOCK[48]).read_text()).group(1)
-    assert lk["viewBox"] == vb48, f"the built page's sign-off has viewBox {lk['viewBox']}, not the 48 px master's {vb48}"
+    vb48 = re.search(r'viewBox="([^"]+)"', (ID_DIR / SIGN_MASTER).read_text()).group(1)
+    assert lk["viewBox"] == vb48, f"the built page's sign-off has viewBox {lk['viewBox']}, not the sign-off master's {vb48}"
+    assert built_draws(page, SIGN_MASTER), f"the built page's card does not draw {SIGN_MASTER} in its sign-off"
     # ---------------------------------------------------------------- the card alone on each ground, at 96 and 48 px
     LIB.INLINE_ALL[0] = True
     try:
@@ -283,18 +313,30 @@ def feed(scratch):
     B, A = np.asarray(built_img), np.asarray(imgs[f"card-newsprint-{S}"])
     sign_same = bool((B[oy:oy + S, ox:ox + S] == A[oy:oy + S, ox:ox + S]).all())
     tile_same = {s: bool((np.asarray(imgs[f"card-{s}-{S}"])[oy:oy + S, ox:ox + S] == tile[f"tile-{s}"]).all()) for s in GROUNDS}
+    # Since C1 the sign-off is the smooth display master, whose circles' edge pixels Chromium shades a few levels
+    # differently at different places on a page (promotion_identity.masters_alone met the same on curves). So the check
+    # is no longer that every pixel is equal, which held for a master on whole pixels: it is that no pixel differs by
+    # more than EDGE_LEVELS of 255 in any channel, which only an edge's shade can do. The exact results are kept.
+    sd = np.abs(B[oy:oy + S, ox:ox + S].astype(int) - A[oy:oy + S, ox:ox + S].astype(int)).max(axis=2)
+    sign_near = {"pixels_differing": int((sd > 0).sum()), "largest_channel_difference": int(sd.max())}
+    tile_near = {}
+    for s in GROUNDS:
+        td = np.abs(np.asarray(imgs[f"card-{s}-{S}"])[oy:oy + S, ox:ox + S].astype(int) - tile[f"tile-{s}"].astype(int)).max(axis=2)
+        tile_near[s] = {"pixels_differing": int((td > 0).sum()), "largest_channel_difference": int(td.max())}
     diff = np.abs(B.astype(int) - A.astype(int)).max(axis=2)
     res = {"method": ("The proofs' link-preview card (stage_a_identity_proofs._social) drawn by the built guide page and drawn "
                       "alone on each ground with every master inlined, captured at 1x in Chromium through Playwright; reduced "
                       "with Pillow; counted node by node in each node's square, scaled with the sign-off, plus 1 px, as Rule "
                       "08.2 counts it"),
-           "lockmark_master": LOCK[48], "sign_off_px": S, "sign_off_box_in_card": [ox, oy, S, S], "card_px": list(CARD),
+           "lockmark_master": SIGN_MASTER, "sign_off_px": S, "sign_off_box_in_card": [ox, oy, S, S], "card_px": list(CARD),
            "built_page": built, "built_page_sign_off_box": list(got),
            "built_page_sign_off_same_pixels_as_card_alone": sign_same,
+           "built_page_sign_off_against_card_alone": sign_near, "card_sign_off_against_tile_alone": tile_near,
+           "edge_levels_allowed": EDGE_LEVELS,
            "built_page_card_pixels_differing_from_card_alone": int((diff > 0).sum()),
            "card_sign_off_same_pixels_as_tile_alone": tile_same}
-    assert sign_same, "the built page and the card drawn alone put different pixels in the sign-off"
-    assert all(tile_same.values()), f"a card's sign-off differs from the tile drawn alone: {tile_same}"
+    assert sign_near["largest_channel_difference"] <= EDGE_LEVELS, f"the built page and the card drawn alone draw different sign-offs: {sign_near}"
+    assert all(v["largest_channel_difference"] <= EDGE_LEVELS for v in tile_near.values()), f"a card's sign-off differs from the tile drawn alone: {tile_near}"
     flts = {"lanczos": Image.LANCZOS, "bicubic": Image.BICUBIC, "bilinear": Image.BILINEAR, "box": Image.BOX}
 
     def flat(s, t, size):
@@ -398,18 +440,18 @@ def feed(scratch):
 
     # ---------------------------------------------------------------- the keys the chapters print
     save("feed", {"source": "work/build/scripts/phase-2/promotion_c_identity.py feed, key feed_study, built_page_at_rule_widths",
-                  "lockmark_master": LOCK[48], "sign_off_px": S, "filter": "lanczos", "card": "the built guide page, Newsprint",
+                  "lockmark_master": SIGN_MASTER, "sign_off_px": S, "filter": "lanczos", "card": "the built guide page, Newsprint",
                   **{w: {"dark_nodes_kept": c["nodes_kept"], "lever_red_px": c["lever_red_px"], "passes": c["passes"]}
                      for w, c in built_at.items()}})
     dark = {"source": "work/build/scripts/phase-2/promotion_c_identity.py feed, key feed_study, at_rule_widths and floors",
-            "lockmark_master": LOCK[48], "sign_off_px": S, "floors": floors, "filter": "lanczos", "dark_unit": "block of 2 by 2 pixels",
+            "lockmark_master": SIGN_MASTER, "sign_off_px": S, "floors": floors, "filter": "lanczos", "dark_unit": "block of 2 by 2 pixels",
             "floor_study": {g: {w: floor_study[g]["block_2_by_2"]["at_rule_widths"][w] for w in ("500", "360")} for g in ("charcoal", "prussian")}}
     for s in GROUNDS:
         dark[s] = {w: {x: c["lanczos"][x] for x in ("nodes_kept", "of", "lever_red_px", "passes") if x in c["lanczos"]}
                    for w, c in at[s].items()}
     save("feed_dark", dark)
     save("feed_thumbnail", {"source": "work/build/scripts/phase-2/promotion_c_identity.py feed, key feed_study, thumbnail",
-                            "lockmark_master": LOCK[48], "sign_off_px": S, "jpeg": "quality 75, chroma 4:2:0, after a Lanczos reduction",
+                            "lockmark_master": SIGN_MASTER, "sign_off_px": S, "jpeg": "quality 75, chroma 4:2:0, after a Lanczos reduction",
                             **{s: {size: {w: v[w] for w in ("at_500", "at_360")} for size, v in t.items()} for s, t in thumb.items()}})
     return res
 
@@ -418,7 +460,8 @@ def feed(scratch):
 def hashes():
     out = {}
     r0 = json.loads(ROUND0.read_text())["proposals"]["print_l3"] if ROUND0.exists() else {}
-    for rel in (L3["print"], "prussian/" + Path(L3["print"]).stem + "-Prussian-White.svg", L3["today"],
+    nov = L3["print_20261110"]       # the print L3 this promotion put into use; since December 29, 2026 the record
+    for rel in (nov, "prussian/" + Path(nov).stem + "-Prussian-White.svg", L3["today"],
                 "prussian/" + Path(L3["today"]).stem + "-Prussian-White.svg", LOCK[48],
                 "prussian/" + Path(LOCK[48]).stem + "-Prussian-White.svg"):
         p = ID_DIR / rel

@@ -426,7 +426,7 @@ def s_06_9(ctx):
                f'.b{{margin:16px 0 0;font-family:var(--oa-font-family-email-sans);font-size:1.0625rem;line-height:1.6}}'
                f'.q{{margin:24px 0 0;font-family:var(--oa-font-family-email-quote);font-style:italic;font-size:1.5rem;line-height:1.3}}')
         html = (f'<style>{css}</style><div class="em"><div class="mh">'
-                f'<img data-inline src="work/build/assets/identity/wordmark/20261028_Wordmark-16px-Master.svg" width="152" height="16" alt="" data-red="signature">'
+                f'<img data-inline src="work/build/assets/identity/wordmark/20261229_Wordmark-16px-Master.svg" width="152" height="16" alt="" data-red="signature">'
                 f'{B.ILLUS}</div>'
                 f'<p class="h">The school board votes on the new bell schedule April 14.</p>'
                 f'<p class="b">Sign up with the board clerk by April 10 to speak before the vote.</p>'

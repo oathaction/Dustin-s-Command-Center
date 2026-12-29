@@ -8,7 +8,7 @@ import sys
 
 C = sys.modules['stage_a_systems_core']
 
-WORDMARK16 = 'work/build/assets/identity/wordmark/20261028_Wordmark-16px-Master.svg'
+WORDMARK16 = 'work/build/assets/identity/wordmark/20261229_Wordmark-16px-Master.svg'
 AMP24 = 'work/build/assets/identity/ampersand/20261028_Amp-B-24px-Master.svg'
 B = sys.modules['stage_a_systems_build']
 SURF = ['newsprint', 'white', 'charcoal', 'prussian']

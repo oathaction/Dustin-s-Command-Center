@@ -23,9 +23,11 @@ SPECIMENS = ROOT / "work/build/guide/specimens"
 
 AMP16 = "work/build/assets/identity/ampersand/20261028_Amp-B-16px-Master.svg"
 AMP24 = "work/build/assets/identity/ampersand/20261028_Amp-B-24px-Master.svg"
-AMP_DISPLAY = "work/build/assets/identity/ampersand/20261028_Amp-B-Display-Master.svg"
-WORDMARK24 = "work/build/assets/identity/wordmark/20261028_Wordmark-24px-Master.svg"
-WORDMARK24_PRUSSIAN = "work/build/assets/identity/prussian/20261028_Wordmark-24px-Master-Prussian-White.svg"
+# Apply 3b (December 29, 2026): the masters approved by name on December 16. C4 (DR-495): ampersand B's display master
+# with the arm's inner edge straight. C2 (DR-493): the 24 px wordmark master redrawn on whole pixels, and its White twin.
+AMP_DISPLAY = "work/build/assets/identity/ampersand/20261229_Amp-B-Display-Master.svg"
+WORDMARK24 = "work/build/assets/identity/wordmark/20261229_Wordmark-24px-Master.svg"
+WORDMARK24_PRUSSIAN = "work/build/assets/identity/prussian/20261229_Wordmark-24px-Master-Prussian-White.svg"
 TILE_GRID = "work/boards/phase-2/data-viz/shared/geo/us-state-tile-grid.json"
 CHART_DATA = "work/boards/phase-2/data-viz/shared/20261106_Chart-Data.json"
 VOICE_CONTENT = "work/boards/phase-2/voice/20261106_Voice-Rules-Content.json"
@@ -173,10 +175,16 @@ PAIR = """
 # A hinge headline in a flowing plate: H3 at its phone floor, 26 px, on a phone, and the section style at its phone
 # floor, 44 px, from 48em. B sits at the cap height from the master Rule 04.3 names for it: the 16 px master under
 # 22 px capitals (19 px here), the 24 px master to 46 px (32 px here).
+# Apply 3b (C6, DR-497, which changes DR-330): the keyline's floor by type style. Under 48em these headlines set in H3,
+# and on Newsprint B then takes the headline's ink with no keyline; on White and Charcoal it stays Pillar Red. From 48em
+# they set in the section style, where B keeps its red and its keyline. The plates take the surface they sit on, so the
+# color reads the short name HAMP_KEYLINE reads: it holds Charcoal, the headline's ink, on Newsprint alone, and
+# elsewhere it is unset and the fallback gives Pillar Red. The small drawing alone takes it (the class s).
+HAMP_FLOOR_INK = "var(--oa-component-button-ask-keyline,var(--oa-color-palette-pillar-red))"
 HL = f"""
 .ed .hh{{{fx('h3')};color:var(--oa-color-text-primary);margin:0;max-width:640px;text-wrap:balance}}
 .ed .hh .hamp-h{{height:.7275em;width:auto;vertical-align:0;color:var(--oa-color-palette-pillar-red)}}
-.ed .hh .hamp-h.s{{display:inline-block}}.ed .hh .hamp-h.l{{display:none}}
+.ed .hh .hamp-h.s{{display:inline-block;color:{HAMP_FLOOR_INK}}}.ed .hh .hamp-h.l{{display:none}}
 @media (min-width:48em){{.ed .hh{{{fx('section')}}}.ed .hh .hamp-h.s{{display:none}}.ed .hh .hamp-h.l{{display:inline-block}}}}
 """
 
@@ -213,6 +221,11 @@ def _hamp_keyline(src, k, label):
     vbw, vbh = (float(x) for x in vb.split()[2:4])
     _HAMP_KL[0] += 1
     i = f"hamp-kl{_HAMP_KL[0]}"
+    if k == "s":
+        # C6 (DR-497): the small drawing stands in an H3 headline, under the floor, so it takes no keyline; HL gives it
+        # the headline's ink on Newsprint. It still takes its number, so the drawings after it keep their ids.
+        return (f'<svg data-red="working" role="img" aria-label="{e(label)}" focusable="false" class="hamp-h {k}" width="{vbw:g}" '
+                f'height="{vbh:g}" xmlns="http://www.w3.org/2000/svg" viewBox="{vb}"><path d="{d[0]}" fill="currentColor"/></svg>')
     return (f'<svg data-red="working" role="img" aria-label="{e(label)}" focusable="false" class="hamp-h {k}" width="{vbw:g}" '
             f'height="{vbh:g}" xmlns="http://www.w3.org/2000/svg" viewBox="{vb}"><defs><path id="{i}" d="{d[0]}" '
             f'vector-effect="non-scaling-stroke"/><clipPath id="{i}c"><use href="#{i}"/></clipPath></defs>'
@@ -223,7 +236,8 @@ def _hamp_keyline(src, k, label):
 def amp_h(label="and"):
     """Ampersand B set at a hinge headline's cap height in the view's working red, from the master Rule 04.3 names for
     each cap height HL sets: the 16 px master on a phone and the 24 px master from 48em. Only one shows at a time. On
-    Newsprint it carries Rule 05.3's keyline (DR-347, _hamp_keyline)."""
+    Newsprint the 24 px drawing, in the section style, carries Rule 05.3's keyline (DR-347, _hamp_keyline), and the
+    16 px drawing, in H3, takes the headline's ink and no keyline (C6, DR-497); on White and Charcoal both stay red."""
     return "".join(_hamp_keyline(src, k, label) for k, src in (("s", AMP16), ("l", AMP24)))
 
 

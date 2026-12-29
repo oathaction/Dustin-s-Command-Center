@@ -18,6 +18,11 @@
 //   pattern   each 24 px drawing of the 41 as specimens write it, <use class="oa-at-1x"> of the fit and <use
 //             class="oa-at-2x"> of the master, with the shell's switch: at 1x and 1.5x it must draw the fit's file, at
 //             2x the master's file at 24 px, and differ from the other one, so the switch is seen to work.
+//             Apply 3b (B35, DR-466, DR-499): the four pillar icons' 48 px fits switch the same way at 48 px. From 2x
+//             the shell's rule sets the master's line through --oa-icon-line, so the reference there is the master's
+//             file with every stroke set to that line, as the identity board's sheets drew it: 4.3 units at 24 px,
+//             5.33 units at 48 px, and the file's own line for Market Power, CL-051. A symbol drawn with no switch
+//             still equals its file, which proves the property's fallback.
 // A pair matches when no channel of any pixel differs by more than 8 of 255. Exit 0 when every pair matches and the
 // pattern switches, 1 otherwise, 2 on misuse. --png writes the turns of any page with a failing pair to DIR (a scratch
 // folder, never work/build).
@@ -32,6 +37,8 @@ const ROOT = path.resolve(__dirname, '../../../..');
 const TOL = 8;                     // largest channel difference that still counts as the same drawing
 const GROUND = '#DCD9D2';          // Newsprint
 const INK = '#121212';            // Charcoal, the files' ink; a utility icon's currentColor takes it too
+const LINE = { 24: '4.3', 48: '5.33' };   // the line the shell's 2x rule sets on a switch's master, in the master's 128 units (B35)
+const OWN_LINE = ['cl-051'];              // Market Power keeps its own line (DR-466)
 const SHELL_SWITCH = fs.readFileSync(path.join(ROOT, 'work/build/guide/shell/guide-shell.css'), 'utf8').match(/\.oa-at-2x \{ display: none \}\n@media[^\n]+/);
 
 function args() {
@@ -77,12 +84,16 @@ function items(sheet) {
     for (const px of sizes) out.push({ kind: 'symbol', sid, label: s.label, edition: 'red-black', px, refs: [fileOf(red, px)], test: useOf(sid, vb, px, `--oa-icon-accent:${accent || INK}`) });
   }
   for (const [sid, s] of Object.entries(sheet.symbols)) {
-    const m = sid.match(/^oa-sym-((?:cl|r)-\d+)-24px$/);
+    const m = sid.match(/^oa-sym-((?:cl|r)-\d+)-(24|48)px$/);
     if (!m || !['pillar', 'fit-24'].includes(s.family)) continue;
+    const px = Number(m[2]);
     const master = sheet.symbols[`oa-sym-${m[1]}`];
     if (!master) { out.push({ kind: 'missing', sid, label: s.label, edition: 'master for 2x screens', file: `oa-sym-${m[1]}` }); continue; }
-    out.push({ kind: 'pattern', sid, label: s.label, px: 24, refs: [fileOf(s.file, 24), fileOf(master.file, 24)],
-               test: useOf(sid, '0 0 24 24', 24, '', `<use class="oa-at-1x" href="#${sid}"/><use class="oa-at-2x" href="#oa-sym-${m[1]}"/>`) });
+    // the master as the 2x rule draws it: every stroke at the switch's line, but Market Power's, which keeps its own
+    const line = OWN_LINE.includes(m[1]) ? null : LINE[px];
+    const heavy = line ? fileOf(master.file, px).replace(/stroke-width="[\d.]+"/g, `stroke-width="${line}"`) : fileOf(master.file, px);
+    out.push({ kind: 'pattern', sid, label: s.label, px, line: line || 'its own', refs: [fileOf(s.file, px), heavy],
+               test: useOf(sid, `0 0 ${px} ${px}`, px, '', `<use class="oa-at-1x" href="#${sid}"/><use class="oa-at-2x" href="#oa-sym-${m[1]}"/>`) });
   }
   return out;
 }
@@ -152,7 +163,7 @@ async function run(browser, list, dpr, sheet, pngDir) {
       const [fit, master] = r.d; const want = dpr < 2 ? fit : master; const other = dpr < 2 ? master : fit;
       const ok = want.max <= TOL && other.max > TOL;
       if (!ok) report.failures.push(`${dpr}x: the ${r.it.label} pattern does not draw the ${dpr < 2 ? 'fit' : 'master'} alone (against the fit ${fit.max}, the master ${master.max})`);
-      return { icon: r.it.label, draws: dpr < 2 ? 'fit' : 'master', againstFit: fit.max, againstMaster: master.max, ok };
+      return { icon: r.it.label, px: r.it.px, line: r.it.line, draws: dpr < 2 ? 'fit' : 'master', againstFit: fit.max, againstMaster: master.max, ok };
     });
     report.scales[`${dpr}x`] = { families: by, pattern: pat };
   }
@@ -166,8 +177,8 @@ async function run(browser, list, dpr, sheet, pngDir) {
     if (Object.keys(v.families).length) console.log(`  ${s}: ` + Object.entries(v.families).map(([k, x]) => `${k} ${x.pairs} pairs, largest difference ${x.largest}`).join('; '));
     if (v.pattern.length) {
       const span = (k) => `${Math.min(...v.pattern.map((p) => p[k]))} to ${Math.max(...v.pattern.map((p) => p[k]))}`;
-      console.log(`  ${s} pattern: ${v.pattern.filter((p) => p.ok).length} of ${v.pattern.length} draw the ${v.pattern[0].draws} alone `
-        + `(largest difference against the fit ${span('againstFit')}, against the master ${span('againstMaster')})`);
+      console.log(`  ${s} pattern: ${v.pattern.filter((p) => p.ok).length} of ${v.pattern.length} draw the ${v.pattern[0].draws} alone, ${v.pattern.filter((p) => p.px === 48).length} of them at 48 px `
+        + `(largest difference against the fit ${span('againstFit')}, against the master at its switch's line ${span('againstMaster')})`);
       for (const p of v.pattern.filter((x) => !x.ok)) console.log(`    WRONG ${p.icon}: against the fit ${p.againstFit}, the master ${p.againstMaster}`);
     }
   }

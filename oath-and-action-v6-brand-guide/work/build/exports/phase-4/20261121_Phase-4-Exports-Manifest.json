@@ -1,5 +1,5 @@
 {
- "written": "2026-12-15T22:26:27.623Z",
+ "written": "2026-12-29T19:39:48.427Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "specs": "work/research/20261121_Platform-Specifications.json",
  "files": [
@@ -3212,7 +3212,7 @@
     "Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025",
     "1 of 5"
    ],
-   "bytes": 41886
+   "bytes": 42288
   },
   {
    "file": "20261201_TikTok-Photo-2-Of-5-Homeownership-Under-35-1080x1920.webp",
@@ -3231,7 +3231,7 @@
     "Record: Census Bureau, Housing Vacancy Survey",
     "2 of 5"
    ],
-   "bytes": 33908
+   "bytes": 34224
   },
   {
    "file": "20261201_TikTok-Photo-3-Of-5-Homeownership-Under-35-1080x1920.webp",
@@ -3250,7 +3250,7 @@
     "Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025",
     "3 of 5"
    ],
-   "bytes": 38722
+   "bytes": 38892
   },
   {
    "file": "20261201_TikTok-Photo-4-Of-5-Homeownership-Under-35-1080x1920.webp",
@@ -3269,7 +3269,7 @@
     "Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025",
     "4 of 5"
    ],
-   "bytes": 39170
+   "bytes": 39316
   },
   {
    "file": "20261201_TikTok-Photo-5-Of-5-Homeownership-Under-35-1080x1920.webp",
@@ -3288,7 +3288,7 @@
     "Source: U.S. Census Bureau, Current Population Survey/Housing Vacancy Survey, Tables 17 and B-5, 2015 and 2025, United States. Survey estimates; margins of the changes computed by Oath & Action.",
     "5 of 5"
    ],
-   "bytes": 50580
+   "bytes": 51048
   },
   {
    "file": "20261201_LinkedIn-Company-Cover-1512x256.png",

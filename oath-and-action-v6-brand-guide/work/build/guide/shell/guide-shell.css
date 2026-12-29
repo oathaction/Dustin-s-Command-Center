@@ -121,7 +121,7 @@ html.oa-loading section.chapter:not(.oa-live) { content-visibility: auto; contai
    the 16 px master keeps every screen under 2x, and the display master takes over from 2x (the two rules under .where). */
 .home .wm { display: none }
 .home .wm-d { display: block; width: auto; height: 24px }
-@media screen and (resolution: 1dppx), screen and (-webkit-device-pixel-ratio: 1) { .home .wm-d { display: none } .home .wm-24 { display: block } }
+@media (resolution: 1dppx), (-webkit-device-pixel-ratio: 1) { .home .wm-d { display: none } .home .wm-24 { display: block } }
 .edition { display: none; padding-left: var(--oa-space-300); border-left: var(--oa-border-width-hairline) solid var(--rule-hair);
   font: var(--oa-type-ui); white-space: nowrap }
 .edition-k { color: var(--ink-2); font-weight: var(--oa-font-weight-regular); margin-right: .35em }
@@ -912,7 +912,7 @@ h3.plate-label { text-wrap: pretty; overflow-wrap: break-word }
 /* Apply 3b (C1, DR-492; ruling R-A): two drawings, one shown. The smooth small master is the default, print included; the
    24 px pixel master draws only where one CSS pixel is one device pixel. */
 .sign-mark-px { display: none }
-@media screen and (resolution: 1dppx), screen and (-webkit-device-pixel-ratio: 1) { .sign-mark-px { display: block } .sign-mark-s { display: none } }
+@media (resolution: 1dppx), (-webkit-device-pixel-ratio: 1) { .sign-mark-px { display: block } .sign-mark-s { display: none } }
 .colophon-back a { display: inline-flex; align-items: center; min-height: var(--oa-size-target-touch); font: var(--oa-type-ui) }
 
 /* ---------------------------------------------------------------- Phone menu: a modal dialog with one navigation block */
