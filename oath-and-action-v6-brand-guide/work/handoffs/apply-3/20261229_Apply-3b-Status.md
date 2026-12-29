@@ -2,7 +2,7 @@
 
 A working note by the main session, kept current at each stop so a new chat can go on from here. Handoff V52 replaces it at the close. Times are UTC, read from the clock.
 
-## Stop 0, December 29, 2026, 18:25: the opening is done and the plan waits for Dustin's go
+## Stop 0, December 29, 2026, 18:19: the opening is done and the plan waits for Dustin's go
 
 **Nothing is built.** The branch is at 839c165a plus this note and the control run's log. Nothing under `work/build/` differs from 839c165a.
 
