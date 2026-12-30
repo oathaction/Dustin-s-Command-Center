@@ -1,0 +1,3 @@
+{"facts":{"masthead_shown":false,"rail_shown":false,"chapters":26,"details_closed":216,"details":220,"scrollW":1802,"scrollH":1962764},"seconds":183,"bytes":53565417}
+pages 1727 RectangleObject([0, 0, 612, 792])
+page printed: the clean copy of commit d43eaad4, /tmp/claude-0/s/430769914178/scratchpad/clean6/out/guide.html (15,678,882 bytes), by work/build/scripts/apply/apply3b_print_page.cjs, run by the main session from 03:56:09 to 03:59:13 UTC on December 30, 2026; this line and the pages line were added by the main session after the run, from its own commands

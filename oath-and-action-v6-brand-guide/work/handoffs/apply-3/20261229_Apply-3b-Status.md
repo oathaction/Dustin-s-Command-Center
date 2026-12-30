@@ -125,7 +125,7 @@ So in this chat a reading PDF's byte proof is read against the control run's cop
 - **When run 2 passes:** copy its results to `20261230_Apply-3b-Four-Width-Run-2-Results.json` and its log, the clean copy's build report to `20261230_Apply-3b-Run-2-Build-Report.json`; send Engineer C "run 2 passed" with those paths (no `--print-open`); then its step 2, the strict build, the editor's read of the plate's sentences (a small fresh read), the final commit, a clean copy, run 3, the print of the final page, the board's last slots (`_F['page_now']`, `_F['page_now_at']`, `TESTED`, `_F['final'] = True`, the "Two more runs" paragraph in `fourwidth`), `--check`, publish; version 22; the tracker; V52.
 - Next numbers: D5-878, C-381, MS-A3b-12.
 
-## Run 2 passed, the plate is printed, run 3 is running, December 30, 2026, 03:58
+## Run 2 passed, the plate is printed, run 3 is running, December 30, 2026, 03:54
 
 - **Run 2 passed** on the clean copy of 178b175d (02:10:27 to 03:48:36, 98 minutes): 4 widths, 466 rules, 948 specimens, 5,740 same-page links, 0 failures. Kept as `20261230_Apply-3b-Four-Width-Run-2-Results.json`, `-Run-2-Log.txt` and `20261230_Apply-3b-Run-2-Build-Report.json` (commit bb27c39e).
 - **Chapter 19's results plate is printed** from it (Engineer C's step 2, commit d43eaad4): `20261230_Apply-3b-Ch19-Results.json`, `RESULTS` in `stage_c_ch19_build.py`, the generator and its `--check`, 17 Tested lines and 18 Not tested rows. The main session read the plate's lines, the Contrast line among them, and changed none. The page grows by 4,349 bytes to **15,678,882**.

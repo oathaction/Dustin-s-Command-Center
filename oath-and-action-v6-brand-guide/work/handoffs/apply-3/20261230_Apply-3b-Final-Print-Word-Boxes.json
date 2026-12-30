@@ -1,0 +1,314 @@
+{
+ "about": "Where the words of the print’s PDF sit on the paper, counted from pdftotext’s word boxes by work/build/scripts/apply/apply3b_print_word_boxes.py (Engineer C, Apply 3b). It reads boxes and looks at nothing: a word whose box crosses an edge may be clipped or may only touch the edge. Nobody looked at each page it lists.",
+ "made": "2026-12-30T03:59:36Z",
+ "pdf": {
+  "path": "/tmp/claude-0/s/430769914178/scratchpad/ms/print6/print.pdf (scratch, outside the project)",
+  "bytes": 53565417,
+  "sha256": "6ce72c9f40ac20055833144f42c55adbdd789594875549600eb047252ed951fd"
+ },
+ "tool": "pdftotext version 24.02.0, -bbox",
+ "pages": 1727,
+ "paper_pt": [
+  {
+   "width": 612.0,
+   "height": 792.0
+  }
+ ],
+ "words": 491598,
+ "pages_with_words": 1681,
+ "first_word_at_the_left_edge": {
+  "means": "the page’s leftmost word box starts under 1.0 pt from the paper’s left edge",
+  "pages": 942
+ },
+ "word_past_an_edge": {
+  "means": "a word box begins or ends more than 0.5 pt outside the paper",
+  "pages": 46,
+  "words": 120,
+  "left": {
+   "pages": 4,
+   "words": 15
+  },
+  "right": {
+   "pages": 42,
+   "words": 105
+  },
+  "list": [
+   {
+    "page": 60,
+    "side": "left",
+    "words": 3,
+    "first": "10."
+   },
+   {
+    "page": 183,
+    "side": "right",
+    "words": 2,
+    "first": "var(--oa-t"
+   },
+   {
+    "page": 206,
+    "side": "right",
+    "words": 6,
+    "first": "var(--oa-type-title-font-size)/var(--oa-type-title-line-hei"
+   },
+   {
+    "page": 207,
+    "side": "right",
+    "words": 7,
+    "first": "var(--oa-type-body-small-font-size)/var(--oa"
+   },
+   {
+    "page": 287,
+    "side": "right",
+    "words": 2,
+    "first": "var(--oa-t"
+   },
+   {
+    "page": 342,
+    "side": "right",
+    "words": 1,
+    "first": "var(--oa-type-body-small-font-size)/var(--oa"
+   },
+   {
+    "page": 343,
+    "side": "right",
+    "words": 2,
+    "first": "var(--oa-type-data-label-font-size)/var(--oa"
+   },
+   {
+    "page": 365,
+    "side": "right",
+    "words": 2,
+    "first": "var(--oa-type-body-small-font-size)/var(--oa"
+   },
+   {
+    "page": 402,
+    "side": "right",
+    "words": 3,
+    "first": "var(--oa-type-caption-font-size)/var(--oa-type-captio"
+   },
+   {
+    "page": 516,
+    "side": "right",
+    "words": 1,
+    "first": "service"
+   },
+   {
+    "page": 517,
+    "side": "right",
+    "words": 1,
+    "first": "service"
+   },
+   {
+    "page": 518,
+    "side": "right",
+    "words": 1,
+    "first": "service"
+   },
+   {
+    "page": 683,
+    "side": "right",
+    "words": 1,
+    "first": "Retrieved"
+   },
+   {
+    "page": 684,
+    "side": "right",
+    "words": 5,
+    "first": "Retrieved"
+   },
+   {
+    "page": 685,
+    "side": "right",
+    "words": 8,
+    "first": "Retrieved"
+   },
+   {
+    "page": 686,
+    "side": "right",
+    "words": 3,
+    "first": "Retrieved"
+   },
+   {
+    "page": 823,
+    "side": "left",
+    "words": 2,
+    "first": "10."
+   },
+   {
+    "page": 913,
+    "side": "right",
+    "words": 2,
+    "first": "var(--oa-type-body-small-font-size)/var(--oa"
+   },
+   {
+    "page": 951,
+    "side": "right",
+    "words": 3,
+    "first": "var(--oa-t"
+   },
+   {
+    "page": 952,
+    "side": "right",
+    "words": 2,
+    "first": "var(--oa-type-caption-font-size)/var(--oa-type-captio"
+   },
+   {
+    "page": 1003,
+    "side": "right",
+    "words": 2,
+    "first": "}"
+   },
+   {
+    "page": 1029,
+    "side": "right",
+    "words": 1,
+    "first": "whatev"
+   },
+   {
+    "page": 1058,
+    "side": "right",
+    "words": 2,
+    "first": "filte"
+   },
+   {
+    "page": 1074,
+    "side": "right",
+    "words": 1,
+    "first": "clipboard.',"
+   },
+   {
+    "page": 1102,
+    "side": "right",
+    "words": 2,
+    "first": "c.getAttribute('data-o"
+   },
+   {
+    "page": 1107,
+    "side": "right",
+    "words": 1,
+    "first": "hearing.</span></templ"
+   },
+   {
+    "page": 1124,
+    "side": "right",
+    "words": 3,
+    "first": "26.</li>"
+   },
+   {
+    "page": 1127,
+    "side": "right",
+    "words": 1,
+    "first": "[data-oa-state=\"stopped\"])::befo"
+   },
+   {
+    "page": 1137,
+    "side": "right",
+    "words": 1,
+    "first": "choos"
+   },
+   {
+    "page": 1288,
+    "side": "right",
+    "words": 6,
+    "first": "var(--oa-type-title-font-size)/var(--oa-type-title-line-hei"
+   },
+   {
+    "page": 1289,
+    "side": "right",
+    "words": 5,
+    "first": "var(--oa-t"
+   },
+   {
+    "page": 1409,
+    "side": "right",
+    "words": 5,
+    "first": "var(--oa-type-section-font-size)/var(--oa-type-sectio"
+   },
+   {
+    "page": 1410,
+    "side": "right",
+    "words": 2,
+    "first": "var(--oa-type-label-font-size)/var(--oa-type-label-line-hei"
+   },
+   {
+    "page": 1463,
+    "side": "left",
+    "words": 1,
+    "first": "10."
+   },
+   {
+    "page": 1465,
+    "side": "right",
+    "words": 3,
+    "first": "var(--oa-type-section-font-size)/var(--oa-type-sectio"
+   },
+   {
+    "page": 1547,
+    "side": "left",
+    "words": 9,
+    "first": "10."
+   },
+   {
+    "page": 1549,
+    "side": "right",
+    "words": 4,
+    "first": "var(--oa-type-title-font-size)/var(--oa-type-title-line-hei"
+   },
+   {
+    "page": 1550,
+    "side": "right",
+    "words": 1,
+    "first": "var(--oa-type-figure-font-size)/var(--oa-type-figure-lin"
+   },
+   {
+    "page": 1572,
+    "side": "right",
+    "words": 1,
+    "first": "nu"
+   },
+   {
+    "page": 1573,
+    "side": "right",
+    "words": 1,
+    "first": "};"
+   },
+   {
+    "page": 1575,
+    "side": "right",
+    "words": 2,
+    "first": "num"
+   },
+   {
+    "page": 1604,
+    "side": "right",
+    "words": 4,
+    "first": "var(--oa-type-title-font-size)/var(--oa-type-title-line-hei"
+   },
+   {
+    "page": 1605,
+    "side": "right",
+    "words": 2,
+    "first": "var(--oa-type-caption-font-size)/var(--oa-type-captio"
+   },
+   {
+    "page": 1632,
+    "side": "right",
+    "words": 1,
+    "first": "var(--oa-type-title-font-size)/var(--oa-type-title-line-hei"
+   },
+   {
+    "page": 1633,
+    "side": "right",
+    "words": 1,
+    "first": "var(--oa-type-caption-font-size)/var(--oa-type-captio"
+   },
+   {
+    "page": 1721,
+    "side": "right",
+    "words": 1,
+    "first": "ico"
+   }
+  ]
+ }
+}
