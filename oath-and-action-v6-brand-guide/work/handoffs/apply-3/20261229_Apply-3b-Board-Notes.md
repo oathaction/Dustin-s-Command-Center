@@ -41,15 +41,20 @@ Kept current so a new run can go on from here. Times are UTC, read from the cloc
 
 - December 30, 00:23, the third run: stage 3 is built, and the main session asks for its card, every built picture made again from the closing tree and `S/close4/guide.html`, and the record's stage 3 rows.
 - 00:35: done without a browser so far. `STAGE3_OPEN` is True. The B26 card holds five paragraphs of findings, the five rule rows (Rule 06.4's two new rows and its builders note, Rule 24.2's two), and 29 views from the design director's pairs in `S/a3b/DD/pairs3/` (58 pictures; an enlargement there is one sheet, stage 2 over built, which the recipe's `halves` cuts in two). Four of its pairs I checked against the tree and `S/stage2` by script: equal, both sides. `--cut` on the tree wrote all 153 export pictures again (the tree's exports are stage 3's close; `git status` shows none changed). Spec 17b's card, DR-505's card, panel 1's fourth ruling, the bytes (15,674,355, stage 3 +14,214), the exports' two stage 3 rows and four new rows of what the build left are in. The build stands at 225 pictures, 0 gaps.
-- **Half done at 00:36: the built plates and the export pages still show stage 2's base.** The gate reads "WAIT: 2 browsers open" (the four-width check and one other). Still to run, each after the gate's OK: `OA_BOARD_GUIDE=S/close4/guide.html python3 -I work/build/scripts/apply/apply3_board_build.py --shoot N` for N = 1 (export pages), 2, 3 and 4 (the built plates at 1440 px 1x, 1440 px 2x and 390 px 1x), then `--check`.
+- **(Done at 00:47; see the next lines.)** At 00:36 the built plates and the export pages still showed stage 2's base. The gate reads "WAIT: 2 browsers open" (the four-width check and one other). Still to run, each after the gate's OK: `OA_BOARD_GUIDE=S/close4/guide.html python3 -I work/build/scripts/apply/apply3_board_build.py --shoot N` for N = 1 (export pages), 2, 3 and 4 (the built plates at 1440 px 1x, 1440 px 2x and 390 px 1x), then `--check`.
+
+- 00:37: the main session added panel 1's asks, five, from the creative director's Shoulds S1 to S5. Each is a card under the panel (`PANEL1['asks']`, ids `q1` to `q5`) with what is, what is proposed and the studio's pick; ask 1 also says what a yes lands and a no leaves. `PANEL1['reply_line']` takes all five picks, with its note. The L1 card, Spec 17b's card, panel 1's fourth ruling and three rows of the record now point to the asks.
+- Ask 1's pictures: L3's print master (`work/build/assets/identity/lockups/20261229_L3-Horizontal-Print-Master.svg`) beside the candidate (`work/boards/apply-3/candidate-masters/asks-20261230/20261230_L3-Horizontal-Print-Lockmark-Place-Candidate.svg`), each drawn alone 48 px tall with its left edge at x 16 on Newsprint, at 1x, 2x and 3x, whole and with the lockmark enlarged (8, 4 and 3 times), and both 96 px tall at 1x for 0.50 in at 192 pixels to the inch. Fourteen pictures, sides Original and Proposed. The White twin on Prussian is not drawn. Ask 2's picture is Rule 06.2's title on `S/close4/guide.html` at 1440 px, 1x, and a box of it enlarged four times.
+- 00:41 to 00:47: the gate said OK once Engineer G's self-test ended (the four-width check kept one browser). Four runs, each after the gate's own call, with `OA_BOARD_GUIDE=S/close4/guide.html`: run 1 (27 pictures: the export pages, ask 1's fourteen, ask 2's title), run 2 (16 built plates at 1440 px), run 3 (3 at 2x), run 4 (11 phone plates). So every "as built" picture is now the closing tree's or the closing page's; today's pictures were not taken again.
+- 00:48: `--check` passed (figures under Tested), then one clause went into ask 1 (what 1x, 2x and 3x are) and the check ran once more. **Done.**
 
 ## What is built
 
 - `work/build/scripts/apply/apply3_board_build.py`: the builder. It holds no sentence. Modes: the page; `--check`; `--gaps`; `--cut [--only]`; `--shoot list` and `--shoot N`; `--spare`.
 - `work/build/scripts/apply/apply3_board_data.py`: every word, the one dict of figures (`FIGURES`), and each picture's recipe (`PICS`).
-- `work/boards/apply-3/20261215_Apply-3-Board.html`: 205,047 bytes, one page, its pictures linked as files.
-- `work/boards/apply-3/img/20261229_*.webp`: 167 pictures, 3,329,868 bytes, each WebP with no loss.
-- The cards, 34: the identity landing (C1, C2, C3, C4, C5, C6 with DR-498, B35, B30, T1, T5, T9, and the studio's rulings R-B and L1); the first sitting (DR-486, DR-487, DR-489, DR-490, DR-491, B11, B13, B24, B25, B27, B28, B29, chart S106's guide, the eleven package A findings); December 29 (DR-505, DR-506, DR-508 with its sixteen rows, DR-509, DR-510, DR-512); stage 3 (B26 as a marked slot, Spec 17b).
+- `work/boards/apply-3/20261215_Apply-3-Board.html`: 270,800 bytes, one page, its pictures linked as files.
+- `work/boards/apply-3/img/20261229_*.webp`: 241 pictures, 4,393,042 bytes, each WebP with no loss.
+- The cards, 39 with the five asks (34 before them): the identity landing (C1, C2, C3, C4, C5, C6 with DR-498, B35, B30, T1, T5, T9, and the studio's rulings R-B and L1); the first sitting (DR-486, DR-487, DR-489, DR-490, DR-491, B11, B13, B24, B25, B27, B28, B29, chart S106's guide, the eleven package A findings); December 29 (DR-505, DR-506, DR-508 with its sixteen rows, DR-509, DR-510, DR-512); stage 3 (B26 as a marked slot, Spec 17b).
 - The record: the bytes, the exports, 25 rows of places the build left a finding, a candidate or a nearest form, what moves on to chat 17.
 
 ## How the pictures were made, and how to make them again
@@ -73,6 +78,10 @@ Kept current so a new run can go on from here. Times are UTC, read from the cloc
 
 ## Tested
 
+- **The board's own check on the final build, December 30, 00:48 UTC (270,800 bytes):** axe 0 faults at 1440, 390 and 360 px in the light and the dark theme; the page scrolls sideways by 0 px; 67 in-page links, 0 unresolved; 241 pictures, 0 not loaded, 0 drawn at any width but the file's own. The text check on the same build is clean, with 0 gaps.
+- Four of the design director's stage 3 pairs against the tree's exports and `S/stage2`, by script: equal on both sides (the brief's page 12 and cover title, the poster, the video's end frame).
+- Pictures opened in this run: five stage 3 pairs as placed, ask 1's original and proposal at 1x and 2x and at print size, ask 2's title, and seven of the pictures taken again from the closing page.
+
 - The board's own check, 23:52 UTC, on the build with the copy editor's rows (the runs of 23:41 and 23:45 on the earlier words read the same): axe 0 faults at 1440, 390 and 360 px in the light and the dark theme (six runs); the page scrolls sideways by 0 px; 60 in-page links, 0 unresolved; 167 pictures, 0 not loaded, 0 drawn at any width but the file's own.
 - The board's text check on the same build: 0 em or en dashes, 0 filler words, 0 straight apostrophes, every alt 12 characters or more, every picture sized at its file's own pixels, no heading skip, no duplicate id, every in-page link resolving, no figure left unfilled.
 - The clean copy of ed4f1708 builds 15,595,414 bytes with exit 0, the weight Apply 2 closed on.
@@ -85,4 +94,6 @@ Kept current so a new run can go on from here. Times are UTC, read from the cloc
 - The board by eye beyond four pictures of it at 1440 and 390 px; nothing of it in the dark theme by eye (axe read both themes).
 - Every picture by eye: I opened sheets of about 50 of the 167.
 - The pictures against stage 3: every built picture is stage 2's base.
-- The words after the copy editor's rows went in: no second read by an editor.
+- The words after the copy editor's rows went in, and every word of the third run (the B26 card, the five asks, the new record rows): no read by an editor.
+- The stage 3 pairs I did not check against the tree (26 of 30), and the built plates and pages taken again that I did not open.
+- Ask 1's White twin on Prussian: not drawn.

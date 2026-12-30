@@ -224,7 +224,7 @@
       ],
       "why": {
         "text": [
-          "At display sizes the font’s own spacing leaves gaps a reader sees, and a little negative tracking closes them. Pulled too far, the letters touch. Our fifth edition used −4.5 percent at every heading size from 24 to 110 px, and at the cover’s 110 px that makes 7 of our tagline’s 24 letter pairs touch. At the title’s −3 percent, two do.",
+          "At display sizes the font’s own spacing leaves gaps a reader sees, and a little negative tracking closes them. Pulled too far, the letters touch. Our fifth edition used −4.5 percent at every heading size from 24 to 110 px, and at the cover’s 110 px that makes 7 of our tagline’s 24 letter pairs touch. At the title’s −3 percent two do, both after an r, so the title style sets the gap after an r at the font’s own spacing, and then none touch.",
           "Across the 23 rule titles in chapters 05 to 07, set at the H3 size of 32 px, 103 of 708 letter pairs touch at −3 percent, the value an early draft of this guide used, and 30 at −1 percent."
         ],
         "basis": "Our measurements, November 2026; design judgment"
@@ -288,7 +288,7 @@
         },
         {
           "label": "Letter pairs that touch, tagline at 110 px",
-          "value": "2 of 24 at −3 percent; 7 at −4.5 percent; 0 at the font’s own spacing"
+          "value": "0 of 24 as the title style sets it; 2 at −3 percent without the After r row; 7 at −4.5 percent; 0 at the font’s own spacing"
         },
         {
           "label": "Letter pairs that touch, rule titles at 32 px",

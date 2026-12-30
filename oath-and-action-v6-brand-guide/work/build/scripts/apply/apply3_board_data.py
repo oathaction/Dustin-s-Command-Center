@@ -274,7 +274,7 @@ PANEL1 = {
          'text': [
              "Today the site’s bar and the email draw L3’s print lockup 0.57 px to the right, so the lockmark’s upright links land on whole pixels. No rule tells a producer to do that. A producer who places the lockup as Rule 03.6 gives it gets soft upright links.",
              "The proposal moves the lockmark 2.6 units to the right inside the master, which is 0.57 px with the lockup 48 px tall. The space between the wordmark and the lockmark becomes 0.626 cap heights, where the master has 0.60, and the offset comes out of the kit.",
-             "This changes a landed master, so the original stands beside the proposal at actual sizes. Each is drawn alone, 48 px tall, with its left edge on a whole pixel, on Newsprint. The design director’s row for it is DD3b-1, and the studio’s first answer to the fault is on [the card for L1](#c-l1).",
+             "This changes a landed master, so the original stands beside the proposal at actual sizes. Each is drawn alone, 48 px tall, with its left edge on a whole pixel, on Newsprint, at 1x, 2x and 3x, which is one, two and three device pixels to each CSS pixel. The design director’s row for it is DD3b-1, and the studio’s first answer to the fault is on [the card for L1](#c-l1).",
          ],
          'views': [
              {'label': "The lockup 48 px tall on a 1x screen", 'pair': 'Q1-L3-48px-1x'},
@@ -355,7 +355,7 @@ LANDING = {
     'title': "The identity landing",
     'toc_label': "The identity cards",
     'lede': [
-        "The first eleven cards in this part are your answers of December 16, given by name on the identity board (DR-492 to DR-503). The two cards after them are rulings of the studio’s own. The 58 candidate drawings landed as masters on December 29. That day’s sitting ran in two stages: stage 2 was the landing, and stage 3 is the display type. Today in this part is commit 839c165a, the saved copy of the files the December 29 sitting opened on. Built is stage 2’s base, commit a5d18f07.",
+        "The first eleven cards in this part are your answers of December 16, given by name on the identity board (DR-492 to DR-503). The two cards after them are rulings of the studio’s own. The 58 candidate drawings landed as masters on December 29. That day’s sitting ran in two stages: stage 2 was the landing, and stage 3 is the display type. Today in this part is commit 839c165a, the saved copy of the files the December 29 sitting opened on. Built is the tree at stage 3’s closing run, so a built picture also holds the display type wherever its page sets a headline.",
         "Each pair shows today first and built second. An enlargement draws each pixel as a hard square, and its caption says the scale.",
     ],
     'cards': [

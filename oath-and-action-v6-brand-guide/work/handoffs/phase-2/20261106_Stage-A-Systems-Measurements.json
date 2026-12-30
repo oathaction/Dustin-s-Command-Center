@@ -938,6 +938,10 @@
    "value": "0 of 24: ",
    "method": "canvas at twice size, Inter Tight 800 at 110 px, tracking 0 em, with kerning; a pair touches when no white device pixel separates the two glyphs"
   },
+  "pairs tagline as the title style sets it, touching": {
+   "value": "0 of 24:",
+   "method": "canvas at twice size, Inter Tight 800 at 110 px, with kerning: each r and the letter after it (2 pairs) at the font’s own spacing, as the build’s span sets that gap, and every other pair (22) at -0.03 em; a pair touches when no white device pixel separates the two glyphs"
+  },
   "pairs tagline token, touching": {
    "value": "2 of 24: ry rs",
    "method": "canvas at twice size, Inter Tight 800 at 110 px, tracking -0.03 em, with kerning; a pair touches when no white device pixel separates the two glyphs"
@@ -5407,6 +5411,28 @@
    "weight": 800,
    "titles": null
   },
+  "pairs tagline built after r": {
+   "pairs": 2,
+   "touching": 0,
+   "which": [],
+   "min_gap_px": 2,
+   "size_px": 110,
+   "track_em": 0,
+   "family": "Inter Tight",
+   "weight": 800,
+   "titles": null
+  },
+  "pairs tagline built rest": {
+   "pairs": 22,
+   "touching": 0,
+   "which": [],
+   "min_gap_px": 1,
+   "size_px": 110,
+   "track_em": -0.03,
+   "family": "Inter Tight",
+   "weight": 800,
+   "titles": null
+  },
   "pairs tagline token": {
    "pairs": 24,
    "touching": 2,
@@ -5689,7 +5715,7 @@
   "viewport": "1440x900",
   "deviceScaleFactor": 1,
   "fonts": "Google Fonts css2: Inter 400 600 700, Inter Tight 800, Lora italic 400 500",
-  "date": "2026-12-29T23:39:13.068Z"
+  "date": "2026-12-30T00:47:35.874Z"
  },
  "tokens_cited": [
   "oa.border.width.rule",

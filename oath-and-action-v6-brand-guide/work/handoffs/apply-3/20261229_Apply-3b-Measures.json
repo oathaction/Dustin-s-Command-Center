@@ -196,7 +196,7 @@
   "work/build/guide/chapters/23-social-and-video.json": 83775,
   "work/build/guide/chapters/24-reports.json": 41101,
   "work/build/guide/chapters/25-print.json": 32448,
-  "work/build/guide/chapters/06-type.json": 29047,
+  "work/build/guide/chapters/06-type.json": 29210,
   "work/build/guide/specimens/manifest-systems.json": 90974
  },
  "rows": [
@@ -1125,6 +1125,19 @@
      "path": "work/build/guide/specimens/manifest-systems.json",
      "before": 90936,
      "after": 90974
+    }
+   ]
+  },
+  {
+   "time": "2026-12-30T00:48:51Z",
+   "owner": "EG",
+   "label": "B26, the creative director's Must M1: Rule 06.4's why sentence K4 and its tagline row K5, from the measure of the tagline as the title style sets it",
+   "bytes": 163,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/06-type.json",
+     "before": 29047,
+     "after": 29210
     }
    ]
   }
