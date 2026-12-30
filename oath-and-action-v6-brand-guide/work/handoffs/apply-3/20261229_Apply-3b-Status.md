@@ -132,3 +132,15 @@ So in this chat a reading PDF's byte proof is read against the control run's cop
 - **The final page is the clean copy of d43eaad4** (`S/clean6/out/guide.html`: strict build, 0 warnings, 466 rules, 890 specimens, 15,678,882 bytes). **Run 3 started on it at 03:53:06** (`S/clean6/check.log`; task b2g2617qi). Beside it, `S/ms/r1/others6.sh` runs the text diff against run 2's page, the closing checks and the final print (`S/ms/print6/print.pdf`), log `S/clean6/others.log`. A restart kills both: start them again (`bash work/build/scripts/apply/apply3b_guide_check_run.sh clean6`).
 - The board's data gained four register rows in its list of open findings (MS-A3b-7, 8, 10, 11; commit dd16073f). Its page is rebuilt at the close.
 - **When run 3 passes:** copy its results and log into this folder; version 22 (the clean copy's page to `work/boards/apply-3/20261230_Guide-Preview-V22.html`, `publish_files`, `list_files`); the board's last slots, build, gate, `--check`, publish; the ledgers (next numbers D5-879, C-381, MS-A3b-12); the tracker (`items/c14r3b` version 3, `meta/page` version 21, `items/c15` version 6); V52's slots and chat 17's prompt.
+
+## Apply 3b is closed, December 30, 2026, 05:45
+
+- **Run 3 passed** on the clean copy of d43eaad4, the final page (03:53:06 to 05:34:00, 101 minutes): 4 widths, 466 rules, 948 specimens, 5,740 same-page links, 0 failures. Kept as `20261230_Apply-3b-Four-Width-Run-3-Results.json`, `-Run-3-Log.txt` and `20261230_Apply-3b-Run-3-Build-Report.json` (commit 2dd5b156).
+- **Version 22 is published privately** at https://claude.ai/artifact/9pWY47rkVa8N2SFwAPExTF (version 1798608989-94b1, 05:36:30): the page of record `work/boards/apply-3/20261230_Guide-Preview-V22.html` and the 71 exports, one call. `list_files` after it: all 72 files proved by SHA-256, the page inside the host's 364 bytes (D5-886).
+- **The board's last build** passed its own check at 05:37 (commit 7dcdc8a2) and is published privately at https://claude.ai/artifact/RF6nT3HoTgAKsrSvhj6hWH (slug c4534e0d-5f43-4b53-8d02-39a2f22e136a, version 1798609347-a490): the page and 259 pictures, two calls. Its files were not compared by hash, and neither page was opened in a browser (MS-A3b-12).
+- **The ledgers:** D5-879 to D5-889, C-381 to C-385; the register's Apply 3b section holds 53 rows (MS-A3b-5 closed, MS-A3b-12 new, MS-A3b-8 and A1-ES-12 current).
+- **The tracker:** `items/c14r3b` done (version 4), `items/c15` next (version 7), `meta/page` version 22.
+- **Handoff V52** is the handoff of record, `work/handoffs/phase-5/20261230_Next-Session-Handoff_V52.md`, with chat 17's starting prompt in its section 4. The prompt's draft file is deleted.
+- **A last strict build** of the working tree at 05:44: 15,678,882 bytes, and only the colophon's time differs from the page of record (D5-889).
+- **Open with Dustin:** the board's five asks. Nothing is built for any of them.
+- Next numbers: D5-890, C-386, MS-A3b-13, DR-513.
