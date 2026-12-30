@@ -20,10 +20,13 @@ Reads:
         examples and definitions are W3C's informative text and stay out (D2-1138); 4.1.1 Parsing is listed as removed
         (D2-1139). Rule 19.1's list prints each criterion's parts in that order, and the build stops when the words it
         printed, read back from its own HTML, differ from the stored copy (round 2, BE-M2).
-    work/handoffs/apply-1/20261210_Apply-1-Ch19-Results.json: the guide's own results on version 21's page of December 9,
-        2026, dated, Tested and Not tested apart, written in Apply 1 (FE10-03) from the December 9 files it names and one
-        veraPDF run. Gate 2's file (work/handoffs/phase-2/20261111_Gate-2-Ch19-Results.json) and round 1's and round 2's
-        stay as the record. A missing file prints as pending. The build stops on a studio role in the printed lines, and
+    work/handoffs/apply-3/20261230_Apply-3b-Ch19-Results.json: the guide's own results of December 30, 2026 on the page
+        built from commit 178b175d, dated, Tested and Not tested apart, written in Apply 3b by
+        work/build/scripts/apply/apply3b_ch19_results.py from the files it names (the four-width guide check's second
+        run, the closing checks, the token tests, veraPDF and one print to PDF). Apply 1's file
+        (work/handoffs/apply-1/20261210_Apply-1-Ch19-Results.json), Gate 2's
+        (work/handoffs/phase-2/20261111_Gate-2-Ch19-Results.json) and round 1's and round 2's stay as the record. A
+        missing file prints as pending. The build stops on a studio role in the printed lines, and
         on the icon set's name in any case but "Civic Line" (DT-S12).
     work/build/guide/chapters/*.json: every rule this chapter's map cites must exist in a chapter file that is present,
         and a chapter that is not written yet is named in words, never linked.
@@ -49,7 +52,9 @@ MANIFEST = OUT_SP / 'manifest-accessibility.json'
 WCAG = ROOT / 'work/handoffs/phase-2/20261111_WCAG22-Criteria-Text.json'
 # Apply 1 (FE10-03): the plate prints from the December 9 files, and again from the final build after the apply chats. Gate 2's
 # file, work/handoffs/phase-2/20261111_Gate-2-Ch19-Results.json, stays as the record with round 1's and round 2's
-RESULTS = ROOT / 'work/handoffs/apply-1/20261210_Apply-1-Ch19-Results.json'
+# Apply 3b (December 30, 2026): the plate prints from this pass's own checks on the page of commit 178b175d. Apply 1's
+# file, work/handoffs/apply-1/20261210_Apply-1-Ch19-Results.json, stays as the record with the others
+RESULTS = ROOT / 'work/handoffs/apply-3/20261230_Apply-3b-Ch19-Results.json'
 CH = '19'
 EM, EN = '—', '–'
 WORDS = 'zero one two three four five six seven eight nine'.split()

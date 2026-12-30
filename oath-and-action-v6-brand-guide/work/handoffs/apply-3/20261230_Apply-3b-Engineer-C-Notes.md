@@ -6,7 +6,7 @@ December 30, 2026. One job: the results file that Rule 19.8's plate (`s-19-resul
 
 - **Step 1 (the rehearsal): done, 02:32 UTC.** The writer script is in the tree and has run on run 1's failed results, with its output in scratch.
 - **Step 1b (the rulings and the copy editor's rows): done, 02:42 UTC.** The script carries the main session's rulings and the copy editor's 16 rows, the print's two results are files in the tree, each with its script, and the rehearsal ran again into scratch. I wait for the main session's word that run 2 passed.
-- **Step 2: not started.** No chapter 19 results file is in the tree, `RESULTS` still names Apply 1's file, and the generator has not run.
+- **Step 2: done, 03:51 UTC.** Run 2 passed (02:10:27 to 03:48:36 UTC, 0 failures). The results file is written from it, `RESULTS` names it, the generator ran under the build lock and its `--check` reads current, a strict build to scratch lists no warning, and the text diff shows the plate and the build time and nothing else. Not committed: the main session commits. The section "Step 2, as run" at the end has the figures.
 
 ## Files
 
@@ -18,8 +18,10 @@ December 30, 2026. One job: the results file that Rule 19.8's plate (`s-19-resul
 | `work/handoffs/apply-3/20261230_Apply-3b-Print-Disclosures.json` | New. The first script's result: 220 rows and the totals |
 | `work/handoffs/apply-3/20261230_Apply-3b-Print-Word-Boxes.json` | New. The second script's result: the counts and the 46 pages, each with its number and side |
 | `work/handoffs/apply-3/20261230_Apply-3b-Engineer-C-Notes.md` | New. These notes |
-| `work/handoffs/apply-3/20261230_Apply-3b-Ch19-Results.json` | Not written. Step 2 |
-| `work/build/scripts/phase-2/stage_c_ch19_build.py` | Not touched. Step 2 changes `RESULTS` and the header lines that name the file |
+| `work/handoffs/apply-3/20261230_Apply-3b-Ch19-Results.json` | New, step 2. The results file, from run 2 |
+| `work/build/scripts/phase-2/stage_c_ch19_build.py` | Changed, step 2: `RESULTS`, the comment above it, and the header's paragraph on the file it reads |
+| `work/build/guide/specimens/s-19-results.html` | Written by the generator, step 2: 11,110 bytes, was 6,761 |
+| `work/build/guide/specimens/manifest-accessibility.json` | Written by the generator, step 2: the plate's `notes` line names the new file |
 
 Scratch, in `/tmp/claude-0/s/430769914178/scratchpad/a3b/EC/`: `rehearsal.json` (the rehearsal's output), `rehearse.sh` (its command), `print5-bbox.html` (pdftotext's word boxes for the print, 46 MB), `print5.txt`, four page pictures `pg-*.png`, `plate-dry.html` (the plate as the generator would write it, made in memory), and two files named `DOCTORED-*` (a copy of run 1 with its pass forced true, used to prove the script's strict path ends; counted for nothing).
 
@@ -159,8 +161,7 @@ The guide check's results file names no browser version, so `build` says "Chromi
 
 ## Not tested
 
-- The script on run 2's results. They do not exist yet.
-- The generator itself, its `--check`, a strict build, and the text diff. All are step 2.
+- The guide check, the closing checks and a print on the page that holds the new plate. Every run read the page before it. The plate's last Not tested row says so.
 - The plate in a browser, at any width. I started no browser.
 - The guide check on a page that holds the new plate.
 - Whether `page.pdf()` fires `beforeprint` in other browsers, and what a print from a browser's own print window holds. My evidence is this one PDF from Chromium.
@@ -176,22 +177,33 @@ The guide check's results file names no browser version, so `build` says "Chromi
 | The register's row MS-A3b-7, once more | It now says the report reader's text box stays shut in print. The box opens and prints the one page it shows, and the other 19 pages of text are not in the print (F1). The ledger is the main session's file |
 | Keeping veraPDF's XML reports in the tree | The profile's name comes from them and they are scratch files. Not asked |
 
-## Step 2, ready
+## Step 2, as run
 
-When run 2 passes and its files are copied, from the project folder (H is `work/handoffs/apply-3`):
+Times are UTC, December 30, 2026.
 
-```
-python3 -I work/build/scripts/apply/apply3b_ch19_results.py \
-  --guide-check H/20261230_Apply-3b-Four-Width-Run-2-Results.json --guide-log H/20261230_Apply-3b-Four-Width-Run-2-Log.txt \
-  --closing-checks H/20261230_Apply-3b-Closing-Checks-Results.json \
-  --build-report H/20261230_Apply-3b-Run-2-Build-Report.json \
-  --token-tests H/20261230_Apply-3b-Token-Test-Results.json \
-  --other-log H/20261230_Apply-3b-Other-Checks-Log.txt --verapdf-reports "S/clean5/verapdf-*.xml" \
-  --plants H/20261230_Apply-3b-Guide-Check-Plants-Results.json \
-  --print-log H/20261230_Apply-3b-Print-Log.txt \
-  --print-disclosures H/20261230_Apply-3b-Print-Disclosures.json --print-word-boxes H/20261230_Apply-3b-Print-Word-Boxes.json \
-  --about-note "<the register's rows for the print and the sideways scroll>" \
-  --commit 178b175d --out H/20261230_Apply-3b-Ch19-Results.json
-```
+1. **03:49:34, the results file.** `bash /tmp/claude-0/s/430769914178/scratchpad/a3b/EC/step2.sh` ran the writer script without `--rehearse` on `20261230_Apply-3b-Four-Width-Run-2-Results.json`, `-Run-2-Log.txt`, `20261230_Apply-3b-Run-2-Build-Report.json`, the closing checks, the token tests, the other checks log, `verapdf-20261230/verapdf-*.xml`, the plants file, the print log and the print's two result files, with `--commit 178b175d` and an `--about-note` that names register rows MS-A3b-7, MS-A3b-8 and MS-A3b-11. It wrote 17 Tested lines and 18 Not tested rows, none open. No stop fired.
+2. **One mend to my script on the way.** `runs.verapdf` called the XML reports "scratch" whatever their folder. It now gives the path as given, and I wrote the file again. No printed line changed.
+3. **The generator.** `RESULTS` points at `work/handoffs/apply-3/20261230_Apply-3b-Ch19-Results.json`, and the header says which file it reads and that Apply 1's stays as the record. `--check` before the run read stale for `s-19-results.html` and `manifest-accessibility.json`. `flock S/build.lock python3 -I work/build/scripts/phase-2/stage_c_ch19_build.py` printed "chapter 19: 9 rules, 19 specimens, 109,594 bytes of specimens". `--check` after it printed "chapter 19: current", exit 0. The chapter's JSON did not change.
+4. **03:50:06 to 03:50:40, the strict build to scratch.** `flock S/build.lock python3 -I work/build/scripts/phase-2/guide_build.py --strict --quiet --out S/a3b/EC/guide.html`, exit 0. Its report (`S/a3b/EC/guide-Build-Report.json`) lists no warning: 466 rules, 890 specimens placed, **15,678,882 bytes**, which is 4,349 more than the clean copy's 15,674,533. Chapter 19 weighs 160,309 bytes, was 155,960. The report's notes carry the same two early warnings on page weight as the clean copy's build did (past the 15.5 MB line, under the 16 MB limit; reported, not failed).
+5. **The text diff.** `python3 -I work/build/scripts/apply/apply_text_diff.py S/clean5/out/guide.html S/a3b/EC/guide.html --json S/a3b/EC/text-diff.json`: 1,610 units compared, 2 changed, 52 runs of words, nothing added, removed or moved, no script changed. The two units are `fig-s-19-results` (51 runs, all text) and `colophon` (one run: the build time, 02:10 to 03:50).
+6. **The plate against the file.** The 35 list lines of `s-19-results.html`, read back from its HTML, equal the file's 17 and 18 lines word for word. Its head reads "Tested on December 30, 2026", and "Open, to fix before launch." stands nowhere in it.
 
-Then `RESULTS` and the header, the generator under the build lock, its `--check`, a strict build to scratch, and the text diff against `S/clean5/out/guide.html`.
+Run 2's figures differ from run 1's rehearsal in one line: Code to copy reads "34 to 42 of the 58 stages pixel for pixel" (run 1: 32 to 45). Contrast printed, in Apply 1's form without its date: "No text measured under 4.5 to 1, or 3 to 1 for large text, outside the labeled failure plates, and no text under 13 px, at all four widths. The token tests found every role that carries a contrast threshold at or over it on each surface it serves."
+
+### Tested in step 2
+
+- The writer script's strict path on run 2's real files, twice.
+- The generator's `--check` before and after, the generator, the strict build, the text diff, and the plate's lines against the results file.
+
+### Not tested in step 2
+
+- The new page in a browser. I started none.
+- The guide check on the new page. The plate grew by 4,349 bytes and holds 35 lines where it held 30, so the check's reading of chapter 19 (its type sizes, its frame, its long stage) has not seen this plate.
+- Whether the new page's weight notes change anything for version 22. They are notes of the build and I only read them.
+
+### Flagged in step 2, not made
+
+| Item | Why |
+|---|---|
+| A guide check on the page with the new plate | The plate's own row says every run read the page before these lines. If a check reads the new page, that row and `about`'s last sentence need a new run of the script with a note, or a hand edit by its writer |
+| The plate says "guide.html, built from a fresh copy of the project's files as saved in commit 178b175d" | The published page will have another name and its bytes differ by this plate. That is true of the page the runs read and is how Apply 1's plate named version 21's page. A reader may still take it for the page in front of them |

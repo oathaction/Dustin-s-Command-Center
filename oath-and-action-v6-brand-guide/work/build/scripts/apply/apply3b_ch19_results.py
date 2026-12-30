@@ -622,7 +622,7 @@ def build(a):
                             + (f' ({n(stages)} stages with each code set’s two live stages)' if B['specimens_placed'] + plates2 == stages else f'; the check counted {n(stages)} stages')
                             + f', {n(B["bytes"])} bytes, ' + ('no warning' if not B.get('warnings') else f'{len(B["warnings"])} warnings') + f', built {B["built"]}',
             'verapdf': (f'veraPDF {vera["version"]} on {w(vera["files"])} reading PDFs; the lines are in {rel(a.other_log)}'
-                        + (f'; the profile’s name and each file’s failed rules are read from the XML reports, {a.verapdf_reports} (scratch), run {vera["when"]}' if vera.get('profile') else '')
+                        + (f'; the profile’s name and each file’s failed rules are read from the XML reports, {rel(pathlib.Path(a.verapdf_reports).parent)}/{pathlib.Path(a.verapdf_reports).name}, run {vera["when"]}' if vera.get('profile') else '')
                         if vera else 'not read'),
             'token_tests': f'{T["command"]}, run {T["run"]}, token set {T["tokenSetVersion"]}, ' + (f'all {w(len(T["steps"]))} steps passed' if tokens_ok else 'NOT all steps passed')
                            + f' ({tcount("build check", TOKENS_PAT)} tokens, {tcount("rules", CELLS_PAT)} semantic color cells measured, '
