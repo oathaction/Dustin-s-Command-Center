@@ -946,6 +946,10 @@ RECORD = {
              ["Rule titles in H3 keep their touching pairs after r", "H3 is outside the approved reach of B26. It is ask 2 at the head of this board", "EG3b-1"],
              ["The heading of the atlas’s register does not get the repair after r", "The heading changes style with the window’s width, and the repair cannot change with it. No r in its words stands before a letter today", "EP3b-1"],
              ["One build drew 18 faint pixels that do not belong in one video picture, the storyboard frame at 0:08 with its safe areas shown", "Three later builds did not repeat them, and the closing run’s picture is the one kept", "MS-A3b-3"],
+             ["In a print of the whole page, the report reader’s text box prints the text of the report’s page 1 and of no other page", "The box shows one page at a time on a screen too, so this may be right as built. It is a question for Phase 5", "MS-A3b-7"],
+             ["The page sets no paper margin of its own, and on 46 of 1,726 printed pages a word’s box runs past an edge of the paper", "Forty-two are long code lines at the right edge and four are list numbers at the left. A script read the boxes, and nobody looked at the 46 pages. A print style is outside this pass’s answers, so it is listed for chat 17 or Phase 5", "MS-A3b-8"],
+             ["The quick check reads the page at 1440 and 390 px, and never at 360 px", "That is how the keys of Rule 16.11’s failure plate went unseen from Apply 2 to this chat. Chat 17’s plan closes each chat that changes a frame on the four-width check, or gives the quick check that one test at 360 px", "MS-A3b-10"],
+             ["With the browser’s own text size raised to 32 px, the ten working pages of the website and the atlas scroll sideways at a 390 px window, by 92 to 125 px", "Older than the December 29 sitting. The closing checks record it and do not fail it. Listed for chat 17’s plan", "MS-A3b-11"],
          ]}},
         {'id': 'fourwidth', 'title': "What the four-width check found",
          'rows': [
