@@ -24,7 +24,9 @@ Every word the board shows is in apply3_board_data.py, beside this file: the car
 captions' forms and each picture's recipe. This script holds no sentence of its own. The one text it reads from
 elsewhere is the editor's table "Rows for Dustin by name" (work/handoffs/apply-3/20261229_Apply-3b-Editor-Notes.md),
 whose Today and Proposed cells stand in DR-508's table word for word, and chart S106's measure line and source line
-(work/build/chart-kit/specs/s106.json), which a sentence takes as {s106_measure} and {s106_source}.
+(work/build/chart-kit/specs/s106.json), which a sentence takes as {s106_measure} and {s106_source}. The creative
+director's scores are read as figures from work/handoffs/apply-3/20261230_Apply-3b-CD-Scores.json; each item's name is
+the data file's.
 
 It writes one page, work/boards/apply-3/20261215_Apply-3-Board.html, and pictures into work/boards/apply-3/img/ under
 names that start 20261229_, each a WebP with no loss. Its check files and the board's text for the copy editor go to
@@ -43,7 +45,7 @@ Where the pictures come from (each can be pointed elsewhere by its variable):
   stage 3's pairs                the design director's files in S/a3b/DD/pairs3 (OA_BOARD_PAIRS3): each pair two lossless
                                  crops of an export, stage 2's base and built; an enlargement is one sheet, stage 2 over
                                  built with an 8 px band between, which the recipe's "halves" cuts in two
-  built                          OA_BOARD_BUILT_EXPORTS, or the tree's exports; OA_BOARD_GUIDE, or S/close3/guide.html
+  built                          OA_BOARD_BUILT_EXPORTS, or the tree's exports; OA_BOARD_GUIDE, or S/close5/guide.html
 --shoot opens one browser a run, only when the chat's browser gate prints "OK to open one". A plate of the guide's
 page is photographed by apply3b_plate_shot.cjs; an export page at a stated density by a small script this file writes
 to scratch.
@@ -76,6 +78,7 @@ IMG = OUT / 'img'
 PAGE = OUT / '20261215_Apply-3-Board.html'
 HO = ROOT / 'work/handoffs/apply-3'
 EDITOR = HO / '20261229_Apply-3b-Editor-Notes.md'
+SCORES = HO / '20261230_Apply-3b-CD-Scores.json'
 _CHAT = Path('/tmp/claude-0/s/430769914178/scratchpad')
 SCRATCH = Path(os.environ.get('OA_BOARD_SCRATCH') or (_CHAT / 'a3b/BB/board' if _CHAT.exists() else Path(tempfile.gettempdir()) / 'oa-apply3-board'))
 GATE = Path(os.environ.get('OA_BROWSER_GATE') or (_CHAT / 'browsers.sh' if (_CHAT / 'browsers.sh').exists() else ROOT / 'work/build/scripts/phase-4/browsers_gate.sh'))
@@ -85,12 +88,13 @@ SRC = {
     'ed4': {'exports': _CHAT / 'a3b/BB/ed4' / _EX, 'guide': _CHAT / 'a3b/BB/out-ed4/guide.html'},
     'c42': {'exports': _CHAT / 'a3b/BB/c42', 'guide': None},
     'stage2': {'exports': _CHAT / 'stage2' / _EX, 'guide': _CHAT / 'close3/guide.html'},
+    'close4': {'exports': None, 'guide': _CHAT / 'close4/guide.html'},   # the page of stage 3's closing run, before the mends of December 30
     'pairs3': {'exports': Path(os.environ.get('OA_BOARD_PAIRS3') or _CHAT / 'a3b/DD/pairs3'), 'guide': None},
     'built': {'exports': Path(os.environ.get('OA_BOARD_BUILT_EXPORTS') or ROOT / 'work/build/exports/phase-4'),
-              'guide': Path(os.environ.get('OA_BOARD_GUIDE') or _CHAT / 'close3/guide.html')},
+              'guide': Path(os.environ.get('OA_BOARD_GUIDE') or _CHAT / 'close5/guide.html')},
 }
 CHECK_DIR = SCRATCH / 'check'
-TEXT_DUMP = SCRATCH / '20261229_Apply-3-Board-Text.md'
+TEXT_DUMP = SCRATCH / '20261230_Apply-3-Board-Text.md'
 SHOT_LOG = SCRATCH / 'pictures.json'     # where each picture came from and when; scratch, since the room allows no file beside the board
 PLATE_SHOT = ROOT / 'work/build/scripts/apply/apply3b_plate_shot.cjs'
 
@@ -372,7 +376,7 @@ def shoot(args):
             if 'svg' in spec:   # a master file drawn alone: its left edge on a whole pixel, on Newsprint
                 f = ROOT / spec['svg'][side]
                 url = tmp / f'{stem}-{side}.html'
-                url.write_text(f'<!doctype html><meta charset="utf-8"><title>{e(stem)}</title><body style="margin:0;background:#DCD9D2">'
+                url.write_text(f'<!doctype html><meta charset="utf-8"><title>{e(stem)}</title><body style="margin:0;background:{spec.get("ground", "#DCD9D2")}">'
                                f'<img src="file://{f}" alt="" style="position:absolute;left:{spec.get("left", 16)}px;top:{spec.get("top", 16)}px;height:{spec["height"]}px"></body>', encoding='utf-8')
                 if not f.is_file():
                     url = f
@@ -597,13 +601,35 @@ def sec_record():
         out.append(f'<h3 id="{e(g["id"])}">{inline(g["title"])}</h3>')
         if g.get('lede'):
             out.append(f'<p>{inline(fill(g["lede"]))}</p>')
-        if g.get('slot'):
+        if g.get('slot') and not D.FIGURES.get('final'):   # the main session's slot, drawn until the final figures are in
             out.append(slot(g['slot'], 'slot_main'))
         if g.get('rows'):
             out.append(rows_html(g['rows'], 4))
         if g.get('table'):
             out.append(words_table(g['table'], 'left'))
+        if g.get('scores'):
+            out.append(scores_table(g['scores']))
+        for v in g.get('views', []):
+            out.append(view(v))
+        if g.get('after_rows'):
+            out.append(rows_html(g['after_rows'], 4))
     return ''.join(out) + '</section>'
+
+
+def scores_table(s):
+    """The creative director's scores, read from its scores file at each build; the items' names are the data file's."""
+    if not SCORES.is_file():
+        return gap(fill(D.SAY['gap_scores'], {'label': SCORES.name}))
+    items = json.loads(SCORES.read_text(encoding='utf-8')).get('items') or {}
+    crit = s['criteria']
+    out = [f'<p class="vlabel">{inline(s["caption"])}{stop(s["caption"])}</p><table class="scores"><thead><tr><th scope="col">{inline(s["item_head"])}</th>'
+           + ''.join(f'<th scope="col" class="num">{inline(label)}</th>' for _, label in crit) + '</tr></thead><tbody>']
+    for key, name in s['items']:
+        if key not in items:
+            return gap(fill(D.SAY['gap_scores'], {'label': key}))
+        sc = items[key]['scores']
+        out.append(f'<tr><th scope="row">{inline(name)}</th>' + ''.join(f'<td class="num">{int(sc[k])}</td>' for k, _ in crit) + '</tr>')
+    return ''.join(out) + '</tbody></table>'
 
 
 def body_sha(page_html):
@@ -618,7 +644,7 @@ def sec_tested():
     out = [f'<section aria-labelledby="h-tested" id="tested"><h2 id="h-tested">{inline(T["title"])}</h2>', f'<p>{inline(T["lede"])}</p>']
     for key in ('tested', 'not_tested'):
         out.append(f'<h3 id="list-{key.replace("_", "-")}">{inline(T[key + "_title"])}</h3>')
-        if T.get(key + '_slot'):
+        if T.get(key + '_slot') and not D.FIGURES.get('final'):
             out.append(slot(T[key + '_slot'], 'slot_main'))
         out.append(rows_html(T[key], 4))
     S = D.SAY

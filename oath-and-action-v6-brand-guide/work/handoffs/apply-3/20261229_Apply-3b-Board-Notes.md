@@ -97,3 +97,54 @@ Kept current so a new run can go on from here. Times are UTC, read from the cloc
 - The words after the copy editor's rows went in, and every word of the third run (the B26 card, the five asks, the new record rows): no read by an editor.
 - The stage 3 pairs I did not check against the tree (26 of 30), and the built plates and pages taken again that I did not open.
 - Ask 1's White twin on Prussian: not drawn.
+
+## The fourth run, December 30, 02:15 to 02:22 UTC: the last build but one
+
+### Status
+
+- 02:15: resumed by the main session for what landed since the 00:48 build. The built page for new photographs is `S/close5/guide.html` (commit 178b175d), now the builder's default for `OA_BOARD_GUIDE`.
+- 02:17 to 02:20: three browser runs, each after the gate's own call read "OK to open one": the White twin of ask 1 (14 pictures), and Rule 16.11's failure plate at a 360 px window on `S/close4/guide.html` (today) and on `S/close5/guide.html` (built).
+- 02:21: `--check` passed on the build that stands. **Done. Nothing is half done.**
+
+### What changed on the board
+
+- **M1** is in stage 3's card (`c-b26`): one paragraph that says who asked and that the creative director's Must overruled the main session's first call, and two more rows in the card's table (K4 the sentence, K5 the row), today's words from `S/close4/guide.html` and built from `S/close5/guide.html`, read by script. The record's row "the row stays" is gone.
+- **A new block in the record, `fourwidth`,** "What the four-width check found": five short rows from the status note's last section, and the plate today beside built at 360 px with the switch ticked (it is ticked as the page loads), whole and with keys 2 and 3 enlarged four times.
+- **A new block in the record, `scores`,** "The creative director's scores": seven rows, the nine Shoulds with where each went, and the 33 items' scores as a table whose figures the builder reads from `20261230_Apply-3b-CD-Scores.json` at each build (the items' names are in the data file). The display type's evidence honesty prints as 3 with its condition, M1 as made, and the confirmation as pending.
+- **Ask 1's White twin on Prussian** (`c-q1`): seven more views, original (`work/build/assets/identity/prussian/20261229_L3-Horizontal-Print-Master-Prussian-White.svg`) beside the candidate twin.
+- **The poster's ink line** is in the record's table beside the Stone links row, in the editor's words from stage 2's text diff map, with today's line and the built line read from `S/open/guide.html` and `S/close5/guide.html`. This is the "fifth ink" I could not find in the first run.
+- **The storyboard frame's row** carries MS-A3b-3.
+- **The feed test** on the C1 card now reads "on four grounds, at 500 and 360 px", as Engineer M's status line of 19:09 gives it.
+- **The bytes** read 15,674,533 at commit 178b175d. `_F['page_now_at']` holds the words that say where the page stands. `_F['final'] = True` now takes the three slot lines (the bytes, Tested, Not tested) off the page; tried in memory, three slots become none.
+- The text file for a copy editor has a new name: `S/a3b/BB/board/20261230_Apply-3-Board-Text.md`, 1,270 lines.
+
+### Blocks that hold words written since the copy editor's 59 rows
+
+- New whole: `c-q1`, `c-q2`, `c-q3`, `c-q4`, `c-q5` and `reply` (panel 1's asks and reply line); `c-b26` (stage 3's card, with its table); `fourwidth`; `scores`.
+- Changed in part: `first` (the opening paragraph, the line over the asks, the fourth ruling); `landing` (its opening paragraph's last sentences); `c-c1` (the feed test's sentence); `c-l1` (its last sentence); `c-dr505` (its second paragraph); `stage3` (its opening paragraph); `c-spec17b` (its second, third and fourth paragraphs); `bytes` (three rows); `exports` (two new rows on stage 3); `left` (its opening line, and the rows for AL3-1, DD3b-1, EG3b-1, EP3b-1, MS-A3b-3 and the poster's ink line); `tested` (five stage 3 rows under Tested and two under Not tested).
+
+### For the main session at the close
+
+1. Edit `work/build/scripts/apply/apply3_board_data.py`: `_F['page_now']`, `_F['page_now_at']`, the two lists `TESTED['tested']` and `TESTED['not_tested']`, then `_F['final'] = True`.
+2. `cd /home/user/Dustin-s-Command-Center/oath-and-action-v6-brand-guide && python3 -I work/build/scripts/apply/apply3_board_build.py` builds the page and writes the text file.
+3. `bash /tmp/claude-0/s/430769914178/scratchpad/browsers.sh` on its own call; go on at "OK to open one".
+4. `python3 -I work/build/scripts/apply/apply3_board_build.py --check` builds, checks in one browser and builds again with the result in the Tested panel. Exit 0 is a pass.
+5. A build after any change to the page's body drops the check's line until `--check` runs again. A change inside the Tested panel alone keeps it.
+
+### Tested, in this run
+
+- The board's own check, 02:21 UTC, on the build of 301,331 bytes: axe 0 faults at 1440, 390 and 360 px in the light and the dark theme; the page scrolls sideways by 0 px; 73 in-page links, 0 unresolved; 259 pictures, 0 not loaded, 0 drawn at any width but the file's own.
+- The board's text check on the same build: clean, 0 gaps, no figure left unfilled.
+- The White twin's pictures hold two colors by count, Prussian #1F2D5A and White (two pictures read).
+- Pictures opened: Rule 16.11's plate today beside built, and its keys enlarged.
+- K4's and K5's words, and the poster's ink line, read from the built pages by script, never typed from memory.
+- The scores file holds 33 items, and the table draws 33 rows with no gap.
+- `_F['final'] = True` in memory: the record and the Tested panel draw no slot.
+
+### Not tested, in this run
+
+- The new words by an editor.
+- The White twin's fourteen pictures by eye.
+- The scores table by eye at a phone's width (axe and the sideways-scroll reading passed at 390 and 360 px).
+- The built plates against `S/close5/guide.html`: they were photographed on `S/close4/guide.html`, which the main session says differs only in Rule 06.4's words and Rule 16.11's failure plate. Neither is among those plates.
+- The creative director's confirmation of M1: pending, and the board says so.
