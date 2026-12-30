@@ -1,0 +1,234 @@
+{
+ "checked": "2026-12-30T02:05:44.149Z",
+ "page": "demo build (guide_build.py --demo), in a temporary folder",
+ "axe": "found",
+ "clean": {
+  "pass": true,
+  "failures": [],
+  "exemptions": [
+   {
+    "specimen": "s-demo-1-failure",
+    "skips": "contrast size scale"
+   },
+   {
+    "specimen": "s-demo-2-failure",
+    "skips": "contrast"
+   }
+  ],
+  "skippedTexts": 2
+ },
+ "plants": [
+  {
+   "test": "pageFrame",
+   "fault": "a page frame inside an image stage",
+   "expect": "caught",
+   "caught": true,
+   "verified": true,
+   "ok": true,
+   "message": "1440: 1 of 1 application kit page frame(s) not as the kit writes them (contract C4), first: {\"frame\":\"A90 1024-light\",\"specimen\":\"s-demo-app\",\"why\":[\"inside an image stage (set \\\"readable\\\": true)\"]}",
+   "alsoFlagged": []
+  },
+  {
+   "test": "specimenPicture",
+   "fault": "an image stage with words beside its hidden picture, heard again after its alt",
+   "expect": "caught",
+   "caught": true,
+   "verified": true,
+   "ok": true,
+   "message": "1440: 1 of 4 hidden picture(s) that do not hold their stage whole, hidden (DR-278 (b)): s-demo-pic; first: {\"specimen\":\"s-demo-pic\",\"children\":2,\"hidden\":true}",
+   "alsoFlagged": []
+  },
+  {
+   "test": "specimenPicture",
+   "fault": "an image stage whose picture is not hidden from the accessibility tree",
+   "expect": "caught",
+   "caught": true,
+   "verified": true,
+   "ok": true,
+   "message": "1440: 1 of 4 hidden picture(s) that do not hold their stage whole, hidden (DR-278 (b)): s-demo-pic; first: {\"specimen\":\"s-demo-pic\",\"children\":1,\"hidden\":false}",
+   "alsoFlagged": []
+  },
+  {
+   "test": "specimenPicture",
+   "fault": "an image stage whose hidden picture holds a link a keyboard still reaches",
+   "expect": "caught",
+   "caught": true,
+   "verified": true,
+   "ok": true,
+   "message": "1440: 1 image stage(s) whose hidden picture holds a control a keyboard still reaches: s-demo-pic; first: {\"specimen\":\"s-demo-pic\",\"tag\":\"a\",\"text\":\"A link\"}",
+   "alsoFlagged": []
+  },
+  {
+   "test": "specimenPicture",
+   "fault": "an image stage hidden behind an alt that lacks a word its picture holds, so a screen reader never hears it",
+   "expect": "caught",
+   "caught": true,
+   "verified": true,
+   "ok": true,
+   "message": "1440: 1 image stage(s) hidden behind an alt that lacks a word their picture holds, so a screen reader never hears it: s-demo-pic; first: {\"specimen\":\"s-demo-pic\",\"lacks\":[\"for\",\"hearing\",\"on\",\"tuesday\"]}",
+   "alsoFlagged": []
+  },
+  {
+   "test": "specimenPicture",
+   "fault": "an image stage whose alt lacks a word, left open so its words are heard twice and none is lost (allowed: must not be flagged)",
+   "expect": "not flagged",
+   "caught": false,
+   "verified": true,
+   "ok": true,
+   "message": null,
+   "alsoFlagged": []
+  },
+  {
+   "test": "specimenPicture",
+   "fault": "an image stage hidden behind an alt that carries every word, an inner hidden word and an inner name among them (allowed: must not be flagged)",
+   "expect": "not flagged",
+   "caught": false,
+   "verified": true,
+   "ok": true,
+   "message": null,
+   "alsoFlagged": []
+  },
+  {
+   "test": "specimenPicture",
+   "fault": "an image stage whose picture cuts two words with the span after r, the guide's and the kit's, and whose alt carries both words whole (Apply 3b, B26; allowed: must not be flagged)",
+   "expect": "not flagged",
+   "caught": false,
+   "verified": true,
+   "ok": true,
+   "message": null,
+   "alsoFlagged": [
+    "afterR"
+   ]
+  },
+  {
+   "test": "specimenPicture",
+   "fault": "the same picture with a word cut by a span that is no kerning span (it carries a second attribute), which the alt then lacks (Apply 3b)",
+   "expect": "caught",
+   "caught": true,
+   "verified": true,
+   "ok": true,
+   "message": "1440: 1 image stage(s) hidden behind an alt that lacks a word their picture holds, so a screen reader never hears it: s-demo-pic; first: {\"specimen\":\"s-demo-pic\",\"lacks\":[\"hea\",\"r\",\"ing\"]}",
+   "alsoFlagged": [
+    "afterR"
+   ]
+  },
+  {
+   "test": "under13",
+   "fault": "a 12 px text inside an image stage's hidden picture (the text check reads the picture)",
+   "expect": "caught",
+   "caught": true,
+   "verified": true,
+   "ok": true,
+   "message": "1440: 1 text item(s) under 13 px, first: {\"text\":\"Small words in the picture\",\"size\":12,\"where\":\"specimen s-demo-pic\"}",
+   "alsoFlagged": [
+    "typeScale"
+   ]
+  },
+  {
+   "test": "under13",
+   "fault": "a 12 px text under its own aria-hidden inside a hidden picture, skipped as any other hidden text (allowed: must not be flagged)",
+   "expect": "not flagged",
+   "caught": false,
+   "verified": true,
+   "ok": true,
+   "message": null,
+   "alsoFlagged": [
+    "typeScale"
+   ]
+  },
+  {
+   "test": "typeScale",
+   "fault": "a 576 by 1,024 px video frame whose end step sets at 38.4 px on three lines, 72 px exported (Apply 2, DR-466; allowed: must not be flagged)",
+   "expect": "not flagged",
+   "caught": false,
+   "verified": true,
+   "ok": true,
+   "message": null,
+   "alsoFlagged": [
+    "specimenAlt"
+   ]
+  },
+  {
+   "test": "typeScale",
+   "fault": "the same end step with the kit's span after r in two of its words (Apply 3b, B26; allowed: must not be flagged)",
+   "expect": "not flagged",
+   "caught": false,
+   "verified": true,
+   "ok": true,
+   "message": null,
+   "alsoFlagged": [
+    "specimenAlt"
+   ]
+  },
+  {
+   "test": "typeScale",
+   "fault": "the kit's span after r at 38.4 px in another part of the frame, its question (Apply 3b)",
+   "expect": "caught",
+   "caught": true,
+   "verified": true,
+   "ok": true,
+   "message": "1440: 1 specimen(s) with type off the D2-254 sizes: s-demo-app (38.4 px)",
+   "alsoFlagged": [
+    "specimenAlt"
+   ]
+  },
+  {
+   "test": "typeScale",
+   "fault": "the same end step at 40 px (Apply 2)",
+   "expect": "caught",
+   "caught": true,
+   "verified": true,
+   "ok": true,
+   "message": "1440: 1 specimen(s) with type off the D2-254 sizes: s-demo-app (40 px)",
+   "alsoFlagged": [
+    "specimenAlt"
+   ]
+  },
+  {
+   "test": "typeScale",
+   "fault": "the same end step at 38.4 px on six lines, past Spec 7.1's four (Apply 2)",
+   "expect": "caught",
+   "caught": true,
+   "verified": true,
+   "ok": true,
+   "message": "1440: 1 specimen(s) with type off the D2-254 sizes: s-demo-app (38.4 px)",
+   "alsoFlagged": [
+    "specimenAlt"
+   ]
+  },
+  {
+   "test": "typeScale",
+   "fault": "the end step at 38.4 px in a 960 by 540 px video frame, the wide shape (Apply 2)",
+   "expect": "caught",
+   "caught": true,
+   "verified": true,
+   "ok": true,
+   "message": "1440: 1 specimen(s) with type off the D2-254 sizes: s-demo-app (38.4 px)",
+   "alsoFlagged": [
+    "specimenAlt"
+   ]
+  }
+ ],
+ "clean_keys": {
+  "widths": [
+   1440,
+   390
+  ],
+  "sets": 1,
+  "specimens": 0,
+  "withKeys": 1,
+  "paths": 1,
+  "walks": 4,
+  "steps": 16,
+  "missing": [],
+  "problems": []
+ },
+ "clean_motion": {
+  "players": 0,
+  "failurePlates": 0,
+  "reduced": [],
+  "problems": []
+ },
+ "only": "Apply 3b|end step|image stage|hidden picture",
+ "pass": true
+}

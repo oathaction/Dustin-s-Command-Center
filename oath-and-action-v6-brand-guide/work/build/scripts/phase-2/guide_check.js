@@ -442,7 +442,16 @@ function audit(page) {
     // call 11: the words a picture holds and an alt carries, by the build's test (guide_build.py, picture_words and alt_words)
     const picWordSet = (txt) => new Set((String(txt || '').toLowerCase().replace(/\u2011/g, '-').replace(/\u00a0/g, ' ').match(/[a-z0-9]+(?:[.,'\u2019][a-z0-9]+)*/g)) || []);
     const picShut = (el, root) => { for (let e = el; e && e !== root; e = e.parentElement) { const n = e.tagName.toLowerCase(); if (n === 'style' || n === 'script' || n === 'defs' || e.getAttribute('aria-hidden') === 'true' || e.hasAttribute('hidden')) return true; } return false; };
-    const picWords = (root) => {
+    // Apply 3b (B26, Spec 17b; the main session, December 30, 2026, after the four-width run of 00:19 UTC): the span after
+    // r cuts a word's text into pieces for the drawing, never for a reader, so the words are read from a copy with each
+    // kerning span put back as its letter: the guide's (one class, kr, kw or kc-) and the kit's (one style attribute with
+    // letter-spacing alone), each holding one letter. Any other span still cuts a word, as before
+    const picKern = (el) => el.attributes.length === 1 && !el.childElementCount && [...el.textContent].length === 1
+      && (/^(?:k[rw]\d+|kw?c-[tsf]\d+)$/.test(el.getAttribute('class') || '') || /^letter-spacing:(?:0|-?[\d.]+em)$/.test(el.getAttribute('style') || ''));
+    const picWords = (root0) => {
+      const root = root0.cloneNode(true);
+      root.querySelectorAll('span').forEach((x) => { if (picKern(x)) x.replaceWith(document.createTextNode(x.textContent)); });
+      root.normalize();
       const out = new Set(); const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
       for (let n = w.nextNode(); n; n = w.nextNode()) if (n.parentElement && !picShut(n.parentElement, root)) picWordSet(n.textContent).forEach((x) => out.add(x));
       root.querySelectorAll('[aria-label]').forEach((el) => { if (!picShut(el, root)) picWordSet(el.getAttribute('aria-label')).forEach((x) => out.add(x)); });
@@ -641,7 +650,11 @@ function audit(page) {
       // (p.vf38-q[data-vf21-part="step"]) in the page of a video frame 576 by 1,024 px, at 38.4 px, on four lines or fewer.
       // The same step at another size or on a fifth line, another part of the frame at that size, and the step in a frame
       // of another shape are read as before
-      const endStep = (el, art, size) => {
+      // Apply 3b (B26, Spec 17b): the kit's span after r inside that paragraph (one style attribute with letter-spacing
+      // alone, one letter) is the step's own type, read with its paragraph
+      const stepKern = (x) => x.tagName === 'SPAN' && x.attributes.length === 1 && !x.childElementCount && [...x.textContent].length === 1 && /^letter-spacing:(?:0|-?[\d.]+em)$/.test(x.getAttribute('style') || '');
+      const endStep = (el0, art, size) => {
+        const el = stepKern(el0) && el0.parentElement ? el0.parentElement : el0;
         if (!art || !el.matches('p.vf38-q[data-vf21-part="step"]')) return false;
         const fr = art.closest('[data-oa-page-frame]');
         if (!fr || fr.getAttribute('data-oa-app-type') !== 'video-frame' || parseFloat(fr.getAttribute('data-w')) !== 576 || parseFloat(fr.getAttribute('data-h')) !== 1024) return false;
@@ -3489,6 +3502,8 @@ const PLANTS = [
   { key: 'specimenPicture', fault: 'an image stage hidden behind an alt that lacks a word its picture holds, so a screen reader never hears it', js: () => { document.querySelector('.rule .why').insertAdjacentHTML('beforeend', '<div class="plate-stage oa-surface-newsprint" data-specimen="s-demo-pic" role="img" aria-label="A notice, a fixture."><div data-oa-picture aria-hidden="true"><p>A notice for a hearing on Tuesday.</p></div></div>'); } },
   { key: 'specimenPicture', expect: false, fault: 'an image stage whose alt lacks a word, left open so its words are heard twice and none is lost (allowed: must not be flagged)', js: () => { document.querySelector('.rule .why').insertAdjacentHTML('beforeend', '<div class="plate-stage oa-surface-newsprint" data-specimen="s-demo-pic" role="img" aria-label="A notice, a fixture."><p>A notice for a hearing on Tuesday.</p></div>'); } },
   { key: 'specimenPicture', expect: false, fault: 'an image stage hidden behind an alt that carries every word, an inner hidden word and an inner name among them (allowed: must not be flagged)', js: () => { document.querySelector('.rule .why').insertAdjacentHTML('beforeend', '<div class="plate-stage oa-surface-newsprint" data-specimen="s-demo-pic" role="img" aria-label="A notice for a hearing on Tuesday, with its seal, a fixture."><div data-oa-picture aria-hidden="true"><p>A notice for a hearing on <span aria-hidden="true">x</span>Tuesday.</p><svg role="img" aria-label="Its seal" width="10" height="10"><title>seal</title></svg></div></div>'); } },
+  { key: 'specimenPicture', expect: false, fault: 'an image stage whose picture cuts two words with the span after r, the guide\'s and the kit\'s, and whose alt carries both words whole (Apply 3b, B26; allowed: must not be flagged)', js: () => { document.querySelector('.rule .why').insertAdjacentHTML('beforeend', '<div class="plate-stage oa-surface-newsprint" data-specimen="s-demo-pic" role="img" aria-label="A notice for a hearing on the survey, a fixture."><div data-oa-picture aria-hidden="true"><p>A notice for a hea<span class="kr0">r</span>ing on the su<span style="letter-spacing:0.0166em">r</span>vey.</p></div></div>'); } },
+  { key: 'specimenPicture', fault: 'the same picture with a word cut by a span that is no kerning span (it carries a second attribute), which the alt then lacks (Apply 3b)', js: () => { document.querySelector('.rule .why').insertAdjacentHTML('beforeend', '<div class="plate-stage oa-surface-newsprint" data-specimen="s-demo-pic" role="img" aria-label="A notice for a hearing, a fixture."><div data-oa-picture aria-hidden="true"><p>A notice for a hea<span class="kr0" title="r">r</span>ing.</p></div></div>'); } },
   { key: 'under13', fault: 'a 12 px text inside an image stage\'s hidden picture (the text check reads the picture)', js: () => { document.querySelector('.rule .why').insertAdjacentHTML('beforeend', '<div class="plate-stage oa-surface-newsprint" data-specimen="s-demo-pic" role="img" aria-label="Small words in the picture, a fixture."><div data-oa-picture aria-hidden="true"><p style="font-size:12px;margin:0">Small words in the picture</p></div></div>'); } },
   { key: 'under13', expect: false, fault: 'a 12 px text under its own aria-hidden inside a hidden picture, skipped as any other hidden text (allowed: must not be flagged)', js: () => { document.querySelector('.rule .why').insertAdjacentHTML('beforeend', '<div class="plate-stage oa-surface-newsprint" data-specimen="s-demo-pic" role="img" aria-label="Words in the picture, a fixture."><div data-oa-picture aria-hidden="true"><p style="margin:0">Words in the picture</p><p aria-hidden="true" style="font-size:12px;margin:0">Small hidden words</p></div></div>'); } },
   { key: 'specimenAlt', fault: 'a card figure (R4-3) whose group label is too short to name it', js: () => { document.querySelector('.rule .why').insertAdjacentHTML('beforeend', '<div class="plate-stage" data-specimen="s-14-t-card" role="group" aria-label="Cards, specimen"><figure class="oac-fig" data-oa-html><div class="oac-art oac-html" role="group" aria-label="Six facts"><ul class="oac-h-facts" role="list"><li class="oac-h-item">A fact</li></ul></div></figure></div>'); } },
@@ -3683,6 +3698,8 @@ const PLANTS = [
   { key: 'typeScale', fault: 'the fitted figure paragraph at 172 px in a 1,024 px web page frame, which is no card (Apply 2)', js: pageFramePlant('figNoCard') },
   // Apply 2 (B07, DR-466): the upright end frame's step at 38.4 px of its 576 px layout is allowed, and nothing wider
   { key: 'typeScale', expect: false, fault: 'a 576 by 1,024 px video frame whose end step sets at 38.4 px on three lines, 72 px exported (Apply 2, DR-466; allowed: must not be flagged)', js: pageFramePlant('vstep') },
+  { key: 'typeScale', expect: false, fault: 'the same end step with the kit\'s span after r in two of its words (Apply 3b, B26; allowed: must not be flagged)', js: pageFramePlant('vstepKern') },
+  { key: 'typeScale', fault: 'the kit\'s span after r at 38.4 px in another part of the frame, its question (Apply 3b)', js: pageFramePlant('vstepKernOther') },
   { key: 'typeScale', fault: 'the same end step at 40 px (Apply 2)', js: pageFramePlant('vstepSize') },
   { key: 'typeScale', fault: 'the same end step at 38.4 px on six lines, past Spec 7.1\'s four (Apply 2)', js: pageFramePlant('vstepLines') },
   { key: 'typeScale', fault: 'another part of the same frame, its question, at 38.4 px (Apply 2)', js: pageFramePlant('vstepOther') },
@@ -4084,6 +4101,8 @@ function pageFramePlant(variant) {
     : variant === 'platform' ? plat : variant === 'platformOurs' ? platOurs
     : variant === 'image' ? img(true) : variant === 'imageUnmarked' ? img(false)
     : variant === 'vstep' || variant === 'vstepWide' ? vstep('step', 38.4, 'Comment on the survey by January 4, 2027.')
+    : variant === 'vstepKern' ? vstep('step', 38.4, 'Comment on the su<span style="letter-spacing:0.0166em">r</span>vey by Janua<span style="letter-spacing:0.0166em">r</span>y 4, 2027.')
+    : variant === 'vstepKernOther' ? vstep('question', 38.4, 'Which age g<span style="letter-spacing:-0.0283em">r</span>oups reported voting?')
     : variant === 'vstepSize' ? vstep('step', 40, 'Comment on the survey by January 4, 2027.')
     : variant === 'vstepLines' ? vstep('step', 38.4, 'Comment on the American Community Survey and the Puerto Rico Community Survey by January 4, 2027.')
     : variant === 'vstepOther' ? vstep('question', 38.4, 'Which age groups reported voting?')

@@ -132,7 +132,7 @@
    },
    "sign": false,
    "ori": "vertical",
-   "min_draw": 270,
+   "min_draw": 262,
    "keys": [
     [
      "shared_safe",
