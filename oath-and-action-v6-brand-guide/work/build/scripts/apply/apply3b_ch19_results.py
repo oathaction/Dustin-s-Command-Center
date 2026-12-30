@@ -10,14 +10,14 @@ Usage (from the project folder):
         --other-log     <Other-Checks-Log.txt>                  the veraPDF lines ("verapdf FILE isCompliant=... failedRules=...")
         --commit 178b175d [--page-name "..."] --out <results.json>
       optional:
-        --guide-log FILE        the guide check's log, named in 'runs' and read for nothing
-        --verapdf-reports GLOB  veraPDF's XML reports, read for the profile's name and each file's failed rules
-        --plants FILE           the results of the chosen plants of the check's self-test (counted for one Not tested row)
-        --print-log FILE        apply3b_print_page.cjs's line of facts, then "pages N"
-        --print-words FILE      pdftotext -bbox of that print's PDF (every word with its box)
-        --page FILE             the page itself, read for its bytes, its disclosures and its @page rules
-        --print-open            the print's findings are open in the Deferred Fixes Register, so the line prints as open
-        --rehearse              write even when a file fails or does not bear out a line; --out must be outside the project
+        --guide-log FILE          the guide check's log, named in 'runs' and read for nothing
+        --verapdf-reports GLOB    veraPDF's XML reports, read for the profile's name and each file's failed rules
+        --plants FILE             the results of the chosen plants of the check's self-test (counted for one Not tested row)
+        --print-log FILE          apply3b_print_page.cjs's line of facts, then "pages N", then "page printed: ..."
+        --print-disclosures FILE  apply3b_print_details.py's result: which disclosures' words the print's text holds
+        --print-word-boxes FILE   apply3b_print_word_boxes.py's result: where the print's words sit on the paper
+        --about-note TEXT         a sentence for 'about' (the record only; the plate does not print it)
+        --rehearse                write even when a file fails or does not bear out a line; --out must be outside the project
 
 What it holds to:
     No figure is typed here. Each comes from one of the files above, from the check's own source (its tags, its two
@@ -25,6 +25,8 @@ What it holds to:
     when its file bears it out: need() stops the script otherwise (with --rehearse the line is left out and listed under
     'rehearsal'). The script stops when the guide check's "pass" is not true, when the closing checks or the token tests
     did not pass, and when the build report lists a warning.
+    No line carries "open": true. “To fix before launch” is a promise the client makes, and no answer of his names one of
+    these findings (the main session's ruling, December 30, 2026). The line states the figures and the register holds the rows.
     The sentence forms are Apply 1's (work/handoffs/apply-1/20261210_Apply-1-Ch19-Results.json). The words that say what
     a test does are fixed here and were read against guide_check.js and closing_checks.cjs on December 30, 2026; a change
     to what a test does needs a change here.
@@ -46,6 +48,7 @@ CHECK_SRC = ROOT / 'work/build/scripts/phase-2/guide_check.js'
 CLOSING_SRC = ROOT / 'work/build/scripts/phase-4/closing_checks.cjs'
 PRINT_SRC = ROOT / 'work/build/scripts/apply/apply3b_print_page.cjs'
 AXE_PKG = ROOT / 'work/build/node_modules/axe-core/package.json'
+FONT_MANIFEST = ROOT / 'work/build/assets/fonts/20261111_Font-Manifest.json'
 FORM_KEYS = ROOT / 'work/build/guide/code/c-18-form.keys.json'
 SPEC_KEYS = ROOT / 'work/build/guide/specimens'
 APPLY1 = 'work/handoffs/apply-1/20261210_Apply-1-Ch19-Results.json'
@@ -114,68 +117,22 @@ def empty(x):
 
 # --------------------------------------------------------------------------------------------- the print's two files
 def read_print_log(p):
-    """One JSON line of facts from apply3b_print_page.cjs, then a line "pages N"."""
-    facts = pages = None
+    """One JSON line of facts from apply3b_print_page.cjs, a line "pages N", and a line "page printed: ..."."""
+    facts = pages = named = None
     for line in pathlib.Path(p).read_text(encoding='utf-8').splitlines():
         if facts is None and line.startswith('{'):
             facts = json.loads(line)
         m = re.match(r'pages\s+(\d+)\b', line)
         if m:
             pages = int(m.group(1))
+        if line.startswith('page printed:'):
+            named = line[len('page printed:'):].strip()
     need(facts and 'facts' in facts, f'{p} holds no line of facts (the print failed, or has not ended)')
-    return facts, pages
-
-
-def read_print_words(p):
-    """pdftotext -bbox: per page, its width and each word's box. Returns the pages and every word in the file's order."""
-    pages, words = [], []
-    for line in open(p, encoding='utf-8', errors='replace'):
-        m = re.search(r'<page width="([\d.]+)" height="([\d.]+)"', line)
-        if m:
-            pages.append({'w': float(m.group(1)), 'h': float(m.group(2)), 'left': None, 'cut': 0})
-            continue
-        m = re.search(r'<word xMin="([-\d.]+)" yMin="[-\d.]+" xMax="([-\d.]+)" yMax="[-\d.]+">(.*?)</word>', line)
-        if m and pages:
-            x0, x1 = float(m.group(1)), float(m.group(2))
-            pg = pages[-1]
-            pg['left'] = x0 if pg['left'] is None else min(pg['left'], x0)
-            pg['cut'] += x0 < -0.5 or x1 > pg['w'] + 0.5
-            words.append(html.unescape(m.group(3)))
-    return pages, words
+    return facts, pages, named
 
 
 def squeeze(t):
     return re.sub(r'[\s\u00a0\u00ad\u200b]+', '', t).lower()
-
-
-def disclosures_in_print(page_html, words):
-    """For each <details> of the page: does the print's text hold a run of five words that only that disclosure's
-    body holds? A disclosure whose every run of words also stands elsewhere on the page cannot be told and is left out."""
-    body = re.sub(r'<(style|script|template)\b.*?</\1>', ' ', page_html, flags=re.S | re.I)
-    text = lambda x: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', x))).strip()
-    whole, printed = squeeze(text(body)), squeeze(''.join(words))
-    stack, out = [], []
-    for m in re.finditer(r'<details\b[^>]*>|</details>', body):
-        if m.group(0).startswith('</'):
-            need(stack, 'a </details> with no <details> before it')
-            a = stack.pop()
-            inner = body[a:m.start()]
-            s = inner.find('</summary>')
-            ws = text(inner[s + 10:] if s >= 0 else inner).split(' ')
-            tried = found = 0
-            for i in range(0, max(0, len(ws) - 5), 3):
-                run = squeeze(''.join(ws[i:i + 5]))
-                if len(run) < 18 or whole.count(run) != 1:
-                    continue
-                tried += 1
-                found += run in printed
-                if tried >= 12:
-                    break
-            out.append({'summary': text(inner[:s]) if s >= 0 else '', 'tried': tried, 'found': found})
-        else:
-            stack.append(m.end())
-    need(not stack, 'a <details> that never closes')
-    return out
 
 
 # ------------------------------------------------------------------------------------------------------- the writer
@@ -201,12 +158,6 @@ def build(a):
         stops.append(f'the closing checks read {C["guide"]} and the build report is for {B["page"]}')
     if runs[0]['structure']['rules'] != B['rules']:
         stops.append(f'the check counted {runs[0]["structure"]["rules"]} rules and the build report {B["rules"]}')
-    page_html = None
-    if a.page:
-        raw = pathlib.Path(a.page).read_bytes()
-        if len(raw) != B['bytes']:
-            stops.append(f'{a.page} is {len(raw):,} bytes and the build report says {B["bytes"]:,}')
-        page_html = raw.decode('utf-8')
     if stops and not a.rehearse:
         raise SystemExit('stopped, nothing written:\n  ' + '\n  '.join(stops))
 
@@ -287,8 +238,12 @@ def build(a):
         plates = re.search(r'const HEADING_PLATES = \[([^\]]*)\]', src)
         need(plates, 'the check no longer names its heading plates')
         k = len(re.findall(r"'[^']+'", plates.group(1)))
-        return (f'At every width the page held {span(s["headings"] for s in S)} headings with one h1 and no skipped level, and no heading '
-                f'stood inside a specimen outside the {w(k)} plates that keep headings of their own.')
+        counts = [s['headings'] for s in S]
+        first = (f'The page held {n(counts[0])} headings, with one h1 and no skipped level, at every width.' if len(set(counts)) == 1 else
+                 f'The page held {span(counts)} headings, depending on the width, with one h1 and no skipped level at every width.')
+        return first + (' The only headings inside a specimen stood in the one plate that keeps headings of its own.' if k == 1 else
+                        f' The only headings inside a specimen stood in the {w(k)} plates that keep headings of their own.' if k else
+                        ' No heading stood inside a specimen.')
 
     def forms():
         K = G['keys']
@@ -306,8 +261,8 @@ def build(a):
         need(all(str(links) in f['byNumber']['status'] and f['none'].startswith('No rule number') for f in F), 'the search’s status line')
         return (f'Chapter 18’s form, walked by keyboard in both themes at {px(K["widths"])}, kept the email field from reading as wrong while '
                 f'it was typed; sent with two mistakes, it moved focus to the first field to fix and marked both fields invalid; sent right, '
-                f'its button read “Sending” and its status line said the reader was signed up. The guide’s own search, asked for {asked} at '
-                f'each width, listed {n(links)} rules and said so in its status line, and for a word that no rule holds its line said that '
+                f'its button read “Sending” and its status line said the reader was signed up. Asked for {asked} at each width, the guide’s own '
+                f'search listed {n(links)} rules and said so in its status line. Asked for a word that no rule holds, it said there that '
                 f'nothing matched.')
 
     def text_size():
@@ -321,20 +276,27 @@ def build(a):
         need(all(empty(t['outside']) for v in ts.values() for t in v), 'a tracker numeral outside its disc')
         sizes = sorted({int(k.split('-')[1]) for k in ts})
         tw = sorted({int(k.split('-')[0]) for k in ts}, reverse=True)
-        side = []
-        for k, v in sorted(ts.items(), key=lambda kv: [-int(x) for x in kv[0].split('-')]):
-            over = [t['overflow'] for t in v if t['overflow']]
-            if over:
-                x, s = k.split('-')
-                side.append(f'at {x} px with {s} px text {"all " + w(len(v)) if len(over) == len(v) else w(len(over))} did, by {span(over)} px')
+        said = []
+        for x in tw:
+            mine = {s: [t['overflow'] for t in ts[f'{x}-{s}'] if t['overflow']] for s in sorted(sizes, reverse=True)}
+            if not any(mine.values()):
+                said.append(f'At {x} px no working page scrolled sideways at ' + ('either size.' if len(sizes) == 2 else 'any of those sizes.'))
+                continue
+            parts = []
+            for s, over in mine.items():
+                k, all_ = len(over), len(ts[f'{x}-{s}'])
+                if not parts:
+                    who = 'no working page' if not k else f'all {w(all_)} working pages' if k == all_ else 'one working page' if k == 1 else f'{w(k)} working pages'
+                    parts.append(f'At {x} px with {s} px text {who} scrolled sideways' + (f', by {span(over)} px' if k else ''))
+                else:
+                    parts.append(f'at {x} px with {s} px text ' + ('none did' if not k else (f'all {w(all_)} did' if k == all_ else 'one did' if k == 1 else f'{w(k)} did') + f', by {span(over)} px'))
+            said.append(', and '.join(parts) + '.')
         numerals = sum(t['numerals'] for t in next(iter(ts.values())))
         return (f'At the default text size no width scrolled sideways outside a scroll frame, and none of the {w(n_pages)} working pages '
                 f'scrolled sideways at any of the {w(len(c_widths))} widths. With text at 200 percent at {px(zoom)}, and with WCAG’s text '
                 f'spacing at {px(spacing)}, the page did not scroll sideways and no control clipped its words. With the browser’s own text '
                 f'size set to {listed(sizes)} px at {px(tw)}, each of the {n(numerals)} tracker numerals on the working pages stayed inside its '
-                f'disc. '
-                + (f'The check records a sideways scroll at those sizes and does not fail it: {', and '.join(side)}.' if side
-                   else 'No working page scrolled sideways at those sizes.'))
+                f'disc. The check records a sideways scroll at those sizes and does not fail it. ' + ' '.join(said))
 
     def motion():
         M = G['motion']
@@ -350,12 +312,17 @@ def build(a):
         flat = [f for v in F.values() for f in v]
         need(all(f['under_3'] == 0 for f in flat), 'a drawing under 3 to 1 in forced colors')
         fw = sorted({int(k.split('-')[0]) for k in F}, reverse=True)
-        missed = sum(f['not_measured'] for f in flat)
+        missed = sum(f['not_measured'] for f in flat)      # closing_checks.cjs: drawings is the measured ones, not_measured stands beside it
+        took = n(sum(f['drawings'] for f in flat))
+        low = min(f['lowest'] for f in flat if f['lowest'] is not None)
         return (f'With forced colors emulated at each width, {span(r["stageB"]["glyphParts"] for r in runs)} glyph parts kept their contrast, '
                 f'and the masthead’s wordmark drew in one color in the dark and the light palette. On the {w(n_pages)} working pages, in a '
-                f'light and a dark contrast theme at {px(fw)}, {n(sum(f["drawings"] for f in flat))} readings of a drawing outside a chart '
-                f'each came to 3 to 1 or more against the ground around it, the lowest {min(f["lowest"] for f in flat if f["lowest"] is not None)} to 1'
-                + (f'; {w(missed)} could not be measured.' if missed else '.'))
+                f'light and a dark contrast theme at {px(fw)}, '
+                + (f'{took} contrast readings of drawings outside charts each came to 3 to 1 or more against the ground around the drawing, '
+                   f'the lowest at {low} to 1.' if not missed else
+                   f'each of the {took} contrast readings the check could take of drawings outside charts came to 3 to 1 or more against the '
+                   f'ground around the drawing, the lowest at {low} to 1. ' + ('One more reading' if missed == 1 else f'{w(missed, True)} more readings')
+                   + ' could not be taken.'))
 
     def dark():
         L = [r['lightOnDark'] for r in runs]
@@ -364,11 +331,13 @@ def build(a):
         reach = re.search(r'const RP_REACH = (\d+);', src)
         need(reach and empty(R['hits']) and R['sends'] == R['forms'], 'red beside Prussian')
         need(R['exempt'] == sum('red' in e['skips'].split() for e in runs[0]['specimens']['exemptions']), 'the red exemptions do not add up')
-        return (f'With the device set to dark, every element kept its light colors, {span(x["elements"] for x in L)} of them by width, so '
-                f'the guide stays on Newsprint. At {R["width"]} px no Pillar Red pixel sat within {reach.group(1)} px of a Prussian one. The '
-                f'check read the pixels of each stage that holds both colors or a picture, {n(R["captured"])} of {n(R["stages"])} stages with '
-                f'both themes of each live component included, and read them again after Send was pressed in {n(R["sends"])} of '
-                f'{n(R["forms"])} forms. It left out the {n(R["exempt"])} plates labeled as failures of the red rules.')
+        els = [x['elements'] for x in L]
+        return ('With the device set to dark, ' + (f'all {n(els[0])} elements kept their light colors' if len(set(els)) == 1 else
+                f'every element kept its light colors, {span(els)} elements depending on the width') + ', so the guide stays on Newsprint. '
+                f'At {R["width"]} px the check read the pixels of each stage that holds both colors or a picture, {n(R["captured"])} of '
+                f'{n(R["stages"])} stages, counting both themes of each live component. No Pillar Red pixel sat within {reach.group(1)} px of a '
+                f'Prussian one, and none did when the check read again after Send was pressed in {n(R["sends"])} of {n(R["forms"])} forms. It '
+                f'left out the {n(R["exempt"])} plates labeled as failures of the red rules.')
 
     def code():
         Cd = [r['code'] for r in runs]
@@ -391,10 +360,12 @@ def build(a):
         Pr = [(r['width'], r['oneDrawingPrint']) for r in runs if r.get('oneDrawingPrint')]
         need(all(empty(o['problems']) for o in One) and len({o['marks'] for o in One}) == 1, 'a mark shows more or fewer than one drawing')
         need(Pr and all(empty(o['problems']) and all(s['shown'] in ('d', 's') for s in o['shown']) for _, o in Pr), 'a mark under print styles')
-        return (f'Each of the {n(Fs[0]["pairs"])} drawings that switch, {n(Fs[0]["pairs48"])} of them 48 px tall and the rest 24 px, showed '
-                f'its fit alone at 1x at {all_w}, and its master alone ' + listed(f'at {h["dpr"]}x at {h["width"]} px' for h in H) + '. Each of '
-                f'the {w(One[0]["marks"])} places that hold more than one drawing of a mark showed one alone on each of those screens. Under '
-                f'print styles at {px([x for x, _ in Pr])} each showed one, and none showed a pixel drawing.')
+        return (f'The page holds {n(Fs[0]["pairs"])} drawings that switch with the screen, {n(Fs[0]["pairs48"])} of them 48 px tall and the '
+                f'rest 24 px. Each showed its fit, the drawing set on whole pixels, alone at 1x at {all_w}, and its master alone '
+                + listed(f'at {h["dpr"]}x at {h["width"]} px' for h in H) + f'. Each of the {w(One[0]["marks"])} places that hold more than one '
+                f'drawing of a mark showed one alone on each of those screens, the drawing its rule names for that screen. With the page’s '
+                f'print styles on at {px([x for x, _ in Pr])}, each of those places showed one drawing, and none showed a pixel drawing, '
+                f'the kind made for a 1x screen.')
 
     def after_r():
         A = [r['afterR'] for r in runs]
@@ -405,21 +376,38 @@ def build(a):
         lines = [x for _, x in read][0]['readers']
         same = lambda p, q: squeeze(p) == squeeze(q)
         need(all(same(x['name'], x['text']) and same(x['copy'], x['text']) and x['found'] and all(x['found'].values()) for x in lines), 'a line reads apart from its words')
-        need(len({len(x['exempt']) for x in A}) == 1, 'the exempt runs differ by width')
-        return (f'In the title, section and figure styles each r that a letter follows stands alone in a span, which gives the pair the '
-                f'font’s own spacing: {span(x["spans"] for x in A)} such spans at each of the {w(len(widths))} widths, with '
-                f'{w(len(A[0]["exempt"]))} runs the check exempts left as written. A reader’s own text spacing still applies to each span. At {px([x for x, _ in read])} the check read the {n(len(lines))} lines of the guide’s own '
-                f'words that hold one. Each line’s name in the browser’s accessibility tree, its copied text and a search for each of '
-                f'its words gave the words whole.')
+        need(len({json.dumps(x['exempt'], sort_keys=True) for x in A}) == 1, 'the exempt runs differ by width')
+        ex = A[0]['exempt']
+        marked = [e for e in ex if e['why'].startswith('data-check-exempt') and e['where'].endswith('-failure')]
+        dates = [e for e in ex if e['why'] == 'a date']
+        need(len(marked) + len(dates) == len(ex), 'an exempt run with a reason this line does not know')
+        why = [f'{w(len(marked))} in ' + ('a failure plate marked to keep its fault' if len(marked) == 1 else 'failure plates marked to keep their fault')] if marked else []
+        why += [f'{w(len(dates))} that ' + ('is a date' if len(dates) == 1 else 'are dates')] if dates else []
+        spans = [x['spans'] for x in A]
+        return ('In the title, section and figure styles the page puts each r that comes before a letter in a span, a piece of code the '
+                'reader never sees, so the two letters take the font’s own spacing. The check found '
+                + (f'{n(spans[0])} such spans at each of the {w(len(widths))} widths.' if len(set(spans)) == 1 else f'{span(spans)} such spans, depending on the width.')
+                + ('' if not ex else (' It exempts one run of text, which stays as written: ' if len(ex) == 1 else f' It exempts {w(len(ex))} runs of text, which stay as written: ')
+                   + ', and '.join(why) + '.')
+                + f' A reader’s own text spacing still applies to each span. At {px([x for x, _ in read])} the check read the {n(len(lines))} '
+                f'lines of the guide’s own words that hold a span. It read each line’s name in the browser’s accessibility tree, the page as '
+                f'the browser hands it to a screen reader, then copied the line and searched for each of its words. The words came out '
+                f'whole each time.')
 
     def fonts():
         FL = G['fontsLocal']
         need(G['fonts'] == 'embedded' and FL and all(empty(f['problems']) and f['rules'] == f['dataRules'] and f['blocked'] == 0
              and all(x['loaded'] == x['faces'] for x in f['loads']) for f in FL), 'a font came from outside the file')
         need(len({(f['rules'], len(f['loads'])) for f in FL}) == 1 and len({tuple(r['fonts']) for r in runs}) == 1, 'the fonts differ by width')
-        return (f'The page loads its {w(len(runs[0]["fonts"]))} families from the file itself: each of its {w(FL[0]["rules"])} font rules '
-                f'holds its font as data, and with the network shut at {px([f["width"] for f in FL])} each of the {w(len(FL[0]["loads"]))} '
-                f'faces the check asked for loaded and the page made no request for a font.')
+        fam = runs[0]['fonts']
+        kept = load(FONT_MANIFEST)['subsets_kept']
+        need(len(fam) * len(kept) == FL[0]['rules'] == B['fonts']['files'], 'the font rules are not one for each family and set of letters')
+        asked = collections.Counter(re.search(r'"([^"]+)"', x['face']).group(1) for x in FL[0]['loads'])
+        need(set(asked) == set(fam), 'the check asked for a face of another family')
+        faces = [f'{w(k)} weights of {f}' if k > 1 else f'one of {f}' for f, k in asked.items()]
+        return (f'The page loads its {w(len(fam))} font families from the file itself, because each of the {w(FL[0]["rules"])} font rules '
+                f'in its code, {w(len(kept))} for each family, holds its font as data. With the network shut at {px([f["width"] for f in FL])}, '
+                f'each of the {w(len(FL[0]["loads"]))} faces the check asked for loaded: {listed(faces)}. The page made no request for a font.')
 
     def email():
         E = {int(k): v for k, v in C['email'].items() if k.isdigit()}
@@ -471,7 +459,7 @@ def build(a):
     printed = {}
 
     def print_line():
-        facts, count = read_print_log(a.print_log)
+        facts, count, named = read_print_log(a.print_log)
         f = facts['facts']
         script = PRINT_SRC.read_text(encoding='utf-8')
         pdf_call = re.search(r'\.pdf\(\{([^}]*)\}\)', script)
@@ -480,40 +468,56 @@ def build(a):
         grounds = 'printBackground: true' in pdf_call.group(1)
         asked_margin = 'margin' in pdf_call.group(1)
         need(paper and count, 'the log holds no page count, or the script names no paper')
+        # the page the print read: the log's own line names it, and it must be the build report's page
+        need(named and a.commit in named and str(pathlib.Path(B['page'])) in named and f'({n(B["bytes"])} bytes)' in named,
+             'the print log does not name this build’s page, its commit and its bytes')
         need(not f['masthead_shown'] and not f['rail_shown'], 'the masthead or the rail prints')
         s = (f'One print of the page to PDF from Chromium, on {paper.group(1)} paper' + (' with backgrounds on' if grounds else '')
-             + f', made {n(count)} pages. The masthead and the navigation rail did not print.')
-        printed.update(pages=count, facts=f, findings=False)
-        if a.print_words and page_html is not None:
-            pgs, words = read_print_words(a.print_words)
-            need(len(pgs) == count, f'the word boxes hold {len(pgs)} pages and the log says {count}')
-            need(len({(p['w'], p['h']) for p in pgs}) == 1 and (pgs[0]['w'], pgs[0]['h']) == (612.0, 792.0) and paper.group(1) == 'Letter', 'the paper is not Letter')
-            D = disclosures_in_print(page_html, words)
-            need(len(D) == f['details'], f'the page holds {len(D)} disclosures and the print counted {f["details"]}')
-            told = [d for d in D if d['tried']]
-            there = [d for d in told if d['found']]
-            lost = [d['summary'] for d in told if not d['found']]
-            have = [p for p in pgs if p['left'] is not None]
-            flush = sum(p['left'] < 1 for p in have)
-            cut = sum(1 for p in pgs if p['cut'])
-            at_page = len(re.findall(r'@page\b', page_html))
-            printed.update(disclosures=len(D), told=len(told), there=len(there), lost=lost, with_words=len(have), flush=flush, cut=cut,
-                           cut_words=sum(p['cut'] for p in pgs), at_page=at_page, asked_margin=asked_margin, findings=bool(flush or cut))
-            need(len(there) * 10 >= len(told) * 9, 'fewer than nine in ten of the disclosures that can be told are in the print’s text')
-            s += (f' Before the print {n(f["details_closed"])} of the page’s {n(f["details"])} disclosures stood closed, and the print opened '
-                  f'them: its text holds the words of {n(len(there))} of the {n(len(told))} disclosures whose words stand nowhere else on the page'
-                  + (f', and lacks those of one, “{lost[0]}”.' if len(lost) == 1 else f', and lacks those of {w(len(lost))}.' if lost else '.'))
-            if at_page == 0 and not asked_margin:
-                s += (f' The page sets no paper margin and this print asked for none: on {n(flush)} of the {n(len(have))} pages that hold '
-                      f'words the first word starts at the paper’s left edge' + (f', and on {n(cut)} pages a word runs past an edge of the paper.' if cut else '.'))
-            elif cut:
-                s += f' On {n(cut)} pages a word runs past an edge of the paper.'
+             + f', made {n(count)} pages. The masthead and the navigation rail did not print. The page has {n(f["details"])} disclosures, the '
+             f'parts a reader opens and closes, and {n(f["details_closed"])} stood closed before the print.')
+        printed.update(pages=count, named=named)
+        D = load(a.print_disclosures) if a.print_disclosures else None
+        X = load(a.print_word_boxes) if a.print_word_boxes else None
+        if D:
+            need(D['page']['bytes'] == B['bytes'] and D['pdf']['bytes'] == facts['bytes'] and D['pdf']['pages'] == count
+                 and D['disclosures'] == f['details'], 'the disclosures file is for another page or another print')
+            told, there, lost = D['with_words_found_nowhere_else'], D['of_those_in_the_print'], D['of_those_not_in_the_print']
+            need(told == there + len(lost) and there * 10 >= told * 9, 'fewer than nine in ten of the disclosures that can be told are in the print’s text')
+            s += (f' For {n(told)} of the {n(D["disclosures"])} the words stand nowhere else on the page, so a script looked for those words in '
+                  f'the PDF’s text. ' + (f'It holds the words of all {n(told)}, so the print opened the closed ones among them.' if not lost else
+                                         f'It holds the words of {n(there)}, so the print opened the closed ones among them.'))
+            for name in lost:
+                row = [r for r in D['rows'] if r['summary'] == name and r['runs_tried'] and not r['runs_in_print']]
+                need(len(row) == 1, f'“{name}” is not one row of the disclosures file')
+                panels = row[0].get('panels')
+                if panels:
+                    whole = [x['page'] for x in panels if x['runs'] and x['runs_in_print'] == x['runs']]
+                    need(len(lost) == 1, 'more than one disclosure in panels is missing from the print')
+                    s += (f' The last, “{name}”, holds {n(len(panels))} pages of text and shows one at a time. '
+                          + (('It opened too: the' if row[0].get('body_follows_summary_in_print') else 'The')
+                             + f' print holds the words of page {whole[0]} whole, and of no other page whole.' if len(whole) == 1 else
+                             f'The print holds the words of {w(len(whole))} of its pages whole.' if whole else 'The print holds none of its pages whole.'))
+                else:
+                    s += f' The words of “{name}” are not in the print’s text.'
+            if D['cannot_tell']:
+                s += (f' The comparison cannot tell for the other {n(D["cannot_tell"])} disclosures, whose words also stand elsewhere on the page.')
+            printed.update(disclosures={k: D[k] for k in ('disclosures', 'with_words_found_nowhere_else', 'of_those_in_the_print', 'of_those_not_in_the_print', 'cannot_tell')})
         else:
-            s += (f' Under print styles, before the print, {n(f["details_closed"])} of the page’s {n(f["details"])} disclosures stood closed; '
-                  f'no file here says whether the print opened them.')
-        if a.print_open:
-            need(printed['findings'], '--print-open is set and the print’s files hold no finding to keep open')
-        return {'result': s, 'open': True} if a.print_open else s
+            s += ' No file here says whether the print opened them.'
+        if X:
+            need(X['pdf']['bytes'] == facts['bytes'] and X['pages'] == count, 'the word boxes are for another print')
+            need(X['paper_pt'] == [{'width': 612.0, 'height': 792.0}] and paper.group(1) == 'Letter', 'the paper is not Letter')
+            flush, cut = X['first_word_at_the_left_edge']['pages'], X['word_past_an_edge']['pages']
+            at_page = D['page']['at_page_rules'] if D else None
+            if at_page == 0 and not asked_margin:
+                s += ' The page sets no paper margin, and this print asked for none.'
+            if flush or cut:
+                s += (f' On {n(flush)} of the {n(X["pages_with_words"])} pages that hold words, the first word starts at the paper’s left edge'
+                      if flush else ' No page’s first word starts at the paper’s left edge')
+                s += f', and on {n(cut)} pages a word runs past an edge of the paper.' if cut else ', and no word runs past an edge of the paper.'
+            printed.update(word_boxes={'pages_with_words': X['pages_with_words'], 'first_word_at_the_left_edge': flush, 'word_past_an_edge': cut,
+                                       'at_page_rules': at_page, 'print_asked_for_a_margin': asked_margin})
+        return s
 
     table = [('Automated rules', automated), ('Contrast', contrast), ('Keyboard and focus', keyboard), ('Reading order and headings', headings),
              ('Forms and messages', forms), ('Text at 200 percent and 320 px', text_size), ('Reduced motion', motion), ('Forced colors', forced),
@@ -548,7 +552,7 @@ def build(a):
         ('320 px', f'The check’s narrowest width is {min(widths)} px.' if min(widths) > 320 else None),
         ('Long labels', 'No run filled the components with the atlas’s longest titles.'),
         ('Print', None if did_print else 'Not run on this build.'),
-        ('Print, read by a person', f'No one read each of the print’s {n(printed["pages"])} pages, and no print ran from a browser’s own print '
+        ('Print, read by a person', f'No one read the print’s {n(printed["pages"])} pages through, and no print ran from a browser’s own print '
                                     f'window, in another browser or on another paper size.' if did_print else None),
         ('Downloads', 'No run here pressed each download and opened the file it gives.'),
         ('Diagram and chart equivalents', 'No script in these runs checked each drawing for its table or words and its reading guide.'),
@@ -565,9 +569,10 @@ def build(a):
         ('Safari and Firefox', 'Every check ran in Chromium only' + (', the print and the choice of a mark’s drawing for print included.' if did_print else '.')),
         ('Keyboard order and reading order by a person', 'Only scripts walked them on this build.'),
         # the caller gives --plants only when the whole self-test did not run after the check's last change (this pass: the
-        # two late mends to its reading tests, then 17 chosen plants); the count and the pass are read from the file
-        ('The check’s own self-test', f'After the last changes to the check in this pass, {n(len(plants["plants"]))} chosen planted faults were '
-                                      f'run through it, and the whole self-test was not run again.'
+        # two late mends to its reading tests, then 17 chosen plants); the count, the pass and "as expected" are read from the file
+        ('The check’s own self-test', f'The self-test plants faults on purpose to see whether the check catches them. After the last changes to '
+                                      f'the check, {n(len(plants["plants"]))} chosen faults were run through it and each came out as expected, and '
+                                      f'the whole self-test was not run again.'
          if plants and plants.get('only') and plants.get('pass') is True and all(p.get('ok') for p in plants['plants']) else None),
         ('The page with these lines', 'Every run here read the page as it stood before these lines replaced the ones of December 9.'),
     ]
@@ -575,20 +580,25 @@ def build(a):
 
     stages = runs[0]['specimens']['stages']
     plates2 = runs[0]['code']['plates'] * 2
-    page_name = a.page_name or f'The guide’s page built from a clean copy of commit {a.commit}'
-    build_line = (f'{page_name}, {pathlib.Path(B["page"]).name}, {n(B["bytes"])} bytes: chapters {B["chapters"][0]} to {B["chapters"][-1]} with the '
+    page_name = a.page_name or (f'The guide’s page, {pathlib.Path(B["page"]).name}, built from a fresh copy of the project’s files as saved in '
+                                f'commit {a.commit}')
+    build_line = (f'{page_name}, {n(B["bytes"])} bytes: chapters {B["chapters"][0]} to {B["chapters"][-1]} with the '
                   f'front pages, {n(B["rules"])} rules and {n(stages)} specimens, checked in Chromium at {px(widths)}.')
     opens = [t['check'] for t in tested if t.get('open')]
     tsteps = {s['step']: s for s in T['steps']}
+    tcount = lambda step, pat: (re.search(pat, tsteps[step]['detail']) or [None, 'an unread count of'])[1]
     tokens_ok = T.get('passed') is True and all(s['result'] == 'pass' for s in T['steps'])
     print_run = 'no print log was given'
     if a.print_log:
-        print_run = (f'work/build/scripts/apply/apply3b_print_page.cjs, one print to PDF; its facts and page count are in {rel(a.print_log)}, which '
-                     f'does not name the page it printed')
-        if 'told' in printed:
-            print_run += (f'; the PDF’s words and their boxes, from pdftotext -bbox, are in {rel(a.print_words)}, and this script compared them with '
-                          f'the page’s disclosures and edges ({rel(a.page)}): ' + json.dumps({k: v for k, v in printed.items() if k != 'facts'}, ensure_ascii=False))
-    tcount = lambda step, pat: (re.search(pat, tsteps[step]['detail']) or [None, 'an unread count of'])[1]
+        print_run = f'work/build/scripts/apply/apply3b_print_page.cjs, one print to PDF; its facts, its page count and the page it printed are in {rel(a.print_log)}'
+        if printed.get('named'):
+            print_run += f' (“{printed["named"]}”)'
+        if a.print_disclosures and 'disclosures' in printed:
+            print_run += (f'; work/build/scripts/apply/apply3b_print_details.py compared the PDF’s own text with the page’s disclosures, in '
+                          f'{rel(a.print_disclosures)}: ' + json.dumps(printed['disclosures'], ensure_ascii=False))
+        if a.print_word_boxes and 'word_boxes' in printed:
+            print_run += (f'; work/build/scripts/apply/apply3b_print_word_boxes.py counted where the PDF’s words sit on the paper, in '
+                          f'{rel(a.print_word_boxes)}: ' + json.dumps(printed['word_boxes'], ensure_ascii=False))
     out = {
         'about': (f'The guide’s own accessibility results on the page built from commit {a.commit}, printed by Rule 19.8 through '
                   f'stage_c_ch19_build.py. Written in Apply 3b on {day} by Engineer C’s script, work/build/scripts/apply/apply3b_ch19_results.py, '
@@ -596,7 +606,8 @@ def build(a):
                   f'file does not bear out a sentence. Each line states what ran and what it found, in the sentence forms of Apply 1’s file '
                   f'({pathlib.Path(APPLY1).name}, which stays as the record with Gate 2’s). A check those files do not hold is in \'not_tested\' '
                   f'with the reason. An item still open carries "open": true, which the page prints as “Open, to fix before launch.” '
-                  + (f'Open in these runs: {listed(opens)}.' if opens else 'None is open in these runs.')
+                  + (f'Open in these runs: {listed(opens)}.' if opens else 'No line carries it in this file.')
+                  + (' ' + a.about_note.strip() if a.about_note else '')
                   + ' Every run read the page as it stood before this file’s lines were printed in it.'),
         'date': day,
         'build': build_line,
@@ -643,9 +654,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     for k in ('guide-check', 'closing-checks', 'build-report', 'token-tests', 'other-log', 'commit', 'out'):
         ap.add_argument('--' + k, required=True)
-    for k in ('guide-log', 'verapdf-reports', 'plants', 'print-log', 'print-words', 'page', 'page-name'):
+    for k in ('guide-log', 'verapdf-reports', 'plants', 'print-log', 'print-disclosures', 'print-word-boxes', 'page-name', 'about-note'):
         ap.add_argument('--' + k)
-    ap.add_argument('--print-open', action='store_true')
     ap.add_argument('--rehearse', action='store_true')
     a = ap.parse_args()
     out_path = pathlib.Path(a.out).resolve()

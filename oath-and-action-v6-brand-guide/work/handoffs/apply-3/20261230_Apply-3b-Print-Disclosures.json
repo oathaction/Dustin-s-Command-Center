@@ -1,0 +1,2116 @@
+{
+ "about": "Whether the print’s PDF holds the words of each disclosure of the page, read from the page’s markup and the PDF’s own text by work/build/scripts/apply/apply3b_print_details.py (Engineer C, Apply 3b). No browser ran. The script’s header gives the method.",
+ "made": "2026-12-30T02:41:15Z",
+ "page": {
+  "path": "/tmp/claude-0/s/430769914178/scratchpad/clean5/out/guide.html (scratch, outside the project)",
+  "bytes": 15674533,
+  "sha256": "b5f0a67cf60a11ba6dc0591c0baf10ae31c098674b6c867c56f96716c0d25209",
+  "at_page_rules": 0
+ },
+ "pdf": {
+  "path": "/tmp/claude-0/s/430769914178/scratchpad/ms/print5/print.pdf (scratch, outside the project)",
+  "bytes": 53518884,
+  "sha256": "7840d721dd473c9bacf4b5c2bb3696ae01d7bf53f195f625371f43b2e71a9c8f",
+  "pages": 1726,
+  "words": 490765
+ },
+ "tool": "pdftotext version 24.02.0, -bbox",
+ "method": {
+  "run_of_words": 5,
+  "every": 3,
+  "least_letters": 18,
+  "most_runs_tried": 12
+ },
+ "disclosures": 220,
+ "open_in_the_markup": 114,
+ "with_words_found_nowhere_else": 153,
+ "of_those_in_the_print": 152,
+ "of_those_not_in_the_print": [
+  "Page 1 as text"
+ ],
+ "cannot_tell": 67,
+ "rows": [
+  {
+   "class": "sx-more",
+   "open_in_markup": false,
+   "summary": "Meanings and smallest sizes of the 26 drawings",
+   "words": 830,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": true
+  },
+  {
+   "class": "sx-more",
+   "open_in_markup": false,
+   "summary": "Meanings and smallest sizes of the 24 drawings",
+   "words": 821,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "sx-more",
+   "open_in_markup": false,
+   "summary": "Meanings and smallest sizes of the 25 drawings",
+   "words": 780,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": true
+  },
+  {
+   "class": "sx-more",
+   "open_in_markup": false,
+   "summary": "Meanings and smallest sizes of the 25 drawings",
+   "words": 922,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": true
+  },
+  {
+   "class": "sx-more",
+   "open_in_markup": false,
+   "summary": "Meanings and smallest sizes of the 25 drawings",
+   "words": 961,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": true
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Percent in poverty, Supplemental Poverty Measure",
+   "words": 143,
+   "runs_tried": 12,
+   "runs_in_print": 3,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Percent in poverty, Supplemental Poverty Measure",
+   "words": 143,
+   "runs_tried": 12,
+   "runs_in_print": 10,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Percent in poverty, Supplemental Poverty Measure",
+   "words": 95,
+   "runs_tried": 3,
+   "runs_in_print": 1,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Hours open each week, from January 4",
+   "words": 19,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Hours open each week, from January 4",
+   "words": 19,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Business applications each year, United States",
+   "words": 50,
+   "runs_tried": 12,
+   "runs_in_print": 11,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Paid employees of civic and social organizations, mid-March of each year",
+   "words": 65,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Paid employees of civic and social organizations, mid-March of each year",
+   "words": 65,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Share of citizens who reported voting, by age, percent",
+   "words": 133,
+   "runs_tried": 11,
+   "runs_in_print": 11,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Share of citizens who reported voting, presidential years, percent",
+   "words": 36,
+   "runs_tried": 9,
+   "runs_in_print": 8,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Recreation visits to the 12 most visited national parks, 2025",
+   "words": 44,
+   "runs_tried": 11,
+   "runs_in_print": 11,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : House seats by party, November 11, 2026",
+   "words": 15,
+   "runs_tried": 2,
+   "runs_in_print": 2,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Share of households that own their home, by age of householder, percent",
+   "words": 185,
+   "runs_tried": 12,
+   "runs_in_print": 11,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Reported voting, November 2024, percent",
+   "words": 47,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Newspaper publishers’ establishments with paid employees",
+   "words": 60,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Median household income, 2025 dollars",
+   "words": 80,
+   "runs_tried": 12,
+   "runs_in_print": 10,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Federal receipts by fiscal year, billions of dollars",
+   "words": 37,
+   "runs_tried": 9,
+   "runs_in_print": 9,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Super PACs in the Federal Election Commission’s totals, by two-year cycle",
+   "words": 30,
+   "runs_tried": 5,
+   "runs_in_print": 5,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Repair-log entries by instrument and direction",
+   "words": 135,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Public laws enacted by each Congress, 109th to 118th",
+   "words": 85,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Share of household income by fifth of households, 2025",
+   "words": 88,
+   "runs_tried": 10,
+   "runs_in_print": 10,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Imprisonment rate by state, year-end 2023",
+   "words": 352,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Reported voting, citizens, percent",
+   "words": 105,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Homeownership rate by age of householder, percent",
+   "words": 60,
+   "runs_tried": 10,
+   "runs_in_print": 10,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Claims behind each everyday answer",
+   "words": 285,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Labor force participation by sex and age, 2025, percent",
+   "words": 99,
+   "runs_tried": 8,
+   "runs_in_print": 8,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Claims by topic hub and evidence grade",
+   "words": 185,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Presidential margin, the United States and each state, 2020 and 2024, with the shift",
+   "words": 513,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Business applications by state, 2019 and 2025, and the change",
+   "words": 289,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Federal civilian employees by agency, January 2022, January 2025 and August 2026, and the change from January 2022 to August 2026",
+   "words": 1173,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : House seats as first elected for each Congress, by party",
+   "words": 357,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Children in poverty, percent",
+   "words": 359,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Homeownership rate by race and ethnicity of householder, percent",
+   "words": 1635,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : House price index, the United States and each state, second quarter of each year shown, first quarter 1991 = 100",
+   "words": 556,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Monthly change in payroll jobs and its three-month average",
+   "words": 345,
+   "runs_tried": 7,
+   "runs_in_print": 7,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Civic and social organizations with paid staff, by year",
+   "words": 126,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Change in payroll jobs since January 2022, percent, by month and series",
+   "words": 1287,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Paid employees of newspaper publishers, each March",
+   "words": 98,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Top child tax credit per qualifying child, dollars, by tax year",
+   "words": 181,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Unemployment rate, percent, seasonally adjusted",
+   "words": 226,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Rule changes since 1870, 24 in all",
+   "words": 1055,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Effective dates in Public Law 119-75’s pharmacy benefit manager sections",
+   "words": 288,
+   "runs_tried": 12,
+   "runs_in_print": 11,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Federal receipts by source, dollars, fiscal 2016 to 2026",
+   "words": 583,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Senate cloture motions and votes, by Congress",
+   "words": 456,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : An invented family’s year, dollars, by earnings",
+   "words": 429,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Claims by evidence grade for each everyday answer",
+   "words": 379,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Renters and owners as a share of households, 2025",
+   "words": 348,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Federal receipts, outlays and the deficit, fiscal 2026",
+   "words": 213,
+   "runs_tried": 12,
+   "runs_in_print": 11,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Every entry in the repair log",
+   "words": 734,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : New homes finished by units in the building, thousands, 2000 to 2025",
+   "words": 212,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Shares of national health spending by who paid, 1960 to 2024",
+   "words": 378,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Net federal outlays by budget function, fiscal 2026",
+   "words": 116,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : House seats by party, as of November 11, 2026",
+   "words": 71,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : The 845 federal judges in active service, each counted once, by years as a federal judge, November 11, 2026",
+   "words": 180,
+   "runs_tried": 7,
+   "runs_in_print": 7,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : State taxes per resident, fiscal 2025",
+   "words": 260,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : County uninsured rates by Census region, people under 65, 2024, percent",
+   "words": 107,
+   "runs_tried": 12,
+   "runs_in_print": 10,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Counties by share of people under 18 in poverty, 2019 and 2024",
+   "words": 349,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Resident population by age and sex, July 1, 2025",
+   "words": 356,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Rent and renter income by state, 2025",
+   "words": 335,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Rent, renter income and renter households by state, 2025",
+   "words": 407,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Unemployment rate and job openings, quarterly averages",
+   "words": 725,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Women’s median earnings as a percent of men’s, full-time, year-round workers, 2025",
+   "words": 349,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Median household income, 2025 dollars",
+   "words": 395,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Direction each outcome family would take by 2036 under eight scenarios, with the atlas’s assumptions and reasons",
+   "words": 936,
+   "runs_tried": 12,
+   "runs_in_print": 10,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Projections of the unemployment rate, fourth quarter of each year, percent",
+   "words": 153,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Union members as a share of employed wage and salary workers; the 2025 figures average 11 months, since the October 2025 survey was not collected",
+   "words": 102,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Governments by type, 2022",
+   "words": 111,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : People by health insurance coverage, 2025; the groups are sums and differences of the published counts, so their margins are approximate",
+   "words": 95,
+   "runs_tried": 7,
+   "runs_in_print": 7,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : People by health insurance coverage, 2025; the groups are sums and differences of the published counts, so their margins are approximate",
+   "words": 91,
+   "runs_tried": 5,
+   "runs_in_print": 5,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Support for a ban and the votes that followed",
+   "words": 177,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : The atlas’s eight headline figures, as of October 15, 2026",
+   "words": 580,
+   "runs_tried": 12,
+   "runs_in_print": 11,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Senate roll call vote 253 on H.R. 7008, September 30, 2026, by party",
+   "words": 77,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Actions on S. 146, the TAKE IT DOWN Act, January 16 to May 19, 2025",
+   "words": 160,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Status of six issues on checks on power, as of October 15, 2026",
+   "words": 706,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Federal debt subject to the limit and the limit, millions of dollars, October 31, 2026",
+   "words": 89,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Medicaid and CHIP renewals due April 2023 to March 2024, by stage, United States",
+   "words": 130,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : The steps of federal rule making and their branches, in reading order",
+   "words": 527,
+   "runs_tried": 12,
+   "runs_in_print": 10,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Whether a state ban on ranked-choice voting reaches city elections, by state, in the tree’s order",
+   "words": 398,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Who decides an electric bill, as our systems atlas lists them, in the drawing’s order",
+   "words": 518,
+   "runs_tried": 12,
+   "runs_in_print": 11,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : The House’s committees and their subcommittees, with the seats each side holds; each subcommittee’s seats are in this chart’s data file in the guide’s asset package",
+   "words": 702,
+   "runs_tried": 12,
+   "runs_in_print": 9,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : The federal courts grouped by the court that hears their appeals, with the judgeships the law authorizes, as the 2024 edition of the U.S. Code sets them; the Federal Circuit hears appeals by subject from every district, and each court has its own row in this chart’s data file in the guide’s asset package",
+   "words": 330,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : The atlas’s eleven routes to change, with what the official texts require of each and the date they were retrieved",
+   "words": 720,
+   "runs_tried": 12,
+   "runs_in_print": 9,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : How each party voted on H.R. 5371 in each chamber, Senate vote 618 of November 10, 2025 and House roll call 285 of November 12, 2025, naming each member who voted the other way or did not vote; every member not named voted with most of their party in that chamber, and all 533 members are in this chart’s data file in the guide’s asset package",
+   "words": 247,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Transfers by the joint fundraising committees that paid each party’s presidential campaign to other committees, 2023 to 2024 cycle, one row for each fund and kind of committee it paid, with refunds set apart; every committee is in this chart’s data file in the guide’s asset package",
+   "words": 405,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Connections in the atlas’s model by region",
+   "words": 464,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Pairs of House bills naming pharmacy benefit managers that share a sponsor or cosponsor, 119th Congress",
+   "words": 227,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Money into and out of 2024 House campaigns, 2023 to 2024 cycle",
+   "words": 191,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Steps from a SNAP application to a decision under 7 CFR 273.2, in reading order",
+   "words": 281,
+   "runs_tried": 12,
+   "runs_in_print": 10,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Ranked-choice voting bans by state",
+   "words": 489,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Shift toward the Republican nominee by state, 2020 to 2024",
+   "words": 452,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Citizens 18 and over and the share who said they voted, by state, 2024",
+   "words": 345,
+   "runs_tried": 12,
+   "runs_in_print": 10,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Households with home broadband such as cable, fiber optic or DSL, by state, 2025",
+   "words": 191,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : The two places on the map",
+   "words": 27,
+   "runs_tried": 6,
+   "runs_in_print": 6,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Michigan’s House races, 2024",
+   "words": 110,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Counties by income class, by state, 2020 to 2024",
+   "words": 444,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : House races by state, 2024: seats each party won, and the closest",
+   "words": 320,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Private-sector paid employees and flagged counties, by state, 2023",
+   "words": 291,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : State minimum wage on January 1 of each year shown, as the Department of Labor prints it",
+   "words": 329,
+   "runs_tried": 12,
+   "runs_in_print": 9,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Presidential margin and vote shares, the United States and each state, 2024 and 2020",
+   "words": 594,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : The 25 largest independent spenders among PACs and party committees, 2023 to 2024 cycle",
+   "words": 322,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Feasibility of each reform’s routes, 2026 to 2030, as the atlas rates them",
+   "words": 582,
+   "runs_tried": 12,
+   "runs_in_print": 10,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : The atlas’s issue records on news, records and public information",
+   "words": 238,
+   "runs_tried": 12,
+   "runs_in_print": 8,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : The atlas’s claims about drug prices, with their grades and limits",
+   "words": 792,
+   "runs_tried": 12,
+   "runs_in_print": 11,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Housing bills of the 119th Congress past committee referral, as of November 11, 2026",
+   "words": 331,
+   "runs_tried": 12,
+   "runs_in_print": 11,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Registered voters who favor a ban on stock trading by members of Congress, May 2023",
+   "words": 29,
+   "runs_tried": 2,
+   "runs_in_print": 2,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : The figures the sentence cites",
+   "words": 15,
+   "runs_tried": 2,
+   "runs_in_print": 2,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : The steps from a disaster to federal help, in reading order",
+   "words": 591,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": false,
+   "summary": "The table and notes : Public school system finances, fiscal 2024",
+   "words": 161,
+   "runs_tried": 12,
+   "runs_in_print": 8,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": false,
+   "summary": "The table and notes : The three kinds of judges who hear cases at trial in the federal district courts",
+   "words": 175,
+   "runs_tried": 12,
+   "runs_in_print": 6,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": false,
+   "summary": "The table and notes : Requesting records from a federal agency, step by step",
+   "words": 373,
+   "runs_tried": 12,
+   "runs_in_print": 9,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : The parts of the first page of Public Law 119-12, in reading order",
+   "words": 359,
+   "runs_tried": 12,
+   "runs_in_print": 10,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": false,
+   "summary": "The table and notes : Federal budget and individual income tax dates in 2027",
+   "words": 239,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Imprisonment rate by state, year-end 2023",
+   "words": 352,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : Monthly change in payroll jobs, January 2022 to September 2026, with the three-month average",
+   "words": 600,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": true,
+   "summary": "The table and notes : The same 57 months, with the three-month average, as this failure case draws them",
+   "words": 306,
+   "runs_tried": 1,
+   "runs_in_print": 1,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oa-disclosure",
+   "open_in_markup": false,
+   "summary": "The atlas’s evidence and tradeoffs for Reform R-06",
+   "words": 95,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oa-disclosure",
+   "open_in_markup": false,
+   "summary": "The atlas’s evidence and tradeoffs for Reform R-30",
+   "words": 109,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oa-disclosure",
+   "open_in_markup": false,
+   "summary": "The atlas’s evidence and tradeoffs for Reform R-38",
+   "words": 31,
+   "runs_tried": 8,
+   "runs_in_print": 8,
+   "body_follows_summary_in_print": true
+  },
+  {
+   "class": "oa-disclosure",
+   "open_in_markup": false,
+   "summary": "The atlas’s qualifications and assumptions for Reform R-03",
+   "words": 96,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": true
+  },
+  {
+   "class": "oa-disclosure",
+   "open_in_markup": false,
+   "summary": "The atlas’s qualifications and assumptions for Reform R-04",
+   "words": 99,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": true
+  },
+  {
+   "class": "oa-disclosure",
+   "open_in_markup": false,
+   "summary": "What it depends on, and its 15 entries",
+   "words": 281,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": true
+  },
+  {
+   "class": "oa-disclosure",
+   "open_in_markup": false,
+   "summary": "What it depends on, and its 29 entries",
+   "words": 479,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": true
+  },
+  {
+   "class": "oa-disclosure",
+   "open_in_markup": false,
+   "summary": "What it depends on, and its 11 entries",
+   "words": 196,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": true
+  },
+  {
+   "class": "oa-disclosure",
+   "open_in_markup": false,
+   "summary": "What it depends on, and its 38 entries",
+   "words": 600,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": true
+  },
+  {
+   "class": "oa-disclosure",
+   "open_in_markup": false,
+   "summary": "What it depends on, and its six entries",
+   "words": 114,
+   "runs_tried": 12,
+   "runs_in_print": 10,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oa-disclosure",
+   "open_in_markup": false,
+   "summary": "What it depends on, and its seven entries",
+   "words": 137,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": true
+  },
+  {
+   "class": "oa-disclosure",
+   "open_in_markup": false,
+   "summary": "What it depends on, and its five entries",
+   "words": 113,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": true
+  },
+  {
+   "class": "oa-disclosure",
+   "open_in_markup": false,
+   "summary": "What it depends on, and its seven entries",
+   "words": 145,
+   "runs_tried": 12,
+   "runs_in_print": 10,
+   "body_follows_summary_in_print": true
+  },
+  {
+   "class": "oa-disclosure",
+   "open_in_markup": false,
+   "summary": "What it depends on, and its three entries",
+   "words": 70,
+   "runs_tried": 10,
+   "runs_in_print": 9,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oa-disclosure",
+   "open_in_markup": false,
+   "summary": "What it depends on, and its entry",
+   "words": 50,
+   "runs_tried": 12,
+   "runs_in_print": 10,
+   "body_follows_summary_in_print": true
+  },
+  {
+   "class": "oa-disclosure",
+   "open_in_markup": false,
+   "summary": "What it depends on, and its four entries",
+   "words": 93,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": true
+  },
+  {
+   "class": "oa-disclosure",
+   "open_in_markup": false,
+   "summary": "The other 53 rows, in order",
+   "words": 3104,
+   "runs_tried": 12,
+   "runs_in_print": 10,
+   "body_follows_summary_in_print": true
+  },
+  {
+   "class": "oa-disclosure",
+   "open_in_markup": true,
+   "summary": "What a hearing is",
+   "words": 21,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": true
+  },
+  {
+   "class": "oa-disclosure",
+   "open_in_markup": false,
+   "summary": "How to send testimony",
+   "words": 22,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": true
+  },
+  {
+   "class": "oa-disclosure",
+   "open_in_markup": true,
+   "summary": "What a hearing is",
+   "words": 21,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": true
+  },
+  {
+   "class": "oa-disclosure",
+   "open_in_markup": false,
+   "summary": "How to send testimony",
+   "words": 22,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": true
+  },
+  {
+   "class": "oa-diagram-words",
+   "open_in_markup": false,
+   "summary": "The lines in words",
+   "words": 41,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oa-diagram-words",
+   "open_in_markup": false,
+   "summary": "The lines in words",
+   "words": 41,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "ws-disclosure ws-trk-w",
+   "open_in_markup": false,
+   "summary": "The six steps in words",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "ws-disclosure ws-trk-w",
+   "open_in_markup": false,
+   "summary": "The six steps in words",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "plate-fold",
+   "open_in_markup": false,
+   "summary": "Each page at full length",
+   "words": 17,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": true
+  },
+  {
+   "class": "plate-fold",
+   "open_in_markup": false,
+   "summary": "Each page at full length",
+   "words": 17,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": true
+  },
+  {
+   "class": "ws-disclosure ws-trk-w",
+   "open_in_markup": false,
+   "summary": "The six steps in words",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "ws-disclosure ws-trk-w",
+   "open_in_markup": false,
+   "summary": "The six steps in words",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": false,
+   "summary": "The table and notes : Claims by evidence grade for each everyday answer",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "ws-disclosure ws-trk-w",
+   "open_in_markup": false,
+   "summary": "The six steps in words",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "ws-disclosure ws-trk-w",
+   "open_in_markup": false,
+   "summary": "The six steps in words",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": false,
+   "summary": "The table and notes : Claims by evidence grade for each everyday answer",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "ws-disclosure ws-trk-w",
+   "open_in_markup": false,
+   "summary": "The six steps in words",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "ws-disclosure ws-trk-w",
+   "open_in_markup": false,
+   "summary": "The six steps in words",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": false,
+   "summary": "The table and notes : Claims by evidence grade for each everyday answer",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "ws-disclosure ws-trk-w",
+   "open_in_markup": false,
+   "summary": "The six steps in words",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "ws-disclosure ws-trk-w",
+   "open_in_markup": false,
+   "summary": "The six steps in words",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": false,
+   "summary": "The table and notes : Claims by evidence grade for each everyday answer",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "ws-disclosure ws-trk-w",
+   "open_in_markup": false,
+   "summary": "The six steps in words",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "ws-disclosure ws-trk-w",
+   "open_in_markup": false,
+   "summary": "The six steps in words",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": false,
+   "summary": "The table and notes : Claims by evidence grade for each everyday answer",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "ws-disclosure ws-trk-w",
+   "open_in_markup": false,
+   "summary": "The six steps in words",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "ws-disclosure ws-trk-w",
+   "open_in_markup": false,
+   "summary": "The six steps in words",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": false,
+   "summary": "The table and notes : Claims by evidence grade for each everyday answer",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "plate-fold",
+   "open_in_markup": false,
+   "summary": "Each page at full length",
+   "words": 17,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": true
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": false,
+   "summary": "The table and notes : Governments by type, 2022",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": false,
+   "summary": "The table and notes : Governments by type, 2022",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": false,
+   "summary": "The table and notes : Governments by type, 2022",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": false,
+   "summary": "The table and notes : Governments by type, 2022",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": false,
+   "summary": "The table and notes : Governments by type, 2022",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": false,
+   "summary": "The table and notes : Governments by type, 2022",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "plate-fold",
+   "open_in_markup": false,
+   "summary": "Each page at full length",
+   "words": 17,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": true
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": false,
+   "summary": "The table and notes : The steps of federal rule making and their branches, in reading order",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": false,
+   "summary": "The table and notes : The steps of federal rule making and their branches, in reading order",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": false,
+   "summary": "The table and notes : The steps of federal rule making and their branches, in reading order",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": false,
+   "summary": "The table and notes : The steps of federal rule making and their branches, in reading order",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": false,
+   "summary": "The table and notes : The steps of federal rule making and their branches, in reading order",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oac-eq",
+   "open_in_markup": false,
+   "summary": "The table and notes : The steps of federal rule making and their branches, in reading order",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "plate-fold",
+   "open_in_markup": false,
+   "summary": "Each page at full length",
+   "words": 17,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": true
+  },
+  {
+   "class": "oa-disclosure wa-cl",
+   "open_in_markup": false,
+   "summary": "Claim CL1340 in full",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oa-disclosure wa-cl",
+   "open_in_markup": false,
+   "summary": "Claim CL1340 in full",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oa-disclosure wa-cl",
+   "open_in_markup": false,
+   "summary": "Claim CL1340 in full",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oa-disclosure wa-cl",
+   "open_in_markup": false,
+   "summary": "Claim CL1340 in full",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oa-disclosure wa-cl",
+   "open_in_markup": false,
+   "summary": "Claim CL1340 in full",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oa-disclosure wa-cl",
+   "open_in_markup": false,
+   "summary": "Claim CL1340 in full",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "plate-fold",
+   "open_in_markup": false,
+   "summary": "Each page at full length",
+   "words": 17,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": true
+  },
+  {
+   "class": "oa-disclosure wa-src",
+   "open_in_markup": false,
+   "summary": "Sources for this page",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oa-disclosure wa-src",
+   "open_in_markup": false,
+   "summary": "Sources for this page",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oa-disclosure wa-src",
+   "open_in_markup": false,
+   "summary": "Sources for this page",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oa-disclosure wa-src",
+   "open_in_markup": false,
+   "summary": "Sources for this page",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oa-disclosure wa-cl",
+   "open_in_markup": true,
+   "summary": "Claim CL1340 in full",
+   "words": 84,
+   "runs_tried": 12,
+   "runs_in_print": 12,
+   "body_follows_summary_in_print": true
+  },
+  {
+   "class": "plate-fold",
+   "open_in_markup": false,
+   "summary": "Each page at full length",
+   "words": 17,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": true
+  },
+  {
+   "class": "plate-fold",
+   "open_in_markup": false,
+   "summary": "Each page at full length",
+   "words": 17,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": true
+  },
+  {
+   "class": "oa-disclosure wa-qual",
+   "open_in_markup": false,
+   "summary": "Our atlas’s qualifications and assumptions for Reform R-11",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oa-disclosure wa-qual",
+   "open_in_markup": false,
+   "summary": "Our atlas’s qualifications and assumptions for Reform R-11",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oa-disclosure wa-qual",
+   "open_in_markup": false,
+   "summary": "Our atlas’s qualifications and assumptions for Reform R-11",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "oa-disclosure wa-qual",
+   "open_in_markup": false,
+   "summary": "Our atlas’s qualifications and assumptions for Reform R-11",
+   "words": 0,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "plate-fold",
+   "open_in_markup": false,
+   "summary": "Each page at full length",
+   "words": 17,
+   "runs_tried": 0,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": true
+  },
+  {
+   "class": "oa-spreads-words-box",
+   "open_in_markup": false,
+   "summary": "Page 1 as text",
+   "words": 2572,
+   "runs_tried": 12,
+   "runs_in_print": 0,
+   "body_follows_summary_in_print": true,
+   "panels": [
+    {
+     "page": 1,
+     "runs": 21,
+     "runs_in_print": 21
+    },
+    {
+     "page": 2,
+     "runs": 24,
+     "runs_in_print": 0
+    },
+    {
+     "page": 3,
+     "runs": 53,
+     "runs_in_print": 8
+    },
+    {
+     "page": 4,
+     "runs": 8,
+     "runs_in_print": 1
+    },
+    {
+     "page": 5,
+     "runs": 50,
+     "runs_in_print": 47
+    },
+    {
+     "page": 6,
+     "runs": 36,
+     "runs_in_print": 5
+    },
+    {
+     "page": 7,
+     "runs": 46,
+     "runs_in_print": 3
+    },
+    {
+     "page": 8,
+     "runs": 8,
+     "runs_in_print": 0
+    },
+    {
+     "page": 9,
+     "runs": 65,
+     "runs_in_print": 17
+    },
+    {
+     "page": 10,
+     "runs": 30,
+     "runs_in_print": 2
+    },
+    {
+     "page": 11,
+     "runs": 44,
+     "runs_in_print": 18
+    },
+    {
+     "page": 12,
+     "runs": 23,
+     "runs_in_print": 1
+    },
+    {
+     "page": 13,
+     "runs": 61,
+     "runs_in_print": 1
+    },
+    {
+     "page": 14,
+     "runs": 7,
+     "runs_in_print": 0
+    },
+    {
+     "page": 15,
+     "runs": 59,
+     "runs_in_print": 0
+    },
+    {
+     "page": 16,
+     "runs": 44,
+     "runs_in_print": 5
+    },
+    {
+     "page": 17,
+     "runs": 45,
+     "runs_in_print": 4
+    },
+    {
+     "page": 18,
+     "runs": 31,
+     "runs_in_print": 6
+    },
+    {
+     "page": 19,
+     "runs": 45,
+     "runs_in_print": 16
+    },
+    {
+     "page": 20,
+     "runs": 7,
+     "runs_in_print": 4
+    }
+   ]
+  },
+  {
+   "class": "tt-grp",
+   "open_in_markup": false,
+   "summary": "Color: the palette (7)",
+   "words": 173,
+   "runs_tried": 12,
+   "runs_in_print": 4,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "tt-grp",
+   "open_in_markup": false,
+   "summary": "Color: derived (3)",
+   "words": 140,
+   "runs_tried": 12,
+   "runs_in_print": 8,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "tt-grp",
+   "open_in_markup": false,
+   "summary": "Color: tints (29)",
+   "words": 916,
+   "runs_tried": 12,
+   "runs_in_print": 3,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "tt-grp",
+   "open_in_markup": false,
+   "summary": "Color: roles by surface (145)",
+   "words": 7325,
+   "runs_tried": 12,
+   "runs_in_print": 8,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "tt-grp",
+   "open_in_markup": false,
+   "summary": "Type: faces and weights (10)",
+   "words": 195,
+   "runs_tried": 12,
+   "runs_in_print": 5,
+   "body_follows_summary_in_print": true
+  },
+  {
+   "class": "tt-grp",
+   "open_in_markup": false,
+   "summary": "Type: styles (14)",
+   "words": 355,
+   "runs_tried": 12,
+   "runs_in_print": 5,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "tt-grp",
+   "open_in_markup": false,
+   "summary": "Space (12)",
+   "words": 221,
+   "runs_tried": 12,
+   "runs_in_print": 3,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "tt-grp",
+   "open_in_markup": false,
+   "summary": "Size (5)",
+   "words": 187,
+   "runs_tried": 12,
+   "runs_in_print": 9,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "tt-grp",
+   "open_in_markup": false,
+   "summary": "Layout (23)",
+   "words": 472,
+   "runs_tried": 12,
+   "runs_in_print": 8,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "tt-grp",
+   "open_in_markup": false,
+   "summary": "Radius (2)",
+   "words": 53,
+   "runs_tried": 12,
+   "runs_in_print": 6,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "tt-grp",
+   "open_in_markup": false,
+   "summary": "Border (7)",
+   "words": 118,
+   "runs_tried": 12,
+   "runs_in_print": 6,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "tt-grp",
+   "open_in_markup": false,
+   "summary": "Opacity (2)",
+   "words": 61,
+   "runs_tried": 12,
+   "runs_in_print": 7,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "tt-grp",
+   "open_in_markup": false,
+   "summary": "Motion (9)",
+   "words": 192,
+   "runs_tried": 12,
+   "runs_in_print": 5,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "tt-grp",
+   "open_in_markup": false,
+   "summary": "Stacking order (5)",
+   "words": 71,
+   "runs_tried": 12,
+   "runs_in_print": 2,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "tt-grp",
+   "open_in_markup": false,
+   "summary": "Chart: color (109)",
+   "words": 5008,
+   "runs_tried": 12,
+   "runs_in_print": 3,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "tt-grp",
+   "open_in_markup": false,
+   "summary": "Chart: sizes (108)",
+   "words": 2332,
+   "runs_tried": 12,
+   "runs_in_print": 7,
+   "body_follows_summary_in_print": true
+  },
+  {
+   "class": "tt-grp",
+   "open_in_markup": false,
+   "summary": "Components (55)",
+   "words": 2205,
+   "runs_tried": 12,
+   "runs_in_print": 5,
+   "body_follows_summary_in_print": false
+  },
+  {
+   "class": "lic",
+   "open_in_markup": false,
+   "summary": "The license for Inter Tight",
+   "words": 669,
+   "runs_tried": 3,
+   "runs_in_print": 3,
+   "body_follows_summary_in_print": true
+  },
+  {
+   "class": "lic",
+   "open_in_markup": false,
+   "summary": "The license for Inter",
+   "words": 669,
+   "runs_tried": 3,
+   "runs_in_print": 3,
+   "body_follows_summary_in_print": true
+  },
+  {
+   "class": "lic",
+   "open_in_markup": false,
+   "summary": "The license for Lora",
+   "words": 674,
+   "runs_tried": 4,
+   "runs_in_print": 4,
+   "body_follows_summary_in_print": true
+  }
+ ]
+}
