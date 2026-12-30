@@ -1,0 +1,1464 @@
+{
+ "ran": "2026-12-30T02:11:35.189Z",
+ "guide": "/tmp/claude-0/s/430769914178/scratchpad/clean5/out/guide.html",
+ "pages": {
+  "20261121_Web-Act-Page-Comment-On-A-Proposed-Rule.html": {
+   "360": {
+    "axe": [],
+    "overflow": 0
+   },
+   "390": {
+    "axe": [],
+    "overflow": 0,
+    "dark_axe": [],
+    "dark_overflow": 0,
+    "walk": {
+     "stops": 26,
+     "unnamed": 0,
+     "unmarked": 0
+    },
+    "menu": {
+     "menu": "walked",
+     "opened": {
+      "expanded": "true",
+      "open": true
+     },
+     "closed": {
+      "expanded": "false",
+      "focus": true,
+      "open": false
+     },
+     "tab_outside": 0
+    },
+    "theme": {
+     "theme": "walked",
+     "via": "the menu",
+     "tabs_from_the_control_before": 6,
+     "chosen": {
+      "root": "dark",
+      "stored": "dark"
+     },
+     "after_reload": "dark"
+    }
+   },
+   "1024": {
+    "axe": [],
+    "overflow": 0
+   },
+   "1440": {
+    "axe": [],
+    "overflow": 0,
+    "dark_axe": [],
+    "dark_overflow": 0,
+    "refs": {
+     "broken": 0,
+     "first": []
+    },
+    "walk": {
+     "stops": 32,
+     "unnamed": 0,
+     "unmarked": 0,
+     "tabs_to_theme_switch": 32
+    },
+    "menu": {
+     "menu": "button hidden at this width"
+    },
+    "theme": {
+     "theme": "walked",
+     "via": "the footer",
+     "tabs_from_the_control_before": 1,
+     "chosen": {
+      "root": "dark",
+      "stored": "dark"
+     },
+     "after_reload": "dark"
+    }
+   },
+   "forced": {
+    "1440-light": {
+     "drawings": 24,
+     "not_measured": 0,
+     "under_3": 0,
+     "lowest": 13.99
+    },
+    "1440-dark": {
+     "drawings": 24,
+     "not_measured": 0,
+     "under_3": 0,
+     "lowest": 8.14
+    },
+    "390-light": {
+     "drawings": 24,
+     "not_measured": 0,
+     "under_3": 0,
+     "lowest": 13.99
+    },
+    "390-dark": {
+     "drawings": 24,
+     "not_measured": 0,
+     "under_3": 0,
+     "lowest": 8.14
+    }
+   },
+   "text_size": {
+    "1440-24": {
+     "root": 24,
+     "overflow": 0,
+     "numerals": 0,
+     "outside": []
+    },
+    "1440-32": {
+     "root": 32,
+     "overflow": 0,
+     "numerals": 0,
+     "outside": []
+    },
+    "390-24": {
+     "root": 24,
+     "overflow": 3,
+     "numerals": 0,
+     "outside": []
+    },
+    "390-32": {
+     "root": 32,
+     "overflow": 118,
+     "numerals": 0,
+     "outside": []
+    }
+   }
+  },
+  "20261121_Web-Article-Page-Special-Districts.html": {
+   "360": {
+    "axe": [],
+    "overflow": 0
+   },
+   "390": {
+    "axe": [],
+    "overflow": 0,
+    "dark_axe": [],
+    "dark_overflow": 0,
+    "walk": {
+     "stops": 18,
+     "unnamed": 0,
+     "unmarked": 0
+    },
+    "menu": {
+     "menu": "walked",
+     "opened": {
+      "expanded": "true",
+      "open": true
+     },
+     "closed": {
+      "expanded": "false",
+      "focus": true,
+      "open": false
+     },
+     "tab_outside": 0
+    },
+    "theme": {
+     "theme": "walked",
+     "via": "the menu",
+     "tabs_from_the_control_before": 9,
+     "chosen": {
+      "root": "dark",
+      "stored": "dark"
+     },
+     "after_reload": "dark"
+    }
+   },
+   "1024": {
+    "axe": [],
+    "overflow": 0
+   },
+   "1440": {
+    "axe": [],
+    "overflow": 0,
+    "dark_axe": [],
+    "dark_overflow": 0,
+    "refs": {
+     "broken": 0,
+     "first": []
+    },
+    "walk": {
+     "stops": 25,
+     "unnamed": 0,
+     "unmarked": 0,
+     "tabs_to_theme_switch": 25
+    },
+    "menu": {
+     "menu": "button hidden at this width"
+    },
+    "theme": {
+     "theme": "walked",
+     "via": "the footer",
+     "tabs_from_the_control_before": 1,
+     "chosen": {
+      "root": "dark",
+      "stored": "dark"
+     },
+     "after_reload": "dark"
+    }
+   },
+   "forced": {
+    "1440-light": {
+     "drawings": 14,
+     "not_measured": 0,
+     "under_3": 0,
+     "lowest": 18.73
+    },
+    "1440-dark": {
+     "drawings": 14,
+     "not_measured": 0,
+     "under_3": 0,
+     "lowest": 14.9
+    },
+    "390-light": {
+     "drawings": 14,
+     "not_measured": 0,
+     "under_3": 0,
+     "lowest": 13.99
+    },
+    "390-dark": {
+     "drawings": 14,
+     "not_measured": 0,
+     "under_3": 0,
+     "lowest": 14.9
+    }
+   },
+   "text_size": {
+    "1440-24": {
+     "root": 24,
+     "overflow": 0,
+     "numerals": 0,
+     "outside": []
+    },
+    "1440-32": {
+     "root": 32,
+     "overflow": 0,
+     "numerals": 0,
+     "outside": []
+    },
+    "390-24": {
+     "root": 24,
+     "overflow": 0,
+     "numerals": 0,
+     "outside": []
+    },
+    "390-32": {
+     "root": 32,
+     "overflow": 92,
+     "numerals": 0,
+     "outside": []
+    }
+   }
+  },
+  "20261121_Web-Home-Page.html": {
+   "360": {
+    "axe": [],
+    "overflow": 0
+   },
+   "390": {
+    "axe": [],
+    "overflow": 0,
+    "dark_axe": [],
+    "dark_overflow": 0,
+    "walk": {
+     "stops": 35,
+     "unnamed": 0,
+     "unmarked": 0
+    },
+    "menu": {
+     "menu": "walked",
+     "opened": {
+      "expanded": "true",
+      "open": true
+     },
+     "closed": {
+      "expanded": "false",
+      "focus": true,
+      "open": false
+     },
+     "tab_outside": 0
+    },
+    "theme": {
+     "theme": "walked",
+     "via": "the menu",
+     "tabs_from_the_control_before": 1,
+     "chosen": {
+      "root": "dark",
+      "stored": "dark"
+     },
+     "after_reload": "dark"
+    }
+   },
+   "1024": {
+    "axe": [],
+    "overflow": 0
+   },
+   "1440": {
+    "axe": [],
+    "overflow": 0,
+    "dark_axe": [],
+    "dark_overflow": 0,
+    "refs": {
+     "broken": 0,
+     "first": []
+    },
+    "walk": {
+     "stops": 41,
+     "unnamed": 0,
+     "unmarked": 0,
+     "tabs_to_theme_switch": 41
+    },
+    "menu": {
+     "menu": "button hidden at this width"
+    },
+    "theme": {
+     "theme": "walked",
+     "via": "the footer",
+     "tabs_from_the_control_before": 1,
+     "chosen": {
+      "root": "dark",
+      "stored": "dark"
+     },
+     "after_reload": "dark"
+    }
+   },
+   "forced": {
+    "1440-light": {
+     "drawings": 20,
+     "not_measured": 0,
+     "under_3": 0,
+     "lowest": 13.99
+    },
+    "1440-dark": {
+     "drawings": 20,
+     "not_measured": 0,
+     "under_3": 0,
+     "lowest": 14.9
+    },
+    "390-light": {
+     "drawings": 21,
+     "not_measured": 0,
+     "under_3": 0,
+     "lowest": 13.99
+    },
+    "390-dark": {
+     "drawings": 21,
+     "not_measured": 0,
+     "under_3": 0,
+     "lowest": 14.9
+    }
+   },
+   "text_size": {
+    "1440-24": {
+     "root": 24,
+     "overflow": 0,
+     "numerals": 12,
+     "outside": []
+    },
+    "1440-32": {
+     "root": 32,
+     "overflow": 0,
+     "numerals": 12,
+     "outside": []
+    },
+    "390-24": {
+     "root": 24,
+     "overflow": 0,
+     "numerals": 12,
+     "outside": []
+    },
+    "390-32": {
+     "root": 32,
+     "overflow": 92,
+     "numerals": 12,
+     "outside": []
+    }
+   }
+  },
+  "20261122_Atlas-Home-Page.html": {
+   "360": {
+    "axe": [],
+    "overflow": 0
+   },
+   "390": {
+    "axe": [],
+    "overflow": 0,
+    "dark_axe": [],
+    "dark_overflow": 0,
+    "walk": {
+     "stops": 35,
+     "unnamed": 0,
+     "unmarked": 0
+    },
+    "menu": {
+     "menu": "walked",
+     "opened": {
+      "expanded": "true",
+      "open": true
+     },
+     "closed": {
+      "expanded": "false",
+      "focus": true,
+      "open": false
+     },
+     "tab_outside": 0
+    },
+    "theme": {
+     "theme": "walked",
+     "via": "the menu",
+     "tabs_from_the_control_before": 5,
+     "chosen": {
+      "root": "dark",
+      "stored": "dark"
+     },
+     "after_reload": "dark"
+    }
+   },
+   "1024": {
+    "axe": [],
+    "overflow": 0
+   },
+   "1440": {
+    "axe": [],
+    "overflow": 0,
+    "dark_axe": [],
+    "dark_overflow": 0,
+    "refs": {
+     "broken": 0,
+     "first": []
+    },
+    "walk": {
+     "stops": 46,
+     "unnamed": 0,
+     "unmarked": 0,
+     "tabs_to_theme_switch": 46
+    },
+    "menu": {
+     "menu": "button hidden at this width"
+    },
+    "theme": {
+     "theme": "walked",
+     "via": "the footer",
+     "tabs_from_the_control_before": 1,
+     "chosen": {
+      "root": "dark",
+      "stored": "dark"
+     },
+     "after_reload": "dark"
+    }
+   },
+   "forced": {
+    "1440-light": {
+     "drawings": 3,
+     "not_measured": 1,
+     "under_3": 0,
+     "lowest": 18.73
+    },
+    "1440-dark": {
+     "drawings": 3,
+     "not_measured": 1,
+     "under_3": 0,
+     "lowest": 14.9
+    },
+    "390-light": {
+     "drawings": 4,
+     "not_measured": 0,
+     "under_3": 0,
+     "lowest": 13.99
+    },
+    "390-dark": {
+     "drawings": 4,
+     "not_measured": 0,
+     "under_3": 0,
+     "lowest": 19.56
+    }
+   },
+   "text_size": {
+    "1440-24": {
+     "root": 24,
+     "overflow": 0,
+     "numerals": 0,
+     "outside": []
+    },
+    "1440-32": {
+     "root": 32,
+     "overflow": 0,
+     "numerals": 0,
+     "outside": []
+    },
+    "390-24": {
+     "root": 24,
+     "overflow": 0,
+     "numerals": 0,
+     "outside": []
+    },
+    "390-32": {
+     "root": 32,
+     "overflow": 92,
+     "numerals": 0,
+     "outside": []
+    }
+   }
+  },
+  "20261122_Atlas-How-To-Read-Page.html": {
+   "360": {
+    "axe": [],
+    "overflow": 0
+   },
+   "390": {
+    "axe": [],
+    "overflow": 0,
+    "dark_axe": [],
+    "dark_overflow": 0,
+    "walk": {
+     "stops": 20,
+     "unnamed": 0,
+     "unmarked": 0
+    },
+    "menu": {
+     "menu": "walked",
+     "opened": {
+      "expanded": "true",
+      "open": true
+     },
+     "closed": {
+      "expanded": "false",
+      "focus": true,
+      "open": false
+     },
+     "tab_outside": 0
+    },
+    "theme": {
+     "theme": "walked",
+     "via": "the menu",
+     "tabs_from_the_control_before": 5,
+     "chosen": {
+      "root": "dark",
+      "stored": "dark"
+     },
+     "after_reload": "dark"
+    }
+   },
+   "1024": {
+    "axe": [],
+    "overflow": 0
+   },
+   "1440": {
+    "axe": [],
+    "overflow": 0,
+    "dark_axe": [],
+    "dark_overflow": 0,
+    "refs": {
+     "broken": 0,
+     "first": []
+    },
+    "walk": {
+     "stops": 31,
+     "unnamed": 0,
+     "unmarked": 0,
+     "tabs_to_theme_switch": 31
+    },
+    "menu": {
+     "menu": "button hidden at this width"
+    },
+    "theme": {
+     "theme": "walked",
+     "via": "the footer",
+     "tabs_from_the_control_before": 1,
+     "chosen": {
+      "root": "dark",
+      "stored": "dark"
+     },
+     "after_reload": "dark"
+    }
+   },
+   "forced": {
+    "1440-light": {
+     "drawings": 19,
+     "not_measured": 0,
+     "under_3": 0,
+     "lowest": 18.73
+    },
+    "1440-dark": {
+     "drawings": 19,
+     "not_measured": 0,
+     "under_3": 0,
+     "lowest": 14.9
+    },
+    "390-light": {
+     "drawings": 20,
+     "not_measured": 0,
+     "under_3": 0,
+     "lowest": 13.99
+    },
+    "390-dark": {
+     "drawings": 20,
+     "not_measured": 0,
+     "under_3": 0,
+     "lowest": 19.56
+    }
+   },
+   "text_size": {
+    "1440-24": {
+     "root": 24,
+     "overflow": 0,
+     "numerals": 0,
+     "outside": []
+    },
+    "1440-32": {
+     "root": 32,
+     "overflow": 0,
+     "numerals": 0,
+     "outside": []
+    },
+    "390-24": {
+     "root": 24,
+     "overflow": 0,
+     "numerals": 0,
+     "outside": []
+    },
+    "390-32": {
+     "root": 32,
+     "overflow": 92,
+     "numerals": 0,
+     "outside": []
+    }
+   }
+  },
+  "20261122_Atlas-Loop-Index-Page.html": {
+   "360": {
+    "axe": [],
+    "overflow": 0
+   },
+   "390": {
+    "axe": [],
+    "overflow": 0,
+    "dark_axe": [],
+    "dark_overflow": 0,
+    "walk": {
+     "stops": 81,
+     "unnamed": 0,
+     "unmarked": 0
+    },
+    "menu": {
+     "menu": "walked",
+     "opened": {
+      "expanded": "true",
+      "open": true
+     },
+     "closed": {
+      "expanded": "false",
+      "focus": true,
+      "open": false
+     },
+     "tab_outside": 0
+    },
+    "theme": {
+     "theme": "walked",
+     "via": "the menu",
+     "tabs_from_the_control_before": 5,
+     "chosen": {
+      "root": "dark",
+      "stored": "dark"
+     },
+     "after_reload": "dark"
+    }
+   },
+   "1024": {
+    "axe": [],
+    "overflow": 0
+   },
+   "1440": {
+    "axe": [],
+    "overflow": 0,
+    "dark_axe": [],
+    "dark_overflow": 0,
+    "refs": {
+     "broken": 0,
+     "first": []
+    },
+    "walk": {
+     "stops": 92,
+     "unnamed": 0,
+     "unmarked": 0,
+     "tabs_to_theme_switch": 92
+    },
+    "menu": {
+     "menu": "button hidden at this width"
+    },
+    "theme": {
+     "theme": "walked",
+     "via": "the footer",
+     "tabs_from_the_control_before": 1,
+     "chosen": {
+      "root": "dark",
+      "stored": "dark"
+     },
+     "after_reload": "dark"
+    }
+   },
+   "forced": {
+    "1440-light": {
+     "drawings": 3,
+     "not_measured": 0,
+     "under_3": 0,
+     "lowest": 18.73
+    },
+    "1440-dark": {
+     "drawings": 3,
+     "not_measured": 0,
+     "under_3": 0,
+     "lowest": 14.9
+    },
+    "390-light": {
+     "drawings": 4,
+     "not_measured": 0,
+     "under_3": 0,
+     "lowest": 13.99
+    },
+    "390-dark": {
+     "drawings": 4,
+     "not_measured": 0,
+     "under_3": 0,
+     "lowest": 19.56
+    }
+   },
+   "text_size": {
+    "1440-24": {
+     "root": 24,
+     "overflow": 0,
+     "numerals": 0,
+     "outside": []
+    },
+    "1440-32": {
+     "root": 32,
+     "overflow": 0,
+     "numerals": 0,
+     "outside": []
+    },
+    "390-24": {
+     "root": 24,
+     "overflow": 0,
+     "numerals": 0,
+     "outside": []
+    },
+    "390-32": {
+     "root": 32,
+     "overflow": 92,
+     "numerals": 0,
+     "outside": []
+    }
+   }
+  },
+  "20261122_Atlas-Loop-R18-Page.html": {
+   "360": {
+    "axe": [],
+    "overflow": 0
+   },
+   "390": {
+    "axe": [],
+    "overflow": 0,
+    "dark_axe": [],
+    "dark_overflow": 0,
+    "walk": {
+     "stops": 49,
+     "unnamed": 0,
+     "unmarked": 0
+    },
+    "menu": {
+     "menu": "walked",
+     "opened": {
+      "expanded": "true",
+      "open": true
+     },
+     "closed": {
+      "expanded": "false",
+      "focus": true,
+      "open": false
+     },
+     "tab_outside": 0
+    },
+    "theme": {
+     "theme": "walked",
+     "via": "the menu",
+     "tabs_from_the_control_before": 5,
+     "chosen": {
+      "root": "dark",
+      "stored": "dark"
+     },
+     "after_reload": "dark"
+    }
+   },
+   "1024": {
+    "axe": [],
+    "overflow": 0
+   },
+   "1440": {
+    "axe": [],
+    "overflow": 0,
+    "dark_axe": [],
+    "dark_overflow": 0,
+    "refs": {
+     "broken": 0,
+     "first": []
+    },
+    "walk": {
+     "stops": 60,
+     "unnamed": 0,
+     "unmarked": 0,
+     "tabs_to_theme_switch": 60
+    },
+    "menu": {
+     "menu": "button hidden at this width"
+    },
+    "theme": {
+     "theme": "walked",
+     "via": "the footer",
+     "tabs_from_the_control_before": 1,
+     "chosen": {
+      "root": "dark",
+      "stored": "dark"
+     },
+     "after_reload": "dark"
+    }
+   },
+   "forced": {
+    "1440-light": {
+     "drawings": 18,
+     "not_measured": 0,
+     "under_3": 0,
+     "lowest": 13.99
+    },
+    "1440-dark": {
+     "drawings": 18,
+     "not_measured": 0,
+     "under_3": 0,
+     "lowest": 13.98
+    },
+    "390-light": {
+     "drawings": 19,
+     "not_measured": 0,
+     "under_3": 0,
+     "lowest": 13.99
+    },
+    "390-dark": {
+     "drawings": 19,
+     "not_measured": 0,
+     "under_3": 0,
+     "lowest": 13.98
+    }
+   },
+   "text_size": {
+    "1440-24": {
+     "root": 24,
+     "overflow": 0,
+     "numerals": 0,
+     "outside": []
+    },
+    "1440-32": {
+     "root": 32,
+     "overflow": 0,
+     "numerals": 0,
+     "outside": []
+    },
+    "390-24": {
+     "root": 24,
+     "overflow": 0,
+     "numerals": 0,
+     "outside": []
+    },
+    "390-32": {
+     "root": 32,
+     "overflow": 125,
+     "numerals": 0,
+     "outside": []
+    }
+   }
+  },
+  "20261122_Atlas-Reform-R-23-Page.html": {
+   "360": {
+    "axe": [],
+    "overflow": 0
+   },
+   "390": {
+    "axe": [],
+    "overflow": 0,
+    "dark_axe": [],
+    "dark_overflow": 0,
+    "walk": {
+     "stops": 43,
+     "unnamed": 0,
+     "unmarked": 0
+    },
+    "menu": {
+     "menu": "walked",
+     "opened": {
+      "expanded": "true",
+      "open": true
+     },
+     "closed": {
+      "expanded": "false",
+      "focus": true,
+      "open": false
+     },
+     "tab_outside": 0
+    },
+    "theme": {
+     "theme": "walked",
+     "via": "the menu",
+     "tabs_from_the_control_before": 5,
+     "chosen": {
+      "root": "dark",
+      "stored": "dark"
+     },
+     "after_reload": "dark"
+    }
+   },
+   "1024": {
+    "axe": [],
+    "overflow": 0
+   },
+   "1440": {
+    "axe": [],
+    "overflow": 0,
+    "dark_axe": [],
+    "dark_overflow": 0,
+    "refs": {
+     "broken": 0,
+     "first": []
+    },
+    "walk": {
+     "stops": 54,
+     "unnamed": 0,
+     "unmarked": 0,
+     "tabs_to_theme_switch": 54
+    },
+    "menu": {
+     "menu": "button hidden at this width"
+    },
+    "theme": {
+     "theme": "walked",
+     "via": "the footer",
+     "tabs_from_the_control_before": 1,
+     "chosen": {
+      "root": "dark",
+      "stored": "dark"
+     },
+     "after_reload": "dark"
+    }
+   },
+   "forced": {
+    "1440-light": {
+     "drawings": 10,
+     "not_measured": 0,
+     "under_3": 0,
+     "lowest": 13.99
+    },
+    "1440-dark": {
+     "drawings": 10,
+     "not_measured": 0,
+     "under_3": 0,
+     "lowest": 14.9
+    },
+    "390-light": {
+     "drawings": 11,
+     "not_measured": 0,
+     "under_3": 0,
+     "lowest": 13.99
+    },
+    "390-dark": {
+     "drawings": 11,
+     "not_measured": 0,
+     "under_3": 0,
+     "lowest": 19.56
+    }
+   },
+   "text_size": {
+    "1440-24": {
+     "root": 24,
+     "overflow": 0,
+     "numerals": 0,
+     "outside": []
+    },
+    "1440-32": {
+     "root": 32,
+     "overflow": 0,
+     "numerals": 0,
+     "outside": []
+    },
+    "390-24": {
+     "root": 24,
+     "overflow": 0,
+     "numerals": 0,
+     "outside": []
+    },
+    "390-32": {
+     "root": 32,
+     "overflow": 92,
+     "numerals": 0,
+     "outside": []
+    }
+   }
+  },
+  "20261122_Atlas-Register-D04-Page.html": {
+   "360": {
+    "axe": [],
+    "overflow": 0
+   },
+   "390": {
+    "axe": [],
+    "overflow": 0,
+    "dark_axe": [],
+    "dark_overflow": 0,
+    "walk": {
+     "stops": 72,
+     "unnamed": 0,
+     "unmarked": 0
+    },
+    "menu": {
+     "menu": "walked",
+     "opened": {
+      "expanded": "true",
+      "open": true
+     },
+     "closed": {
+      "expanded": "false",
+      "focus": true,
+      "open": false
+     },
+     "tab_outside": 0
+    },
+    "theme": {
+     "theme": "walked",
+     "via": "the menu",
+     "tabs_from_the_control_before": 5,
+     "chosen": {
+      "root": "dark",
+      "stored": "dark"
+     },
+     "after_reload": "dark"
+    }
+   },
+   "1024": {
+    "axe": [],
+    "overflow": 0
+   },
+   "1440": {
+    "axe": [],
+    "overflow": 0,
+    "dark_axe": [],
+    "dark_overflow": 0,
+    "refs": {
+     "broken": 0,
+     "first": []
+    },
+    "walk": {
+     "stops": 83,
+     "unnamed": 0,
+     "unmarked": 0,
+     "tabs_to_theme_switch": 83
+    },
+    "menu": {
+     "menu": "button hidden at this width"
+    },
+    "theme": {
+     "theme": "walked",
+     "via": "the footer",
+     "tabs_from_the_control_before": 1,
+     "chosen": {
+      "root": "dark",
+      "stored": "dark"
+     },
+     "after_reload": "dark"
+    }
+   },
+   "forced": {
+    "1440-light": {
+     "drawings": 46,
+     "not_measured": 0,
+     "under_3": 0,
+     "lowest": 18.73
+    },
+    "1440-dark": {
+     "drawings": 46,
+     "not_measured": 0,
+     "under_3": 0,
+     "lowest": 14.9
+    },
+    "390-light": {
+     "drawings": 112,
+     "not_measured": 0,
+     "under_3": 0,
+     "lowest": 13.99
+    },
+    "390-dark": {
+     "drawings": 112,
+     "not_measured": 0,
+     "under_3": 0,
+     "lowest": 19.56
+    }
+   },
+   "text_size": {
+    "1440-24": {
+     "root": 24,
+     "overflow": 0,
+     "numerals": 0,
+     "outside": []
+    },
+    "1440-32": {
+     "root": 32,
+     "overflow": 0,
+     "numerals": 0,
+     "outside": []
+    },
+    "390-24": {
+     "root": 24,
+     "overflow": 0,
+     "numerals": 0,
+     "outside": []
+    },
+    "390-32": {
+     "root": 32,
+     "overflow": 92,
+     "numerals": 0,
+     "outside": []
+    }
+   }
+  },
+  "20261210_Web-About-Page.html": {
+   "360": {
+    "axe": [],
+    "overflow": 0
+   },
+   "390": {
+    "axe": [],
+    "overflow": 0,
+    "dark_axe": [],
+    "dark_overflow": 0,
+    "walk": {
+     "stops": 21,
+     "unnamed": 0,
+     "unmarked": 0
+    },
+    "menu": {
+     "menu": "walked",
+     "opened": {
+      "expanded": "true",
+      "open": true
+     },
+     "closed": {
+      "expanded": "false",
+      "focus": true,
+      "open": false
+     },
+     "tab_outside": 0
+    },
+    "theme": {
+     "theme": "walked",
+     "via": "the menu",
+     "tabs_from_the_control_before": 4,
+     "chosen": {
+      "root": "dark",
+      "stored": "dark"
+     },
+     "after_reload": "dark"
+    }
+   },
+   "1024": {
+    "axe": [],
+    "overflow": 0
+   },
+   "1440": {
+    "axe": [],
+    "overflow": 0,
+    "dark_axe": [],
+    "dark_overflow": 0,
+    "refs": {
+     "broken": 0,
+     "first": []
+    },
+    "walk": {
+     "stops": 28,
+     "unnamed": 0,
+     "unmarked": 0,
+     "tabs_to_theme_switch": 28
+    },
+    "menu": {
+     "menu": "button hidden at this width"
+    },
+    "theme": {
+     "theme": "walked",
+     "via": "the footer",
+     "tabs_from_the_control_before": 1,
+     "chosen": {
+      "root": "dark",
+      "stored": "dark"
+     },
+     "after_reload": "dark"
+    }
+   },
+   "forced": {
+    "1440-light": {
+     "drawings": 5,
+     "not_measured": 0,
+     "under_3": 0,
+     "lowest": 18.73
+    },
+    "1440-dark": {
+     "drawings": 5,
+     "not_measured": 0,
+     "under_3": 0,
+     "lowest": 14.9
+    },
+    "390-light": {
+     "drawings": 5,
+     "not_measured": 0,
+     "under_3": 0,
+     "lowest": 13.99
+    },
+    "390-dark": {
+     "drawings": 5,
+     "not_measured": 0,
+     "under_3": 0,
+     "lowest": 19.56
+    }
+   },
+   "text_size": {
+    "1440-24": {
+     "root": 24,
+     "overflow": 0,
+     "numerals": 0,
+     "outside": []
+    },
+    "1440-32": {
+     "root": 32,
+     "overflow": 0,
+     "numerals": 0,
+     "outside": []
+    },
+    "390-24": {
+     "root": 24,
+     "overflow": 0,
+     "numerals": 0,
+     "outside": []
+    },
+    "390-32": {
+     "root": 32,
+     "overflow": 92,
+     "numerals": 0,
+     "outside": []
+    }
+   }
+  }
+ },
+ "email": {
+  "375": {
+   "links_on": 7,
+   "links_off": 7,
+   "alts_empty": 0,
+   "words_lost_with_images_off": 0,
+   "overflow": 0,
+   "axe": []
+  },
+  "600": {
+   "links_on": 7,
+   "links_off": 7,
+   "alts_empty": 0,
+   "words_lost_with_images_off": 0,
+   "overflow": 0,
+   "axe": [],
+   "refs": {
+    "broken": 0,
+    "first": []
+   }
+  },
+  "file": "20261128_Email-Working-Issue.html",
+  "bytes": 19120
+ },
+ "transcript": {
+  "file": "20261201_Video-S04-Transcript.html",
+  "axe": [],
+  "refs": {
+   "broken": 0,
+   "first": []
+  }
+ },
+ "reader": {
+  "390": {
+   "facts": {
+    "view": 350,
+    "from_48em": false,
+    "pages": 20,
+    "toolbar": null,
+    "sizes": 0,
+    "goto": {
+     "name": "Go to page",
+     "options": 20
+    },
+    "step": "Go to the step you can take, page 16"
+   },
+   "stops": [
+    {
+     "cls": "skip-spec",
+     "tag": "A",
+     "name": "Skip this specimen",
+     "mark": true
+    },
+    {
+     "cls": "oa-spreads-prev",
+     "tag": "BUTTON",
+     "name": "Previous page",
+     "mark": true
+    },
+    {
+     "cls": "oa-spreads-next",
+     "tag": "BUTTON",
+     "name": "Next page",
+     "mark": true
+    },
+    {
+     "cls": "oa-spreads-goto",
+     "tag": "SELECT",
+     "name": "Go to page",
+     "mark": true
+    },
+    {
+     "cls": "oa-spreads-step",
+     "tag": "BUTTON",
+     "name": "Go to the step you can take, page 16",
+     "mark": true
+    },
+    {
+     "cls": "oa-spreads-words-sum",
+     "tag": "SUMMARY",
+     "name": "Page 1 as text",
+     "mark": true
+    },
+    {
+     "cls": "",
+     "tag": "A",
+     "name": "Open page 1 at true size",
+     "mark": true
+    }
+   ],
+   "next": {
+    "before": "Page 1 of 20: Cover",
+    "after": "Page 2 of 20: Contents",
+    "prev_disabled_after": null,
+    "select": "2"
+   },
+   "select": {
+    "status": "Page 4 of 20: The question",
+    "value": "4",
+    "focus": "oa-spreads-goto"
+   },
+   "step": {
+    "name": "Go to the step you can take, page 16",
+    "status": "Page 16 of 20: The meeting"
+   }
+  },
+  "1440": {
+   "facts": {
+    "view": 867,
+    "from_48em": true,
+    "pages": 20,
+    "toolbar": {
+     "role": "toolbar",
+     "name": "All pages",
+     "thumbs": 20,
+     "tab_stops": 1
+    },
+    "sizes": 2,
+    "goto": {
+     "name": "Go to page",
+     "options": 20
+    },
+    "step": "Go to the step you can take, page 16"
+   },
+   "stops": [
+    {
+     "cls": "skip-spec",
+     "tag": "A",
+     "name": "Skip this specimen",
+     "mark": true
+    },
+    {
+     "cls": "oa-spreads-thumb",
+     "tag": "BUTTON",
+     "name": "1 Cover",
+     "mark": true
+    },
+    {
+     "cls": "oa-spreads-prev",
+     "tag": "BUTTON",
+     "name": "Previous page",
+     "mark": true
+    },
+    {
+     "cls": "oa-spreads-next",
+     "tag": "BUTTON",
+     "name": "Next page",
+     "mark": true
+    },
+    {
+     "cls": "oa-spreads-goto",
+     "tag": "SELECT",
+     "name": "Go to page",
+     "mark": true
+    },
+    {
+     "cls": "oa-spreads-size-input",
+     "tag": "INPUT",
+     "name": "Fit width",
+     "mark": true
+    },
+    {
+     "cls": "oa-spreads-step",
+     "tag": "BUTTON",
+     "name": "Go to the step you can take, page 16",
+     "mark": true
+    },
+    {
+     "cls": "oa-spreads-words-sum",
+     "tag": "SUMMARY",
+     "name": "Page 1 as text",
+     "mark": true
+    }
+   ],
+   "next": {
+    "before": "Page 1 of 20: Cover",
+    "after": "Pages 2 and 3 of 20: Contents, and Key findings",
+    "prev_disabled_after": null,
+    "select": "2"
+   },
+   "select": {
+    "status": "Pages 4 and 5 of 20: The question, and A resident’s question",
+    "value": "4",
+    "focus": "oa-spreads-goto"
+   },
+   "step": {
+    "name": "Go to the step you can take, page 16",
+    "status": "Pages 16 and 17 of 20: The meeting, and After the meeting"
+   },
+   "thumbs": {
+    "home": 1,
+    "right": 2,
+    "end": 20,
+    "left": 19,
+    "enter": {
+     "status": "Pages 18 and 19 of 20: Sources and methods, and About this brief",
+     "thumb": 19
+    }
+   },
+   "size_after_arrow": "full"
+  }
+ },
+ "failures": [],
+ "guide_refs": {
+  "broken": 0,
+  "first": []
+ },
+ "pass": true
+}

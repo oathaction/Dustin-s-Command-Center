@@ -1,0 +1,18 @@
+start 02:11:04
+verapdf 20261205_Explainer-Open-Primaries-Reading-Letter.pdf isCompliant="true" failedRules="0"
+verapdf 20261205_Letterhead-Reading-Letter.pdf isCompliant="true" failedRules="0"
+verapdf 20261205_Poster-Hearing-Workshop-Reading.pdf isCompliant="true" failedRules="0"
+verapdf 20261205_Research-Brief-01-Reading-Letter.pdf isCompliant="true" failedRules="0"
+verapdf 20261205_Table-Tent-Sign-In-Reading.pdf isCompliant="true" failedRules="0"
+verapdf 20261205_Slides-Open-Primaries-Briefing.pdf isCompliant="true" failedRules="0"
+verapdf 20261201_LinkedIn-Document-Household-Income-By-Fifth-2025.pdf isCompliant="false" failedRules="2"
+veraPDF 1.30.4
+Built: Mon Nov 09 13:40:00 UTC 2026
+Developed and released by the veraPDF Consortium.
+Funded by the PREFORMA project.
+Released under the GNU General Public License v3
+and the Mozilla Public License v2 or later.
+
+token tests exit 0 ALL TOKEN TESTS PASS; results in work/build/tests/tokens/20261106_Token-Test-Results.json 02:11:35
+closing_checks exit 0 PASS: 10 pages, the email, the transcript, the reader; 0 failure(s)  02:14:08
+done 02:14:08
