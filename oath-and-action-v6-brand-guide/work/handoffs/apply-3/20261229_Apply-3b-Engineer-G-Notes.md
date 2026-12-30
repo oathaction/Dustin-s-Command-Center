@@ -24,6 +24,9 @@ Scratch: `/tmp/claude-0/s/430769914178/scratchpad/a3b/EG/`.
 - 00:41 UTC: **the guide check's whole self-test passes on the final file** (00:09 to 00:40, `a3b/EG/gc/plants-all.json`; the file's hash then and now is 429aa6d5d92acc31): the clean demo passes, 246 of 246 planted faults caught, 91 of 91 allowed cases left alone.
 - 00:41 UTC: **M1, the measure: the tagline at 110 px as the title style now sets it reads 0 touching pairs of 24.** Measured by the systems chain's own capture, unchanged, with two new probes in `stage_a_systems_ch06.py` that give it each pair as a word of its own: the two pairs after an r ("ry", "rs") at the font's own spacing, which is what the build's span gives that gap, 0 of 2 touching, narrowest gap 2 px; the other 22 pairs at the title's −0.03 em, 0 of 22 touching, narrowest gap 1 px. The same capture reads the old three as before: 2 of 24 at −0.03 em ("ry", "rs"), 7 at −0.045 em, 0 at the font's own spacing (`a3b/EG/systems2/results.json`, Chromium 159). So K4 and K5 are typed, as the editor signed them at 00:36.
 
+- 00:49 UTC: **M1 is made.** K4 and K5 are typed in `stage_a_systems_ch06.py` as the editor signed them at 00:36, each printed from the measures and checked word for word against the editor's rows by script. The systems chain ran with them at 00:47 (probe, capture, final, each under the lock, the capture after the gate's "OK to open one"): `06-type.json` moved; the measurements file gained the two new probes' records and the figure "0 of 24" and changed its render date; no specimen of chapters 05 to 07 moved. A guard in the generator stops the chain before it writes if the tagline ever stops measuring 0 of 24 as built, or if the two pairs that touch at the title's tracking are no longer both after an r. Strict build of the tree at 00:48: exit 0, 0 warnings, 15,674,518 bytes. Text diff against the tree's 23:57 page: `rule-06-4`, with K4's sentence and K5's row and nothing else in it, and the build's date and time on the cover and the colophon (December 30 now, since it built after midnight UTC). Against stage 2's page: `rule-06-4`, `rule-24-2`, `fig-s-24-opener`'s export sizes, and the build's date and time. `guide_build.py --self-test` again at 00:49: 46 of 46, 490 of 490. Rulings on my three Requests read (00:42) and written under "Requests" and "Not made".
+- **`guide_build.py`, `guide_check.js`, `stage_a_systems_ch06.py`: final, 00:49 UTC.** No build and no browser of mine is running. Step 2 is done.
+
 ## Contracts
 
 Step 2, as built in the tree. Step 1's form (the pair in one span with a margin) is replaced by Spec 17b, "the r alone".
@@ -102,7 +105,7 @@ A selector the pass cannot read whole, when it would decide a line, and any chan
 
 ### C4. Words
 
-K1, K2c and K3 are typed in `stage_a_systems_ch06.py` as the editor wrote them: K1 and K3 as two specification rows after "Label", K2c as two sentences after "Leave body text at the font’s own spacing." in the builders note. A script compared the built `06-type.json` with the editor's K2c row, word for word. K2 and K2b were never typed.
+K1, K2c and K3 are typed in `stage_a_systems_ch06.py` as the editor wrote them: K1 and K3 as two specification rows after "Label", K2c as two sentences after "Leave body text at the font’s own spacing." in the builders note. K4 and K5, for the creative director's Must M1, are typed as the editor signed them: K4 is the last sentence of the why's first paragraph, and K5 is the row "Letter pairs that touch, tagline at 110 px". Both print their figures from the measures ("two", "0 of 24", "2", "7", "0"), and the generator stops if a measure stops matching the words. A script compared the built `06-type.json` with the editor's K2c, K4 and K5 rows, word for word. K2 and K2b were never typed.
 
 ## Reach and bytes
 
@@ -132,7 +135,7 @@ K1, K2c and K3 are typed in `stage_a_systems_ch06.py` as the editor wrote them: 
 
 80 spans at 25 bytes each: 13 title, 67 section, no figure. One fewer than step 1's 81: the date in `s-25-7-failure` takes none (ruling b). No letter before r is wrapped on the page today.
 
-**The tree with both engineers' work, 23:57 UTC:** a strict build weighs **15,674,355 bytes** (Engineer P's figure, and mine from a second build), 14,214 over stage 2's page and 325,645 under 16 MB. The same tree built with `--no-kr` weighs 15,672,079, so the guide's spans and rules are 2,276 of it.
+**The tree with both engineers' work:** at 23:57 UTC a strict build weighed 15,674,355 bytes (Engineer P's figure, and mine from a second build); the same tree built with `--no-kr` weighed 15,672,079, so the guide's spans and rules are 2,276 of it. **With K4 and K5, at 00:48 UTC: 15,674,518 bytes,** 14,377 over stage 2's page and 325,482 under 16 MB. Chapter 06's share of my change is then 989 bytes, and my change in all 3,265.
 
 ## What step 2 found
 
@@ -170,6 +173,8 @@ With only 2 px allowed round a line's box, two plates at 1440 px show 11 and 12 
 
 **7. The guide check.** The new plants alone (23:34 and 00:05): clean demo passes, 16 of 16 faults caught, 5 of 5 allowed cases left alone. `afterR` taken from `guide_check.js` as written and run alone on the tree's built page (`a3b/EG/tools/afterR_page.cjs`, 00:09, the tree's 23:57 build): 0 problems at 1440 and at 390 px; 80 r spans; 22 neutral at 390 px; 240 kit spans read inside frames; the two exempt runs; 15 own lines read, 20 words searched and 20 found whole. The whole self-test: see the last Status line.
 
+**8. M1: the tagline as the title style sets it measures 0 touching pairs of 24.** The systems chain's capture, unchanged, with two probes added in the chapter's generator: "ry" and "rs" at the font's own spacing, 0 of 2, narrowest gap 2 px; the other 22 pairs at −0.03 em, 0 of 22, narrowest gap 1 px. At −0.03 em alone the same capture still reads 2 of 24, "ry" and "rs". Rule 06.4 now says so (K4, K5).
+
 ## Requests
 
 None open. The main session ruled on the three I raised (00:42 UTC):
@@ -196,7 +201,9 @@ For the design director's look: the tagline, the chapter titles and every plate 
 
 ## Measures
 
-- `B26 in the guide (DR-466, DR-505, D5-757; Spec 17b): Rule 06.4's rows K1 and K3, its builders sentences K2c, and the after-r exemption on s-06-4-failure: +842 bytes in 2 changed file(s) of 2 named (EG)` (`measure.sh row`, 23:56 UTC: `06-type.json` +804, `manifest-systems.json` +38). The spans and their rules are written by the build and sit in no output file under `work/build/guide/`: 2,276 bytes on the page, measured by building the tree with and without the pass.
+- `B26 in the guide (DR-466, DR-505, D5-757; Spec 17b): Rule 06.4's rows K1 and K3, its builders sentences K2c, and the after-r exemption on s-06-4-failure: +842 bytes in 2 changed file(s) of 2 named (EG)` (`measure.sh row`, 23:56 UTC: `06-type.json` +804, `manifest-systems.json` +38).
+- `B26, the creative director's Must M1: Rule 06.4's why sentence K4 and its tagline row K5, from the measure of the tagline as the title style sets it: +163 bytes in 1 changed file(s) of 1 named (EG)` (00:48 UTC).
+- The spans and their rules are written by the build and sit in no output file under `work/build/guide/`: 2,276 bytes on the page, measured by building the tree with and without the pass.
 
 ## Not made
 
@@ -213,21 +220,21 @@ Every build under the lock; every browser run after the gate read "OK to open on
 
 - **The font's kerning round r:** fontTools on the GPOS table; HarfBuzz through Pillow on the same file; Chromium 159 after the face loaded (`kern_chromium.cjs`). The three agree, and they are Engineer P's table.
 - **Unit tests of the pass, 50 of 50** (`a3b/EG/tools/unit2.py`, on the tree's file): the r alone, a doubled r, the table's classes, references, a soft hyphen, a combining mark, T, Y, W and F before r, V with no pair, "ATrium", "we’re" both ways, the 48em classes and their rules, an attribute, a tag between, a child with its own tracking, a kit frame, a code stage, SVG text, a script, a written-out value both ways, a date and a sentence with a date, a second change with the width, specificity, an unreadable selector, the span count.
-- **`guide_build.py --self-test`:** 46 of 46 scenarios, 490 of 490 expectations, run three times in the tree, the last at 23:55 on the final code.
-- **The systems chain,** twice (23:31 and 23:39), probe, capture and final: V46's test holds both times.
+- **`guide_build.py --self-test`:** 46 of 46 scenarios, 490 of 490 expectations, run four times in the tree, the last at 00:49 on the final code.
+- **The systems chain,** three times (23:31, 23:39 and 00:47), probe, capture and final: V46's test holds each time. The third run also wrote the new measure's three records into the measurements file, as meant.
+- **The guide check's whole self-test, on the final file** (00:09 to 00:40, `a3b/EG/gc/plants-all.json`): clean demo passes; 246 of 246 planted faults caught; 91 of 91 allowed cases left alone.
 - **`guide_check.js --self-test` on the 21 new plants** (23:34, and again at 00:05 after the search row changed; `a3b/EG/gc/afterR-plants.json`): clean demo passes; 16 of 16; 5 of 5.
 - **Section 3.5's proofs 1 and 2** in scratch at 1440 px (23:17) and on the tree's two builds at 1440 and 390 px (23:49): the table under "What step 2 found", 2. The fixture lines in that run were written before the apostrophe rule changed and still wrap the mark in "we’re"; the page's own lines are as built.
 - **The hinge headlines at 390 px,** character by character (`hh390.cjs`).
 - **The same-depth plate proof** at 1440 and 390 px on the tree as it stood at 23:41 (49 targets each).
 - **`afterR` alone on the built page,** on the final file and the tree's 23:57 build (00:09): 0 problems at 1440 and 390 px; 80 r spans; 240 kit spans read in frames; the name, copy and find rows on 15 own lines, 20 of 20 words found whole. An earlier run at 00:07, before each line was brought into the window, gave 9 problems on four chapter titles that the loading aid had not yet drawn in my harness; that was the harness and the row's own order, and the run above is after the mend.
-- **Strict builds:** my change alone on a5d18f07, 0 warnings, 15,663,243 bytes; the tree at 23:57, 0 warnings, 15,674,355 bytes.
-- **Text diffs** against stage 2's page: my change alone; the tree at 23:35; the tree at 23:57.
+- **Strict builds:** my change alone on a5d18f07 (before K4 and K5), 0 warnings, 15,663,243 bytes; the tree at 23:57, 0 warnings, 15,674,355 bytes; the tree at 00:48 with K4 and K5, 0 warnings, 15,674,518 bytes.
+- **Text diffs** against stage 2's page: my change alone; the tree at 23:35; the tree at 23:57; the tree at 00:48. And the tree at 00:48 against the tree at 23:57: Rule 06.4's two changes and the build's date and time.
 - `node --check` and `py_compile` after each save of `guide_check.js`, `guide_build.py` and `stage_a_systems_ch06.py`.
 - `git status`: of my files, `guide_build.py`, `guide_check.js`, `stage_a_systems_ch06.py`, `06-type.json`, `manifest-systems.json`, the measurements file (its date) and this file. `guide-shell.css` and `stage_a_identity_s04.py` are unchanged.
 
 ## Not tested
 
-- **The guide check's whole self-test, every plant:** started 00:09 on the final file (`a3b/EG/gc/plants-all.log`, results `plants-all.json`); a first run from 23:54 was stopped at 00:00 when the search row changed. Its result is in the last Status line.
 - **`guide_check.js` on the whole page:** the main session's quick check. `afterR` ran alone on it.
 - The plate proof was photographed from the tree of 23:41, not of 23:57. A script shows each of its 49 targets has the same markup in both builds, and the shell's style is the same.
 - The page at 1024 and 360 px, at 2x or 3x, in print, in forced colors, at 200 percent zoom, and in any browser but this container's Chromium 159. A span's effect on kerning is Chromium's; Safari and Firefox may shape across a span differently.
