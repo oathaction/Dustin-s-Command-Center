@@ -1,0 +1,220 @@
+{
+ "old": "/tmp/claude-0/s/430769914178/scratchpad/close3/guide.html",
+ "new": "/tmp/claude-0/s/430769914178/scratchpad/close4/guide.html",
+ "reads": "text nodes, alt, aria-label (with aria-description, aria-roledescription, aria-valuetext), title (with placeholder), the strings of JSON data islands, and a hash of each unit's other inline scripts",
+ "does_not_read": [
+  "a word a style sheet prints with content",
+  "a word a script makes when the page runs",
+  "a change of white space alone, which is listed under nbsp_only"
+ ],
+ "units": {
+  "old": 1610,
+  "new": 1610
+ },
+ "ids_twice": {
+  "old": [],
+  "new": []
+ },
+ "removed_ids": [],
+ "added_ids": [],
+ "moved_ids": [],
+ "changed": [
+  {
+   "id": "top",
+   "kind": "front",
+   "chapter": null,
+   "in": "page",
+   "kinds": {
+    "text": [
+     {
+      "before": "approval, built December",
+      "left": "29,",
+      "arrived": "30,"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-06-4",
+   "kind": "rule",
+   "chapter": "type",
+   "in": "type",
+   "kinds": {
+    "text": [
+     {
+      "before": "+6 percent --oa-type-label",
+      "left": "",
+      "arrived": "After r 0 in the title, section and figure styles, so the arm of the r clears the next letter Word space in print +0.025 em in every display line at 32 pt and above (Rule 24.2)"
+     },
+     {
+      "before": "font’s own spacing.",
+      "left": "",
+      "arrived": "In the title, section and figure styles, the build wraps each r that a letter follows in a span of its own and sets that span’s letter-spacing to the font’s own kerning for the pair, so the gap after the r takes no tracking. A span cuts the font’s kerning at its edges, so a capital the font kerns against r, such as T, is wrapped too when it stands right before such an r, with the style’s tracking plus the font’s kerning, and it stays as close to the r as it stands today."
+     }
+    ]
+   }
+  },
+  {
+   "id": "fig-s-24-opener",
+   "kind": "figure",
+   "chapter": "reports",
+   "in": "reports",
+   "kinds": {
+    "text": [
+     {
+      "before": "true size (PNG,",
+      "left": "234",
+      "arrived": "236"
+     },
+     {
+      "before": "true size (PNG,",
+      "left": "264",
+      "arrived": "262"
+     },
+     {
+      "before": "true size (PNG,",
+      "left": "377",
+      "arrived": "373"
+     },
+     {
+      "before": "true size (PNG,",
+      "left": "292",
+      "arrived": "293"
+     },
+     {
+      "before": "true size (PNG,",
+      "left": "322",
+      "arrived": "326"
+     },
+     {
+      "before": "true size (PNG,",
+      "left": "284",
+      "arrived": "281"
+     },
+     {
+      "before": "true size (PNG,",
+      "left": "316",
+      "arrived": "314"
+     },
+     {
+      "before": "true size (PNG,",
+      "left": "193",
+      "arrived": "196"
+     },
+     {
+      "before": "true size (PNG,",
+      "left": "331",
+      "arrived": "330"
+     },
+     {
+      "before": "true size (PNG,",
+      "left": "341",
+      "arrived": "340"
+     },
+     {
+      "before": "true size (PNG,",
+      "left": "386",
+      "arrived": "384"
+     },
+     {
+      "before": "true size (PNG,",
+      "left": "310",
+      "arrived": "309"
+     },
+     {
+      "before": "true size (PNG,",
+      "left": "185",
+      "arrived": "186"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-24-2",
+   "kind": "rule",
+   "chapter": "reports",
+   "in": "reports",
+   "kinds": {
+    "text": [
+     {
+      "before": "pt on feature",
+      "left": "pages",
+      "arrived": "pages, with a word space of +0.025 em"
+     },
+     {
+      "before": "Tight 800, 69/66",
+      "left": "pt:",
+      "arrived": "pt, with a word space of +0.025 em:"
+     }
+    ]
+   }
+  },
+  {
+   "id": "colophon",
+   "kind": "front",
+   "chapter": null,
+   "in": "page",
+   "kinds": {
+    "text": [
+     {
+      "before": "approval, built December",
+      "left": "29,",
+      "arrived": "30,"
+     },
+     {
+      "before": "KB. Built December",
+      "left": "29,",
+      "arrived": "30,"
+     },
+     {
+      "before": "29, 2026 at",
+      "left": "22:59",
+      "arrived": "00:08"
+     }
+    ]
+   }
+  }
+ ],
+ "scripts_changed": [],
+ "nbsp_only": [],
+ "added": [],
+ "removed": [],
+ "counts": {
+  "units_compared": 1610,
+  "units_changed": 5,
+  "runs": 21,
+  "added": 0,
+  "removed": 0,
+  "moved": 0,
+  "scripts_changed": 0,
+  "nbsp_only": 0,
+  "patterns": 1,
+  "runs_in_patterns": 3
+ },
+ "changed_by_chapter": {
+  "(shell and front)": [
+   "top",
+   "colophon"
+  ],
+  "type": [
+   "rule-06-4"
+  ],
+  "reports": [
+   "fig-s-24-opener",
+   "rule-24-2"
+  ]
+ },
+ "patterns": [
+  {
+   "kind": "text",
+   "left": "29,",
+   "arrived": "30,",
+   "count": 3,
+   "units": [
+    "top",
+    "colophon",
+    "colophon"
+   ]
+  }
+ ]
+}
