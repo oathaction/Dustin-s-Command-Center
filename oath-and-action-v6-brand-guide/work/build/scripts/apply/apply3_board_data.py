@@ -55,6 +55,15 @@ def _page(name, w, dsf, clip, today='start', **kw):
 
 
 _L1_SIDES = {'Today': 'start', 'First-Built': 'c42', 'Built': 'built'}
+_L3_PRINT = {'Original': 'work/build/assets/identity/lockups/20261229_L3-Horizontal-Print-Master.svg',
+             'Proposed': 'work/boards/apply-3/candidate-masters/asks-20261230/20261230_L3-Horizontal-Print-Lockmark-Place-Candidate.svg'}
+
+
+def _svg(height, dsf, clip, scale=1, **kw):
+    """L3's print master and its candidate, each drawn alone at a height in CSS pixels with its left edge on a whole
+    pixel, on Newsprint, at a device scale, clipped to a box in CSS pixels."""
+    return dict(svg=_L3_PRINT, height=height, dsf=dsf, clip=clip, scale=scale, w=640, sides={'Original': 'tree', 'Proposed': 'tree'}, **kw)
+
 
 PICS = {
     # ---- the identity landing: today is 839c165a
@@ -132,6 +141,16 @@ PICS = {
     'PA-Explainer-Front': _cut(_EXF, None, 0.4, today='ed4'),
     'PA-Slide-Source-Line': _cut({'Today': '20261205_Slides-Open-Primaries-Briefing-2-Content-1920x1080.png', 'Built': '20261205_Slides-Open-Primaries-Briefing-3-Content-1920x1080.png'}, [112, 500, 1340, 550], today='ed4'),
     'T9-Plate-S-25-7': _plate('s-25-7-correct', today='ed4', box=[0, 0, 867, 640]),
+    # ---- the asks of December 30: nothing is built; original beside proposal (CLAUDE.md, gate rule 4)
+    'Q1-L3-48px-1x': _svg(48, 1, [0, 0, 312, 80]),
+    'Q1-L3-48px-2x': _svg(48, 2, [0, 0, 312, 80]),
+    'Q1-L3-48px-3x': _svg(48, 3, [0, 0, 312, 80]),
+    'Q1-Lockmark-1x': _svg(48, 1, [236, 8, 64, 64], 8),
+    'Q1-Lockmark-2x': _svg(48, 2, [236, 8, 64, 64], 4),
+    'Q1-Lockmark-3x': _svg(48, 3, [236, 8, 64, 64], 3),
+    'Q1-L3-Print-Half-Inch': _svg(96, 1, [0, 0, 600, 128], note='note_print_192'),
+    'Q2-H3-Title': dict(page='guide', sel='#rule-06-2 .rule-h', pad=8, w=1440, dsf=1, wait=6000, sides={'Today': 'built'}),
+    'Q2-H3-Title-Words': {'from': 'Q2-H3-Title', 'box': [160, 4, 200, 42], 'scale': 4, 'sides': {'Today': 'built'}},
     # ---- December 29's answers: today is 839c165a
     'DR509-Welcome-Image': _cut('20261128_Substack-Welcome-Image-1360x630.png', None, 0.5),
     'DR509-Welcome-Wordmark': _cut('20261128_Substack-Welcome-Image-1360x630.png', [310, 260, 740, 110]),
@@ -193,7 +212,7 @@ HEAD = {
 TOC = [('first', "What to know first"), ('landing', "The identity landing"), ('sitting', "The first sitting"), ('dec29', "December 29’s answers"),
        ('stage3', "Stage 3: the display type"), ('record', "The record"), ('tested', "Tested and Not tested")]
 
-SIDES = {'Today': "Today", 'Built': "As built", 'First-Built': "As first built", 'No-Spans': "Built without the spans"}
+SIDES = {'Today': "Today", 'Built': "As built", 'First-Built': "As first built", 'No-Spans': "Built without the spans", 'Original': "Original", 'Proposed': "Proposed"}
 
 SAY = {
     # captions
@@ -203,6 +222,7 @@ SAY = {
     'cap_dsf': "Captured at {dsf} device pixels to each CSS pixel.",
     'cap_file': "Shown at its own pixels, {w} px wide.",
     'note_proof': "A proof holds 192 pixels to the inch, twice the size of the printed page on a 96 dpi screen.",
+    'note_print_192': "Drawn 0.50 in tall at 192 pixels to the inch, as the proofs are.",
     'scroll_hint': "Scroll the picture sideways to see all of it.",
     'opens_alone': " (opens the picture alone)",
     # slots and gaps
@@ -217,6 +237,10 @@ SAY = {
     # panel 1
     'tag_ask': "For your answer",
     'rec_k': "The studio recommends.",
+    'pick_k': "The studio’s pick.",
+    'yes_k': "A yes lands.",
+    'no_k': "A no leaves.",
+    'asks_toc': "The five asks",
     'reply_k': "The reply",
     'reply_wait': "The reply line stands here.",
     'reply_wait_note': "The main session writes it at the close, with any ask above it.",
@@ -242,12 +266,63 @@ SAY = {
 
 PANEL1 = {
     'title': "What to know first",
-    'lede': "Four things you approved on December 29 from a description are shown here for the first time. Four rulings the studio made on its own follow them. Each links to its card. Two terms recur on this board: a master is the one drawing of a mark that every copy is made from, and a master has landed when it is put into use in the guide and the kit.",
+    'lede': "Five things need your word, and they come first. Under them are four things you approved on December 29 from a description, shown here for the first time, and four rulings the studio made on its own. Each links to its card. Two terms recur on this board: a master is the one drawing of a mark that every copy is made from, and a master has landed when it is put into use in the guide and the kit.",
     # The main session's slots. An ask is {'title', 'body', 'recommend'}; the reply line is one sentence Dustin can send back.
-    'asks': [],
+    'asks_lede': "Nothing is built for any of the five. A yes to any of them is made in the next working session, chat 17, the first of Phase 5, before that session’s own work. One reply line after the fifth takes the studio’s pick on all five.",
+    'asks': [
+        {'id': 'q1', 'tag': "For your answer · ask 1", 'title': "The lockmark’s place inside L3’s print master", 'short': "1. The lockmark’s place in L3’s print master",
+         'text': [
+             "Today the site’s bar and the email draw L3’s print lockup 0.57 px to the right, so the lockmark’s upright links land on whole pixels. No rule tells a producer to do that. A producer who places the lockup as Rule 03.6 gives it gets soft upright links.",
+             "The proposal moves the lockmark 2.6 units to the right inside the master, which is 0.57 px with the lockup 48 px tall. The space between the wordmark and the lockmark becomes 0.626 cap heights, where the master has 0.60, and the offset comes out of the kit.",
+             "This changes a landed master, so the original stands beside the proposal at actual sizes. Each is drawn alone, 48 px tall, with its left edge on a whole pixel, on Newsprint. The design director’s row for it is DD3b-1, and the studio’s first answer to the fault is on [the card for L1](#c-l1).",
+         ],
+         'views': [
+             {'label': "The lockup 48 px tall on a 1x screen", 'pair': 'Q1-L3-48px-1x'},
+             {'label': "Its lockmark on a 1x screen", 'pair': 'Q1-Lockmark-1x'},
+             {'label': "The lockup 48 px tall on a 2x screen", 'pair': 'Q1-L3-48px-2x'},
+             {'label': "Its lockmark on a 2x screen", 'pair': 'Q1-Lockmark-2x'},
+             {'label': "The lockup 48 px tall on a 3x screen", 'pair': 'Q1-L3-48px-3x'},
+             {'label': "Its lockmark on a 3x screen", 'pair': 'Q1-Lockmark-3x'},
+             {'label': "The lockup at print size, 0.50 in tall", 'pair': 'Q1-L3-Print-Half-Inch'},
+         ],
+         'yes': "The two master files, L3’s print master and its White twin on Prussian. The offset comes out of the email’s and the site’s renderers and out of Rule 03.6’s email view, and the orders of chapters 20 to 23 run again.",
+         'no': "Today’s offset. One sentence goes into Rule 03.6’s rows to tell a producer of it, only if you ask for that.",
+         'pick': "Yes. The creative director and the design director both pick it."},
+        {'id': 'q2', 'tag': "For your answer · ask 2", 'title': "“After r” in H3", 'short': "2. “After r” in H3",
+         'text': [
+             "The approved reach of B26 is the title, section and figure styles. Rule titles are set in H3, and there pairs after r still touch. The studio’s own count finds 30 touching pairs in 708 across the rule titles of chapters 05 to 07, most of them after an r, and Rule 06.4’s correct plate shows one.",
+             "The proposal extends the same span to H3, tested as stage 3 was. Engineer G’s row for it is EG3b-1.",
+         ],
+         'views': [
+             {'label': "One H3 rule title today, Rule 06.2’s, on the guide’s page at a 1440 px window", 'pair': 'Q2-H3-Title'},
+             {'label': "Its words “every size”", 'pair': 'Q2-H3-Title-Words'},
+         ],
+         'pick': "Yes."},
+        {'id': 'q3', 'tag': "For your answer · ask 3", 'title': "Rule 09.3’s row for an exported image and print, at 48 px", 'short': "3. Rule 09.3’s row at 48 px",
+         'text': ["The row gives a producer the 16 px and 24 px cases and says nothing for 48 px, the size B35 gave its own drawing."],
+         'words': {'caption': "The row", 'head': ["Row", "Today", "Proposed"], 'rows': [
+             ["Rule 09.3, Exported image and print", "At 24 px, the fit in an image exported at 1x; the master in an image exported at 2x or more and in print. At 16 px, the fit",
+              "Today’s words, and one sentence more: “At 48 px, the fit in an image exported at 1x; the master with its line at 5.33 units in an image exported at 2x or more and in print.”"]]},
+         'pick': "Yes."},
+        {'id': 'q4', 'tag': "For your answer · ask 4", 'title': "Rule 03.4 and the wordmark’s minimum, said screen by screen", 'short': "4. Rule 03.4, screen by screen",
+         'text': [
+             "Rule 03.4’s sentence, and the minimum sizes cell for the wordmark that you approved on December 29, both give “every denser screen” the display master and then give screens under 2x the 16 px master. A reader has to undo the first half to follow the second.",
+             "The proposal says it in three short lines, “On a 1x screen”, “Over 1x and under 2x” and “From 2x”, with no figure changed. The editor writes the words if you say yes.",
+         ],
+         'words': {'caption': "Today’s words", 'head': ["Where", "Today"], 'rows': [
+             ["Rule 03.4, the sentence", "On every denser screen, such as a phone, and in print, place the display master at every size from 16 px tall; a wordmark 16 to 19 px tall keeps its 16 px master on a screen under 2x, and the display master takes over from 2x."],
+             ["The minimum sizes table, L1 Wordmark, Screen minimum", "16 px tall. On a 1x screen: 16 px master from 16 to 19 px tall (152 px wide), 24 px master from 20 to 39 px, display master from 40 px. On every denser screen: display master, and under 2x the 16 px master from 16 to 19 px tall"]]},
+         'pick': "Yes."},
+        {'id': 'q5', 'tag': "For your answer · ask 5", 'title': "The video never says who made it", 'short': "5. The video’s spoken name",
+         'text': [
+             "The name plate at 0:03 shows the host’s name and role, and nobody says them. That holds the video’s accessibility score at 4 of 5 on the rubric. The accessibility lead’s row for it is AL3-1.",
+             "The proposal is one spoken line at 0:03, in your own words, with your name, your role and “Oath & Action”. The cut would then run a few seconds past the 69 seconds you approved (DR-487).",
+         ],
+         'pick': "Yes, with your words. Nothing is written for you."},
+    ],
     'no_ask': "No new ask is open today.",
-    'reply_line': None,
-    'reply_note': None,
+    'reply_line': "Apply 3 board: by name, the lockmark’s place inside L3’s print master: yes; “After r” in H3: yes; Rule 09.3’s row at 48 px: yes; Rule 03.4 and the wordmark’s minimum, screen by screen: yes; one spoken line at 0:03 in my words: yes.",
+    'reply_note': "This line takes the studio’s pick on all five. Name any one and change it. Nothing is built for any of them until your answer is logged.",
     'seen': {
         'title': "Approved on December 29 from a description, shown here for the first time",
         'lede': "You said yes to each of these before a picture of it existed. Each can come out on your word.",
@@ -265,7 +340,7 @@ PANEL1 = {
             {'title': "A plate keeps one drawing, and the live marks carry two.", 'body': "A plate in the guide is a picture of a master, so it keeps one drawing. The marks a reader meets live, such as the guide’s masthead and the site’s bar, carry two drawings with one shown (ruling R-B).", 'card': 'rb', 'link': "See the ruling."},
             {'title': "The hinge headline’s new floor reaches ten more plates than its decision row lists.", 'body': "The row for DR-497 names Rule 04.3’s plates and the chapter opener. The identity board’s card said a yes covers every plate that sets a small hinge headline on Newsprint, so ten more plates follow on a phone.", 'card': 'c6', 'link': "See all thirteen plates."},
             {'title': "The pair after r takes a new form.", 'body': "The code the plan described moved some headlines’ line breaks and cut the font’s kerning on both sides of the pair, so the build wraps the r alone (Spec 17b).", 'card': 'spec17b', 'link': "See the form."},
-            {'title': "The email’s masthead and the site’s dense bar draw L3’s print lockup 0.57 px to the right.", 'body': "Rule 03.6’s email view shows the same. The design director found the lockmark’s upright links soft at 1x, where one CSS pixel is one device pixel. Its other row, a move of the lockmark inside the master, was not made, and no master changed (D5-759).", 'card': 'l1', 'link': "See today, first built and mended."},
+            {'title': "The email’s masthead and the site’s dense bar draw L3’s print lockup 0.57 px to the right.", 'body': "Rule 03.6’s email view shows the same. The design director found the lockmark’s upright links soft at 1x, where one CSS pixel is one device pixel. Its other row, a move of the lockmark inside the master, was not made, and no master changed (D5-759). That move is ask 1 above.", 'card': 'l1', 'link': "See today, first built and mended."},
         ],
     },
 }
@@ -417,7 +492,7 @@ LANDING = {
          'text': [
              "The design director’s look at stage 2 found one fault that had to be fixed. At 1x, as Chromium draws the email at one device pixel to each CSS pixel, the email masthead’s lockmark drew each upright link as two half-strength columns, beside level links that were one whole row. The cause is where the lockmark sits inside L3’s print master: with the lockup 48 px tall its field starts 228.43 px from the left.",
              "The main session moved the lockup 0.57 px to the right where the email places it. Each upright link now fills whole columns, as the level links do. The site’s and the atlas’s dense bar and Rule 03.6’s email view take the same placement. Five exports changed, each inside the masthead’s box. The site’s bar was measured at 2x and 3x, and its links fill whole columns.",
-             "No master changed. The design director had proposed a move of the lockmark by 2.6 units inside the master itself. That would change a landed drawing, so it would come to you first, original beside proposal at actual sizes. The placement reaches the same aim, so the studio left the master alone. It reopens if you ask.",
+             "No master changed. The design director had proposed a move of the lockmark by 2.6 units inside the master itself. That would change a landed drawing, so it would come to you first, original beside proposal at actual sizes. The placement reaches the same aim, so the studio left the master alone. The creative director’s later look asked that you see the move, and it is now [ask 1](#c-q1) at the head of this board.",
          ],
          'views': [
              {'label': "The 600 px email’s masthead as Chromium draws it at one device pixel to each CSS pixel", 'pair': 'L1-Email-Masthead'},
@@ -432,7 +507,7 @@ SITTING = {
     'title': "The first sitting’s decisions",
     'toc_label': "The first sitting’s cards",
     'lede': [
-        "The first sitting ran on December 15 and 16. It carried out your answers on the Apply 2 board (DR-486, DR-487, DR-489 and DR-490), under the plan you approved (DR-491), and the fresh-eyes decisions that live in print. One more answer on that board, the loop page’s read-aloud line (DR-488), is approved and waits for chat 17, the next working session and the first of Phase 5. Today in this part is commit ed4f1708, the one that sitting opened on.",
+        "The first sitting ran on December 15 and 16. It carried out your answers on the Apply 2 board (DR-486, DR-487, DR-489 and DR-490), under the plan you approved (DR-491), and the fresh-eyes decisions that live in print. One more answer on that board, the loop page’s read-aloud line (DR-488), is approved and waits for chat 17. Today in this part is commit ed4f1708, the one that sitting opened on.",
         "Built is the tree after the landing, so a built picture here also holds the new lockmark and wordmark wherever its page draws them. Every person, place, bill and date in these print pieces is invented, and each piece labels them Illustrative. The one exception is the explainer’s chart, which counts real states and prints its source.",
     ],
     'cards': [
@@ -766,7 +841,7 @@ STAGE3 = {
              "The plan wrapped each r and the letter after it in one span with no tracking and a right margin. The two engineers’ prototypes and the main session’s measure found three faults in that form. First, the margin stopped balanced headlines from balancing, so a line broke at a new word in ten exports and in two plates of the guide. Second, a span that starts at r cut the font’s kerning before it. The font tucks T against r by 0.057 em, so a word that opens on “Tr”, the tracker’s own name among them, would have opened up. Third, the letter after the pair lost its kerning to whatever follows it.",
              "The form now built wraps the r alone and sets that span’s letter spacing to the font’s own kerning for the pair. Where a capital the font kerns against r, such as T, stands right before such an r, it is wrapped too, so the capital stays as close as it stands today. Rule 06.4’s builders note states the form in the editor’s words.",
              "The main session’s first kerning figures were a fallback font’s, measured before the face had loaded. Engineer G caught that before anything was built, and the build reads the font file’s own table, which serves the kit and the guide (`work/build/app-kit/kern-after-r.json`).",
-             "The studio left one case alone. Rule titles are set in H3, which is outside the approved reach, so their touching pairs after r stay as they are. It is listed in [the record](#left).",
+             "The studio left one case alone. Rule titles are set in H3, which is outside the approved reach, so their touching pairs after r stay as they are. It is [ask 2](#c-q2) at the head of this board.",
          ]},
     ] + STAGE3_CARDS,
 }
@@ -801,9 +876,9 @@ RECORD = {
              {'title': "The two studio samples", 'body': "The sample article and the sample Instagram post belong to no chapter’s order. Engineer K rebuilt both so they draw the landed marks, and they are proved like every other export."},
          ]},
         {'id': 'left', 'title': "Where the build left a finding, a candidate or a nearest form",
-         'lede': "Each row is in the register or goes into it at the close. None needs an answer, unless you want one reopened.",
+         'lede': "Each row is in the register or goes into it at the close. Three are asks at the head of this board, and their rows say so. None of the others needs an answer, unless you want one reopened.",
          'table': {'head': ["What", "Where it stands", "Row"], 'rows': [
-             ["The name plate at 0:03 of the video is never spoken", "A later cut with room for it can say the host’s name and role", "AL3-1"],
+             ["The name plate at 0:03 of the video is never spoken", "It is ask 5 at the head of this board", "AL3-1"],
              ["The atlas title that slide 3 quotes is not in the atlas’s model file", "Open for chat 17’s data refresh", "A3-RL-1"],
              ["The three press figures are the studio’s own", "They wait on a printer", "B27"],
              ["The true-size plates of Rules 04.8 and 12.2 open left of the beak on a phone", "A reader scrolls the frame sideways", "EI3-8"],
@@ -815,7 +890,7 @@ RECORD = {
              ["Chapter 03’s opener drew its wide wordmark by a reference to a drawing that another plate no longer carries", "The closing checks found it. The main session mended it, and the opener now places the display master itself", "Commit 42d25494"],
              ["The lockmark’s Stone links print in four inks under 1 pt wide on the press PDFs of the brief", "The landed lockmark draws its links as filled bars, which the press rule for hairlines does not read. Preflight reads 0 faults. A printer says whether the line holds, and either course after that is yours by name", "EK3b-1, DD3b-5"],
              ["The poster’s ink count on Rule 25.9’s plate reads 5 where it read 4", "The new lockmark’s links print in Stone. It stands with the row above, as a printer’s question", "EK3b-1, DD3b-5"],
-             ["A move of the lockmark inside L3’s print master", "A candidate, not made. The placement reaches its aim", "DD3b-1"],
+             ["A move of the lockmark inside L3’s print master", "A candidate, not made. It is ask 1 at the head of this board", "DD3b-1"],
              ["Rule 10.4’s 24 px cell is labeled “pixel fit, line 1 px”, which is true of a 1x screen alone", "Older than the December 29 sitting, and no answer names it", "DD3b-3"],
              ["Rule 04.3’s failure card and its twin stand 390 px wide", "A nearest form, passed by the design director. A shorter second phrase would bring them back to 358 px", "DD3b-4, EM3b-3"],
              ["No plate on the guide’s page draws an L7 file", "A wide plate or a row in the sheet would show one", "EM3b-5"],
@@ -828,7 +903,7 @@ RECORD = {
              ["The brief’s back strip is read aloud as “Oath & Action, our editorial signature: A country that answers to its people.”", "It fails no criterion. The register holds a shorter wording for a later pass, and it needs no answer now", "AL3b-2"],
              ["Under a dark system contrast palette with the site’s Light theme chosen, the masthead’s words vanish", "Older than the December 29 sitting: the starting exports do the same", "AL3b-3"],
              ["The studio sample article fails the kit’s Newsprint share on its four light first screens", "Older than the December 29 sitting. The closing run leaves the sample out of that check", "EK3b-4"],
-             ["Rule titles in H3 keep their touching pairs after r", "H3 is outside the approved reach of B26", "EG3b-1"],
+             ["Rule titles in H3 keep their touching pairs after r", "H3 is outside the approved reach of B26. It is ask 2 at the head of this board", "EG3b-1"],
              ["The atlas register’s heading takes no span after r", "The heading changes style with the window, which a span cannot follow. Its words hold no r before a letter today", "EP3b-1"],
              ["One video picture, the storyboard frame at 0:08 with safe areas, came out of one build with 18 faint pixels", "Three later builds did not repeat them, and the closing run’s picture is the one kept. A register row follows at the close", "To be numbered"],
              ["Rule 06.4’s row “Letter pairs that touch” still counts 2 of 24 pairs at the title’s tracking", "The design director asked whether the row should change. It stays: it states what touches at the style’s tracking, which is why the “After r” row exists", "The main session’s call"],

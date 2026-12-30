@@ -152,6 +152,21 @@ APPLY3 = {
 for k in ['FE1-15', 'FE4-07', 'FE8-13', 'FE8-14', 'FE12-18']:
     APPLY3[k] = MADE3
 
+# Apply 3b, December 29 and 30 (DR-505 to DR-512): a row named here takes this status over APPLY3's, APPLY2's and APPLY1's
+MADE3B = 'Made in Apply 3b, December 29 and 30'
+APPLY3B = {
+    'FE-B26': MADE3B + ' (DR-505, D5-757), in the guide and the kit; nearest form: the space after r is set on the r alone, by the font’s own kerning (Spec 17b), and dates set as figures take neither change. H3 stays out and is an ask for the closing board (CD3b-S4). The tagline as built reads 0 touching pairs of 24 (Engineer G, 00:41 UTC on December 30), so Rule 06.4 takes the words of the creative director’s M1; the chapter was not yet built with them when the clerk marked this row',
+    'FE-B29': 'Made in Apply 3, December 15 and 16; the cover’s ampersand B master landed with C4 in Apply 3b, December 29 (DR-495)',
+    'FE-B30': 'Made in Apply 3 and Apply 3b, December 15 to 29: the rule rows and B’s rise on the tile (D5-579), then the drawings by screen, with option a at 16 px (DR-500)',
+    'FE-B35': 'Made in Apply 3 and Apply 3b, December 15 to 29: the rule rows, then the four 48 px fits, the two 24 px fits, the Search icon and the line from 2x (DR-499), with the home page and Rule 10.1’s sample on the 48 px drawing (DR-510, DR-512). No row says which 48 px drawing an export or a printed page takes, an ask for the closing board (CD3b-S1)',
+    'FE-C1': MADE3B + ' (DR-492): the two smooth masters landed and every place that draws the lockmark follows Rule 08.1. The lockmark’s place inside L3’s print master is an ask for the closing board (DD3b-1)',
+    'FE-C2': MADE3B + ' (DR-493): the redrawn 16 px and 24 px masters landed; A3-IDN-1 and A3-IDN-2 stay open',
+    'FE-C3': MADE3B + ' (DR-494): the files for L4 to L7 landed; no plate draws an L7 file (EM3b-5)',
+    'FE-C4': MADE3B + ' (DR-495)',
+    'FE-C5': MADE3B + ' (DR-496)',
+    'FE-C6': MADE3B + ' (DR-497, DR-498): the floor goes by type style, so B takes the headline’s ink in H3 on Newsprint',
+}
+
 
 def cell(s, n=260):
     s = re.sub(r'\s+', ' ', s.replace('|', '/')).strip()
@@ -181,7 +196,7 @@ def main():
             f0 = d['findings'][v['members'][0]]
             today, prop = cell(f0['meets'], 240), cell(f0['elevation'], 240)
         L.append(f'| FE-{b} | Fresh-eyes panel: {", ".join(v["members"])} | {cell(v["names"], 200)} | {cell(today)} | {cell(v["title"] + ". " + prop, 300)} | '
-                 f'{answered(b)[0]} | {APPLY3.get("FE-" + b, APPLY2.get("FE-" + b, APPLY1.get("FE-" + b, answered(b)[1])))} |')
+                 f'{answered(b)[0]} | {APPLY3B.get("FE-" + b, APPLY3.get("FE-" + b, APPLY2.get("FE-" + b, APPLY1.get("FE-" + b, answered(b)[1]))))} |')
     L += ['', '### The findings outside the named decisions', '', '| Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |', '|---|---|---|---|---|---|---|']
     for i in sorted(d['findings'], key=key):
         f = d['findings'][i]
@@ -191,7 +206,7 @@ def main():
         who = i.split('-')[0]
         why = WHY.get(o) or f['note']
         status = HOLD[f['bundle']] if o == 'H' else STATUS[o]
-        status = APPLY3.get(i, APPLY2.get(i, APPLY1.get(i, status)))
+        status = APPLY3B.get(i, APPLY3.get(i, APPLY2.get(i, APPLY1.get(i, status))))
         L.append(f'| {i} | Fresh-eyes panel, the {ROLE[who]} | {cell(f["where"], 150)} | {cell(f["meets"], 220)} | {cell(f["note"] or f["elevation"], 240)} | {cell(why, 240)} | {status} |')
     L += ['', '### The register analyst’s triage of the 381 rows that stood before this review', '',
           'FE13 gave each standing row one outcome, with its proof or reason and a decision number: 99 already fixed, 35 to elevate now (they feed FE13-01 to FE13-19 above), 142 for the finishing pass, 74 to decline and 31 that need Dustin’s word, 18 of them the relaunch checklist. '

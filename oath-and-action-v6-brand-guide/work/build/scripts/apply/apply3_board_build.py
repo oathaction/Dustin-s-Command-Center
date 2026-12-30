@@ -237,6 +237,21 @@ def cut(args):
             px, size = save_webp(shape(im, one), pic_file(stem, side))
             log_pic(pic_file(stem, side), {'from': f'{src}: {name}', 'box': spec.get('box'), 'scale': spec.get('scale', 1), 'px': px, 'bytes': size, 'sha256_of_source': hashlib.sha256(p.read_bytes()).hexdigest()})
             made += 1
+    # a picture shaped from another picture of this board (a box of it, enlarged)
+    for stem, spec in D.PICS.items():
+        if 'from' not in spec or not wanted(stem, only):
+            continue
+        for side in sides_of(spec):
+            p = IMG / pic_file(spec['from'], side)
+            if not p.is_file():
+                missing += 1
+                print('  no picture to shape:', p.name)
+                continue
+            with Image.open(p) as im:
+                im.load()
+                px, size = save_webp(shape(im, spec), pic_file(stem, side))
+            log_pic(pic_file(stem, side), {'from': p.name, 'box': spec.get('box'), 'scale': spec.get('scale', 1), 'px': px, 'bytes': size})
+            made += 1
     # a plate whose capture is still in scratch is shaped again from it, so a new box needs no browser
     again = 0
     for stem, spec in D.PICS.items():
@@ -296,7 +311,7 @@ def shoot_runs():
         if 'plate' in spec:
             for side, src in sides_of(spec).items():
                 runs.setdefault(('plates', src, spec.get('w', 1440), spec.get('dsf', 1)), []).append((stem, side))
-        elif 'page' in spec:
+        elif 'page' in spec or 'svg' in spec:
             for side, src in sides_of(spec).items():
                 runs.setdefault(('pages',), []).append((stem, side))
     return sorted(runs.items(), key=lambda kv: tuple(str(x) for x in kv[0]))
@@ -354,7 +369,17 @@ def shoot(args):
         for stem, side in items:
             spec = D.PICS[stem]
             src = sides_of(spec)[side]
-            url = SRC[src]['exports'] / spec['page']
+            if 'svg' in spec:   # a master file drawn alone: its left edge on a whole pixel, on Newsprint
+                f = ROOT / spec['svg'][side]
+                url = tmp / f'{stem}-{side}.html'
+                url.write_text(f'<!doctype html><meta charset="utf-8"><title>{e(stem)}</title><body style="margin:0;background:#DCD9D2">'
+                               f'<img src="file://{f}" alt="" style="position:absolute;left:{spec.get("left", 16)}px;top:{spec.get("top", 16)}px;height:{spec["height"]}px"></body>', encoding='utf-8')
+                if not f.is_file():
+                    url = f
+            elif spec['page'] == 'guide':
+                url = Path(SRC[src]['guide'])
+            else:
+                url = SRC[src]['exports'] / spec['page']
             if not url.is_file():
                 missing += 1
                 print('  no page to shoot:', url)
@@ -362,7 +387,7 @@ def shoot(args):
             png = tmp / (pic_file(stem, side)[:-5] + '.png')
             if png.exists():
                 png.unlink()
-            j = {'url': str(url), 'w': spec.get('w', 1440), 'dsf': spec.get('dsf', 1), 'scheme': spec.get('scheme', 'light'), 'out': str(png)}
+            j = {'url': str(url), 'w': spec.get('w', 1440), 'dsf': spec.get('dsf', 1), 'scheme': spec.get('scheme', 'light'), 'out': str(png), 'wait': spec.get('wait', 700)}
             if spec.get('sel'):
                 j['sel'], j['pad'] = spec['sel'], spec.get('pad', 0)
             else:
@@ -389,7 +414,7 @@ def shoot(args):
             with Image.open(j['out']) as im:
                 im.load()
                 px, size = save_webp(shape(im, dict(spec, box=spec.get('crop'))), pic_file(stem, side))
-            log_pic(pic_file(stem, side), {'from': f'{src}: {spec["page"]} at {j["w"]} px, {j["dsf"]}x', 'clip': spec.get('clip') or spec.get('sel'), 'scale': spec.get('scale', 1), 'px': px, 'bytes': size})
+            log_pic(pic_file(stem, side), {'from': f'{src}: {spec.get("page") or spec["svg"][side]} at {j["w"]} px, {j["dsf"]}x', 'clip': spec.get('clip') or spec.get('sel'), 'scale': spec.get('scale', 1), 'px': px, 'bytes': size})
             made += 1
     print(f'run {args.shoot} {key}: {made} pictures written to {IMG.relative_to(ROOT)}, {missing} not taken')
 
@@ -409,7 +434,7 @@ def how_shown(spec, w):
         bit = fill(S['cap_reduced'], {'pct': f'{100 * s:g}', 'w': w})
     else:
         bit = fill(S['cap_own'], {'w': w})
-    if dsf != 1 and ('plate' in spec or 'page' in spec):
+    if dsf != 1 and ('plate' in spec or 'page' in spec or 'svg' in spec or spec.get('say_dsf')):
         bit += ' ' + fill(S['cap_dsf'], {'dsf': f'{dsf:g}'})
     if spec.get('note'):
         bit += ' ' + S[spec['note']]
@@ -514,6 +539,9 @@ def card(c, h=3):
         out.append(view(v))
     for t in c.get('after', []):
         out.append(f'<p>{inline(fill(t))}</p>')
+    for key in ('yes', 'no', 'pick'):
+        if c.get(key):
+            out.append(f'<p class="rec"><strong>{e(D.SAY[key + "_k"])}</strong> {inline(fill(c[key]))}</p>')
     if c.get('slot'):
         out.append(slot(c['slot']))
     return ''.join(out) + '</div>'
@@ -530,9 +558,9 @@ def sec_first():
     out = [f'<section aria-labelledby="h-first" id="first"><h2 id="h-first">{inline(P["title"])}</h2>', f'<p class="lede">{inline(fill(P["lede"]))}</p>']
     asks = P.get('asks') or []
     if asks:
-        for i, a in enumerate(asks):
-            out.append(f'<div class="dcard" id="ask-{i + 1}"><p class="tag">{e(D.SAY["tag_ask"])}</p><h3>{inline(a["title"])}</h3><p>{inline(a["body"])}</p>'
-                       + (f'<p class="rec"><strong>{e(D.SAY["rec_k"])}</strong> {inline(a["recommend"])}</p>' if a.get('recommend') else '') + '</div>')
+        out.append(f'<p>{inline(P["asks_lede"])}</p>')
+        out.append(f'<nav class="toc cardtoc" aria-label="{e(D.SAY["asks_toc"])}"><ol>' + ''.join(f'<li><a href="#c-{e(a["id"])}">{inline(a.get("short") or a["title"])}</a></li>' for a in asks) + '</ol></nav>')
+        out.extend(card(a) for a in asks)
     else:
         out.append(f'<p>{inline(P["no_ask"])}</p>')
     out.append(f'<div class="reply" id="reply"><p class="reply-k">{e(D.SAY["reply_k"])}</p>')
@@ -658,7 +686,7 @@ def data_words():
     def walk(o, k=''):
         if isinstance(o, dict):
             for kk, v in o.items():
-                if kk not in ('id', 'card', 'pair', 'stem', 'side', 'file', 'cut', 'plate', 'page', 'sel', 'note', 'cap', 'today', 'sides'):
+                if kk not in ('id', 'card', 'pair', 'stem', 'side', 'file', 'cut', 'plate', 'page', 'sel', 'note', 'cap', 'today', 'sides', 'svg', 'from'):
                     walk(v, kk)
         elif isinstance(o, (list, tuple)):
             for v in o:

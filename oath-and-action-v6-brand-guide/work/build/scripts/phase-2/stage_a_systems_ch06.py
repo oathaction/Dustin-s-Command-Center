@@ -68,6 +68,15 @@ def pct(tr):
     return f'{C.MINUS if tr < 0 else "+"}{abs(tr) * 100:g} percent'
 
 
+def tagline_pairs_built():
+    """The tagline's letter pairs in two lists: each r with the letter after it, and every other pair (B26)."""
+    after_r, rest = [], []
+    for w in TAGLINE.split():
+        for i in range(len(w) - 1):
+            (after_r if w[i] == 'r' and w[i + 1].isalpha() else rest).append(w[i:i + 2])
+    return after_r, rest
+
+
 def probes(ctx):
     body = 'font:var(--oa-type-body)'
     ctx.probe('cpl body ideal', 'cpl', text=SAMPLE, css=f'{body};width:var(--oa-layout-measure-body-ideal)')
@@ -85,6 +94,12 @@ def probes(ctx):
         ctx.probe(f'pairs plate {name}', 'pairs', text=PLATE_HEAD, family='Inter Tight', weight=800, size=32, track=tr)
     for name, tr in (('0', 0), ('token', track(ctx, 'title')), ('v5', V5_TRACK)):
         ctx.probe(f'pairs tagline {name}', 'pairs', text=TAGLINE, family='Inter Tight', weight=800, size=110, track=tr)
+    # Apply 3b, stage 3 (B26; the creative director's Must M1): the tagline as the title style sets it since the After r
+    # row. Each pair is probed as a word of its own: an r and the letter after it at the font's own spacing, which is
+    # what the build's span gives that gap, and every other pair at the title's tracking.
+    after_r, rest = tagline_pairs_built()
+    ctx.probe('pairs tagline built after r', 'pairs', text=' '.join(after_r), family='Inter Tight', weight=800, size=110, track=0)
+    ctx.probe('pairs tagline built rest', 'pairs', text=' '.join(rest), family='Inter Tight', weight=800, size=110, track=track(ctx, 'title'))
     ctx.probe('width head inter tight', 'width', text=HEAD, css='font:var(--oa-type-h3);font-size:2rem;letter-spacing:var(--oa-type-h3-letter-spacing)')
     ctx.probe('width head arial', 'width', text=HEAD, css='font:var(--oa-type-h3);font-size:2rem;font-family:Arial,sans-serif;letter-spacing:var(--oa-type-h3-letter-spacing)')
     ctx.probe('width open quote lora em', 'width', text='“', css='font:var(--oa-type-quote);font-size:100px;letter-spacing:0')
@@ -519,6 +534,26 @@ def build(ctx):
             ctx.fig(f'{k}, touching', f'{r.get("touching")} of {r.get("pairs")}: {" ".join(r.get("which", []))}',
                     f'canvas at twice size, Inter Tight 800 at {r.get("size_px")} px, tracking {r.get("track_em")} em, '
                     f'with kerning; a pair touches when no white device pixel separates the two glyphs')
+    # Apply 3b, stage 3 (B26; the creative director's Must M1; the editor's rows K4 and K5): the tagline as the title style
+    # sets it since the After r row, from the two probes that give the capture each pair as a word of its own. Rule 06.4's
+    # why and its tagline row say that two pairs touch at the title's tracking, both after an r, and that none touch as
+    # the style sets the line. If a measure stops saying so, the chain stops before it writes, and the words go back to
+    # the editor.
+    tb_r, tb_o = ms(ctx, 'pairs tagline built after r') or {}, ms(ctx, 'pairs tagline built rest') or {}
+    built_pairs = (tb_r.get('pairs') or 0) + (tb_o.get('pairs') or 0)
+    built_touch = (tb_r.get('touching') or 0) + (tb_o.get('touching') or 0)
+    if tb_r and tb_o:
+        ctx.fig('pairs tagline as the title style sets it, touching',
+                f'{built_touch} of {built_pairs}: {" ".join(tb_r.get("which", []) + tb_o.get("which", []))}'.rstrip(),
+                f'canvas at twice size, Inter Tight 800 at {tb_r.get("size_px")} px, with kerning: each r and the letter after it '
+                f'({tb_r.get("pairs")} pairs) at the font’s own spacing, as the build’s span sets that gap, and every other pair '
+                f'({tb_o.get("pairs")}) at {tb_o.get("track_em")} em; a pair touches when no white device pixel separates the two glyphs')
+    tg_which = (tg['token'] or {}).get('which', [])
+    if ctx.stage == 'final' and not (built_touch == 0 and built_pairs == (tg['token'] or {}).get('pairs') and len(tg_which) == 2
+                                     and all(w[0] == 'r' for w in tg_which)):
+        raise ValueError(f'Rule 06.4 (K4, K5): the tagline at 110 px no longer measures as its words say: {built_touch} of {built_pairs} '
+                         f'pairs touch as the title style sets it, and at the title’s tracking the touching pairs are {tg_which}; '
+                         'the words say none and two, both after an r')
     n_titles = (tt['token'] or {}).get('titles') or 0
     all_r = bool(pr_tok.get('which')) and all('r' in w for w in pr_tok.get('which', []))
     tok_r = tt['token'].get('which', []) if tt['token'] else []
@@ -667,7 +702,9 @@ def build(ctx):
                                  f'tracking closes them. Pulled too far, the letters touch. Our fifth edition used '
                                  f'{pct(V5_TRACK)} at every heading size from 24 to 110 px, and at the cover’s 110 px that '
                                  f'makes {tg["v5"].get("touching", 0)} of our tagline’s {tg["v5"].get("pairs", 0)} letter pairs '
-                                 f'touch. At the title’s {pct(trk["title"])}, {C.num(tg["token"].get("touching", 0))} do.',
+                                 # Apply 3b, stage 3 (M1): the editor's row K4
+                                 f'touch. At the title’s {pct(trk["title"])} {C.num(tg["token"].get("touching", 0))} do, both after an r, '
+                                 f'so the title style sets the gap after an r at the font’s own spacing, and then none touch.',
                                  f'Across the {n_titles} rule titles in chapters 05 to 07, set at the H3 size of 32 px, '
                                  f'{tt["draft"].get("touching", 0)} of {tt["draft"].get("pairs", 0)} letter pairs touch at '
                                  f'{pct(DRAFT_H3)}, the value an early draft of this guide used, and '
@@ -696,7 +733,8 @@ def build(ctx):
                     # Apply 3b, stage 3 (B26): the editor's rows K1 (FE2-05, DR-466) and K3 (DR-505)
                     {'label': 'After r', 'value': '0 in the title, section and figure styles, so the arm of the r clears the next letter', 'token': None},
                     {'label': 'Word space in print', 'value': '+0.025 em in every display line at 32 pt and above (Rule 24.2)', 'token': None},
-                    {'label': 'Letter pairs that touch, tagline at 110 px', 'value': f'{tg["token"].get("touching", 0)} of {tg["token"].get("pairs", 0)} at {pct(trk["title"])}; {tg["v5"].get("touching", 0)} at {pct(V5_TRACK)}; {tg["0"].get("touching", 0)} at the font’s own spacing', 'token': None},
+                    # Apply 3b, stage 3 (M1): the editor's row K5
+                    {'label': 'Letter pairs that touch, tagline at 110 px', 'value': f'{built_touch} of {built_pairs} as the title style sets it; {tg["token"].get("touching", 0)} at {pct(trk["title"])} without the After r row; {tg["v5"].get("touching", 0)} at {pct(V5_TRACK)}; {tg["0"].get("touching", 0)} at the font’s own spacing', 'token': None},
                     {'label': 'Letter pairs that touch, rule titles at 32 px', 'value': f'{tt["token"].get("touching", 0)} of {tt["token"].get("pairs", 0)} at {pct(trk["h3"])}; {tt["draft"].get("touching", 0)} at {pct(DRAFT_H3)}; {tt["0"].get("touching", 0)} at the font’s own spacing', 'token': None},
                 ],
                 'related': ['03', '04'],
