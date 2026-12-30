@@ -190,14 +190,14 @@ _F = {
     # The main session sets these at the close and builds again. Every sentence below reads them by name.
     # At the close: set page_now and page_now_at, write TESTED's two lists, then set final to True, which takes
     # the three slot lines (the bytes, Tested, Not tested) off the page.
-    'final': False,                 # True once the closing commit's figures and the test lists are in
+    'final': True,                  # True once the closing commit's figures and the test lists are in
     'base_page': 15400153,          # the page before the apply pass
     'page_sitting1_start': 15595414,   # the page at ed4f1708, where the first sitting opened
     'page_sitting1': 15640448,      # the page at the first sitting's close, 839c165a
     'page_stage2': 15660141,        # the page at stage 2's base, a5d18f07
     'page_stage3': 15674355,        # the page at stage 3's closing run
-    'page_now': 15674533,           # the page this board reports
-    'page_now_at': "at commit 178b175d, after the mends of December 30",   # where that page stands, as the sentence says it
+    'page_now': 15678882,           # the page this board reports
+    'page_now_at': "at commit d43eaad4, the final page, which is version 22",   # where that page stands, as the sentence says it
     'host_limit': 16777216,         # the host's limit for one published file, 16 MiB
     'exports_all': 223,
     'stage2_same': 55, 'stage2_moved': 168, 'stage2_pictures_in_a_mark': 142,
@@ -947,7 +947,7 @@ RECORD = {
              ["The heading of the atlas’s register does not get the repair after r", "The heading changes style with the window’s width, and the repair cannot change with it. No r in its words stands before a letter today", "EP3b-1"],
              ["One build drew 18 faint pixels that do not belong in one video picture, the storyboard frame at 0:08 with its safe areas shown", "Three later builds did not repeat them, and the closing run’s picture is the one kept", "MS-A3b-3"],
              ["In a print of the whole page, the report reader’s text box prints the text of the report’s page 1 and of no other page", "The box shows one page at a time on a screen too, so this may be right as built. It is a question for Phase 5", "MS-A3b-7"],
-             ["The page sets no paper margin of its own, and on 46 of 1,726 printed pages a word’s box runs past an edge of the paper", "Forty-two are long code lines at the right edge and four are list numbers at the left. A script read the boxes, and nobody looked at the 46 pages. A print style is outside this pass’s answers, so it is listed for chat 17 or Phase 5", "MS-A3b-8"],
+             ["The page sets no paper margin of its own, and on 46 of 1,727 printed pages a word’s box runs past an edge of the paper", "Forty-two are long code lines at the right edge and four are list numbers at the left. A script read the boxes, and nobody looked at the 46 pages. A print style is outside this pass’s answers, so it is listed for chat 17 or Phase 5", "MS-A3b-8"],
              ["The quick check reads the page at 1440 and 390 px, and never at 360 px", "That is how the keys of Rule 16.11’s failure plate went unseen from Apply 2 to this chat. Chat 17’s plan closes each chat that changes a frame on the four-width check, or gives the quick check that one test at 360 px", "MS-A3b-10"],
              ["With the browser’s own text size raised to 32 px, the ten working pages of the website and the atlas scroll sideways at a 390 px window, by 92 to 125 px", "Older than the December 29 sitting. The closing checks record it and do not fail it. Listed for chat 17’s plan", "MS-A3b-11"],
          ]}},
@@ -963,7 +963,7 @@ RECORD = {
              {'label': "Two of the plate’s three keys, 2 and 3", 'pair': 'FW-Plate-S-16-11-Keys'},
          ],
          'after_rows': [
-             {'title': "Two more runs", 'body': "A second run on a clean copy of the mended commit must pass, and a third on the final commit is the closing proof. Their results go into the Tested list below."},
+             {'title': "Two more runs, both passed", 'body': "The second run read a clean copy of the mended commit, 178b175d, from 02:10 to 03:48 UTC on December 30, and passed: four widths, 466 rules, 948 specimens, 5,740 same-page links, 0 failures. Chapter 19’s results plate prints that run. The third run read a clean copy of the final commit, d43eaad4, from 03:53 to 05:34 UTC, and passed with the same counts and 0 failures. It is the closing proof, and the page it read is version 22."},
          ]},
         {'id': 'scores', 'title': "The creative director’s scores",
          'rows': [
@@ -1043,14 +1043,29 @@ TESTED = {
         {'title': "The accessibility lead’s check of stage 3", 'body': "Every heading with a span reads, copies and is found whole, and all 25 headings and paragraphs with a span in the PDFs carry their whole words."},
         {'title': "The design director’s look at stage 3", 'body': "The pages to watch fit, the pair after r clears, balanced blocks break at the same words and dates took nothing. It looked at about 20 of the 120 changed exports."},
         {'title': "A printed page", 'body': "In Chromium 159, under print media and in a page printed to PDF, the smooth drawing of each mark prints."},
+        {'title': "The four-width check, first run", 'body': "It failed on three faults and counts for nothing. [What the four-width check found](#fourwidth) gives each fault and its mend."},
+        {'title': "The mends to the check", 'body': "Seventeen planted cases, five of them new, came out as expected. On the built page the mended reader found 0 of 149 hidden pictures with a description that lacks a word, at 1440 and at 360 px, where the old reader found 17. The keys of Rule 16.11’s failure plate measured 13.44 px at a 360 px window."},
+        {'title': "The four-width check, second run", 'body': "On a clean copy of commit 178b175d, at 1440, 1024, 390 and 360 px, from 02:10 to 03:48 UTC on December 30: 466 rules, 948 specimens, 5,740 same-page links, 0 failures. It read the fixes the quick check had not: the email masthead’s five pictures, the dense bar’s placement and Rule 10.1’s sample."},
+        {'title': "The four-width check, third run", 'body': "On a clean copy of the final commit, d43eaad4, from 03:53 to 05:34 UTC: the same four widths and counts, 0 failures. That page holds chapter 19’s new results plate, and it is version 22."},
+        {'title': "The final page against the second run’s page", 'body': "A text compare of the two pages found two changed units of 1,610: chapter 19’s results plate and the build time."},
+        {'title': "The closing checks on both clean copies", 'body': "Ten web and atlas pages, the email, the transcript, the reader and the guide: 0 failures on the clean copy of 178b175d, and 0 again on the final page."},
+        {'title': "The token tests", 'body': "All pass, run in the clean copy of 178b175d."},
+        {'title': "The reading PDFs’ standard", 'body': "veraPDF 1.30.4 read the seven reading PDFs of the clean copy against PDF/UA-1. Six pass, and the LinkedIn document fails two rules, which is chat 17’s work."},
+        {'title': "One print of the whole page", 'body': "The final page printed to PDF from Chromium 159 on Letter paper: 1,727 pages, 53,565,417 bytes, with the masthead and the rail hidden. A script then read the PDF’s text. Of the page’s 220 disclosures, the parts a reader opens and closes, 153 hold words that stand nowhere else on the page, and the print holds the words of all 153. An earlier report from the main session said most disclosures print closed. That was a miscount, corrected in the record (D5-876, D5-878)."},
+        {'title': "The creative director’s second look", 'body': "On December 30 it read the one Must as made, scored every item 4 or more on every criterion, signed the mend to Rule 16.11’s failure plate as routine and scored this board. [Its scores](#scores) are in the record."},
+        {'title': "The copy editors’ reads", 'body': "Two copy editors read this board’s words in 97 rows, and one read chapter 19’s results plate in 16. The main session applied the rows, read the plate’s lines as printed and changed none."},
+        {'title': "Version 22 against the studio’s files", 'body': "After publishing, the studio listed the 72 published files and compared each one’s hash with its own copy. All 71 exports match. The host sets 364 bytes of its own around every page it serves, and the published page is the studio’s page inside them: the studio rebuilt that file and its hash matches too."},
     ],
     'not_tested': [
         {'title': "Any real reader", 'body': "No one outside the studio has seen this work. Every audience reading is simulated."},
         {'title': "Other browsers and real devices", 'body': "Chromium alone. The studio did not test Safari, Firefox, a screen reader, a real phone or a mail app. Each density on this board is Chromium’s device scale factor."},
-        {'title': "The fixes made after the quick check’s commit", 'body': "The quick check did not read the email masthead’s five pictures, the dense bar’s placement or Rule 10.1’s sample. They wait for the four-width check at the close."},
-        {'title': "Most guide plates on the clean build, by eye", 'body': "The design director read many plates on the engineers’ captures of their own builds, and did not open Rule 08.2’s plate or chapter 08’s opener in any build."},
+                {'title': "Most guide plates on the clean build, by eye", 'body': "The design director read many plates on the engineers’ captures of their own builds, and did not open Rule 08.2’s plate or chapter 08’s opener in any build."},
         {'title': "The press PDFs on a press", 'body': "No printer has seen a press file, and the design director turned none into a picture to check."},
         {'title': "Stage 3 beyond Chromium", 'body': "No real screen reader read a heading with a span, and no browser but Chromium 159 drew one."},
         {'title': "Stage 3’s other exports and its PDFs, by eye", 'body': "The design director did not open about 100 of the 120 changed exports or any PDF, and read the guide’s plates from Engineer G’s photographs."},
+        {'title': "The check’s whole self-test, after its mends", 'body': "Seventeen chosen planted cases ran. The whole self-test did not, and it is chat 17’s first check (MS-A3b-9)."},
+        {'title': "The print, by eye", 'body': "Nobody read the printed pages. A script found 46 pages where a word’s box crosses an edge of the paper, and nobody looked at them. For 67 disclosures whose words also stand elsewhere on the page, the script cannot tell whether they printed open. Whether the report’s pages 2 to 20 reach the print as pictures was not checked. No print ran from a browser’s own print window."},
+        {'title': "This board, screen by screen", 'body': "The creative director saw nine of about ninety screens. The main session read the changed blocks on screenshots. Nobody read every screen after the last build, and no browser but Chromium drew the board."},
+        {'title': "The published pages in a browser", 'body': "The studio compared version 22’s published files with its own by hash. It did not open version 22 at its published address, and this board was built before it was published."},
     ],
 }
