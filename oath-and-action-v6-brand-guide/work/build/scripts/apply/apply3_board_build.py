@@ -40,6 +40,9 @@ Where the pictures come from (each can be pointed elsewhere by its variable):
   today, the first sitting       the exports of ed4f1708 (S/a3b/BB/ed4) and a strict build of a clean copy of it
   today, stage 3                 the exports of a5d18f07 (S/stage2) and S/close3/guide.html
   as first built, the L1 card    three email pictures of 42d25494 (S/a3b/BB/c42, by git show)
+  stage 3's pairs                the design director's files in S/a3b/DD/pairs3 (OA_BOARD_PAIRS3): each pair two lossless
+                                 crops of an export, stage 2's base and built; an enlargement is one sheet, stage 2 over
+                                 built with an 8 px band between, which the recipe's "halves" cuts in two
   built                          OA_BOARD_BUILT_EXPORTS, or the tree's exports; OA_BOARD_GUIDE, or S/close3/guide.html
 --shoot opens one browser a run, only when the chat's browser gate prints "OK to open one". A plate of the guide's
 page is photographed by apply3b_plate_shot.cjs; an export page at a stated density by a small script this file writes
@@ -82,6 +85,7 @@ SRC = {
     'ed4': {'exports': _CHAT / 'a3b/BB/ed4' / _EX, 'guide': _CHAT / 'a3b/BB/out-ed4/guide.html'},
     'c42': {'exports': _CHAT / 'a3b/BB/c42', 'guide': None},
     'stage2': {'exports': _CHAT / 'stage2' / _EX, 'guide': _CHAT / 'close3/guide.html'},
+    'pairs3': {'exports': Path(os.environ.get('OA_BOARD_PAIRS3') or _CHAT / 'a3b/DD/pairs3'), 'guide': None},
     'built': {'exports': Path(os.environ.get('OA_BOARD_BUILT_EXPORTS') or ROOT / 'work/build/exports/phase-4'),
               'guide': Path(os.environ.get('OA_BOARD_GUIDE') or _CHAT / 'close3/guide.html')},
 }
@@ -180,6 +184,9 @@ def save_webp(im, f):
 def shape(im, spec):
     """A recipe's box and scale on a picture: the box in the picture's own pixels; a scale over 1 by the nearest
     neighbor, so pixels stay hard; a scale under 1 by Lanczos."""
+    if spec.get('_half'):   # one half of a sheet that holds two pictures, one over the other with an 8 px band between
+        h = (im.height - 8) // 2
+        im = im.crop((0, 0, im.width, h)) if spec['_half'] == 'top' else im.crop((0, h + 8, im.width, 2 * h + 8))
     box = spec.get('box')
     if box:
         x, y, w, h = box
@@ -226,7 +233,8 @@ def cut(args):
             else:
                 im = Image.open(p)
             im.load()
-            px, size = save_webp(shape(im, spec), pic_file(stem, side))
+            one = dict(spec, _half=('top' if side == list(sides_of(spec))[0] else 'bottom')) if spec.get('halves') else spec
+            px, size = save_webp(shape(im, one), pic_file(stem, side))
             log_pic(pic_file(stem, side), {'from': f'{src}: {name}', 'box': spec.get('box'), 'scale': spec.get('scale', 1), 'px': px, 'bytes': size, 'sha256_of_source': hashlib.sha256(p.read_bytes()).hexdigest()})
             made += 1
     # a plate whose capture is still in scratch is shaped again from it, so a new box needs no browser
@@ -390,7 +398,7 @@ def shoot(args):
 
 def how_shown(spec, w):
     """The caption's sentence on how a picture stands, from the data file's forms."""
-    s = spec.get('scale', 1)
+    s = spec.get('shown_scale', spec.get('scale', 1))   # shown_scale: the scale of a picture that came already enlarged
     dsf = spec.get('dsf', 1)
     S = D.SAY
     if spec.get('file_cap'):

@@ -1,0 +1,1504 @@
+{
+  "title": "Apply 3b: the creative director's rescore at the close of Apply 3, scores",
+  "date": "2026-12-30",
+  "written_utc": "00:20 to 00:36",
+  "by": "CD, creative director of Apply 3b",
+  "looked_at": {
+    "exports": "work/build/exports/phase-4/ as the stage 3 closing run left them",
+    "guide_page": "S/close4/guide.html, 15,674,355 bytes, read by script and never opened in a browser",
+    "board_pictures": "work/boards/apply-3/img/20261229_*",
+    "design_director_pairs": "S/a3b/DD/pairs3/",
+    "own_sheets": "/tmp/claude-0/s/430769914178/scratchpad/a3b/CD/v/",
+    "S": "/tmp/claude-0/s/430769914178/scratchpad"
+  },
+  "rubric": "Master Brief section 6: 1 to 5 on each criterion, ship threshold 4 on every criterion",
+  "criteria": [
+    "craft",
+    "clarity",
+    "brand_fidelity",
+    "usefulness",
+    "evidence_honesty",
+    "accessibility"
+  ],
+  "verdict": "Sign Apply 3 with one Must and nine Shoulds. Every item scores 4 or more on every criterion but the display type's evidence honesty, 3 until M1 is made",
+  "board": "Not scored in this run; a second turn scores it after its last build",
+  "items": {
+    "A44_research_brief_01": {
+      "scores": {
+        "craft": 4,
+        "clarity": 5,
+        "brand_fidelity": 5,
+        "usefulness": 4,
+        "evidence_honesty": 5,
+        "accessibility": 4
+      },
+      "before": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "reasons": {
+        "craft": "Page 13 is six discs on one axis with six rows, and page 19's slot reads as a slot, so the panel's two 3s are answered. No sheet is printed; discs 3 to 6 crowd the last fifth of page 13's axis; page 12's second headline line fits its box by 0.89 pt",
+        "clarity": "Up from 4. The cover asks Who sets the hours?, page 5 opens on the resident's question, page 10 has a title and a one-line guide",
+        "brand_fidelity": "Up from 4. Ampersand B at the cover's foot with its beak inside the trim, and the lockmark at the weight of the name",
+        "usefulness": "The press rows are written and no printer has read them",
+        "evidence_honesty": "Up from 4. The cover's first label says the town and its figures are invented, each page labels its items, and page 19's slot makes no commitment (DR-489)",
+        "accessibility": "The reading file passes veraPDF's PDF/UA-1 check and the accessibility lead's tag reading. No screen reader has read it aloud"
+      },
+      "judged_from": [
+        "exports: Research-Brief-01 page proofs 1, 3, 5, 6, 10 to 13, 15, 16, 19",
+        "B25-Cover-Today",
+        "B24-Page-13-Today",
+        "B24-Page-10-Today",
+        "B25-Page-05-Today",
+        "C1-Brief-Cover-Lockup"
+      ]
+    },
+    "A45_explainer": {
+      "scores": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "before": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "reasons": {
+        "craft": "The back's notes run in two balanced columns of thirteen lines, which answers the panel's 3. It sets 26 lines of sources at caption size in one run, and no sheet is printed",
+        "clarity": "Holds",
+        "brand_fidelity": "Holds",
+        "usefulness": "Holds",
+        "evidence_honesty": "Each source carries its date and its limit and block 03 says the bill is invented. The sheet says on no line who makes it or who pays, which B20's answer keeps off it",
+        "accessibility": "Tagged reading file; real devices wait for chat 20"
+      },
+      "judged_from": [
+        "exports: Explainer front and back proofs",
+        "B28-Explainer-Back-Today"
+      ]
+    },
+    "A46_letter_and_second_sheet": {
+      "scores": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "before": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "reasons": {
+        "craft": "Three Illustrative labels in the first eight lines of text, two on one invented name",
+        "usefulness": "The inside address and the second sheet answer the panel's 3",
+        "clarity": "Holds",
+        "brand_fidelity": "Holds",
+        "evidence_honesty": "Holds",
+        "accessibility": "Holds"
+      },
+      "judged_from": [
+        "exports: Letterhead letter proof and second sheet proof",
+        "B28-Letter-Today"
+      ]
+    },
+    "A47_slides": {
+      "scores": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "before": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "reasons": {
+        "craft": "The section and ask slides are clean, and the ask's foot line sets at body size",
+        "usefulness": "Five layouts of a twelve-slide deck are drawn and a presenter invents the other seven",
+        "clarity": "Holds",
+        "brand_fidelity": "Holds",
+        "evidence_honesty": "Holds",
+        "accessibility": "Holds"
+      },
+      "judged_from": [
+        "exports: Slides 1 to 5"
+      ]
+    },
+    "A48_poster": {
+      "scores": {
+        "craft": 4,
+        "clarity": 5,
+        "brand_fidelity": 4,
+        "usefulness": 5,
+        "evidence_honesty": 5,
+        "accessibility": 4
+      },
+      "before": {
+        "craft": 4,
+        "clarity": 5,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 5,
+        "accessibility": 4
+      },
+      "reasons": {
+        "craft": "The headline holds two lines at 272 pt and the access line stands on its own. The printed form leaves an empty band of about 170 pt between the deck and the date, and no sheet is printed",
+        "brand_fidelity": "The headline now passes Rule 02.27 and has lost its ampersand. The ground, the type, the pillar row and the red band still say whose it is",
+        "usefulness": "Up from 4. Date, time, place, the step-free line with how to ask for an interpreter and by when, the agenda, and one step with its address",
+        "accessibility": "The access line and a tagged reading file; real devices wait for chat 20"
+      },
+      "judged_from": [
+        "exports: Poster proof 2304x3456",
+        "B13-Poster-Today"
+      ]
+    },
+    "A48_poster_photograph_form_rule_25_7_plate": {
+      "scores": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 5,
+        "accessibility": 4
+      },
+      "before": "new",
+      "reasons": {
+        "craft": "The 4:1 frame keeps its ticks clear of the deck. The photograph gives up 29 percent of its area to the words, and no photograph exists",
+        "clarity": "Two named forms side by side",
+        "brand_fidelity": "As the poster",
+        "usefulness": "The placeholder says what to commission",
+        "evidence_honesty": "The frame is labeled a placeholder with its brief",
+        "accessibility": "As the poster"
+      },
+      "judged_from": [
+        "T9-Plate-S-25-7-Built",
+        "T9-Plate-S-25-7-Today"
+      ]
+    },
+    "A49_table_tent": {
+      "scores": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "before": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "reasons": {
+        "craft": "Both faces read at a glance and W keeps its tuck against r. Craft waits on a folded sheet",
+        "clarity": "Holds",
+        "brand_fidelity": "Holds",
+        "usefulness": "Holds",
+        "evidence_honesty": "Holds",
+        "accessibility": "Holds"
+      },
+      "judged_from": [
+        "exports: Table tent flat and standing proofs",
+        "pair-wr-tent-write"
+      ]
+    },
+    "press_rows_rules_24_13_24_7_25_9": {
+      "scores": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 5,
+        "accessibility": 4
+      },
+      "before": "usefulness 3 by the panel (FE8)",
+      "reasons": {
+        "craft": "Plain rows with each term glossed",
+        "clarity": "Rule 25.9's Ink row holds five conditions in one cell",
+        "brand_fidelity": "Holds",
+        "usefulness": "Up from the panel's 3. The rows give figures a printer can act on, and no printer has read them",
+        "evidence_honesty": "Each new figure is called a starting figure, and the row tells the producer to ask the printer and follow the printer's own",
+        "accessibility": "Holds"
+      },
+      "judged_from": [
+        "S/close4/guide.html, the rows read by script"
+      ]
+    },
+    "chapters_24_and_25_plates_on_the_page": {
+      "scores": {
+        "craft": 4,
+        "clarity": 5,
+        "brand_fidelity": 5,
+        "usefulness": 4,
+        "evidence_honesty": 5,
+        "accessibility": 4
+      },
+      "before": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "reasons": {
+        "craft": "Scored through the exports the plates draw. I did not see the plates on the built page",
+        "note": "Chapter 24 as given. Chapter 25, the poster: 4 5 4 5 5 4. Chapter 25, the other four pieces: 4 4 4 4 4 4"
+      },
+      "judged_from": [
+        "T9-Plate-S-25-7-Built",
+        "the exports",
+        "the design director's second look of December 16"
+      ]
+    },
+    "rule_12_7_place_row": {
+      "scores": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "before": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "reasons": {
+        "usefulness": "The row is now true of what the atlas draws: at the breadcrumb row's right end, and under it on a phone"
+      },
+      "judged_from": [
+        "S/close4/guide.html, Rule 12.7's rows read by script"
+      ]
+    },
+    "B07_end_frame_and_script": {
+      "scores": {
+        "craft": 4,
+        "clarity": 5,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "before": {
+        "craft": 4,
+        "clarity": 5,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 3
+      },
+      "reasons": {
+        "craft": "On the landscape frame the place line prints twice at 0:59, on the frame and in the caption band six lines under it",
+        "brand_fidelity": "Holds",
+        "usefulness": "Holds",
+        "evidence_honesty": "The script is labeled Illustrative because the video is not made; its figures are real and sourced",
+        "accessibility": "Up from 3. The voice says the step, the place with docket USBC-2026-0760 and the tagline while the frame shows each, 0:56 to 1:09, which meets WCAG 1.2.5 on the script. Under 5: the name plate at 0:03 and the upright wordmark are never spoken (AL3-1), and no video exists"
+      },
+      "judged_from": [
+        "exports: Video-End-Frame 1920x1080 and 1080x1920",
+        "Video-S04-Captions-Landscape.vtt",
+        "Video-S04-Transcript.html",
+        "DR487-End-Frame",
+        "DR487-End-Frame-Upright",
+        "the accessibility lead's item 6"
+      ]
+    },
+    "B32_video_rules": {
+      "scores": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "before": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "reasons": {
+        "usefulness": "Rule 23.12's Spoken row says how to say a docket number so a listener can type it. Pace and sound level still have no source"
+      },
+      "judged_from": [
+        "S/close4/guide.html, Rule 23.12's rows read by script"
+      ]
+    },
+    "C1_landed": {
+      "scores": {
+        "craft": 5,
+        "clarity": 4,
+        "brand_fidelity": 5,
+        "usefulness": 4,
+        "evidence_honesty": 5,
+        "accessibility": 4
+      },
+      "before": {
+        "craft": 5,
+        "clarity": 4,
+        "brand_fidelity": 5,
+        "usefulness": 4,
+        "evidence_honesty": 5,
+        "accessibility": 4
+      },
+      "reasons": {
+        "clarity": "A producer chooses among five masters by size and screen and needs Rule 08.1's plate to do it",
+        "usefulness": "The email's masthead now takes L3's print lockup, which answers December 15's reason. New reason: the 0.57 px placement that keeps the links on whole pixels is in the kit's code and in no rule",
+        "accessibility": "The light contrast theme and real devices are not tested"
+      },
+      "judged_from": [
+        "C1-Brief-Cover-Lockup",
+        "C1-Card-Sign-Off",
+        "C1-Card-Foot",
+        "C1-Running-Head-Lockmark",
+        "C1-Poster-Lockmark",
+        "C1-Email-Footer-Lockmark",
+        "L1-Site-Bar-Lockmark-2x",
+        "C3-Plate-L6",
+        "C1-Plate-S-08-1"
+      ]
+    },
+    "C2_landed": {
+      "scores": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 5,
+        "usefulness": 5,
+        "evidence_honesty": 5,
+        "accessibility": 4
+      },
+      "before": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 5,
+        "usefulness": 5,
+        "evidence_honesty": 5,
+        "accessibility": 4
+      },
+      "reasons": {
+        "craft": "Stems whole at 1x. The 16 px master sets the name with open joints, and the display master at 2x sets it tight",
+        "clarity": "Option a adds an exception a producer reads twice",
+        "accessibility": "One named image in each link, by the accessibility lead's reading. No screen reader run"
+      },
+      "judged_from": [
+        "C2-Site-Bar-1440",
+        "C2-Site-Bar-390",
+        "C2-Site-Bar-360",
+        "B30-Site-Bar-360-1x",
+        "B30-Site-Bar-360-1-5x",
+        "B30-Site-Bar-360-2x"
+      ]
+    },
+    "C3_landed": {
+      "scores": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 5,
+        "usefulness": 5,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "before": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 5,
+        "usefulness": 5,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "reasons": {
+        "craft": "The plates place the files and read as the board's",
+        "clarity": "Holds",
+        "evidence_honesty": "The page places L7 for Track and Connect, and Explain and Act stand nowhere on it",
+        "accessibility": "Each lockup has the name ruling R16 gives it"
+      },
+      "judged_from": [
+        "C3-Plate-Lockups",
+        "C3-Plate-L6"
+      ]
+    },
+    "C4_landed": {
+      "scores": {
+        "craft": 5,
+        "clarity": 5,
+        "brand_fidelity": 5,
+        "usefulness": 5,
+        "evidence_honesty": 5,
+        "accessibility": 5
+      },
+      "before": {
+        "craft": 5,
+        "clarity": 5,
+        "brand_fidelity": 5,
+        "usefulness": 5,
+        "evidence_honesty": 5,
+        "accessibility": 5
+      },
+      "reasons": {},
+      "judged_from": [
+        "C4-Brief-Cover-B-Edge",
+        "C4-Avatar-B-Edge"
+      ]
+    },
+    "C5_landed": {
+      "scores": {
+        "craft": 5,
+        "clarity": 5,
+        "brand_fidelity": 5,
+        "usefulness": 5,
+        "evidence_honesty": 5,
+        "accessibility": 4
+      },
+      "before": {
+        "craft": 5,
+        "clarity": 5,
+        "brand_fidelity": 5,
+        "usefulness": 4,
+        "evidence_honesty": 5,
+        "accessibility": 4
+      },
+      "reasons": {
+        "usefulness": "Up from 4. No line on the built page prints IMPACT, and the old generator carries its warning",
+        "accessibility": "Capitals stand 9.46 px at the 533 px minimum, as before"
+      },
+      "judged_from": [
+        "C5-Plate-S-04-5",
+        "a search of S/close4/guide.html"
+      ]
+    },
+    "C6_landed": {
+      "scores": {
+        "craft": 4,
+        "clarity": 5,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 5,
+        "accessibility": 5
+      },
+      "before": {
+        "craft": 4,
+        "clarity": 5,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 5
+      },
+      "reasons": {
+        "craft": "A clean B in the headline's ink at 26 px, quieter than the red",
+        "brand_fidelity": "On a phone the hinge is ink, by the choice itself",
+        "usefulness": "No line says whether any kit card sets a hinge headline in H3 on Newsprint, and I did not search the kit",
+        "evidence_honesty": "Up from 4. Every plate the floor reaches is on the board, today beside built"
+      },
+      "judged_from": [
+        "C6-Plate-S-04-3-Correct",
+        "C6-Plate-S-04-3-Failure",
+        "the eleven C6-Phone pairs"
+      ]
+    },
+    "C6_second_question_landed": {
+      "scores": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 5,
+        "accessibility": 5
+      },
+      "before": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 5,
+        "accessibility": 5
+      },
+      "reasons": {
+        "craft": "One sentence in Rule 04.3, no drawing",
+        "clarity": "Two thresholds in one sentence",
+        "brand_fidelity": "No hinge style sets that small today",
+        "usefulness": "Guards a case that does not exist yet"
+      },
+      "judged_from": [
+        "S/close4/guide.html, Rule 04.3 read by script"
+      ]
+    },
+    "B35_Explain_landed": {
+      "scores": {
+        "craft": 4,
+        "clarity": 5,
+        "brand_fidelity": 5,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "before": {
+        "craft": 4,
+        "clarity": 5,
+        "brand_fidelity": 5,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "reasons": {
+        "craft": "A sharp 2 px line; the cover line meets the spine 1 px lower",
+        "usefulness": "The switch is built. Rule 09.3's export and print row says nothing of 48 px",
+        "evidence_honesty": "The Red-Black edition as landed is not on the board",
+        "accessibility": "Hidden from the tree beside its word, by the accessibility lead's count of 75"
+      },
+      "judged_from": [
+        "B35-Plate-S-09-1-1x",
+        "DR510-Home-Icon-1x"
+      ]
+    },
+    "B35_Track_landed": {
+      "scores": {
+        "craft": 5,
+        "clarity": 5,
+        "brand_fidelity": 5,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "before": {
+        "craft": 5,
+        "clarity": 5,
+        "brand_fidelity": 5,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "reasons": {
+        "usefulness": "As Explain",
+        "evidence_honesty": "As Explain",
+        "accessibility": "As Explain"
+      },
+      "judged_from": [
+        "B35-Plate-S-09-1-1x",
+        "DR512-Icon-1x"
+      ]
+    },
+    "B35_Connect_landed": {
+      "scores": {
+        "craft": 4,
+        "clarity": 5,
+        "brand_fidelity": 5,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "before": {
+        "craft": 4,
+        "clarity": 5,
+        "brand_fidelity": 5,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "reasons": {
+        "craft": "Rings about 1 px narrower than the master",
+        "usefulness": "As Explain",
+        "evidence_honesty": "As Explain",
+        "accessibility": "As Explain"
+      },
+      "judged_from": [
+        "B35-Plate-S-09-1-1x"
+      ]
+    },
+    "B35_Act_landed": {
+      "scores": {
+        "craft": 4,
+        "clarity": 5,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "before": {
+        "craft": 4,
+        "clarity": 5,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "reasons": {
+        "craft": "23 by 31 px, 1 px narrower at the right edge",
+        "brand_fidelity": "The fit stands 1 px smaller each way than today's",
+        "usefulness": "As Explain",
+        "evidence_honesty": "As Explain",
+        "accessibility": "As Explain"
+      },
+      "judged_from": [
+        "B35-Plate-S-09-1-1x"
+      ]
+    },
+    "B35_line_from_2x": {
+      "scores": {
+        "craft": 4,
+        "clarity": 5,
+        "brand_fidelity": 5,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "before": "not drawn on December 15",
+      "reasons": {
+        "craft": "Each master at the heavier line stands at the weight of the bold word; seen at 2x on Rule 09.1's plate and the home page",
+        "usefulness": "As Explain",
+        "evidence_honesty": "Seen on Newsprint and Charcoal in one plate",
+        "accessibility": "As Explain"
+      },
+      "judged_from": [
+        "B35-Plate-S-09-1-2x-Built",
+        "DR510-Home-Icon-2x-Built",
+        "DR510-Home-Pillars-2x"
+      ]
+    },
+    "B30_masthead_by_screen_option_a": {
+      "scores": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 5,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "before": "not scored",
+      "reasons": {
+        "craft": "Soft stems between 1x and 2x at 16 px tall, as the board named",
+        "clarity": "Rule 03.4 says on every denser screen and then takes part of that back in its next clause",
+        "usefulness": "The minimum sizes cell for L1 does the same",
+        "evidence_honesty": "Read at 1x, 1.5x and 2x in Chromium alone",
+        "accessibility": "R11 passes by the accessibility lead's reading; AL3b-3 is open"
+      },
+      "judged_from": [
+        "B30-Site-Bar-360-1x",
+        "B30-Site-Bar-360-1-5x",
+        "B30-Site-Bar-360-2x",
+        "S/close4/guide.html, Rule 03.4 read by script"
+      ]
+    },
+    "kit_exports_that_draw_the_marks": {
+      "scores": {
+        "craft": 5,
+        "clarity": 4,
+        "brand_fidelity": 5,
+        "usefulness": 4,
+        "evidence_honesty": 5,
+        "accessibility": 4
+      },
+      "before": "not scored",
+      "reasons": {
+        "clarity": "As C1",
+        "usefulness": "The 0.57 px placement is in no rule",
+        "accessibility": "As C1 and C2"
+      },
+      "judged_from": [
+        "C1-Card-Sign-Off",
+        "C2-Site-Bar-1440",
+        "L1-Email-Masthead",
+        "L1-Email-Masthead-Lockmark-First-Built",
+        "L1-Email-Masthead-Lockmark-Built",
+        "C1-Email-Footer-Lockmark",
+        "C1-Brief-Cover-Lockup",
+        "C1-Running-Head-Lockmark"
+      ]
+    },
+    "DR509_substack_welcome_image": {
+      "scores": {
+        "craft": 5,
+        "clarity": 4,
+        "brand_fidelity": 5,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "reasons": {
+        "clarity": "A name on Charcoal",
+        "usefulness": "Rule 22.3's row gives its width and cap height",
+        "evidence_honesty": "Holds",
+        "accessibility": "Its name is hidden and the page carries it, by Rule 22.3"
+      },
+      "judged_from": [
+        "DR509-Welcome-Image",
+        "DR509-Welcome-Wordmark",
+        "DR509-Welcome-Page"
+      ]
+    },
+    "DR510_home_page_pillar_icons": {
+      "scores": {
+        "craft": 4,
+        "clarity": 5,
+        "brand_fidelity": 5,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "reasons": {
+        "craft": "As B35's fits",
+        "usefulness": "As B35",
+        "evidence_honesty": "As B35",
+        "accessibility": "Hidden from the tree; the word is the name"
+      },
+      "judged_from": [
+        "DR510-Home-Pillars-1x",
+        "DR510-Home-Pillars-2x",
+        "DR510-Home-Icon-1x",
+        "DR510-Home-Icon-2x-Built"
+      ]
+    },
+    "DR512_rule_10_1_sample": {
+      "scores": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 5,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "reasons": {
+        "craft": "The plate's three samples now show two line weights, true to the rules and uneven in one table",
+        "clarity": "Holds",
+        "usefulness": "Holds",
+        "evidence_honesty": "Holds",
+        "accessibility": "Holds"
+      },
+      "judged_from": [
+        "DR512-Row-1x",
+        "DR512-Icon-1x",
+        "DR512-Icon-2x-Built"
+      ]
+    },
+    "DR508_sixteen_rule_rows": {
+      "scores": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 5,
+        "usefulness": 5,
+        "evidence_honesty": 5,
+        "accessibility": 4
+      },
+      "reasons": {
+        "craft": "N14 reads twice",
+        "clarity": "N14 and Rule 03.4 say every denser screen and then except part of it",
+        "accessibility": "Holds"
+      },
+      "judged_from": [
+        "20261229_Apply-3b-Editor-Notes.md, rows N1 to N16"
+      ]
+    },
+    "C6_reach_to_phone_forms": {
+      "scores": {
+        "craft": 4,
+        "clarity": 5,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 5,
+        "accessibility": 5
+      },
+      "reasons": {
+        "craft": "Each phone form reads as a hinge headline by B's shape and place",
+        "brand_fidelity": "As C6",
+        "usefulness": "As C6"
+      },
+      "judged_from": [
+        "the eleven C6-Phone pairs",
+        "C6-Plate-S-04-3-Correct",
+        "C6-Plate-S-04-3-Failure"
+      ]
+    },
+    "placement_0_57_px_email_and_site_bar": {
+      "scores": {
+        "craft": 5,
+        "clarity": 4,
+        "brand_fidelity": 5,
+        "usefulness": 4,
+        "evidence_honesty": 5,
+        "accessibility": 4
+      },
+      "reasons": {
+        "clarity": "As C1",
+        "usefulness": "The placement is in the kit's code and in no rule",
+        "accessibility": "As C1"
+      },
+      "judged_from": [
+        "L1-Email-Masthead-Lockmark-First-Built",
+        "L1-Email-Masthead-Lockmark-Built",
+        "L1-Site-Bar-Lockmark-2x",
+        "D5-759's measure at 2x and 3x"
+      ]
+    },
+    "B26_display_type_spec_17b": {
+      "scores": {
+        "craft": 5,
+        "clarity": 4,
+        "brand_fidelity": 5,
+        "usefulness": 5,
+        "evidence_honesty": 3,
+        "accessibility": 4
+      },
+      "reasons": {
+        "craft": "The gap after r reads as the font drew it on every line I opened, and no word reads worse than at stage 2",
+        "clarity": "The After r row is plain; the builders note is for an engineer",
+        "usefulness": "One table from the font file serves the kit and the guide, with a test in the guide check",
+        "evidence_honesty": "3 until M1 is made, 4 after. Rule 06.4 still says two tagline pairs touch at the title's tracking; the two are ry and rs, and the After r row clears both",
+        "accessibility": "R15 passes in Chromium: names whole, copy and find whole, text spacing, ActualText in the PDFs. No screen reader run"
+      },
+      "judged_from": [
+        "pair-video-title-frame",
+        "watch-brief-p01-cover-title",
+        "pair-tagline-x-header (enlarged)",
+        "pair-fr-carousel-slide-1 (enlarged)",
+        "pair-wr-tent-write (enlarged)",
+        "pair-site-article-heading-1440 (enlarged)",
+        "watch-brief-p09-headline (enlarged)",
+        "watch-brief-p12-headline (enlarged)",
+        "S/a3b/CD/v/k_video2.png",
+        "S/a3b/CD/v/p20tag.png"
+      ],
+      "gap_after_r_reads_as_the_font_drew_it": true,
+      "any_word_worse_than_before": false,
+      "tr_headline": "None exists in an export. The engineer's fixture sets Tracker both ways within 0.031 px; I saw Fr and Wr and no Tr"
+    }
+  },
+  "chapters_and_export_groups": [
+    {
+      "item": "The guide's shell",
+      "before": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "now": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "basis": "carried"
+    },
+    {
+      "item": "01 Purpose",
+      "before": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 5,
+        "accessibility": 4
+      },
+      "now": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 5,
+        "accessibility": 4
+      },
+      "basis": "carried"
+    },
+    {
+      "item": "02 Voice",
+      "before": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "now": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "basis": "carried"
+    },
+    {
+      "item": "03 Identity",
+      "before": {
+        "craft": 4,
+        "clarity": 5,
+        "brand_fidelity": 5,
+        "usefulness": 5,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "now": {
+        "craft": 4,
+        "clarity": 5,
+        "brand_fidelity": 5,
+        "usefulness": 5,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "basis": "rescored"
+    },
+    {
+      "item": "04 The Ampersand and the hinge",
+      "before": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "now": {
+        "craft": 5,
+        "clarity": 4,
+        "brand_fidelity": 5,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "basis": "rescored"
+    },
+    {
+      "item": "06 Type",
+      "before": {
+        "craft": 4,
+        "clarity": 5,
+        "brand_fidelity": 4,
+        "usefulness": 5,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "now": {
+        "craft": 4,
+        "clarity": 5,
+        "brand_fidelity": 4,
+        "usefulness": 5,
+        "evidence_honesty": 3,
+        "accessibility": 4
+      },
+      "basis": "rescored; evidence honesty 4 once M1 is made"
+    },
+    {
+      "item": "08 The lockmark",
+      "before": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "now": {
+        "craft": 5,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "basis": "rescored"
+    },
+    {
+      "item": "09 Pillar icons",
+      "before": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 5,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "now": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "basis": "rescored; brand fidelity follows the panel's 4, as the forecast did"
+    },
+    {
+      "item": "10 Topic and atlas symbols",
+      "before": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 5,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "now": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 5,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "basis": "carried"
+    },
+    {
+      "item": "12 Graphic devices and patterns",
+      "before": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "now": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "basis": "carried"
+    },
+    {
+      "item": "17 Motion and states",
+      "before": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "now": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "basis": "carried; plates not seen"
+    },
+    {
+      "item": "20 Web: the home page",
+      "before": {
+        "craft": 4,
+        "clarity": 5,
+        "brand_fidelity": 5,
+        "usefulness": 4,
+        "evidence_honesty": 5,
+        "accessibility": 4
+      },
+      "now": {
+        "craft": 4,
+        "clarity": 5,
+        "brand_fidelity": 5,
+        "usefulness": 4,
+        "evidence_honesty": 5,
+        "accessibility": 4
+      },
+      "basis": "carried"
+    },
+    {
+      "item": "22 Newsletter and email",
+      "before": {
+        "craft": 4,
+        "clarity": 5,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 5,
+        "accessibility": 4
+      },
+      "now": {
+        "craft": 4,
+        "clarity": 5,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 5,
+        "accessibility": 4
+      },
+      "basis": "carried"
+    },
+    {
+      "item": "23 Social: the cards and series",
+      "before": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 5,
+        "accessibility": 4
+      },
+      "now": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 5,
+        "accessibility": 4
+      },
+      "basis": "carried"
+    },
+    {
+      "item": "23 Video frames and YouTube",
+      "before": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 5,
+        "evidence_honesty": 5,
+        "accessibility": 4
+      },
+      "now": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 5,
+        "accessibility": 4
+      },
+      "basis": "rescored for B07; usefulness follows the forecast's 4"
+    },
+    {
+      "item": "24 Reports: Research brief 01",
+      "before": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "now": {
+        "craft": 4,
+        "clarity": 5,
+        "brand_fidelity": 5,
+        "usefulness": 4,
+        "evidence_honesty": 5,
+        "accessibility": 4
+      },
+      "basis": "rescored"
+    },
+    {
+      "item": "25 Print: the poster",
+      "before": {
+        "craft": 4,
+        "clarity": 5,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 5,
+        "accessibility": 4
+      },
+      "now": {
+        "craft": 4,
+        "clarity": 5,
+        "brand_fidelity": 4,
+        "usefulness": 5,
+        "evidence_honesty": 5,
+        "accessibility": 4
+      },
+      "basis": "rescored"
+    },
+    {
+      "item": "25 Print: the explainer, the letterhead, the slides, the tent",
+      "before": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "now": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "basis": "rescored"
+    },
+    {
+      "item": "The identity masters and proofs",
+      "before": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 5,
+        "usefulness": 4,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "now": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 5,
+        "usefulness": 5,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "basis": "rescored"
+    },
+    {
+      "item": "The application kit, for a producer",
+      "before": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 5,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "now": {
+        "craft": 4,
+        "clarity": 4,
+        "brand_fidelity": 4,
+        "usefulness": 5,
+        "evidence_honesty": 4,
+        "accessibility": 4
+      },
+      "basis": "carried"
+    }
+  ],
+  "touched_and_not_rescored": [
+    "05 Color (Rule 05.3's row, N13)",
+    "14 Data visualization (Rule 14.14.1's builders line, N10)",
+    "21 The atlas, and the site's article and Act pages (the bar and one heading each)"
+  ],
+  "moved_up": [
+    "A44 clarity, brand fidelity, evidence honesty to 5",
+    "A48 usefulness to 5",
+    "Chapter 04 craft and brand fidelity to 5",
+    "Chapter 08 craft to 5",
+    "B07 accessibility 3 to 4",
+    "The identity masters usefulness to 5",
+    "C5 usefulness to 5",
+    "C6 evidence honesty to 5"
+  ],
+  "stands_lower_than_before": [
+    "Chapter 06 evidence honesty, 3 until M1",
+    "Chapter 09 brand fidelity, 4 by the panel's reading and the forecast",
+    "Video frames usefulness, 4 by the forecast"
+  ],
+  "musts": [
+    {
+      "id": "M1",
+      "owner": "EG types, ED writes",
+      "what": "Rule 06.4 says two tagline pairs touch at the title's −3 percent and its row reads 2 of 24. The two are ry and rs, and the After r row now gives both the font's own spacing, where the same row counts 0",
+      "fix": "Measure the tagline at 110 px as the title style now sets it, in stage_a_systems_ch06.py with the row's own tool. If it reads 0: the sentence becomes 'At the title's −3 percent two do, both after an r, and the After r row clears them.' and the row '0 of 24 as the title style sets it; 2 at −3 percent alone; 7 at −4.5 percent; 0 at the font's own spacing'. The editor signs the words. If held past version 22, the board says so beside B26"
+    }
+  ],
+  "shoulds": [
+    {
+      "id": "S1",
+      "owner": "ED, then EG; Dustin by name",
+      "what": "Rule 09.3's Exported image and print row has no 48 px case",
+      "fix": "Add: At 48 px, the fit in an image exported at 1x; the master with its line at 5.33 units in an image exported at 2x or more and in print"
+    },
+    {
+      "id": "S2",
+      "owner": "ED, then EG; Dustin by name",
+      "what": "The 0.57 px placement of L3's print lockup is in the kit's code and in no rule",
+      "fix": "Show Dustin DD3b-1 at actual sizes (the lockmark moved 2.6 units inside L3's print master), or add the placement to Rule 03.6's two rows. The first is preferred"
+    },
+    {
+      "id": "S3",
+      "owner": "ED; Dustin by name",
+      "what": "Rule 03.4 and the minimum sizes cell for L1 (N14) say every denser screen and then except screens under 2x",
+      "fix": "Recast in three short lines by screen: on a 1x screen; over 1x and under 2x; from 2x. No figure changes"
+    },
+    {
+      "id": "S4",
+      "owner": "Dustin by name; EG builds",
+      "what": "B26 leaves H3 out; 30 of 708 pairs touch across the rule titles of chapters 05 to 07, most after an r (EG3b-1)",
+      "fix": "Extend After r to H3, proved as stage 3 was"
+    },
+    {
+      "id": "S5",
+      "owner": "ED, then Dustin",
+      "what": "The video never says who made it (AL3-1)",
+      "fix": "One spoken line at 0:03 with the host's name, role and Oath & Action; DR-487's 69 seconds changes by name"
+    },
+    {
+      "id": "S6",
+      "owner": "EP",
+      "what": "The site's L3 masthead words vanish under a dark system contrast palette with the Light theme chosen (AL3b-3)",
+      "fix": "The accessibility lead's forced-colors rule for .ws-l3"
+    },
+    {
+      "id": "S7",
+      "owner": "ED",
+      "what": "The letter's first sheet labels one invented name twice, two lines apart",
+      "fix": "One label after the salutation, if H03 allows"
+    },
+    {
+      "id": "S8",
+      "owner": "ED, then ES",
+      "what": "s-10-4-correct's 24 px cell reads pixel fit, line 1 px, true of a 1x screen alone (DD3b-3)",
+      "fix": "pixel fit on a 1x screen, line 1 px"
+    },
+    {
+      "id": "S9",
+      "owner": "The main session",
+      "what": "Page 12's second headline line fits its box by 0.89 pt",
+      "fix": "A register row: measure before any change to that headline or to the font file ships"
+    }
+  ],
+  "stays_at_4": [
+    {
+      "what": "Craft in print",
+      "why": "No sheet is printed",
+      "to_5": "One press proof",
+      "set": "Dustin's to order (DR-412)"
+    },
+    {
+      "what": "Press rows and the brief, usefulness",
+      "why": "No printer has read them",
+      "to_5": "A printer's answers",
+      "set": "The register, DD3b-5 with EK3b-1"
+    },
+    {
+      "what": "Accessibility on every item but C4 and C6",
+      "why": "Checked in Chromium alone",
+      "to_5": "Safari, Firefox and real screen readers",
+      "set": "Chat 20 (G4-05)"
+    },
+    {
+      "what": "B07 accessibility",
+      "why": "The name is never spoken and no video exists",
+      "to_5": "S5 and the made video",
+      "set": "Dustin's own words; the register (AL3-1)"
+    },
+    {
+      "what": "The poster's brand fidelity",
+      "why": "Its headline carries no device of ours",
+      "to_5": "Nothing in the plan",
+      "set": "Not set"
+    },
+    {
+      "what": "The explainer's evidence honesty",
+      "why": "The sheet says nowhere who makes it or who pays",
+      "to_5": "Dustin's words for the About page's slots, with a pointer on the sheet",
+      "set": "Dustin's own words, at relaunch"
+    },
+    {
+      "what": "The slides' usefulness",
+      "why": "Seven of twelve layouts are not drawn",
+      "to_5": "The other layouts",
+      "set": "Not set; a register row"
+    },
+    {
+      "what": "C1 and chapter 08, clarity",
+      "why": "Five masters by size and screen; nine dots tell a stranger nothing",
+      "to_5": "A one-look chooser; a line on what the grid stands for",
+      "set": "Not set; the second is Dustin's words"
+    },
+    {
+      "what": "C1 usefulness, the 0.57 px placement",
+      "why": "In code and in no rule",
+      "to_5": "S2",
+      "set": "Dustin by name"
+    },
+    {
+      "what": "C2 and B30, craft",
+      "why": "Open joints in the 16 px master; soft stems between 1x and 2x",
+      "to_5": "A look on real phones",
+      "set": "Chat 20; two register rows open"
+    },
+    {
+      "what": "C3",
+      "why": "L7 is placed for two pillars of four",
+      "to_5": "Explain and Act on Rule 03.2's plate",
+      "set": "Not set; a register row"
+    },
+    {
+      "what": "C6 brand fidelity",
+      "why": "On a phone the hinge is ink",
+      "to_5": "Nothing short of undoing C6",
+      "set": "Closed by Dustin's answer"
+    },
+    {
+      "what": "B35 usefulness",
+      "why": "No 48 px case for an export or print",
+      "to_5": "S1",
+      "set": "Dustin by name"
+    },
+    {
+      "what": "Chapter 06 craft",
+      "why": "H3 keeps its touching pairs after r",
+      "to_5": "S4",
+      "set": "Dustin by name"
+    },
+    {
+      "what": "Chapter 09 brand fidelity",
+      "why": "The four drawings point to no one",
+      "to_5": "B36 was not made",
+      "set": "Closed for this edition"
+    },
+    {
+      "what": "The video frames",
+      "why": "Nobody has watched a video",
+      "to_5": "A made video",
+      "set": "Phase 5"
+    }
+  ],
+  "risks": [
+    "C6 makes the hinge quieter on a phone",
+    "Rule titles in H3 still touch after r",
+    "The 0.57 px placement lives in code until S2 is settled",
+    "The poster has no ampersand",
+    "The video is a script and 69 seconds has not been timed with a voice",
+    "Three slots wait for Dustin's words",
+    "Print is unproved",
+    "Everything was checked in Chromium 159 alone",
+    "The page weighs 15,674,355 bytes, 325,645 under 16 MB"
+  ],
+  "not_tested": [
+    "The guide's page in a browser: the gate read WAIT",
+    "M1's count as built",
+    "A headline with Tr",
+    "Any PDF",
+    "Exports not opened, listed in the review",
+    "The Red-Black edition of the four fits as landed",
+    "Contrast, focus, forced colors, any screen reader",
+    "The carried chapters as chapters",
+    "Print and motion",
+    "The closing board"
+  ]
+}

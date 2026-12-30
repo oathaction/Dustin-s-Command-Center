@@ -156,16 +156,20 @@ _F = {
     'page_sitting1_start': 15595414,   # the page at ed4f1708, where the first sitting opened
     'page_sitting1': 15640448,      # the page at the first sitting's close, 839c165a
     'page_stage2': 15660141,        # the page at stage 2's base, a5d18f07
-    'page_now': 15660141,           # the page this board reports: stage 2's base until the close
+    'page_stage3': 15674355,        # the page at stage 3's closing run
+    'page_now': 15674355,           # the page this board reports: stage 3's closing run until the final commit
     'host_limit': 16777216,         # the host's limit for one published file, 16 MiB
     'exports_all': 223,
     'stage2_same': 55, 'stage2_moved': 168, 'stage2_pictures_in_a_mark': 142,
     'sitting1_files': 225, 'sitting1_same': 158, 'sitting1_moved': 60, 'sitting1_new': 5, 'sitting1_gone': 2,
     'control_same': 216,
+    'stage3_same': 103, 'stage3_moved': 120,           # against stage 2's base
+    'pass2_same': 37, 'pass2_moved': 186,              # stage 3's close against 839c165a
 }
 _F['added_sitting1'] = _F['page_sitting1'] - _F['page_sitting1_start']
 _F['added_stage2'] = _F['page_stage2'] - _F['page_sitting1']
-_F['added_since_stage2'] = _F['page_now'] - _F['page_stage2']
+_F['added_stage3'] = _F['page_stage3'] - _F['page_stage2']
+_F['added_since_stage3'] = _F['page_now'] - _F['page_stage3']
 _F['net_pass'] = _F['page_now'] - _F['base_page']
 _F['under_16mb'] = 16000000 - _F['page_now']
 _F['under_host'] = _F['host_limit'] - _F['page_now']
@@ -189,7 +193,7 @@ HEAD = {
 TOC = [('first', "What to know first"), ('landing', "The identity landing"), ('sitting', "The first sitting"), ('dec29', "December 29’s answers"),
        ('stage3', "Stage 3: the display type"), ('record', "The record"), ('tested', "Tested and Not tested")]
 
-SIDES = {'Today': "Today", 'Built': "As built", 'First-Built': "As first built"}
+SIDES = {'Today': "Today", 'Built': "As built", 'First-Built': "As first built", 'No-Spans': "Built without the spans"}
 
 SAY = {
     # captions
@@ -226,7 +230,6 @@ SAY = {
     'own_gaps': "{gaps} labeled gaps stand on this build, each a picture or a list that was not there to read.",
     'own_not': [
         "The board in Safari, Firefox or a screen reader, at 1024 px, and inside the host’s real wrapper. The check copies the wrapper’s base style.",
-        "The built pictures after stage 3. Each was cut from stage 2’s base, commit a5d18f07, and its page. The main session makes them again from the closing tree if stage 3 moves one.",
     ],
     'text_pass': "0 em or en dashes, 0 filler words in the board’s own lines, 0 straight apostrophes, every picture with an alt of 12 characters or more and its own size set, no heading skips, no duplicate ids, every in-page link resolving.",
     'text_fail': "it fails on {fails}.",
@@ -262,7 +265,7 @@ PANEL1 = {
             {'title': "A plate keeps one drawing, and the live marks carry two.", 'body': "A plate in the guide is a picture of a master, so it keeps one drawing. The marks a reader meets live, such as the guide’s masthead and the site’s bar, carry two drawings with one shown (ruling R-B).", 'card': 'rb', 'link': "See the ruling."},
             {'title': "The hinge headline’s new floor reaches ten more plates than its decision row lists.", 'body': "The row for DR-497 names Rule 04.3’s plates and the chapter opener. The identity board’s card said a yes covers every plate that sets a small hinge headline on Newsprint, so ten more plates follow on a phone.", 'card': 'c6', 'link': "See all thirteen plates."},
             {'title': "The pair after r takes a new form.", 'body': "The code the plan described moved some headlines’ line breaks and cut the font’s kerning on both sides of the pair, so the build wraps the r alone (Spec 17b).", 'card': 'spec17b', 'link': "See the form."},
-            {'title': "The email masthead and the site’s dense bar place their lockup 0.57 px to the right.", 'body': "The design director found the lockmark’s upright links soft at 1x, where one CSS pixel is one device pixel. The studio moved where the lockup is placed, and no master changed (D5-759).", 'card': 'l1', 'link': "See today, first built and mended."},
+            {'title': "The email’s masthead and the site’s dense bar draw L3’s print lockup 0.57 px to the right.", 'body': "Rule 03.6’s email view shows the same. The design director found the lockmark’s upright links soft at 1x, where one CSS pixel is one device pixel. Its other row, a move of the lockmark inside the master, was not made, and no master changed (D5-759).", 'card': 'l1', 'link': "See today, first built and mended."},
         ],
     },
 }
@@ -583,7 +586,7 @@ DEC29 = {
         {'id': 'dr505', 'tag': "DR-505", 'title': "Rule 06.4 points a builder to print’s word space", 'short': "Rule 06.4’s new row",
          'text': [
              "Rule 06.4 gains one row: “Word space in print: +0.025 em in every display line at 32 pt and above (Rule 24.2)”. It stands beside the rule’s “After r” row and its builders note. Rule 24.2’s Headlines and Display rows carry the value.",
-             "The row is part of stage 3, which is still being built. It is shown with the display type in [stage 3’s part of this board](#stage3).",
+             "The row is part of stage 3. It stands in the table of rows on [the card for B26](#c-b26), today’s words beside the built words.",
          ]},
         {'id': 'dr506', 'tag': "DR-506", 'title': "Landing edits: none", 'short': "Landing edits",
          'text': [
@@ -633,39 +636,91 @@ DEC29 = {
     ],
 }
 
-# ---- stage 3. The slot fills from the lists here.
-# When B26 is built: set STAGE3_OPEN to True, run the builder with --cut (and --shoot for any plate or page recipe
-# added below), then build. Today for a stage 3 recipe is 'stage2': the exports of a5d18f07 and S/close3/guide.html.
-# Built is the tree's exports and the page OA_BOARD_GUIDE names.
-STAGE3_OPEN = False
+# ---- stage 3. B26 is built: the card's pictures are the design director's pairs (S/a3b/DD/pairs3/, its INDEX.md),
+# each two lossless crops of one export at the export's own pixels: stage 2's base (commit a5d18f07) and built.
+# An enlargement there is one sheet, stage 2 over built; "halves" cuts it in two. Run the builder with --cut to copy them.
+STAGE3_OPEN = True
+
+
+def _p3(name, box=None, scale=1, **kw):
+    """A pair of the design director's stage 3 files: <name>-stage2.png and <name>-built.png."""
+    return dict(cut={'Today': name + '-stage2.png', 'Built': name + '-built.png'}, box=box, scale=scale, sides={'Today': 'pairs3', 'Built': 'pairs3'}, **kw)
+
+
+def _p3x(name, n, box=None):
+    """An enlargement of the design director's, n times with hard pixels: one sheet, stage 2 over built."""
+    f = '%s-enlarged-x%d-stage2-over-built.png' % (name, n)
+    return dict(cut=f, box=box, halves=True, shown_scale=n, sides={'Today': 'pairs3', 'Built': 'pairs3'})
+
 
 PICS_STAGE3 = {
-    # Spec 17's pages to watch, each a box of a proof or a slide
-    'B26-Page-12-Headline': _cut(_P.format(12), [112, 210, 1300, 200], today='stage2', note='note_proof'),
-    'B26-Page-03-Headline': _cut(_P.format(3), [112, 226, 1250, 490], today='stage2', note='note_proof'),
-    'B26-Page-06-Headline': _cut(_P.format(6), [112, 200, 1000, 290], today='stage2', note='note_proof'),
-    'B26-Cover-Title': _cut(_P.format(1), [112, 330, 1100, 340], today='stage2', note='note_proof'),
-    'B26-Page-04': _cut(_P.format(4), None, 0.4, today='stage2'),
-    'B26-Page-09-Headline': _cut(_P.format(9), [112, 250, 1040, 160], today='stage2', note='note_proof'),
-    'B26-Poster-Headline': _cut(_POSTER, [96, 420, 2112, 720], 0.5, today='stage2'),
-    'B26-Explainer-Headline': _cut(_EXF, [128, 290, 1300, 115], today='stage2', note='note_proof'),
-    'B26-Tent-Message': _cut('20261205_Table-Tent-Sign-In-Standing-Proof-2144x816.png', [0, 230, 2144, 220], 0.6, today='stage2'),
-    'B26-Slide-Title': _cut('20261205_Slides-Open-Primaries-Briefing-3-Content-1920x1080.png', [100, 390, 1560, 230], 0.75, today='stage2'),
-    # To add at the close, with their boxes: a word that opens on “Tr” (a _cut of the export that sets it, or a
-    # _plate of the guide), and one balanced block (one of the ten exports Engineer P's notes list).
+    # Spec 17's pages to watch. A proof's crop is trimmed at the right where it would pass the column.
+    'B26-Page-12-Headline': _p3('watch-brief-p12-headline', [0, 0, 1240, 330], note='note_proof'),
+    'B26-Page-12-Line-End': _p3x('watch-brief-p12-headline', 5),
+    'B26-Page-03-Headline': _p3('watch-brief-p03-headline', [0, 0, 1240, 330], note='note_proof'),
+    'B26-Page-06-Headline': _p3('watch-brief-p06-headline', [0, 0, 1240, 330], note='note_proof'),
+    'B26-Page-09-Headline': _p3('watch-brief-p09-headline', [0, 0, 1240, 330], note='note_proof'),
+    'B26-Page-09-Words': _p3x('watch-brief-p09-headline', 3),
+    'B26-Cover-Title': _p3('watch-brief-p01-cover-title', note='note_proof'),
+    'B26-Page-04-Question': _p3('watch-brief-p04-question', [0, 0, 1240, 420], note='note_proof'),
+    'B26-Page-08-Question': _p3('watch-brief-p08-question', [0, 0, 1240, 420], note='note_proof'),
+    'B26-Page-14-Question': _p3('watch-brief-p14-question', [0, 0, 1240, 440], note='note_proof'),
+    'B26-Poster-Two-Lines': _p3('watch-poster-two-lines', None, 0.5),
+    'B26-Explainer-Headline': _p3('watch-explainer-headline', [0, 0, 1240, 200], note='note_proof'),
+    'B26-Tent-Message': _p3('watch-tent-message', None, 0.7),
+    'B26-Slide-Content-Title': _p3('watch-slide-content-title', [0, 0, 1400, 300]),
+    'B26-Slide-Section-Title': _p3('watch-slide-2-section-title'),
+    # the pair after r where a reader meets it
+    'B26-Tagline-X-Header': _p3('pair-tagline-x-header'),
+    'B26-Tagline-Country': _p3x('pair-tagline-x-header', 4, [0, 0, 1400, 360]),
+    'B26-Video-Title-Frame': _p3('pair-video-title-frame', [0, 0, 1400, 300]),
+    'B26-Site-Article-Heading': _p3('pair-site-article-heading-1440'),
+    'B26-Site-Article-Words': _p3x('pair-site-article-heading-1440', 3),
+    # the wrapped capitals
+    'B26-From-Bill-To-Law': _p3('pair-fr-carousel-slide-1'),
+    'B26-From': _p3x('pair-fr-carousel-slide-1', 4),
+    'B26-Write-Your-Name': _p3('pair-wr-tent-write'),
+    'B26-Write': _p3x('pair-wr-tent-write', 3),
+    # balanced blocks, and dates
+    'B26-Video-End-Frame': _p3('balance-video-end-frame'),
+    'B26-Carousel-Slide-6': _p3('balance-carousel-slide-6'),
+    'B26-Ask-Slide-Dates': _p3('ask-slide-step-and-dates', None, 0.75),
+    'B26-Page-16-Dates': _p3('dates-brief-p16', [0, 0, 1240, 1000], 0.5),
+    # a guide plate, Engineer G's photographs at one depth: the tree built without the spans, then with them
+    'B26-Plate-S-04-8': dict(cut={'No-Spans': 'guide-s-04-8-correct-1440-no-spans-EG.png', 'Built': 'guide-s-04-8-correct-1440-built-EG.png'}, box=[0, 0, 867, 560], scale=1,
+                             sides={'No-Spans': 'pairs3', 'Built': 'pairs3'}),
 }
 
 _STAGE3_READY = [
-    {'label': "The brief’s page 12, the headline whose second line is the tightest in the kit", 'pair': 'B26-Page-12-Headline'},
-    {'label': "The brief’s page 3, the headline and the intro", 'pair': 'B26-Page-03-Headline'},
-    {'label': "The brief’s page 6, the headline", 'pair': 'B26-Page-06-Headline'},
-    {'label': "The title on the brief’s cover", 'pair': 'B26-Cover-Title'},
-    {'label': "The brief’s page 4, with its question", 'pair': 'B26-Page-04'},
+    {'label': "The brief’s page 12, whose second line is the tightest print line in the kit", 'pair': 'B26-Page-12-Headline'},
+    {'label': "The end of that line, “check.”", 'pair': 'B26-Page-12-Line-End'},
+    {'label': "The brief’s page 3, the headline’s three lines", 'pair': 'B26-Page-03-Headline'},
+    {'label': "The brief’s page 6, the headline’s two lines", 'pair': 'B26-Page-06-Headline'},
     {'label': "The brief’s page 9, where the second line takes the word space, a pair after r and the apostrophe’s kerning", 'pair': 'B26-Page-09-Headline'},
-    {'label': "The poster’s headline", 'pair': 'B26-Poster-Headline'},
+    {'label': "The words “record can” in that line", 'pair': 'B26-Page-09-Words'},
+    {'label': "The title on the brief’s cover", 'pair': 'B26-Cover-Title'},
+    {'label': "The question on page 4 of the brief", 'pair': 'B26-Page-04-Question'},
+    {'label': "The question on page 8 of the brief", 'pair': 'B26-Page-08-Question'},
+    {'label': "The question on page 14 of the brief", 'pair': 'B26-Page-14-Question'},
+    {'label': "The poster’s headline and deck", 'pair': 'B26-Poster-Two-Lines'},
     {'label': "The explainer’s headline", 'pair': 'B26-Explainer-Headline'},
-    {'label': "The table tent’s two messages", 'pair': 'B26-Tent-Message'},
-    {'label': "The title of the content slide", 'pair': 'B26-Slide-Title'},
+    {'label': "The table tent’s two faces, “Write your name” and “Sign in here”", 'pair': 'B26-Tent-Message'},
+    {'label': "The title of the content slide", 'pair': 'B26-Slide-Content-Title'},
+    {'label': "The title of the section slide", 'pair': 'B26-Slide-Section-Title'},
+    {'label': "The tagline at title size on the X header", 'pair': 'B26-Tagline-X-Header'},
+    {'label': "The word “country” in the tagline", 'pair': 'B26-Tagline-Country'},
+    {'label': "The video’s title frame, with “groups” and “reported”", 'pair': 'B26-Video-Title-Frame'},
+    {'label': "The article heading on the site at a 1440 px window", 'pair': 'B26-Site-Article-Heading'},
+    {'label': "The end of that heading, “district does”", 'pair': 'B26-Site-Article-Words'},
+    {'label': "A capital wrapped before r: “From bill to law”, on the first slide of the carousel", 'pair': 'B26-From-Bill-To-Law'},
+    {'label': "The word “From”", 'pair': 'B26-From'},
+    {'label': "The other wrapped capital: “Write your name”, on the table tent", 'pair': 'B26-Write-Your-Name'},
+    {'label': "The word “Write”", 'pair': 'B26-Write'},
+    {'label': "A balanced block: the video’s end frame, whose four lines break where they broke before", 'pair': 'B26-Video-End-Frame'},
+    {'label': "A second balanced block, on the carousel’s sixth slide", 'pair': 'B26-Carousel-Slide-6'},
+    {'label': "The ask slide: the date lines took nothing, and the step under them took the word space", 'pair': 'B26-Ask-Slide-Dates'},
+    {'label': "Page 16 of the brief: the headline moved and the date block did not", 'pair': 'B26-Page-16-Dates'},
+    {'label': "Rule 04.8’s plate on the guide’s page at a 1440 px window, where the headline keeps its break", 'look': "Engineer G photographed both at one depth: the same tree built without the spans, then with them.", 'pair': 'B26-Plate-S-04-8'},
 ]
 # A view is {'label': ..., 'pair': <a name in PICS>} or {'label': ..., 'figs': [...]}.
 STAGE3_VIEWS = list(_STAGE3_READY) if STAGE3_OPEN else []
@@ -675,28 +730,42 @@ if STAGE3_OPEN:
     PICS.update(PICS_STAGE3)
 
 _STAGE3_WAITS = [
-    "This part fills when stage 3 closes. It will show, today beside built:",
-    "The headlines the design director named as pages to watch: the brief’s page 12, second line, the tightest line in the kit; page 3’s headline; page 6’s headline; the cover’s title and the questions on pages 4, 8 and 14; page 9’s second line, which takes the word space, a pair after r and the apostrophe’s kerning together; the poster’s second line, “90 seconds.”; the explainer’s headline and the table tent’s message; and the title of the content slide.",
-    "A word that opens on “Tr”, to show the capital keeps its place beside the r.",
-    "One balanced block, to show its lines break where they broke before.",
-    "Rule 06.4’s two new rows and its builders note, and Rule 24.2’s two rows, as built.",
+    "This part fills when stage 3 closes.",
 ]
+
+_B26_ROWS = {'caption': "The five rows of Rules 06.4 and 24.2", 'head': ["Row", "Today", "As built"], 'rows': [
+    ["Rule 06.4, After r", "No such row", "0 in the title, section and figure styles, so the arm of the r clears the next letter"],
+    ["Rule 06.4, Word space in print", "No such row", "+0.025 em in every display line at 32 pt and above (Rule 24.2)"],
+    ["Rule 06.4, the builders note, where it ends", "… Leave body text at the font’s own spacing.",
+     "… Leave body text at the font’s own spacing. In the title, section and figure styles, the build wraps each r that a letter follows in a span of its own and sets that span’s `letter-spacing` to the font’s own kerning for the pair, so the gap after the r takes no tracking. A span cuts the font’s kerning at its edges, so a capital the font kerns against r, such as T, is wrapped too when it stands right before such an r, with the style’s tracking plus the font’s kerning, and it stays as close to the r as it stands today."],
+    ["Rule 24.2, Headlines", "Inter Tight 800, 32/33 pt on working pages and 44/49.5 pt on feature pages", "Inter Tight 800, 32/33 pt on working pages and 44/49.5 pt on feature pages, with a word space of +0.025 em"],
+    ["Rule 24.2, Display", "Inter Tight 800, 69/66 pt: an opener’s question and the back cover’s tagline", "Inter Tight 800, 69/66 pt, with a word space of +0.025 em: an opener’s question and the back cover’s tagline"],
+]}
 
 STAGE3 = {
     'id': 'stage3',
     'title': "Stage 3: the display type",
     'toc_label': "Stage 3’s cards",
     'lede': [
-        "Stage 3 makes one decision, B26. In print, every display line at 32 pt and above takes a word space of +0.025 em. In the title, section and figure styles, in the guide and the kit, an r and the letter after it take the font’s own spacing. It moves a headline in most exports, so it goes in last and alone. It is still being built as this board is drawn.",
+        "Stage 3 makes one decision, B26. In print, every display line at 32 pt and above takes a word space of +0.025 em. In the title, section and figure styles, in the guide and the kit, an r and the letter after it take the font’s own spacing. It moves a headline in most exports, so it went in last and alone. Today in this part is stage 2’s base, commit a5d18f07.",
     ],
     'cards': [
         dict({'id': 'b26', 'tag': "B26 · DR-466 and DR-505", 'title': "The word space in print and the pair after r", 'short': "The display type (B26)",
-              'text': ["You approved the measure on December 10: a word space of +0.025 em with the letter after r repaired. Dates set as figures take neither, as the poster’s date keeps its own spacing. H3 and smaller styles stay out."],
+              'text': [
+                  "You approved the measure on December 10: a word space of +0.025 em with the letter after r repaired. Both are built. Dates set as figures took neither the word space nor a span, as the poster’s date keeps its own spacing, and H3 and smaller styles stay out.",
+                  "The headlines the design director named as pages to watch all fit. The tightest print line, on the brief’s page 12, measures 417.11 pt on a line of 418 by Engineer P’s measure, and 415.9 pt of ink by the design director’s own. The poster’s second line has 16.7 pt to spare. Every balanced block breaks at the same words as before.",
+                  "No word that starts “Tr” stands in the title, section or figure style today. So the capital’s tuck against the r shows on two other capitals the font kerns the same way, in “From bill to law” and “Write your name”.",
+                  "Engineer P read 402 letter gaps in Chromium after the face had loaded. Of them 394 are within 0.02 px of the font’s own gap, five differ by 0.031 px and three are an apostrophe before r in a test word. The accessibility lead found that every heading with a span reads, copies and is found whole, and that all 25 headings and paragraphs with a span in the PDFs carry their whole words.",
+                  "Two things were not tested: a real screen reader, and any browser but Chromium 159.",
+                  "Rule 06.4 gained two rows and two sentences in its builders note, and Rule 24.2’s two rows carry the value. The first of the Rule 06.4 rows below is the “After r” row, and the second is the row you approved by name on December 29 (DR-505).",
+              ],
+              'words': _B26_ROWS,
               'views': STAGE3_VIEWS}, **({} if STAGE3_VIEWS else {'slot': _STAGE3_WAITS})),
         {'id': 'spec17b', 'tag': "A studio ruling · Spec 17b", 'title': "The pair after r is built as the r alone", 'short': "The r alone (Spec 17b)",
          'text': [
              "The plan wrapped each r and the letter after it in one span with no tracking and a right margin. The two engineers’ prototypes and the main session’s measure found three faults in that form. First, the margin stopped balanced headlines from balancing, so a line broke at a new word in ten exports and in two plates of the guide. Second, a span that starts at r cut the font’s kerning before it. The font tucks T against r by 0.057 em, so a word that opens on “Tr”, the tracker’s own name among them, would have opened up. Third, the letter after the pair lost its kerning to whatever follows it.",
-             "The form now built wraps the r alone and sets that span’s letter spacing to the font’s own kerning for the pair, which is 0 before most letters. Where a T, V or W stands right before such an r, it is wrapped too, so the capital stays as close as it stands today. One table of kerning values, read from the font file, serves the kit and the guide. Rule 06.4’s builders note states the form in the editor’s words.",
+             "The form now built wraps the r alone and sets that span’s letter spacing to the font’s own kerning for the pair. Where a capital the font kerns against r, such as T, stands right before such an r, it is wrapped too, so the capital stays as close as it stands today. Rule 06.4’s builders note states the form in the editor’s words.",
+             "The main session’s first kerning figures were a fallback font’s, measured before the face had loaded. Engineer G caught that before anything was built, and the build reads the font file’s own table, which serves the kit and the guide (`work/build/app-kit/kern-after-r.json`).",
              "The studio left one case alone. Rule titles are set in H3, which is outside the approved reach, so their touching pairs after r stay as they are. It is listed in [the record](#left).",
          ]},
     ] + STAGE3_CARDS,
@@ -712,16 +781,18 @@ RECORD = {
     'lede': "This part gives the page’s size and its exports, what the build left open, and what moves on to chat 17.",
     'groups': [
         {'id': 'bytes', 'title': "The bytes",
-         'slot': "The final figures come from the main session at the close. The figures here are stage 2’s.",
+         'slot': "The final figures come from the main session after chapter 19’s results plate is printed. The figures here are those of stage 3’s closing run.",
          'rows': [
-             {'title': "The page", 'body': "{page_now} bytes at stage 2’s base. That is {under_16mb} under 16,000,000 and {under_host} under the host’s limit for one published file, {host_limit}."},
-             {'title': "The pass", 'body': "The apply pass stands at a net {net_pass} bytes over the base page of {base_page}. Apply 1 added 19,634 and Apply 2 added 175,627. The first sitting of Apply 3 added {added_sitting1}, and stage 2 added {added_stage2}."},
-             {'title': "What it means", 'body': "Nothing approved was cut, slimmed or held for size (DR-483, DR-511). If stage 3 would carry the page past the host’s limit, the page is split, and you see a preview first."},
+             {'title': "The page", 'body': "{page_now} bytes at stage 3’s closing run. That is {under_16mb} under 16,000,000 and {under_host} under the host’s limit for one published file, {host_limit}."},
+             {'title': "The pass", 'body': "The apply pass stands at a net {net_pass} bytes over the base page of {base_page}. Apply 1 added 19,634 and Apply 2 added 175,627. The first sitting of Apply 3 added {added_sitting1}, stage 2 added {added_stage2} and stage 3 added {added_stage3}."},
+             {'title': "What it means", 'body': "Nothing approved was cut, slimmed or held for size (DR-483, DR-511). If the page would pass the host’s limit, it is split, and you see a preview first."},
          ]},
         {'id': 'exports', 'title': "The exports",
          'rows': [
              {'title': "The first sitting, against ed4f1708", 'body': "Of {sitting1_files} files, {sitting1_same} are the same byte for byte, {sitting1_moved} changed, {sitting1_new} are new and {sitting1_gone} are gone. The two gone files are the slide pictures that were renamed."},
              {'title': "Stage 2, against 839c165a", 'body': "Of {exports_all} files, {stage2_same} are the same byte for byte and {stage2_moved} changed. None is new and none is gone."},
+             {'title': "Stage 3, against stage 2’s base", 'body': "Of {exports_all} files, {stage3_same} are the same byte for byte and {stage3_moved} changed."},
+             {'title': "The whole December 29 sitting, against 839c165a", 'body': "Of {exports_all} files, {pass2_same} are the same byte for byte and {pass2_moved} changed."},
              {'title': "How the proof reads a changed picture", 'body': "A script compares each changed picture with its starting copy and boxes the changed pixels. It then reads each box against the box of the mark that changed. All {stage2_pictures_in_a_mark} changed pictures hold every changed pixel inside a mark’s box."},
              {'title': "The other changed files", 'body': "The welcome image’s two pictures change inside the old mark’s box, which is DR-509. The PDFs change on the pages that draw a mark, and their text is the same. The web and atlas pages gain two lines each, the names of the second drawings."},
              {'title': "One byte in each reading PDF", 'body': "This container’s Chromium is version 159, and December 16’s was 158. Chromium writes its version into each PDF’s Producer line, so an unchanged reading PDF differs from its starting copy by one byte. A control run on the unchanged tree showed it: {control_same} of {exports_all} exports came out the same byte for byte, and the other seven were the seven reading PDFs. Each reading PDF’s proof is read against the control run’s copy."},
@@ -743,6 +814,7 @@ RECORD = {
              ["Two slide pictures were renamed", "The files follow the deck’s order", "D5-578"],
              ["Chapter 03’s opener drew its wide wordmark by a reference to a drawing that another plate no longer carries", "The closing checks found it. The main session mended it, and the opener now places the display master itself", "Commit 42d25494"],
              ["The lockmark’s Stone links print in four inks under 1 pt wide on the press PDFs of the brief", "The landed lockmark draws its links as filled bars, which the press rule for hairlines does not read. Preflight reads 0 faults. A printer says whether the line holds, and either course after that is yours by name", "EK3b-1, DD3b-5"],
+             ["The poster’s ink count on Rule 25.9’s plate reads 5 where it read 4", "The new lockmark’s links print in Stone. It stands with the row above, as a printer’s question", "EK3b-1, DD3b-5"],
              ["A move of the lockmark inside L3’s print master", "A candidate, not made. The placement reaches its aim", "DD3b-1"],
              ["Rule 10.4’s 24 px cell is labeled “pixel fit, line 1 px”, which is true of a 1x screen alone", "Older than the December 29 sitting, and no answer names it", "DD3b-3"],
              ["Rule 04.3’s failure card and its twin stand 390 px wide", "A nearest form, passed by the design director. A shorter second phrase would bring them back to 358 px", "DD3b-4, EM3b-3"],
@@ -757,6 +829,9 @@ RECORD = {
              ["Under a dark system contrast palette with the site’s Light theme chosen, the masthead’s words vanish", "Older than the December 29 sitting: the starting exports do the same", "AL3b-3"],
              ["The studio sample article fails the kit’s Newsprint share on its four light first screens", "Older than the December 29 sitting. The closing run leaves the sample out of that check", "EK3b-4"],
              ["Rule titles in H3 keep their touching pairs after r", "H3 is outside the approved reach of B26", "EG3b-1"],
+             ["The atlas register’s heading takes no span after r", "The heading changes style with the window, which a span cannot follow. Its words hold no r before a letter today", "EP3b-1"],
+             ["One video picture, the storyboard frame at 0:08 with safe areas, came out of one build with 18 faint pixels", "Three later builds did not repeat them, and the closing run’s picture is the one kept. A register row follows at the close", "To be numbered"],
+             ["Rule 06.4’s row “Letter pairs that touch” still counts 2 of 24 pairs at the title’s tracking", "The design director asked whether the row should change. It stays: it states what touches at the style’s tracking, which is why the “After r” row exists", "The main session’s call"],
          ]}},
         {'id': 'moved', 'title': "What moves on to chat 17",
          'rows': [
@@ -777,7 +852,7 @@ TESTED = {
     'lede': "Checks that ran come first, then those that did not.",
     'tested_title': "Tested",
     'not_tested_title': "Not tested",
-    'tested_slot': "The main session completes this list at the close, from the closing checks’ logs. The lines here are what stage 2’s record holds.",
+    'tested_slot': "The main session completes this list at the close, from the closing checks’ logs. The lines here are what the record holds after stage 3’s closing run.",
     'not_tested_slot': "The main session completes this list at the close.",
     'tested': [
         {'title': "The opening build", 'body': "A strict build of the unchanged tree: 0 warnings, 466 rules, 890 specimens, {page_sitting1} bytes, the weight the first sitting closed on. The export compare on the unchanged tree read {exports_all} of {exports_all} the same."},
@@ -791,6 +866,11 @@ TESTED = {
         {'title': "The words", 'body': "The editor mapped 66 of 66 changed units of stage 2’s text diff to the decision that made each, and read the sixteen rows of DR-508 word for word."},
         {'title': "The accessibility lead’s check of stage 2", 'body': "No fault that had to be fixed. One drawing shows in each mark with two, the phone ampersands of C6 measure 13.29 to 1, the lockups’ names read as written, and three reading PDFs’ tags pass."},
         {'title': "The design director’s look at stage 2", 'body': "Twenty-nine pairs of exports, today beside built, and captures of the clean build. One fault had to be fixed, the email masthead’s, and it is fixed."},
+        {'title': "Stage 3’s closing run", 'body': "Every order and both studio samples ran with 0 faults. The strict build had 0 warnings at {page_stage3} bytes, the export checks passed 169 of 169 views, the dimension checks and the tracker guard passed, and the closing checks read 0 failures."},
+        {'title': "Stage 3’s words", 'body': "The editor mapped 5 of 5 changed units of stage 3’s text diff: Rule 06.4’s two rows and its builders note word for word, Rule 24.2’s two rows, the picture weights in chapter 24’s opener and the build time. The spans changed no word."},
+        {'title': "The letter gaps", 'body': "Engineer P read 402 gaps in Chromium after the face had loaded: 394 within 0.02 px of the font’s own, five that differ by 0.031 px, and three that are an apostrophe before r in a test word."},
+        {'title': "The accessibility lead’s check of stage 3", 'body': "Every heading with a span reads, copies and is found whole, and all 25 headings and paragraphs with a span in the PDFs carry their whole words."},
+        {'title': "The design director’s look at stage 3", 'body': "The pages to watch fit, the pair after r clears, balanced blocks break at the same words and dates took nothing. It looked at about 20 of the 120 changed exports."},
         {'title': "A printed page", 'body': "In Chromium 159, under print media and in a page printed to PDF, the smooth drawing of each mark prints."},
     ],
     'not_tested': [
@@ -799,6 +879,7 @@ TESTED = {
         {'title': "The fixes made after the quick check’s commit", 'body': "The quick check did not read the email masthead’s five pictures, the dense bar’s placement or Rule 10.1’s sample. They wait for the four-width check at the close."},
         {'title': "Most guide plates on the clean build, by eye", 'body': "The design director read many plates on the engineers’ captures of their own builds, and did not open Rule 08.2’s plate or chapter 08’s opener in any build."},
         {'title': "The press PDFs on a press", 'body': "No printer has seen a press file, and the design director turned none into a picture to check."},
-        {'title': "Stage 3", 'body': "The display type is still being built. Nothing on this board reports a test of it."},
+        {'title': "Stage 3 beyond Chromium", 'body': "No real screen reader read a heading with a span, and no browser but Chromium 159 drew one."},
+        {'title': "Stage 3’s other exports and its PDFs, by eye", 'body': "The design director did not open about 100 of the 120 changed exports or any PDF, and read the guide’s plates from Engineer G’s photographs."},
     ],
 }

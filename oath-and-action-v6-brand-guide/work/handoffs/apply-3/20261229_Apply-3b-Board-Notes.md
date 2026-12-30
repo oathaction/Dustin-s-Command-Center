@@ -39,6 +39,10 @@ Kept current so a new run can go on from here. Times are UTC, read from the cloc
 - Flag 11's row is AL3b-2 (the back strip's read-aloud name): it is a register row and no ask, and the board now says it needs no answer.
 - 23:52: `--check` passed on the new build, 205,047 bytes (figures under Tested). The new text file is `S/a3b/BB/board/20261229_Apply-3-Board-Text.md`, 879 lines.
 
+- December 30, 00:23, the third run: stage 3 is built, and the main session asks for its card, every built picture made again from the closing tree and `S/close4/guide.html`, and the record's stage 3 rows.
+- 00:35: done without a browser so far. `STAGE3_OPEN` is True. The B26 card holds five paragraphs of findings, the five rule rows (Rule 06.4's two new rows and its builders note, Rule 24.2's two), and 29 views from the design director's pairs in `S/a3b/DD/pairs3/` (58 pictures; an enlargement there is one sheet, stage 2 over built, which the recipe's `halves` cuts in two). Four of its pairs I checked against the tree and `S/stage2` by script: equal, both sides. `--cut` on the tree wrote all 153 export pictures again (the tree's exports are stage 3's close; `git status` shows none changed). Spec 17b's card, DR-505's card, panel 1's fourth ruling, the bytes (15,674,355, stage 3 +14,214), the exports' two stage 3 rows and four new rows of what the build left are in. The build stands at 225 pictures, 0 gaps.
+- **Half done at 00:36: the built plates and the export pages still show stage 2's base.** The gate reads "WAIT: 2 browsers open" (the four-width check and one other). Still to run, each after the gate's OK: `OA_BOARD_GUIDE=S/close4/guide.html python3 -I work/build/scripts/apply/apply3_board_build.py --shoot N` for N = 1 (export pages), 2, 3 and 4 (the built plates at 1440 px 1x, 1440 px 2x and 390 px 1x), then `--check`.
+
 ## What is built
 
 - `work/build/scripts/apply/apply3_board_build.py`: the builder. It holds no sentence. Modes: the page; `--check`; `--gaps`; `--cut [--only]`; `--shoot list` and `--shoot N`; `--spare`.
