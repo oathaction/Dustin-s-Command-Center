@@ -144,3 +144,10 @@ So in this chat a reading PDF's byte proof is read against the control run's cop
 - **A last strict build** of the working tree at 05:44: 15,678,882 bytes, and only the colophon's time differs from the page of record (D5-889).
 - **Open with Dustin:** the board's five asks. Nothing is built for any of them.
 - Next numbers: D5-890, C-386, MS-A3b-13, DR-513.
+
+## Dustin's answer to the asks, December 30, 2026, 16:34
+
+- **"Yes to asks 1 to 4"** (DR-513; how it was read, D5-890). Ask 5 is not answered and waits for his own line.
+- Nothing is built in this chat. Chat 17 makes the four before its own work (V52's section 2B), and its opening plan names ask 1's two masters again.
+- The register's rows DD3b-1, EG3b-1 and CD3b-S1 to CD3b-S5 carry the answer. The board is not rebuilt.
+- Next numbers: D5-891, C-387, MS-A3b-13, DR-514.
