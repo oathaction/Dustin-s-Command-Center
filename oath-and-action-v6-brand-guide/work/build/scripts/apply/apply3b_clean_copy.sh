@@ -1,0 +1,5 @@
+#!/bin/bash
+# clean_copy.sh <commit> <label>: a clean copy of a commit with the four things it needs (V51), and a strict build of it.
+S=/tmp/claude-0/s/430769914178/scratchpad; C=$1; D=$S/$2; R=/home/user/Dustin-s-Command-Center; P=oath-and-action-v6-brand-guide
+mkdir -p $D/out && cd $R && git archive $C $P/work/build $P/work/handoffs $P/work/research $P/work/ledger $P/brief $P/CLAUDE.md $P/work/boards/phase-2 $P/work/boards/phase-3/round-0/palettes | tar -x -C $D && mkdir -p $D/$P/work/extract && cp $R/$P/work/extract/atlas-v7-data.json $D/$P/work/extract/ && ln -sfn $R/$P/work/build/node_modules $D/$P/work/build/node_modules && cd $D/$P && flock $S/build.lock python3 -I work/build/scripts/phase-2/guide_build.py --strict --quiet --out $D/out/guide.html 2>&1 | tail -2
+python3 -c "import json;r=json.load(open('$D/out/guide-Build-Report.json'));print('clean copy of $C: page',r['bytes'],'warnings',r['warnings'] if isinstance(r['warnings'],int) else len(r['warnings']),'rules',r['rules'],'specimens',r['specimens_placed'])"

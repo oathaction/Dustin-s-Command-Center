@@ -10,10 +10,14 @@ R1 to R14 are in `20261215_Apply-3-Accessibility-Notes.md` and stand. These ruli
 - R15, R16 and "For the engineers" are written and final, 18:37 UTC. No file but this one is changed. I wait for the main session to resume me for the check of the built stage 2.
 - Second turn, the check of stage 2 as built, started 21:30 UTC, on the clean build of commit 42d25494 and the exports in `work/build/exports/phase-4/`.
 - **The check, stage 2, is written, 21:59 UTC: no Musts, one Should (EK).** It stands under its own heading after "For the engineers".
+- Third turn, the check of stage 3 as built, started 00:17 UTC on December 30, on `S/close4/guide.html` and the exports in the tree.
+- **The check, stage 3, is written, 00:19 UTC: no Musts and no Shoulds.** R15 holds with Spec 17b's change.
 
 ## Rulings
 
 ### R15. The pair after r in one span (B26, Spec 17). For stage 3: EK in the kit, and whoever writes the guide page's helper.
+
+**Changed by Spec 17b (the brief, section 3.5), and it holds:** the span holds one letter, the r alone or a letter the font kerns against it right before it, and its style holds `letter-spacing` alone. Where the text below says `r+` and one letter, or `margin-right`, or `dx`, read it by that form. Everything else stands.
 
 It is one rule with R10's apostrophe: the span belongs to the drawing, and a reader gets the word as if the span were not there. Item 5 asks more of a reading PDF than R10 did, and it covers the apostrophe's span too.
 
@@ -161,6 +165,46 @@ The kit's name is "Oath & Action, home", which these pages carried before stage 
 4. It stays under 5 for one reason in the video: the name plate at 0:03, "Dustin Cathcart, Founder and Editor, Oath & Action", is never said (AL3-1). The upright frame's wordmark is not said either, so a listener never hears who made the video. One spoken line with the host's name, role and "Oath & Action" would mend both.
 5. The video is not made. No voice has read the number at this pace, so the reading rests on the script, the cue files and the frames.
 
+## The check, stage 3
+
+Read on the tree's exports and `S/close4/guide.html`, in Chromium 159, against stage 2's exports in `S/stage2/` and stage 2's page. Scripts and outputs are in `S/a3b/AL/` (`s3static.py`, `s3pdf.py`, `s3b.cjs`).
+
+**R15 holds with the one-letter span.** It breaks nothing in the ruling: a word is still cut only for drawing, the words stay the one source of its name, and with no margin the span carries less than before.
+
+### Musts
+
+None, for EG or EP.
+
+### Shoulds
+
+None, for EG or EP.
+
+### Row by row
+
+**1. Screen reader: passes.** I read the full accessibility tree at 1440 and 390 px.
+- *The kit:* the article, the Act page and the atlas's loop R18, loop index and reform R-23. Each has one heading with a span, its `h1`. Each name is its stage 2 words, and its static text joined with nothing between is the same words. The home page and the atlas home page hold no span, since their lines are H3 or have no pair.
+- *The guide:* its 15 own lines with a span, 14 headings and the tagline. Every heading's name reads whole, for example "16 Photography, illustration and video". No name has a space or a break inside a word.
+- *One thing to know about the output:* my script printed FAIL on 15 guide readings. Each is a chapter number or part label set on its own line above the title, which the script joined with no space, or a label that its style sets in capitals. The names, which are what is spoken, are right in all 15, and the words with spans are whole.
+
+**2. Copy and find: passes.** A selection across each of these lines gives the source words, with a line break only where the number stands above its title. Every word that holds a span was found whole by find-in-page in its own line, at both widths: "district", "proposed", "rule", "lowers", "further", "unilateral", "Every" and "rises" in the kit, and 20 words in the guide, among them "country", "answers", "lockmark" and "Photography". "reported" and "Tracker" stand in no live line that holds a span.
+
+**3. Text spacing (1.4.12): passes.** With `* { letter-spacing: .12em !important }`, every span computes 0.12 em: 8 of 8 in the kit's five pages and 20 of 20 on the guide's own lines, at both widths.
+
+**4. Reading PDFs: passes.**
+
+| File | Headings and paragraphs with a kerning piece | Whole words as `/ActualText` | Words by `pdftotext` and `pypdf` against stage 2 |
+|---|---|---|---|
+| The brief | 17 | 17 | The same, in the same order |
+| The slides | 5 | 5 | The same |
+| The table tent | 2 | 2 | The same |
+| The explainer | 1 | 1 | The same |
+| The poster | 0, its title has no pair | None needed | The same |
+| The letter | 0 | None needed | The same |
+
+The brief's two headings that carried none in stage 2, "A label says how much a chart’s record can show." and "What the units can’t show", now carry theirs, and so does the tagline, a `/P`. veraPDF's PDF/UA-1 check passes six of seven; the LinkedIn document fails, as before (G4-07).
+
+**5. Cut words: none left.** `s-23-19-correct` and `s-23-20-correct` read word for word as in stage 2, labels included. I compared every attribute a reader can meet, and every `<title>`, on the guide's page and in the 12 HTML exports with stage 2's. In the exports none changed. On the guide's page four values are new, and none is words: a drawing's box, two positions and the exemption mark on `s-06-4-failure`. No word is split in any of them. No line of the exports manifest that holds words changed.
+
 ## Requests
 
 1. **Settled: the main session tested in Chromium 159 that the 1x query matches neither print media nor a PDF, so the smooth drawing prints.** The request as I wrote it: **Main session, on R-A in print (ES and EK build it).** R-A says the smooth drawing serves print, but its query names no medium. If Chromium answers `resolution: 1dppx` when it prints, the pixel master would print. I have not run it. ES or EK tests one `page.pdf()` first. If the pixel master shows, the fix is `screen and` before each half of the query, which leaves every screen as ruled. The end mark (`END_CSS`) has the same query and is outside this chat's named changes, so it would be a register row.
@@ -183,6 +227,12 @@ The kit's name is "Oath & Action, home", which these pages carried before stage 
 
 ## Tested
 
+The third turn, the check of stage 3:
+
+- **`s3b.cjs`**, one browser with one tab, after the gate's "OK to open one": names, static text, copy, find, display, attributes and text spacing on six kit pages and the guide's 15 lines, at 1440 and 390 px. The guide's lines stood on a small page cut from the build with its styles.
+- **`s3pdf.py`**: the tags and word lists of six reading PDFs against stage 2's; veraPDF on all seven, run by me.
+- **`s3static.py`**: attributes, titles, words and the manifest against stage 2's, and the two chapter 23 plates.
+
 The second turn, the check of stage 2:
 
 - **The kit's three pages and the pasted masthead** (`chk2.cjs`, `fc.cjs`): the accessibility tree and names at 1440, 390 and 360 px, at 1x, 1.5x and 2x, in print media and in forced colors. The first script changed the density of an open page and read two article cases before the page had caught up, so its picks there were wrong. `fc.cjs` opened a fresh page for each case at 1440 and 390 px, and every pick was right.
@@ -200,6 +250,14 @@ The first turn, the rulings:
 - Read in the source, not run: the apostrophe's helpers and the unwrapping step (`report-page.mjs`, `slide-deck.mjs`), `line_spaces()` and `heading_actual()` (`pdf_tags.py`), the lockup functions (`stage_a_identity_s03.py`), the shell's masthead, colophon, print and forced-colors rules, and the opening titles of the seven L4 to L7 files.
 
 ## Not tested
+
+The third turn:
+
+- Any real screen reader. A line with a span is now three to ten pieces of static text. A heading is named as one, but VoiceOver on an iPhone may stop at each piece of the tagline, which is a paragraph.
+- Any browser but Chromium 159.
+- A span on a capital before r ("Tracker") in a live line: no HTML export and no line of the guide's own holds one today. Where one stands in a picture, the picture's alt carries the word.
+- The How to read page, the register, the About page, the email and the transcript in the browser: they hold no span, by script.
+- The guide's lines at 1.5x, 2x, in print and in forced colors. The span changes spacing alone.
 
 The second turn:
 
