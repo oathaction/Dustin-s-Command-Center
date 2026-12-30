@@ -8,6 +8,7 @@ Oath & Action Brand Guide, Edition 06. December 29, 2026. Written by the design 
 - 21:40 UTC: the exports read first, since the browser gate said WAIT for about 15 minutes (the quick check and another owner's checks held two browsers). Engineer M's and Engineer S's own captures of their builds served for a first read of the plates.
 - 21:46 to 22:06 UTC: three capture runs on `S/clean2/out/guide.html` and one on the home page's export, each after the gate's OK, one browser, one tab, 12 pictures or fewer. The first run's pictures came out blank through a fault in my own script (the clip was set against the window where the browser wanted the page), so I stopped it, mended the script and ran again; no picture of that run is used.
 - 22:07 UTC: **done.** One Must (L1, the email's masthead picture on a 1x mail client), no other fault in a landed drawing's placement, five rows under Not made. Stage 2 reads as its candidates drew it everywhere else I looked. Nothing is half done.
+- 00:17 to 00:22 UTC, December 30: **the look at stage 3 (B26), done.** No Must. One Should (S1, a figure in Rule 06.4's row to measure again). The section is "The look, stage 3" at the end of this file; the pairs for the closing board's B26 card are in `S/a3b/DD/pairs3/` with `INDEX.md`. The gate read WAIT (the guide check's self-test), so I opened no browser: the guide's plates are read on Engineer G's photographs.
 
 ## The look, stage 2
 
@@ -140,3 +141,77 @@ No tile draws a pillar icon at 48 px anywhere I searched.
 - **The press PDFs themselves.** Ruling 8a rests on Engineer K's row, the press tool's own rule text and its code, and Spec 14; I rasterized no press file and read no preflight summary.
 - **Today's page, `S/open/guide.html`:** never loaded. Every "today" picture of a plate is an engineer's capture of it or the board's.
 - Nothing in forced colors, the dark theme, print, Safari or Firefox, and no real phone or mail client. Densities are Chromium's device scale factor.
+
+## The look, stage 3
+
+B26 as built, against stage 2 (commit a5d18f07): Spec 17's word space, and Spec 17b's form of the pair after r, "the r alone". Stage 2's exports are in `S/stage2/.../exports/phase-4/`; built is the tree's `work/build/exports/phase-4/`. Pairs: `S/a3b/DD/pairs3/INDEX.md`.
+
+### Fixes
+
+| Code | Weight | Owner | File | What is wrong | The exact fix |
+|---|---|---|---|---|---|
+| S1 | Should | EG, with the editor's words | `work/build/scripts/phase-2/stage_a_systems_ch06.py`, Rule 06.4's row "Letter pairs that touch, tagline at 110 px" | The row reads "2 of 24 at −3 percent; 7 at −4.5 percent; 0 at the font’s own spacing". The tagline holds two pairs after r, "ry" in "country" and "rs" in "answers", and in the title style those two now take no tracking. On the X header, where the tagline sets in the title style, stage 2's r touches its y and the built r clears it (`pair-tagline-x-header`, enlarged). So the count the row prints for −3 percent is probably no longer what the guide and the kit draw. I did not measure it | Measure the tagline at 110 px again as built, with the row's own tool. If the count moved, the editor writes the row so it says which figure is tracking alone and which is the line as drawn, and EG types it. If it did not move, nothing changes |
+
+That is the whole list. No Must.
+
+### Ruling on 6: the ask slide's Illustrative label
+
+**Right as built, no fix.** The label is set in the line it labels, after "H.99011", so it moves with that line: 10 px right because the three word spaces before it grew. It keeps its gap to the docket number, its base line and its size, and it ends about 50 px inside the slide's right rule (`ask-slide-step-and-dates`). Pinning it to its stage 2 place would close its gap to the number by 10 px, which is worse.
+
+### Right as built
+
+**1. Spec 17's pages to watch.** Each line by eye beside stage 2, and the brief's lines by their ink measured in the proofs (ink is a little narrower than the advance Engineer P reports).
+
+| Line | Stage 2, ink | Built, ink | Box | By eye |
+|---|---|---|---|---|
+| Brief, page 12, "with the results still to check." | 411.0 pt | 415.9 pt | 418 | Fits. It ends a little right of the paragraph under it, as a 418 pt headline over a narrower measure does, and does not read crowded |
+| Brief, page 3, three lines | 375.0, 287.6, 236.6 | 379.1, 291.0, 238.5 | 418 | Wide room; the words stand apart cleanly |
+| Brief, page 6, two lines | 274.1, 271.9 | 276.4, 274.1 | 504 | Wide room |
+| Brief, page 9, "a chart’s record can show." | 370.1 | 375.8 | 418 | Fits; "rt" before the apostrophe sits naturally |
+| Brief, the cover, "Who sets / the hours?" | 249.4, 280.1 | 250.9, 283.1 | wide | "rs" in "hours" clears |
+| Brief, pages 4, 8 and 14, the questions | | | wide | Page 8 opened; "record" reads evenly. Pages 4 and 14 cut as pairs and not opened |
+| Brief, page 7, the widest line | 459.4 | 466.5 | 504 | Measured, not opened |
+| Poster, "You get / 90 seconds." | | | 1,536 | Fits, with the full stop clear of the edge |
+| Explainer, "Open primaries, explained." | | | 504 | One line, clear |
+| Tent, "Write your name", "Sign in here" | | | 720 | One line each; W keeps its tuck against r |
+| The content slide's title, two lines | | | 1,396 px | Fits; the section slide's title cut as a pair and not opened |
+
+**2. The pair after r, as a reader sees it.** The gap after r now sits as the font drew it, and I found no new unevenness beside it and no word that looks worse than at stage 2.
+- The tagline at title size (X header, enlarged): at stage 2 the r's arm ran into the y; built, it clears by a hairline. The YouTube banner is cut as a pair and not opened.
+- The video's title frame and the YouTube thumbnail, "groups" and "reported": at stage 2 "ro", "re" and "rt" each merged into one shape, plain at the thumbnail's size; built, each r clears its neighbor by about the same small space. This is the change B26 was for, and the thumbnail shows it best (`pair-youtube-thumbnail`).
+- **The pairs the font opens (f, t, v, w, x, y after r): none reads as a gap.** I looked at "rt" in "reported", "party’s", "chart’s" and "further", "ry" in "country" and "primary", and "rv" in "Survey". In each the space after r matches the space after r before a round letter in the same word ("re" and "rt" in "reported" are alike), so the word reads evenly.
+- **A capital before r.** No word with "Tr" sets in the title, section or figure style in any export or on the guide's own lines today (a search of the plates and page exports for a wrapped capital finds F in "From bill to law" and W in "Write your name", and no T). Both keep their tuck: "From" and "Write" read as at stage 2, with the r's far side opened (`pair-fr-carousel-slide-1`, `pair-wr-tent-write`). The tracker's name sets in no such line.
+- One social card (the carousel's first slide, opened; the Threads post, cut and not opened), the site's article heading ("district") and the atlas's loop R18 heading ("lowers", "further"): the same, each word a little more even.
+
+**3. Balanced blocks.** The video's end frame, carousel slide 6, TikTok photo 1 and loop R18 at 390 px: by a script over both files, every line stands on the same rows and ends within 4 px of where stage 2 ended it, so each block breaks at the same words. I opened the end frame, slide 6 and loop R18 at 390 px.
+
+**4. Dates set as figures took nothing.** By the rows and columns that changed in each file: the ask slide moved only in its step's two lines (rows 634 to 808) and its "14 / Monday / December 2026" not at all; page 16 moved only in its headline (rows 222 to 465), so its date block is untouched; page 17 only in its headline (rows 217 to 441); the poster in its two display lines and its three time heads at the foot (rows 2,722 to 2,827), and nowhere in its date. The time heads ("6:30 p.m.", `sheads`, 40 pt) took the word space, which Spec 17's table gives them: they are heads, and a 1 pt wider space in "7 p.m." reads right.
+
+**5. On the guide's page** (Engineer G's photographs of the tree built without the spans and with them, at one depth; and the built chapter files for the rows).
+- Rule 06.4's two plates: the same to the pixel, as they should be, since they show an H3 and H3 stays out. Its builders text (K2c) names the r alone and a capital such as T, and is true of what is built. Its rows "After r" (K1) and "Word space in print" (K3) read plainly and point to Rule 24.2. Rule 24.2's Headlines and Display rows carry "+0.025 em".
+- Rule 04.8's two plates: the headline breaks "How a county / budget / gets written", as at stage 2 (`guide-s-04-8-correct-1440-...-EG.png`).
+- Two chapter 01 hinge headlines at 1440 px, `s-01-19-correct` and `s-01-20-correct`: the same breaks, and "rider", "driver", "route", "hearing", "voters" a shade more even.
+- Three kit frames in plates, `s-23-2-failure` ("Congresses"), `s-20-6-failure` ("card!") and `s-23-18-failure` ("groups reported", in a scaled frame): each keeps its lines, and the r clears.
+- A chapter heading from the shell, "Purpose": the r clears its p.
+
+### Tested
+
+- Read section 3.5 of the brief with its correction, Engineer P's "Step 2: the tree, and the proof", Engineer G's step 2 Status lines and "What step 2 found", and my own Spec 17's "pages to watch".
+- **30 pairs cut from the exports by script, stage 2 and built from one box, each saved as two lossless files** (`S/a3b/DD/pairs3/`), with 7 enlargements. Opened as stage 2 over built: the brief's pages 12, 3, 9, 8 and the cover; the poster's two lines and its foot; the explainer; the tent; the content slide; the X header's tagline with its enlargement; the video's title frame; the YouTube thumbnail; the carousel's slide 1 and slide 6; the site's article heading enlarged; the atlas's loop R18 at 1440 and at 390 px; the video's end frame; the ask slide.
+- **The brief's headline lines measured as ink** in both proofs on pages 1, 3, 6, 7, 9 and 12 (the table above).
+- **The four balanced blocks' lines, by script:** rows and ends in both files.
+- **Where each dated piece changed, by script:** the changed rows and columns of the poster, pages 16 and 17 and the ask slide.
+- **Wrapped capitals, by script** over the kit's plate files and the page exports: F and W, no T.
+- **Engineer G's photographs opened:** `s-06-4-correct`, `s-04-8-correct` and `-failure`, `s-01-19-correct`, `s-01-20-correct`, `s-23-2-failure`, `s-20-6-failure`, `s-23-18-failure`, the Purpose heading, each without the spans beside with them, at 1440 px.
+- Rule 06.4's rule, builders text, captions and rows and Rule 24.2's rows, read from the built chapter files.
+
+### Not tested
+
+- **`S/close3/guide.html` and `S/close4/guide.html` themselves.** The gate read WAIT, so I photographed nothing. Engineer G's "without spans" build is the tree with the pass off, which is not stage 2's page; its notes say the plates' markup is the same in the later build.
+- **Anything at 390 px on the guide's page,** the hinge headlines under 48em among them (Engineer G's Request 1: four plates differ there by fractions of a pixel). I did not look and give no ruling on it.
+- **Cut as pairs and not opened:** the brief's pages 6, 4 and 14, the section slide, the YouTube banner, the Threads post, the reform page's heading, TikTok photo 1, page 16.
+- **Not looked at at all:** the brief's other moved pages (2, 7 by eye, 11, 13, 15, 17 to 20), the other carousel slides, the story, the share images, the LinkedIn pictures, the Shorts cover, the storyboard frames, the sample article, the Act page, the loop index, and every PDF. The 120 moved exports were judged on the 20 or so named above.
+- **S1's count:** not measured.
+- **The pair after r against the font's own figures:** by eye alone. The engineers' probes are the measure of record.
+- No browser but the exports' own Chromium captures, no print, no real screen.
+
