@@ -294,6 +294,196 @@
    "old": "and the design director rasterized none.",
    "new": "and the design director turned none into a picture to check.",
    "why": "plain words"
+  },
+  {
+   "old": "A yes to any of them is made in the next working session, chat 17, the first of Phase 5, before that session’s own work.",
+   "new": "The studio makes each change you say yes to in the next working session, chat 17, the first of Phase 5, before that session’s own work.",
+   "why": "names who acts; “a yes is made”"
+  },
+  {
+   "old": "Today the site’s bar and the email draw L3’s print lockup 0.57 px to the right, so the lockmark’s upright links land on whole pixels.",
+   "new": "L3 is the lockup that sets the lockmark beside the wordmark. Today the email and the site’s bar on dense screens draw its print master 0.57 px to the right, so the lockmark’s upright links land on whole pixels.",
+   "why": "explains L3; one name for the master"
+  },
+  {
+   "old": "The space between the wordmark and the lockmark becomes 0.626 cap heights, where the master has 0.60, and the offset comes out of the kit.",
+   "new": "The space between the wordmark and the lockmark becomes 0.626 of the capitals’ height, where the master has 0.60, and the kit no longer needs to move the lockup.",
+   "why": "“cap heights” and “offset” in plain words"
+  },
+  {
+   "old": "The design director’s row for it is DD3b-1, and",
+   "new": "It is row DD3b-1 in the register, the studio’s list of findings, and",
+   "why": "explains the first row code"
+  },
+  {
+   "old": "The offset comes out of the email’s and the site’s renderers and out of Rule 03.6’s email view, and the orders of chapters 20 to 23 run again.",
+   "new": "The email, the site’s bar and Rule 03.6’s email view stop moving the lockup, and the studio makes the exports of chapters 20 to 23 again.",
+   "why": "says what a yes does, without “renderers” or “orders”"
+  },
+  {
+   "old": "Today’s offset. One sentence goes into Rule 03.6’s rows to tell a producer of it, only if you ask for that.",
+   "new": "Today’s master, and the 0.57 px move in the email and the site’s bar. If you ask, one sentence in Rule 03.6’s rows tells a producer to make the same move.",
+   "why": "says what a no does"
+  },
+  {
+   "old": "The approved reach of B26 is the title, section and figure styles. Rule titles are set in H3, and there pairs after r still touch.",
+   "new": "B26, the display type you approved, repairs the space after an r in the title, section and figure styles. Rule titles are set in H3, which B26 leaves out, and there an r can still touch the letter after it.",
+   "why": "“approved reach” and “pairs after r” unexplained this early"
+  },
+  {
+   "old": "The proposal extends the same span to H3, tested as stage 3 was.",
+   "new": "The proposal gives H3 the same repair, tested as stage 3 was.",
+   "why": "“span” before it is explained"
+  },
+  {
+   "old": "and says nothing for 48 px, the size B35 gave its own drawing.",
+   "new": "and says nothing for 48 px, the size B35 gave its own drawing. The “fit” in the row is a pixel fit, a drawing set on whole pixels for one size.",
+   "why": "“fit” used before it is explained"
+  },
+  {
+   "old": "The cut would then run a few seconds past the 69 seconds you approved",
+   "new": "The video would then run a few seconds past the 69 seconds you approved",
+   "why": "“cut” is an editing term; one name"
+  },
+  {
+   "old": "Yes, with your words. Nothing is written for you.",
+   "new": "Yes, with your words. The studio has written no line for you, so a yes also needs the line you want to say.",
+   "why": "says what a yes needs from Dustin"
+  },
+  {
+   "old": "Name any one and change it. Nothing is built for any of them until your answer is logged.",
+   "new": "To answer one differently, name it and say what you want.",
+   "why": "unclear instruction; the rest repeats the opening"
+  },
+  {
+   "old": "cut the font’s kerning on both sides of the pair, so the build wraps the r alone (Spec 17b).",
+   "new": "cut the font’s kerning, the spacing it sets between two given letters, on both sides of the pair, so the build wraps the r alone (Spec 17b).",
+   "why": "explains “kerning” at first use"
+  },
+  {
+   "old": "Built is the tree at stage 3’s closing run, so a built picture",
+   "new": "Built is the files as they stood at stage 3’s closing run, so a built picture",
+   "why": "“tree” is a build term"
+  },
+  {
+   "old": "Built is the tree after the landing, so a built picture here",
+   "new": "Built is the files after the landing, so a built picture here",
+   "why": "“tree” is a build term"
+  },
+  {
+   "old": "In print, every display line at 32 pt and above takes a word space of +0.025 em.",
+   "new": "In print, every display line at 32 pt and above takes a word space of +0.025 em, which widens each space by 2.5 percent of the type size.",
+   "why": "explains “em”"
+  },
+  {
+   "old": "It moves a headline in most exports, so it went in last and alone.",
+   "new": "The change moves a headline in most exports, so it went in last and alone.",
+   "why": "unclear “It”"
+  },
+  {
+   "old": "Dates set as figures took neither the word space nor a span, as the poster’s date keeps its own spacing, and H3 and smaller styles stay out.",
+   "new": "Dates set as figures took neither change, so the poster’s date keeps its own spacing. H3 and smaller styles stay out.",
+   "why": "“span” unexplained; “as” read two ways"
+  },
+  {
+   "old": "Every balanced block breaks at the same words as before.",
+   "new": "Every balanced block, a headline whose lines the browser keeps close to one length, breaks at the same words as before.",
+   "why": "explains “balanced block”"
+  },
+  {
+   "old": "No word that starts “Tr” stands in the title, section or figure style today. So the capital’s tuck against the r shows on two other capitals the font kerns the same way, in",
+   "new": "The font tucks some capitals, such as T, close against an r. No word that starts “Tr” stands in the title, section or figure style today, so the pictures show two other capitals the font treats the same way, in",
+   "why": "had to be read twice"
+  },
+  {
+   "old": "Engineer P read 402 letter gaps in Chromium after the face had loaded. Of them 394 are",
+   "new": "Engineer P measured 402 letter gaps in Chromium once the font had loaded. Of them 394 are",
+   "why": "plain words"
+  },
+  {
+   "old": "The accessibility lead found that every heading with a span reads, copies and is found whole, and that all 25",
+   "new": "The repair puts a span, a piece of code a reader never sees, around a letter. The accessibility lead found that a heading with a span still reads, copies and turns up in a search as whole words, and that all 25",
+   "why": "explains “span”; “is found whole” unclear"
+  },
+  {
+   "old": "Both pairs stand after an r, “ry” in “country” and “rs” in “answers”, and the “After r” row now gives them the font’s own spacing.",
+   "new": "Both pairs start with an r, “ry” in “country” and “rs” in “answers”, and the “After r” row now gives them the font’s own spacing.",
+   "why": "the r is in the pair"
+  },
+  {
+   "old": "The main session’s first call was that the row stays as it was. The creative director made the change a Must, which overruled that call, the editor signed the words, and the sentence and the row now state the measure as built.",
+   "new": "The main session first ruled that the row stay as it was. The creative director then made the change a Must, a required fix, and that overruled the main session. The editor signed the words, and the sentence and the row now give the count as built.",
+   "why": "four clauses in one run; explains “Must”"
+  },
+  {
+   "old": "The main session’s first kerning figures were a fallback font’s, measured before the face had loaded.",
+   "new": "The main session’s first kerning figures came from a stand-in font, because it measured before our font had loaded.",
+   "why": "plain words"
+  },
+  {
+   "old": "Preflight reads 0 faults. A printer says whether the line holds, and either course after that is yours by name",
+   "new": "Preflight, the check a press file goes through before a printer gets it, reads 0 faults. A printer has to say whether the line holds, and any change after that needs your approval by name",
+   "why": "explains “preflight”; “either course” names no courses"
+  },
+  {
+   "old": "Rule 25.9’s plate prints the poster’s “Inks: 4;” as “Inks: 5;” since C1",
+   "new": "Since C1, Rule 25.9’s plate counts five inks on the poster, where it counted four",
+   "why": "hard to read; the exact lines follow in the next cell"
+  },
+  {
+   "old": "One video picture, the storyboard frame at 0:08 with safe areas, came out of one build with 18 faint pixels",
+   "new": "One build drew 18 faint pixels that do not belong in one video picture, the storyboard frame at 0:08 with its safe areas shown",
+   "why": "says what is wrong with the pixels"
+  },
+  {
+   "old": "The atlas register’s heading takes no span after r",
+   "new": "The heading of the atlas’s register does not get the repair after r",
+   "why": "plain words; two registers on the board"
+  },
+  {
+   "old": "The heading changes style with the window, which a span cannot follow. Its words hold no r before a letter today",
+   "new": "The heading changes style with the window’s width, and the repair cannot change with it. No r in its words stands before a letter today",
+   "why": "had to be read twice"
+  },
+  {
+   "old": "Under a dark system contrast palette with the site’s Light theme chosen, the masthead’s words vanish",
+   "new": "When a reader’s computer forces its own dark, high-contrast colors and the reader picks the site’s Light theme, the masthead’s words vanish",
+   "why": "stacked nouns; term unexplained"
+  },
+  {
+   "old": "The first run failed, and counts for nothing",
+   "new": "The first run failed",
+   "why": "flourish; the run found three faults"
+  },
+  {
+   "old": "Two of the check’s readers took the new span after r as a cut in a word. One read 17 picture alts as short at every width. The other read the upright end frame’s step as off the type sizes. The alts and the step were right.",
+   "new": "Two parts of the check took the new code around an r for a break in the word. One reported 17 pictures’ alts, their written descriptions, as too short at every width. The other reported the step on the upright end frame as set in a size the guide does not use. The alts and the step were right.",
+   "why": "“readers” sounds like people; explains “alts”"
+  },
+  {
+   "old": "The main session mended the check, and five new planted faults test the mend: 17 of 17 chosen plants came out as expected.",
+   "new": "The main session mended the check and added five planted cases, errors and near-errors put in on purpose to see whether the check catches the first and leaves the second alone. It ran those five with twelve older ones, and all 17 came out as expected.",
+   "why": "explains “plant”; the main session: the five new are among the 17"
+  },
+  {
+   "old": "the keys are 24 px on the frame’s layout where they were 23, which draws 13.44 px.",
+   "new": "the keys are now 24 px on the frame’s own layout, up from 23, and they draw at 13.44 px in that window.",
+   "why": "had to be read twice"
+  },
+  {
+   "old": "The mend is logged and asks no approval. One word puts the keys back, and the check then fails at 360 px.",
+   "new": "The mend is logged and needs no approval from you. If you ask, the studio puts the keys back at 23 px, and the check then fails at 360 px.",
+   "why": "says what his word does; refrain"
+  },
+  {
+   "old": "The creative director signs Apply 3 with one Must and nine Shoulds.",
+   "new": "The creative director signs Apply 3 with one Must, a required fix, and nine Shoulds, the fixes it recommends.",
+   "why": "explains both terms where they are counted"
+  },
+  {
+   "old": "M1 is made, and",
+   "new": "M1, the one Must, is made, and",
+   "why": "explains M1"
   }
  ],
  "flags": [
@@ -396,6 +586,59 @@
   {
    "where": "Shown at its own pixels, 350 px wide. A proof holds 192 pixels",
    "what": "“Scroll the picture sideways to see all of it” follows even 350 px pictures and reduced ones, where a wide window shows the whole picture."
+  },
+  {
+   "where": "For your answer · ask 2",
+   "what": "Asks 2 to 5 give the studio’s pick and never say what a no leaves; ask 1 does. One “A no leaves” line on each would settle it. Ask 2 also shows today’s rule title only, with no picture of the proposal and no note saying why."
+  },
+  {
+   "where": "Apply 3 board: by name, the lockmark’s place",
+   "what": "The reply line answers yes to ask 5 “in my words” and has no place for those words. Say whether Dustin sends the line with this reply or later, since nothing can be built without it. A row beside the pick now says a yes needs the line."
+  },
+  {
+   "where": "Rule 03.4 and the wordmark’s minimum, said screen by screen",
+   "what": "A yes to ask 4 approves words that are not yet written (“The editor writes the words if you say yes”). The board does not say whether Dustin sees them before they go in."
+  },
+  {
+   "where": "This changes a landed master, so the original stands beside",
+   "what": "“L1” means two things: the ruling on the 0.57 px placement (“the card for L1”) and the wordmark’s own lockup number (“L1 Wordmark”, ask 4). They meet inside the five asks."
+  },
+  {
+   "where": "Rule 25.9’s plate prints the poster’s",
+   "what": "The cell explains that the links now print in four inks where black alone printed them, which does not explain why the poster’s total rises from four to five. It also credits black hairlines to the fifth edition, while the card for B27 gives black-only Stone hairlines as a new row of this pass. The label of this row is changed in rows; the cell is left."
+  },
+  {
+   "where": "Every item scores 4 or more on every criterion but one.",
+   "what": "Two entries sit at 3 in the lines that follow, the display type’s evidence honesty and chapter 06’s evidence honesty. If they are one score, say so."
+  },
+  {
+   "where": "Chapter 06’s evidence honesty, 3 until M1 is made.",
+   "what": "The same panel says M1 is made, so this line reads as out of date. It should say the score waits for the creative director’s second look."
+  },
+  {
+   "where": "The video frames’ usefulness, 4.",
+   "what": "It stands under “What stands lower than before” with no earlier score, unlike chapter 09’s line."
+  },
+  {
+   "where": "What moved up",
+   "what": "Only the video’s accessibility gives the score it moved from; the rest say “to 5” alone."
+  },
+  {
+   "where": "The studio found one more fault and has not fixed it.",
+   "what": "This card says the creative director “scores it again at the close”. The scores are now on the board and the video stands at 4, so the sentence is out of date, and it does not say the matter is ask 5."
+  },
+  {
+   "where": "A second run on a clean copy of the mended commit must pass",
+   "what": "It promises results in the Tested list, which holds none yet. The first run’s failure is missing from Tested too, and that list is headed as completed at the close."
+  },
+  {
+   "where": "Two of the check’s readers took the new span after r",
+   "what": "The text does not say whether the five new planted faults are among the 17 chosen ones. The row leaves that open; confirm it."
   }
- ]
+ ],
+ "second_read": {
+  "when": "2026-12-30",
+  "rows_from": 59,
+  "note": "A second copy editor read the words added after the first 59 rows. Rows 36 and 39 of its 40 were not applied, since the main session rewrites those two sentences at the close; row 33 was changed by the main session to say that the five new plants are among the 17. The flags were settled by the main session in the data file."
+ }
 }
