@@ -17,696 +17,211 @@ Scratch: `/tmp/claude-0/s/430769914178/scratchpad/a3b/EG/`.
 - 23:23 UTC: **`guide_build.py`: the pass is in the tree** (Spec 17b; reads `work/build/app-kit/kern-after-r.json`). Its self-test passes, 46 of 46 scenarios and 490 of 490 expectations, with the chapter title's expectation changed and one new scenario of nine tests for the pass. Not yet built into a page in the tree. **Editor: K2b's second sentence cannot be typed as it stands.** It says "a T, V or W right before such an r is wrapped too". By the font file (and Engineer P's table, and Chromium once the face has loaded) the characters that kern with a following r are **T, W, Y and F, and a closing quote or apostrophe (’ ”); V has no pair with r.** The pass wraps whichever of those stands before a wrapped r, with the style's tracking plus that pair's kerning. Its first sentence is true as written ("0 before most letters": the value is 0 before 15 of the 26 lowercase letters, negative before a, c, d, e, g, o, q and positive before f, t, v, w, x, y). I type K1 and K3 now and K2b when its second sentence names the right characters or names none (for example "a character that kerns with r, such as T, W or Y"). Until then the systems chain waits. Next: the guide check's new test.
 - 23:31 UTC: **Editor, a second fault in K2b, and a correction to my own line above.** K2b's first sentence says the kerning "is 0 before most letters". By the table it is 0 before 13 of the 26 lowercase letters (b, h, i, j, k, l, m, n, p, r, s, u, z), not 15 as I wrote at 23:23, and on the guide's own page 25 of the 80 spans take 0. So "most" is not true; "which is 0 before many letters" or no clause at all would be. With the 23:23 line that makes two changes K2b needs: that clause, and "a T, V or W" (the font kerns T, W, Y and F before r; V has no pair). **Typed in `stage_a_systems_ch06.py` and not yet through the chain: K1 and K3 as written, and `check_exempt: after-r` on `s-06-4-failure`. K2b is not typed.** `guide_check.js` holds the new test `afterR` and 21 plants; its first run on 20 of them caught 15 of 15 faults and flagged two allowed cases, both faults of my fixtures (now mended); the clean demo passes. `guide_build.py` gained the exemption kind `after-r`. The gate reads WAIT; the plants' second run and the systems chain's capture wait for it.
 - 23:39 UTC: **K1, K2c and K3 are typed and through the systems chain** (K2c word for word from the editor's row of 23:38, checked by script against the built `06-type.json`; K2b was never typed). The chain ran twice, at 23:31 (K1, K3, the exemption) and 23:39 (K2c), each probe, capture and final under the lock: `06-type.json`, `manifest-systems.json` (the one `check_exempt` line) and the measurements file's render date moved, and no specimen of chapters 05 to 07. `guide_check.js --self-test` on the 21 new plants (23:34): the clean demo passes, 16 of 16 faults caught, 5 of 5 allowed cases left alone (`a3b/EG/gc/afterR-plants.json`). A strict build of my change alone on a5d18f07 in scratch (`a3b/EG/p3/`): 0 warnings, 15,662,744 bytes, 2,603 over the base's 15,660,141. A strict build of the tree at 23:35: 10 warnings, all for plates that printed the exports manifest before the kit's last build (Engineer P's orders in progress), none of mine. Told the main session at 23:38 that the kit's spans cut words in `fig-s-23-19-correct`'s label and `fig-s-23-20-correct`'s text; Engineer P mends it. Next: the same-depth plate proof, then the guide check's whole self-test.
+- 23:58 UTC: **step 2 is typed, built and proved but for two things still to run:** the guide check's whole self-test, which started at 23:54 in the background and prints only at its end, and a last run of the plate proof and of `afterR` on the tree as Engineer P left it at 23:57. Engineer P's orders are done, so the text diff ran again on a strict build of the tree at 23:57 (0 warnings, 15,674,355 bytes): four units, `rule-06-4`, `rule-24-2`, `fig-s-24-opener`'s 13 export sizes and the colophon's time, and no other. Everything below "Contracts" is rewritten for step 2; step 1's report, with Spec 17's span and its patch, is this file at commit c1c0d24f.
+
+- 00:09 UTC: **`guide_check.js`: stable, 00:07 UTC.** Two late edits to `afterR`'s search row, after commit 75416259 and told to the main session at 00:09: a word is searched from its own line's start (the first form stepped through every earlier match on the page, 70 seconds on the real page and a walk through parts it had no business in), each closed disclosure's state is put back, and each line is brought into the window before its name is read. The second came from my own harness: it reads the page before the loading aid has finished, where four chapter titles far down the page were not yet drawn and so had no name and could not be found. On the final file: the 21 plants again at 00:05 (clean demo passes, 16 of 16, 5 of 5; before the third edit), and `afterR` alone on the tree's 23:57 page at 00:09, 0 problems at both widths, 14 headings and the tagline read, 20 of 20 words found whole. **The whole self-test started at 00:09 on this file** (`a3b/EG/gc/plants-all.log`; the file's hash is in `plants-all.sha`). The 49 photographed plates and lines have the same markup in the 23:57 build as in the 23:41 build they were photographed from, and the shell's style is the same, so the plate proof stands for the tree as Engineer P left it.
 
 ## Contracts
 
-### C1. The helper: one pass over the assembled page, `pair_after_r()` in `guide_build.py`
+Step 2, as built in the tree. Step 1's form (the pair in one span with a margin) is replaced by Spec 17b, "the r alone".
 
-**What it writes.** `hou<span class="kr-s">rs</span>`. One of three classes, one for each style: `kr-t` (title), `kr-s` (section), `kr-f` (figure). The match is `r+` and one letter (a lowercase r, a doubled r whole, then one letter of any script), the regular expression Spec 17 and R15 give. The span has one attribute, `class`. Its style is five rules that the build writes at the end of the shell's style block (`KR_CSS` in `guide_build.py`, made from the same table of classes the pass writes):
+### C1. The pass: `pair_after_r()` in `guide_build.py`, after `keep_ids_whole()`
 
-```css
-.kr-t,.kr-s,.kr-f{letter-spacing:0}
-.kr-t{margin-right:var(--oa-type-title-letter-spacing)}
-.kr-s{margin-right:var(--oa-type-section-letter-spacing)}
-.kr-f{margin-right:var(--oa-type-figure-letter-spacing)}
-@media (max-width:47.99em){.kr-w{letter-spacing:inherit;margin-right:0}}
-```
+**What it writes.** In every line of the title, section or figure style, each r that a letter follows stands alone in a span: `cou<span class="kr7">r</span>y`. The span has one attribute, its class, and the class's one rule sets `letter-spacing` to the font's own kerning for that pair, with none of the style's tracking. A doubled r is two spans. Where a letter that kerns with r stands right before a wrapped r (T, Y, W or F in this font), it is wrapped too, `<span class="kc-t1">T</span>`, at the style's tracking plus that pair's kerning, so it stands as it does today.
 
-So the right margin is the style's own tracking token and can never drift from Rule 06.4's value. No `!important`, no `display`, no generated content.
+**Where the values come from.** `work/build/app-kit/kern-after-r.json`, Engineer P's table from the font file (`KernTable` reads `weights["800"]`: `after_r`, `before_r`, `before_that`). The build warns if the table's `sha256` is no longer the font file's. I read the font's GPOS table myself with fontTools and through HarfBuzz, and measured Chromium after the face had loaded: all three agree with the table to the unit.
 
-**Why the build writes the style, and `guide-shell.css` stays as it is.** I built it both ways. With the five rules typed into `guide-shell.css`, the page is the same to the byte, but the strict build gives 67 warnings: the kit's web renderer reads `guide-shell.css`, so every plate of A04 to A08, A11 to A20 and A50 is "older than 1 of its inputs" until the kit draws them again, and each of those plate files would then move in its input's hash alone. With the rules written by the build, the strict build gives 0 warnings, no kit plate goes stale, and Engineer P's proof has no plate that moved for a hash. The class names, the tokens and the 48em switch then have one source, beside the pass that reads them. The rules print in the page's shell style, where a builder who reads the page finds them. If the main session wants them typed in `guide-shell.css`, it is a five-line move, and Engineer P's orders must run after it.
+**How the five rules became the rules the page needs.** The build writes one rule for each class the page uses, at the end of the shell's style block, and no rule for a class it does not use. `guide-shell.css` is unchanged.
 
-**Where it sits.** In `build()`, straight after `keep_ids_whole()` and before the weight pass and C1: the last pass that adds markup. I measured both ideas:
-
-| Idea | Against R15's "where the helper must not reach" |
-|---|---|
-| A call in every generator, or in `process_fragment()` | Fails. `plate()` reads a specimen's words after the fragment is processed: `picture_words()` parses the fragment and compares its words with the alt, word by word, to decide whether a stage is heard by its alt. A span inside a word gives it "hou" and "rs" for "hours". `tab_stops()`, `stray_end_tags()` and the fragment checks read the same string. Every generator's chain would also have to run again (identity, systems, editor, chapters 09 to 12, 17 and 18, and the phase 4 generators, which are Engineer P's), each writing specimen files, for 81 spans |
-| One pass over the assembled page | Meets it. Every reader of a specimen's words has finished. It runs on markup that is drawn and on nothing else. No specimen file, chapter file or manifest changes; `git status` after step 2 will show `guide_build.py`, `guide_check.js` and chapter 06's files alone |
-
-**How it finds a line.** By the page's own CSS, read as the cascade reads it. It collects every rule that sets `letter-spacing` in three places: the shell's style, a chapter's `plate_css` (`@scope (#chapter [data-specimen])`) and each specimen's own style (`@scope ([data-specimen="id"])`), each matched only inside its scope. For each element it takes the winner among the matching rules (a style attribute first, then `!important`, specificity, scope, order), or the parent's state if none matches, as `letter-spacing` inherits. A line is in reach when the winning value is:
-
-1. the style's token, `var(--oa-type-title-letter-spacing)`, `-section-` or `-figure-`; or
-2. the token's value written out in em (`-0.03em`, `-0.025em`) in a block that also sets the style's family by a token (`--oa-type-section-font-family`, `--oa-font-family-display`) and names no H3 or H4 token. Nine plates draw a line this way at a fixed size. Rule 06.4's failure plate, an H3 at an early draft's `-0.03em`, names the H3 font and stays out, as it must: the plate shows letters that touch.
-
-A child with its own `letter-spacing` leaves the reach (the word "Part" in a part opener is a label, and stays as written). A child with none inherits (the `.t` span of a chapter title).
-
-**Which lines, by class or style name.**
-
-| Where | Selector or style | Style |
+| Class | Rule | Used on the page today |
 |---|---|---|
-| The cover's tagline | `.tagline` | title |
-| Chapter titles, the appendix's title, "Where to start", part openers | `.ch-title`, `.front-title`, `.part-title` | section |
-| Hinge headlines in chapters 01 and 02 (10 plates) | `.ed .hh`, from 48em only | section, with `kr-w` |
-| Chapter 04's and the proofs' hinge headlines | a style attribute with the title or section token | title, section |
-| Chapters 20, 22 and 23, failure plates drawn by the phase 4 generators | `.sx-sl`, `.sx-card .sx-hl`, `.sx-cr .sx-hl`, `.sx-tc .sx-h`, `.sx-cd .sx-h`, a style attribute | title, section |
-| Chapter 23, seven failure plates; chapter 25, one | `.sx-q`, `.sx-cd`, the value written out | section, title |
-| Lines in the three styles with no r before a letter ("Edition 06", "05 Color", "Watch the vote.", every figure) | in reach, nothing to wrap | |
+| `kr0` | `letter-spacing:0` (r before b, h, i, j, k, l, m, n, p, r, s, u, z) | 13 |
+| `kr4` | `letter-spacing:-0.0283em` (before c, d, e, g, o, q) | 26 |
+| `kr5` | `letter-spacing:-0.0205em` (before a) | 7 |
+| `kr7` | `letter-spacing:0.0166em` (before v, x, y) | 5 |
+| `kr8` | `letter-spacing:0.0249em` (before f, t) | 7 |
+| `kw0`, `kw4`, `kw5`, `kw8` | the same four values, inside `@media (min-width:48em)` | 12, 5, 3, 2 |
+| `kr1` to `kr3`, `kr6` | the table's other values (a capital J, T, A or Z after r; w) | 0, so no rule is written |
+| `kc-t1`, `kc-s1`, `kc-f1` … | `letter-spacing:calc(var(--oa-type-title-letter-spacing) + -0.0566em)` and so on: the style's tracking token plus the kerning of T (1), Y (2), W (3), F (5) | 0 today: no line of the guide's own has such a letter before a wrapped r |
 
-**What it leaves out, and how it tells.**
+The number in a class is the value's place in the table's sorted list, so the classes and their rules are made together from the table and cannot disagree. The nine rules the page carries today weigh 276 bytes.
 
-| Left out | How the pass tells |
+**The line whose style changes with the width.** The hinge headlines of chapters 01 and 02 are H3 under 48em and the section style from 48em. Their spans take the `kw` classes, whose rules stand inside `@media (min-width:48em)` and nowhere else. Under 48em no rule names the span, so it inherits its line's tracking. See "What step 2 found", 3, for what that does to pixels.
+
+**How it finds a line** is as in step 1, and held up against computed styles again: the page's own CSS, read as the cascade reads it, in the shell's style, a chapter's `plate_css` and each specimen's own style, each in its scope. A line is in reach when its tracking is the style's token, or the token's value written out beside the style's family token.
+
+**What it leaves as written, and how it tells.**
+
+| Left | How the pass tells |
 |---|---|
-| The kit's page frames, 245 on the page (Engineer P's) | The frame's own attribute, `data-oa-page-frame`, which only the kit's hook writes (`app_plates.FRAME_ATTR`). The pass reads nothing inside an element that carries it, and it does not read the kit's styles in the head (`<style data-oa-app-kit>`). The kit's spans arrive inside the frames already drawn |
-| Live code stages (`.code-root`, DR-203) | The class. A builder copies that markup element for element, and the guide check compares it with a pasted copy element for element. No code set names one of the three tokens today: the pass would warn if one did |
-| Rule titles (`.rule-h`), route and proof headings | They are H3 (−1 percent), outside D5-757's three styles |
-| Chapter and menu names in the rail, the menu and Contents | H4 |
-| `script`, `style`, `textarea`, `title`; `code`, `kbd`, `samp`, `pre` | By element |
-| Every attribute | The pass rewrites text between tags and copies each tag through whole |
-| SVG text | By element; counted in the record. None on the page today (R15, item 4) |
+| The kit's page frames (245 on the page) | `data-oa-page-frame`, which only the kit's hook writes. The kit's spans arrive inside the frames already drawn |
+| Live code stages, `code`, `kbd`, `samp`, `pre`, `script`, `style`, `textarea`, `title` | The class `code-root` (DR-203), or the element |
+| Every attribute | It rewrites text between tags and copies each tag through whole |
+| SVG text | By element; counted in the record (none today) |
+| A character reference; an r with a tag or a soft hyphen before its letter | The text is cut at tags, then at references; a pair is found inside one piece |
+| Rule 06.4's failure plate, an H3 at an early draft's −3 percent | Its rule names the H3 font beside the value written out |
+| A run that is a date and nothing else (`s-25-7-failure`, "Thursday, November 5") | A date pattern on the run: a weekday or none, a month, a day, a year or none (ruling b). "Comment … by January 4, 2027." is a sentence and keeps its span |
+| An r with an apostrophe or a closing quote right before it ("we’re") | The mark kerns with r (−0.021 em) and is no letter, so it can take no span (R15). The r stays as written and no gap moves. The word is named in the build's notes |
+| An r whose T, Y, W or F has a character before it that kerns with that capital ("ATrium"), or stands in another element or a reference | The table's `before_that`; the word stays as written and is named in the build's notes (Spec 17b: listed, none today) |
+| H3 and smaller (rule titles, route and proof headings) | Outside D5-757's three styles |
 
-**The line whose style changes with the width.** The hinge headlines of chapters 01 and 02 set H3 under 48em and the section style from 48em (`guide_editor_common.py`). The pass sees that the rule that wins stands inside `@media (min-width:48em)` and gives those spans a second class, `kr-w`, which the last of the five rules switches off under 48em. So on a phone the H3 line is exactly as it is today. Any other line whose tracking changes with the width is a build warning and stays unwrapped; so is a selector the pass cannot read whole (a pseudo-class, a sibling combinator) when it would decide a line. A strict build stops on either, so a new specimen cannot be half reached in silence.
+A selector the pass cannot read whole, when it would decide a line, and any change of a line's tracking with the width but the one 48em form, is a build warning and the line stays as written. A strict build stops on either.
 
-**The record.** The build report gains `pair_after_r`: spans in all, by style, by section and by specimen, what was left out and why, each written-out value met and not counted, and the faults. `--no-kr` builds the page without the pass, for step 2's before and after.
+**The record.** The build report's `pair_after_r`: r spans, letters wrapped before r, by style, section, specimen and class, what was left and why, the rules written, the faults. `--no-kr` builds the page without the pass, for a before and after from one tree.
 
-### C2. How it meets R15, line by line
+### C2. R15, as section 3.5 restates it
 
-| R15 | The helper |
+| R15 | The pass |
 |---|---|
-| 1. May carry a class | One attribute, `class`: `kr-t`, `kr-s` or `kr-f`, with `kr-w` on 22 |
-| 1. Never carries a role, `aria-*`, `lang`, `title`, `tabindex`, `translate`, an `id`, generated content or `!important` | None of them. The five rules set `letter-spacing` and `margin-right` alone |
-| 1. Display `inline` | No rule sets its display |
-| 1. Text is `r+` and one letter, with no white space added | The span is written round the match alone |
-| 1. No `aria-label` on the block | The pass adds no attribute to any element |
-| 2. Skips `&…;` as well as `<…>` | The page is cut at tags first; each text run is then cut at character references, and only the pieces between are searched. `&rsquo;`, `&larr;`, `&hearts;`, `&#8217;` and `&nbsp;` pass whole (unit tests) |
-| 2. Never spans a tag boundary or a soft hyphen | A pair is found inside one text piece only. `r</b>e` and `r<wbr>e` stay; U+00AD is no letter, and `&shy;` is a reference. Each case left out is counted in the record (0 on the page today) |
-| 2. The apostrophe's helper first | The guide's own markup has no apostrophe span: the five on the page are inside kit frames, which the pass does not enter. The order binds the kit alone |
-| 2. Runs last, on drawn markup, never on an alt, a label, a title, a `data-*`, an id, a manifest line or a page's words as text | It runs after every reader of a specimen's words and rewrites text between tags only. The text diff of the base page against the prototype shows no changed word |
-| 3. Screen reader, copy, find | For the guide's own headings (the plates are inert and hidden): see "Tested" |
-| 3. "Page N as text" | The kit's (Engineer P) |
-| 4. SVG text | None in reach on the guide's own page. The pass counts a pair in live SVG text set in one of the styles and wraps nothing there; if one appears, the record names its plate |
-| 5. Reading PDFs | The kit's (Engineer P). The guide's page is no PDF |
-| 6. Tests | Run in scratch for step 1 (see "Tested"); step 2 makes them a guide check with plants |
+| The span's text is one letter | r, or the T, Y, W or F before it. Every span on the page is one letter (the guide check and the build's self-test read it) |
+| It carries a class, or a style with `letter-spacing` alone | One attribute, `class`. Each rule sets `letter-spacing` and nothing else. No margin |
+| No role, `aria-*`, `lang`, `title`, `tabindex`, `id`, generated content or `!important` | None. With `* { letter-spacing: 0.12em !important }` every span takes 0.12 em |
+| Display `inline` | No rule sets it; read in Chromium on all 80 |
+| Skips `&…;` and `<…>`; never a tag boundary or a soft hyphen | As C1's table. Unit tests and the self-test's scenario |
+| Runs last, on drawn markup; never an alt, a label, a title, a `data-*`, an id | After every reader of a specimen's words. The text diff shows no word of the guide's own moved but Rule 06.4's |
+| The count of r spans equals the count of pairs | 80 spans; in Chromium, 83 r stand before a letter in runs of the three styles outside kit frames, and the other three are Rule 06.4's failure plate (2) and the date (1) |
+| Screen reader, copy, find | On the guide's 15 own lines with a span: see "Tested" |
+| SVG text, reading PDFs, "Page N as text" | None in reach on the guide's own lines; the rest is the kit's |
 
-### C3. Words
+### C3. The guide check's new test, `afterR`, and the exemption `after-r`
 
-- **K2 stands as the editor wrote it.** The span has `letter-spacing: 0` and a right margin equal to the style's tracking; it carries them by a class, where the kit's carries them in a style attribute. The sentence says neither "class" nor "style", so it is true of both.
-- K1, K2 and K3 are typed in step 2, in `stage_a_systems_ch06.py`, through the systems chain (V46). They are not in the prototype's bytes: about 700 bytes more.
+`guide_check.js` gains `afterR(page, readers)`, run at every width, with the reader rows at the first. It reads the page as drawn, by computed style, so it does not lean on the build's reading of the CSS:
+
+- every span of the guide's: one class and no other attribute; one letter; `display: inline`; no margin or padding; in a line of one of the three styles its letter-spacing is the table's kerning for the letter after it (an r), or the line's tracking plus the kerning (a letter before r), within 0.02 px; in a line of another style only a `kw` span may stand, and its spacing must be the line's own; no reference cut; a letter that kerns with a wrapped r is wrapped, and nothing that kerns with that letter stands before it;
+- every span of the kit's inside a page frame (`span[style]` whose style is `letter-spacing` alone): one attribute, one letter, `display: inline`, no `!important`;
+- no r before a letter left bare in a run of the three styles, but in a plate marked `data-check-exempt="after-r"`, in a run that is a date, or where the build left the word for a kerning;
+- a reader's text spacing wins on every span;
+- on the guide's own lines that hold a span: no `aria-label`; a heading's name in Chromium's accessibility tree, or a paragraph's static text joined, is its words; the copied text is its words; `window.find()` finds each word that holds a span, whole, in its line.
+
+**The exemption.** `EXEMPT_KINDS` in `guide_build.py` gains `after-r`, for a failure case only (a warning anywhere else). `s-06-4-failure` carries it through `stage_a_systems_ch06.py` and its manifest entry. It adds one word to that stage's `data-check-exempt` attribute and moves no pixel.
+
+**21 plants**, 16 faults and 5 allowed cases: two letters in a span; a `title`; `aria-hidden`; `inline-block`; a right margin; `!important`; the tagline with its spans out; an r wrapped in an H3 line; a class with another pair's value; a reference cut; a T left unwrapped before a wrapped r; an `aria-label` on a line with a span; a title line with bare pairs in a plate with no exemption; a `kw` span that a rule outside its query names; a kit span with two letters; a kit span with a class. Allowed: the exempt plate; a date; an r after an apostrophe left as written; a `kw` span with no rule in an H3 line; the kit's span as the kit writes it.
+
+### C4. Words
+
+K1, K2c and K3 are typed in `stage_a_systems_ch06.py` as the editor wrote them: K1 and K3 as two specification rows after "Label", K2c as two sentences after "Leave body text at the font’s own spacing." in the builders note. A script compared the built `06-type.json` with the editor's K2c row, word for word. K2 and K2b were never typed.
 
 ## Reach and bytes
 
-Measured on three builds of the scratch copy of 42d25494, each a strict build: `out0b` (`--no-kr`, 15,659,813 bytes, the brief's figure to the byte), `out1` (the helper as C1 describes it) and `out2` (the narrower reading of "set in the style", below).
+**My change alone on stage 2's base** (a5d18f07 in scratch with my files and Engineer P's table, strict build, 0 warnings): **15,663,243 bytes, 3,102 over 15,660,141.**
 
-**The page: 15,662,304 bytes, 2,491 more than 15,659,813, and 337,696 under 16 MB.** 81 spans (2,216 bytes: 59 at 26 bytes and 22 with `kr-w` at 31) and the five rules (275 bytes as the weight pass leaves them). K1 to K3 add about 700 bytes in step 2. FE2-05 estimated 5,000 to 10,000 bytes for the page; the guide's own lines come to a quarter of that.
-
-| Part of the page | Spans | Bytes |
+| Part of the page | r spans | Bytes |
 |---|---|---|
-| Head and shell (the five rules) | 0 | 275 |
-| Front matter and part openers (the tagline 2, "Where to start" 2, two part openers 2) | 6 | 156 |
-| Chapter 01 | 16 | 491 |
-| Chapter 02 | 7 | 217 |
-| Chapter 04 | 7 | 182 |
-| Chapter 08 | 1 | 26 |
-| Chapter 12 | 2 | 52 |
-| Chapter 13 | 1 | 26 |
-| Chapter 15 | 1 | 26 |
-| Chapter 16 | 2 | 52 |
-| Chapter 18 | 1 | 26 |
-| Chapter 20 | 2 | 52 |
-| Chapter 22 | 3 | 78 |
-| Chapter 23 | 26 | 676 |
-| Chapter 24 | 1 | 26 |
-| Chapter 25 | 3 | 78 |
-| Appendix | 2 | 52 |
-| **All** | **81** | **2,491** |
+| Head and shell (nine rules) | 0 | 276 |
+| Front matter and part openers | 6 | 150 |
+| Chapter 01 | 16 | 400 |
+| Chapter 02 | 7 | 175 |
+| Chapter 04 | 7 | 175 |
+| Chapter 06 (K1, K2c, K3 and the exemption; no span) | 0 | 826 |
+| Chapter 08 | 1 | 25 |
+| Chapter 12 | 2 | 50 |
+| Chapter 13 | 1 | 25 |
+| Chapter 15 | 1 | 25 |
+| Chapter 16 | 2 | 50 |
+| Chapter 18 | 1 | 25 |
+| Chapter 20 | 2 | 50 |
+| Chapter 22 | 3 | 75 |
+| Chapter 23 | 26 | 650 |
+| Chapter 24 | 1 | 25 |
+| Chapter 25 | 2 | 50 |
+| Appendix | 2 | 50 |
+| **All** | **80** | **3,102** |
 
-Chapters 03, 05 to 07, 09 to 11, 14, 17, 19, 21 and 26 gain nothing: no line of theirs in the three styles holds an r before a letter outside a kit frame. By style: 14 title, 67 section, 0 figure (every figure line is digits). By pair: re 15, ri 13, ro 11, ra 10, rt 9, rs 7, ry 4, ru 3, rc 3, rd 2, and rp, rk, rn and rv once each.
+80 spans at 25 bytes each: 13 title, 67 section, no figure. One fewer than step 1's 81: the date in `s-25-7-failure` takes none (ruling b). No letter before r is wrapped on the page today.
 
-**The reach is the true one.** In Chromium, on the base page at 1440 px, I walked every text run outside the kit's frames and kept those whose computed font is Inter Tight and whose tracking is −0.03 or −0.025 em: 83 pairs of r and a letter stand in such runs. The prototype wraps 81. The other two are Rule 06.4's failure plate ("Tighten tracking only as headings grow." set as an H3 at an early draft's −3 percent), left out on purpose. No span stands in a run of any other style: all 81 have a parent in one of the three styles, `display: inline`, tracking 0 and a right margin equal to the parent's tracking. At 390 px, 59 are on and the 22 with `kr-w` are off (tracking inherited, margin 0), since their lines are H3 there.
+**The tree with both engineers' work, 23:57 UTC:** a strict build weighs **15,674,355 bytes** (Engineer P's figure, and mine from a second build), 14,214 over stage 2's page and 325,645 under 16 MB. The same tree built with `--no-kr` weighs 15,672,079, so the guide's spans and rules are 2,276 of it.
 
-**Narrower reaches, if the main session wants one.** The approved reach is every line in the three styles (D5-757), which is the 81.
+## What step 2 found
 
-| Reach | Spans | Page bytes over 15,659,813 |
+**1. Section 3.5's kerning values were a fallback font's.** `apply3b_kern_table_probe.cjs` reads widths while the face is still loading. The same measure run twice (`a3b/EG/tools/kern_chromium.cjs`): straight away, `document.fonts` reads "loading" and it gives the brief's values; after `document.fonts.load()` it gives the font's, which are the GPOS table's. Told to the main session at 23:13; the brief and the editor's K2c now follow the font.
+
+**2. Proofs 1 and 2 hold.** `a3b/EG/tools/proof17b.cjs`, base beside the page with spans, every character's place read in Chromium 159 with the faces loaded, on every line of the three styles and on 12 fixture lines that reach every value the table holds and the letters before r:
+
+| | 1440 px | 390 px |
 |---|---|---|
-| Every line in the three styles (approved; the prototype) | 81 | 2,491 |
-| Only lines that name a style's `letter-spacing` token (leaves out seven failure plates of chapter 23 and one of chapter 25, whose generator wrote the value out) | 60 | 1,945 |
-| Only lines of 32 px and larger as drawn at 1440 px | 56 | about 1,840 |
-| The same test at 390 px | 28 | |
+| Gaps after a wrapped r, against the same two letters at `letter-spacing:0` | 188, all within 0.016 px | 165, all within 0.016 px |
+| Every other gap, against the base | 1,835: 1,830 the same, 5 off by 0.031 px | 1,527: 1,519 the same, 8 off by 0.031 px |
+| Gaps after a wrapped T, Y, W or F, against the base | 12: 11 the same, 1 off by 0.031 px | 12: 11 the same, 1 off by 0.031 px |
+| Blocks whose lines hold other characters than the base's | 0 of 94 | 0 of 107 |
 
-The last two cannot be built as stated. A line's size on the page follows the window (the styles are `clamp()` values and the chapter 23 plates size in `cqi`), so a build cannot know it; 25 spans are under 32 px at 1440 and 53 at 390. The approved reach is also the one a build can keep exactly.
+0.031 px is two sixty-fourths of a pixel, Chromium's layout unit: a letter that starts a new run is placed on that grid. It is over the brief's 0.02 px by a hundredth and is no kerning (the smallest kerning in the table is 0.9 px at 110 px). Engineer P measured the same eight in the kit.
 
-**The kit's frames on the guide's page are Engineer P's figure.** For the main session's sum: the same walk finds 233 pairs in 311 runs of the three styles inside the 245 frames. At the 59 or 60 bytes of the kit's span (Spec 17's style attribute) that is about 14,000 bytes on the guide's page, to be read from Engineer P's build and not from this estimate. Both together would leave the page near 15,677,000 bytes, about 323,000 under 16 MB.
+**Rule 04.8's two plates keep today's break** ("How a county / budget / gets written") with no typed break. Step 1's rewrap was the margin, as the main session judged. `stage_a_identity_s04.py` is not touched.
 
-## What breaks
+**3. Under 48em the hinge headlines' spans are neutral in style, and four of the seven plates still do not draw the same pixels.** Section 3.5 asks that outside its range the span "be neutral and proved to draw the same pixels as no span". Measured at 390 px (`a3b/EG/tools/hh390.cjs`, 13 headlines): every `kw` span computes the line's own tracking, −0.26 px, and no rule names it. No box changes size and no line breaks elsewhere. But a letter after a span starts a new run and lands on the sixty-fourth grid, so in 8 of the 13 headlines some letters stand 0.031 to 0.047 px to the right. That is enough to move a glyph to its next subpixel drawing. Photographed at the same depth: `s-01-18-correct`, `s-01-18-failure` and `s-01-20-failure` are the same to the pixel; `s-01-19-correct`, `s-01-20-correct`, `s-02-27-correct` and `s-02-27-failure` differ in 167 to 214 pixels each, inside the headline's box, by up to 55 of 255 in a channel. The cause is the element, not a style: any markup inside the word does it, so no rule can take it away. The choice is Request 1.
 
-**1. Two plates wrap differently: `s-04-8-correct` and `s-04-8-failure`** (Rule 04.8, the cover sketch "How a county budget gets written", 34 pt, `max-width: 10ch`, `text-wrap: balance`).
+**4. The same-depth plate proof** (`a3b/EG/tools/plateproof.cjs` and `.py`; V51: every other section hidden in both builds, the target nudged onto a whole pixel; the tree built with `--no-kr` and with the spans under one lock). 49 targets at each width: the 28 plates and 15 shell lines that hold a span, and six controls (`s-06-4-failure`, `s-06-4-correct`, `s-25-7-failure`, `s-06-2-correct`, `s-09-4-correct`, `s-24-10-failure`).
 
-| | Line 1 | Line 2 | Line 3 |
-|---|---|---|---|
-| Today | How a county (275.7 px) | budget (146.5) | gets written (243.8) |
-| With the pair "ri" at the font's own space (+1.13 px) | How a county (275.7) | budget gets (244.2) | written (147.2) |
+| | 1440 px | 390 px |
+|---|---|---|
+| Controls, the same to the pixel | 6 of 6 | 6 of 6 |
+| Plates and lines whose changed pixels all lie in the box of a line that holds a span (8 rows under it allowed for a descender) | 43 of 43 | 38 of 43 |
+| Plates the same to the pixel | 0 | 5 (`s-01-18-correct`, `-failure`, `s-01-20-failure`; `s-04-opener`, whose wide headline is not shown at this width; `s-proofs-social`) |
+| A changed pixel outside a display line | 0 | 0 |
 
-The box is 308.75 px wide and both forms fit; the block keeps its height (138.7 px) and nothing leaves it. The two breaks were a near tie for the browser's balancing (243.8 against 244.2), and 1.13 px tipped it. The same at 1440 and 390 px, since the box is fixed. The fix, if today's break must hold, is a line break in the plate's own words in `stage_a_identity_s04.py` (Engineer M's file in stage 2, through the identity chain), or `text-wrap: balance` off there. It needs the design director's eye and a ruling: see Requests, 1.
+With only 2 px allowed round a line's box, two plates at 1440 px show 11 and 12 pixels in one row under their headline: the descender of the g in "hearing" and its like, which hangs under the box at a line height of 1.03. I looked at the crop.
 
-**2. No other line wraps differently, and no line leaves its box.** 82 blocks at 1440 px and 95 at 390 px, each with its lines read character by character before and after: the same characters on the same lines but for the two plates above. No block's `scrollWidth` passes its width. No line's right edge passes its block's or its plate's. Heights move by 0.13 px or less (rounding at depth in a 1.4 million px page), never by a line. The tightest lines after the pair:
+**5. The build.** `guide_build.py --self-test`: 46 of 46 scenarios, 490 of 490 expectations (the chapter title's expectation now reads `The lockma<span class="kr0">r</span>k`; one new scenario of nine tests). Strict build of my change alone on a5d18f07: 0 warnings. Strict build of the tree at 23:57: 0 warnings. At 23:35, while Engineer P's orders ran, the same build gave 10 warnings for plates that printed the exports manifest before the kit's last build; they went when its generators ran.
 
-| Line | Size | Room left at 1440 px | At 390 px |
-|---|---|---|---|
-| `s-23-15-failure`, "A country that answers to its people." | 24.5 px | 3.2 px | 1.9 px |
-| `s-23-21-failure`, the same line | 30.7 px | 4.2 px | 1.9 px |
-| `s-23-23-failure`, "household income in 2025, and the lowest…" | 11.6 px | 7.1 px | 5.5 px |
-| `s-04-3-failure` and `-corrective`, "The route plan … your commute." | 44 px | 9.5 px | 9.5 px |
-| `s-23-12-failure`, "Comment on the American Community Survey…" | 27.9 px | 9.8 px | 6.0 px |
+**6. The text diff** (`apply_text_diff.py`, stage 2's page against each): my change alone moves `rule-06-4` (K1 and K3's rows, K2c's two sentences) and the colophon's time. The tree at 23:57 moves four units: `rule-06-4`, `rule-24-2` (the editor's two rows), `fig-s-24-opener` (13 export sizes in KB) and the colophon's time. No other unit. At 23:35 it also showed the kit's spans cutting words in `fig-s-23-19-correct`'s label and `fig-s-23-20-correct`'s text ("Homeowne r ship"); I told the main session at 23:38, Engineer P mended its reader, and the two units are gone from the 23:57 diff.
 
-One line has no box to fill: `s-23-13-failure`'s "Which age groups reported voting in 2024?" is set `nowrap` at 11.95 px and grows from 228.1 to 229.3 px, 492 px inside its plate's edge. The cover's tagline keeps its three lines at both widths; "A country" and "that answers" each open by 3.3 px at 110 px (pictures in `a3b/EG/probe1/`, `tagline-1440-base.png` and `-proto.png`: the r and the y part).
-
-**3. The build's self-test: 44 of 45 scenarios, 475 of 476 expectations.** One expectation reads a chapter title's markup, `<span class="t">The lockmark</span></h2>`, which now holds `lockma<span class="kr-s">rk</span>`. Step 2 changes that string and adds the pass's own scenarios.
-
-**4. The strict build: 0 warnings** with the style written by the build. With the five rules typed into `guide-shell.css` instead: 67 warnings, one kind, for 16 kit plates (C1).
-
-**5. Nothing else on the page moves.** The prototype page with its spans taken out is the base page byte for byte, outside the shell's style block and the build time; the style block gains the five rules and nothing else (`a3b/EG/tools/r15_file.py`). The text diff of the two pages shows the colophon's build time and no other word.
-
-**6. Guide checks.** See "Tested" for what ran. Step 2 needs the new check for R15 before the quick check can prove the page.
+**7. The guide check.** The new plants alone (23:34 and 00:05): clean demo passes, 16 of 16 faults caught, 5 of 5 allowed cases left alone. `afterR` taken from `guide_check.js` as written and run alone on the tree's built page (`a3b/EG/tools/afterR_page.cjs`, 00:09, the tree's 23:57 build): 0 problems at 1440 and at 390 px; 80 r spans; 22 neutral at 390 px; 240 kit spans read inside frames; the two exempt runs; 15 own lines read, 20 words searched and 20 found whole. The whole self-test: see the last Status line.
 
 ## Requests
 
-1. **Design director and main session: the two plates of Rule 04.8 that wrap differently** (`s-04-8-correct`, `s-04-8-failure`; "What breaks", 1). Which break stands: today's "How a county / budget / gets written", or the built "How a county / budget gets / written"? If today's, the plate's words need a line break in `stage_a_identity_s04.py`, a file this brief gives me no line for, through the identity chain with its five-file copies (D4-222). If the built one may stand, nothing more is typed. I recommend the built break goes to the design director's look with both pictures, since the plate is a sketch of a cover and the block's size does not move.
-2. **Main session: the reach, to confirm before step 2.** I recommend the 81 as built. Two parts of it are calls a reader of D5-757 could make the other way:
-   - **21 spans in eight failure plates of chapters 23 and 25** (`s-23-11`, `-12`, `-15`, `-17`, `-18`, `-21`, `-23-failure`, `s-25-7-failure`). Their generators (`phase4_ch23_build.py`, `phase4_ch25_build.py`, Engineer P's files) set the section or title family by its token and write the tracking out as `-0.025em` or `-0.03em`. They are drawn in the style, so the helper counts them. No generator changes either way.
-   - **22 spans in ten plates of chapters 01 and 02** (`s-01-18`, `-19`, `-20`, `s-02-27`, correct and failure), the hinge headlines that are H3 on a phone and the section style from 48em. They take the pair from 48em only (`kr-w`). The other choice is to leave the ten plates out (59 spans, about 1,800 bytes).
-3. **Main session: where the five rules live.** I recommend the build writes them (C1), so `guide-shell.css` does not change and no kit plate goes stale. If they should be typed in `guide-shell.css`, say so, and Engineer P's orders run after my Status line names the file stable.
-4. **Engineer P, to know:** the guide's span is `<span class="kr-t">`, `kr-s` or `kr-f` (with `kr-w` on 22), styled by the page's shell style. The kit's span carries its own style attribute, so the two never meet: the pass never enters a frame, and no shell rule names the kit's span. Step 2's guide check reads the kit's spans inside the frames for R15's markup, references and display rows, by Engineer P's `KERN_SEL`, so that selector must not change after step 2 opens without a line to me.
-5. **Editor, to know:** K2 stands as written (C3). And K1's reason is the measured one: the systems chain's record (`20261106_Stage-A-Systems-Measurements.json`, "pairs tagline token") names the tagline's two touching pairs at −3 percent as "ry" and "rs", the two the helper opens. Rule 06.4's row "Letter pairs that touch, tagline at 110 px" and its why paragraph state the tracking alone, measured without the span, and stay true as written. I change no word of them.
-6. **Main session: Rule 06.4's failure plate needs one exemption in step 2.** `s-06-4-failure` is an H3 at −3 percent in Inter Tight, so the new guide check, which reads computed styles, will see a line at the title's tracking with two bare pairs. I will give its manifest entry `check_exempt: pair` in `stage_a_systems_ch06.py`, which runs through the systems chain with K1 to K3. It is a check's exemption for a plate whose subject is letters that touch; it moves no pixel.
-
-## Step 2, as I will do it on "stage 3 open"
-
-1. `guide_build.py`: apply `a3b/EG/patch/20261229_EG-Step-1-guide_build.patch` by hand (if scratch is gone, C1 and C2 describe every part, and the unit tests are listed under "Tested"); take out the scratch flag `--kr-tokens-only`; keep `--no-kr` for the before and after. `python3 -I -m py_compile` after each save.
-2. The self-test: change the one expectation (`The lockma<span class="kr-s">rk</span>`); add a scenario for the pass with R15's plants (a reference, a tag between, a soft hyphen, a kit frame, a code stage, an attribute, a child with its own tracking, the 48em form, a written-out value with and without the style's family, a selector the pass cannot read, a second change with the width).
-3. `stage_a_systems_ch06.py`: K1, K2, K3 as the editor wrote them, and the exemption of Request 6. The systems chain by V46 (`stage_a_systems_build.py probe --out-dir`, the capture from `work/build`, `final --out-dir`), each under the lock, the capture behind the gate; then prove only chapter 06's files moved and the measurements file changed its render date alone.
-4. `guide_check.js`: a new check, `pairAfterR`, with plants. It reads computed styles: every run in Inter Tight at the title, section or figure tracking outside an exempt plate holds no bare pair; every span, the guide's and the kit's, has the allowed attributes, text of `r+` and one letter, `display: inline`, no `!important`, tracking 0 and a margin equal to its line's tracking (or is off under 48em with `kr-w`); no reference is cut; for the guide's own headings the name, the copied text and a search give the words whole. `--self-test --results <scratch>` after the plants. Not the whole page: the main session runs the quick check.
-5. Strict build into `a3b/EG/`; `measure.sh row`; `apply_text_diff.py` against stage 2's page (Rule 06.4's words and no other); plates photographed before (`--no-kr`) and after at the same depth (V51) for every plate in the record's `by_specimen`, and the four kinds of shell line.
+1. **Main session: the hinge headlines under 48em ("What step 2 found", 3).** Two ways. (a) Keep the spans as built: from 48em the seven plates take the font's space after r, as ruling (b) asks; under 48em four of them differ from today by a glyph or two drawn a fraction of a pixel over, with no change in any box, line or word. (b) Leave the hinge headlines of chapters 01 and 02 out of the pass: under 48em they are then the same to the pixel, and from 48em they keep today's tracked gap after r, against ruling (b). I recommend (a): the shift is 0.05 px at most, and (b) leaves seven section-style headlines unmended on every desktop. The plates photographed both ways are in `a3b/EG/plates/` for the design director's look. If (b), it is one line in the pass (a line whose style holds only from 48em takes no span) and one self-test line.
+2. **Main session: the guide and the kit differ on an r after an apostrophe or a closing quote.** The font kerns ’ and ” against r by −0.021 em, and a mark can take no span (R15). The guide's pass leaves that r as written, so no gap moves and the r keeps today's tracked gap. The kit wraps the r and lists the word under `pair_cost()`, so the r opens after the mark by 0.021 em. Neither has such a word in a display line today. One rule for both would be tidier; I would take the guide's, since it moves nothing.
+3. **Main session: the 0.02 px in section 3.5's proof 1.** 5 gaps of 1,835 at 1440 px and 8 of 1,527 at 390 px differ from the base by 0.031 px, the layout grid. If the proof's words must hold to the letter, 0.032 px is the figure that is true.
+4. **Design director's look, when it comes:** the tagline, a chapter title and the chapter 23 failure plates before and after are in `a3b/EG/plates/` at 1440 and 390 px (`<id>-<width>-base.png` and `-proto.png`).
 
 ## Routine calls
 
-- D5-xxx | The pair after r is one pass over the assembled page in `guide_build.py`, after `keep_ids_whole()` | A span written earlier splits a word for `picture_words()`, which compares a plate's words with its alt; one pass reaches every generator's lines once and changes no specimen file
-- D5-xxx | The guide's span carries a class (`kr-t`, `kr-s`, `kr-f`), and its margin is the style's own tracking token | R15 allows a class; the margin cannot drift from Rule 06.4's value; 26 bytes a span against 59
-- D5-xxx | The build writes the span's five rules into the shell's style block; `guide-shell.css` is unchanged | Typed in the file they made 16 kit plates stale for a hash and gave the strict build 67 warnings
-- D5-xxx | A line is in the title, section or figure style when its tracking is the style's token, or the token's value written out beside the style's family token | Eight failure plates of chapters 23 and 25 write the value out; Rule 06.4's failure plate, an H3 at −3 percent, names the H3 font and stays out
-- D5-xxx | A hinge headline that is H3 under 48em takes the pair from 48em only, by a second class the last rule switches off | On a phone the line is H3 and must stay as it is; a style attribute could not follow the width
-- D5-xxx | A selector the pass cannot read whole, or a second kind of change with the width, is a build warning and the line stays unwrapped | A new specimen cannot be half reached in silence, and the strict build stops on it
-- D5-xxx | The pass does not enter `.code-root`, `code`, `kbd`, `samp`, `pre` or SVG text | DR-203 for the code a builder copies; a margin does nothing on a `tspan` (R15, item 4), and none is in reach today
+- D5-xxx | The space after r is one pass over the assembled page in `guide_build.py`, after `keep_ids_whole()` | A span written earlier splits a word for `picture_words()`, which compares a plate's words with its alt; one pass reaches every generator's lines once and changes no specimen file
+- D5-xxx | The guide's span carries a class and the build writes one rule for each class the page uses; `guide-shell.css` is unchanged | R15 allows a class; typed in the shell's file the rules made 16 kit plates stale for a hash; a rule only for a class in use keeps the page's style free of dead rules
+- D5-xxx | A class is named by its value's place in the kerning table's sorted list | The classes and their rules are made together from `kern-after-r.json`, so a new font file changes both at once
+- D5-xxx | A line is in the title, section or figure style when its tracking is the style's token, or the token's value written out beside the style's family token | Seven failure plates of chapter 23 write the value out; Rule 06.4's failure plate, an H3 at −3 percent, names the H3 font and stays out
+- D5-xxx | A run that is a date and nothing else takes no span, by a pattern on its words | Ruling (b) and DR-425's precedent; `s-25-7-failure`'s date is the one on the guide's own lines, and its plate shows letters that crowd
+- D5-xxx | An r after an apostrophe or a closing quote stays as written | The mark kerns with r and can take no span (R15), so wrapping the r would open that gap by 0.021 em
+- D5-xxx | The letters wrapped before r are those the font kerns against it, T, Y, W and F, read from the table, and not T, V and W | The font has no pair for V; section 3.5's list came from a fallback face
+- D5-xxx | A hinge headline that is H3 under 48em takes classes whose rules stand only inside `@media (min-width:48em)` | Under 48em no rule names the span, which is neutral without a second rule to undo the first
+- D5-xxx | A selector the pass cannot read whole, or a second kind of change with the width, is a build warning and the line stays as written | A new specimen cannot be half reached in silence, and the strict build stops on it
+- D5-xxx | `after-r` joins the plate exemptions, for a failure case only, and `s-06-4-failure` carries it | The guide check reads computed styles and cannot tell an H3 set at the title's tracking from a title; the plate's subject is letters that touch
+- D5-xxx | The guide check reads the kit's spans inside frames for one attribute, one letter, `inline` and no `!important`, and nothing more | On the guide's page a plate is inert and hidden (R15); the kit's own tests read the rest
+
+## Measures
+
+- `B26 in the guide (DR-466, DR-505, D5-757; Spec 17b): Rule 06.4's rows K1 and K3, its builders sentences K2c, and the after-r exemption on s-06-4-failure: +842 bytes in 2 changed file(s) of 2 named (EG)` (`measure.sh row`, 23:56 UTC: `06-type.json` +804, `manifest-systems.json` +38). The spans and their rules are written by the build and sit in no output file under `work/build/guide/`: 2,276 bytes on the page, measured by building the tree with and without the pass.
 
 ## Not made
 
 | Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
 |---|---|---|---|---|---|---|
 | EG3b-1 | Found in step 1 | Rule titles, route and proof headings (`.rule-h`, `.route-h`, `.proof-h`), H3 at −1 percent | The systems chain's own record counts 30 touching pairs in 708 across the rule titles of chapters 05 to 07 at the H3 tracking, most after an r ("ry", "re", "rd", "ro"). B26's three styles do not include H3, so those pairs stay | Extend "After r" to H3 if Dustin wants it; the same pass would reach it by one more token | D5-757 names the title, section and figure styles; H3 is outside the approved reach | Open |
+| EG3b-2 | Spec 17b; found in step 2 | A word in a display line with an apostrophe or a closing quote right before an r ("we’re"), or a T, Y, W or F before r with a character that kerns with it in front ("ATrium") | The r takes no span, so its gap keeps the style's tracking. None on the guide's own lines today; the build names each in its notes when one appears | Reword the line, or accept it | The span would cut a kerning it cannot give back (R15: a mark takes no span) | Open, none today |
 
 ## Tested
 
-All in the scratch copy of 42d25494 (`a3b/EG/proj/`), every build under the lock, every browser run after the gate read "OK to open one". Nothing in the project tree changed but this file.
+Every build under the lock; every browser run after the gate read "OK to open one", one browser at a time.
 
-- **The base.** The scratch copy's unchanged strict build: 0 warnings, 15,659,813 bytes. With the helper in and `--no-kr`: the same 15,659,813.
-- **The prototype's strict build:** exit 0, 0 warnings, 15,662,304 bytes, 81 spans, no fault from the pass. The narrower build (`--kr-tokens-only`): exit 0, 15,661,758 bytes, 60 spans.
-- **Unit tests of the helper, 38 of 38** (`a3b/EG/tools/unit.py`): a pair, a doubled r, two pairs in a word, r at a word's end, r before a digit or a mark, `&rsquo;`, `&larr;`, `&hearts;`, `&#8217;`, `&#x2019;`, `r&amp;d`, `&nbsp;` between words, a soft hyphen and `&shy;` after r, a capital R, an accented letter, a combining mark, an attribute that holds a pair, a tag and a `<wbr>` between the letters, a child with its own tracking, a child with none, text outside the line, an unclosed `p`, a kit frame, a code stage, `code` inside a line, SVG text, script text, the token in a style attribute, a written-out value with and without the style's family, the 48em form and a specimen's scope, another change with the width (a fault), specificity over order, a selector the pass cannot read (a fault).
-- **R15's markup and reference rows, on the built page** (`a3b/EG/tools/r15_file.py`): 81 spans, each with the one attribute and a text of `r+` and one letter; no reference cut by a tag; no span inside any of the 245 kit frames or the 58 code stages; the page with its spans taken out equals the base page byte for byte outside the shell's style block and the build time.
-- **The text diff** (`apply_text_diff.py`, base against prototype): 1,610 units, one changed run, the colophon's build time.
-- **In Chromium 159, at 1440 and 390 px, 1x, base beside prototype** (`a3b/EG/tools/probe.cjs`, data in `a3b/EG/probe1/probe.json`):
-  - the reach against computed styles: 83 pairs in runs of Inter Tight at −0.03 or −0.025 em outside kit frames, 81 wrapped, 2 left in Rule 06.4's failure plate; no span in a run of another style; no pair in live SVG text or a code stage in those styles;
-  - R15's display row: `inline` on 81 of 81, tracking 0 and a right margin equal to the line's tracking on every span that is on, and the 22 `kr-w` spans off at 390 px;
-  - R15's text spacing row: with `* { letter-spacing: 0.12em !important }`, 0.12 em on 81 of 81;
-  - every block's lines, character by character, and each line's right edge against its block and its plate: the results under "What breaks", 1 and 2;
-  - pictures of the tagline, a chapter title, a hinge headline and a chapter 23 line, before and after at both widths. I looked at the tagline's pair at 1440 px: the r and the y part.
-- **R15's name, copy and find rows, on the guide's own lines** (the plates are inert and hidden). `a3b/EG/tools/ax2.cjs`, both pages at 1440 px: all 35 headings in the section style and the tagline, 15 of them with a span. The accessibility tree's name, the copied text, the text and the static text joined are the same on both pages for 36 of 36. A heading's name is its words on 29 of 35; the other six are the part openers, whose label "Part" the label style sets in capitals in the name on both pages alike. `window.find()` on each word that holds a pair in those 15 lines (20 words): found in its line, with the selection the whole word, every time.
-- **Every guide check on a small page with spans.** `guide_check.js --self-test` in the scratch copy with no plant chosen (`OA_PLANTS` matching none), results in `a3b/EG/gc/clean-demo-proto.json`: the demo page, built by the prototype with 7 spans (the tagline's two, "Where to start", three chapter titles), passes every check at 1440 and 390 px.
-- **`guide_build.py --self-test`:** 44 of 45 scenarios, 475 of 476 expectations, twice; the one miss is the chapter title's markup ("What breaks", 3).
-- **The other place for the five rules:** typed into the scratch `guide-shell.css`, the page came out at the same 15,662,304 bytes and the strict build gave 67 warnings for 16 kit plates. The scratch file is the tree's again (`diff -q`).
-- Read, not run: `process_fragment`, `plate`, `picture_words`, `keep_ids_whole`, `weigh` and `build` in `guide_build.py`; `app_plates.py`; the shell's script for how it reads text (`textContent` throughout); `guide_check.js` for a check that reads tracking or a title's markup (the code plate's style comparison alone, which the pass does not enter); Engineer P's Contracts for its span's form.
+- **The font's kerning round r:** fontTools on the GPOS table; HarfBuzz through Pillow on the same file; Chromium 159 after the face loaded (`kern_chromium.cjs`). The three agree, and they are Engineer P's table.
+- **Unit tests of the pass, 50 of 50** (`a3b/EG/tools/unit2.py`, on the tree's file): the r alone, a doubled r, the table's classes, references, a soft hyphen, a combining mark, T, Y, W and F before r, V with no pair, "ATrium", "we’re" both ways, the 48em classes and their rules, an attribute, a tag between, a child with its own tracking, a kit frame, a code stage, SVG text, a script, a written-out value both ways, a date and a sentence with a date, a second change with the width, specificity, an unreadable selector, the span count.
+- **`guide_build.py --self-test`:** 46 of 46 scenarios, 490 of 490 expectations, run three times in the tree, the last at 23:55 on the final code.
+- **The systems chain,** twice (23:31 and 23:39), probe, capture and final: V46's test holds both times.
+- **`guide_check.js --self-test` on the 21 new plants** (23:34, and again at 00:05 after the search row changed; `a3b/EG/gc/afterR-plants.json`): clean demo passes; 16 of 16; 5 of 5.
+- **Section 3.5's proofs 1 and 2** in scratch at 1440 px (23:17) and on the tree's two builds at 1440 and 390 px (23:49): the table under "What step 2 found", 2. The fixture lines in that run were written before the apostrophe rule changed and still wrap the mark in "we’re"; the page's own lines are as built.
+- **The hinge headlines at 390 px,** character by character (`hh390.cjs`).
+- **The same-depth plate proof** at 1440 and 390 px on the tree as it stood at 23:41 (49 targets each).
+- **`afterR` alone on the built page,** on the final file and the tree's 23:57 build (00:09): 0 problems at 1440 and 390 px; 80 r spans; 240 kit spans read in frames; the name, copy and find rows on 15 own lines, 20 of 20 words found whole. An earlier run at 00:07, before each line was brought into the window, gave 9 problems on four chapter titles that the loading aid had not yet drawn in my harness; that was the harness and the row's own order, and the run above is after the mend.
+- **Strict builds:** my change alone on a5d18f07, 0 warnings, 15,663,243 bytes; the tree at 23:57, 0 warnings, 15,674,355 bytes.
+- **Text diffs** against stage 2's page: my change alone; the tree at 23:35; the tree at 23:57.
+- `node --check` and `py_compile` after each save of `guide_check.js`, `guide_build.py` and `stage_a_systems_ch06.py`.
+- `git status`: of my files, `guide_build.py`, `guide_check.js`, `stage_a_systems_ch06.py`, `06-type.json`, `manifest-systems.json`, the measurements file (its date) and this file. `guide-shell.css` and `stage_a_identity_s04.py` are unchanged.
 
 ## Not tested
 
-- The whole page under `guide_check.js`: the brief keeps that for the main session's quick check. The clean demo holds 7 spans in shell lines and no plate with one.
-- The page at 1024 and 360 px, at 2x or 3x, in print, in forced colors, at 200 percent zoom, and in any browser but this container's Chromium 159.
-- Any real screen reader. In the accessibility tree the tagline, the one line of the guide's own that is no heading and is open to a reader, is now five pieces of static text where it was one. The pieces join to the words. The accessibility lead's note that VoiceOver on an iPhone may stop at each piece of a line that is no heading applies to it; this container cannot show it.
-- K1 to K3: not typed, and the systems chain not run. Their bytes are an estimate.
-- The new guide check and its plants: step 2.
-- Pixel pictures of each plate before and after at the same depth (V51): step 2's proof. Step 1 measured boxes and lines and took four pictures for the eye.
-- The kit's spans inside the frames on the guide's page: Engineer P's build. The 233 pairs are my count of what stands in the frames today.
-- Whether the build's own balancing of `s-04-8`'s title is the same in Safari or Firefox.
-
-## Appendix: the prototype, in case scratch is lost
-
-`a3b/EG/patch/20261229_EG-Step-1-guide_build.patch`, a `diff -u` of the tree's `work/build/scripts/phase-2/guide_build.py` at 42d25494 against the scratch copy's. Step 2 takes out `--kr-tokens-only` and the `literal` switch that serves it.
-
-```diff
---- /home/user/Dustin-s-Command-Center/oath-and-action-v6-brand-guide/work/build/scripts/phase-2/guide_build.py	2026-12-29 18:45:39.820295450 +0000
-+++ proj/oath-and-action-v6-brand-guide/work/build/scripts/phase-2/guide_build.py	2026-12-29 22:02:42.782315831 +0000
-@@ -3760,6 +3760,416 @@
-     return "".join(out), n_ids
- 
- 
-+# ---------------------------------------------------------------------------------------------------------------
-+# Apply 3b, stage 3 (B26: DR-466, D5-757; the design director's Spec 17; the accessibility lead's ruling R15): the pair
-+# after r. In every line the page sets in the title, section or figure style, each r that a letter follows goes with
-+# that letter in one span, <span class="kr-t">ry</span>. The shell's style gives the span letter-spacing 0 and a right
-+# margin equal to the style's tracking (.kr-t, .kr-s, .kr-f in guide-shell.css), so the pair keeps the font's own space
-+# and kerning and the letter after it keeps the style's space to the next.
-+#
-+# One pass over the assembled page, last of the passes that add markup, so nothing that reads a specimen's words (the
-+# picture's alt check, the Tab stops, the IDs held whole) meets a span inside a word. It finds a line by the page's own
-+# CSS: a rule or a style attribute whose letter-spacing is the title, section or figure token, or the token's value in
-+# em. A rule is read in the shell's style, in a chapter's plate_css and in a specimen's own style, each in its scope.
-+# It reads text between tags only, never an attribute, and never:
-+#   - the application kit's page frames ([data-oa-page-frame]), which the kit draws and wraps itself;
-+#   - a live code stage (.code-root, DR-203), which holds the code a builder copies, element for element;
-+#   - script, style, textarea, title, and code, kbd, samp and pre;
-+#   - SVG text (counted in the record, R15 item 4; a margin does nothing on a tspan);
-+#   - a character reference (&rsquo; and &larr; would be cut), a pair with a tag or a soft hyphen between its letters.
-+# A line whose style holds only from 48em (the hinge headlines of chapters 01 and 02 set H3 on a phone) takes a second
-+# class, kr-w, which the shell switches off under 48em. Any other line whose tracking changes with the width, and any
-+# selector the pass cannot read that would decide a line, is a warning, so a strict build stops on it.
-+# ---------------------------------------------------------------------------------------------------------------
-+KR_CLASS = {"title": "kr-t", "section": "kr-s", "figure": "kr-f"}
-+KR_WIDE = "kr-w"
-+KR_WIDE_AT = "@media(min-width:48em)"          # the one condition the .kr-w rule answers
-+# The span's style, written into the shell's style block by the build, so the classes, the tokens and the 48em switch have
-+# one source beside the pass that writes them. The right margin is the style's own tracking token. No !important: a
-+# reader's own text spacing wins (WCAG 1.4.12; ruling R15).
-+KR_CSS = ("\n/* B26 (Rule 06.4, After r): the pair after r takes the font's own space; the margin gives the next letter the style's tracking */\n"
-+          + ",".join("." + c for c in KR_CLASS.values()) + "{letter-spacing:0}\n"
-+          + "".join(f".{c}{{margin-right:var(--oa-type-{k}-letter-spacing)}}\n" for k, c in KR_CLASS.items())
-+          + f"@media (max-width:47.99em){{.{KR_WIDE}{{letter-spacing:inherit;margin-right:0}}}}\n")
-+_KR_REF = re.compile(r"&(?:#\d+|#[xX][0-9A-Fa-f]+|[A-Za-z][A-Za-z0-9]*);")
-+_KR_PAIR = re.compile(r"r+[^\W\d_](?![\u0300-\u036f])")
-+_KR_DECL = re.compile(r"(?:^|[;{\s])letter-spacing\s*:\s*([^;}]+)", re.I)
-+_KR_VAR = re.compile(r"^var\(\s*--oa-type-(title|section|figure)-letter-spacing\s*\)$")
-+_KR_VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
-+_KR_SKIP = {"code", "kbd", "samp", "pre", "template", "option", "select"}   # text the pass leaves as written
-+_KR_ENDS_P = {"address", "article", "aside", "blockquote", "details", "div", "dl", "fieldset", "figcaption", "figure", "footer",
-+              "form", "h1", "h2", "h3", "h4", "h5", "h6", "header", "hr", "main", "nav", "ol", "p", "pre", "section", "table", "ul"}
-+_KR_INLINE = {"a", "abbr", "b", "bdi", "cite", "em", "i", "mark", "q", "s", "small", "span", "strong", "sub", "sup", "u", "wbr"}
-+_KR_COMPOUND = re.compile(r"::?[A-Za-z-]+(?:\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))?|\[[^\]]*\]|[.#]-?[A-Za-z_][\w-]*|\*|[A-Za-z][\w-]*")
-+
-+
-+_KR_FAMILY = re.compile(r"--oa-type-(title|section|figure)(?:-font-family)?\s*\)|--oa-font-family-display\s*\)")
-+
-+
-+def kr_track(value, em, block="", literal=True):
-+    """The style a letter-spacing value names (title, section or figure), or None: the style's own token, or the
-+    token's value written out in em in a block that also sets the display family by a token (a plate drawn at a fixed
-+    size). A written-out value beside another style's font, such as Rule 06.4's failure plate, an H3 at an early draft's
-+    tracking, names no style. Returns (style, !important, written out and not counted)."""
-+    v = value.strip()
-+    imp = v.endswith("!important")
-+    if imp:
-+        v = v[:-10].strip()
-+    m = _KR_VAR.match(v)
-+    if m:
-+        return m.group(1), imp, False
-+    m = re.fullmatch(r"(-?(?:\d+\.?\d*|\.\d+))em", v)
-+    if m:
-+        hits = [n for n in ("title", "section", "figure") if abs(float(m.group(1)) - em[n]) < 1e-9]
-+        if hits:
-+            fam = _KR_FAMILY.search(block)
-+            if literal and fam and "--oa-type-h" not in block:
-+                return (fam.group(1) if fam.group(1) in hits else hits[0]), imp, False
-+            return None, imp, True
-+    return None, imp, False
-+
-+
-+def kr_selector(sel):
-+    """One complex selector as a list of (combinator, compound); a compound is a dict. None when it can never match text
-+    the markup holds (a pseudo-element)."""
-+    out, comb, i, s = [], " ", 0, sel.strip()
-+    while i < len(s):
-+        m = re.match(r"\s*([>+~])\s*|\s+", s[i:])
-+        if m and m.end():
-+            comb = m.group(1) or " "
-+            i += m.end()
-+            continue
-+        c = {"tag": None, "cls": set(), "id": None, "attr": [], "scope": False, "fuzzy": False, "spec": [0, 0, 0]}
-+        j = i
-+        while j < len(s):
-+            t = _KR_COMPOUND.match(s, j)
-+            if not t:
-+                break
-+            tok = t.group(0)
-+            if tok.startswith("::") or tok in (":before", ":after", ":first-line", ":first-letter"):
-+                return None
-+            if tok.startswith("."):
-+                c["cls"].add(tok[1:]); c["spec"][1] += 1
-+            elif tok.startswith("#"):
-+                c["id"] = tok[1:]; c["spec"][0] += 1
-+            elif tok.startswith("["):
-+                a = re.fullmatch(r"\[\s*([\w:-]+)\s*(?:([~|^$*]?=)\s*[\"']?([^\"'\]]*)[\"']?\s*)?\]", tok)
-+                c["attr"].append(a.groups() if a else None)
-+                c["fuzzy"] = c["fuzzy"] or not a or a.group(2) not in (None, "=", "~=")
-+                c["spec"][1] += 1
-+            elif tok == ":scope":
-+                c["scope"] = True; c["spec"][1] += 1
-+            elif tok.startswith(":"):
-+                c["fuzzy"] = True
-+                c["spec"][1] += 0 if tok.startswith(":where(") else 1
-+            elif tok != "*":
-+                c["tag"] = tok.lower(); c["spec"][2] += 1
-+            j = t.end()
-+        if j == i:
-+            return [(" ", {"tag": None, "cls": set(), "id": None, "attr": [], "scope": False, "fuzzy": True, "spec": [0, 0, 0], "bad": True})]
-+        if comb in "+~":
-+            c["fuzzy"] = True       # a sibling is not on the stack: taken as a match, and named if it decides a line
-+            comb = " "
-+        out.append((comb, c))
-+        comb, i = " ", j
-+    return out
-+
-+
-+_KR_SEQ = [0]
-+
-+
-+def kr_rules(css, rank, em, literal=True):
-+    """Every style rule that sets letter-spacing, at any depth: dicts with the parsed selectors, the style the value
-+    names, the conditions round it (@media, @container, @supports) and its place in the cascade."""
-+    text = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
-+    out, stack, i, start = [], [], 0, 0
-+    while i < len(text):
-+        ch = text[i]
-+        if ch in "\"'":
-+            j = text.find(ch, i + 1)
-+            i = (j if j > 0 else len(text)) + 1
-+            continue
-+        if ch == "{":
-+            prelude = text[start:i].strip().split(";")[-1].strip()
-+            stack.append(prelude)
-+            start = i + 1
-+            if not prelude.startswith("@") and not any(x.startswith(("@keyframes", "@font-face", "@property", "@page")) for x in stack[:-1]):
-+                end = text.find("}", i)
-+                body = text[i + 1:end if end > 0 else len(text)]
-+                d = _KR_DECL.findall(body) if "{" not in body else []
-+                if d:
-+                    _KR_SEQ[0] += 1
-+                    n = _KR_SEQ[0]
-+                    track, imp, lit = kr_track(d[-1], em, body, literal)
-+                    cond = tuple(re.sub(r"\s+", "", x) for x in stack[:-1] if x.startswith("@") and not x.startswith(("@scope", "@layer")))
-+                    for sel in split_selectors(prelude):
-+                        parsed = kr_selector(sel)
-+                        if parsed:
-+                            spec = [sum(c["spec"][k] for _, c in parsed) for k in range(3)]
-+                            out.append({"sel": sel, "parts": parsed, "track": track, "imp": imp, "cond": cond,
-+                                        "key": (imp, spec[0], spec[1], spec[2], rank, n), "value": d[-1].strip(), "lit": lit,
-+                                        "fuzzy": any(c["fuzzy"] for _, c in parsed)})
-+        elif ch == "}":
-+            if stack:
-+                stack.pop()
-+            start = i + 1
-+        elif ch == ";":
-+            start = i + 1
-+        i += 1
-+    return out
-+
-+
-+def _kr_compound_hit(c, el):
-+    if c["scope"]:
-+        return el.get("root", False)
-+    if c["tag"] and c["tag"] != el["name"]:
-+        return False
-+    if c["id"] and c["id"] != el["id"]:
-+        return False
-+    if c["cls"] and not c["cls"] <= el["cls"]:
-+        return False
-+    for a in c["attr"]:
-+        if a and a[1] in (None, "=", "~="):
-+            v = el["attrs"].get(a[0])
-+            if v is None or (a[1] == "=" and v != a[2]) or (a[1] == "~=" and a[2] not in v.split()):
-+                return False
-+    return True
-+
-+
-+def kr_match(rule, stack, floor):
-+    """Does the rule's selector match the element on top of the stack? floor is the index of the scope's root (a scoped
-+    selector's compounds match inside it; :scope matches the root), or 0 for the shell's rules."""
-+    parts = rule["parts"]
-+    if not _kr_compound_hit(parts[-1][1], stack[-1]) or (floor and len(stack) - 1 == floor and not parts[-1][1]["scope"]):
-+        return False
-+
-+    def up(pi, si):
-+        # parts[pi] must match an ancestor at or above stack index si, by the combinator that follows it
-+        if pi < 0:
-+            return True
-+        comb = parts[pi + 1][0]
-+        c = parts[pi][1]
-+        lo = floor if c["scope"] else floor + (1 if floor else 0)
-+        if comb == ">":
-+            return si >= lo and _kr_compound_hit(c, stack[si]) and up(pi - 1, si - 1)
-+        while si >= lo:
-+            if _kr_compound_hit(c, stack[si]) and up(pi - 1, si - 1):
-+                return True
-+            si -= 1
-+        return False
-+
-+    return up(len(parts) - 2, len(stack) - 2)
-+
-+
-+def kr_wrap(text, cls):
-+    """One run of text between two tags: each r, or run of r, with the letter after it in one span. A character
-+    reference is stepped over whole, and no pair reaches across one."""
-+    out, pos, n = [], 0, 0
-+
-+    def piece(t):
-+        nonlocal n
-+
-+        def one(m):
-+            nonlocal n
-+            n += 1
-+            return f'<span class="{cls}">{m.group(0)}</span>'
-+        return _KR_PAIR.sub(one, t)
-+
-+    for m in _KR_REF.finditer(text):
-+        out.append(piece(text[pos:m.start()]))
-+        out.append(m.group(0))
-+        pos = m.end()
-+    out.append(piece(text[pos:]))
-+    return "".join(out), n
-+
-+
-+def pair_after_r(page, shell_css, em, wrap=True, literal=True):
-+    """The page with the pair after r spanned in every title, section and figure line (see the note above), and the record:
-+    spans by style, by section of the page and by specimen, what was left out and why, and what the pass was unsure of."""
-+    rec = {"spans": 0, "by_style": {}, "by_section": {}, "by_specimen": {}, "wide_only": 0, "runs": 0,
-+           "left_out": {"tag_between": 0, "soft_hyphen": 0, "reference_between": 0, "svg_text": 0, "svg_text_in": [], "code": 0, "kit_frames": 0},
-+           "written_out": [], "faults": [], "bytes": 0}
-+    def index(rules):
-+        ix = {}
-+        for r in rules:
-+            c = r["parts"][-1][1]
-+            ix.setdefault(sorted(c["cls"])[0] if c["cls"] else ("<" + c["tag"] if c["tag"] else ""), []).append(r)
-+        return ix
-+
-+    shell_ix = index(kr_rules(shell_css, 0, em, literal))
-+    # the scoped style blocks: a specimen's own (@scope ([data-specimen="id"])) and a chapter's plate_css (@scope (#id [data-specimen]))
-+    by_spec, by_chapter, loose = {}, {}, []
-+    for m in re.finditer(r"<style\b([^>]*)>(.*?)</style>", page, re.S | re.I):
-+        attrs, css = m.group(1), m.group(2)
-+        if "letter-spacing" not in css or re.search(r'\sid="oa-(?:tokens|guide-shell|fonts|photos)"|\sdata-oa-app-kit', attrs):
-+            continue
-+        s1 = re.match(r'\s*@scope\s*\(\s*\[data-specimen="([^"]+)"\]\s*\)\s*\{', css)
-+        s2 = re.match(r"\s*@scope\s*\(\s*#([\w-]+)\s+\[data-specimen\]\s*\)\s*\{", css)
-+        if s1:
-+            by_spec.setdefault(s1.group(1), []).extend(kr_rules(css, 2, em, literal))
-+        elif s2:
-+            by_chapter.setdefault(s2.group(1), []).extend(kr_rules(css, 1, em, literal))
-+        else:
-+            loose.append((m.start(), kr_rules(css, 0.5, em, literal)))
-+    for at, rules in loose:
-+        for r in rules:
-+            if r["track"]:
-+                rec["faults"].append(f"a style block with no scope sets a title, section or figure tracking ({r['sel']}); the pass reads the "
-+                                     "shell's style, a chapter's plate_css and a specimen's own style")
-+    spec_ix = {k: index(v) for k, v in by_spec.items()}
-+    chap_ix = {k: index(v) for k, v in by_chapter.items()}
-+
-+    out, pos = [], 0
-+    stack = [{"name": "#root", "cls": set(), "id": None, "attrs": {}, "state": (None, False), "skip": None}]
-+    sec, spec, spec_floor, chap = "head and shell", None, 0, None
-+    pend_r = False    # the last tracked run ended with r, and only inline tags have come since
-+
-+    def state_of(el_stack, inline_ls):
-+        """(style, wide only) for the element on top: the cascade's winner among the rules that set letter-spacing, read
-+        once with every condition off and once with every condition on."""
-+        el = el_stack[-1]
-+        parent = el_stack[-2]["state"]
-+        if inline_ls is not None:
-+            t, _, lit = kr_track(inline_ls, em, el["attrs"].get("style", ""), literal)
-+            if lit:
-+                rec["written_out"].append(f"{spec or sec}: style attribute, {inline_ls.strip()}")
-+            return (t, False)
-+        keys = el["cls"] | {"", "<" + el["name"]}
-+        cands = [r for k in keys for r in shell_ix.get(k, ()) if kr_match(r, el_stack, 0)]
-+        if spec is not None:
-+            for ix in (chap_ix.get(chap), spec_ix.get(spec)):
-+                if ix:
-+                    cands += [r for k in keys for r in ix.get(k, ()) if kr_match(r, el_stack, spec_floor)]
-+        if not cands:
-+            return parent
-+        base = max((r for r in cands if not r["cond"]), key=lambda r: r["key"], default=None)
-+        full = max(cands, key=lambda r: r["key"])
-+        for r in (base, full):
-+            if r and r["lit"]:
-+                rec["written_out"].append(f"{spec or sec}: {r['sel']}, {r['value']}")
-+        b = (base["track"], False) if base else parent
-+        f = (full["track"], False)
-+        for r in {id(x): x for x in (base, full) if x}.values():
-+            if r["fuzzy"] and (r["track"] or parent[0]):
-+                rec["faults"].append(f"{spec or sec}: the selector {r['sel']} decides a line and the pass cannot read all of it")
-+        if b[0] == f[0]:
-+            return b if base else (f if not full["cond"] else b)
-+        if f[0] and not b[0] and full["cond"] == (KR_WIDE_AT,):
-+            return (f[0], True)
-+        rec["faults"].append(f"{spec or sec}: {full['sel']} changes a line's tracking under {' '.join(full['cond'])}; the pass knows one such form, "
-+                             f"a title, section or figure style from 48em over another style ({KR_WIDE_AT})")
-+        return (None, False)
-+
-+    while True:
-+        m = _TAG.search(page, pos)
-+        text = page[pos:m.start()] if m else page[pos:]
-+        if text:
-+            top = stack[-1]
-+            style, wide = top["state"]
-+            skip = top["skip"]
-+            if style and text.strip():
-+                if skip == "svg":
-+                    k = len(_KR_PAIR.findall(_KR_REF.sub(" ", text)))
-+                    if k:
-+                        rec["left_out"]["svg_text"] += k
-+                        if spec not in rec["left_out"]["svg_text_in"]:
-+                            rec["left_out"]["svg_text_in"].append(spec)
-+                elif skip == "code":
-+                    rec["left_out"]["code"] += len(_KR_PAIR.findall(_KR_REF.sub(" ", text)))
-+                elif skip == "kit":
-+                    pass
-+                elif skip is None:
-+                    if pend_r and re.match(r"[^\W\d_]", text):
-+                        rec["left_out"]["tag_between"] += 1
-+                    rec["left_out"]["soft_hyphen"] += len(re.findall(r"r(?:\u00ad|&shy;|&#173;|&#[xX][aA][dD];)[^\W\d_]", text))
-+                    # an r with a letter written as a character reference after it (r&eacute;): left as written
-+                    rec["left_out"]["reference_between"] += sum(1 for x in re.findall(r"r(&(?:#\d+|#[xX][0-9A-Fa-f]+|[A-Za-z][A-Za-z0-9]*);)", text)
-+                                                                if re.fullmatch(r"[^\W\d_]", html.unescape(x)))
-+                    if wrap:
-+                        cls = KR_CLASS[style] + (" " + KR_WIDE if wide else "")
-+                        text, k = kr_wrap(text, cls)
-+                    else:
-+                        k = len(_KR_PAIR.findall(_KR_REF.sub(" ", text)))
-+                    if k:
-+                        rec["spans"] += k
-+                        rec["wide_only"] += k if wide else 0
-+                        rec["by_style"][style] = rec["by_style"].get(style, 0) + k
-+                        rec["by_section"][sec] = rec["by_section"].get(sec, 0) + k
-+                        if spec:
-+                            rec["by_specimen"][spec] = rec["by_specimen"].get(spec, 0) + k
-+                    rec["runs"] += 1
-+                    pend_r = page[pos:m.start() if m else len(page)].endswith("r")
-+            elif text.strip():
-+                pend_r = False
-+            out.append(text)
-+        if not m:
-+            break
-+        tok = m.group(0)
-+        out.append(tok)
-+        pos = m.end()
-+        if tok.startswith("<!--"):
-+            continue
-+        close, name, rest = m.group(1), m.group(2).lower(), m.group(3)
-+        if name not in _KR_INLINE:
-+            pend_r = False
-+        if close:
-+            for i in range(len(stack) - 1, 0, -1):
-+                if stack[i]["name"] == name:
-+                    if spec is not None and i <= spec_floor:
-+                        spec, spec_floor = None, 0
-+                    del stack[i:]
-+                    break
-+            continue
-+        if name in _KR_ENDS_P and stack[-1]["name"] == "p":
-+            stack.pop()
-+        elif name in ("li", "dt", "dd", "tr", "td", "th") and stack[-1]["name"] in ({"dt", "dd"} if name in ("dt", "dd") else {"td", "th"} if name in ("td", "th") else {name}):
-+            stack.pop()
-+        attrs = {k.lower(): html.unescape(v1 if v1 is not None else v2 if v2 is not None else v3 or "")
-+                 for k, v1, v2, v3 in re.findall(r"""([^\s"'=<>/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?""", rest)}
-+        el = {"name": name, "cls": set(attrs.get("class", "").split()), "id": attrs.get("id"), "attrs": attrs, "skip": stack[-1]["skip"]}
-+        if name == "section" and attrs.get("id") and re.match(r"(chapter|part|contents|appendix|cover|start)\b", attrs.get("class", "")):
-+            kind = attrs["class"].split()[0]
-+            sec = ("chapter " + attrs.get("data-chapter", attrs["id"])) if kind == "chapter" else ("appendix" if kind == "appendix" else "front matter and part openers")
-+            chap = attrs["id"] if kind == "chapter" else None
-+        elif name == "footer" and "colophon" in el["cls"]:
-+            sec, chap = "head and shell", None
-+        void = name in _KR_VOID or tok.endswith("/>")
-+        if "data-specimen" in attrs and not void:
-+            spec, spec_floor, el["root"] = attrs["data-specimen"], len(stack), True
-+        if FRAME_ATTR_KR in attrs:
-+            el["skip"] = "kit"
-+            rec["left_out"]["kit_frames"] += 1
-+        elif el["skip"] != "kit":
-+            if "code-root" in el["cls"] or name in _KR_SKIP:
-+                el["skip"] = "code"
-+            elif name == "svg":
-+                el["skip"] = "svg"
-+            elif name == "foreignobject" and el["skip"] == "svg":
-+                el["skip"] = None
-+        stack.append(el)
-+        if el["skip"] == "kit":
-+            el["state"] = (None, False)
-+        else:
-+            ls = _KR_DECL.findall(attrs.get("style", ""))
-+            own = ls[-1] if ls else (attrs.get("letter-spacing") if el["skip"] == "svg" and "letter-spacing" in attrs else None)
-+            el["state"] = state_of(stack, own)
-+        if void:
-+            stack.pop()
-+        elif name in _RAW:
-+            end = re.compile(rf"</{name}\s*>", re.I).search(page, pos)
-+            stop = end.start() if end else len(page)
-+            out.append(page[pos:stop])
-+            pos = stop
-+    new = "".join(out)
-+    rec["bytes"] = len(new.encode()) - len(page.encode())
-+    rec["faults"] = sorted(set(rec["faults"]))
-+    rec["written_out"] = sorted(set(rec["written_out"]))
-+    return new, rec
-+
-+
-+FRAME_ATTR_KR = "data-oa-page-frame"   # app_plates.FRAME_ATTR: the kit's page frames, drawn and wrapped by the kit
-+
-+
- def place_photos(page):
-     """Chat 10 (P4-5, contract C1): one rule per photograph the page names, in <style id="oa-photos"> in the head, which draws
-     it through every <img data-oa-photo> that names it (CSS content replacement, no script). Each photograph's data must sit
-@@ -4105,6 +4515,8 @@
-             R.note(msg)
- 
-     css = (SHELL / "guide-shell.css").read_text()
-+    if not getattr(args, "no_kr", False):
-+        css += KR_CSS   # Apply 3b, stage 3 (B26): the span's style, beside the shell's own
-     js = (SHELL / "guide-shell.js").read_text()
-     if not getattr(args, "no_weight_pass", False):
-         js = js_min(js)   # Apply 1: the script's comments stay in its file
-@@ -4309,6 +4721,13 @@
-         bi = page.find(">", page.find("<body")) + 1
-         page = page[:bi] + app_sprite + page[bi:]
-     page, n_whole = keep_ids_whole(page)   # D2-975
-+    # Apply 3b, stage 3 (B26): the pair after r in every title, section and figure line, last of the passes that add markup
-+    kr_em = {k: float(v) for k, v in re.findall(r"--oa-type-(title|section|figure)-letter-spacing:\s*(-?[\d.]+)em", tok_css)}
-+    kr_record = None
-+    if len(kr_em) == 3 and not getattr(args, "no_kr", False):
-+        page, kr_record = pair_after_r(page, css, kr_em, literal=not getattr(args, "kr_tokens_only", False))
-+        for f in kr_record["faults"]:
-+            R.warn("pair after r", f)
-     if tokens.final:
-         unread = [n for n in unread if n not in sprites.parity(tokens)]
-         if unread:
-@@ -4389,6 +4808,8 @@
-         "skip_links": {"over": SKIP_SPEC_OVER, "skip_this_specimen": list(SKIP_SPEC), "skip_to_failure": [{"specimen": a, "to": b} for _, a, b in SKIP_TO]},
-         # chat 10 (P4-5): each photograph the page carries once, its uses and the plates that show it
-         "photographs": photo_rec,
-+        # Apply 3b, stage 3 (B26): the pair after r, spans by style, by section and by specimen, and what the pass left out
-+        "pair_after_r": kr_record,
-     }
-     rep_path = out_path.with_name(out_path.stem + "-Build-Report.json")
-     rep_path.write_text(json.dumps(report, indent=1, ensure_ascii=False))
-@@ -5701,6 +6122,8 @@
-     ap.add_argument("--no-c1", action="store_true", help="chat 13b (DR-331): build without C1's four steps (3a, 3b, 3c, 3d), the proof's "
-                                                          "other page (they change no pixel)")
-     ap.add_argument("--chart-method", choices=guide_charts.METHODS, help=f"Phase 3: how charts are drawn (default {guide_charts.DEFAULT_METHOD})")
-+    ap.add_argument("--no-kr", action="store_true", help="Apply 3b (B26): build without the pair after r, the proof's other page")
-+    ap.add_argument("--kr-tokens-only", action="store_true", help="scratch measure: only lines that name a style's letter-spacing token")
-     ap.add_argument("--app-plates", help="chat 11: the folder of the application kit's plates (default work/build/app-kit/plates)")
-     args = ap.parse_args()
-     if args.sprite_root:
-```
+- **The guide check's whole self-test, every plant:** started 00:09 on the final file (`a3b/EG/gc/plants-all.log`, results `plants-all.json`); a first run from 23:54 was stopped at 00:00 when the search row changed. Its result is in the last Status line.
+- **`guide_check.js` on the whole page:** the main session's quick check. `afterR` ran alone on it.
+- The plate proof was photographed from the tree of 23:41, not of 23:57. A script shows each of its 49 targets has the same markup in both builds, and the shell's style is the same.
+- The page at 1024 and 360 px, at 2x or 3x, in print, in forced colors, at 200 percent zoom, and in any browser but this container's Chromium 159. A span's effect on kerning is Chromium's; Safari and Firefox may shape across a span differently.
+- Any real screen reader. The tagline is the one line of the guide's own that is no heading and is open to a reader; it is now five pieces of static text where it was one, and VoiceOver on an iPhone may stop at each.
+- A letter wrapped before r on a real line: the page has none. The fixture and the unit tests cover it.

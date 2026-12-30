@@ -1,0 +1,121 @@
+moved  phase-4/20261121_Phase-4-Exports-Manifest.json  4 line(s) left, 4 arrived
+moved  phase-4/20261121_Studio-Sample-Article-1024-Dark.png  0.164% of pixels in 1 box(es), extent {'x': 303, 'y': 359, 'w': 308, 'h': 70}
+moved  phase-4/20261121_Studio-Sample-Article-1024-Light.png  0.164% of pixels in 1 box(es), extent {'x': 303, 'y': 359, 'w': 308, 'h': 70}
+moved  phase-4/20261121_Studio-Sample-Article-1440-Dark.png  0.161% of pixels in 1 box(es), extent {'x': 513, 'y': 381, 'w': 382, 'h': 88}
+moved  phase-4/20261121_Studio-Sample-Article-1440-Light.png  0.161% of pixels in 1 box(es), extent {'x': 513, 'y': 381, 'w': 382, 'h': 88}
+moved  phase-4/20261121_Studio-Sample-Article-360-Dark.png  0.159% of pixels in 1 box(es), extent {'x': 131, 'y': 498, 'w': 195, 'h': 45}
+moved  phase-4/20261121_Studio-Sample-Article-360-Light.png  0.160% of pixels in 1 box(es), extent {'x': 131, 'y': 498, 'w': 195, 'h': 45}
+moved  phase-4/20261121_Studio-Sample-Article-390-Dark.png  0.151% of pixels in 1 box(es), extent {'x': 135, 'y': 446, 'w': 195, 'h': 45}
+moved  phase-4/20261121_Studio-Sample-Article-390-Light.png  0.152% of pixels in 1 box(es), extent {'x': 135, 'y': 446, 'w': 195, 'h': 45}
+moved  phase-4/20261121_Studio-Sample-Instagram-Portrait-1080x1350.png  0.777% of pixels in 1 box(es), extent {'x': 312, 'y': 155, 'w': 535, 'h': 82}
+moved  phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1024-Light.png  0.050% of pixels in 1 box(es), extent {'x': 182, 'y': 375, 'w': 350, 'h': 62}
+moved  phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1440-Dark.png  0.049% of pixels in 1 box(es), extent {'x': 362, 'y': 406, 'w': 425, 'h': 76}
+moved  phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1440-Light.png  0.049% of pixels in 1 box(es), extent {'x': 362, 'y': 406, 'w': 425, 'h': 76}
+moved  phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-360-Light.png  0.071% of pixels in 1 box(es), extent {'x': 34, 'y': 322, 'w': 292, 'h': 79}
+moved  phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-390-Dark.png  0.051% of pixels in 1 box(es), extent {'x': 61, 'y': 322, 'w': 234, 'h': 41}
+moved  phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-390-Light.png  0.051% of pixels in 1 box(es), extent {'x': 61, 'y': 322, 'w': 234, 'h': 41}
+moved  phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule.html  1 line(s) left, 5 arrived
+moved  phase-4/20261121_Web-Article-Page-Special-Districts-1024-Light.png  0.106% of pixels in 1 box(es), extent {'x': 303, 'y': 320, 'w': 308, 'h': 70}
+moved  phase-4/20261121_Web-Article-Page-Special-Districts-1440-Dark.png  0.109% of pixels in 1 box(es), extent {'x': 513, 'y': 341, 'w': 382, 'h': 88}
+moved  phase-4/20261121_Web-Article-Page-Special-Districts-1440-Light.png  0.110% of pixels in 1 box(es), extent {'x': 513, 'y': 341, 'w': 382, 'h': 88}
+moved  phase-4/20261121_Web-Article-Page-Special-Districts-360-Light.png  0.104% of pixels in 1 box(es), extent {'x': 131, 'y': 334, 'w': 195, 'h': 45}
+moved  phase-4/20261121_Web-Article-Page-Special-Districts-390-Dark.png  0.097% of pixels in 1 box(es), extent {'x': 135, 'y': 334, 'w': 195, 'h': 45}
+moved  phase-4/20261121_Web-Article-Page-Special-Districts-390-Light.png  0.098% of pixels in 1 box(es), extent {'x': 135, 'y': 334, 'w': 195, 'h': 45}
+moved  phase-4/20261121_Web-Article-Page-Special-Districts.html  1 line(s) left, 3 arrived
+moved  phase-4/20261121_Web-Share-Preview-Special-Districts-1200x630.png  0.770% of pixels in 1 box(es), extent {'x': 299, 'y': 242, 'w': 382, 'h': 88}
+moved  phase-4/20261122_Atlas-Loop-Index-Page-1440-Light.png  0.132% of pixels in 1 box(es), extent {'x': 225, 'y': 225, 'w': 616, 'h': 79}
+moved  phase-4/20261122_Atlas-Loop-Index-Page-390-Light.png  0.032% of pixels in 1 box(es), extent {'x': 108, 'y': 199, 'w': 119, 'h': 41}
+moved  phase-4/20261122_Atlas-Loop-Index-Page.html  1 line(s) left, 3 arrived
+moved  phase-4/20261122_Atlas-Loop-R18-Page-1440-Dark.png  0.093% of pixels in 2 box(es), extent {'x': 337, 'y': 369, 'w': 391, 'h': 211}
+moved  phase-4/20261122_Atlas-Loop-R18-Page-1440-Light.png  0.093% of pixels in 2 box(es), extent {'x': 337, 'y': 369, 'w': 391, 'h': 211}
+moved  phase-4/20261122_Atlas-Loop-R18-Page-390-Dark.png  0.113% of pixels in 1 box(es), extent {'x': 130, 'y': 385, 'w': 228, 'h': 123}
+moved  phase-4/20261122_Atlas-Loop-R18-Page-390-Light.png  0.114% of pixels in 1 box(es), extent {'x': 130, 'y': 385, 'w': 228, 'h': 123}
+moved  phase-4/20261122_Atlas-Loop-R18-Page.html  1 line(s) left, 7 arrived
+moved  phase-4/20261122_Atlas-Reform-R-23-Page-1440-Dark.png  0.146% of pixels in 1 box(es), extent {'x': 96, 'y': 352, 'w': 631, 'h': 63}
+moved  phase-4/20261122_Atlas-Reform-R-23-Page-1440-Light.png  0.146% of pixels in 1 box(es), extent {'x': 96, 'y': 352, 'w': 631, 'h': 63}
+moved  phase-4/20261122_Atlas-Reform-R-23-Page-390-Dark.png  0.034% of pixels in 1 box(es), extent {'x': 241, 'y': 337, 'w': 81, 'h': 35}
+moved  phase-4/20261122_Atlas-Reform-R-23-Page-390-Light.png  0.034% of pixels in 1 box(es), extent {'x': 241, 'y': 337, 'w': 81, 'h': 35}
+moved  phase-4/20261122_Atlas-Reform-R-23-Page.html  1 line(s) left, 3 arrived
+moved  phase-4/20261124_Video-Frame-S04-Storyboard-0-08-1920x1080.png  0.476% of pixels in 1 box(es), extent {'x': 376, 'y': 58, 'w': 642, 'h': 49}
+moved  phase-4/20261124_Video-Frame-S04-Storyboard-0-08-Safe-Areas-1920x1080.png  0.476% of pixels in 1 box(es), extent {'x': 376, 'y': 58, 'w': 642, 'h': 49}
+moved  phase-4/20261124_Video-Frame-S04-Storyboard-0-30-1920x1080.png  0.476% of pixels in 1 box(es), extent {'x': 376, 'y': 58, 'w': 642, 'h': 49}
+moved  phase-4/20261124_Video-Frame-S04-Storyboard-0-30-Safe-Areas-1920x1080.png  0.476% of pixels in 1 box(es), extent {'x': 376, 'y': 58, 'w': 642, 'h': 49}
+moved  phase-4/20261128_Carousel-Take-It-Down-Act-Slide-1-1080x1350.png  0.728% of pixels in 1 box(es), extent {'x': 159, 'y': 149, 'w': 624, 'h': 88}
+moved  phase-4/20261128_Carousel-Take-It-Down-Act-Slide-2-1080x1350.png  0.795% of pixels in 1 box(es), extent {'x': 228, 'y': 175, 'w': 730, 'h': 88}
+moved  phase-4/20261128_Carousel-Take-It-Down-Act-Slide-3-1080x1350.png  0.236% of pixels in 1 box(es), extent {'x': 705, 'y': 175, 'w': 220, 'h': 110}
+moved  phase-4/20261128_Carousel-Take-It-Down-Act-Slide-5-1080x1350.png  0.407% of pixels in 1 box(es), extent {'x': 377, 'y': 70, 'w': 370, 'h': 88}
+moved  phase-4/20261128_Carousel-Take-It-Down-Act-Slide-6-1080x1350.png  0.705% of pixels in 2 box(es), extent {'x': 385, 'y': 658, 'w': 550, 'h': 180}
+moved  phase-4/20261128_Instagram-Story-Imprisonment-Rates-1080x1920.png  1.386% of pixels in 1 box(es), extent {'x': 104, 'y': 354, 'w': 890, 'h': 192}
+moved  phase-4/20261128_Substack-Share-Image-1200x630.png  0.283% of pixels in 1 box(es), extent {'x': 578, 'y': 140, 'w': 182, 'h': 62}
+moved  phase-4/20261128_Threads-Post-Minimum-Wage-1080x1350.png  0.992% of pixels in 1 box(es), extent {'x': 260, 'y': 160, 'w': 644, 'h': 189}
+moved  phase-4/20261128_X-Header-1500x500.png  1.402% of pixels in 1 box(es), extent {'x': 596, 'y': 179, 'w': 801, 'h': 76}
+moved  phase-4/20261128_X-Post-Laws-By-Congress-1080x1350.png  0.291% of pixels in 1 box(es), extent {'x': 547, 'y': 278, 'w': 320, 'h': 63}
+moved  phase-4/20261201_LinkedIn-Company-Cover-1512x256.png  2.579% of pixels in 1 box(es), extent {'x': 627, 'y': 38, 'w': 775, 'h': 73}
+moved  phase-4/20261201_LinkedIn-Company-Page-1440x485.png  0.506% of pixels in 1 box(es), extent {'x': 481, 'y': 116, 'w': 401, 'h': 39}
+moved  phase-4/20261201_LinkedIn-Personal-Cover-1584x396.png  1.778% of pixels in 1 box(es), extent {'x': 660, 'y': 98, 'w': 853, 'h': 76}
+moved  phase-4/20261201_LinkedIn-Personal-Profile-1440x555.png  0.445% of pixels in 1 box(es), extent {'x': 482, 'y': 145, 'w': 402, 'h': 39}
+moved  phase-4/20261201_TikTok-Photo-1-Of-5-Homeownership-Under-35-1080x1920.webp  0.367% of pixels in 2 box(es), extent {'x': 512, 'y': 317, 'w': 428, 'h': 297}
+moved  phase-4/20261201_TikTok-Photo-3-Of-5-Homeownership-Under-35-1080x1920.webp  1.135% of pixels in 1 box(es), extent {'x': 207, 'y': 262, 'w': 660, 'h': 319}
+moved  phase-4/20261201_TikTok-Photo-5-Of-5-Homeownership-Under-35-1080x1920.webp  0.311% of pixels in 1 box(es), extent {'x': 463, 'y': 372, 'w': 468, 'h': 104}
+moved  phase-4/20261201_Video-End-Frame-1080x1920.png  0.293% of pixels in 2 box(es), extent {'x': 422, 'y': 375, 'w': 326, 'h': 219}
+moved  phase-4/20261201_Video-End-Frame-1920x1080.png  0.642% of pixels in 2 box(es), extent {'x': 561, 'y': 181, 'w': 502, 'h': 324}
+moved  phase-4/20261201_Video-End-Frame-Safe-Areas-1080x1920.png  0.293% of pixels in 2 box(es), extent {'x': 422, 'y': 375, 'w': 326, 'h': 219}
+moved  phase-4/20261201_Video-End-Frame-Safe-Areas-1920x1080.png  0.642% of pixels in 2 box(es), extent {'x': 561, 'y': 181, 'w': 502, 'h': 324}
+moved  phase-4/20261201_Video-Frame-S04-Title-Safe-Width-1920x1080.png  0.476% of pixels in 1 box(es), extent {'x': 376, 'y': 58, 'w': 642, 'h': 49}
+moved  phase-4/20261201_Video-Frame-S04-Title-Safe-Width-Safe-Areas-1920x1080.png  0.476% of pixels in 1 box(es), extent {'x': 376, 'y': 58, 'w': 642, 'h': 49}
+moved  phase-4/20261201_Video-Title-Frame-1080x1920.png  0.410% of pixels in 1 box(es), extent {'x': 198, 'y': 746, 'w': 525, 'h': 77}
+moved  phase-4/20261201_Video-Title-Frame-1920x1080.png  1.595% of pixels in 1 box(es), extent {'x': 135, 'y': 574, 'w': 1189, 'h': 199}
+moved  phase-4/20261201_Video-Title-Frame-Safe-Areas-1080x1920.png  0.410% of pixels in 1 box(es), extent {'x': 198, 'y': 746, 'w': 525, 'h': 77}
+moved  phase-4/20261201_Video-Title-Frame-Safe-Areas-1920x1080.png  1.915% of pixels in 3 box(es), extent {'x': 135, 'y': 574, 'w': 1379, 'h': 352}
+moved  phase-4/20261201_YouTube-Banner-2560x1440.png  0.670% of pixels in 1 box(es), extent {'x': 650, 'y': 604, 'w': 1313, 'h': 123}
+moved  phase-4/20261201_YouTube-Channel-Page-1440x763.png  0.668% of pixels in 2 box(es), extent {'x': 343, 'y': 94, 'w': 783, 'h': 482}
+moved  phase-4/20261201_YouTube-Shorts-Cover-Which-Age-Groups-2160x3840.png  0.727% of pixels in 7 box(es), extent {'x': 358, 'y': 2165, 'w': 1551, 'h': 228}
+moved  phase-4/20261201_YouTube-Thumbnail-Which-Age-Groups-3840x2160.png  2.170% of pixels in 13 box(es), extent {'x': 463, 'y': 725, 'w': 2895, 'h': 405}
+moved  phase-4/20261202_Share-Image-Business-Applications-S24-1200x630.png  1.031% of pixels in 2 box(es), extent {'x': 394, 'y': 162, 'w': 533, 'h': 189}
+moved  phase-4/20261205_Explainer-Open-Primaries-Front-Proof-1632x2112.png  0.550% of pixels in 1 box(es), extent {'x': 370, 'y': 286, 'w': 801, 'h': 84}
+moved  phase-4/20261205_Explainer-Open-Primaries-Grid-Proof-1456x1056.png  0.143% of pixels in 1 box(es), extent {'x': 993, 'y': 210, 'w': 185, 'h': 42}
+moved  phase-4/20261205_Explainer-Open-Primaries-Press-PDFX4.pdf
+moved  phase-4/20261205_Explainer-Open-Primaries-Reading-Letter.pdf
+moved  phase-4/20261205_Poster-Hearing-Workshop-Poster-Proof-2304x3456.png  1.024% of pixels in 13 box(es), extent {'x': 251, 'y': 459, 'w': 1889, 'h': 2369}
+moved  phase-4/20261205_Poster-Hearing-Workshop-Press-PDFX4.pdf
+moved  phase-4/20261205_Poster-Hearing-Workshop-Reading.pdf
+moved  phase-4/20261205_Research-Brief-01-Page-01-Proof-1632x2112.png  0.467% of pixels in 2 box(es), extent {'x': 390, 'y': 377, 'w': 495, 'h': 255}
+moved  phase-4/20261205_Research-Brief-01-Page-02-Proof-1632x2112.png  0.821% of pixels in 1 box(es), extent {'x': 319, 'y': 242, 'w': 669, 'h': 155}
+moved  phase-4/20261205_Research-Brief-01-Page-03-Proof-1632x2112.png  1.052% of pixels in 1 box(es), extent {'x': 243, 'y': 242, 'w': 897, 'h': 243}
+moved  phase-4/20261205_Research-Brief-01-Page-04-Proof-1632x2112.png  0.701% of pixels in 3 box(es), extent {'x': 587, 'y': 1230, 'w': 618, 'h': 312}
+moved  phase-4/20261205_Research-Brief-01-Page-06-Proof-1632x2112.png  0.605% of pixels in 2 box(es), extent {'x': 426, 'y': 217, 'w': 472, 'h': 225}
+moved  phase-4/20261205_Research-Brief-01-Page-07-Proof-1632x2112.png  1.385% of pixels in 2 box(es), extent {'x': 404, 'y': 222, 'w': 974, 'h': 244}
+moved  phase-4/20261205_Research-Brief-01-Page-08-Proof-1632x2112.png  1.703% of pixels in 5 box(es), extent {'x': 225, 'y': 1230, 'w': 1133, 'h': 312}
+moved  phase-4/20261205_Research-Brief-01-Page-09-Proof-1632x2112.png  1.184% of pixels in 1 box(es), extent {'x': 189, 'y': 245, 'w': 942, 'h': 152}
+moved  phase-4/20261205_Research-Brief-01-Page-11-Proof-1632x2112.png  1.012% of pixels in 1 box(es), extent {'x': 293, 'y': 242, 'w': 847, 'h': 172}
+moved  phase-4/20261205_Research-Brief-01-Page-12-Proof-1632x2112.png  0.941% of pixels in 1 box(es), extent {'x': 334, 'y': 246, 'w': 935, 'h': 151}
+moved  phase-4/20261205_Research-Brief-01-Page-13-Proof-1632x2112.png  0.573% of pixels in 1 box(es), extent {'x': 399, 'y': 243, 'w': 696, 'h': 172}
+moved  phase-4/20261205_Research-Brief-01-Page-14-Proof-1632x2112.png  0.810% of pixels in 5 box(es), extent {'x': 551, 'y': 1230, 'w': 566, 'h': 348}
+moved  phase-4/20261205_Research-Brief-01-Page-15-Proof-1632x2112.png  0.797% of pixels in 2 box(es), extent {'x': 252, 'y': 217, 'w': 866, 'h': 225}
+moved  phase-4/20261205_Research-Brief-01-Page-16-Proof-1632x2112.png  0.972% of pixels in 2 box(es), extent {'x': 421, 'y': 222, 'w': 743, 'h': 244}
+moved  phase-4/20261205_Research-Brief-01-Page-17-Proof-1632x2112.png  1.077% of pixels in 2 box(es), extent {'x': 324, 'y': 217, 'w': 979, 'h': 225}
+moved  phase-4/20261205_Research-Brief-01-Page-18-Proof-1632x2112.png  0.909% of pixels in 1 box(es), extent {'x': 243, 'y': 242, 'w': 841, 'h': 155}
+moved  phase-4/20261205_Research-Brief-01-Page-19-Proof-1632x2112.png  0.518% of pixels in 2 box(es), extent {'x': 187, 'y': 242, 'w': 659, 'h': 172}
+moved  phase-4/20261205_Research-Brief-01-Page-20-Proof-1632x2112.png  1.605% of pixels in 9 box(es), extent {'x': 324, 'y': 1063, 'w': 917, 'h': 515}
+moved  phase-4/20261205_Research-Brief-01-Press-PDFX4.pdf
+moved  phase-4/20261205_Research-Brief-01-Reading-Letter.pdf
+moved  phase-4/20261205_Slides-Open-Primaries-Briefing-1-Cover-1920x1080.png  2.548% of pixels in 2 box(es), extent {'x': 357, 'y': 363, 'w': 1109, 'h': 215}
+moved  phase-4/20261205_Slides-Open-Primaries-Briefing-3-Content-1920x1080.png  2.449% of pixels in 1 box(es), extent {'x': 190, 'y': 418, 'w': 1249, 'h': 175}
+moved  phase-4/20261205_Slides-Open-Primaries-Briefing-4-Data-1920x1080.png  1.535% of pixels in 1 box(es), extent {'x': 274, 'y': 226, 'w': 1154, 'h': 80}
+moved  phase-4/20261205_Slides-Open-Primaries-Briefing.pdf
+moved  phase-4/20261205_Table-Tent-Sign-In-Flat-Proof-2112x3264.png  1.358% of pixels in 10 box(es), extent {'x': 226, 'y': 959, 'w': 1459, 'h': 1300}
+moved  phase-4/20261205_Table-Tent-Sign-In-Press-PDFX4.pdf
+moved  phase-4/20261205_Table-Tent-Sign-In-Reading.pdf
+moved  phase-4/20261205_Table-Tent-Sign-In-Standing-Proof-2144x816.png  1.475% of pixels in 2 box(es), extent {'x': 213, 'y': 219, 'w': 1554, 'h': 118}
+moved  phase-4/20261210_Video-End-Frame-Clean-1080x1920.png  0.293% of pixels in 2 box(es), extent {'x': 422, 'y': 375, 'w': 326, 'h': 219}
+moved  phase-4/20261210_Video-End-Frame-Clean-1920x1080.png  0.642% of pixels in 2 box(es), extent {'x': 561, 'y': 181, 'w': 502, 'h': 324}
+moved  phase-4/20261210_Video-Frame-S04-Title-Safe-Width-Build-0-Clean-1920x1080.png  0.476% of pixels in 1 box(es), extent {'x': 376, 'y': 58, 'w': 642, 'h': 49}
+moved  phase-4/20261210_Video-Frame-S04-Title-Safe-Width-Build-1-At-0-08-Clean-1920x1080.png  0.476% of pixels in 1 box(es), extent {'x': 376, 'y': 58, 'w': 642, 'h': 49}
+moved  phase-4/20261210_Video-Frame-S04-Title-Safe-Width-Build-2-At-0-13-Clean-1920x1080.png  0.476% of pixels in 1 box(es), extent {'x': 376, 'y': 58, 'w': 642, 'h': 49}
+moved  phase-4/20261210_Video-Frame-S04-Title-Safe-Width-Build-3-At-0-21-Clean-1920x1080.png  0.476% of pixels in 1 box(es), extent {'x': 376, 'y': 58, 'w': 642, 'h': 49}
+moved  phase-4/20261210_Video-Frame-S04-Title-Safe-Width-Clean-1920x1080.png  0.476% of pixels in 1 box(es), extent {'x': 376, 'y': 58, 'w': 642, 'h': 49}
+moved  phase-4/20261210_Video-Title-Frame-Clean-1080x1920.png  0.410% of pixels in 1 box(es), extent {'x': 198, 'y': 746, 'w': 525, 'h': 77}
+moved  phase-4/20261210_Video-Title-Frame-Clean-1920x1080.png  1.595% of pixels in 1 box(es), extent {'x': 135, 'y': 574, 'w': 1189, 'h': 199}
+moved  phase-4/20261215_Slides-Open-Primaries-Briefing-2-Section-1920x1080.png  1.259% of pixels in 1 box(es), extent {'x': 336, 'y': 651, 'w': 641, 'h': 238}
+moved  phase-4/20261215_Slides-Open-Primaries-Briefing-5-Ask-1920x1080.png  3.208% of pixels in 1 box(es), extent {'x': 253, 'y': 634, 'w': 1495, 'h': 175}
+103 same, 120 moved, 0 new, 0 gone, of 223 files

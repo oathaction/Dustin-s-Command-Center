@@ -1454,6 +1454,9 @@ async function afterR(page, readers) {
     await cdp.send('Accessibility.enable');
     const y = await page.evaluate(() => window.scrollY);
     for (const r of out.readers) {
+      // a chapter far from the window is not yet drawn (content-visibility: auto), and a line that is not drawn has no
+      // name to read and nothing to find: bring the line into the window and let two frames pass first
+      await page.evaluate((i) => { window.__afterR[i].scrollIntoView({ block: 'center' }); return new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done()))); }, r.i);
       const ro = await cdp.send('Runtime.evaluate', { expression: `window.__afterR[${r.i}]` });
       const ax = await cdp.send('Accessibility.getPartialAXTree', { objectId: ro.result.objectId, fetchRelatives: false }).catch(() => ({ nodes: [] }));
       const node = ax.nodes && ax.nodes[0];
@@ -1469,13 +1472,18 @@ async function afterR(page, readers) {
       if (!same(r.copy, r.text)) out.problems.push({ where: r.where, why: `the copied text of a line that holds a span after r is "${r.copy.slice(0, 60)}", not its words "${r.text.slice(0, 60)}" (R15)` });
       r.found = await page.evaluate(({ i, words }) => {
         const el = window.__afterR[i]; const res = {};
+        // the search starts at the line's own start, so it steps through no other part of the page; a search may open a
+        // closed disclosure it finds a match in, so each one's state is put back
+        const open = [...document.querySelectorAll('details')].map((d) => d.open);
         for (const wd of words) {
-          const s = getSelection(); s.removeAllRanges(); s.collapse(document.body, 0);
-          let ok = false, n = 0;
-          while (n++ < 4000 && window.find(wd, true, false, false, false, false, false)) { const a = getSelection().anchorNode; if (a && el.contains(a)) { ok = getSelection().toString() === wd; break; } }
-          res[wd] = ok;
+          const s = getSelection(); s.removeAllRanges(); s.collapse(el, 0);
+          const hit = window.find(wd, true, false, false, false, false, false);
+          const a = getSelection().anchorNode;
+          res[wd] = !!hit && !!a && el.contains(a) && getSelection().toString() === wd;
         }
-        getSelection().removeAllRanges(); return res;
+        getSelection().removeAllRanges();
+        [...document.querySelectorAll('details')].forEach((d, k) => { if (d.open !== open[k]) d.open = open[k]; });
+        return res;
       }, { i: r.i, words: r.words });
       for (const [wd, ok] of Object.entries(r.found)) if (!ok) out.problems.push({ where: r.where, why: `a search for "${wd}" does not find the word whole in its line (R15)` });
     }
