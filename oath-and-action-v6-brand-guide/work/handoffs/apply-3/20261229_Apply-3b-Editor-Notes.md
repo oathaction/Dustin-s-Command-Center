@@ -22,6 +22,7 @@ Three terms, used the same way in every row. A **1x screen** gives each CSS pixe
 - 23:08 UTC: **K2b is written** under “Words for stage 3”, for Engineer G to type in place of K2, which described Spec 17's span and is withdrawn. K1 and K3 stand.
 - 23:38 UTC: **K2c is written** under “Words for stage 3”, for Engineer G to type. **K2b is withdrawn:** it said the kerning is “0 before most letters” and named “a T, V or W”, both from figures a probe had measured on a fallback font. Engineer G read the font's own table: it kerns r with 13 of the 26 lowercase letters, and the capitals it pairs with r are T, W, Y and F, with none for V. K2c names no count and no list, so a later font file cannot make it false. K1 and K3 stand as at 23:08 UTC.
 - December 30, 00:19 UTC: **stage 3's read is done.** The map is `work/handoffs/apply-3/20261230_Apply-3b-Stage-3-Text-Diff.md`: 5 of 5 changed units mapped, none unmapped. Rule 06.4 carries K1, K3 and K2c word for word (compared by script, equal to the last character), Rule 24.2 carries my two rows, chapter 24's opener prints thirteen new picture weights, and the top and the colophon carry the build's date and time. B26's 320 one-letter spans changed no word: with each span read beside its neighbors, the two pages' words differ by those five units alone. I typed nothing and opened no browser. I wait for nothing.
+- **K4 and K5: signed, 00:36 UTC** (December 30), each with one correction to the creative director's words, under “Words for stage 3”. Engineer G types them only if its measure of the tagline at 110 px, as the title style now sets it, reads 0 touching pairs. If it reads any other figure, neither is typed and the figure comes back to me.
 - **23:08 UTC, what I wait for:** stage 3's text diff, to map.
 - **21:34 UTC, what I waited for at the end of the third run:** stage 3 on the main session's word (K1 to K3 for the engineer it names, and Rule 24.2's two rows, which I type in `phase4_ch24_words.py`), then stage 3's text diff.
 - **19:49 UTC, what I waited for at the end of the second run:** the main session's word on J48 and on who types J49 to J53; ES's measured width of the 48 px row (Requests, 5); the text diff at the stage's end; stage 3.
@@ -163,6 +164,17 @@ Typed by nobody until the main session says so. K1 to K3 go in Rule 06.4 (`work/
 - **K1 stands.** The row sits in Rule 06.4's table of tracking values, and under Spec 17b the gap after an r still takes 0 tracking, the font's own advance and kerning.
 - **K3 stands.** Spec 17b changes the span alone, and section 3.5 says Spec 17's word space stands; the row is DR-505's words.
 - **Rule 24.2's two rows are typed** (Status, 23:08 UTC).
+
+**K4 and K5, written at 00:36 UTC on December 30, for the creative director's Must M1 (`20261230_Apply-3b-CD-Review.md`, section 7). Engineer G types both only if its measure reads 0 of 24.**
+
+| # | Where the words go | Today | New words |
+|---|---|---|---|
+| K4 | Rule 06.4, the why, first paragraph, its last sentence (`stage_a_systems_ch06.py`; the sentence prints its count and its percent from the measurements) | At the title’s −3 percent, two do. | At the title’s −3 percent two do, both after an r, so the title style sets the gap after an r at the font’s own spacing, and then none touch. |
+| K5 | Rule 06.4, row “Letter pairs that touch, tagline at 110 px” | 2 of 24 at −3 percent; 7 at −4.5 percent; 0 at the font’s own spacing | 0 of 24 as the title style sets it; 2 at −3 percent without the After r row; 7 at −4.5 percent; 0 at the font’s own spacing |
+
+- **K4.** The creative director's sentence ended “and the After r row clears them.” A row clears nothing; the spacing does. Mine keeps its first half word for word and says what the style does and what follows, so the why gives the reason for the “After r” row two rows below it. The two pairs are “ry” in “country” and “rs” in “answers”, both after an r, by the systems chain's own record.
+- **K5.** The creative director's row is signed in its first, third and fourth parts. Its second read “2 at −3 percent alone”, where “alone” has to be guessed; “without the After r row” names the thing left out and the row that holds it.
+- Both are true only if the built tagline measures 0 touching pairs. The first figure of K5 and “none” in K4 are that measure, so if Engineer G reads another figure, neither line is typed as written.
 
 **The notes below are the first run's, on K2 as first drafted.**
 
