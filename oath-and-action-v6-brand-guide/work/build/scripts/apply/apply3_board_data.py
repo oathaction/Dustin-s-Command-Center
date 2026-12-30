@@ -221,7 +221,7 @@ FIGURES = _F
 HEAD = {
     'doc_title': "Oath & Action Edition 06: Apply 3 board",
     'search': "A private review board for the Oath & Action brand guide, Edition 06. It shows what the third apply pass built from Dustin Cathcart’s answers, in print, in the identity masters and in the display type, today beside built.",
-    'mast': "Edition 06, Apply 3 board, December 29, 2026",
+    'mast': "Edition 06, Apply 3 board, December 30, 2026",
     'for': "For Dustin Cathcart, Founder and Editor. Private.",
     'h1': "Apply 3, as built",
     'lede': "Apply 3 is the last of the three passes that carry out the fresh-eyes plan you approved on December 10. It ran in two sittings: print and the guide’s rule rows on December 15 and 16, then the identity masters on December 29, with the display type after them. This board shows each decision the pass has built, with today’s picture beside the built one.",
@@ -340,12 +340,12 @@ PANEL1 = {
         {'id': 'q4', 'tag': "For your answer · ask 4", 'title': "Rule 03.4 and the wordmark’s minimum, said screen by screen", 'short': "4. Rule 03.4, screen by screen",
          'text': [
              "Rule 03.4’s sentence, and the minimum sizes cell for the wordmark that you approved on December 29, both give “every denser screen” the display master and then give screens under 2x the 16 px master. A reader has to undo the first half to follow the second.",
-             "The proposal says it in three short lines, “On a 1x screen”, “Over 1x and under 2x” and “From 2x”, with no figure changed. The editor writes the words if you say yes.",
+             "The proposal says it screen by screen, “On a 1x screen”, “Over 1x and under 2x” and “From 2x”, with no figure changed. The table’s cell takes all three parts. Rule 03.4’s sentence is about denser screens, since the sentence before it covers a 1x screen, so it takes the last two. “From 20 px” is written out for screens over 1x and under 2x, where today’s words only imply it. A copy editor wrote the proposed words on December 30, and the editor signs them before they go in.",
          ],
-         'words': {'caption': "Today’s words", 'head': ["Where", "Today"], 'rows': [
-             ["Rule 03.4, the sentence", "On every denser screen, such as a phone, and in print, place the display master at every size from 16 px tall; a wordmark 16 to 19 px tall keeps its 16 px master on a screen under 2x, and the display master takes over from 2x."],
-             ["The minimum sizes table, L1 Wordmark, Screen minimum", "16 px tall. On a 1x screen: 16 px master from 16 to 19 px tall (152 px wide), 24 px master from 20 to 39 px, display master from 40 px. On every denser screen: display master, and under 2x the 16 px master from 16 to 19 px tall"]]},
-         'yes': "The editor’s three lines in Rule 03.4 and in the table’s cell, with every figure as it is. The next board shows them, today’s words beside the built words, and one word from you puts today’s back.",
+         'words': {'caption': "Today’s words beside the proposed words", 'head': ["Where", "Today", "Proposed"], 'rows': [
+             ["Rule 03.4, the sentence", "On every denser screen, such as a phone, and in print, place the display master at every size from 16 px tall; a wordmark 16 to 19 px tall keeps its 16 px master on a screen under 2x, and the display master takes over from 2x.", "Over 1x and under 2x, a wordmark 16 to 19 px tall keeps the 16 px master, and the display master serves every size from 20 px. From 2x, as on a phone, and in print, place the display master at every size from 16 px tall."],
+             ["The minimum sizes table, L1 Wordmark, Screen minimum", "16 px tall. On a 1x screen: 16 px master from 16 to 19 px tall (152 px wide), 24 px master from 20 to 39 px, display master from 40 px. On every denser screen: display master, and under 2x the 16 px master from 16 to 19 px tall", "16 px tall. On a 1x screen: 16 px master from 16 to 19 px tall (152 px wide), 24 px master from 20 to 39 px, display master from 40 px. Over 1x and under 2x: 16 px master from 16 to 19 px tall, display master from 20 px. From 2x: display master from 16 px tall"]]},
+         'yes': "The proposed words above, in Rule 03.4 and in the table’s cell, once the editor has signed them. If the editor changes a word, the next board shows you the change.",
          'no': "Today’s words.",
          'pick': "Yes."},
         {'id': 'q5', 'tag': "For your answer · ask 5", 'title': "The video never says who made it", 'short': "5. The video’s spoken name",
@@ -963,13 +963,13 @@ RECORD = {
          ]},
         {'id': 'scores', 'title': "The creative director’s scores",
          'rows': [
-             {'title': "The verdict", 'body': "The creative director signs Apply 3 with one Must, a required fix, and nine Shoulds, the fixes it recommends. It scored 33 items on the rubric’s six criteria, each from 1 to 5, where 4 is the level to ship. Every item scores 4 or more on every criterion but one."},
-             {'title': "Under 4", 'body': "The display type’s evidence honesty scores 3, with the words “until M1 is made”. M1, the one Must, is made, and [the card for B26](#c-b26) shows it. The creative director confirms in a second turn after this build, and its word is pending."},
-             {'title': "What moved up", 'body': "The brief’s clarity, brand fidelity and evidence honesty, each to 5. The poster’s usefulness, to 5. Chapter 04’s craft and brand fidelity and chapter 08’s craft, to 5. The video’s accessibility, from 3 to 4. The identity masters’ usefulness, the usefulness of C5 and the evidence honesty of C6, each to 5."},
-             {'title': "What stands lower than before", 'body': "Chapter 06’s evidence honesty, 3 until M1 is made. Chapter 09’s brand fidelity, 4 where it was 5, by the fresh-eyes panel’s reading. The video frames’ usefulness, 4."},
+             {'title': "The verdict", 'body': "The creative director signs Apply 3 with one Must, a required fix, and nine Shoulds, the fixes it recommends. It scored 33 items on the rubric’s six criteria, each from 1 to 5, where 4 is the level to ship. In its second look, on December 30, it read the one Must as made. Every item now scores 4 or more on every criterion."},
+             {'title': "Under 4, and mended", 'body': "The display type’s evidence honesty and chapter 06’s each scored 3 until M1, the one Must, was made. It is made, and [the card for B26](#c-b26) shows it. The creative director read the built words, and both scores are now 4. Each stays under 5 because one browser took the measure."},
+             {'title': "What moved up", 'body': "From 4 to 5: the brief’s clarity, brand fidelity and evidence honesty; the poster’s usefulness; chapter 04’s craft and brand fidelity; chapter 08’s craft; the identity masters’ usefulness; the usefulness of C5; the evidence honesty of C6. From 3 to 4: the video’s accessibility, and the usefulness of the press rows in Rules 24.13, 24.7 and 25.9, which the fresh-eyes panel had read at 3."},
+             {'title': "What stands lower than before", 'body': "Chapter 09’s brand fidelity, 4 where it was 5, by the fresh-eyes panel’s reading. The video frames’ usefulness, 4 where it was 5, by the forecast of December 9: the frames’ pace and sound level have no source. This pass changed nothing in either."},
              {'title': "The one Must, made", 'body': "Rule 06.4 said two of the tagline’s pairs touch and counted 2 of 24, where the build now clears both. The sentence and the row state the measure as built, 0 of 24."},
-             {'title': "This board", 'body': "The creative director has not scored the board. A second turn scores it after its last build."},
-             {'title': "How it looked", 'body': "The creative director read the exports and this board’s pictures, and read the guide’s page by script. It opened no browser and no PDF."},
+             {'title': "This board", 'body': "The creative director scored this board in its second look: craft 4, clarity 5, brand fidelity 4, usefulness 4, evidence honesty 4, accessibility 4. It asked for one required fix, to these sentences on its scores, which is made, and it recommended two more, both made: the proposed words for [ask 4](#c-q4), and this board’s date. It also read the mend to Rule 16.11’s failure plate and would sign it as routine."},
+             {'title': "How it looked", 'body': "The creative director read the exports and this board’s pictures, and read the guide’s page by script. It opened no PDF. In its second look it opened one browser, on this board, and saw nine screens of about ninety."},
          ],
          'table': {'caption': "The nine Shoulds, and where each went", 'head': ["What", "Where it went", "Should"], 'rows': [
              ["Rule 09.3’s row for an exported image and print has no 48 px case", "[Ask 3](#c-q3) at the head of this board", "S1"],

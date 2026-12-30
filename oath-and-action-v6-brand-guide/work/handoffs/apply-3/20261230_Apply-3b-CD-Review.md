@@ -250,3 +250,65 @@ Touched by one row or one mark and not rescored: chapter 05 (Rule 05.3's row, N1
 - **Chapters 01, 02, 05, 10, 12, 14, 17, 20 to 23 as chapters.** Their scores are carried, as section 5 says.
 - **Print and motion.** No sheet and no video exists.
 - **The closing board.** It is scored in my second turn.
+
+## Second turn, December 30
+
+Written from 02:27 to 02:30 UTC by the clock. Everything above stands as the first turn left it. This section says what has changed since.
+
+### M1 is closed
+
+I read Rule 06.4 by script in the page `S/close5/guide.html` (15,674,533 bytes). Its sentence now reads "At the title's −3 percent two do, both after an r, so the title style sets the gap after an r at the font's own spacing, and then none touch." Its row reads "0 of 24 as the title style sets it; 2 at −3 percent without the After r row; 7 at −4.5 percent; 0 at the font's own spacing". Engineer G measured the tagline as built at 0 of 24, and its generator now stops if that measure changes. I did not repeat the measure.
+
+The two entries I held at 3 are two scores with one cause, and both are now 4.
+
+| Entry | First turn | Now |
+|---|---|---|
+| The display type (B26), evidence honesty | 3 | 4 |
+| Chapter 06, evidence honesty | 3 | 4, where it stood before the pass |
+
+Each stays under 5 because the measure is one browser's. With that, every item this pass changed scores 4 or more on every criterion.
+
+### The key numerals on Rule 16.11's failure plate
+
+**I sign it as a routine mend.** The three keys are 24 px on the frame's own layout where they were 23, so they draw at 13.44 px in a 360 px window and clear the 13 px floor. I looked at the board's pair at 1440 px (`FW-Plate-S-16-11-Failure-Today` beside `-Built`) and could not tell the two plates apart at reading size. No export moved, no rule states the keys' size, and D4-1033 made the same mend on December 4. The board tells you it is logged and yours to put back, which is the right way to show it.
+
+### The closing board
+
+`work/boards/apply-3/20261215_Apply-3-Board.html`, 303,871 bytes, 259 pictures. **I would sign it for publishing once MB1 is made.**
+
+| Craft | Clarity | Brand fidelity | Usefulness | Evidence honesty | Accessibility |
+|---|---|---|---|---|---|
+| 4 | 5 | 4 | 4 | 4 | 4 |
+
+- Craft 4. Every picture I saw stands at its own pixels or a whole multiple, in a scroll box where it is wider than its column, at 1440 and at 390 px. It stays at 4 because the text keeps a 16 px left margin in a 1440 px window, and the masthead dates the board December 29.
+- Clarity 5. The first screen says what the board is, that five things need your word and where each one is. Each ask says what a yes lands, what a no leaves and the studio's pick, and one reply line takes all five.
+- Brand fidelity 4. The wordmark is the master, and the only red I saw is its ampersand and the lockmarks' levers. I saw nine screens of about ninety.
+- Usefulness 4. Ask 4 asks you to say yes to three lines it does not print (SB1).
+- Evidence honesty 4. The board keeps the first four-width run as a failed run, says the check's whole self-test was not run again, and says where the main session was wrong and where I overruled it. It stays at 4 until MB1 is made and the open slots are filled.
+- Accessibility 4. The page does not scroll sideways at 390 px by my measure. Its own check passed on an earlier build and runs again before it is published. I ran no check.
+
+**Must, MB1** (the main session, then the board's builder). Five sentences in "The creative director's scores" become untrue when this turn lands. The fix, in words:
+- The verdict ends "Every item scores 4 or more on every criterion."
+- Under 4: "The display type's evidence honesty scored 3 until M1 was made. It is made, the creative director read the built words, and the score is now 4."
+- What stands lower than before: chapter 06 comes out, and the video frames read "4 where it was 5, by the forecast of December 9".
+- This board: its six scores, 4 5 4 4 4 4.
+- How it looked: add "In its second turn it opened one browser, on this board."
+
+**Shoulds**, each something you would notice:
+- SB1 (ED, then the builder). Ask 4 shows today's words and no proposed words. Print the editor's three lines beside them in a third column.
+- SB2 (the builder). The masthead reads "December 29, 2026" over a record of December 30. Set it to December 30.
+
+### Tested, second turn
+
+- Rule 06.4's sentence and rows, read by script from `S/close5/guide.html`; Engineer G's notes on M1.
+- The board's text file: panel 1, stage 3's card and the record's blocks "What the four-width check found" and "The creative director's scores", each in full. The rest skimmed by its headings.
+- Nine photographs of the board, seven at 1440 px and two at 390 px, taken in one browser and one tab after the gate read "OK to open one": the first screen, ask 1's pictures at 1x to 3x, asks 3 to 5 with the reply line and the two lists under it, the four-width block with its pair, and the scores block. They are in `S/a3b/CD/b/`.
+- The page's width at 390 px: 390, so no sideways scroll.
+- A search of Rule 16.11's words for the keys' size: none.
+
+### Not tested, second turn
+
+- M1's measure itself.
+- The board's other cards as drawn, its dark theme, its links and its own check. I read their headings and no more.
+- Rule 16.11's plate on the guide's page. I saw it on the board alone.
+- Anything built after the board's build of 02:26 UTC.

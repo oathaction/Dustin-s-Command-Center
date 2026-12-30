@@ -21,7 +21,63 @@
     "accessibility"
   ],
   "verdict": "Sign Apply 3 with one Must and nine Shoulds. Every item scores 4 or more on every criterion but the display type's evidence honesty, 3 until M1 is made",
-  "board": "Not scored in this run; a second turn scores it after its last build",
+  "board": {
+    "second_turn_utc": "02:27 to 02:30",
+    "file": "work/boards/apply-3/20261215_Apply-3-Board.html",
+    "bytes": 303871,
+    "pictures": 259,
+    "sign_as_built": true,
+    "scores": {
+      "craft": 4,
+      "clarity": 5,
+      "brand_fidelity": 4,
+      "usefulness": 4,
+      "evidence_honesty": 4,
+      "accessibility": 4
+    },
+    "reasons": {
+      "craft": "Every picture stands at its own pixels or a whole multiple in a scroll box, at 1440 and at 390 px. Text hugs a 16 px left margin in a 1440 px window, and the masthead dates the board December 29",
+      "clarity": "The first screen says what the board is, that five things need an answer, and where each is. Each ask says what a yes lands, what a no leaves and the studio’s pick, and one reply line takes all five",
+      "brand_fidelity": "The wordmark is the master, and the only red I saw is its ampersand and the levers. I saw nine screens of about ninety",
+      "usefulness": "Ask 4 asks for a yes to three lines it does not print",
+      "evidence_honesty": "It keeps the failed run as failed, says the check’s whole self-test was not run again, and says where the main session was wrong. Five sentences in the scores block go stale with this turn (MB1)",
+      "accessibility": "No sideways scroll of the page at 390 px by my measure. Its own check passed on an earlier build and runs again before it is published; I ran no check"
+    },
+    "judged_from": [
+      "S/a3b/BB/board/20261230_Apply-3-Board-Text.md: panel 1, stage 3’s card and the record’s two new blocks in full",
+      "nine photographs in S/a3b/CD/b/, seven at 1440 px and two at 390 px"
+    ],
+    "musts": [
+      {
+        "id": "MB1",
+        "owner": "The main session, then the board’s builder",
+        "what": "Five sentences in “The creative director’s scores” are untrue once this turn lands",
+        "fix": "Verdict: “Every item scores 4 or more on every criterion.” Under 4: “The display type’s evidence honesty scored 3 until M1 was made. It is made, the creative director read the built words, and the score is now 4.” What stands lower: drop chapter 06, and give the video frames “4 where it was 5, by the forecast of December 9”. This board: the six scores, 4 5 4 4 4 4. How it looked: add “In its second turn it opened one browser, on this board.”"
+      }
+    ],
+    "shoulds": [
+      {
+        "id": "SB1",
+        "owner": "ED, then the builder",
+        "what": "Ask 4 prints today’s words and no proposed words",
+        "fix": "The editor’s three lines beside today’s, in a third column"
+      },
+      {
+        "id": "SB2",
+        "owner": "The builder",
+        "what": "The masthead reads December 29, 2026, and the record tells of December 30",
+        "fix": "“December 30, 2026”"
+      }
+    ],
+    "key_mend_rule_16_11": {
+      "sign_as_routine": true,
+      "why": "One pixel on the frame’s own layout lifts three key numerals over the 13 px floor at a 360 px window; no export moved, no rule states the size, and D4-1033 made the same mend on December 4",
+      "judged_from": [
+        "FW-Plate-S-16-11-Failure-Today and -Built, on the board at 1440 px"
+      ]
+    },
+    "first_turn": "Not scored in the first run"
+  },
   "items": {
     "A44_research_brief_01": {
       "scores": {
@@ -867,14 +923,14 @@
         "clarity": 4,
         "brand_fidelity": 5,
         "usefulness": 5,
-        "evidence_honesty": 3,
+        "evidence_honesty": 4,
         "accessibility": 4
       },
       "reasons": {
         "craft": "The gap after r reads as the font drew it on every line I opened, and no word reads worse than at stage 2",
         "clarity": "The After r row is plain; the builders note is for an engineer",
         "usefulness": "One table from the font file serves the kit and the guide, with a test in the guide check",
-        "evidence_honesty": "3 until M1 is made, 4 after. Rule 06.4 still says two tagline pairs touch at the title's tracking; the two are ry and rs, and the After r row clears both",
+        "evidence_honesty": "4, up from 3. M1 is made: Rule 06.4 now says two pairs touch at the title’s −3 percent, both after an r, and that none touch as the title style sets them, and its row reads 0 of 24 as set (Engineer G’s measure, commit c7353496). It stays under 5 because the measure is one browser’s and I did not repeat it",
         "accessibility": "R15 passes in Chromium: names whole, copy and find whole, text spacing, ActualText in the PDFs. No screen reader run"
       },
       "judged_from": [
@@ -891,7 +947,11 @@
       ],
       "gap_after_r_reads_as_the_font_drew_it": true,
       "any_word_worse_than_before": false,
-      "tr_headline": "None exists in an export. The engineer's fixture sets Tracker both ways within 0.031 px; I saw Fr and Wr and no Tr"
+      "tr_headline": "None exists in an export. The engineer's fixture sets Tracker both ways within 0.031 px; I saw Fr and Wr and no Tr",
+      "earlier_scores": {
+        "evidence_honesty": 3
+      },
+      "earlier_scores_note": "First turn, 00:36 UTC: 3 until M1 is made"
     }
   },
   "chapters_and_export_groups": [
@@ -1010,10 +1070,18 @@
         "clarity": 5,
         "brand_fidelity": 4,
         "usefulness": 5,
-        "evidence_honesty": 3,
+        "evidence_honesty": 4,
         "accessibility": 4
       },
-      "basis": "rescored; evidence honesty 4 once M1 is made"
+      "basis": "rescored; evidence honesty 3 in the first turn, 4 now that M1 is made",
+      "first_turn_now": {
+        "craft": 4,
+        "clarity": 5,
+        "brand_fidelity": 4,
+        "usefulness": 5,
+        "evidence_honesty": 3,
+        "accessibility": 4
+      }
     },
     {
       "item": "08 The lockmark",
@@ -1312,16 +1380,16 @@
     "C6 evidence honesty to 5"
   ],
   "stands_lower_than_before": [
-    "Chapter 06 evidence honesty, 3 until M1",
-    "Chapter 09 brand fidelity, 4 by the panel's reading and the forecast",
-    "Video frames usefulness, 4 by the forecast"
+    "Chapter 09 brand fidelity, 4 where it was 5, by the panel’s reading and the forecast",
+    "Video frames usefulness, 4 where it was 5, by the forecast of December 9"
   ],
   "musts": [
     {
       "id": "M1",
       "owner": "EG types, ED writes",
       "what": "Rule 06.4 says two tagline pairs touch at the title's −3 percent and its row reads 2 of 24. The two are ry and rs, and the After r row now gives both the font's own spacing, where the same row counts 0",
-      "fix": "Measure the tagline at 110 px as the title style now sets it, in stage_a_systems_ch06.py with the row's own tool. If it reads 0: the sentence becomes 'At the title's −3 percent two do, both after an r, and the After r row clears them.' and the row '0 of 24 as the title style sets it; 2 at −3 percent alone; 7 at −4.5 percent; 0 at the font's own spacing'. The editor signs the words. If held past version 22, the board says so beside B26"
+      "fix": "Measure the tagline at 110 px as the title style now sets it, in stage_a_systems_ch06.py with the row's own tool. If it reads 0: the sentence becomes 'At the title's −3 percent two do, both after an r, and the After r row clears them.' and the row '0 of 24 as the title style sets it; 2 at −3 percent alone; 7 at −4.5 percent; 0 at the font's own spacing'. The editor signs the words. If held past version 22, the board says so beside B26",
+      "status": "Closed in the second turn, 02:30 UTC: read as built in S/close5/guide.html"
     }
   ],
   "shoulds": [
@@ -1500,5 +1568,139 @@
     "The carried chapters as chapters",
     "Print and motion",
     "The closing board"
+  ],
+  "moved_up_detail": [
+    {
+      "item": "Research brief 01",
+      "criterion": "clarity",
+      "from": 4,
+      "to": 5,
+      "earlier_source": "the fresh-eyes report, Today"
+    },
+    {
+      "item": "Research brief 01",
+      "criterion": "brand_fidelity",
+      "from": 4,
+      "to": 5,
+      "earlier_source": "the fresh-eyes report, Today"
+    },
+    {
+      "item": "Research brief 01",
+      "criterion": "evidence_honesty",
+      "from": 4,
+      "to": 5,
+      "earlier_source": "the fresh-eyes report, Today"
+    },
+    {
+      "item": "The poster",
+      "criterion": "usefulness",
+      "from": 4,
+      "to": 5,
+      "earlier_source": "the fresh-eyes report, Today"
+    },
+    {
+      "item": "Chapter 04",
+      "criterion": "craft",
+      "from": 4,
+      "to": 5,
+      "earlier_source": "the fresh-eyes report, Today"
+    },
+    {
+      "item": "Chapter 04",
+      "criterion": "brand_fidelity",
+      "from": 4,
+      "to": 5,
+      "earlier_source": "the fresh-eyes report, Today"
+    },
+    {
+      "item": "Chapter 08",
+      "criterion": "craft",
+      "from": 4,
+      "to": 5,
+      "earlier_source": "the fresh-eyes report, Today"
+    },
+    {
+      "item": "The video’s end frame and script (B07)",
+      "criterion": "accessibility",
+      "from": 3,
+      "to": 4,
+      "earlier_source": "the Apply 2 review, December 10"
+    },
+    {
+      "item": "The identity masters and proofs",
+      "criterion": "usefulness",
+      "from": 4,
+      "to": 5,
+      "earlier_source": "the fresh-eyes report, Today"
+    },
+    {
+      "item": "IMPROVE in the hinge diagram (C5)",
+      "criterion": "usefulness",
+      "from": 4,
+      "to": 5,
+      "earlier_source": "the identity board’s review, December 15"
+    },
+    {
+      "item": "The hinge headline’s floor (C6)",
+      "criterion": "evidence_honesty",
+      "from": 4,
+      "to": 5,
+      "earlier_source": "the identity board’s review, December 15"
+    },
+    {
+      "item": "The press rows of Rules 24.13, 24.7 and 25.9",
+      "criterion": "usefulness",
+      "from": 3,
+      "to": 4,
+      "earlier_source": "the fresh-eyes panel’s reading (FE8); the studio’s own figure was 4"
+    }
+  ],
+  "stands_lower_detail": [
+    {
+      "item": "Chapter 09",
+      "criterion": "brand_fidelity",
+      "from": 5,
+      "to": 4,
+      "earlier_source": "the fresh-eyes report, Today",
+      "why": "The panel read 4 and the forecast of December 9 took it; this pass changed nothing there"
+    },
+    {
+      "item": "The video frames and YouTube",
+      "criterion": "usefulness",
+      "from": 5,
+      "to": 4,
+      "earlier_source": "the fresh-eyes report, Today",
+      "why": "The forecast of December 9 put it at 4: pace and sound level have no source; this pass changed nothing there"
+    }
+  ],
+  "stood_lower_and_is_mended": [
+    {
+      "item": "Chapter 06",
+      "criterion": "evidence_honesty",
+      "before": 4,
+      "first_turn": 3,
+      "now": 4,
+      "why": "M1, made in commit c7353496"
+    },
+    {
+      "item": "The display type (B26)",
+      "criterion": "evidence_honesty",
+      "first_turn": 3,
+      "now": 4,
+      "why": "M1, made in commit c7353496"
+    }
+  ],
+  "verdict_second_turn": "M1 is closed. Every item now scores 4 or more on every criterion. I sign Apply 3 and the closing board, with one Must on the board’s own words",
+  "second_turn_added_keys": [
+    "items.B26_display_type_spec_17b.earlier_scores",
+    "items.B26_display_type_spec_17b.earlier_scores_note",
+    "chapters_and_export_groups[06 Type].first_turn_now",
+    "moved_up_detail",
+    "stands_lower_detail",
+    "stood_lower_and_is_mended",
+    "verdict_second_turn",
+    "musts[0].status",
+    "second_turn_added_keys",
+    "board (was a string, now an object with scores)"
   ]
 }
